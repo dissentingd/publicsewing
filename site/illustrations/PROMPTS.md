@@ -2015,3 +2015,18 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > The same short striped cotton Eton-style work jacket with four front buttons and a straight hem, with an uninterrupted plain front. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: pockets, pocket flaps, belt, vent, epaulettes, extra buttons, a person.
+
+### choli: Choli blouse (Bella interpretation)
+> A short, closely fitted woven saree blouse with a round neck, short plain set-in sleeves, and a hem just below the waist. Show the front bust darts and fitted waist shaping; the button opening is at centre back. Deep teal cotton, front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: separate bust cups, underbust band, front buttons, ties, embroidery, extra trim, a person.
+
+### choli.square: Square-neck choli blouse
+> The same short darted deep teal woven blouse with a wider square neckline, short plain set-in sleeves, and a centre-back button opening. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: separate bust cups, underbust band, front buttons, ties, embroidery, extra trim, a person.
+
+### choli.sleeveless: Sleeveless choli blouse
+> The same short darted deep teal woven blouse with a round neckline, finished sleeveless armholes, and a centre-back button opening. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: sleeves, separate bust cups, underbust band, front buttons, ties, embroidery, a person.

@@ -1,0 +1,68 @@
+# Short darted Bella blouse inspired by CBSE's saree-blouse fitting methods.
+# This is the queue's Bella interpretation, not the source's separate cup and band draft.
+about:
+  id: choli
+  name: Choli blouse
+  category: tops
+  description: A short fitted blouse with bust and waist darts, a back button opening, and short sleeves
+  difficulty: 3
+  tags: [tops, blouses]
+  techniques: [darts, buttons, facing, hem]
+  version: 0.1.0
+  source: "Central Board of Secondary Education with the National Institute of Fashion Technology, Basic Pattern Development: Students Handbook + Practical Manual, Class XII (CBSE, 2014)"
+  garmentTraditions: [punjab-patternmaking]
+  taken: close fit, short length, short sleeves and a buttoned opening as blouse methods
+  preview: cisFemaleAdult32
+
+block: bella
+
+options:
+  waistEase: { pct: 12, min: 0, max: 20, menu: fit } # Added room at waist, Bella's convention
+  neckShape: { dflt: round, list: [round, square, v], menu: style }
+  neckWiden: { pct: 5, min: 0, max: 12, of: neck, menu: style } # x neck
+  neckDepth: { pct: 22, min: 12, max: 50, of: hpsToWaistFront, menu: style } # x front neck-to-waist
+  backNeckDepth: { pct: 12, min: 0, max: 30, of: hpsToWaistBack, menu: style } # x back neck-to-waist
+  hipLength: { pct: 15, min: 5, max: 45, of: waistToSeat, menu: style } # x waist-to-seat, below waist
+  hipFlare: { pct: 0, min: 0, max: 10, of: seat, menu: fit } # x seat at side hem
+  sleeves: { dflt: short, list: [short, long, none], menu: style }
+  shortSleeve: { pct: 32, min: 15, max: 60, menu: style } # x shoulder-to-wrist
+
+pieces:
+  back:
+    from: bella.back
+    hide: tree
+    options: [neckWiden, backNeckDepth, hipLength, hipFlare]
+    measurements: [neck, hpsToWaistBack, waistToSeat, seat]
+    ops:
+      - brand: { nr: 2, title: back }
+      - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
+      - bodiceHip: { which: back, length: waistToSeat * hipLength, flare: seat * hipFlare }
+      - cutlist: { cut: 2, from: fabric, onFold: false }
+  front:
+    from: bella.front
+    hide: tree
+    options: [neckShape, neckWiden, neckDepth, hipLength, hipFlare]
+    measurements: [neck, hpsToWaistFront, waistToSeat, seat]
+    ops:
+      - brand: { nr: 1, title: front }
+      - bodiceNeck: { which: front, widen: neck * neckWiden, style: neckShape, depth: hpsToWaistFront * neckDepth }
+      - bodiceHip: { which: front, length: waistToSeat * hipLength, flare: seat * hipFlare }
+  sleeve:
+    from: bella.sleeve
+    hide: tree
+    if: sleeves != 'none'
+    options: [sleeves, shortSleeve]
+    measurements: [shoulderToWrist]
+    ops:
+      - brand: { nr: 3, title: sleeve }
+      - bodiceSleeve: { length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+
+variants:
+  square:
+    name: Square neck
+    description: A square neckline on the same short darted blouse.
+    options: { neckShape: square, neckWiden: 0.1, neckDepth: 0.3 }
+  sleeveless:
+    name: Sleeveless
+    description: A short darted blouse with bound armholes.
+    options: { sleeves: none }
