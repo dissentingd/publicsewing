@@ -97,6 +97,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `fitted-dress` | Darted bodice joined at the waist to a gathered, straight or A-line skirt, back zip; sundress, sheath and jumper-dress variants | Built on FreeSewing's Bella |
 | `shell-top` | Sleeveless darted woven top, continuous from shoulder to hip, with round or square neck | Built on FreeSewing's Bella |
 | `choli` | Short darted Bella blouse with short sleeves and a centre-back button opening; square-neck and sleeveless variants | CBSE 2014 (inspired by) |
+| `brimmed-hat` | Oval fabric hat with an adjustable brim and crown; soft bucket-hat and wide-front variants | Ben-Yûsuf 1909 |
 | `wrap-dress` | Surplice dress with crossing front panels, A-line skirt and waist ties | Built on FreeSewing's Bella |
 | `princess-dress` | Sleeveless princess seam dress with continuous panels to a flared hem, back zip | Built on FreeSewing's Noble |
 | `harrington-jacket` | Short raglan zip jacket with stand collar, rib cuffs and waistband | Built on FreeSewing's Brian |

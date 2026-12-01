@@ -1,0 +1,59 @@
+# Ben-Yûsuf's measured head opening, brim and crown relationships, sewn in fabric.
+about:
+  id: brimmed-hat
+  name: Brimmed hat
+  category: hats
+  description: An oval-crowned brimmed fabric hat with independently adjustable front, back and side brim depths
+  difficulty: 3
+  tags: [hats, accessories]
+  techniques: [interfacing, curved-seams, binding]
+  version: 0.1.0
+  source: "Anna Ben-Yûsuf, The Art of Millinery (New York: Millinery Trade Publishing Co., 1909), Lesson I, pp. 7–24 (gb_benyusuf1909_artofmillinery)"
+  preview: cisFemaleAdult36
+
+block: hat
+
+options:
+  headEase: { pct: 1, min: 0, max: 4, menu: fit, title: Head ease, description: Extra circumference at the hat opening as a share of head circumference. } # x head
+  headLength: { pct: 33.3, min: 28, max: 39, of: head, menu: fit, title: Head length, description: Front-to-back oval proportion; scaled together with width to fit the head circumference. } # 6 / 18 from p. 8
+  headWidth: { pct: 30.6, min: 25, max: 36, of: head, menu: fit, title: Head width, description: Side-to-side oval proportion; scaled together with length to fit the head circumference. } # 5.5 / 18 from p. 8
+  brimFront: { pct: 16, min: 5, max: 35, of: head, menu: style, title: Front brim, description: Brim depth in front as a share of head circumference. } # source measures this separately, p. 9; default ours
+  brimBack: { pct: 16, min: 5, max: 35, of: head, menu: style, title: Back brim, description: Brim depth at the back as a share of head circumference. } # separately measured, p. 9; default ours
+  brimSide: { pct: 16, min: 5, max: 35, of: head, menu: style, title: Side brim, description: Brim depth at each side as a share of head circumference. } # separately measured, p. 9; default ours
+  crownHeight: { pct: 16.7, min: 8, max: 28, of: head, menu: style, title: Crown height, description: Height of the crown side band as a share of head circumference. } # 3 / 18 from p. 12
+  tipSize: { pct: 100, min: 75, max: 120, menu: style, title: Crown tip size, description: Top oval circumference as a share of the head opening; below 100% tapers the crown. } # equal tip for straight band, p. 8
+
+pieces:
+  brim:
+    part: hat
+    kind: brim
+    nr: 1
+    label: brim half
+    options: all
+    measurements: [head]
+  tip:
+    part: hat
+    kind: tip
+    after: [brim]
+    nr: 2
+    label: crown tip
+    options: all
+    measurements: [head]
+  band:
+    part: hat
+    kind: band
+    after: [brim, tip]
+    nr: 3
+    label: crown band half
+    options: all
+    measurements: [head]
+
+variants:
+  bucket:
+    name: Soft bucket hat
+    description: A narrower brim and a crown tapering toward the tip, sewn without stiffening.
+    options: { brimFront: 0.12, brimBack: 0.12, brimSide: 0.12, crownHeight: 0.15, tipSize: 0.9 }
+  wide-front:
+    name: Wide front brim
+    description: A brim deeper in front and shallower at the back.
+    options: { brimFront: 0.25, brimBack: 0.1 }

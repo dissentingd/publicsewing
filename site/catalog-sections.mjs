@@ -47,7 +47,7 @@ export const designGroups = [
     section('swim-sport', 'Swim & sport tops', `bee sabrina shelly shin`),
   ] },
   { id: 'accessory-group', label: 'Accessories', image: 'accessories', sections: [
-    section('hats', 'Hats', `florent holmes`),
+    section('hats', 'Hats', `brimmed-hat florent holmes`),
     section('aprons-bibs', 'Aprons & bibs', `albert aprons bob`),
     section('neckwear-bags', 'Neckwear & bags', `benjamin hortensia trayvon`),
   ] },

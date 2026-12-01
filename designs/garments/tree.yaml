@@ -282,7 +282,8 @@ nodes:
   apron-t: { name: Work aprons, parent: aprons-family, traits: [flat-polygon, pocket-patch], designs: [aprons], freesewing: [albert] }
   headwear: { name: Headwear, parent: accessory }
   cap-flat: { name: Flat cap, parent: headwear, traits: [headwear-panels], freesewing: [florent] }
-  bucket-hat: { name: Bucket hat, parent: headwear }
+  brimmed-hat-t: { name: Brimmed hat, parent: headwear, traits: [headwear-brim-crown], designs: [brimmed-hat], variants: [brimmed-hat.wide-front] }
+  bucket-hat: { name: Bucket hat, parent: headwear, traits: [headwear-brim-crown], variants: [brimmed-hat.bucket] }
 
   # --- FreeSewing designs with no type above (2026-11-09) ---
   princess-top: { name: Princess-seam fitted top, parent: blouses, traits: [body-princess, neck-round], freesewing: [tristan] }

@@ -344,3 +344,5 @@ elements:
     { name: Crotch gusset, group: special, status: gap, freesewing: [crux] }
   headwear-panels:
     { name: Hat crown, panels and brim, group: special, status: gap, freesewing: [florent, holmes] }
+  headwear-brim-crown:
+    { name: Oval brim, tip and crown band, group: special, status: covered, lib: [hat], seen: [brimmed-hat] }

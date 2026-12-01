@@ -2030,3 +2030,18 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > The same short darted deep teal woven blouse with a round neckline, finished sleeveless armholes, and a centre-back button opening. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: sleeves, separate bust cups, underbust band, front buttons, ties, embroidery, a person.
+
+### brimmed-hat: Brimmed hat
+> A crisp oval-crowned boater-style fabric hat in natural straw-coloured cotton canvas, with a straight medium-height crown, flat even brim, subtle interfacing and no trim. Show the brim and crown seam clearly, three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: wire, feathers, flowers, ribbon, chin ties, logos, a person.
+
+### brimmed-hat.bucket: Soft bucket hat
+> A soft navy cotton bucket hat with a tapered crown, oval tip and modest even brim hanging gently downward. Show its simple sewn crown and two joined brim halves, three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: stiff boater brim, wire, feathers, flowers, ribbon, chin ties, logos, a person.
+
+### brimmed-hat.wide-front: Wide front brim
+> An oval-crowned fabric hat in natural cotton canvas with a brim visibly deeper in front than at the back, a straight crown band and no decoration. Three-quarter view from the front on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: wire, feathers, flowers, ribbon, chin ties, logos, a person.

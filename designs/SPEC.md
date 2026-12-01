@@ -33,6 +33,7 @@ A piece is either drafted by operations or made by a piece type.
 | `ops` | Operations, run in order: `- <operation>: { arguments }`. Any operation takes `if:`. |
 
 **Piece types** (`part: <type>`, with their own keys): `facing`, `backNeckFacing`, `sleeve`,
+`hat` (measurement-only `hat` block; `kind: brim`, `tip` or `band`, in that order; `lib/hat.mjs` sizes an oval opening to `head`, cut as two mirrored brim halves, one oval tip and two crown band halves; `hat.brim`, `hat.tip`, `hat.band` store the joining seam lengths),
 `raglanSleeve`, `pocket`, `flap`, `belt`, `backPanel`, `sideBody`, `library`, `welt`,
 `weltBag`, `yokePiece`, `yokeSleeve`, `sleeveBand`, `placket`, `neckBand`, `legBand`,
 `strip` (a rectangle: `length`, `width` expressions, `fold`, `cut`, `material`, `label`, `options` its own; e.g. a
