@@ -34,6 +34,9 @@ options:
   dressLength:
     title: Dress length below waist
     description: Distance from the waist to the hem as a share of waist to floor.
+  dressJoinShift:
+    title: Skirt join position
+    description: Signed share of waist to seat; negative raises the join below the bust, positive lowers it toward the seat.
   princessFlare:
     title: Princess seam flare
     description: Width added at each princess seam edge at the hem as a share of the seat.

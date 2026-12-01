@@ -66,7 +66,7 @@ import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
 import { brandPart, draftPlacketBox, draftOpenFront } from './knit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
-import { draftBodiceNeck, draftBodiceWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, dressSkirtPart } from './bodice.mjs'
+import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
@@ -106,6 +106,7 @@ export const operations = {
   // record the waist seam for the skirt (`bodice.waist.<which>`)
   bodiceNeck: { run: draftBodiceNeck, literal: ['which'] },
   bodiceWaist: { run: draftBodiceWaist, literal: ['which'] },
+  dressWaist: { run: draftDressWaist, literal: ['which'] },
   bodiceHip: { run: draftBodiceHip, literal: ['which'] },
   bodiceSleeve: { run: draftBodiceSleeve },
   bodiceSlit: { run: draftBodiceSlit },

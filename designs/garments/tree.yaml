@@ -216,8 +216,8 @@ nodes:
   fit-and-flare: { name: Fit-and-flare dress, parent: dresses, traits: [body-darted-bodice, waist-seam, skirt-circular, closure-zip-back], freesewing: [sasha] }
   fitted-dress-t: { name: Fitted dress with a waist seam, parent: dresses, traits: [body-darted-bodice, waist-seam, neck-round, closure-zip-back], designs: [fitted-dress] }
   wrap-dress: { name: Wrap dress, parent: dresses, traits: [body-darted-bodice, neck-surplice, closure-wrap, waist-seam], designs: [wrap-dress], variants: [wrap-dress.sleeveless] }
-  empire-dress: { name: Empire-waist dress, parent: dresses, traits: [body-yoke, waist-raised, skirt-gathered], note: "Queue M3, a fitted-dress variant" }
-  drop-waist: { name: Drop-waist dress, parent: dresses, traits: [body-yoke, waist-dropped, pleats-skirt], note: "Queue M3, a fitted-dress variant" }
+  empire-dress: { name: Empire-waist dress, parent: dresses, traits: [body-darted-bodice, waist-raised, skirt-gathered], variants: [fitted-dress.empire], note: "Direct underbust skirt join; no separate midriff" }
+  drop-waist: { name: Drop-waist dress, parent: dresses, traits: [body-darted-bodice, waist-dropped, skirt-gathered], variants: [fitted-dress.dropped], note: "Gathered skirt below an extended darted bodice" }
   sundress: { name: Sundress, parent: dresses, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gathered], variants: [fitted-dress.sundress] }
   shirt-dress: { name: Shirt dress, parent: dresses, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, belt], note: "Queue M11" }
   princess-dress: { name: Princess-line dress, parent: dresses, traits: [body-princess, neck-round, closure-zip-back], designs: [princess-dress], variants: [princess-dress.armhole] }

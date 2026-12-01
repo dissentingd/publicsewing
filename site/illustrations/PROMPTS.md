@@ -1919,6 +1919,22 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 >
 > Leave out: buttons or a bib, pockets, a belt, gathers, a person.
 
+### fitted-dress.empire: Fitted dress, empire waist
+> A **sleeveless knee-length dress** in soft blue cotton, with a round neck, a fitted darted upper
+> bodice and a gathered skirt sewn directly to it below the bust. The joining seam crosses the
+> front without a separate midriff panel. Front three-quarter view on an invisible form, plain
+> background, clean technical editorial illustration.
+>
+> Leave out: a midriff panel, belt, sash, sleeves, pockets, tiers, ruffles, a person.
+
+### fitted-dress.dropped: Fitted dress, drop waist
+> A **sleeveless knee-length dress** in plain burgundy cotton, with a round neck and a long fitted
+> darted bodice reaching toward the hips before a gathered skirt begins. The low joining seam is
+> visible around the body. Front three-quarter view on an invisible form, plain background, clean
+> technical editorial illustration.
+>
+> Leave out: a belt, sash, sleeves, pockets, pleats, tiers, ruffles, a person.
+
 ### shell-top: Shell top
 > A **sleeveless woven shell top** in warm ivory linen, with a high round neck, shaped shoulders,
 > a side bust dart and long waist darts that taper below the waist. The body runs continuously

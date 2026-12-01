@@ -1,16 +1,17 @@
 # A fitted dress: Bella's darted bodice, its neckline reshaped, joined at the waist to a gathered,
 # straight or A-line skirt, closed by a zip down centre back. Sundress, sheath and jumper-dress
-# variants. Our own design, with no book behind it; see BRIEF.md.
+# variants. Raised and dropped skirt joins are options; see BRIEF.md.
 about:
   id: fitted-dress
   name: Fitted dress
   category: dresses
-  description: A dress with a fitted, darted bodice and a gathered, straight or A-line skirt joined at the waist, a round, square or V neck and a back zip, drafted from your measurements
+  description: A dress with a fitted, darted bodice and a gathered, straight or A-line skirt joined at the natural, raised or dropped waist, a round, square or V neck and a back zip, drafted from your measurements
   difficulty: 3
   tags: [dresses]
   techniques: [darts, zip, gathering]
   version: 0.1.0
-  source: Built on FreeSewing's Bella bodice block
+  source: FreeSewing Bella; Joseph-Armstrong 2010
+  taken: the underbust joining line as a dress variation
   preview: cisFemaleAdult36
 
 block: bella
@@ -23,30 +24,31 @@ options:
   sleeves: { bool: false, menu: style }
   skirtStyle: { dflt: aline, list: [gathered, straight, aline], menu: style }
   skirtLength: { pct: 45, min: 25, max: 85, of: waistToFloor, menu: style } # to the knee
+  dressJoinShift: { pct: 0, min: -12, max: 70, of: waistToSeat, menu: style, description: 'Move the skirt join from the natural waist: negative raises it below the bust; positive drops it toward the seat.' }
   gathers: { pct: 180, min: 120, max: 300, menu: style } # a gathered skirt's width, against the waist
   seatEase: { pct: 4, min: 0, max: 15, menu: fit }
   hemFlare: { pct: 6, min: 0, max: 20, of: seat, menu: style } # an A-line skirt's, at each side
-  zipLength: { pct: 60, min: 30, max: 100, of: waistToSeat, menu: style, description: 'How far the zip runs below the waist, down the centre back of the skirt, as a share of waist to seat.' }
+  zipLength: { pct: 60, min: 30, max: 100, of: waistToSeat, menu: style, description: 'How far the zip ends below the natural waist, as a share of waist to seat. A dropped join keeps at least 20% below its seam.' }
 
 pieces:
   back:
     from: bella.back
     hide: tree
-    options: [neckWiden, backNeckDepth]
-    measurements: [neck, hpsToWaistBack]
+    options: [neckWiden, backNeckDepth, dressJoinShift]
+    measurements: [neck, hpsToWaistBack, waistToSeat]
     ops:
       - brand: { nr: 2, title: back }
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
-      - bodiceWaist: { which: back }
+      - dressWaist: { which: back, shift: waistToSeat * dressJoinShift }
   front:
     from: bella.front
     hide: tree
-    options: [neckShape, neckWiden, neckDepth]
-    measurements: [neck, hpsToWaistFront]
+    options: [neckShape, neckWiden, neckDepth, dressJoinShift]
+    measurements: [neck, hpsToWaistFront, waistToSeat]
     ops:
       - brand: { nr: 1, title: front }
       - bodiceNeck: { which: front, widen: neck * neckWiden, style: neckShape, depth: hpsToWaistFront * neckDepth }
-      - bodiceWaist: { which: front }
+      - dressWaist: { which: front, shift: waistToSeat * dressJoinShift }
   sleeve:
     from: bella.sleeve
     hide: tree
@@ -60,15 +62,15 @@ pieces:
     after: [front]
     nr: 3
     label: skirtFront
-    options: [skirtStyle, skirtLength, gathers, seatEase, hemFlare]
+    options: [skirtStyle, skirtLength, dressJoinShift, gathers, seatEase, hemFlare]
     measurements: [seat, waistToSeat, waistToFloor]
     style: skirtStyle
     gathers: gathers
     seat: seat
-    waistToSeat: waistToSeat
+    waistToSeat: waistToSeat * (1 - dressJoinShift)
     seatEase: seatEase
     flare: seat * hemFlare
-    length: waistToFloor * skirtLength
+    length: waistToFloor * skirtLength - waistToSeat * dressJoinShift
     dartDepth: 0.55 # the dart's tip, as a share of waist to seat
   skirtBack:
     part: dressSkirt
@@ -76,16 +78,16 @@ pieces:
     after: [back]
     nr: 4
     label: skirtBack
-    options: [skirtStyle, skirtLength, gathers, seatEase, hemFlare, zipLength]
+    options: [skirtStyle, skirtLength, dressJoinShift, gathers, seatEase, hemFlare, zipLength]
     measurements: [seat, waistToSeat, waistToFloor]
     style: skirtStyle
     gathers: gathers
     seat: seat
-    waistToSeat: waistToSeat
+    waistToSeat: waistToSeat * (1 - dressJoinShift)
     seatEase: seatEase
     flare: seat * hemFlare
-    length: waistToFloor * skirtLength
-    zip: waistToSeat * zipLength
+    length: waistToFloor * skirtLength - waistToSeat * dressJoinShift
+    zip: waistToSeat * max(0.2, zipLength - dressJoinShift)
     dartDepth: 0.7
 
 variants:
@@ -101,3 +103,11 @@ variants:
     name: Jumper dress
     description: A deep square neck to wear over a blouse, and a flared A-line skirt.
     options: { neckShape: square, neckWiden: 0.1, neckDepth: 0.5, backNeckDepth: 0.17, hemFlare: 0.1, skirtLength: 0.5 }
+  empire:
+    name: Empire-waist dress
+    description: A gathered skirt joined directly to the bodice below the bust.
+    options: { dressJoinShift: -0.12, skirtStyle: gathered, skirtLength: 0.5 }
+  dropped:
+    name: Drop-waist dress
+    description: A long darted bodice joined to a gathered skirt above the seat.
+    options: { dressJoinShift: 0.65, skirtStyle: gathered, skirtLength: 0.5 }

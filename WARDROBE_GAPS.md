@@ -16,13 +16,13 @@ build, with sources, pages, the design each starts from, and how agents claim th
 research candidates. Its "What to build next" table names the queue item for each missing element.
 - **The modern books** (SOURCING.md: Joseph-Armstrong 2010 and Aldrich 2015 in use; Aldrich's
   children's wear and menswear and Cole's knits next) cover most of what's left that a Western
-  drafting book can: jeans (built 2026-11-15, `designs/jeans`), empire and dropped waists, bias cutting, tucks and French cuffs, cowls,
+  drafting book can: jeans (built 2026-11-15, `designs/jeans`), empire and dropped waists (built 2026-12-01 as `fitted-dress` variants), bias cutting, tucks and French cuffs, cowls,
   knits (leggings, T-shirt dress, swimwear), lingerie tops, babywear, and sources for buildable
   types that had none (boxer shorts, dungarees, coverall, shirt and smock dresses, wide-leg
   trousers). BUILD_QUEUE.md "Modern books", M3–M18.
 - **Still needing a source:** the non-Western traditions below; adaptive, nursing and maternity
   wear; scrubs and over-trousers; the tie-neck collar, wrist tab and snap closures.
-- **Cheapest wins:** variants of built designs (the empire and drop waists on the fitted dress)
+- **Cheapest wins:** variants of built designs (the empire and drop waists are now on the fitted dress)
   and buildable types that now have a source.
 
 The wardrobe list is the style table in [SOURCING.md](SOURCING.md) (styles 1–5 plus knits).
@@ -320,6 +320,7 @@ cuff (pp. 24–42). It has no jacket, shift dress or skirt, so it covers only th
 - **Built 2026-11-11:** a henley (`designs/henley`), our own design on Bibi, with a buttoned box placket (`lib/knit.mjs`, `lib/placket.mjs`) and polo and rugby-shirt variants. Drafted, not sewn.
 - **Built 2026-11-11:** a cardigan (`designs/cardigan`), our own design on Bibi, its front opened with a V neck (`openFront`) and a buttoned front band (`frontBand`). Drafted, not sewn.
 - **Built 2026-11-11:** a fitted dress (`designs/fitted-dress`), our own design and the first on the Bella block (`lib/bodice.mjs`), with sundress, sheath and jumper-dress variants. Drafted, not sewn.
+- **Extended 2026-12-01:** the fitted dress now has a raised direct underbust join and a dropped join above the seat, each with a gathered skirt. The classic empire midriff was intentionally omitted. Drafted, not sewn.
 - **Built 2026-11-12:** a shell top and a wrap dress (`designs/shell-top`, `designs/wrap-dress`), our own Bella-based designs. The shell continues its darts below the waist; the dress crosses at the front and ties. Drafted, not sewn.
 - **Built 2026-12-01:** a short darted Bella blouse (`designs/choli`) inspired by CBSE's saree-blouse fitting methods, with short sleeves and a centre-back opening. Its continuous front differs from CBSE's separate cup and band. Drafted, not sewn.
 - **Built 2026-12-01:** a brimmed fabric hat (`designs/brimmed-hat`) from Ben-Yûsuf's 1909 measured frame method, with an oval opening, adjustable brim and crown, and a soft bucket variant. Drafted, not sewn.

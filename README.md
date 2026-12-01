@@ -94,7 +94,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `turtleneck` | Close-fitting knit top with a tall folded rib collar and long sleeves | Built on FreeSewing's Bibi |
 | `henley` | Knit top with a buttoned placket at a round neck; polo and rugby-shirt variants with a knit collar | Built on FreeSewing's Bibi |
 | `cardigan` | Buttoned knit cardigan with a V neck, a front band, and rib cuffs and hem | Built on FreeSewing's Bibi |
-| `fitted-dress` | Darted bodice joined at the waist to a gathered, straight or A-line skirt, back zip; sundress, sheath and jumper-dress variants | Built on FreeSewing's Bella |
+| `fitted-dress` | Darted bodice joined to a gathered, straight or A-line skirt, back zip; sundress, sheath, jumper, empire-waist and drop-waist variants | Built on FreeSewing's Bella; raised join informed by Joseph-Armstrong 2010 |
 | `shell-top` | Sleeveless darted woven top, continuous from shoulder to hip, with round or square neck | Built on FreeSewing's Bella |
 | `choli` | Short darted Bella blouse with short sleeves and a centre-back button opening; square-neck and sleeveless variants | CBSE 2014 (inspired by) |
 | `brimmed-hat` | Oval fabric hat with an adjustable brim and crown; soft bucket-hat and wide-front variants | Ben-Yûsuf 1909 |

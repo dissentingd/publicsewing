@@ -168,6 +168,7 @@ credit on the Sources page). A book counts as a source in use once a design is b
 |---|---|---|---|---|---|---|---|
 | M1 | `tiered-skirt` | Tiered skirt | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010) | `gathered-skirt` | G | Four polygon tiers, widths from the waist (`firstTier` 150%, each tier `tierFullness` 200% of the one above), depths growing 12%; a left side placket that may run into the second tier | done (2026-11-15) |
 | M2 | `yoke-skirt` | Yoke skirt | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015) | Sarah (new `lib/skirt-yoke.mjs`) | G | Sarah's darts carried to a straight yoke line (the book's is scalloped) and closed in the yokes; four gores a half cut halfway across, each edge flared 7.5% of the seat from halfway down; a left side zip | done (2026-11-15) |
+| M3 | `fitted-dress` (`empire`, `dropped` variants) | Empire-waist and drop-waist dresses | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010), raised join idea; dropped join our own | Bella fitted dress | I | One signed `dressJoinShift` option moves the joining line; empire joins a gathered skirt directly below the bust without a midriff, dropped continues the darted bodice toward the seat before a gathered skirt | done (2026-12-01) |
 | M12 | `womens-trousers` (`wide-leg` variant) | Wide-leg trousers | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015) | `womens-trousers` | A | Options only: `kneeEase` 146%, `hemWidth` 133%, `lengthBonus` 0 | draft |
 
 ## Source follow-ups
