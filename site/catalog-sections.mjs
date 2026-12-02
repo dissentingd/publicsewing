@@ -42,7 +42,7 @@ export const designGroups = [
     section('baby-one-pieces', 'Baby one-pieces', `onyx otis`),
   ] },
   { id: 'close-to-body', label: 'Close-to-body & home', image: 'nightshirt', sections: [
-    section('underwear', 'Underwear & foundations', `bloomers bruce cathrin drawers uma umbra`),
+    section('underwear', 'Underwear & foundations', `bloomers boxer-shorts bruce cathrin drawers uma umbra`),
     section('sleepwear', 'Sleepwear & robes', `dressing-gown nightgown nightshirt pyjama-jacket pyjama-trousers`),
     section('swim-sport', 'Swim & sport tops', `bee sabrina shelly shin`),
   ] },

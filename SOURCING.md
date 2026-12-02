@@ -113,6 +113,7 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | ЕМКО СЭВ т.3 (1988) `emko` | A (tables) | windbreaker, quilted jacket, winter coat, topcoat, jacket, waistcoat, trousers |
 | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans, fitted-dress raised-waist variant |
 | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans |
+| Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts |
 | CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta, Bella-based choli blouse |
 | Simons, *Drafting Pants and Overalls* (1916) `draftingpantsove00simo` | A | work pants, breeches, bib overall, overall pants, peg-top pants, turn-ups |
 | Simons, *Drafting Trousers for Men, Boys, Women* (1945, not renewed) `simonsdraftingtrousers1945` | A | slacks, shorts, women's trousers, jodhpurs |
@@ -170,8 +171,8 @@ the government documents below.
 ## Next modern sources, in copyright (2026-11-15)
 
 Modern pattern-cutting textbooks with dimensioned drafts, the maintainer's own copies, to be built
-from next, as Joseph-Armstrong and Aldrich's women's wear were (both now in "Sources in use"). Each
-moves to "Sources in use" when its first design is built. They're used as those two are: methods,
+from next, as Joseph-Armstrong and Aldrich's women's and men's wear were (now in "Sources in use"). Each
+moves to "Sources in use" when its first design is built. They're used as those books are: methods,
 formulas and proportions only, never text, figures or scans in the repo; each design credited
 "inspired by" with a full citation and what it takes from the book, and one entry on the Sources
 page.
@@ -179,7 +180,6 @@ page.
 | Source | Folder id | Potential use |
 |---|---|---|
 | Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear* (2009) | `aldrichchildren2009` | Babywear and toddler drafts (sleepsuits, all-in-ones) for the baby sets in `designs/sizes/babies.mjs` |
-| Aldrich, *Metric Pattern Cutting for Menswear* (2006) | `aldrichmenswear2006` | Modern men's fits, unisex garments |
 | Kim and Kim, *Patternmaking for Menswear* (2014) | `kimmen2014` | **On hold** (2026-11-15): don't use until the maintainer's print copy arrives. Then: modern men's fits |
 | Cole, *Professional Patternmaking for Stretch and Knits* (2016) | `colestretchknits2016` | Knit garments on Bibi; rib bands |
 

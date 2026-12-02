@@ -2061,3 +2061,25 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > An oval-crowned fabric hat in natural cotton canvas with a brim visibly deeper in front than at the back, a straight crown band and no decoration. Three-quarter view from the front on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: wire, feathers, flowers, ribbon, chin ties, logos, a person.
+
+### boxer-shorts: Boxer shorts
+> Loose **woven boxer shorts** in pale blue cotton poplin, with a soft elastic casing at the waist,
+> short full legs with a shallow curved hem, and one small patch pocket on each front. Show the
+> casing, two separate legs and pocket placement clearly, front three-quarter view on an invisible
+> form, plain background, clean technical editorial illustration.
+>
+> Leave out: a fly opening, buttons, drawstring, side pockets, cuffs, knit ribbing, a person.
+
+### boxer-shorts.plain: Plain boxer shorts
+> Loose woven boxer shorts in white cotton poplin with an elastic casing, straight short hems
+> and no pockets. Front three-quarter view on an invisible form, plain background, clean technical
+> editorial illustration.
+>
+> Leave out: a fly, buttons, drawstring, pockets, curved hems, cuffs, a person.
+
+### boxer-shorts.long: Long boxer shorts
+> Loose woven boxer shorts in muted blue cotton with an elastic casing, longer full legs,
+> gently curved hems and a small patch pocket on each front. Front three-quarter view on an
+> invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: a fly, buttons, drawstring, side pockets, cuffs, a person.

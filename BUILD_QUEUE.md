@@ -101,7 +101,6 @@ use also confirms that book.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M4 | `boxer-shorts` | Boxer shorts | Aldrich 2006 menswear | `pyjama-trousers` | A | A buildable type with no source yet; confirms the menswear book | open |
 | M5 | `slip` | Bias slip and slip dress | Joseph-Armstrong 2010 | Bella block | I | Bias-cut body (also the churidar's missing element); a rule for bias stretch | open |
 | M6 | `formal-shirt` | Formal (tuxedo) shirt | Joseph-Armstrong 2010; Aldrich 2015 women's wear | `dress-shirt` | C | Tucks and French cuffs: unblocks the formal shirt | open |
 | M7 | `t-shirt-dress`, `undershirt` | T-shirt dress, undershirt | Cole 2016; Aldrich 2009 children's wear | `t-shirt`, Bibi | I | Buildable on Bibi now; Cole's stretch categories as an option on the knit designs; confirms Cole | open |

@@ -37,6 +37,27 @@ options:
   dressJoinShift:
     title: Skirt join position
     description: Signed share of waist to seat; negative raises the join below the bust, positive lowers it toward the seat.
+  boxerHemDip:
+    title: Hem curve
+    description: Depth of the back hem's shallow curve as a share of the seat; the front curves half as much.
+  boxerPocket:
+    title: Patch pockets
+    description: Add a patch pocket to each front leg.
+  boxerPocketWidth:
+    title: Pocket width
+    description: Width of each patch pocket as a share of the seat.
+  boxerPocketHeight:
+    title: Pocket height
+    description: Finished height of each patch pocket as a share of the seat.
+  boxerPocketFacing:
+    title: Pocket top facing
+    description: Depth folded inside each patch pocket's top as a share of the seat.
+  boxerPocketDrop:
+    title: Pocket position
+    description: Distance below the waist to the top of each patch pocket as a share of waist to upper leg.
+  casingDepth:
+    title: Casing depth
+    description: Depth folded down for the elastic or drawstring casing, as a share of the seat.
   princessFlare:
     title: Princess seam flare
     description: Width added at each princess seam edge at the hem as a share of the seat.
@@ -1280,6 +1301,7 @@ options:
     description: A welt pocket in the front lining at the chest line.
 
 parts:
+  patchPocket: Patch pocket
   skirtBack: Skirt back
   skirtFront: Skirt front
   frontBand: Front band

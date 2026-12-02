@@ -182,7 +182,7 @@ nodes:
   shorts-t: { name: Tailored shorts, parent: shorts-family, traits: [leg-tailored, leg-shorts, closure-fly, waistband], designs: [shorts] }
   bermuda: { name: Bermuda shorts, parent: shorts-family, traits: [leg-tailored, leg-shorts, turn-ups, closure-fly, waistband] }
   cargo-shorts: { name: Cargo shorts, parent: shorts-family, traits: [leg-tailored, leg-shorts, pocket-cargo, closure-fly, waistband] }
-  boxer-shorts-t: { name: Elastic-waist shorts, parent: shorts-family, traits: [leg-gathered, leg-shorts, waist-elastic] }
+  boxer-shorts-t: { name: Elastic-waist shorts, parent: shorts-family, traits: [leg-gathered, leg-shorts, waist-elastic], designs: [boxer-shorts] }
   skirts: { name: Skirts, parent: lower }
   gored-t: { name: Gored skirt, parent: skirts, traits: [skirt-gored, waistband, closure-zip-back], designs: [gored-skirt, four-gore-skirt] }
   a-line: { name: A-line skirt, parent: skirts, traits: [skirt-two-piece, waist-faced, closure-zip-back], designs: [two-piece-skirt] }
@@ -263,7 +263,7 @@ nodes:
   underwear: { name: Underwear, parent: sleep }
   drawers-t: { name: Drawers, parent: underwear, traits: [leg-in-one, closure-fly, waistband], designs: [drawers] }
   bloomers-t: { name: Bloomers, parent: underwear, traits: [leg-gathered, waist-elastic], designs: [bloomers] }
-  boxer-shorts: { name: Boxer shorts, parent: underwear, traits: [leg-gathered, leg-shorts, waist-elastic, closure-fly], note: "Queue M4" }
+  boxer-shorts: { name: Boxer shorts, parent: underwear, traits: [leg-gathered, leg-shorts, waist-elastic, pocket-patch], designs: [boxer-shorts], variants: [boxer-shorts.plain, boxer-shorts.long], note: "Aldrich's example has front patch pockets and no fly" }
   slip: { name: Slip, parent: underwear, traits: [body-bias, sleeveless], note: "Queue M5" }
   camisole: { name: Camisole, parent: underwear, traits: [body-darted-bodice, sleeveless, neck-v], note: "Queue M8" }
   undershirt: { name: Undershirt, parent: underwear, traits: [body-knit, sleeveless, neck-scoop], knit: true, note: "Queue M7" }

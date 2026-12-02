@@ -181,7 +181,7 @@ elements:
 
   # --- Pockets ---
   pocket-patch:
-    { name: Patch pocket, group: pocket, status: covered, lib: [pocket, markPocket], seen: [chore-coat, barbers-coat] }
+    { name: Patch pocket, group: pocket, status: covered, lib: [pocket, markPocket, gatheredLeg.patchPocket], seen: [chore-coat, barbers-coat, boxer-shorts] }
   pocket-patch-flap:
     { name: Patch pocket with a flap, group: pocket, status: covered, lib: [pocket, flap], seen: [service-shirt, scout-coat] }
   pocket-welt:
@@ -267,7 +267,7 @@ elements:
   turn-ups:
     { name: Turn-ups (cuff bottoms), group: leg, status: covered, lib: [trouserLeg.turnUp], seen: [suit-trousers, peg-pants] }
   leg-shorts:
-    { name: Shorts length, group: leg, status: covered, lib: [trouserLeg.shortInseam], seen: [shorts, knee-pants], freesewing: [ashley, shale, percy] }
+    { name: Shorts length, group: leg, status: covered, lib: [trouserLeg.shortInseam, gatheredLeg.hemY], seen: [shorts, knee-pants, boxer-shorts], freesewing: [ashley, shale, percy] }
   leg-rib-cuff:
     { name: Ankle rib or elastic cuff, group: leg, status: covered, lib: [gatheredLeg, rib], seen: [joggers] }
 
@@ -279,7 +279,7 @@ elements:
   belt:
     { name: Belt or half belt, group: waist, status: covered, lib: [belt, polygon], seen: [norfolk-jacket, button-middy] }
   waist-elastic:
-    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg], seen: [pyjama-trousers] }
+    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg], seen: [pyjama-trousers, boxer-shorts] }
   waist-drawstring:
     { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg], note: "Elastic channel only", queue: "53" }
   waist-faced:
