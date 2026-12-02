@@ -2121,3 +2121,8 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: lace, cups, darts, waist seam, zipper, sleeves, pockets, a person.
+
+### t-shirt-dress: T-shirt dress
+> A simple knee-length jersey T-shirt dress, softly flared from the hip, with a round bound neckline and short set-in sleeves. Solid blue cotton knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
+>
+> Leave out: waist seam, darts, buttons, pockets, collar, ruffles, a person.

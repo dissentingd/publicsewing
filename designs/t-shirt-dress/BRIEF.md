@@ -1,0 +1,45 @@
+# T-shirt dress
+
+**Source:** Winifred Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear* (2009), corpus `aldrichchildren2009`; Julie Cole, *Patternmaking with Stretch Knit Fabrics* (2016), corpus `colestretchknits2016`. Both are held privately; no source images or wording are reproduced here.
+
+**Block:** FreeSewing Bibi, with a front, back, set-in sleeve and knit neckline binding. Bibi's armhole binding finishes the sleeveless variant.
+
+**Status:** draft. Not sewn.
+
+**Threadloop (2026-12-02):** Existing community patterns were not used as a drafting source; source methods were checked against the held books.
+
+## What we took
+
+Aldrich extends a child's tee block to dress length and opens its hem for a flared version. Cole distinguishes knit fabrics by measured crosswise stretch and recovery. Those construction ideas guide this new made-to-measure draft.
+
+## Options and proportions
+
+| Feature | Our default | Option |
+|---|---|---|
+| Length | Knee | `length` |
+| Hem flare | 10% | `flare` |
+| Sleeve | Short, 20% | `sleeveLength`, `sleeves` |
+| Chest and seat ease | 2% and 5% | `chestEase`, `seatEase` |
+| Neck width and depth | Bibi's narrow crew setting, 15% and 25% | `necklineWidth`, `necklineDepth` |
+
+## Variants
+
+`straight` removes hem flare. `sleeveless` removes the sleeve and adds a knit binding to each armhole. The default fit suits a moderate-stretch fabric; `minimal-stretch`, `very-stretch` and `super-stretch` change chest and seat ease. The numerical ease presets are ours, not instructions from Cole. Measure a sample's stretch and recovery and fit a muslin before choosing a closer preset.
+
+## Changes and limitations
+
+The Bibi block supplies its own neck, armhole and side-seam geometry, so this is an adaptation of the tee-dress method rather than a reproduction of Aldrich's plate. A single hem flare option makes the silhouette symmetrical. Stretch and recovery vary by fabric and direction; the presets do not calculate ease from a swatch. No grading or sewing fit has been verified in cloth.
+
+## Pieces
+
+1. Front and back, each cut on the fold.
+2. Sleeve, cut two, unless `sleeves` is off.
+3. Neck binding, cut one.
+4. Armhole binding, cut two, only when sleeveless.
+
+## Construction
+
+1. Sew and press the shoulder seams.
+2. Join the short ends of the neck binding, fold it lengthwise, and sew it to the neckline while gently stretching the binding to fit.
+3. For sleeves, set each sleeve into its armhole and sew the side and sleeve seams. For the sleeveless version, join and fold each armhole binding and sew it around its armhole; then sew the side seams.
+4. Turn and stitch the hem with a stretch-compatible stitch.

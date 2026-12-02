@@ -436,3 +436,5 @@ drawings, so the work is mechanical, and they unlock children's sizes across the
   designs as our own packages. Copy their code only where we must change it. A website or
   front-end fork can wait until there are designs to show.
 - **Upstream.** Their code is upstream's; ours is ours. Track their releases (4.x).
+
+The T-shirt dress is now drafted on Bibi with straight, sleeveless and fabric-stretch fit variants (draft, not sewn).

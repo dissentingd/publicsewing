@@ -6,6 +6,10 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  length:
+    title: Garment length
+    description: Where the knit body ends on the wearer.
+    choices: { underbust: Underbust, waist: Waist, hips: Hips, seat: Seat, knee: Knee, floor: Floor }
   apronType:
     title: Apron style
     description: One of Vincent's eight work apron diagrams.

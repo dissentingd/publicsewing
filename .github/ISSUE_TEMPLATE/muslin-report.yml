@@ -27,6 +27,7 @@ body:
         - Shop coat (shop-coat)
         - Bar vest (bar-vest)
         - T-shirt (t-shirt)
+        - T-shirt dress (t-shirt-dress)
         - Turtleneck (turtleneck)
         - Henley (henley)
         - Cardigan (cardigan)
@@ -193,3 +194,5 @@ body:
     attributes:
       label: Anything else
       description: Problems with the pattern tool, the PDF, the instructions.
+
+\n

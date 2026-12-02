@@ -431,3 +431,6 @@ The newly supplied scans add two useful candidates to the expanded wardrobe sear
 | Vincent, *Making Shirts*, supplied as `vincentmakingshirts18xx.pdf` | Byte-identical to the held `vincentmakingshirts18xx` PDF. | No import needed. |
 
 These scans do not yet supply a verified adult romper, denim draft, neckwear pattern, or non-Western construction source. The livery volume broadens occupational and ceremonial menswear but does not resolve those gaps.
+
+### Knit tee dress (2026-12-02)
+Aldrich's child tee-dress method and Cole's knit-stretch categories informed designs/t-shirt-dress; source scans remain private and the ease presets are ours.

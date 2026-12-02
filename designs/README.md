@@ -107,6 +107,7 @@ without declaring them, so they are listed in our package.json.
 | `formal-shirt/` | Dress shirt with applied four-pintuck bib panels and one-piece French cuffs for links. Inspired by Joseph-Armstrong and Aldrich's methods. [BRIEF.md](formal-shirt/BRIEF.md) | draft (not sewn) | not draped |
 | `anorak/` | Pullover anorak: the yoke template with a deep front yoke, a buttoned neck placket, the windbreaker's hood, a flapped chest pocket in the yoke seam and a kangaroo pocket; the US tactical smock via Open+Pattern (CC BY 4.0). [BRIEF.md](anorak/BRIEF.md) | draft (not sewn) | not draped |
 | `work-shirt/` | Roomy pullover work shirt: Vincent's working-man's shirt on the yoke template, a back yoke with the back's fullness gathered in, a buttoned fly, neck band or turn-down collar, wristbands, a left breast pocket, Vincent 1890 p. 17. [BRIEF.md](work-shirt/BRIEF.md) | draft (not sewn) | not draped |
+| `t-shirt-dress/` | Knee-length knit tee dress on Bibi, with a straight and sleeveless variant. Aldrich and Cole methods. [BRIEF.md](t-shirt-dress/BRIEF.md) | draft (not sewn) | not draped |
 | `t-shirt/` | Plain crew-neck T-shirt with short set-in sleeves, redrafted from the wearer's measurements using Open+Pattern's graded Standard T-shirt (CC BY 4.0). [BRIEF.md](t-shirt/BRIEF.md) | draft (not sewn) | not draped |
 | `turtleneck/` | Turtleneck: a close-fitting knit top on FreeSewing's Bibi with its neckline raised and a tall rib collar cut from the neck opening, folded and turned down, long sleeves, plain or ribbed cuffs and hem, for any size. Our own design. [BRIEF.md](turtleneck/BRIEF.md) | draft (not sewn) | not draped |
 | `henley/` | Henley: a knit top on FreeSewing's Bibi with a buttoned box placket down the front and a knit neckband cut from the neck opening, long sleeves; polo and rugby-shirt variants put a flat knit collar on the neck, for any size. Our own design. [BRIEF.md](henley/BRIEF.md) | draft (not sewn) | not draped |
@@ -201,3 +202,5 @@ without declaring them, so they are listed in our package.json.
 3. Add `test/<design>.test.mjs`: drafts cleanly at every set; seams that sew together match.
    Add its option variants to `tools/variants.json`.
 4. Render, compare with the source figure, update WARDROBE_GAPS.md.
+
+\n
