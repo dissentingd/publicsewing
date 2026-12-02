@@ -442,3 +442,5 @@ The T-shirt dress is now drafted on Bibi with straight, sleeveless and fabric-st
 The undershirt is drafted as a sleeveless knit vest with a scoop neck (draft, not sewn).
 
 The round-neck knit camisole is available as the undershirt.camisole variant (draft, not sewn). Chemise and petticoat still need separate pattern work.
+
+Leggings now have a one-piece knit leg with negative ease and no outseam (designs/leggings; draft, not sewn).

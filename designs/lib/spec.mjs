@@ -65,6 +65,7 @@ import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
 import { brandPart, draftPlacketBox, draftOpenFront } from './knit.mjs'
+import { knitLegPart } from './knit-leg.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
 import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
@@ -78,7 +79,7 @@ import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
 import { hatPart } from './hat.mjs'
 import { prepareMap } from './pattern-map.mjs'
 
-const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble, hat }
+const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble, hat, flat: { parts: {}, landmarks: {} } }
 /** FreeSewing library parts a piece can use as is (`part: library`) */
 const libraryParts = { topsleeve, undersleeve }
 
@@ -196,6 +197,7 @@ const optionLookup = (o) => (name) => {
 
 /** Pieces made whole by a library part factory instead of `ops` */
 const factories = {
+  knitLeg: (p, ctx) => knitLegPart({ name: p.name, nr: p.nr, options: ctx.options(p) }),
   hat: (p, ctx) => hatPart({
     name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, kind: p.kind,
     options: ctx.options(p),

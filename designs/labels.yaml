@@ -6,6 +6,21 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  kneeEase:
+    title: Knee ease
+    description: Finished knee circumference as a share of the measured knee circumference.
+  leggingAnkleEase:
+    title: Ankle ease
+    description: Finished ankle circumference as a share of the measured ankle circumference.
+  leggingFrontExtension:
+    title: Front crotch extension
+    description: Extra width of the front crotch past the hip, as a share of the seat.
+  leggingBackExtension:
+    title: Back crotch extension
+    description: Extra width of the back crotch past the hip, as a share of the seat.
+  leggingCasingDepth:
+    title: Elastic casing depth
+    description: Fold-over casing depth as a share of waist to upper leg.
   length:
     title: Garment length
     description: Where the knit body ends on the wearer.

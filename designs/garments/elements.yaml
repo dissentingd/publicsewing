@@ -55,9 +55,9 @@ elements:
   waist-seam:
     { name: Waist seam joining bodice and skirt, group: body, status: covered, lib: [yokePiece, jacketLayout.waistSeam, bodiceWaist, dressSkirt], seen: [shirtwaist-dress, prince-albert-jacket, riding-frock-coat, fitted-dress] }
   waist-raised:
-    { name: Raised (empire) waist seam, group: body, status: covered, lib: [dressWaist], seen: [fitted-dress.empire] }
+    { name: Raised (empire) waist seam, group: body, status: covered, lib: [dressWaist], seen: [fitted-dress], note: "Empire variant" }
   waist-dropped:
-    { name: Dropped waist seam, group: body, status: covered, lib: [yokeSide, dressWaist], seen: [fitted-dress.dropped] }
+    { name: Dropped waist seam, group: body, status: covered, lib: [yokeSide, dressWaist], seen: [fitted-dress], note: "Dropped variant" }
 
   # --- Sleeves ---
   sleeve-set-in:
@@ -279,7 +279,7 @@ elements:
   belt:
     { name: Belt or half belt, group: waist, status: covered, lib: [belt, polygon], seen: [norfolk-jacket, button-middy] }
   waist-elastic:
-    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg], seen: [pyjama-trousers, boxer-shorts] }
+    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg, knitLeg], seen: [pyjama-trousers, boxer-shorts, leggings] }
   waist-drawstring:
     { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg], note: "Elastic channel only", queue: "53" }
   waist-faced:
@@ -331,7 +331,7 @@ elements:
 
   # --- Knit and stretch (2026-11-09) ---
   leg-knit:
-    { name: Knit leg with negative ease (leggings), group: knit, status: gap, freesewing: [lily, lumina, lumira], queue: "M9" }
+    { name: Knit leg with negative ease (leggings), group: knit, status: covered, lib: [knitLeg], seen: [leggings], freesewing: [lily, lumina, lumira], queue: "M9" }
   underwear-knit:
     { name: Knit underwear (briefs, pouch, elastic edges), group: knit, status: gap, freesewing: [bruce, uma, umbra] }
   swimwear-knit:

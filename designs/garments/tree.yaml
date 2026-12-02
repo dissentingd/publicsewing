@@ -300,7 +300,7 @@ nodes:
   briefs: { name: Briefs, parent: underwear, traits: [underwear-knit], knit: true, freesewing: [uma, umbra] }
   corset: { name: Corset, parent: underwear, traits: [corsetry, closure-lacing], freesewing: [cathrin] }
   active: { name: Swim and activewear, parent: sleep }
-  leggings: { name: Leggings, parent: active, traits: [leg-knit, waist-elastic], knit: true, freesewing: [lily, lumina, lumira] }
+  leggings: { name: Leggings, parent: active, traits: [leg-knit, waist-elastic], knit: true, designs: [leggings], variants: [leggings.capri, leggings.roomier, leggings.close], freesewing: [lily, lumina, lumira] }
   swim-trunks: { name: Swim trunks, parent: active, traits: [leg-gathered, leg-shorts, waist-drawstring], freesewing: [shin] }
   bikini-top: { name: Bikini top, parent: active, traits: [swimwear-knit], knit: true, freesewing: [bee] }
   sports-top: { name: Sports top, parent: active, traits: [body-knit, swimwear-knit], knit: true, freesewing: [sabrina] }

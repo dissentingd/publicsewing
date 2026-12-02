@@ -2136,3 +2136,8 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > A simple hip-length soft jersey camisole with narrow shoulder straps, a deep round neckline, bound armholes and a plain hem. Pale blue knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
 >
 > Leave out: lace, bra cups, separate strap hardware, buttons, pockets, a person.
+
+### leggings: Four-way stretch leggings
+> Plain close-fitting full-length leggings in dark teal four-way stretch jersey, with a smooth folded elastic waist and tapered ankle hems. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: side seams, pockets, zippers, buttons, drawstrings, stripes, a person.
