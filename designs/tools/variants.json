@@ -17,6 +17,7 @@
   "pyjama-jacket": {"default": {}, "openNeck": {"neckStyle": "open"}, "open": {"neckStyle": "open", "lowerPockets": true, "pocketShape": "rounded", "buttons": 4}},
   "pyjama-trousers": {"default": {}, "variant": {"legLength": 0.85, "legFlare": 0, "hemDepth": 0.03}},
   "boxer-shorts": {"default": {}, "plain": {"boxerPocket": false, "boxerHemDip": 0}, "long": {"shortsInseam": 0.3, "legFlare": 0.04}, "apart": {"seatEase": 0.2, "shortsInseam": 0.35, "legFlare": 0.08, "casingDepth": 0.07, "hemDepth": 0.06, "boxerHemDip": 0.03, "boxerPocketWidth": 0.13, "boxerPocketHeight": 0.14, "boxerPocketDrop": 0.18}},
+  "slip": {"default": {}, "plain": {"biasStretch": 0, "hemFlare": 0}, "dress": {"slipLength": 0.62, "hemFlare": 0.12}, "apart": {"biasStretch": 0.3, "chestEase": 0.15, "waistEase": 0.18, "seatEase": 0.18, "slipLength": 0.7, "hemFlare": 0.15, "strapWidth": 0.025}},
   "bloomers": { "default": {}, "variant": { "bandBelowKnee": -0.1, "blouse": 0.2, "legFlare": 0 } },
   "mackinaw": { "default": {}, "raglanSleeves": {"sleeveStyle": "raglan"}, "militaryCollar": {"collarStyle": "military", "buttons": 4, "buttonTop": -4}, "shawl": { "collarStyle": "shawl" }, "raglan": { "sleeveStyle": "raglan", "collarStyle": "military" }, "military": { "collarStyle": "military", "pocketShape": "pointed", "hemCurve": 0.6 }, "plain": { "belt": false, "pocketFlaps": false, "breastPockets": false, "pocketShape": "square", "frontDrop": 0 } },
   "military-tunic": { "default": {}, "plain": { "breastPockets": false, "lowerPockets": false, "frontDrop": 0, "buttons": 7 } },

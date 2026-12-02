@@ -2083,3 +2083,18 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: a fly, buttons, drawstring, side pockets, cuffs, a person.
+
+### slip: Bias slip
+> A simple bias-cut woven slip in ivory silk, narrow shoulder straps, soft V front neckline and
+> shallow back neckline, fitted lightly at the waist and flared below the hip to a mid-thigh hem.
+> Front three-quarter view on an invisible form, plain background, clean technical editorial
+> illustration. Show the fluid bias drape and an even hem.
+>
+> Leave out: lace, cups, darts, waist seam, zipper, sleeves, pockets, a person.
+
+### slip.dress: Slip dress
+> The same bias-cut woven slip extended to a below-knee dress, with narrow shoulder straps,
+> a soft V neckline and a slightly fuller flared hem. Muted teal silk, front three-quarter view
+> on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: lace, cups, darts, waist seam, zipper, sleeves, pockets, a person.

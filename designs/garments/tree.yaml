@@ -264,7 +264,7 @@ nodes:
   drawers-t: { name: Drawers, parent: underwear, traits: [leg-in-one, closure-fly, waistband], designs: [drawers] }
   bloomers-t: { name: Bloomers, parent: underwear, traits: [leg-gathered, waist-elastic], designs: [bloomers] }
   boxer-shorts: { name: Boxer shorts, parent: underwear, traits: [leg-gathered, leg-shorts, waist-elastic, pocket-patch], designs: [boxer-shorts], variants: [boxer-shorts.plain, boxer-shorts.long], note: "Aldrich's example has front patch pockets and no fly" }
-  slip: { name: Slip, parent: underwear, traits: [body-bias, sleeveless], note: "Queue M5" }
+  slip: { name: Slip, parent: underwear, traits: [body-bias, sleeveless], designs: [slip], variants: [slip.plain] }
   camisole: { name: Camisole, parent: underwear, traits: [body-darted-bodice, sleeveless, neck-v], note: "Queue M8" }
   undershirt: { name: Undershirt, parent: underwear, traits: [body-knit, sleeveless, neck-scoop], knit: true, note: "Queue M7" }
   sari-petticoat: { name: Sari petticoat, parent: underwear, research: true }
@@ -289,7 +289,7 @@ nodes:
   princess-top: { name: Princess-seam fitted top, parent: blouses, traits: [body-princess, neck-round], freesewing: [tristan] }
   draped-top: { name: Draped (cowl) neck top, parent: blouses, traits: [body-darted-bodice, neck-cowl], freesewing: [diana] }
   zero-waste-top: { name: Zero-waste top, parent: blouses, traits: [body-flat, sleeve-kimono], freesewing: [tamiko] }
-  slip-dress: { name: Slip dress, parent: dresses, traits: [body-darted-bodice, sleeveless, gathers], freesewing: [sophie] }
+  slip-dress: { name: Slip dress, parent: dresses, traits: [body-bias, sleeveless], designs: [slip], variants: [slip.dress], freesewing: [sophie] }
   wrap-trousers: { name: Wrap trousers, parent: trousers, traits: [leg-tailored, closure-wrap], freesewing: [waralee] }
   climbing-trousers: { name: Climbing and hiking trousers, parent: trousers, traits: [leg-tailored, crotch-gusset, closure-fly], freesewing: [crux] }
   a-line-shorts: { name: A-line shorts, parent: shorts-family, traits: [leg-tailored, leg-shorts], freesewing: [ashley] }
