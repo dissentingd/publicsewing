@@ -434,3 +434,5 @@ These scans do not yet supply a verified adult romper, denim draft, neckwear pat
 
 ### Knit tee dress (2026-12-02)
 Aldrich's child tee-dress method and Cole's knit-stretch categories informed designs/t-shirt-dress; source scans remain private and the ease presets are ours.
+
+The M7 undershirt uses Aldrich's vest silhouette, adapted to the Bibi knit block; Cole's fabric categories inform optional fit presets. Held scans remain private.

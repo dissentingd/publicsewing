@@ -2126,3 +2126,8 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > A simple knee-length jersey T-shirt dress, softly flared from the hip, with a round bound neckline and short set-in sleeves. Solid blue cotton knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
 >
 > Leave out: waist seam, darts, buttons, pockets, collar, ruffles, a person.
+
+### undershirt: Knit undershirt
+> A simple sleeveless hip-length jersey undershirt with a deep rounded front neckline and clean bound armholes, no flare. Soft ivory cotton knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
+>
+> Leave out: sleeves, lace, bra cups, buttons, pockets, collar, a person.

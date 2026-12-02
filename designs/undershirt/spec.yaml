@@ -1,0 +1,66 @@
+# Sleeveless knit underwear top; Aldrich's vest block supplies the silhouette.
+about:
+  id: undershirt
+  name: Undershirt
+  category: sleepwear
+  description: A hip-length sleeveless knit vest with a scoop neck and bound armholes
+  difficulty: 2
+  tags: [underwear, knits]
+  techniques: [knit, neckband, armhole-binding, hem]
+  version: 0.1.0
+  source: Aldrich, Metric Pattern Cutting for Children's Wear and Babywear (2009); Cole, Patternmaking with Stretch Knit Fabrics (2016)
+  taken: sleeveless underwear silhouette and scoop neck; knit fabric stretch categories
+  preview: usdaGirlC8
+
+block: bibi
+
+options:
+  length: { dflt: hips, list: [waist, hips, seat], menu: style.length }
+  sleeves: { bool: false, menu: false }
+  flare: { pct: 0, min: 0, max: 30, menu: style.length }
+  chestEase: { pct: 0, min: -5, max: 20, menu: fit }
+  seatEase: { pct: 3, min: -5, max: 25, menu: fit }
+  necklineWidth: { pct: 25, min: 15, max: 40, menu: style }
+  necklineDepth: { pct: 45, min: 25, max: 55, menu: style }
+
+pieces:
+  back:
+    from: bibi.back
+    hide: tree
+    options: [length, sleeves, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    ops:
+      - brand: { nr: 2, title: back }
+  front:
+    from: bibi.front
+    hide: tree
+    options: [length, sleeves, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    ops:
+      - brand: { nr: 1, title: front }
+  sleeve:
+    from: bibi.sleeve
+    hide: tree
+    if: false
+  neckBinding:
+    from: bibi.neckBinding
+    hide: tree
+    ops:
+      - brand: { nr: 3, title: neckBinding }
+  armholeBinding:
+    from: bibi.armholeBinding
+    hide: tree
+    ops:
+      - brand: { nr: 4, title: armholeBinding }
+
+variants:
+  high-neck:
+    name: High-neck vest
+    description: A higher, narrower scoop for more coverage.
+    options: { necklineWidth: 0.18, necklineDepth: 0.3 }
+  minimal-stretch:
+    name: Minimal-stretch knit
+    description: Extra room for a less elastic knit; check recovery and fit.
+    options: { chestEase: 0.08, seatEase: 0.1 }
+  very-stretch:
+    name: Very stretchy knit
+    description: A closer fit for high crosswise stretch and good recovery.
+    options: { chestEase: -0.03, seatEase: 0 }

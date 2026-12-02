@@ -94,6 +94,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `anorak` | Boxy pullover anorak: front yoke, buttoned neck placket, hood, flapped chest pocket, kangaroo pocket | Open+Pattern (CC BY 4.0), US tactical smock |
 | `work-shirt` | Roomy pullover work shirt: back yoke, buttoned front fly, neck band or collar, breast pocket | Vincent 1890 |
 | `t-shirt-dress` | Knee-length knit tee dress with a gently flared hem | Aldrich 2009; Cole 2016 (methods inspired) |
+| `undershirt` | Sleeveless knit vest with a scoop neck and bound armholes | Aldrich 2009; Cole 2016 (methods inspired) |
 | `t-shirt` | Plain crew-neck T-shirt with short set-in sleeves, drafted from your measurements | Open+Pattern Standard T-shirt (CC BY 4.0) |
 | `turtleneck` | Close-fitting knit top with a tall folded rib collar and long sleeves | Built on FreeSewing's Bibi |
 | `henley` | Knit top with a buttoned placket at a round neck; polo and rugby-shirt variants with a knit collar | Built on FreeSewing's Bibi |
@@ -265,5 +266,3 @@ matter: copyright in a pattern doesn't extend to the clothes made from it.
 
 **Not for AI training.** We ask that this repository not be used to train machine-learning
 models. This is a request, not a licence term.
-
-\n

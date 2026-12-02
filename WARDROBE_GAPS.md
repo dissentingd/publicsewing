@@ -438,3 +438,5 @@ drawings, so the work is mechanical, and they unlock children's sizes across the
 - **Upstream.** Their code is upstream's; ours is ours. Track their releases (4.x).
 
 The T-shirt dress is now drafted on Bibi with straight, sleeveless and fabric-stretch fit variants (draft, not sewn).
+
+The undershirt is drafted as a sleeveless knit vest with a scoop neck (draft, not sewn).

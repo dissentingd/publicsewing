@@ -52,6 +52,7 @@
   "cardigan": {"default": {}, "plain": {"useCuffRibbing": false, "useWaistRibbing": false}, "apart": {"vNeckDepth": 0.85, "frontBandWidth": 0.1, "collarStretch": 0.2, "buttons": 8, "chestEase": 0.25, "length": "hips", "sleeves": false}, "close": {"vNeckDepth": 0.3, "frontBandWidth": 0.04, "buttons": 3, "chestEase": 0}},
   "henley": {"default": {}, "plain": {"buttons": 2, "sleeveLength": 0.2}, "polo": {"neckFinish": "collar", "sleeveLength": 0.2, "buttons": 2, "placketDepth": 0.25}, "rugby": {"neckFinish": "collar", "collarHeight": 0.22, "placketDepth": 0.4, "placketWidth": 0.1, "useCuffRibbing": true}, "apart": {"placketDepth": 0.55, "placketWidth": 0.12, "buttons": 6, "bandHeight": 0.08, "collarStretch": 0.2, "length": "hips", "sleeves": false}},
   "t-shirt-dress": {"default": {}, "plain": {"flare": 0}, "apart": {"sleeves": false, "length": "floor", "flare": 0.35, "chestEase": 0.08}},
+  "undershirt": {"default": {}, "plain": {"necklineWidth": 0.18, "necklineDepth": 0.3}, "apart": {"length": "seat", "necklineWidth": 0.4, "necklineDepth": 0.55, "chestEase": -0.03}},
   "turtleneck": {"default": {}, "plain": {"useCuffRibbing": true, "useWaistRibbing": true}, "mockNeck": {"collarHeight": 0.12, "sleeveLength": 0.2}, "apart": {"collarHeight": 0.45, "collarStretch": 0.25, "necklineDepth": 0.5, "necklineWidth": 0.4, "length": "hips", "sleeves": false}},
   "dinner-jacket": {"default": {}, "plain": {"cutawayWidth": 0, "lapelStyle": "notch", "hemCurve": 0, "pocketFlaps": true}, "open": {"cutawayTop": 0.4, "cutawayWidth": 0.14, "breakAt": 0.6, "breastPockets": true, "vent": true}},
   "suit-jacket": {"default": {}, "plain": {"vent": false, "pocketFlaps": false, "hemCurve": 0, "buttons": 1, "lining": false, "sleeveVent": false}},
@@ -127,6 +128,3 @@
   "yoke-skirt": {"default": {}, "plain": {"goreEdgeFlare": 0, "hipYokeDepth": 0.5}, "apart": {"hipYokeDepth": 0.9, "goreEdgeFlare": 0.2, "flareFrom": 0.25, "zipLength": 1.2, "length": 0.5}},
   "gored-skirt": {"default": {}, "fifteenGores": {"gores": 15}, "nine": {"gores": 9}, "seven": {"gores": 7, "goreFlare": 0.3}, "fifteen": {"gores": 15, "frontWaistDrop": 0, "zipLength": 0.6}}
 }
-
-
-\n

@@ -266,7 +266,7 @@ nodes:
   boxer-shorts: { name: Boxer shorts, parent: underwear, traits: [leg-gathered, leg-shorts, waist-elastic, pocket-patch], designs: [boxer-shorts], variants: [boxer-shorts.plain, boxer-shorts.long], note: "Aldrich's example has front patch pockets and no fly" }
   slip: { name: Slip, parent: underwear, traits: [body-bias, sleeveless], designs: [slip], variants: [slip.plain] }
   camisole: { name: Camisole, parent: underwear, traits: [body-darted-bodice, sleeveless, neck-v], note: "Queue M8" }
-  undershirt: { name: Undershirt, parent: underwear, traits: [body-knit, sleeveless, neck-scoop], knit: true, note: "Queue M7" }
+  undershirt: { name: Undershirt, parent: underwear, traits: [body-knit, sleeveless, neck-scoop], knit: true, designs: [undershirt], variants: [undershirt.high-neck], note: "Queue M7" }
   sari-petticoat: { name: Sari petticoat, parent: underwear, research: true }
   chemise: { name: Chemise / shift, parent: underwear, research: true, note: "Lead: Aldrich 2015 lingerie block, queue M8" }
   petticoat: { name: Petticoat, parent: underwear, research: true, note: "Lead: Aldrich 2015 lingerie block, queue M8" }
@@ -311,5 +311,3 @@ nodes:
   baby-bib: { name: Baby bib, parent: accessory, traits: [flat-polygon], freesewing: [bob] }
   bags: { name: Bags, parent: accessory, freesewing: [hortensia] }
   historical: { name: Historical dress (FreeSewing's; not our scope), parent: accessory, freesewing: [jane, lucy, lunetius, tiberius, walburga, sunny] }
-
-\n
