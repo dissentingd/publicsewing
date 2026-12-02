@@ -17,7 +17,7 @@ export const designGroups = [
     section('dress-jackets', 'Shaped & dress jackets', `double-dart-jacket eton-jacket fitted-jacket frock-coat norfolk-jacket prince-albert-jacket tailcoat`),
   ] },
   { id: 'upper-layers', label: 'Upper layers', image: 'dress-shirt', sections: [
-    section('shirts-overshirts', 'Shirts & overshirts', `button-middy dress-shirt service-shirt simon simone openpattern-swiss-m59-field-shirt openpattern-m83-swiss-overshirt`),
+    section('shirts-overshirts', 'Shirts & overshirts', `button-middy dress-shirt formal-shirt service-shirt simon simone openpattern-swiss-m59-field-shirt openpattern-m83-swiss-overshirt`),
     section('blouses-smocks', 'Pullovers, blouses & smocks', `openpattern-british-army-cs95-ubacs-shirt openpattern-british-95-combat-shirt-pattern childrens-smock middy-blouse work-shirt`),
     section('tshirts-tanks', 'T-shirts & tanks', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
     section('simple-tops', 'Other simple tops', `bibi choli diana shell-top tamiko tristan`),

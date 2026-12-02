@@ -1386,6 +1386,8 @@ parts:
   neckBand: Neck band
   sleeveBand: Sleeve band
   cuff: Cuff
+  doubleCuff: French cuff
+  tuckedBib: Tucked shirt bib
   legBand: Knee band
   band: Band
   breastPocket: Breast pocket

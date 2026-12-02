@@ -90,6 +90,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `work-pants` | Full straight work trousers for cotton and khaki, deep rise, no darts | Simons 1916 |
 | `service-shirt` | Button-through camp-collar shirt: back yoke, two flapped breast pockets, shoulder straps | Vincent 1890, Simons 1918 |
 | `dress-shirt` | Classic button-through shirt: back yoke, collar on a stand, buttoned cuffs, breast pocket | Vincent 1890 |
+| `formal-shirt` | Button-through formal shirt with a pintucked bib and link-fastened French cuffs | Joseph-Armstrong 2010; Aldrich 2015 (methods inspired) |
 | `anorak` | Boxy pullover anorak: front yoke, buttoned neck placket, hood, flapped chest pocket, kangaroo pocket | Open+Pattern (CC BY 4.0), US tactical smock |
 | `work-shirt` | Roomy pullover work shirt: back yoke, buttoned front fly, neck band or collar, breast pocket | Vincent 1890 |
 | `t-shirt` | Plain crew-neck T-shirt with short set-in sleeves, drafted from your measurements | Open+Pattern Standard T-shirt (CC BY 4.0) |

@@ -165,6 +165,7 @@ new tradition flags without source review.
 | Cycling breeches (gathered knee band) | 3 | Cornelius | **Drafted 2026-11-05** (`designs/cycling-breeches`, not sewn) | d'Alessio 1906 Fig. 30 |
 | Service / camp-collar shirt | 3, 5 | Simon | Variant; **drafted 2026-10-28** (`designs/service-shirt`: Vincent's coat shirt on the pyjama jacket, back yoke, convertible collar, flapped breast pockets, shoulder straps; not sewn) | Vincent 1890 coat shirt, Simons 1918 collar |
 | Classic dress shirt (collar on a stand, cuffs) | 3, 5 | Simon | Variant; **drafted 2026-11-01** (`designs/dress-shirt`: Vincent's yoked shirt on the service shirt, collar on a stand, buttoned cuffs over a bound opening; not sewn) | Vincent 1890 `vincentmakingshirts18xx` |
+| Formal (tuxedo) shirt | 3, 5 | Simon is a plain shirt | **Drafted 2026-12-02** (`designs/formal-shirt`: applied pintuck bib panels and one-piece French cuffs; not sewn) | Joseph-Armstrong 2010 and Aldrich 2015, methods only |
 | Slacks | 5 | Charlie | Have | — |
 | **Nightshirt** | 4 | — | **Drafted 2026-10-23** (`designs/nightshirt`, not sewn) | Walker 1909 `krl00366374` |
 | **Pyjamas** | 4 | — (Paco is summer pants) | **Drafted 2026-10-28** (`designs/pyjama-jacket` on the barber's coat, `designs/pyjama-trousers` on the knickerbockers; not sewn) | Vincent, *Shirts, Undergarments* 1890 `vincentmakingshirts18xx` |
@@ -323,6 +324,7 @@ cuff (pp. 24–42). It has no jacket, shift dress or skirt, so it covers only th
 - **Built 2026-11-12:** a shell top and a wrap dress (`designs/shell-top`, `designs/wrap-dress`), our own Bella-based designs. The shell continues its darts below the waist; the dress crosses at the front and ties. Drafted, not sewn.
 - **Built 2026-12-02:** woven boxer shorts (`designs/boxer-shorts`) on Titan's pull-on pyjama trouser construction, informed by Aldrich's 2006 menswear method. Elastic casing, shallow curved hems and front patch pockets; no fly. Drafted, not sewn.
 - **Built 2026-12-02:** a bias-cut slip and longer slip-dress variant (`designs/slip`) using a measured fabric stretch option to adjust the drafted widths. Front and back have matching side seams and a hanging hem correction is required. Inspired by Joseph-Armstrong's bias fitting method; drafted, not sewn.
+- **Built 2026-12-02:** a formal shirt (`designs/formal-shirt`) on the dress-shirt body, with two applied four-pintuck bib panels and one-piece French cuffs with paired link holes. Inspired by Joseph-Armstrong and Aldrich's methods; drafted, not sewn.
 - **Built 2026-12-01:** a short darted Bella blouse (`designs/choli`) inspired by CBSE's saree-blouse fitting methods, with short sleeves and a centre-back opening. Its continuous front differs from CBSE's separate cup and band. Drafted, not sewn.
 - **Built 2026-12-01:** a brimmed fabric hat (`designs/brimmed-hat`) from Ben-Yûsuf's 1909 measured frame method, with an oval opening, adjustable brim and crown, and a soft bucket variant. Drafted, not sewn.
 - **Built 2026-11-12:** a princess dress (`designs/princess-dress`), our own Noble-based design with four continuous panels, a flared skirt and a centre-back zip. Drafted, not sewn.

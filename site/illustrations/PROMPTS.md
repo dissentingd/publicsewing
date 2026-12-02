@@ -2092,6 +2092,29 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 >
 > Leave out: lace, cups, darts, waist seam, zipper, sleeves, pockets, a person.
 
+### formal-shirt: Formal shirt
+> Crisp white cotton formal shirt with a collar on a stand, full button front, a separate
+> rectangular tucked bib on each side of the opening with four fine vertical pintucks,
+> long sleeves and double French cuffs held by cufflinks. Front three-quarter view on an
+> invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: breast pockets, sleeve buttons, studs, ruffles, wing collar, a person.
+
+### formal-shirt.plain: Plain formal shirt
+> The same crisp white button-through formal shirt with a collar on a stand and French
+> cuffs with cufflinks, but a smooth front without the tucked bib. Front three-quarter
+> view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: breast pockets, sleeve buttons, studs, tucks, ruffles, wing collar, a person.
+
+### formal-shirt.wide-tucks: Wider pintucks
+> The same formal shirt in crisp white cotton, with the applied bib's four vertical tucks
+> on each side visibly deeper and farther apart than the standard version. Keep the
+> button front, collar on a stand and double French cuffs with links. Front three-quarter
+> view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: breast pockets, sleeve buttons, studs, ruffles, wing collar, a person.
+
 ### slip.dress: Slip dress
 > The same bias-cut woven slip extended to a below-knee dress, with narrow shoulder straps,
 > a soft V neckline and a slightly fuller flared hem. Muted teal silk, front three-quarter view

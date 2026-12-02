@@ -91,7 +91,7 @@ elements:
   cuff-turnback:
     { name: Turned-back or gauntlet cuff, group: cuff, status: partial, lib: [polygon], seen: [smoking-jacket], note: "A flat piece; no shaped cuff" }
   cuff-french:
-    { name: French (double) cuff, group: cuff, status: gap, note: "The barrel cuff doubled, with link holes", queue: "M6" }
+    { name: French (double) cuff, group: cuff, status: covered, lib: [polygon], seen: [formal-shirt], note: "One-piece cuff opens to four finished depths, folds twice and marks paired link holes" }
   cuff-rib:
     { name: Knit rib cuff, group: cuff, status: covered, lib: [rib], seen: [turtleneck], note: "The rib piece type (lib/rib.mjs), or Bibi's own cuffs (useCuffRibbing)", freesewing: [sven, hugo, huey, jett] }
   cuff-tab:
@@ -229,7 +229,7 @@ elements:
   pleats-box-body:
     { name: Box pleats down a body (Norfolk), group: shaping, status: covered, lib: [backPanel, frontPanel], seen: [norfolk-jacket] }
   tucks:
-    { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: gap, note: "Trucker jacket, tucked blouse", queue: "M6" }
+    { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: covered, lib: [polygon], seen: [formal-shirt], note: "Applied shirt-front bib includes four tuck allowances and fold/stitch guides per side" }
   shirring:
     { name: Shirring or smocking, group: shaping, status: gap }
 
