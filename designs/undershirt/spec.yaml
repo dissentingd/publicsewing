@@ -17,23 +17,24 @@ block: bibi
 options:
   length: { dflt: hips, list: [waist, hips, seat], menu: style.length }
   sleeves: { bool: false, menu: false }
+  strapWidth: { pct: 40, min: 15, max: 100, menu: style }
   flare: { pct: 0, min: 0, max: 30, menu: style.length }
   chestEase: { pct: 0, min: -5, max: 20, menu: fit }
   seatEase: { pct: 3, min: -5, max: 25, menu: fit }
-  necklineWidth: { pct: 25, min: 15, max: 40, menu: style }
-  necklineDepth: { pct: 45, min: 25, max: 55, menu: style }
+  necklineWidth: { pct: 25, min: 15, max: 75, menu: style }
+  necklineDepth: { pct: 45, min: 25, max: 110, menu: style }
 
 pieces:
   back:
     from: bibi.back
     hide: tree
-    options: [length, sleeves, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    options: [length, sleeves, strapWidth, flare, chestEase, seatEase, necklineWidth, necklineDepth]
     ops:
       - brand: { nr: 2, title: back }
   front:
     from: bibi.front
     hide: tree
-    options: [length, sleeves, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    options: [length, sleeves, strapWidth, flare, chestEase, seatEase, necklineWidth, necklineDepth]
     ops:
       - brand: { nr: 1, title: front }
   sleeve:
@@ -52,6 +53,10 @@ pieces:
       - brand: { nr: 4, title: armholeBinding }
 
 variants:
+  camisole:
+    name: Round-neck camisole
+    description: A low round neckline and narrow shoulder straps on the sleeveless knit top.
+    options: { necklineWidth: 0.75, necklineDepth: 0.7, strapWidth: 0.15 }
   high-neck:
     name: High-neck vest
     description: A higher, narrower scoop for more coverage.

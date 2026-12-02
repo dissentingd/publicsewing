@@ -2131,3 +2131,8 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > A simple sleeveless hip-length jersey undershirt with a deep rounded front neckline and clean bound armholes, no flare. Soft ivory cotton knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
 >
 > Leave out: sleeves, lace, bra cups, buttons, pockets, collar, a person.
+
+### undershirt.camisole: Round-neck camisole
+> A simple hip-length soft jersey camisole with narrow shoulder straps, a deep round neckline, bound armholes and a plain hem. Pale blue knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
+>
+> Leave out: lace, bra cups, separate strap hardware, buttons, pockets, a person.

@@ -440,3 +440,5 @@ drawings, so the work is mechanical, and they unlock children's sizes across the
 The T-shirt dress is now drafted on Bibi with straight, sleeveless and fabric-stretch fit variants (draft, not sewn).
 
 The undershirt is drafted as a sleeveless knit vest with a scoop neck (draft, not sewn).
+
+The round-neck knit camisole is available as the undershirt.camisole variant (draft, not sewn). Chemise and petticoat still need separate pattern work.

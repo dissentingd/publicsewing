@@ -23,6 +23,11 @@ Aldrich's vest/underwear block has a sleeveless body, open armhole, front scoop 
 
 ## Variants
 
+`camisole` lowers and widens the round neck and narrows the shoulder straps, following Cole's
+round-neck cami method on a sleeveless knit top foundation. It uses the same body, bindings and
+sewing order as the undershirt. Cole's knit source is the direct construction lead for this variant;
+Aldrich's lingerie camisole plate instead has a separate shaped upper section and long flared skirt.
+
 `high-neck` raises and narrows the scoop. `minimal-stretch` adds room; `very-stretch` cuts closer. The numerical ease values are ours. Measure the knit's crosswise stretch and recovery and fit a muslin before choosing a closer preset.
 
 ## Changes and limitations

@@ -4,6 +4,7 @@ import { testKnit } from './knit-checks.mjs'
 
 testKnit('undershirt', Undershirt, 'undershirt', {
   default: {},
+  camisole: { necklineWidth: 0.75, necklineDepth: 0.7, strapWidth: 0.15 },
   plain: { necklineWidth: 0.18, necklineDepth: 0.3 },
   minimalStretch: { chestEase: 0.08, seatEase: 0.1 },
   apart: { length: 'seat', necklineWidth: 0.4, necklineDepth: 0.55, chestEase: -0.03 },

@@ -436,3 +436,5 @@ These scans do not yet supply a verified adult romper, denim draft, neckwear pat
 Aldrich's child tee-dress method and Cole's knit-stretch categories informed designs/t-shirt-dress; source scans remain private and the ease presets are ours.
 
 The M7 undershirt uses Aldrich's vest silhouette, adapted to the Bibi knit block; Cole's fabric categories inform optional fit presets. Held scans remain private.
+
+For M8, Cole's round-neck camisole uses a sleeveless knit top foundation. It is drafted as an undershirt variant. Aldrich's lingerie block and high-waist flared example were reviewed for chemise/petticoat leads, which remain research.

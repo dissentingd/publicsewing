@@ -265,11 +265,11 @@ nodes:
   bloomers-t: { name: Bloomers, parent: underwear, traits: [leg-gathered, waist-elastic], designs: [bloomers] }
   boxer-shorts: { name: Boxer shorts, parent: underwear, traits: [leg-gathered, leg-shorts, waist-elastic, pocket-patch], designs: [boxer-shorts], variants: [boxer-shorts.plain, boxer-shorts.long], note: "Aldrich's example has front patch pockets and no fly" }
   slip: { name: Slip, parent: underwear, traits: [body-bias, sleeveless], designs: [slip], variants: [slip.plain] }
-  camisole: { name: Camisole, parent: underwear, traits: [body-darted-bodice, sleeveless, neck-v], note: "Queue M8" }
+  camisole: { name: Camisole, parent: underwear, traits: [body-knit, sleeveless, neck-round], knit: true, variants: [undershirt.camisole], note: "Queue M8; Cole's round-neck knit cami" }
   undershirt: { name: Undershirt, parent: underwear, traits: [body-knit, sleeveless, neck-scoop], knit: true, designs: [undershirt], variants: [undershirt.high-neck], note: "Queue M7" }
   sari-petticoat: { name: Sari petticoat, parent: underwear, research: true }
-  chemise: { name: Chemise / shift, parent: underwear, research: true, note: "Lead: Aldrich 2015 lingerie block, queue M8" }
-  petticoat: { name: Petticoat, parent: underwear, research: true, note: "Lead: Aldrich 2015 lingerie block, queue M8" }
+  chemise: { name: Chemise / shift, parent: underwear, research: true, note: "Aldrich 2015 lingerie block reviewed; no separate chemise draft verified" }
+  petticoat: { name: Petticoat, parent: underwear, research: true, note: "Aldrich 2015 flared lingerie skirt reviewed; separate waist and closure draft still needed" }
   bra: { name: Bra / brassiere, parent: underwear, research: true, note: "The held books draft bra tops, not an underwired bra (queue M8)" }
 
   # ======================= Neckwear and accessories =======================
