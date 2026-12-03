@@ -107,6 +107,7 @@ without declaring them, so they are listed in our package.json.
 | `cowl-top/` | Darted Bella shell with a separate bias-cut inset cowl. [BRIEF.md](cowl-top/BRIEF.md) | draft (not sewn) | not draped |
 | `duffle-coat/` | Hooded straight coat with patch pockets and cut tabs and loops for three toggles. [BRIEF.md](duffle-coat/BRIEF.md) | draft (not sewn) | not draped |
 | `strapless-dress/` | Lined strapless princess dress with boning guides and a back zip. [BRIEF.md](strapless-dress/BRIEF.md) | draft (not sewn) | not draped |
+| `halter-dress/` | Darted halter dress with a low back, two neck ties and a raised skirt join. [BRIEF.md](halter-dress/BRIEF.md) | draft (not sewn) | not draped |
 | `slip/` | Bias-cut sleeveless slip with narrow straps, measured fabric stretch adjustment and a longer dress variant. Inspired by Joseph-Armstrong's bias-fitting method (2010). [BRIEF.md](slip/BRIEF.md) | draft (not sewn) | not draped |
 | `drawers/` | Vincent's drawers: the overall pants' leg cut in one, no side seam, to just below the knee, buttoned at a fly and waistband, Vincent 1890 p. 24. [BRIEF.md](drawers/BRIEF.md) | draft (not sewn) | not draped |
 | `service-shirt/` | Button-through camp-collar shirt: the pyjama jacket opened all down the front with a back yoke, Simons' convertible collar, two flapped breast pockets and shoulder straps; Vincent 1890 coat shirt. [BRIEF.md](service-shirt/BRIEF.md) | draft (not sewn) | not draped |

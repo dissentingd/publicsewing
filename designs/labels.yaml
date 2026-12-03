@@ -6,6 +6,12 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  halterStrapWidth:
+    title: Halter strap width
+    description: Width of each front neck attachment and tie as a share of neck circumference.
+  halterTieLength:
+    title: Halter tie length
+    description: Length of each neck tie as a share of neck circumference.
   bustTopRise:
     title: Bust top rise
     description: Height of the front strapless edge above the bust point, as a share of chest.

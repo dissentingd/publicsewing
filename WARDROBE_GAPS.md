@@ -452,3 +452,5 @@ A cowl-neck top now uses a separate bias-cut inset on the Bella shell (`designs/
 A hooded duffle coat with patch pockets and three cut toggle-tab pairs is drafted for child and adult sets (`designs/duffle-coat`, draft, not sewn).
 
 A strapless princess dress with lined panels and boning guides is drafted (`designs/strapless-dress`, draft, not sewn). Its upper-edge contour and support still need a cloth fitting.
+
+A halter dress with a darted front, low back, neck ties and raised skirt join is drafted (`designs/halter-dress`, draft, not sewn). It adapts a knit source to woven Bella geometry and needs a cloth fitting.

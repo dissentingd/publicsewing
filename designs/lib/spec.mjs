@@ -68,7 +68,7 @@ import { brandPart, draftPlacketBox, draftOpenFront } from './knit.mjs'
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
-import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, dressSkirtPart } from './bodice.mjs'
+import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, draftHalterBodice, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
@@ -116,6 +116,7 @@ export const operations = {
   wrapFront: { run: draftWrapFront },
   princessDress: { run: draftPrincessDress, literal: ['panel'] },
   straplessPanel: { run: draftStraplessPanel, literal: ['panel'] },
+  halterBodice: { run: draftHalterBodice, literal: ['which'] },
   // Cut the back or front along its raglan line (after coatBack / coatFront)
   raglan: { run: (sh, { which, ...rest }) => applyRaglan(sh, which, rest), literal: ['which'] },
   // A shawl collar cut in one with the front (after coatFront with a neckY)

@@ -180,6 +180,7 @@ credit on the Sources page). A book counts as a source in use once a design is b
 | M14 | `cowl-top` | Cowl-neck top | Joseph-Armstrong 2010, bias cowl principles only | Bella shell top | I | A separate bias-cut trapezoidal inset sewn to the measured neckline; original Bella darts remain. Draped fitting is outstanding. | done (2026-12-03) |
 | M15 | `duffle-coat` | Duffle coat, children's and adults' | Aldrich 2009 children's wear, methods only | Brian boxy coat | D | Faced hooded coat with patch pockets and separately cut toggle tabs and loops; one-piece sleeve rather than the source's split sleeve. Unsewn. | done (2026-12-03) |
 | M16 | `strapless-dress` | Strapless princess dress | Joseph-Armstrong 2010, methods only | Noble princess dress | I | Four continuous trimmed panels with lining and boning guides; upper edges require cloth fitting. Unsewn. | done (2026-12-03) |
+| M17 | `halter-dress` | Halter dress | Cole 2016, methods only | Bella fitted dress | I | Darted woven halter bodice, low back, two neck ties and raised skirt join; source uses knit and a single strap. Unsewn. | done (2026-12-03) |
 | M12 | `womens-trousers` (`wide-leg` variant) | Wide-leg trousers | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015) | `womens-trousers` | A | Options only: `kneeEase` 146%, `hemWidth` 133%, `lengthBonus` 0 | draft |
 
 ## Source follow-ups

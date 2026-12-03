@@ -115,7 +115,7 @@ elements:
   neck-sweetheart:
     { name: Sweetheart neck, group: neckline, status: gap }
   neck-halter:
-    { name: Halter neck, group: neckline, status: gap, queue: "M17" }
+    { name: Halter neck, group: neckline, status: covered, seen: [halter-dress], queue: "M17" }
   neck-off-shoulder:
     { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: gap }
   neck-surplice:

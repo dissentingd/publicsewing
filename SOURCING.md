@@ -452,3 +452,5 @@ Joseph-Armstrong's cowl chapter informed designs/cowl-top (2026-12-03). Its bias
 Aldrich's children's overgarment chapter informed designs/duffle-coat (2026-12-03). The measured hooded coat uses front facings, patch pockets and cut toggle tabs and loops; the source scan remains private.
 
 Joseph-Armstrong's strapless foundation chapter informed designs/strapless-dress (2026-12-03). Noble princess panels are trimmed to an upper edge, lined, and marked for internal boning. The source scan remains private.
+
+Cole's halter dress chapter informed designs/halter-dress (2026-12-03). The woven Bella adaptation has a narrow front halter, low back, two neck ties and raised skirt join; the scan remains private.

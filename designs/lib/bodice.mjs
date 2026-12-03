@@ -239,6 +239,49 @@ export function draftStraplessPanel(sh, { panel, bustTopRise = 0, backTopDrop = 
   store.set(`strapless.${panel}`, { top: left.dist(right), y })
 }
 
+/** A halter front with a narrow shoulder attachment; the back ends below the underarm. */
+export function draftHalterBodice(sh, { which, strapWidth = 30, backTopDrop = 0 }) {
+  const { points: p, paths, Path, Point, sa, store } = sh
+  let cut
+  if (which === 'front') {
+    const tip = p.neckPoint.shiftTowards(p.shoulder, strapWidth)
+    const toUnderarm = paths.seam.split(p.armhole)[0]
+    const underarm = toUnderarm.shiftAlong(toUnderarm.length() - backTopDrop)
+    const lower = paths.seam.split(underarm)[0]
+    const neck = paths.seam.split(tip)[1]
+    if (!lower || !neck) throw new Error('halter front misses the shoulder or underarm')
+    cut = new Path().move(lower.start()).join(lower)
+      .curve(underarm.shift(-strapWidth * 2, -10), tip.shift(strapWidth, 70), tip)
+      .join(neck).close()
+    p.halterTip = tip
+    p.halterUnderarm = underarm
+  } else {
+    const y = p.armhole.y + backTopDrop
+    const hits = paths.seam.intersectsY(y).sort((a, b) => a.x - b.x)
+    if (hits.length < 2) throw new Error('halter back upper edge misses bodice')
+    const [first, second] = paths.seam.split(hits[0])[0].length() < paths.seam.split(hits[hits.length - 1])[0].length()
+      ? [hits[0], hits[hits.length - 1]] : [hits[hits.length - 1], hits[0]]
+    cut = new Path().move(second).join(paths.seam.split(second)[1])
+      .join(paths.seam.split(first)[0]).line(second).close()
+    // The back waist dart must finish below the new upper edge.
+    if (p.dartTip.y < y + 25) {
+      const oldTip = p.dartTip
+      const newTip = new Point(oldTip.x, y + 25)
+      for (const op of cut.ops) if (op.to?.sitsRoughlyOn(oldTip)) op.to = newTip
+      p.dartTip = newTip
+    }
+    p.halterBackTop = second
+    p.halterBackSide = hits[hits.length - 1]
+  }
+  paths.seam = cut.attr('class', 'fabric')
+  paths.saBase = cut.clone().hide()
+  if (sa) paths.sa = cut.offset(sa).attr('class', 'fabric sa')
+  else delete paths.sa
+  p.title = new Point((cut.bbox().topLeft.x + cut.bbox().bottomRight.x) / 2,
+    (cut.bbox().topLeft.y + cut.bbox().bottomRight.y) / 2)
+  store.set(`halter.${which}`, { upperY: cut.bbox().topLeft.y })
+}
+
 /** Extend Bella's darted waist to a hip hem in the same piece. The waist dart continues below
  * the waist and closes at the hip; there is no seam across the waist.
  * With `seat` (mm, the whole hip round with its ease) the side seam is shaped as a long tunic's:
