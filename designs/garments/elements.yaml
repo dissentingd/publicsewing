@@ -173,7 +173,7 @@ elements:
   closure-side-opening:
     { name: Side or leg opening (buttoned, or a side zip), group: closure, status: covered, lib: [trouserLeg.openingBelow, trouserLeg.sideZip], seen: [breeches, womens-trousers] }
   closure-frogs:
-    { name: Frogs or toggles, group: closure, status: partial, lib: [buttons], seen: [smoking-jacket], note: "Marked as buttons", queue: "M15" }
+    { name: Frogs or toggles, group: closure, status: covered, lib: [polygon, buttons], seen: [smoking-jacket, duffle-coat], note: "Duffle coat cuts fabric tabs and loops and marks three toggle placements; hardware attached when sewn", queue: "M15" }
   closure-lacing:
     { name: Lacing, group: closure, status: gap, freesewing: [cathrin] }
   closure-snaps:

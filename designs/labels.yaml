@@ -6,6 +6,9 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  toggleInset:
+    title: Toggle inset
+    description: Distance from the front edge to the marked toggle placements as a share of chest.
   cowlHeight:
     title: Cowl depth
     description: Height of the bias-cut inset cowl as a share of neck circumference.

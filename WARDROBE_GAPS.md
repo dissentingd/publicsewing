@@ -448,3 +448,5 @@ Leggings now have a one-piece knit leg with negative ease and no outseam (design
 Work dungarees now have a separate measured draft with an integral raised back and front bib (`designs/dungarees`, draft, not sewn). A waist-seamed work coverall combines a yoked shirt body with two-piece trousers (`designs/coverall`, draft, not sewn).
 
 A cowl-neck top now uses a separate bias-cut inset on the Bella shell (`designs/cowl-top`, draft, not draped). A one-piece cowl made by transferring a dart into the neckline remains a separate construction.
+
+A hooded duffle coat with patch pockets and three cut toggle-tab pairs is drafted for child and adult sets (`designs/duffle-coat`, draft, not sewn).

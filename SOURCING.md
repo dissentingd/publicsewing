@@ -448,3 +448,5 @@ Aldrich's 2006 workwear dungarees informed designs/dungarees (2026-12-03). The m
 The same Aldrich workwear chapter informed designs/coverall (2026-12-03). The waist-seamed coverall combines measured shirt and trouser blocks with a back yoke and two front closures; the source scan remains private.
 
 Joseph-Armstrong's cowl chapter informed designs/cowl-top (2026-12-03). Its bias and drape principles guide a separate inset on the measured Bella shell; the book's one-piece dart-transfer cowl is not copied. The scan remains private.
+
+Aldrich's children's overgarment chapter informed designs/duffle-coat (2026-12-03). The measured hooded coat uses front facings, patch pockets and cut toggle tabs and loops; the source scan remains private.

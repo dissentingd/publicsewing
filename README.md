@@ -68,6 +68,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `dungarees` | Work dungarees with integral raised back, bib and fly | Aldrich 2006 (method inspired) |
 | `coverall` | Waist-seamed work coverall with yoked body and two-piece trousers | Aldrich 2006 (method inspired) |
 | `cowl-top` | Bella shell with a separate bias-cut inset cowl | Joseph-Armstrong 2010 (method inspired) |
+| `duffle-coat` | Hooded straight coat with patch pockets and toggle tabs | Aldrich 2009 (method inspired) |
 | `slip` | Bias-cut slip with narrow straps, measured fabric stretch adjustment and a longer slip-dress variant | Joseph-Armstrong 2010 (method inspired) |
 | `drawers` | Easy-fitting drawers to just below the knee, each leg in one piece with no side seam, buttoned at the waist | Vincent 1890 |
 | `shirtwaist-dress` | Buttoned work dress with a turn-down collar and cuffs | Woman's Institute, *Pattern Drafting* (1915) |

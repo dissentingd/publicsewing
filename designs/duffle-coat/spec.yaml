@@ -1,0 +1,110 @@
+# Hooded duffle coat on a measured boxy Brian coat body.
+extends: ../barbers-coat/spec.yaml
+
+about:
+  id: duffle-coat
+  name: Hooded duffle coat
+  category: coats
+  description: Straight hooded duffle coat with patch pockets, a faced front and three toggle-and-loop closures
+  difficulty: 3
+  tags: [coats, outerwear]
+  techniques: [hood, facing, patch-pocket, toggle]
+  version: 0.1.0
+  source: Aldrich, Metric Pattern Cutting for Children's Wear and Babywear (2009), methods inspired
+  preview: usdaGirlC8
+
+options:
+  chestEase: { pct: 28, min: 18, max: 40, menu: fit } # roomy outerwear, ours
+  seatEase: { pct: 18, min: 10, max: 30, menu: fit }
+  lengthBelowWaist: { pct: 180, min: 120, max: 240, menu: style }
+  frontDrop: { pct: 0, menu: false }
+  hemCurve: { pct: 0, menu: false }
+  buttonExtension: { pct: 3, min: 2, max: 5, of: chest, menu: style } # approx. 3 cm at source size
+  toggleInset: { pct: 5, min: 4, max: 7, of: chest, menu: style } # fastenings approx. 5 cm from front edge
+  buttons: { count: 3, min: 3, max: 3, menu: false }
+  neckStyle: { dflt: stand, menu: false }
+  breastPocket: { bool: false, menu: false }
+  lowerPockets: { bool: true, menu: style }
+  pocketShape: { dflt: square, list: [square, rounded], menu: style }
+  hoodHeight: { pct: 75, min: 60, max: 90, of: head, menu: style }
+  hoodDepth: { pct: 46, min: 35, max: 55, of: head, menu: style }
+  hoodCorner: { pct: 50, min: 20, max: 80, menu: style }
+  hoodLean: { deg: 10, min: 0, max: 20, menu: style }
+  hoodNeckDrop: { pct: 15, min: 0, max: 30, menu: style }
+  facingWidth: { pct: 8, min: 5, max: 12, of: chest, menu: construction }
+
+pieces:
+  front:
+    from: brian.front
+    hide: tree
+    measurements: [seat, waist, waistToSeat]
+    options: [buttonExtension, toggleInset, buttons, frontDrop, hemCurve, facingWidth, lowerPockets, pocketShape]
+    let:
+      ext: chest * buttonExtension
+      q: underarm.x
+    ops:
+      - coatFront: { ext: ext, r: 0, drop: 0, facing: chest * facingWidth }
+      - buttons:
+          count: buttons
+          top: underarm.y + chest * 0.03
+          bottom: cfWaist.y + waistToSeat * 0.45
+          rows: [chest * toggleInset - ext]
+      - store:
+          key: coat.pockets
+          value:
+            lower:
+              x: q * 0.32
+              y: cfWaist.y + waistToSeat * 0.4
+              h: min(q * 0.72, cfHem.y - q * 0.08 - y)
+              w: min(q * 0.62, sideHem.x - q * 0.07 - x)
+              shape: pocketShape
+              topHem: w * 0.18
+      - markPocket: { id: lowerPocket, pocket: coat.pockets.lower, if: lowerPockets }
+  collar: { part: strip, after: [back, front], nr: 4, length: 1, width: 1, if: "false" }
+  breastPocket: { part: pocket, after: front, key: breast, nr: 7, if: "false" }
+  hood:
+    part: hood
+    after: [back, front]
+    nr: 9
+    options: [hoodHeight, hoodDepth, hoodCorner, hoodLean, hoodNeckDrop]
+    measurements: [head]
+    target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
+    spring: -target * hoodNeckDrop
+    height: head * hoodHeight
+    lean: hoodLean
+    depth: head * hoodDepth
+    corner: head * hoodDepth * hoodCorner
+    casing: 0
+  toggleTab:
+    part: polygon
+    after: front
+    nr: 10
+    cut: 6
+    measurements: [chest]
+    let: { w: chest * 0.09, h: chest * 0.035, tip: chest * 0.02 }
+    points: [[0, 0], [w, 0], [w + tip, h / 2], [w, h], [0, h]]
+    allowance: [1, 1, 1, 1, 1]
+  toggleLoop:
+    part: polygon
+    after: front
+    nr: 11
+    cut: 3
+    measurements: [chest]
+    let: { l: chest * 0.12, w: chest * 0.015 }
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+
+variants:
+  short:
+    name: Short duffle
+    description: A shorter hem with the same hood and closures.
+    options: { lengthBelowWaist: 1.3 }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, facing: 5, lowerPocket: 8, hood: 9, toggleTab: 10, toggleLoop: 11 }
+  stitches:
+    SS: { name: straight seam, key: sew and finish the seam allowances }
+    TS: { name: topstitch, key: secure pockets and closure tabs }
+  codes:
+    H: { name: hood to neckline, stitch: SS, at: [{ part: hood, path: neck, along: 0.5 }, { part: back, path: backCollar, along: 0.5 }] }
+    T: { name: toggle tab placement, stitch: TS, kind: placement, at: [{ part: front, path: cf, along: 0.42 }] }
+    P: { name: patch pocket placement, stitch: TS, kind: placement, at: [{ part: front, path: lowerPocket, along: 0.5, optional: true }] }
