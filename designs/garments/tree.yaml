@@ -236,7 +236,7 @@ nodes:
   bib-overall-t: { name: Bib overall, parent: one-pieces, traits: [leg-in-one, bib, closure-side-opening], designs: [bib-overall], freesewing: [opal] }
   coverall: { name: Coverall (boiler suit), parent: one-pieces, traits: [body-boxy, leg-tailored, closure-zip-front, collar-turndown, pocket-patch], note: "Queue M13" }
   romper: { name: Romper, parent: one-pieces, traits: [body-yoke, leg-gathered, leg-shorts, closure-buttons], freesewing: [otis], note: "Listed at baby sizes; safety reviewed (designs/safety)" }
-  infant-sleepsuit: { name: Infant sleepsuit, parent: one-pieces, research: true, note: "Queue M10 (Aldrich 2009 sleepsuit block); its infant safety review before it's offered at baby sizes" }
+  infant-sleepsuit: { name: Infant sleepsuit, parent: one-pieces, traits: [body-knit, leg-rib-cuff, crotch-gusset], knit: true, designs: [sleepsuit], variants: [sleepsuit.roomy], note: "Cuffed version; infant safety review in designs/safety" }
   snowsuit: { name: Snowsuit, parent: one-pieces, research: true, note: "Lead: Aldrich 2009 snowsuits, after queue M10; at baby sizes, an infant safety review" }
   dungarees: { name: Dungarees, parent: one-pieces, traits: [leg-tailored, bib, pocket-patch, closure-side-opening], note: "Queue M13" }
   robes: { name: Robes and gowns, parent: whole }

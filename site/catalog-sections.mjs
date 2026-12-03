@@ -39,7 +39,7 @@ export const designGroups = [
     section('shaped-dresses', 'Shaped dresses & tunics', `fitted-dress fitted-kameez princess-dress sasha sophie wrap-dress`),
     section('relaxed-dresses', 'Relaxed dresses & tunics', `childs-dress frock kimono-dress pinafore shift-dress t-shirt-dress shirtwaist-dress kameez kalidar-kurta`),
     section('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall jumpsuit opal overall-pants openpattern-tuta-jumpsuit-thayaht-1920`),
-    section('baby-one-pieces', 'Baby one-pieces', `onyx otis`),
+    section('baby-one-pieces', 'Baby one-pieces', `onyx otis sleepsuit`),
   ] },
   { id: 'close-to-body', label: 'Close-to-body & home', image: 'nightshirt', sections: [
       section('underwear', 'Underwear & foundations', `bloomers boxer-shorts bruce cathrin drawers slip uma umbra undershirt`),

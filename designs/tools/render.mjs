@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import * as models from '@freesewing/models'
 import { themePlugin } from '@freesewing/plugin-theme'
 import { all as children } from '../sizes/children.mjs'
+import { babies } from '../sizes/babies.mjs'
 import { keyLayout, mapData } from '../lib/pattern-map.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -22,7 +23,7 @@ const stout = (m, over) => ({ ...m, waist: m.chest + over, hips: m.chest + over,
 const extra = { stoutMale42: stout(models.cisMaleAdult42, 0), stoutMale48: stout(models.cisMaleAdult48, 75) }
 
 export function measurementSet(name) {
-  const m = children[name] || models[name] || extra[name]
+  const m = babies[name] || children[name] || models[name] || extra[name]
   if (!m) throw new Error(`unknown measurement set ${name}`)
   return m
 }

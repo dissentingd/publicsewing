@@ -6,6 +6,42 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  nappyRoom:
+    title: Nappy room
+    description: Extra body rise below the waist as a share of chest circumference.
+  babyLegLength:
+    title: Sleepsuit leg length
+    description: Length below the crotch as a share of the inseam.
+  legHemEase:
+    title: Sleepsuit ankle opening
+    description: Leg opening width before gathering into the rib cuff, as a share of ankle circumference.
+  openingAboveHem:
+    title: Leg opening end
+    description: Distance above the ankle cuff where the snap opening ends, as a share of the ankle.
+  babySleeveEase:
+    title: Sleepsuit sleeve ease
+    description: Extra upper-sleeve half-width as a share of biceps circumference.
+  babyWristEase:
+    title: Sleepsuit wrist ease
+    description: Extra wrist half-width as a share of wrist circumference.
+  babySleeveLength:
+    title: Sleepsuit sleeve length
+    description: Sleeve length as a share of shoulder to wrist.
+  babyCuffStretch:
+    title: Sleepsuit cuff reduction
+    description: How much shorter the ankle rib is than the leg opening.
+  babyCuffHeight:
+    title: Sleepsuit cuff height
+    description: Finished ankle rib height as a share of ankle circumference.
+  babyWristCuffStretch:
+    title: Sleepsuit wrist cuff reduction
+    description: How much shorter the wrist rib is than the sleeve opening.
+  babyWristCuffHeight:
+    title: Sleepsuit wrist cuff height
+    description: Finished wrist rib height as a share of wrist circumference.
+  babyPlacketWidth:
+    title: Sleepsuit snap facing width
+    description: Finished width of the front snap facing as a share of ankle circumference.
   kneeEase:
     title: Knee ease
     description: Finished knee circumference as a share of the measured knee circumference.

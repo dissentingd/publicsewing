@@ -341,7 +341,7 @@ elements:
   corsetry:
     { name: Boned corset panels, group: special, status: gap, freesewing: [cathrin], queue: "M16" }
   crotch-gusset:
-    { name: Crotch gusset, group: special, status: gap, freesewing: [crux] }
+    { name: Crotch gusset, group: special, status: covered, lib: [babySuitGusset], seen: [sleepsuit], freesewing: [crux] }
   headwear-panels:
     { name: Hat crown, panels and brim, group: special, status: gap, freesewing: [florent, holmes] }
   headwear-brim-crown:

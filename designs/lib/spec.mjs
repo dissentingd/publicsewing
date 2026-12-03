@@ -66,6 +66,7 @@ import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
 import { brandPart, draftPlacketBox, draftOpenFront } from './knit.mjs'
 import { knitLegPart } from './knit-leg.mjs'
+import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
 import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
@@ -197,6 +198,13 @@ const optionLookup = (o) => (name) => {
 
 /** Pieces made whole by a library part factory instead of `ops` */
 const factories = {
+  babySuitBody: (p, ctx) => babySuitBodyPart({ name: p.name, side: p.side, nr: p.nr, options: ctx.options(p) }),
+  babySuitSleeve: (p, ctx) => babySuitSleevePart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitGusset: (p, ctx) => babySuitGussetPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitCuff: (p, ctx) => babySuitCuffPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitWristCuff: (p, ctx) => babySuitWristCuffPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitFrontFacing: (p, ctx) => babySuitFrontFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitLegFacing: (p, ctx) => babySuitLegFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   knitLeg: (p, ctx) => knitLegPart({ name: p.name, nr: p.nr, options: ctx.options(p) }),
   hat: (p, ctx) => hatPart({
     name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, kind: p.kind,

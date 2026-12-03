@@ -440,3 +440,5 @@ The M7 undershirt uses Aldrich's vest silhouette, adapted to the Bibi knit block
 For M8, Cole's round-neck camisole uses a sleeveless knit top foundation. It is drafted as an undershirt variant. Aldrich's lingerie block and high-waist flared example were reviewed for chemise/petticoat leads, which remain research.
 
 Cole's four-way stretch pant and leggings methods informed designs/leggings (2026-12-02). The front/back leg geometry and negative-ease defaults are newly calculated from body measurements; the held scan stays private.
+
+Aldrich's flat jersey body and sleepsuit construction informed designs/sleepsuit (2026-12-03). This measured, cuffed version uses independent geometry, a diamond gusset and front and inner-leg snap facings. The held scan stays private; infant safety conditions are recorded in designs/safety.

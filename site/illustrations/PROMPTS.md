@@ -2141,3 +2141,5 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > Plain close-fitting full-length leggings in dark teal four-way stretch jersey, with a smooth folded elastic waist and tapered ankle hems. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: side seams, pockets, zippers, buttons, drawstrings, stripes, a person.
+### sleepsuit: Cuffed infant sleepsuit
+> A plain soft cotton jersey one-piece for an infant, with long sleeves, rib wrist and ankle cuffs, a small diamond crotch gusset and visible snaps down the front and inner legs. Ivory fabric, invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No feet, hood, ties or loose trim.

@@ -101,7 +101,6 @@ use also confirms that book.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M10 | `sleepsuit` | Infant sleepsuit | Aldrich 2009 children's wear | `lib/flat.mjs` | G | Leaves research once read; infant safety review in `designs/safety` before it's offered at baby sizes; confirms the children's book | open |
 | M11 | `smock-dress`, `shirt-dress` | Smock dress, shirt dress (children's first) | Aldrich 2009 children's wear | `childs-dress` or `shift-dress` | C | Buildable types with no source yet | open |
 | M13 | `dungarees`, `coverall` | Dungarees, coverall | Aldrich 2006 menswear; Aldrich 2009 children's wear | `bib-overall`, `jumpsuit` | A | Buildable types with no source yet | open |
 | M14 | `cowl-top` | Cowl-neck top | Joseph-Armstrong 2010 | Bella block | I | Cowl neck | open |
