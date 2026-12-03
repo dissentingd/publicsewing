@@ -121,7 +121,7 @@ elements:
   neck-surplice:
     { name: Surplice (crossed wrap) neck, group: neckline, status: covered, lib: [wrapFront], seen: [wrap-dress], freesewing: [tina] }
   neck-cowl:
-    { name: Cowl neck, group: neckline, status: gap, note: "Pivnick 1949 ch. XVI, p. 236", freesewing: [diana], queue: "M14" }
+    { name: Cowl neck, group: neckline, status: covered, lib: [polygon], seen: [cowl-top], note: "A separate bias-cut inset; a one-piece cowl with transferred dart excess remains unmodelled", freesewing: [diana], queue: "M14" }
   neck-raised:
     { name: Raised or turtle neck, cut on, group: neckline, status: partial, lib: [rib], seen: [turtleneck], note: "As a separate folded rib collar (turtleneck); cut on, as Pivnick 1949 ch. XVI, p. 235, isn't modelled" }
 

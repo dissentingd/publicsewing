@@ -6,6 +6,12 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  cowlHeight:
+    title: Cowl depth
+    description: Height of the bias-cut inset cowl as a share of neck circumference.
+  cowlFullness:
+    title: Cowl fullness
+    description: Extra upper-edge width over the sewn neckline edge of the inset cowl.
   dungareeBackHeight:
     title: Raised back height
     description: Height of the integral back above the waist as a share of waist to floor.

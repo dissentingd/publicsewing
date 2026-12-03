@@ -287,7 +287,7 @@ nodes:
 
   # --- FreeSewing designs with no type above (2026-11-09) ---
   princess-top: { name: Princess-seam fitted top, parent: blouses, traits: [body-princess, neck-round], freesewing: [tristan] }
-  draped-top: { name: Draped (cowl) neck top, parent: blouses, traits: [body-darted-bodice, neck-cowl], freesewing: [diana] }
+  draped-top: { name: Draped (cowl) neck top, parent: blouses, traits: [body-darted-bodice, neck-cowl], designs: [cowl-top], variants: [cowl-top.deeper], freesewing: [diana] }
   zero-waste-top: { name: Zero-waste top, parent: blouses, traits: [body-flat, sleeve-kimono], freesewing: [tamiko] }
   slip-dress: { name: Slip dress, parent: dresses, traits: [body-bias, sleeveless], designs: [slip], variants: [slip.dress], freesewing: [sophie] }
   wrap-trousers: { name: Wrap trousers, parent: trousers, traits: [leg-tailored, closure-wrap], freesewing: [waralee] }

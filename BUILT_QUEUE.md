@@ -177,6 +177,7 @@ credit on the Sources page). A book counts as a source in use once a design is b
 | M9 | `leggings` | Four-way stretch leggings | Cole 2016, methods only | new flat knit leg | I | One combined front/back leg without an outseam, equalized inseams, an integral elastic casing, and measured negative ease. Exact ease and crotch curves are ours; muslin fit remains unverified. | done (2026-12-02) |
 | M10 | `sleepsuit` | Infant sleepsuit | Aldrich 2009 children's wear, methods only | measured flat jersey body | G | Cuffed one-piece with separate sleeves, diamond gusset, front and inner-leg snap openings; infant safety desk review. Independent geometry, unsewn. | done (2026-12-03) |
 | M13 | `dungarees`, `coverall` | Dungarees, coverall | Aldrich 2006 menswear, methods only | `bib-overall`, `service-shirt` and Titan | A | Dungarees use an integral raised back, shaped braces, fly and bib. The coverall has a yoked shirt body joined to two-piece trousers. Both drafts remain unsewn. | done (2026-12-03) |
+| M14 | `cowl-top` | Cowl-neck top | Joseph-Armstrong 2010, bias cowl principles only | Bella shell top | I | A separate bias-cut trapezoidal inset sewn to the measured neckline; original Bella darts remain. Draped fitting is outstanding. | done (2026-12-03) |
 | M12 | `womens-trousers` (`wide-leg` variant) | Wide-leg trousers | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015) | `womens-trousers` | A | Options only: `kneeEase` 146%, `hemWidth` 133%, `lengthBonus` 0 | draft |
 
 ## Source follow-ups

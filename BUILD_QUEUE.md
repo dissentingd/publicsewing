@@ -102,7 +102,6 @@ use also confirms that book.
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
 | M11 | `smock-dress`, `shirt-dress` | Smock dress, shirt dress (children's first) | Aldrich 2009 children's wear | `childs-dress` or `shift-dress` | C | Buildable types with no source yet | open |
-| M14 | `cowl-top` | Cowl-neck top | Joseph-Armstrong 2010 | Bella block | I | Cowl neck | open |
 | M15 | `duffle-coat` | Duffle coat, children's and adults' | Aldrich 2009 children's wear | `mackinaw` or `box-overcoat` | D | Frog closures still ours to model | open |
 | M16 | `strapless-dress` | Strapless dress | Joseph-Armstrong 2010 | `princess-dress` | I | Boned panels (corsetry) | open |
 | M17 | `halter-dress` | Halter dress | Cole 2016 | `fitted-dress` or Bibi | I | Halter neck | open |

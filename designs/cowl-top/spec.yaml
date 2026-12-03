@@ -1,0 +1,53 @@
+# Bias-cut inset cowl added to a measured Bella shell top.
+extends: ../shell-top/spec.yaml
+
+about:
+  id: cowl-top
+  name: Cowl-neck top
+  category: tops
+  description: Sleeveless woven top with a soft bias-cut cowl collar at a measured round neckline
+  difficulty: 3
+  tags: [tops, drape]
+  techniques: [bias-cut, darts, cowl, binding]
+  version: 0.1.0
+  source: Joseph-Armstrong, Patternmaking for Fashion Design (2010), bias cowl method inspired
+  preview: cisFemaleAdult36
+
+options:
+  neckShape: { dflt: round, menu: false }
+  neckWiden: { pct: 8, min: 4, max: 15, of: neck, menu: style }
+  neckDepth: { pct: 16, min: 10, max: 28, of: hpsToWaistFront, menu: style }
+  cowlHeight: { pct: 55, min: 30, max: 90, of: neck, menu: style } # independent drape depth
+  cowlFullness: { pct: 30, min: 10, max: 60, menu: style } # upper edge wider than sewn neck edge
+
+pieces:
+  cowl:
+    part: polygon
+    after: [front, back]
+    options: [cowlHeight, cowlFullness]
+    measurements: [neck]
+    nr: 3
+    cut: 1
+    label: cowl
+    let:
+      base: 2 * (bodice.front.neck + bodice.back.neck)
+      top: base * (1 + cowlFullness)
+      h: neck * cowlHeight
+      d: (top - base) / 2
+    points: [[d, 0], [d + base, 0], [top, h], [0, h]]
+    allowance: [1, 1, 2, 1]
+    grain: [[d + 20, 10], [d + h - 10, h - 20]]
+    notches: [[d + base / 4, 0], [d + 3 * base / 4, 0]]
+
+variants:
+  deeper:
+    name: Deeper cowl
+    description: More collar depth and upper-edge fullness for a softer fold.
+    options: { cowlHeight: 0.75, cowlFullness: 0.45 }
+
+patternMap:
+  pieces: { front: 1, back: 2, cowl: 3 }
+  stitches:
+    SS: { name: straight seam, key: sew with a short stitch; finish raw edges }
+  codes:
+    N: { name: cowl to neckline, stitch: SS, at: [{ part: cowl, path: seam, along: 0.13 }, { part: front, path: seam, along: 0.7 }] }

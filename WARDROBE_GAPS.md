@@ -446,3 +446,5 @@ The round-neck knit camisole is available as the undershirt.camisole variant (dr
 Leggings now have a one-piece knit leg with negative ease and no outseam (designs/leggings; draft, not sewn).
 
 Work dungarees now have a separate measured draft with an integral raised back and front bib (`designs/dungarees`, draft, not sewn). A waist-seamed work coverall combines a yoked shirt body with two-piece trousers (`designs/coverall`, draft, not sewn).
+
+A cowl-neck top now uses a separate bias-cut inset on the Bella shell (`designs/cowl-top`, draft, not draped). A one-piece cowl made by transferring a dart into the neckline remains a separate construction.
