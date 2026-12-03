@@ -202,6 +202,43 @@ export function draftPrincessDress(sh, { panel, length, princessFlare = 0, sideF
   })
 }
 
+/** Trim a continuous Noble princess panel at a measured strapless upper edge. */
+export function draftStraplessPanel(sh, { panel, bustTopRise = 0, backTopDrop = 0 }) {
+  const { points, paths, Path, Point, sa, store } = sh
+  const back = panel.startsWith('back')
+  const name = panel === 'backInside' ? 'insideSeam' : panel === 'backOutside' ? 'outsideSeam' : 'seam'
+  const outline = paths[name]
+  const reference = back ? points.armhole.y : points.bust.y
+  const y = reference + (back ? backTopDrop : -bustTopRise)
+  const hits = outline.intersectsY(y).sort((a, b) => a.x - b.x)
+  if (hits.length < 2) throw new Error(`${panel} strapless line misses panel`)
+  const left = hits[0], right = hits[hits.length - 1]
+  const [first, second] = outline.split(left)[0].length() < outline.split(right)[0].length()
+    ? [left, right] : [right, left]
+  const suffix = outline.split(second)[1]
+  const prefix = outline.split(first)[0]
+  const cut = new Path().move(second).join(suffix).join(prefix).line(second).close()
+  paths[name] = cut.attr('class', 'fabric')
+  for (const [key, path] of Object.entries(paths)) {
+    if (key !== name && key !== 'sa' && key !== 'saBase') path.hide()
+  }
+  paths.saBase = cut.clone().hide()
+  if (sa) paths.sa = cut.offset(sa).attr('class', 'fabric sa')
+  else delete paths.sa
+  points.straplessLeft = left
+  points.straplessRight = right
+  points.title = new Point((left.x + right.x) / 2, y + (points.princessHip.y - y) * 0.5)
+  const waistY = back ? points.dartBottomLeft.y : points.waistDartLeft.y
+  const waistHits = cut.intersectsY(waistY).sort((a, b) => a.x - b.x)
+  if (waistHits.length >= 2) {
+    const topMid = new Point((left.x + right.x) / 2, y + 18)
+    const waistMid = new Point((waistHits[0].x + waistHits[waistHits.length - 1].x) / 2, waistY)
+    paths.boningChannel = new Path().move(topMid).line(waistMid).attr('class', 'help')
+  }
+  store.cutlist.addCut({ cut: 2, from: 'lining' })
+  store.set(`strapless.${panel}`, { top: left.dist(right), y })
+}
+
 /** Extend Bella's darted waist to a hip hem in the same piece. The waist dart continues below
  * the waist and closes at the hip; there is no seam across the waist.
  * With `seat` (mm, the whole hip round with its ease) the side seam is shaped as a long tunic's:

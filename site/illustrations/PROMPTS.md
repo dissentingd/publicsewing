@@ -2151,3 +2151,5 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > A sleeveless hip-length woven shell with subtle bust and waist shaping, a soft bias-cut draped cowl loop falling at the front neckline, no sleeves or collar stand. Muted teal crepe on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No scarf, buttons or person.
 ### duffle-coat: Hooded duffle coat
 > A straight, roomy wool duffle coat reaching the thigh, attached two-piece hood, three toggle-and-loop closures down the faced front, two large square patch pockets and plain set-in sleeves. Deep charcoal wool on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No drawstring, belt or person.
+### strapless-dress: Strapless princess dress
+> A fitted woven dress with a straight strapless upper edge, four long princess panels extending from the bust to a gently flared knee-length hem, and a low back. Deep indigo cotton sateen on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No straps, sleeves or person.

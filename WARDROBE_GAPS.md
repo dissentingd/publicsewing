@@ -450,3 +450,5 @@ Work dungarees now have a separate measured draft with an integral raised back a
 A cowl-neck top now uses a separate bias-cut inset on the Bella shell (`designs/cowl-top`, draft, not draped). A one-piece cowl made by transferring a dart into the neckline remains a separate construction.
 
 A hooded duffle coat with patch pockets and three cut toggle-tab pairs is drafted for child and adult sets (`designs/duffle-coat`, draft, not sewn).
+
+A strapless princess dress with lined panels and boning guides is drafted (`designs/strapless-dress`, draft, not sewn). Its upper-edge contour and support still need a cloth fitting.

@@ -6,6 +6,12 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  bustTopRise:
+    title: Bust top rise
+    description: Height of the front strapless edge above the bust point, as a share of chest.
+  backTopDrop:
+    title: Back top drop
+    description: Position of the back strapless edge below the underarm, as a share of chest.
   toggleInset:
     title: Toggle inset
     description: Distance from the front edge to the marked toggle placements as a share of chest.

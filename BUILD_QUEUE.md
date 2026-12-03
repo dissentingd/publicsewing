@@ -102,7 +102,6 @@ use also confirms that book.
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
 | M11 | `smock-dress`, `shirt-dress` | Smock dress, shirt dress (children's first) | Aldrich 2009 children's wear | `childs-dress` or `shift-dress` | C | Buildable types with no source yet | open |
-| M16 | `strapless-dress` | Strapless dress | Joseph-Armstrong 2010 | `princess-dress` | I | Boned panels (corsetry) | open |
 | M17 | `halter-dress` | Halter dress | Cole 2016 | `fitted-dress` or Bibi | I | Halter neck | open |
 | M18 | `swimsuit` | Swimsuit and leotard | Cole 2016; Joseph-Armstrong 2010 | new knit body | I | Swim and sports knit: lining, elastic edges | open |
 | M19 | — | Kim and Kim, *Patternmaking for Menswear* | On hold until the maintainer's print copy arrives | — | — | — | held |

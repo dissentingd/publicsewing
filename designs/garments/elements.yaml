@@ -339,7 +339,7 @@ elements:
 
   # --- Special construction ---
   corsetry:
-    { name: Boned corset panels, group: special, status: gap, freesewing: [cathrin], queue: "M16" }
+    { name: Boned corset panels, group: special, status: covered, seen: [strapless-dress], freesewing: [cathrin], note: "Lined panels with boning channel guides; support requires sewn fitting", queue: "M16" }
   crotch-gusset:
     { name: Crotch gusset, group: special, status: covered, lib: [babySuitGusset], seen: [sleepsuit], freesewing: [crux] }
   headwear-panels:
