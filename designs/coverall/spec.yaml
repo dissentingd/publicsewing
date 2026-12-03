@@ -1,0 +1,123 @@
+# Waist-seamed work coverall using measured shirt and trouser blocks.
+extends: ../service-shirt/spec.yaml
+
+about:
+  id: coverall
+  name: Work coverall
+  category: trousers
+  description: Waist-seamed work coverall with back yoke, convertible collar, patch pockets, two trouser legs and front closures
+  difficulty: 4
+  tags: [workwear, one-piece]
+  techniques: [yoke, collar, pocket, fly, waist-seam]
+  version: 0.1.0
+  source: Aldrich, Metric Pattern Cutting for Menswear (2006), methods inspired
+  preview: cisMaleAdult38
+
+options:
+  chestEase: { pct: 18, min: 10, max: 30, menu: fit } # outerwear starting fit, ours
+  seatEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
+  waistEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
+  waistShaping: { bool: true, menu: false } # taper jacket sides toward the trouser waist
+  kneeEase: { pct: 31, min: 15, max: 45, menu: fit } # full trouser leg
+  lengthBelowWaist: { pct: 28, min: 15, max: 45, menu: style } # source 6 cm trunk allowance at sample size
+  frontDrop: { pct: 0, menu: false }
+  hemCurve: { pct: 0, menu: false }
+  buttonExtension: { pct: 2, min: 1.5, max: 4, menu: style } # source 2 cm stand at sample size
+  buttons: { count: 5, min: 3, max: 8, menu: style }
+  shoulderStraps: { bool: false, menu: false }
+  pocketFlaps: { bool: true, menu: style }
+  breastPocket: { bool: true, menu: style }
+  sidePockets: { bool: true, menu: style }
+  hemWidth: { pct: 85, min: 70, max: 110, menu: style }
+  hemShaping: { pct: 0, menu: false }
+  crotchDrop: { pct: 6, min: 2, max: 10, menu: fit } # seat extension and body room, ours
+  backDart: { pct: 0, menu: false }
+  frontDart: { pct: 0, menu: false }
+  flyWidth: { pct: 3.5, min: 2.5, max: 5, menu: style }
+  cuffFit: { pct: 30, min: 15, max: 60, menu: fit }
+  cuffDepth: { pct: 20, min: 14, max: 30, menu: style } # source 3.5 cm finished cuff
+  cuffLap: { pct: 15, min: 8, max: 25, menu: style }
+
+pieces:
+  back:
+    prefix: barberscoat
+    from: brian.back
+    hide: { self: true, from: true, inherited: true }
+    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, neckStyle, yokeDepth, waistShaping, waistEase]
+    ops:
+      - coatBack: {}
+      - backYokeCut: { depth: yokeDepth }
+  front:
+    prefix: barberscoat
+    from: brian.front
+    hide: tree
+    measurements: [seat, waist, waistToSeat]
+    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps, waistShaping, waistEase]
+    let:
+      ext: chest * buttonExtension
+      q: underarm.x
+    ops:
+      - coatFront: { ext: ext, r: 0, drop: 0, facing: chest * facingWidth }
+      - buttons: { count: buttons, buttonholes: true, top: cfNeck.y + ext * 0.9, bottom: cfWaist.y + waistToSeat * 0.2, rows: [0] }
+      - store:
+          key: coat.pockets
+          value:
+            breast:
+              x: q * 0.17
+              w: min(q * 0.45, armholeHollow.x - q * 0.05 - x)
+              h: q * 0.52
+              flap: { if: pocketFlaps, h: w * 0.34, gap: w * 0.06 }
+              y: underarm.y - q * 0.12 + if(pocketFlaps, flap.gap, 0)
+              shape: pocketShape
+              topHem: w * 0.15
+      - markPocket: { id: breastPocket, pocket: coat.pockets.breast, if: breastPocket }
+  trouserFront:
+    from: titan.front
+    hide: tree
+    options: all
+    measurements: [waistToSeat]
+    ops:
+      - trouserLeg:
+          which: front
+          dart: 0
+          hemWidth: hemWidth
+          hemSag: 0
+          fly: waist * flyWidth
+          flyLength: waistToSeat * 1.05
+          pocketTop: if(sidePockets, waistToSeat * 0.1, 0)
+          pocketLength: if(sidePockets, waistToSeat * 0.6, 0)
+          pocketWidth: seat * 0.08
+          pocketDepth: waistToSeat * 0.45
+  trouserBack:
+    from: titan.back
+    after: trouserFront
+    hide: tree
+    options: all
+    ops:
+      - trouserLeg:
+          which: back
+          matchOutseam: trousers.front.outseam
+          dart: 0
+          hemWidth: hemWidth
+          hemSag: 0
+  sidePocketBag: { part: weltBag, after: trouserFront, key: side, store: trousers.pockets, nr: 14, if: sidePockets }
+  flyShield: { part: strip, after: trouserFront, nr: 15, fold: true, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
+  flyFacing: { part: strip, after: trouserFront, nr: 16, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
+  cuff: { part: cuff, after: sleeve, nr: 13, length: wrist * (1 + cuffFit), depth: wrist * cuffDepth, lap: wrist * cuffLap }
+
+variants:
+  plain:
+    name: Plain work coverall
+    description: No breast patch pockets or flaps; the trouser pocket bags remain.
+    options: { breastPocket: false }
+
+patternMap:
+  pieces: { front: 1, backYoke: 2, sleeve: 3, collar: 4, facing: 5, breastPocket: 7, breastFlap: 8, backBody: 11, trouserFront: 12, trouserBack: 13, sidePocketBag: 14, flyShield: 15, flyFacing: 16, cuff: 17 }
+  stitches:
+    SS: { name: straight seam, key: sew and finish the seam allowances }
+    TS: { name: topstitch, key: secure patch pockets and collar edges }
+  codes:
+    Y: { name: back yoke join, stitch: SS, at: [{ part: backYoke, path: seam, along: 0.5 }] }
+    W: { name: body to trouser waist seam, stitch: SS, at: [{ part: trouserFront, between: [styleWaistOut, styleWaistIn] }, { part: trouserBack, between: [styleWaistOut, styleWaistIn] }] }
+    I: { name: trouser inseams, stitch: SS, at: [{ part: trouserFront, between: [fork, kneeIn] }, { part: trouserBack, between: [fork, kneeIn] }] }
+    X: { name: trouser crotch, stitch: SS, at: [{ part: trouserFront, between: [cfSeat, fork] }, { part: trouserBack, between: [cbSeat, fork] }] }

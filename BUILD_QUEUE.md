@@ -102,7 +102,6 @@ use also confirms that book.
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
 | M11 | `smock-dress`, `shirt-dress` | Smock dress, shirt dress (children's first) | Aldrich 2009 children's wear | `childs-dress` or `shift-dress` | C | Buildable types with no source yet | open |
-| M13 | `dungarees`, `coverall` | Dungarees, coverall | Aldrich 2006 menswear; Aldrich 2009 children's wear | `bib-overall`, `jumpsuit` | A | Dungarees drafted from the menswear plate; coverall still to build | open |
 | M14 | `cowl-top` | Cowl-neck top | Joseph-Armstrong 2010 | Bella block | I | Cowl neck | open |
 | M15 | `duffle-coat` | Duffle coat, children's and adults' | Aldrich 2009 children's wear | `mackinaw` or `box-overcoat` | D | Frog closures still ours to model | open |
 | M16 | `strapless-dress` | Strapless dress | Joseph-Armstrong 2010 | `princess-dress` | I | Boned panels (corsetry) | open |

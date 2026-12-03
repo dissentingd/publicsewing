@@ -445,4 +445,4 @@ The round-neck knit camisole is available as the undershirt.camisole variant (dr
 
 Leggings now have a one-piece knit leg with negative ease and no outseam (designs/leggings; draft, not sewn).
 
-Work dungarees now have a separate measured draft with an integral raised back and front bib (`designs/dungarees`, draft, not sewn). M13 still includes a distinct coverall.
+Work dungarees now have a separate measured draft with an integral raised back and front bib (`designs/dungarees`, draft, not sewn). A waist-seamed work coverall combines a yoked shirt body with two-piece trousers (`designs/coverall`, draft, not sewn).

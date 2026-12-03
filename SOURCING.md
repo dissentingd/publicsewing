@@ -444,3 +444,5 @@ Cole's four-way stretch pant and leggings methods informed designs/leggings (202
 Aldrich's flat jersey body and sleepsuit construction informed designs/sleepsuit (2026-12-03). This measured, cuffed version uses independent geometry, a diamond gusset and front and inner-leg snap facings. The held scan stays private; infant safety conditions are recorded in designs/safety.
 
 Aldrich's 2006 workwear dungarees informed designs/dungarees (2026-12-03). The measured draft has an integral raised back, shaped braces and a separate bib; the held source remains private.
+
+The same Aldrich workwear chapter informed designs/coverall (2026-12-03). The waist-seamed coverall combines measured shirt and trouser blocks with a back yoke and two front closures; the source scan remains private.
