@@ -6,6 +6,24 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  dungareeBackHeight:
+    title: Raised back height
+    description: Height of the integral back above the waist as a share of waist to floor.
+  dungareeBackTop:
+    title: Raised back top width
+    description: Width of the narrow upper back as a share of waist circumference.
+  dungareeSideRise:
+    title: Raised side height
+    description: Height of the back at the side above the waist as a share of waist to floor.
+  dungareeStrapLength:
+    title: Dungaree strap length
+    description: Length of each shaped brace as a share of waist to floor.
+  dungareeStrapTop:
+    title: Strap back width
+    description: Strap width where it joins the raised back as a share of waist.
+  dungareeStrapEnd:
+    title: Strap button width
+    description: Strap width at the bib button as a share of waist.
   nappyRoom:
     title: Nappy room
     description: Extra body rise below the waist as a share of chest circumference.

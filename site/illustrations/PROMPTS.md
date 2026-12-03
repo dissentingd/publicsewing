@@ -2143,3 +2143,5 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > Leave out: side seams, pockets, zippers, buttons, drawstrings, stripes, a person.
 ### sleepsuit: Cuffed infant sleepsuit
 > A plain soft cotton jersey one-piece for an infant, with long sleeves, rib wrist and ankle cuffs, a small diamond crotch gusset and visible snaps down the front and inner legs. Ivory fabric, invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No feet, hood, ties or loose trim.
+### dungarees: Work dungarees
+> Plain sturdy cotton work dungarees, full straight trouser legs, a shaped front bib, narrow braces rising from an integral high back, a front fly, side pockets and small bib and back patch pockets. Faded indigo twill on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No jacket or person.

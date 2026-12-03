@@ -155,7 +155,7 @@ for (const design of designs) {
     const text = path ? readFileSync(path, 'latin1') : ''
     check(text.length > 100 && valid(text), `${name} downloads (${text.length} bytes)`)
     if (map && ['Layered SVG', 'Projector PDF', 'Projector PDF, dark'].includes(name)) {
-      const [code, { name: seam }] = Object.entries(map.codes)[0]
+      const [code, { name: seam }] = Object.entries(map.codes).find(([, record]) => record !== null)
       // A PDF string escapes backslashes and parentheses
       const line = name === 'Layered SVG' ? `${code} ${seam}` : `${code} ${seam}`.replace(/[\\()]/g, '\\$&')
       check(text.includes('Seam and stitch key') && text.includes(line), `${name} contains the embedded map key`)

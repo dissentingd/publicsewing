@@ -1,0 +1,119 @@
+# Work dungarees adapted from Aldrich's flat two-piece trouser method; independent geometry.
+extends: ../bib-overall/spec.yaml
+
+about:
+  id: dungarees
+  name: Work dungarees
+  category: trousers
+  description: Bib-and-brace work dungarees with an integral raised back, front fly, pockets and shaped straps
+  difficulty: 3
+  tags: [bottoms, workwear]
+  techniques: [pocket, fly, buttonhole, hem]
+  version: 0.1.0
+  source: Aldrich, Metric Pattern Cutting for Menswear (2006), methods inspired
+  preview: cisMaleAdult38
+
+options:
+  seatEase: { pct: 15, min: 5, max: 25, menu: fit } # roomy outerwear starting fit, ours
+  waistEase: { pct: 15, min: 5, max: 25, menu: fit } # roomy outerwear starting fit, ours
+  bibHeight: { pct: 25, min: 17, max: 35, of: waistToFloor, menu: style } # source approx. 27 cm at example size
+  bibWidth: { pct: 33, min: 24, max: 43, of: waist, menu: style } # source approx. 30 cm across at example size
+  dungareeBackHeight: { pct: 27, min: 18, max: 36, of: waistToFloor, menu: style } # source approx. 30 cm at example size
+  dungareeBackTop: { pct: 11, min: 7, max: 17, of: waist, menu: style } # source approx. 10 cm across at example size
+  dungareeSideRise: { pct: 3, min: 2, max: 8, of: waistToFloor, menu: style } # source approx. 3.5 cm at example size
+  dungareeStrapLength: { pct: 45, min: 35, max: 60, of: waistToFloor, menu: style } # source approx. 50 cm at example size
+  dungareeStrapTop: { pct: 11, min: 7, max: 17, of: waist, menu: style } # source approx. 10 cm at back join
+  dungareeStrapEnd: { pct: 4, min: 3, max: 7, of: waist, menu: style } # source approx. 3.5 cm at button end
+  sidePockets: { bool: true, menu: style }
+  backPocket: { bool: false, menu: false }
+  bibPocket: { bool: true, menu: style }
+  hipPockets: { bool: false, menu: false }
+  seatPockets: { bool: true, menu: style }
+  beltLoops: { count: 0, menu: false }
+
+pieces:
+  front:
+    prefix: trousers
+    from: titan.front
+    hide: tree
+    options: all
+    measurements: [waistToSeat, hpsToWaistFront, hpsToWaistBack]
+    ops:
+      - trouserLeg:
+          which: front
+          dart: 0
+          hemWidth: hemWidth
+          hemSag: 0
+          fly: waist * flyWidth
+          flyLength: waistToSeat * 1.05
+          pocketTop: if(sidePockets, waistToSeat * 0.1, 0)
+          pocketLength: if(sidePockets, waistToSeat * 0.6, 0)
+          pocketWidth: seat * 0.08
+          pocketDepth: waistToSeat * 0.45
+  back:
+    prefix: trousers
+    from: titan.back
+    after: front
+    hide: tree
+    options: all
+    ops:
+      - trouserLeg:
+          which: back
+          matchOutseam: trousers.front.outseam
+          dart: 0
+          hemWidth: hemWidth
+          hemSag: 0
+          keepOutline: true
+      - dungareeBack:
+          height: waistToFloor * dungareeBackHeight
+          topWidth: waist * dungareeBackTop
+          sideRise: waistToFloor * dungareeSideRise
+  backRise: { part: strip, after: back, nr: 11, length: 1, width: 1, if: "false" }
+  flyShield: { part: strip, after: front, nr: 4, fold: true, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
+  flyFacing: { part: strip, after: front, nr: 5, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
+  sidePocketBag: { part: weltBag, after: front, key: side, store: trousers.pockets, nr: 7, if: sidePockets }
+  bib:
+    part: polygon
+    after: front
+    nr: 10
+    cut: 2
+    fold: 3
+    let:
+      w: trousers.front.waist - waist * bibInset
+      h: waistToFloor * bibHeight
+      t: waist * bibWidth / 2
+    points: [[0, 0], [w, 0], [t, -h], [0, -h]]
+    allowance: [1, 1, 1, 0]
+    buttonholes: [[t - 20, -h + 25]]
+  strap:
+    part: polygon
+    after: [back, front]
+    nr: 12
+    cut: 2
+    let:
+      top: waist * dungareeStrapTop
+      end: waist * dungareeStrapEnd
+      len: waistToFloor * dungareeStrapLength
+    points: [[0, 0], [top, 0], [end, len], [0, len]]
+    allowance: [1, 1, 1, 1]
+    buttonholes: [[end / 2, len - 25]]
+
+variants:
+  simple:
+    name: Fewer pockets
+    description: Plain bib and back, retaining the front pocket bags and fly.
+    options: { bibPocket: false, seatPockets: false }
+
+patternMap:
+  merge: true
+  pieces: { backRise: null, waistband: null, bib: 10, strap: 12, flyShield: 4, flyFacing: 5, sidePocketBag: 7 }
+  codes:
+    W: null
+    B:
+      name: front bib waist join
+      stitch: SS
+      at: [{ part: front, between: [styleWaistOut, styleWaistIn] }]
+    S:
+      name: side-opening stands and facings
+      stitch: SS
+      at: [{ part: front, between: [styleWaistOut, pocketBottom] }]

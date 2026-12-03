@@ -72,6 +72,7 @@ import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, dra
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
+import { draftDungareeBack } from './dungarees.mjs'
 import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout, jacketPanelPart, flyPart } from './jacket.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
@@ -133,6 +134,7 @@ export const operations = {
   gatheredLeg: { run: draftGatheredLeg, literal: ['which'] },
   // A tailored leg on Titan's back or front: waist dart, tapered and curved hem, fly, pockets
   trouserLeg: { run: draftTrouserLeg, literal: ['which', 'dartFrom'] },
+  dungareeBack: { run: draftDungareeBack },
   // Jeans (lib/jeans.mjs), after trouserLeg with keepOutline: band cut off, back yoke, scooped pocket
   jeanLeg: { run: draftJeanLeg, literal: ['which'] },
   // Princess-seamed jackets on Breanna (lib/jacket.mjs): each base read in, then cut into panels

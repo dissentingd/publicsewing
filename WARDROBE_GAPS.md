@@ -444,3 +444,5 @@ The undershirt is drafted as a sleeveless knit vest with a scoop neck (draft, no
 The round-neck knit camisole is available as the undershirt.camisole variant (draft, not sewn). Chemise and petticoat still need separate pattern work.
 
 Leggings now have a one-piece knit leg with negative ease and no outseam (designs/leggings; draft, not sewn).
+
+Work dungarees now have a separate measured draft with an integral raised back and front bib (`designs/dungarees`, draft, not sewn). M13 still includes a distinct coverall.
