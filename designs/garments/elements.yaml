@@ -111,7 +111,7 @@ elements:
   neck-keyhole:
     { name: Keyhole neck, group: neckline, status: gap }
   neck-split:
-    { name: Split neck (a slit at CF), group: neckline, status: partial, lib: [placket], note: "A placket slit; no faced slit without buttons", queue: "54" }
+    { name: Split neck (a slit at CF), group: neckline, status: partial, lib: [placket, bodiceSlit], seen: [fitted-kameez], note: "The fitted kameez drafts the slit, but its neck, slit and side slits are bound or faced at sewing; separate facing pieces are not drafted" }
   neck-sweetheart:
     { name: Sweetheart neck, group: neckline, status: gap }
   neck-halter:
@@ -281,7 +281,7 @@ elements:
   waist-elastic:
     { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg, knitLeg], seen: [pyjama-trousers, boxer-shorts, leggings] }
   waist-drawstring:
-    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg], note: "Elastic channel only", queue: "53" }
+    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg, polygon], seen: [salwar], note: "The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted" }
   waist-faced:
     { name: Faced waist (no band), group: waist, status: covered, lib: [goreFacing], seen: [two-piece-skirt] }
   waist-high:
@@ -327,7 +327,7 @@ elements:
   flat-polygon:
     { name: Straight-edged flat piece, group: flat, status: covered, lib: [polygon, strip], seen: [aprons] }
   flat-bias-tie:
-    { name: Bias-cut tie with interlining, group: flat, status: gap, note: "Necktie, queue 50", freesewing: [trayvon, benjamin] }
+    { name: Bias-cut tie with interlining, group: flat, status: gap, note: "The necktie and bow tie are listed from FreeSewing; no PublicSewing ascot or cravat is drafted", freesewing: [trayvon, benjamin] }
 
   # --- Knit and stretch (2026-11-09) ---
   leg-knit:

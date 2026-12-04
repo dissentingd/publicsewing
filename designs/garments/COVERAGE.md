@@ -12,14 +12,14 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 
 | Element | Status | Blocks | Queue | From FreeSewing | Types |
 |---|---|---|---|---|---|
-| Split neck (a slit at CF) (`neck-split`) | partial | 2 | 54 |  | Tunic top, Kaftan |
+| Split neck (a slit at CF) (`neck-split`) | partial | 2 |  |  | Tunic top, Kaftan |
 | Swim and sports knit (lining (`swimwear-knit`) | gap | 2 | M18 | bee, sabrina | Swimsuit (one-piece), Leotard and bodysuit |
 | Snaps or press studs (`closure-snaps`) | partial | 1 |  |  | Western shirt |
 | Tie or bow collar (`collar-tie`) | gap | 1 |  |  | Tie-neck blouse |
 | Strap and button at the wrist (`cuff-tab`) | partial | 1 |  |  | Trench coat |
 | Bias-cut tie with interlining (`flat-bias-tie`) | gap | 1 |  | trayvon, benjamin | Ascot and cravat |
 | Straight pencil skirt with a vent (`skirt-pencil`) | partial | 1 |  | penelope | Knit skirt |
-| Drawstring waist (`waist-drawstring`) | partial | 1 | 53 |  | Peasant blouse |
+| Drawstring waist (`waist-drawstring`) | partial | 1 |  |  | Peasant blouse |
 | Lacing (`closure-lacing`) | gap | 0 |  | cathrin |  |
 | Ruffled collar or jabot (`collar-ruffle`) | gap | 0 |  |  |  |
 | Turned-back or gauntlet cuff (`cuff-turnback`) | partial | 0 |  |  |  |
@@ -382,7 +382,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Boat (bateau) neck (`neck-boat`) | covered | `yokeSide.neckline`, `bodiceNeck` | shift-dress, fitted-dress |  |
 | V neck (`neck-v`) | covered | `yokeSide.neckline`, `coatFront.neckY`, `openFront` | shift-dress, middy-blouse, waistcoat, cardigan |  |
 | Keyhole neck (`neck-keyhole`) | gap |  |  |  |
-| Split neck (a slit at CF) (`neck-split`) | partial: A placket slit; no faced slit without buttons | `placket` |  |  |
+| Split neck (a slit at CF) (`neck-split`) | partial: The fitted kameez drafts the slit, but its neck, slit and side slits are bound or faced at sewing; separate facing pieces are not drafted | `placket`, `bodiceSlit` | fitted-kameez |  |
 | Sweetheart neck (`neck-sweetheart`) | gap |  |  |  |
 | Halter neck (`neck-halter`) | covered |  | halter-dress |  |
 | Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap |  |  |  |
@@ -499,7 +499,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Belt loops (`belt-loops`) | covered | `strip` | suit-trousers |  |
 | Belt or half belt (`belt`) | covered | `belt`, `polygon` | norfolk-jacket, button-middy |  |
 | Elastic waist (`waist-elastic`) | covered | `gatheredLeg`, `knitLeg` | pyjama-trousers, boxer-shorts, leggings |  |
-| Drawstring waist (`waist-drawstring`) | partial: Elastic channel only | `gatheredLeg` |  |  |
+| Drawstring waist (`waist-drawstring`) | partial: The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted | `gatheredLeg`, `polygon` | salwar |  |
 | Faced waist (no band) (`waist-faced`) | covered | `goreFacing` | two-piece-skirt |  |
 | High-waisted rise (`waist-high`) | covered | `skirtLayout.riseHeight` | two-piece-skirt |  |
 | Waistband cut in one with the trousers (`waistband-cut-on`) | covered | `trouserLeg.bandRise` | slacks |  |
@@ -538,4 +538,4 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Element | Status | Built by | Seen in | FreeSewing |
 |---|---|---|---|---|
 | Straight-edged flat piece (`flat-polygon`) | covered | `polygon`, `strip` | aprons |  |
-| Bias-cut tie with interlining (`flat-bias-tie`) | gap: Necktie, queue 50 |  |  | trayvon, benjamin |
+| Bias-cut tie with interlining (`flat-bias-tie`) | gap: The necktie and bow tie are listed from FreeSewing; no PublicSewing ascot or cravat is drafted |  |  | trayvon, benjamin |
