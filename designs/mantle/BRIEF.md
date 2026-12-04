@@ -29,7 +29,7 @@ A loose overcoat whose back is cut in one with the whole sleeve:
 | Ease | Two sizes up | `chestEase` 24%, as the overcoat |
 | Length | 24½ in below the waist | `lengthBelowWaist` 230% of waist to seat |
 | Underarm | 3 in below the chest line | Brian's `armholeDepth` 40% (its own 2%, plus 3 in at FreeSewing's 38) |
-| Sleeve | In one with the back, wide | The balmacaan's two-piece raglan sleeve, set into the lowered armhole |
+| Sleeve | Back and sleeve cut together; wide, with the front raglan edge matched to the combined back edge | `backSleeveInOne` is on by default; the top join is drafted to the same length as the front raglan seam. Set `backSleeveInOne` off for the split-back fallback. |
 | Collar | Gorge and lapel | `collarStyle` convertible: it buttons up, or opens into lapels |
 | Lap | About 2¼ in | `buttonExtension` 6% of the chest |
 | Buttons | Three | `buttons` 3; the top `buttonTop` 214% of the lap below the chest line, the last `buttonBottom` 75% of waist to seat below the waist |
@@ -38,27 +38,25 @@ A loose overcoat whose back is cut in one with the whole sleeve:
 | Vent | None | `vent` off |
 
 ## Changes and what isn't modelled
-- **The back isn't cut in one with the sleeve.** The raglan library makes a front and a back
-  sleeve, each sewn to the body along a raglan line, with an over-arm seam. Merging the back
-  body with both sleeve halves means turning the sleeve down over the underarm, as a kimono
-  cut does, and isn't built. The look is the same from the front: a raglan line from the neck
-  to the underarm. (2026-11-01: the balmacaan's one-piece raglan sleeve, `raglanPieces`, is
-  the first step. The kimono dress's sleeve, 2026-11-02, is on the yoke library and doesn't carry
-  over to the raglan body, so the back-in-one is still to do.)
-- **The raglan line** runs from the neck to the armhole notch (`lib/raglan.mjs`), not to the
-  underarm.
+- The joined back reuses the balmacaan raglan section and sleeve-cap placement. Its neck-to-sleeve
+  top edge is curved to equal the front raglan seam at each size; the shoulder and underarm sleeve
+  edges retain the library's matched sleeve lengths. This reconstructs the source's stated seam
+  relationship, but its curve is an adaptation to Brian's block rather than Simons' original point
+  draft. The garment has not been sewn or fitted.
 - **The pocket is straight**, not slanted.
 - **The lapel** is the convertible collar worn open, not a separately shaped gorge and lapel.
 
 ## Pieces
-Back (on the fold), front, facing, collar, front and back raglan sleeves (cut 2 each), lower
-pocket and flap (cut 2 each; flaps also in lining).
+Back and back sleeve together (on the fold, cut once), front, facing, collar, front raglan sleeve
+(cut 2), lower pocket and flap (cut 2 each; flaps also in lining).
 
 ## Construction
 The following order is a proposed method for this unsewn draft.
 1. P8: with lower pockets on, hem and turn each patch, topstitch it on its front mark, and add its flap.
-2. A and C: join each split raglan sleeve along the over-arm edge, then sew it into the front and back raglan lines.
-3. F and B: close the sleeve underarms and coat side seams from cuff to hem.
+2. A, C and F: join the front sleeve to the combined back-and-sleeve piece along the over-arm,
+   raglan and underarm seams.
+3. B: close the coat side seams from underarm to hem.
 4. G, D and E: make the collar, attach it to the neck and join the facings to the front edges.
-5. H and BH: turn the coat and sleeve hems, work right-front buttonholes, and attach left-front buttons.
+5. H, SH and BH: turn the coat and sleeve hems, work right-front buttonholes, and attach
+   left-front buttons.
 

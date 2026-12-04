@@ -34,6 +34,7 @@ options:
   pocketFlaps: { bool: true }
   pocketShape: { dflt: rounded }
   handPockets: { bool: false }
+  backSleeveInOne: { bool: true, menu: style, description: "Cut the back and back sleeve together as one piece." }
   vent: { bool: false } # the back's CB is straight, no vent drawn
 
 pieces:
@@ -42,7 +43,7 @@ pieces:
     prefix: mackinaw # named like the inherited pieces
     from: brian.back
     hide: tree
-    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, belt, beltWidth, sleeveStyle, vent, ventLength, ventWidth, hemFlare, armholeDepth] # hemFlare: the side seams let out to the hem; armholeDepth: Brian's, lowered
+    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, belt, beltWidth, sleeveStyle, vent, ventLength, ventWidth, hemFlare, armholeDepth, backSleeveInOne] # hemFlare: the side seams let out to the hem; armholeDepth: Brian's, lowered
     let:
       # Belt band: width from the chest, set a little above the waist (Simons: D down ~1 5/8")
       beltW: chest * beltWidth
@@ -57,8 +58,33 @@ pieces:
       - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: belt }
       - markLine: { id: beltTop, from: [0, beltY], to: [sideHem.x, beltY], class: mark dashed, if: belt }
       - markLine: { id: beltBottom, from: [0, beltY + beltW], to: [sideHem.x, beltY + beltW], class: mark dashed, if: belt }
+      - hidePiece: { if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster' and backSleeveInOne and raglanPieces == 'two'" }
 
-# Adapt inherited coat codes to the default split raglan sleeve.
+  backSleeveInOne:
+    part: raglanBackSleeve
+    from: back
+    front: front
+    after: [back, front]
+    nr: 13
+    options: [sleeveLengthBonus, backSleeveInOne, raglanPieces, sleeveStyle, collarStyle]
+    if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster' and backSleeveInOne and raglanPieces == 'two'"
+
+  backSleeve:
+    prefix: mackinaw
+    part: raglanSleeve
+    after: [back, front]
+    which: back
+    nr: 13
+    options: [sleeveLengthBonus, backSleeveInOne]
+    if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster' and raglanPieces == 'two' and not backSleeveInOne"
+
+variants:
+  split-back:
+    name: Split back sleeve
+    description: "The back and back sleeve are separate pieces, for comparison with the joined default."
+    options: { backSleeveInOne: false }
+
+# Adapt inherited coat codes to the back-and-sleeve piece and front raglan sleeve.
 patternMap:
   merge: true
   codes:
@@ -68,26 +94,50 @@ patternMap:
       at:
         - { part: frontSleeve, between: [raglanNeck, overarmBottom], optional: true }
         - { part: backSleeve, between: [raglanNeck, overarmBottom], optional: true }
+        - { part: backSleeveInOne, path: overarm, along: 0.5, optional: true }
     C:
       name: raglan body-to-sleeve join
       stitch: SS
       at:
         - { part: front, path: raglan, along: 0.5, optional: true }
         - { part: back, path: raglan, along: 0.5, optional: true }
+        - { part: backSleeveInOne, path: raglan, along: 0.5, optional: true }
+    B:
+      name: side seams
+      stitch: SS
+      drape: side
+      at:
+        - { part: front, between: [armhole, hem] }
+        - { part: back, between: [armhole, hem], optional: true }
+        - { part: backSleeveInOne, between: [armhole, hem], optional: true }
+    D:
+      name: neckline and collar
+      stitch: SS
+      at:
+        - { part: front, path: frontCollar, along: 0.5, optional: true }
+        - { part: back, path: backCollar, along: 0.5, optional: true }
+        - { part: backSleeveInOne, path: backCollar, along: 0.5, optional: true }
+        - { part: collar, path: neck, along: 0.5, optional: true }
     F:
       name: raglan underarm seam
       stitch: SS
       at:
         - { part: frontSleeve, between: [bicepsLeft, wristLeft], optional: true }
         - { part: backSleeve, between: [bicepsRight, wristRight], optional: true }
+        - { part: backSleeveInOne, between: [bicepsLeft, wristLeft], optional: true }
     H:
       name: coat and raglan sleeve hems
       stitch: TS
       at:
         - { part: front, path: hemBase, along: 0.5 }
-        - { part: back, path: hemBase, along: 0.5 }
+        - { part: back, path: hemBase, along: 0.5, optional: true }
+        - { part: backSleeveInOne, path: hemBase, along: 0.5, optional: true }
         - { part: frontSleeve, path: hemBase, along: 0.5, optional: true }
         - { part: backSleeve, path: hemBase, along: 0.5, optional: true }
+    SH:
+      name: joined back sleeve hem
+      stitch: TS
+      at: [{ part: backSleeveInOne, path: wristHem, along: 0.5, optional: true }]
     P6: null
     BT: null
     CB: null

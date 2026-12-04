@@ -1258,6 +1258,9 @@ options:
     title: Raglan sleeve pieces
     description: The raglan sleeve in two pieces with an over-arm seam, or in one with a dart at the shoulder.
     choices: { two: Two pieces, one: One piece }
+  backSleeveInOne:
+    title: Back and sleeve together
+    description: Cut the back and back sleeve as one piece, as in the mantle source.
   sleeveSlit:
     title: Sleeve opening
     description: Length of the bound slit at the back of the sleeve's hem, as a share of the wrist (0 for none).

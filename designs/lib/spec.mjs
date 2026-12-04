@@ -28,7 +28,7 @@ import {
   adaptedCredit,
 } from './coat.mjs'
 import { markPocket, pocketPart, flapPart, beltPart, setInPocketPart } from './pockets.mjs'
-import { applyRaglan, raglanSleevePart } from './raglan.mjs'
+import { applyRaglan, raglanSleevePart, raglanBackSleevePart } from './raglan.mjs'
 import { backYokeCut, backPanelPart, frontYokeCut, frontPanelPart } from './panels.mjs'
 import { hoodPart } from './hood.mjs'
 import {
@@ -251,6 +251,8 @@ const factories = {
   belt: (p, ctx) => beltPart({ name: p.name, after: ctx.after(p), piece: p.piece, nr: p.nr, enabled: enabledBy(p.if) }),
   raglanSleeve: (p, ctx) =>
     raglanSleevePart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
+  raglanBackSleeve: (p, ctx) =>
+    raglanBackSleevePart({ name: p.name, from: ctx.parts[p.from], front: ctx.parts[p.front], after: ctx.after(p), nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
   // One panel of a back cut across the body; `from` is the hidden whole back
   backPanel: (p, ctx) =>
     backPanelPart({
