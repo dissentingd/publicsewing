@@ -44,6 +44,12 @@ const polyPath = (Path, Point, pts) => {
 function drawPolygon(sh, pts, dist) {
   const { paths, Path, Point, sa } = sh
   paths.seam = polyPath(Path, Point, pts).addClass('fabric')
+  // Corners by number for pattern-map anchors: c0, c1, ... from the first, r1, r2, ... from the
+  // last, so a map can name an edge (a hem: between [r2, r1]) whatever a piece's style adds
+  pts.forEach((p, i) => {
+    sh.points[`c${i}`] = new Point(...p)
+    sh.points[`r${pts.length - i}`] = new Point(...p)
+  })
   if (sa) paths.sa = polyPath(Path, Point, offsetPolygon(pts, dist ?? pts.map(() => sa))).addClass('fabric sa')
 }
 
@@ -111,6 +117,13 @@ export function draftSuitBody(sh, args) {
     .join(left)
     .close()
   paths.seam = seam.addClass('fabric')
+  // Named corners for pattern-map anchors (L the wearer's left front, at x = 0; R the right, at W)
+  Object.assign(points, {
+    edgeTopL: P(-ext, nd), openingL: P(0, opening), crotchCfL: P(0, frontCrotch), hemCfL: P(0, T), hemSlitL: P(xC - taper, T),
+    crotch: P(xC, crotch), hemSlitR: P(xC + taper, T), hemCfR: P(W, T), crotchCfR: P(W, frontCrotch), openingR: P(W, opening),
+    edgeTopR: P(W + ext, nd), cfNeckL: P(0, nd), neckL: P(nh, 0), slashFrontL: P(xL - SLASH, 0), armL: P(xL, D),
+    slashBackL: P(xL + SLASH, 0), slashBackR: P(xR - SLASH, 0), armR: P(xR, D), slashFrontR: P(xR + SLASH, 0),
+  })
 
   if (sa) {
     // The allowance round the outline without the slits (hems take `hem`), then each armhole
@@ -327,12 +340,6 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
     const n = pts.length
     const dist = pts.map((_, i) => (i === fold ? 0 : (allowance[i] ?? 1) * sa))
     drawPolygon(sh, pts, sa ? dist : undefined)
-    // Corners by number for pattern-map anchors: c0, c1, ... from the first, r1, r2, ... from the
-    // last, so a map can name an edge (the hem: between [r2, r1]) whatever the piece's style adds
-    pts.forEach((p, i) => {
-      sh.points[`c${i}`] = new Point(...p)
-      sh.points[`r${n - i}`] = new Point(...p)
-    })
     if (fold >= 0) {
       const [a, b] = [pts[fold], pts[(fold + 1) % n]]
       paths.fold = new Path().move(new Point(...a)).line(new Point(...b)).addClass('help dashed')

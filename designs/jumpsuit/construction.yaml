@@ -1,0 +1,14 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: jumpsuit
+steps:
+  - { order: 1, action: pockets, pieces: [7, 8, 1], placements: [P], stitches: [TS], whenAny: [breastPockets, lowerPockets] }
+  - { order: 2, action: facings, pieces: [5], seams: [E], stitches: [SS] }
+  - { order: 3, action: shoulders, seams: [A], stitches: [SS] }
+  - { order: 4, action: collar band, pieces: [6], seams: [N], stitches: [SS] }
+  - { order: 5, action: sleeve underarms and gussets, pieces: [2, 3], seams: [U], stitches: [SS] }
+  - { order: 6, action: armholes, seams: [S], stitches: [SS] }
+  - { order: 7, action: inseams, seams: [I], stitches: [SS] }
+  - { order: 8, action: crotch gusset, pieces: [4], seams: [G], stitches: [SS] }
+  - { order: 9, action: front crotch seam, seams: [X], stitches: [SS] }
+  - { order: 10, action: buttonholes, buttons and hems, placements: [BH], seams: [H], stitches: [BH, HS] }
