@@ -110,3 +110,21 @@ variants:
     name: Drop-waist dress
     description: A long darted bodice joined to a gathered skirt above the seat.
     options: { dressJoinShift: 0.65, skirtStyle: gathered, skirtLength: 0.5 }
+
+patternMap:
+  pieces: { front: 1, back: 2, skirtFront: 3, skirtBack: 4, sleeve: 5 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: binding, key: bind the edge with a bias strip, or face it with a lining }
+  # each skirt's seam runs waist, side, hem, then closes up the centre
+  codes:
+    D: { name: bodice darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
+    N: { name: neckline binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, sideHem] }, { part: back, between: [armhole, waistSide] }, { part: skirtFront, path: seam, along: 0.45 }, { part: skirtBack, path: seam, along: 0.35 }] }
+    W: { name: skirt to bodice, stitch: SS, at: [{ part: front, between: [cfHem, sideHem] }, { part: back, between: [cbWaist, waistSide] }, { part: skirtFront, path: seam, along: 0.05 }, { part: skirtBack, path: seam, along: 0.05 }] }
+    Z: { name: centre back seam and zip, stitch: SS, at: [{ part: back, between: [neckCb, bustCenter] }] }
+    C: { name: armhole binding, or sleeve, stitch: SS, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }] }
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    H: { name: hem, stitch: HS, at: [{ part: skirtFront, path: seam, along: 0.65 }, { part: skirtBack, path: seam, along: 0.65 }] }

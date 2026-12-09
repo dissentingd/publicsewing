@@ -75,11 +75,10 @@ to measure or openly licensed. None was used.
 
 ## Construction
 
-1. Sew the bodice darts: the waist darts front and back, the bust dart at the side. Sew the skirt
-   darts.
-2. Sew the shoulder seams. Finish the neck (and armholes, if sleeveless) with bias binding or a
-   lining.
-3. Sew the bodice and skirt side seams. Gather a gathered skirt's waist to the bodice's.
-4. Sew the skirt to the bodice at the selected join, matching side seams and darts where present.
-5. Sew the centre back seam below the zip's notch, and put in the zip from the neck to the notch.
-6. Set in the sleeves, if any. Hem.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. D: sew the bodice darts, the waist darts on the front (1) and back (2) and the bust dart at the side; sew the skirt's waist darts.
+2. A and N: sew the shoulder seams, then finish the neck with bias binding or a lining.
+3. B: sew the bodice side seams and the side seams of the skirt front (3) and back (4). Gather a gathered skirt's waist to the bodice's.
+4. W: sew the skirt to the bodice at the selected join, matching side seams and darts where present.
+5. Z: sew the centre back seam below the zip's notch, and put in the zip from the neck to the notch.
+6. C, F and H: bind the armholes of a sleeveless dress, or close the sleeves (5) and set them in; then hem.
