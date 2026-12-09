@@ -1,0 +1,13 @@
+# References for the independently written steps in BRIEF.md's Construction section.
+# Codes and piece numbers are defined in spec.yaml (patternMap, merged with the barber's coat's).
+design: duffle-coat
+steps:
+  - { order: 1, action: make toggle tabs and loops, pieces: [10, 11], seams: [L], stitches: [TS] }
+  - { order: 2, action: attach optional patch pockets, pieces: [8, 1], placements: [P8], stitches: [TS], whenAny: [lowerPockets] }
+  - { order: 3, action: join shoulders and sides, pieces: [1, 2], seams: [A, B], stitches: [FF] }
+  - { order: 4, action: close and set sleeves, pieces: [3], seams: [F, C], stitches: [FF, SS] }
+  - { order: 5, action: join hood crown, pieces: [9], seams: [J], stitches: [SS] }
+  - { order: 6, action: attach hood to neckline, pieces: [9, 1, 2], seams: [D], stitches: [SS] }
+  - { order: 7, action: face front edges and finish hood opening, pieces: [5], seams: [E, K], stitches: [SS, TS] }
+  - { order: 8, action: turn and topstitch hems, seams: [H], stitches: [TS] }
+  - { order: 9, action: attach toggle closures, placements: [T], stitches: [TS] }

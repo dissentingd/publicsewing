@@ -38,7 +38,15 @@ Back on the fold, two fronts, two sleeves, two front facings, two hood halves, t
 
 ## Construction
 
-1. Transfer all front closure and pocket marks. Sew and topstitch the patch pockets at their marks.
-2. Join shoulders and side seams, sew sleeves and set them into the armholes. Join the hood crown seam and attach the hood to the neckline.
-3. Face the front and hood opening, turning the facing inside. Turn and stitch sleeve and body hems.
-4. Fold and sew six tabs and three loop strips. Attach three paired tab positions across the front, placing the loop strips on one side and the toggle hardware on the other. Reinforce and pull-test each closure after sewing.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement
+codes on the pattern pieces; numbers are the pieces.
+1. L: fold and stitch the six toggle tabs (10) and the three loop strips (11).
+2. P8: when selected, turn the patch pockets' (8) edges and topstitch them to the fronts (1) at their marks.
+3. A and B: join the fronts (1) to the back (2) at the shoulders and sides with flat-felled seams.
+4. F and C: close each sleeve's (3) underarm seam, then set it into the armhole.
+5. J: join the two hood halves (9) along the crown.
+6. D: stitch the hood (9) to the neckline of the fronts (1) and back (2), matching centre back.
+7. E and K: sew the facings (5) to the front edges and turn them inside, then turn and topstitch the hood opening.
+8. H: turn and topstitch the body and sleeve hems.
+9. T: at each toggle position, stitch a pair of tabs, with a loop strip under the tabs on one front
+   and the toggle on the other. Reinforce each one and pull-test it.
