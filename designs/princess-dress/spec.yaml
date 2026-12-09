@@ -58,3 +58,34 @@ variants:
     name: Armhole princess dress
     description: Princess seams rise from the armhole instead of the shoulder.
     options: { dartPosition: armhole }
+
+patternMap:
+  pieces: { backInside: 1, backOutside: 2, frontInside: 3, frontOutside: 4 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: binding, key: bind the edge with a bias strip, or face it with a lining }
+    ZS: { name: zip, key: set the zip with a zip foot }
+  # princessHip and outerHip are each panel's hem corners; a chord's middle is moved onto the seam line
+  codes:
+    P:
+      name: princess seam
+      stitch: SS
+      at:
+        - { part: backInside, between: [princessHip, dartTip] }
+        - { part: backOutside, between: [princessHip, shoulder] }
+        - { part: frontInside, between: [princessHip, shoulderDartInside] }
+        - { part: frontOutside, between: [princessHip, shoulderDartOutside] }
+    A: { name: shoulder, stitch: SS, at: [{ part: backInside, between: [hps, shoulderPoint] }, { part: frontInside, between: [hps, shoulderDartInside] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: backOutside, between: [armhole, outerHip] }, { part: frontOutside, between: [armhole, outerHip] }] }
+    N: { name: neckline, stitch: BD, at: [{ part: backInside, between: [hps, cbNeck] }, { part: frontInside, between: [hps, cfNeck] }] }
+    R: { name: armhole, stitch: BD, at: [{ part: backOutside, path: armhole, along: 0.3 }, { part: frontOutside, between: [armhole, shoulder] }] }
+    Z: { name: centre back seam and zip, stitch: ZS, at: [{ part: backInside, between: [cbNeck, cbWaist] }] }
+    H:
+      name: hem
+      stitch: HS
+      at:
+        - { part: backInside, between: [outerHip, princessHip] }
+        - { part: backOutside, between: [princessHip, outerHip] }
+        - { part: frontInside, between: [outerHip, princessHip] }
+        - { part: frontOutside, between: [princessHip, outerHip] }

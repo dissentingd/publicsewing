@@ -36,7 +36,8 @@
 
 ## Construction
 
-1. Sew each front side panel to the centre front, matching the princess seam and waist points. Do the same for the back.
-2. Sew shoulders and side seams; finish neck and armholes with binding or a lining.
-3. Sew centre back below the zip notch and install the zip above it.
-4. Hem the dress.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. P: sew each front side panel (4) to the centre front (3), matching the princess seam and waist points; do the same for the back, the side panels (2) to the centre backs (1).
+2. A, B, N and R: sew the shoulders and side seams, then finish the neck and armholes with binding or a lining.
+3. Z: sew the centre back below the zip's notch and put in the zip above it.
+4. H: hem the dress.
