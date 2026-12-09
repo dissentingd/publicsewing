@@ -56,11 +56,9 @@ measure or openly licensed. None was used.
 
 ## Construction
 
-1. Sew the shoulder seams.
-2. Set in the sleeves flat, then sew each side seam and sleeve seam in one.
-3. Fold the hem band in half lengthwise and sew it to the hem, its ends at the front edges. Sew on
-   the cuffs as rings.
-4. Interface the buttonhole end of the front band. Fold it in half lengthwise and sew it on from the
-   foot of one front, up it, round the neck and down the other, matching the notches: flat along the
-   fronts, stretched between the V points.
-5. Make the buttonholes and sew on the buttons.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. A: join the fronts (1) and back (2) at the shoulders.
+2. C and B: set the sleeves (3) in flat, then sew each side and sleeve seam in one.
+3. R and H: fold the hem band (6) in half lengthwise and sew it to the hem, its ends at the front edges, and sew on the cuffs (5) as rings; in the plain variant, turn and stitch the hems instead.
+4. FB: interface the buttonhole end of the front band (4), fold it in half lengthwise and sew it on from the foot of one front, up it, round the neck and down the other, matching the notches: flat along the fronts, stretched between the V points.
+5. BH: make the buttonholes and sew on the buttons.
