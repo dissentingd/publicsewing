@@ -48,5 +48,4 @@ codes on the pattern pieces; numbers are the pieces.
 6. D: stitch the hood (9) to the neckline of the fronts (1) and back (2), matching centre back.
 7. E and K: sew the facings (5) to the front edges and turn them inside, then turn and topstitch the hood opening.
 8. H: turn and topstitch the body and sleeve hems.
-9. T: at each toggle position, stitch a pair of tabs, with a loop strip under the tabs on one front
-   and the toggle on the other. Reinforce each one and pull-test it.
+9. T: at each toggle position, stitch a pair of tabs, with a loop strip under the tabs on one front and the toggle on the other. Reinforce each one and pull-test it.

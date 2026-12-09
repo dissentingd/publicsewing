@@ -52,11 +52,10 @@ front patch pocket with a folded facing. It leaves the leg length to the maker.
 
 ## Construction
 
-1. Fold the top extension of each pocket inside at its marked line. Finish the raw edge, then
-   stitch the pocket to its front placement, leaving its top open.
-2. Sew each front to its back at the outseam and inseam. Finish the allowances for wear next
-   to the skin.
-3. Sew the centre front and centre back crotch seams together without leaving a fly opening.
-4. Fold and stitch the waist casing, leaving a short gap. Thread in elastic, join its ends, and
-   close the gap.
-5. Turn and stitch the curved leg hems.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement
+codes on the pattern pieces; numbers are the pieces.
+1. P: when selected, fold the pocket's (3) top extension inside at its marked line and finish the raw edge, then stitch the pocket to its placement on the front (1), leaving its top open.
+2. O and I: sew each front (1) to its back (2) at the outseam and inseam. Finish the allowances for wear next to the skin.
+3. X: sew the centre front and centre back crotch seams together without leaving a fly opening.
+4. C: fold and stitch the waist casing, leaving a short gap. Thread in elastic, join its ends, and close the gap.
+5. H: turn and stitch the curved leg hems.
