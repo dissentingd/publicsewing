@@ -94,3 +94,18 @@ variants:
     name: Long
     description: "Near the floor: Pivnick drafts to the floor and measures the hem up from there."
     options: { dolmanLength: 0.9 }
+
+patternMap:
+  pieces: { front: 1, back: 2, collar: 3 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; ease at the shoulder tip" }
+    FS: { name: facing, key: fold the facing back on its line and press }
+    HS: { name: hem, key: ease the fullness in and stitch a narrow hem }
+    BH: { name: buttonhole, key: machine buttonhole }
+  # the cape pieces' edges (lib/cape.mjs capePart): capeNeck, capeSide, capeHem, and the one piece's capeTop
+  codes:
+    B: { name: shoulder and side seam, stitch: SS, at: [{ part: front, path: capeSide, along: 0.5, optional: true }, { part: back, path: capeSide, along: 0.5, optional: true }] }
+    F: { name: front facing fold, stitch: FS, kind: placement, at: [{ part: front, path: lapFold, along: 0.5, optional: true }] }
+    K: { name: collar to neck, stitch: SS, at: [{ part: front, path: capeNeck, along: 0.5, optional: true }, { part: back, path: capeNeck, along: 0.5, optional: true }, { part: collar, path: neck, along: 0.15 }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, path: capeHem, along: 0.5, optional: true }, { part: back, path: capeHem, along: 0.5, optional: true }] }
+    BH: { name: buttonholes, stitch: BH, kind: closure, at: [{ part: front, point: button0, optional: true }] }

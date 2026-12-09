@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are the cape's (cape/spec.yaml, patternMap), inherited.
+design: cape-overcoat
+steps:
+  - { order: 1, action: shoulder and side seams, or darts, pieces: [1, 2], seams: [B, D], stitches: [SS] }
+  - { order: 2, action: front stand and facing, placements: [F], stitches: [FS] }
+  - { order: 3, action: collar, pieces: [3], seams: [K], stitches: [SS] }
+  - { order: 4, action: level and hem, seams: [H], stitches: [HS] }
+  - { order: 5, action: buttonholes and buttons, placements: [BH], stitches: [BH] }

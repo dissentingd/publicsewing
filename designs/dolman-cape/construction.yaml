@@ -1,0 +1,8 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: dolman-cape
+steps:
+  - { order: 1, action: darts, pieces: [1, 2] }
+  - { order: 2, action: shoulder and side seams, seams: [B], stitches: [SS] }
+  - { order: 3, action: facing and collar, pieces: [3], placements: [F], seams: [K], stitches: [FS, SS] }
+  - { order: 4, action: hem, buttonholes and buttons, seams: [H], placements: [BH], stitches: [HS, BH] }

@@ -43,10 +43,12 @@ are Pivnick's.
 Front (cut 2), back (fold), collar.
 
 ## Construction
-1. Bust darts; the back's shoulder and curve darts.
-2. Shoulder and side seams in one, from the neck to the hem, matching the notches.
-3. Fold the facing back. Collar to the neck, with the facing's top.
-4. Hem, buttonholes, buttons.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. Sew the bust darts on the fronts (1), and the shoulder and curve darts on the back (2).
+2. B: sew the shoulder and side seams in one, from the neck to the hem, matching the notches.
+3. F and K: fold the facing back, then sew the collar (3) to the neck with the facing's top.
+4. H and BH: hem, then make the buttonholes and sew on the buttons.
 
 ## Checks
 `test/dolman-cape.test.mjs`: every size, the default, long, short with no hip extension, and wide. Side seams above and below the
