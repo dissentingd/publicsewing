@@ -78,3 +78,18 @@ variants:
     name: More growing room
     description: More body and leg space for a baby between sizes; check the sleepwear fabric requirements.
     options: { seatEase: 0.1, babyLegLength: 0.95 }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, gusset: 4, ankleCuff: 5, wristCuff: 6, frontFacing: 7, legFacing: 8 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; secure thread ends" }
+    FS: { name: facing, key: fold and stitch the facing, its marked edge left open }
+    SN: { name: snaps, key: infant-clothing snaps through the reinforced facing; pull-test each }
+  codes:
+    G: { name: gusset to crotch edges, stitch: SS, at: [{ part: front, between: [centerCrotch, fork] }, { part: back, between: [centerCrotch, fork] }, { part: gusset, path: seam, along: 0.125 }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckShoulder, shoulder] }, { part: back, between: [neckShoulder, shoulder] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [underarm, hip] }, { part: back, between: [underarm, hip] }] }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.5 }, { part: back, path: armhole, along: 0.5 }, { part: sleeve, between: [apex, underarm] }] }
+    FC: { name: front and inner-leg facings, stitch: FS, kind: placement, at: [{ part: frontFacing, path: seam, along: 0.3 }, { part: legFacing, path: seam, along: 0.3 }] }
+    R: { name: rib cuffs, stitch: SS, at: [{ part: front, between: [outerHem, innerHem] }, { part: back, between: [outerHem, innerHem] }, { part: ankleCuff, path: seam, along: 0.3 }, { part: wristCuff, path: seam, along: 0.3 }] }
+    S: { name: snaps, stitch: SN, kind: closure, at: [{ part: front, snippet: snap3 }] }
