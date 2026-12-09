@@ -66,3 +66,19 @@ variants:
     name: Sleeveless
     description: A short darted blouse with bound armholes.
     options: { sleeves: none }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: facing or binding, key: face or bind the edge }
+    BH: { name: buttonhole, key: machine buttonhole }
+  codes:
+    D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
+    O: { name: centre back opening and facing, stitch: BD, at: [{ part: back, between: [neckCb, cbWaist] }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
+    N: { name: neckline, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
+    C: { name: armhole and sleeve, or armhole finish, stitch: SS, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, between: [armhole, hipSide] }, { part: back, between: [armhole, hipSide] }, { part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, between: [hipCenter, hipSide] }, { part: back, between: [hipCenter, hipSide] }] }

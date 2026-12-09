@@ -45,8 +45,9 @@ The close fitting, short blouse worn with a saree, a short sleeve, and an openin
 
 ## Construction
 
-1. Sew the front bust darts and the front and back waist darts.
-2. Fit the two back edges, add a facing cut to follow each centre back edge, and mark paired button positions. Sew and turn the facings.
-3. Sew the shoulder seams and finish the neckline with a facing or binding.
-4. Sew in the sleeves, then close the side and sleeve seams. For the sleeveless variant, finish the armholes instead.
-5. Work the buttonholes and sew on buttons, then hem the blouse and sleeves.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. D: sew the front (1) bust darts and the front and back (2) waist darts.
+2. O: fit the two back edges, cut a facing to follow each centre back edge, and mark paired button positions; sew and turn the facings.
+3. A and N: sew the shoulder seams and finish the neckline with a facing or binding.
+4. C and B: sew in the sleeves (3), then close the side and sleeve seams; for the sleeveless variant, finish the armholes instead.
+5. H: work the buttonholes and sew on the buttons, then hem the blouse and sleeves.
