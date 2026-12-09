@@ -108,3 +108,26 @@ variants:
     name: Rugby shirt
     description: A deeper collar, a long, wide placket and rib cuffs, with long sleeves.
     options: { neckFinish: collar, collarHeight: 0.22, placketDepth: 0.4, placketWidth: 0.1, useCuffRibbing: true }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, placket: 4, neckBand: 5, collar: 6, cuff: 7, hemBand: 8 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+    BH: { name: buttonhole, key: machine buttonhole }
+  codes:
+    P: { name: placket opening, stitch: SS, kind: placement, at: [{ part: front, path: placket, along: 0.5 }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    N:
+      name: neckband or collar to neckline
+      stitch: SS
+      at:
+        - { part: front, path: frontNeck, along: 0.5 }
+        - { part: back, path: backNeck, along: 0.5 }
+        - { part: neckBand, path: seam, along: 0.2, optional: true }
+        - { part: collar, path: seam, along: 0.2, optional: true }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }, { part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    R: { name: rib cuffs and hem band, stitch: SS, at: [{ part: cuff, path: seam, along: 0.3, optional: true }, { part: hemBand, path: seam, along: 0.3, optional: true }] }
+    H: { name: hems, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }] }
+    BH: { name: placket buttonholes, stitch: BH, kind: closure, at: [{ part: front, point: placketTop }] }
