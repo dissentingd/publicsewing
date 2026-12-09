@@ -49,10 +49,8 @@ their side seams hang alike.
 
 ## Construction
 
-1. Measure the fabric's bias stretch. Cut a test garment with the grainlines parallel on both
-   panels. Keep the fabric supported while handling and sewing it.
-2. Sew the side seams, matching waist and seat notches. Finish them lightly.
-3. Finish the neckline and arm openings with a narrow turned edge or bias binding. Fold and
-   stitch each strap, turn it, and attach it at the marked top ends. Adjust its length on the wearer.
-4. Let the slip hang overnight. Fit its side seams, then mark the level hem while worn or on
-   a form. Trim the uneven drop and make a narrow hem.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. Measure the fabric's bias stretch, then cut a test garment with the grainlines parallel on the front (1) and back (2). Keep the fabric supported while handling and sewing it.
+2. B: sew the side seams, matching the waist and seat notches, and finish them lightly.
+3. N and S: finish the neckline and arm openings with a narrow turned edge or bias binding. Fold, stitch and turn each strap (3) and attach it at the marked strap ends; adjust its length on the wearer.
+4. H: let the slip hang overnight, fit its side seams, then mark a level hem while it is worn or on a form. Trim the uneven drop and make a narrow hem.

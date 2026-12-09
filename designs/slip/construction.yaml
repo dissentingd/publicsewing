@@ -1,0 +1,8 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: slip
+steps:
+  - { order: 1, action: measure bias stretch and cut a test, pieces: [1, 2] }
+  - { order: 2, action: sew side seams, seams: [B], stitches: [SS] }
+  - { order: 3, action: finish edges and attach straps, pieces: [3], seams: [N, S], stitches: [BD, SS] }
+  - { order: 4, action: hang, fit and hem, seams: [H], stitches: [HS] }

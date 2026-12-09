@@ -95,3 +95,17 @@ variants:
     name: Slip dress
     description: A longer bias-cut dress with extra flare below the hip.
     options: { slipLength: 0.62, hemFlare: 0.12 }
+
+patternMap:
+  pieces: { front: 1, back: 2, straps: 3 }
+  stitches:
+    SS: { name: straight seam, key: "short stitch, eased with the bias; finish lightly" }
+    BD: { name: narrow edge, key: a narrow turned edge or bias binding }
+    HS: { name: narrow hem, key: a narrow hem, after the slip has hung }
+  # panel corners (lib/flat.mjs polygonPart): neck c0 to c1, strap end c1 to c2, arm opening c2 to c4,
+  # side c4 to c7 (waist notch c5, seat notch c6), hem c7 to c8, fold c8 to c0
+  codes:
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [c5, c6] }, { part: back, between: [c5, c6] }] }
+    N: { name: neckline and arm openings, stitch: BD, at: [{ part: front, between: [c0, c1] }, { part: back, between: [c0, c1] }, { part: front, between: [c2, c3] }, { part: back, between: [c2, c3] }] }
+    S: { name: straps to strap ends, stitch: SS, at: [{ part: front, between: [c1, c2] }, { part: back, between: [c1, c2] }, { part: straps, between: [c0, c1] }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, between: [c7, c8] }, { part: back, between: [c7, c8] }] }
