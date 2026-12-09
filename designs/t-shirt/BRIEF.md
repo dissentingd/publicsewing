@@ -46,7 +46,9 @@ Back (on the fold), front (cut as a pair), two short sleeves and a crew-neck ban
 
 ## Construction
 
-1. Sew shoulder seams and join the front and back at the shoulders.
-2. Sew the collar band into a ring, quarter it, and attach it evenly to the neckline.
-3. Set in the sleeves, then sew each underarm and side seam in one pass.
-4. Hem sleeve ends and body.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. A: join the front (1) and back (2) at the shoulders.
+2. D: sew the neckband (4) into a ring, quarter it, and stretch it evenly onto the neckline.
+3. C: set the sleeves (3) into the armholes flat.
+4. F and B: sew each underarm and side seam in one pass.
+5. H: hem the sleeve ends and the body.
