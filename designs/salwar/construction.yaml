@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: salwar
+steps:
+  - { order: 1, action: join kalis to centre panels, pieces: [2, 1], seams: [K], stitches: [SS] }
+  - { order: 2, action: crotch seams, seams: [X], stitches: [SS] }
+  - { order: 3, action: inseams, seams: [I], stitches: [SS] }
+  - { order: 4, action: belt sides and gather legs into belt, pieces: [3], seams: [S, G], stitches: [SS, GS] }
+  - { order: 5, action: casing and hems, placements: [C], seams: [H], stitches: [ES, HS] }
