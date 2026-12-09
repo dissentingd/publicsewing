@@ -3,14 +3,23 @@
 // the pattern maps (lib/pattern-map.mjs) find a piece by its `seam`, so without one those pieces
 // were left out of every download. joinOutline chains the visible outline edges (class `fabric`)
 // into a closed `seam`, after the piece's operations have reshaped them, and hides the edges, which
-// stay in place for the checks and operations that measure them.
+// stay in place for the checks and operations that measure them. Noble's back panels (the princess
+// and strapless dresses) have their outline whole, as one closed path named `insideSeam` or
+// `outsideSeam`: that becomes the `seam`, the original kept hidden for the checks that name it.
 
 const GAP = 0.5 // mm: edges whose ends are closer than this meet
 
 /** Give a piece with no `seam` path one made from its outline edges; leaves it alone if they don't close */
 export function joinOutline({ paths, Path }) {
-  if (paths.seam) return
-  const edges = Object.entries(paths).filter(([, p]) => !p.hidden && (p.attributes.get('class') ?? '').trim() === 'fabric')
+  if (paths.seam && !paths.seam.hidden) return
+  const edges = Object.entries(paths).filter(([, p]) => !p.hidden && String(p.attributes.get('class') || '').trim() === 'fabric')
+  const closed = edges.filter(([, p]) => p.ops.at(-1)?.type === 'close')
+  if (closed.length === 1) {
+    const [name, p] = closed[0]
+    paths.seam = p.clone().addClass('fabric')
+    paths[name].hide()
+    return
+  }
   if (edges.length < 2) return
   const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < GAP
   const left = edges.map(([name, p]) => ({ name, p }))
