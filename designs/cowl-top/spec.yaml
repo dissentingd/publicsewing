@@ -52,13 +52,13 @@ patternMap:
     SS: { name: straight seam, key: sew with a short stitch; finish raw edges }
     HS: { name: narrow hem, key: turn a narrow soft hem and stitch }
     BD: { name: binding, key: bind the edge with a bias strip }
-  # the cowl's seam runs neck edge, one short edge, upper edge, then closes along the other short edge
+  # cowl corners (lib/flat.mjs polygonPart): neck edge c0 to c1, short edges c1 to c2 and c3 to c0, upper edge c2 to c3
   codes:
     D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, hipSide] }, { part: back, between: [armhole, hipSide] }] }
-    J: { name: cowl centre-back join, stitch: SS, at: [{ part: cowl, path: seam, along: 0.385 }] }
-    N: { name: cowl to neckline, stitch: SS, at: [{ part: cowl, path: seam, along: 0.16 }, { part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
-    K: { name: cowl upper edge, stitch: HS, at: [{ part: cowl, path: seam, along: 0.66 }] }
+    J: { name: cowl centre-back join, stitch: SS, at: [{ part: cowl, between: [c1, c2] }, { part: cowl, between: [c3, c0] }] }
+    N: { name: cowl to neckline, stitch: SS, at: [{ part: cowl, between: [c0, c1] }, { part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
+    K: { name: cowl upper edge, stitch: HS, at: [{ part: cowl, between: [c2, c3] }] }
     R: { name: armhole binding, stitch: BD, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }] }
     H: { name: hem, stitch: HS, at: [{ part: front, between: [hipCenter, hipSide] }, { part: back, between: [hipCenter, hipSide] }] }

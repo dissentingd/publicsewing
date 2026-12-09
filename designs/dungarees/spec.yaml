@@ -114,11 +114,11 @@ patternMap:
     B:
       name: bib to front waist
       stitch: SS
-      at: [{ part: front, between: [styleWaistOut, styleWaistIn] }, { part: bib, path: seam, along: 0.1 }]
+      at: [{ part: front, between: [styleWaistOut, styleWaistIn] }, { part: bib, between: [c0, c1] }]
     S:
       name: side-opening stands and facings
       stitch: SS
       at: [{ part: front, between: [styleWaistOut, seatOut] }]
     SP: { name: side pocket bag, stitch: SS, at: [{ part: sidePocketBag, path: seam, along: 0.3, optional: true }] }
     Z: { name: fly with shield and facing, stitch: TS, kind: placement, at: [{ part: front, path: fly, along: 0.5 }] }
-    R: { name: braces to raised back, stitch: SS, at: [{ part: strap, path: seam, along: 0.05 }] }
+    R: { name: braces to raised back, stitch: SS, at: [{ part: strap, between: [c0, c1] }] }

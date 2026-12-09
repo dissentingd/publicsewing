@@ -39,7 +39,8 @@ Front bodice on the fold, two back bodices, front skirt on the fold, two back sk
 
 ## Construction
 
-1. Sew the front and back bodice darts. Join the side seams, then test the upper-edge fit and the raised skirt join.
-2. Sew and turn the two neck ties. Attach them securely to the narrow front shoulder points; finish the V neck, curved arm openings and low back edge with a suitable facing or binding.
-3. Sew skirt side seams and any darts. Join skirt to bodice, matching centres and side seams.
-4. Install the centre-back zip, close the remaining back seam and hem the dress. Try it on and adjust the ties and edges before final finishing.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. D and B: sew the front (1) and back (2) bodice darts, join the side seams, then test the upper-edge fit and the raised skirt join.
+2. T and E: sew and turn the two neck ties (5) and attach them securely to the narrow front shoulder points; finish the V neck, curved arm openings and low back edge with a facing or binding.
+3. W: sew the side seams and any darts of the skirt front (3) and back (4), then join the skirt to the bodice, matching centres and side seams.
+4. Z and H: put in the centre-back zip, close the rest of the back seam and hem the dress. Try it on and adjust the ties and edges before the final finishing.

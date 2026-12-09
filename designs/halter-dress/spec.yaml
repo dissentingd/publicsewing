@@ -102,3 +102,25 @@ variants:
     description: A straight skirt below the halter bodice.
     options: { skirtStyle: straight }
 
+
+patternMap:
+  pieces: { front: 1, back: 2, skirtFront: 3, skirtBack: 4, neckTies: 5 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: facing or binding, key: face or bind the edge }
+  # skirt corners (lib/flat.mjs polygonPart): waist from c0, side r3 to r2, hem r2 to r1
+  codes:
+    D: { name: bodice darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [halterUnderarm, joinSide] }, { part: back, between: [halterBackSide, joinSide] }, { part: skirtFront, between: [r3, r2] }, { part: skirtBack, between: [r3, r2] }] }
+    T: { name: neck ties, stitch: SS, at: [{ part: neckTies, path: seam, along: 0.3 }] }
+    E:
+      name: V neck, arm openings and back edge
+      stitch: BD
+      at:
+        - { part: front, between: [neckCf, halterTip] }
+        - { part: front, between: [halterTip, halterUnderarm] }
+        - { part: back, between: [halterBackTop, halterBackSide] }
+    W: { name: skirt to bodice, stitch: SS, at: [{ part: front, between: [joinCenter, joinSide] }, { part: back, between: [joinCenter, joinSide] }, { part: skirtFront, between: [c0, c1] }, { part: skirtBack, between: [c0, c1] }] }
+    Z: { name: centre back seam and zip, stitch: SS, at: [{ part: back, between: [halterBackTop, joinCenter] }] }
+    H: { name: hem, stitch: HS, at: [{ part: skirtFront, between: [r2, r1] }, { part: skirtBack, between: [r2, r1] }] }

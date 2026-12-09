@@ -314,7 +314,8 @@ export const suitPiecePart = ({ name, after, piece, nr, label, enabled = () => t
  *   (a pocket's place, a fold).
  * - `grain`: [[x, y], [x, y]], the grainline's ends, for a piece not cut on the straight (a bias-cut
  *   churidar); by default it runs up the middle.
- * Its edges' lengths go to `polygon.<piece>` (`edges`, `width`, `height`).
+ * Its edges' lengths go to `polygon.<piece>` (`edges`, `width`, `height`). Its corners are points
+ * `c0`... in order and `r1`... from the last, for pattern-map anchors.
  */
 export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabric', enabled = () => true, shape }) => ({
   name,
@@ -326,6 +327,12 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
     const n = pts.length
     const dist = pts.map((_, i) => (i === fold ? 0 : (allowance[i] ?? 1) * sa))
     drawPolygon(sh, pts, sa ? dist : undefined)
+    // Corners by number for pattern-map anchors: c0, c1, ... from the first, r1, r2, ... from the
+    // last, so a map can name an edge (the hem: between [r2, r1]) whatever the piece's style adds
+    pts.forEach((p, i) => {
+      sh.points[`c${i}`] = new Point(...p)
+      sh.points[`r${n - i}`] = new Point(...p)
+    })
     if (fold >= 0) {
       const [a, b] = [pts[fold], pts[(fold + 1) % n]]
       paths.fold = new Path().move(new Point(...a)).line(new Point(...b)).addClass('help dashed')
