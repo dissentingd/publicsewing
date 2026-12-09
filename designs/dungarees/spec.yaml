@@ -106,15 +106,19 @@ variants:
     options: { bibPocket: false, seatPockets: false }
 
 patternMap:
+  # merged with the bib overall's map: its patch pockets, side openings, inseams, crotch and hems carry over
   merge: true
   pieces: { backRise: null, waistband: null, bib: 10, strap: 12, flyShield: 4, flyFacing: 5, sidePocketBag: 7 }
   codes:
     W: null
     B:
-      name: front bib waist join
+      name: bib to front waist
       stitch: SS
-      at: [{ part: front, between: [styleWaistOut, styleWaistIn] }]
+      at: [{ part: front, between: [styleWaistOut, styleWaistIn] }, { part: bib, path: seam, along: 0.1 }]
     S:
       name: side-opening stands and facings
       stitch: SS
-      at: [{ part: front, between: [styleWaistOut, pocketBottom] }]
+      at: [{ part: front, between: [styleWaistOut, seatOut] }]
+    SP: { name: side pocket bag, stitch: SS, at: [{ part: sidePocketBag, path: seam, along: 0.3, optional: true }] }
+    Z: { name: fly with shield and facing, stitch: TS, kind: placement, at: [{ part: front, path: fly, along: 0.5 }] }
+    R: { name: braces to raised back, stitch: SS, at: [{ part: strap, path: seam, along: 0.05 }] }

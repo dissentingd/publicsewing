@@ -38,8 +38,14 @@ Front and integral-back trousers, front bib cut with facing, two shaped braces, 
 
 ## Construction
 
-1. Mark the fly, pocket openings, bib corners, waist and brace ends. Make and attach any patch pockets.
-2. Sew the side pocket bags to their openings and finish the fly with its shield and facing.
-3. Sew the inseams and crotch. Join the lower outseams, leaving the upper side openings free; face those edges with the stands and facings.
-4. Face the bib and attach it to the front waist. Fold and sew the tapered braces, attach their wide ends to the raised back and work the bib buttonholes at the narrow ends.
-5. Set the side and bib buttons after a fitting, then finish the leg hems.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. PB: when selected, topstitch the bib pocket (15) to the bib (10) at its mark.
+2. PS: when selected, topstitch the seat pockets (17) to the backs (2).
+3. PH: when selected, topstitch the hip pockets (16) to the fronts (1).
+4. SP: when selected, sew the side pocket bags (7) to their openings.
+5. Z: put in the fly with its shield (4) and facing (5).
+6. I, X and O: sew the inseams and the crotch seam, then the lower outseams, leaving the upper side openings free.
+7. S: face the side openings with the stands (13) and facings (14).
+8. B: face the bib (10) and join it to the front waist.
+9. R: fold and sew the tapered braces (12), attach their wide ends to the raised back, and work the buttonholes at their narrow ends.
+10. H: turn the leg hems. Set the side and bib buttons after a fitting.
