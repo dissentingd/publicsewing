@@ -152,3 +152,22 @@ variants:
     name: Long sleeves
     description: "Straight sleeves to the wrist."
     options: { sleeveLength: 1.0 }
+
+patternMap:
+  pieces: { frontPanel: 1, backPanel: 2, sleeve: 3, kali: 4, gusset: 5, placket: 6 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    BD: { name: facing or binding, key: face or bind the edge }
+    HS: { name: hem, key: turn and stitch the hem }
+  # corners (lib/flat.mjs polygonPart). Panels: neck c0 to c6, shoulder c6 to c7, side c7 to c8, hem c8 to c9,
+  # fold c9 to c0. Sleeve: fold c0 to c1, hem c1 to c2, underarm c2 to c3, top c3 to c0. Kali: top c0 to c1,
+  # slanted side c1 to c2, hem c2 to c3, straight edge c3 to c0
+  codes:
+    P: { name: neck slit and plackets, stitch: SS, kind: placement, at: [{ part: frontPanel, path: mark0, along: 0.5 }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: frontPanel, between: [c6, c7] }, { part: backPanel, between: [c6, c7] }] }
+    N: { name: neckline, stitch: BD, at: [{ part: frontPanel, between: [c2, c3] }, { part: backPanel, between: [c2, c3] }] }
+    SL: { name: sleeve top to panels, stitch: SS, at: [{ part: sleeve, between: [c3, c0] }] }
+    K: { name: kali to centre panel, stitch: SS, at: [{ part: frontPanel, between: [c7, c8] }, { part: backPanel, between: [c7, c8] }, { part: kali, between: [c3, c0] }] }
+    G: { name: gusset, stitch: SS, at: [{ part: gusset, between: [c0, c1] }, { part: kali, between: [c0, c1] }] }
+    U: { name: underarm and side seams, stitch: SS, at: [{ part: kali, between: [c1, c2] }] }
+    H: { name: hems, stitch: HS, at: [{ part: frontPanel, between: [c8, c9] }, { part: backPanel, between: [c8, c9] }, { part: kali, between: [c2, c3] }, { part: sleeve, between: [c1, c2] }] }

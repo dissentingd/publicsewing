@@ -55,13 +55,11 @@ sleeve and a square underarm gusset, at comparable proportions.
 6. Placket, cut two, each folded in half lengthways.
 
 ## Construction
-1. Cut the slit; sew a placket to each side of it, the buttonholed one on top; finish the slit's foot.
-2. Sew the shoulders; bind or face the neck.
-3. Sew each sleeve's top edge to the panels' sides, shoulder seam to the sleeve's fold, down to the
-   notches.
-4. Sew a side panel to each side of each centre panel, from the notch to the hem, its straight edge to
-   the panel.
-5. Set in the gusset: two sides to the front and back side panels' tops, two to the sleeve's underarm
-   edges up to the notches. Sew the underarm seams from the notch to the hem, and the side seams from
-   the gusset to the hem.
-6. Hem the kurta and the sleeves; sew on the buttons.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. P: cut the slit, sew a placket (6) to each side of it with the buttonholed one on top, and finish the slit's foot.
+2. A and N: sew the shoulders of the front (1) and back (2) panels, then bind or face the neck.
+3. SL: sew each sleeve's (3) top edge to the panels' sides, its fold at the shoulder seam, down to the notches.
+4. K: sew a side panel (kali, 4) to each side of each centre panel, from the notch to the hem, its straight edge to the panel.
+5. G and U: set in the gusset (5), two sides to the front and back kalis' tops and two to the sleeve's underarm edges up to the notches; then sew the underarm seams from the notch to the hem, and the side seams from the gusset to the hem.
+6. H: hem the kurta and the sleeves, and sew on the buttons.
