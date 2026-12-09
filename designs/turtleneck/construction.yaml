@@ -1,0 +1,10 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: turtleneck
+steps:
+  - { order: 1, action: join shoulders, pieces: [1, 2], seams: [A], stitches: [SS] }
+  - { order: 2, action: set sleeves and close sides, pieces: [3], seams: [C, B], stitches: [SS] }
+  - { order: 3, action: join collar into a ring, pieces: [4], seams: [J], stitches: [SS] }
+  - { order: 4, action: attach collar, seams: [N], stitches: [SS] }
+  - { order: 5, action: attach optional rib cuffs and hem band, pieces: [5, 6], seams: [R], stitches: [SS] }
+  - { order: 6, action: hem, seams: [H], stitches: [TN] }

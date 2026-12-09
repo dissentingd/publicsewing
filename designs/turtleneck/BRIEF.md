@@ -56,10 +56,10 @@ measure or openly licensed. None was used.
 
 ## Construction
 
-1. Sew the shoulder seams.
-2. Set in the sleeves flat, then sew each side seam and sleeve seam in one.
-3. Join the collar's short ends into a ring and fold it in half lengthwise, wrong sides together.
-4. Pin it to the neck edge at the quarter notches (centre back, the shoulders, centre front),
-   stretch the collar to fit between them, and sew with a stretch stitch or overlocker.
-5. Hem the sleeves and body with a twin needle or coverstitch, or sew on the cuffs and hem band
-   as the collar.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. A: join the front (1) and back (2) at the shoulders.
+2. C and B: set the sleeves (3) in flat, then sew each side and sleeve seam in one.
+3. J: join the collar's (4) short ends into a ring and fold it in half lengthwise, wrong sides together.
+4. N: pin the collar to the neck edge at its quarter notches (centre back, the shoulders, centre front), stretch it to fit between them, and sew with a stretch stitch or overlocker.
+5. R: when selected, sew on the rib cuffs (5) and hem band (6) as the collar.
+6. H: hem the sleeves and body where they have no rib, with a twin needle or coverstitch.
