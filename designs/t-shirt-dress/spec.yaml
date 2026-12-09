@@ -82,3 +82,15 @@ variants:
     name: Super-stretch knit
     description: A closer fit for a knit with about double crosswise stretch and good recovery.
     options: { chestEase: -0.03, seatEase: 0 }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, neckBinding: 4, armholeBinding: 5 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    N: { name: neck binding, stitch: SS, at: [{ part: front, path: frontNeck, along: 0.5 }, { part: back, path: backNeck, along: 0.5 }, { part: neckBinding, path: seam, along: 0.6 }] }
+    C: { name: armhole, sleeve cap or armhole binding, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }, { part: armholeBinding, path: seam, along: 0.6, optional: true }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }, { part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    H: { name: hem, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }] }

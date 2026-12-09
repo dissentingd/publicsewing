@@ -69,3 +69,15 @@ variants:
     name: Very stretchy knit
     description: A closer fit for high crosswise stretch and good recovery.
     options: { chestEase: -0.03, seatEase: 0 }
+
+patternMap:
+  pieces: { front: 1, back: 2, neckBinding: 3, armholeBinding: 4 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    A: { name: shoulder or strap, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    N: { name: neck binding, stitch: SS, at: [{ part: front, path: frontNeck, along: 0.5 }, { part: back, path: backNeck, along: 0.5 }, { part: neckBinding, path: seam, along: 0.6 }] }
+    R: { name: armhole binding, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: armholeBinding, path: seam, along: 0.6 }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }] }
+    H: { name: hem, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }] }

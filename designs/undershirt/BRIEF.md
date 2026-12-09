@@ -42,7 +42,8 @@ This is a made-to-measure Bibi adaptation, not Aldrich's drafted geometry. The a
 
 ## Construction
 
-1. Sew the shoulders and press the seams.
-2. Join the neck binding ends, fold the strip lengthwise and attach it to the neckline while stretching it gently to fit.
-3. Join and fold each armhole binding, and sew it to its armhole. Sew the side seams.
-4. Turn and stitch the hem with a stretch-compatible stitch.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. A: sew the shoulders or straps of the front (1) and back (2) and press the seams.
+2. N: join the neck binding (3) ends, fold the strip lengthwise and attach it to the neckline while stretching it gently to fit.
+3. R and B: join and fold each armhole binding (4), sew it to its armhole, then sew the side seams.
+4. H: turn and stitch the hem with a stretch-compatible stitch.

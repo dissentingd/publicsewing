@@ -39,7 +39,8 @@ The Bibi block supplies its own neck, armhole and side-seam geometry, so this is
 
 ## Construction
 
-1. Sew and press the shoulder seams.
-2. Join the short ends of the neck binding, fold it lengthwise, and sew it to the neckline while gently stretching the binding to fit.
-3. For sleeves, set each sleeve into its armhole and sew the side and sleeve seams. For the sleeveless version, join and fold each armhole binding and sew it around its armhole; then sew the side seams.
-4. Turn and stitch the hem with a stretch-compatible stitch.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. A: sew and press the shoulder seams of the front (1) and back (2).
+2. N: join the short ends of the neck binding (4), fold it lengthwise, and sew it to the neckline while gently stretching the binding to fit.
+3. C and B: set each sleeve (3) into its armhole and sew the side and sleeve seams; for the sleeveless version, join and fold each armhole binding (5), sew it around its armhole, then sew the side seams.
+4. H: turn and stitch the hem with a stretch-compatible stitch.
