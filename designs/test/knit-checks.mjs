@@ -24,6 +24,9 @@ export function checkKnitClean(pattern) {
     for (const [id, pt] of Object.entries(part.points)) {
       assert.ok(Number.isFinite(pt.x) && Number.isFinite(pt.y), `${p}.${id} is not a number`)
     }
+    // A piece the downloads and pattern map can find: one closed `seam` (lib/outline.mjs joins Bibi's edges)
+    const outlined = Object.values(part.paths).some((x) => !x.hidden && /\bfabric\b/.test(x.attributes.get('class') ?? ''))
+    if (!part.hidden && outlined) assert.ok(part.paths.seam && !part.paths.seam.hidden, `${p} has no seam path, so the downloads leave it out`)
   }
   return store
 }

@@ -61,6 +61,7 @@ import { breanna } from '../blocks/breanna.mjs'
 import { sarah } from '../blocks/sarah.mjs'
 import { bella } from '../blocks/bella.mjs'
 import { bibi } from '../blocks/bibi.mjs'
+import { joinOutline } from './outline.mjs'
 import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
@@ -699,6 +700,8 @@ export function designFromSpec(spec) {
         if (cond !== undefined && !evalValue(cond, lookup, local)) continue
         if (op.run(sh, evalMap(rest, lookup, local, op.literal)) === STOP) break
       }
+      // A block part drawn as separate edges (Bibi's front and back) gets one seam (lib/outline.mjs)
+      if (!sh.part.hidden) joinOutline(sh)
       return sh.part
     }
     parts[key] = part
