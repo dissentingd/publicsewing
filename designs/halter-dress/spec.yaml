@@ -8,7 +8,8 @@ about:
   tags: [dresses]
   techniques: [darts, halter neck, zip]
   version: 0.1.0
-  source: FreeSewing Bella; Cole 2016 halter construction method
+  source: Julie Cole, Patternmaking with Stretch Knit Fabrics (Fairchild Books, 2016)
+  taken: halter front, low back and raised skirt join # the design page: "its ... follow" the book
   preview: cisFemaleAdult36
 
 block: bella
@@ -18,8 +19,8 @@ options:
   neckWiden: { pct: 0, min: 0, max: 0, of: neck, menu: style }
   neckDepth: { pct: 28, min: 15, max: 40, of: hpsToWaistFront, menu: style }
   backNeckDepth: { pct: 5, min: 0, max: 5, of: hpsToWaistBack, menu: style }
-  halterStrapWidth: { pct: 9, min: 6, max: 12, of: neck, menu: style } # near the source's narrow sample attachment
-  halterTieLength: { pct: 120, min: 90, max: 150, of: neck, menu: style } # about 18 in at the source's sample size
+  halterStrapWidth: { pct: 9, min: 6, max: 12, of: neck, menu: style } # ours: a narrow strap
+  halterTieLength: { pct: 120, min: 90, max: 150, of: neck, menu: style } # ours: long enough to tie
   backTopDrop: { pct: 2, min: 0, max: 4, of: chest, menu: style }
   skirtStyle: { dflt: aline, list: [gathered, straight, aline], menu: style }
   skirtLength: { pct: 45, min: 25, max: 85, of: waistToFloor, menu: style } # to the knee

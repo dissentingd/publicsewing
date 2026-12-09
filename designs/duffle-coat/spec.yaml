@@ -10,7 +10,8 @@ about:
   tags: [coats, outerwear]
   techniques: [hood, facing, patch-pocket, toggle]
   version: 0.1.0
-  source: Aldrich, Metric Pattern Cutting for Children's Wear and Babywear (2009), methods inspired
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009)
+  taken: hood, front extension, patch pockets and toggles # the design page: "its ... follow" the book
   preview: usdaGirlC8
 
 options:
@@ -19,7 +20,7 @@ options:
   lengthBelowWaist: { pct: 180, min: 120, max: 240, menu: style }
   frontDrop: { pct: 0, menu: false }
   hemCurve: { pct: 0, menu: false }
-  buttonExtension: { pct: 3, min: 2, max: 5, of: chest, menu: style } # approx. 3 cm at source size
+  buttonExtension: { pct: 3, min: 2, max: 5, of: chest, menu: style } # ours
   toggleInset: { pct: 5, min: 4, max: 7, of: chest, menu: style } # fastenings approx. 5 cm from front edge
   buttons: { count: 3, min: 3, max: 3, menu: false }
   neckStyle: { dflt: stand, menu: false }

@@ -11,7 +11,7 @@ about:
   version: 0.1.0
   source: "Central Board of Secondary Education with the National Institute of Fashion Technology, Basic Pattern Development: Students Handbook + Practical Manual, Class XII (CBSE, 2014)"
   garmentTraditions: [punjab-patternmaking]
-  taken: close fit, short length, short sleeves and a buttoned opening as blouse methods
+  taken: close fit, short length and short sleeves # the design page: "its ... follow" the book
   preview: cisFemaleAdult32
 
 block: bella

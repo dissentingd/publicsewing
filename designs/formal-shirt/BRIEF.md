@@ -1,9 +1,6 @@
 # Formal shirt
 
-**Source:** Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010),
-and Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015), the
-maintainer's private copies. In copyright: methods only. The parent dress shirt's body,
-collar and sleeve are based on Vincent's public-domain shirt draft (1890).
+**Source:** inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010) and Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), the maintainer's own copies; not in the repository. In copyright: only their methods and proportions are used. This text and the pattern are our own. The parent dress shirt's body, collar and sleeve come from Vincent's public-domain shirt draft (1890).
 
 **Block:** FreeSewing Brian through the existing `dress-shirt` and `service-shirt` specs.
 The new bib is applied over the finished front so its tucked width does not change the

@@ -1,6 +1,6 @@
 # Infant sleepsuit
 
-**Source:** Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear* (2009), corpus `aldrichchildren2009`. This independently drafted pattern uses construction ideas from a held, copyrighted book.
+**Source:** inspired by Winifred Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear*, 4th ed. (Wiley-Blackwell, 2009), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** Measured flat jersey body with separate front and back halves, sleeves, a diamond crotch gusset and rib cuffs.
 

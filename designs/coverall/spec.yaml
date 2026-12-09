@@ -10,7 +10,8 @@ about:
   tags: [workwear, one-piece]
   techniques: [yoke, collar, pocket, fly, waist-seam]
   version: 0.1.0
-  source: Aldrich, Metric Pattern Cutting for Menswear (2006), methods inspired
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: waist-seamed layout and added body length # the design page: "its ... follow" the book
   preview: cisMaleAdult38
 
 options:
@@ -19,10 +20,10 @@ options:
   waistEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
   waistShaping: { bool: true, menu: false } # taper jacket sides toward the trouser waist
   kneeEase: { pct: 31, min: 15, max: 45, menu: fit } # full trouser leg
-  lengthBelowWaist: { pct: 28, min: 15, max: 45, menu: style } # source 6 cm trunk allowance at sample size
+  lengthBelowWaist: { pct: 28, min: 15, max: 45, menu: style } # ours
   frontDrop: { pct: 0, menu: false }
   hemCurve: { pct: 0, menu: false }
-  buttonExtension: { pct: 2, min: 1.5, max: 4, menu: style } # source 2 cm stand at sample size
+  buttonExtension: { pct: 2, min: 1.5, max: 4, menu: style } # ours
   buttons: { count: 5, min: 3, max: 8, menu: style }
   shoulderStraps: { bool: false, menu: false }
   pocketFlaps: { bool: true, menu: style }
@@ -35,7 +36,7 @@ options:
   frontDart: { pct: 0, menu: false }
   flyWidth: { pct: 3.5, min: 2.5, max: 5, menu: style }
   cuffFit: { pct: 30, min: 15, max: 60, menu: fit }
-  cuffDepth: { pct: 20, min: 14, max: 30, menu: style } # source 3.5 cm finished cuff
+  cuffDepth: { pct: 20, min: 14, max: 30, menu: style } # ours
   cuffLap: { pct: 15, min: 8, max: 25, menu: style }
 
 pieces:

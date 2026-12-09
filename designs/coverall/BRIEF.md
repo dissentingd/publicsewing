@@ -1,6 +1,6 @@
 # Work coverall
 
-**Source:** Aldrich, *Metric Pattern Cutting for Menswear* (2006), corpus `aldrichmenswear2006`. The held source is in copyright; this independently drafted pattern uses its construction method.
+**Source:** inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (Blackwell, 2006), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** Brian shirt body and Titan two-piece trouser block, joined at the waist. A back yoke, convertible collar, sleeves, pocket bags, fly and cuffs complete the coverall.
 

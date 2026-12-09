@@ -1,6 +1,6 @@
 # Strapless princess dress
 
-**Source:** Joseph-Armstrong, *Patternmaking for Fashion Design* (2010), corpus `armstrongpatternmaking2014`, printed pp. 475–476. The held book is in copyright. This draft uses its general construction method.
+**Source:** inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** FreeSewing Noble, extended to four continuous dress panels. Each panel is trimmed below the shoulder and lined. A centre-back zip closes the dress.
 

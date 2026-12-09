@@ -1,6 +1,6 @@
 # T-shirt dress
 
-**Source:** Winifred Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear* (2009), corpus `aldrichchildren2009`; Julie Cole, *Patternmaking with Stretch Knit Fabrics* (2016), corpus `colestretchknits2016`. Both are held privately; no source images or wording are reproduced here.
+**Source:** inspired by Winifred Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear*, 4th ed. (Wiley-Blackwell, 2009) and Julie Cole, *Patternmaking with Stretch Knit Fabrics* (Fairchild Books, 2016), the maintainer's own copies; not in the repository. In copyright: only their methods and proportions are used. This text and the pattern are our own.
 
 **Block:** FreeSewing Bibi, with a front, back, set-in sleeve and knit neckline binding. Bibi's armhole binding finishes the sleeveless variant.
 

@@ -1,6 +1,6 @@
 # Halter dress
 
-**Source:** Cole, *Patternmaking with Stretch Knit Fabrics* (2016), corpus `colestretchknits2016`, printed pp. 154–156. The held source is in copyright. This independently drafted pattern uses its halter and raised-join construction lead.
+**Source:** inspired by Julie Cole, *Patternmaking with Stretch Knit Fabrics* (Fairchild Books, 2016), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** FreeSewing Bella, with a darted front halter bodice, a low back, two separate neck ties and an A-line skirt joined above the waist.
 

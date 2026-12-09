@@ -1,6 +1,6 @@
 # Cowl-neck top
 
-**Source:** Joseph-Armstrong, *Patternmaking for Fashion Design* (2010), corpus `armstrongpatternmaking2014`. The held source is in copyright; this independently drafted pattern uses its bias cowl principles.
+**Source:** inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** Bella's measured darted bodice, extended to the hip as a sleeveless shell, with a separate bias-cut cowl inset.
 

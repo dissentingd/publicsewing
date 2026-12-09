@@ -192,6 +192,9 @@ const labelData = parse(readFileSync(join(designsDir, 'labels.yaml'), 'utf8'))
 const methodSources = [
   { test: /ЕМКО/, tag: 'ЕМКО 1988', name: 'ЕМКО СЭВ', anchor: 'emko' },
   { test: /Armstrong/, tag: 'Joseph-Armstrong 2010', name: "Helen Joseph-Armstrong's *Patternmaking for Fashion Design*", anchor: 'armstrong' },
+  { test: /Aldrich, Metric Pattern Cutting for Menswear/, tag: 'Aldrich 2006', name: "Winifred Aldrich's *Metric Pattern Cutting for Menswear*", anchor: 'aldrich-menswear' },
+  { test: /Aldrich, Metric Pattern Cutting for Children/, tag: 'Aldrich 2009', name: "Winifred Aldrich's *Metric Pattern Cutting for Children's Wear and Babywear*", anchor: 'aldrich-childrens' },
+  { test: /Julie Cole/, tag: 'Cole 2016', name: "Julie Cole's *Patternmaking with Stretch Knit Fabrics*", anchor: 'cole' },
   { test: /Aldrich/, tag: 'Aldrich 2015', name: "Winifred Aldrich's *Metric Pattern Cutting for Women's Wear*", anchor: 'aldrich' },
   { test: /Central Board of Secondary Education/, tag: 'CBSE 2014', name: "CBSE's *Basic Pattern Development*", anchor: 'cbse' },
 ]

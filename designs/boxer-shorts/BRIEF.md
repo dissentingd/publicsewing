@@ -1,8 +1,6 @@
 # Boxer shorts
 
-**Source:** Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (Blackwell, 2006),
-held privately as `aldrichmenswear2006`. In copyright: used for construction ideas only. The
-pattern geometry and explanations here are independently made.
+**Source:** inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (Blackwell, 2006), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** FreeSewing's Titan through the pyjama trousers' `gatheredLeg` operation, shortened to
 an underwear leg. It already makes a pull-on waist wide enough to pass the seat. The base uses

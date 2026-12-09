@@ -1,6 +1,6 @@
 # A fitted dress: Bella's darted bodice, its neckline reshaped, joined at the waist to a gathered,
 # straight or A-line skirt, closed by a zip down centre back. Sundress, sheath and jumper-dress
-# variants. Raised and dropped skirt joins are options; see BRIEF.md.
+# variants, and raised or dropped skirt joins. Our own design, with no book behind it; see BRIEF.md.
 about:
   id: fitted-dress
   name: Fitted dress
@@ -10,8 +10,7 @@ about:
   tags: [dresses]
   techniques: [darts, zip, gathering]
   version: 0.1.0
-  source: FreeSewing Bella; Joseph-Armstrong 2010
-  taken: the underbust joining line as a dress variation
+  source: Built on FreeSewing's Bella bodice block
   preview: cisFemaleAdult36
 
 block: bella

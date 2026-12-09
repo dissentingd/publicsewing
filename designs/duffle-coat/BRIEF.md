@@ -1,6 +1,6 @@
 # Hooded duffle coat
 
-**Source:** Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear* (2009), corpus `aldrichchildren2009`. The held source is in copyright; this independently drafted pattern uses its construction method.
+**Source:** inspired by Winifred Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear*, 4th ed. (Wiley-Blackwell, 2009), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** Brian's measured boxy coat body, with a two-piece hood, set-in sleeves, a front facing, patch pockets and separate tabs and loops for toggle closures.
 

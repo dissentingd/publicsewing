@@ -11,21 +11,21 @@ about:
   tags: [bottoms, underwear]
   techniques: [elastic, patch pocket, hemming]
   version: 0.1.0
-  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (2006)
-  taken: the casing, curved hem and front patch pocket arrangement
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: casing, shaped hem and patch pocket # the design page: "its ... follow" the book
   preview: cisMaleAdult38
 
 options:
   seatEase: { pct: 10, min: 5, max: 25, of: seat, menu: fit } # ours: roomier than a trouser block, less than pyjamas
-  shortsInseam: { pct: 18, min: 12, max: 40, of: inseam, menu: style } # ours: the book leaves the required shorts depth to the maker
+  shortsInseam: { pct: 18, min: 12, max: 40, of: inseam, menu: style } # ours
   legFlare: { pct: 0, min: -5, max: 15, of: seat, menu: style } # straight side seams, as on the plate
-  casingDepth: { pct: 5.5, min: 3, max: 8, of: seat, menu: style } # scales the book's 5 cm casing at the reference size
-  hemDepth: { pct: 4.4, min: 2, max: 8, of: waistToFloor, menu: style } # scales the book's 4 cm hem allowance at the reference size
+  casingDepth: { pct: 5.5, min: 3, max: 8, of: seat, menu: style } # ours: about 5 cm at the reference size
+  hemDepth: { pct: 4.4, min: 2, max: 8, of: waistToFloor, menu: style } # ours: about 4 cm at the reference size
   boxerHemDip: { pct: 2, min: 0, max: 4, of: seat, menu: style } # back hem 2 cm; front half that on the reference size
-  boxerPocket: { bool: true, menu: style } # source front patch pocket
+  boxerPocket: { bool: true, menu: style } # front patch pocket
   boxerPocketWidth: { pct: 11, min: 7, max: 16, of: seat, menu: style } # estimated from the plate
   boxerPocketHeight: { pct: 12, min: 8, max: 18, of: seat, menu: style } # estimated from the plate
-  boxerPocketFacing: { pct: 4, min: 2, max: 6, of: seat, menu: style } # scales the book's 4 cm top facing
+  boxerPocketFacing: { pct: 4, min: 2, max: 6, of: seat, menu: style } # ours: about 4 cm at the reference size
   boxerPocketDrop: { pct: 22, min: 12, max: 35, of: waistToUpperLeg, menu: style } # ours: below the waist casing
 
 pieces:

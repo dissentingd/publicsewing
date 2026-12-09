@@ -1,6 +1,6 @@
 # Work dungarees
 
-**Source:** Aldrich, *Metric Pattern Cutting for Menswear* (2006), corpus `aldrichmenswear2006`. The held book is in copyright; the draft and explanation here are independent.
+**Source:** inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (Blackwell, 2006), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** Titan's measured two-piece trouser block, extended with an integral raised back, separate shaped front bib, braces, fly and pockets.
 

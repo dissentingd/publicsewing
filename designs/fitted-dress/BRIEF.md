@@ -1,6 +1,6 @@
 # Fitted dress
 
-**Source:** Original dress design (2026-11-11), with a raised-waist variation informed by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010). Our own design on the Bella block: a dress with a fitted,
+**Source:** none. Our own design (2026-11-11) on the Bella block: a dress with a fitted,
 darted bodice joined at the waist to a skirt, closed by a zip down centre back. The neckline, the
 sleeves and the skirt are options, so the sundress, the sheath and the jumper dress are its
 variants. The raised and dropped joining positions added in 2026-12-01 are our proportions and
@@ -18,11 +18,6 @@ included.
 sheaths, Shkatulka, Mood Sewciety's Ginger and others) and 29 for "sundress" (Modern Sewing
 Patterns, The Sewing Birdie, Peppermint, Oliver + S and others): graded and copyrighted, none made
 to measure or openly licensed. None was used.
-
-## What we took
-
-The raised variation uses the general idea of a joining line below the bust. Its direct skirt join
-and the dropped variation are our adaptations; neither copies a book pattern or its proportions.
 
 ## The design
 

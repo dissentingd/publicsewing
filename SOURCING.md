@@ -181,7 +181,7 @@ page.
 |---|---|---|
 | Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear* (2009) | `aldrichchildren2009` | Babywear and toddler drafts (sleepsuits, all-in-ones) for the baby sets in `designs/sizes/babies.mjs` |
 | Kim and Kim, *Patternmaking for Menswear* (2014) | `kimmen2014` | **On hold** (2026-11-15): don't use until the maintainer's print copy arrives. Then: modern men's fits |
-| Cole, *Professional Patternmaking for Stretch and Knits* (2016) | `colestretchknits2016` | Knit garments on Bibi; rib bands |
+| Cole, *Patternmaking with Stretch Knit Fabrics* (2016) | `colestretchknits2016` | Knit garments on Bibi; rib bands |
 
 They serve the research candidates in WARDROBE_GAPS.md (knits, babywear,
 chemise/petticoat/bra, maternity), not the non-Western traditions.

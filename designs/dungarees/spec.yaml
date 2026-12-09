@@ -10,20 +10,21 @@ about:
   tags: [bottoms, workwear]
   techniques: [pocket, fly, buttonhole, hem]
   version: 0.1.0
-  source: Aldrich, Metric Pattern Cutting for Menswear (2006), methods inspired
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: bib, raised back and braces # the design page: "its ... follow" the book
   preview: cisMaleAdult38
 
 options:
   seatEase: { pct: 15, min: 5, max: 25, menu: fit } # roomy outerwear starting fit, ours
   waistEase: { pct: 15, min: 5, max: 25, menu: fit } # roomy outerwear starting fit, ours
-  bibHeight: { pct: 25, min: 17, max: 35, of: waistToFloor, menu: style } # source approx. 27 cm at example size
-  bibWidth: { pct: 33, min: 24, max: 43, of: waist, menu: style } # source approx. 30 cm across at example size
-  dungareeBackHeight: { pct: 27, min: 18, max: 36, of: waistToFloor, menu: style } # source approx. 30 cm at example size
-  dungareeBackTop: { pct: 11, min: 7, max: 17, of: waist, menu: style } # source approx. 10 cm across at example size
-  dungareeSideRise: { pct: 3, min: 2, max: 8, of: waistToFloor, menu: style } # source approx. 3.5 cm at example size
-  dungareeStrapLength: { pct: 45, min: 35, max: 60, of: waistToFloor, menu: style } # source approx. 50 cm at example size
-  dungareeStrapTop: { pct: 11, min: 7, max: 17, of: waist, menu: style } # source approx. 10 cm at back join
-  dungareeStrapEnd: { pct: 4, min: 3, max: 7, of: waist, menu: style } # source approx. 3.5 cm at button end
+  bibHeight: { pct: 25, min: 17, max: 35, of: waistToFloor, menu: style } # ours, proportioned to the body
+  bibWidth: { pct: 33, min: 24, max: 43, of: waist, menu: style } # ours, proportioned to the body
+  dungareeBackHeight: { pct: 27, min: 18, max: 36, of: waistToFloor, menu: style } # ours, proportioned to the body
+  dungareeBackTop: { pct: 11, min: 7, max: 17, of: waist, menu: style } # ours, proportioned to the body
+  dungareeSideRise: { pct: 3, min: 2, max: 8, of: waistToFloor, menu: style } # ours, proportioned to the body
+  dungareeStrapLength: { pct: 45, min: 35, max: 60, of: waistToFloor, menu: style } # ours, proportioned to the body
+  dungareeStrapTop: { pct: 11, min: 7, max: 17, of: waist, menu: style } # ours, proportioned to the body
+  dungareeStrapEnd: { pct: 4, min: 3, max: 7, of: waist, menu: style } # ours, proportioned to the body
   sidePockets: { bool: true, menu: style }
   backPocket: { bool: false, menu: false }
   bibPocket: { bool: true, menu: style }

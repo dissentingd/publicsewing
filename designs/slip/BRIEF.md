@@ -1,8 +1,6 @@
 # Bias slip
 
-**Source:** Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010),
-the maintainer's private copy. In copyright: construction and bias fitting methods only.
-The pattern geometry and explanations here are independently made.
+**Source:** inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** Bella supplies the measurement context. The front and back are newly drafted flat
 panels rather than altered Bella dart pieces; narrow straps are separate. The bias panels are

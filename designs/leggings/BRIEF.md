@@ -1,6 +1,6 @@
 # Leggings
 
-**Source:** Julie Cole, *Patternmaking with Stretch Knit Fabrics* (2016), corpus `colestretchknits2016`. The held source is in copyright; this draft and explanation are independent.
+**Source:** inspired by Julie Cole, *Patternmaking with Stretch Knit Fabrics* (Fairchild Books, 2016), the maintainer's own copy; not in the repository. In copyright: only its methods and proportions are used. This text and the pattern are our own.
 
 **Block:** New flat, one-piece knit leg in `lib/knit-leg.mjs`, cut twice. It joins front and back around the outside of the leg with no outseam, and has an integral elastic casing.
 
