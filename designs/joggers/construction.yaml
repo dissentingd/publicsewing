@@ -1,0 +1,8 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: joggers
+steps:
+  - { order: 1, action: make optional side pockets, pieces: [4], seams: [SP], stitches: [SS], whenAny: [pockets] }
+  - { order: 2, action: outseams, inseams and crotch, pieces: [1, 2], seams: [O, I, X], stitches: [SS] }
+  - { order: 3, action: elastic waist casing, seams: [C], stitches: [ES] }
+  - { order: 4, action: rib cuffs, pieces: [3], seams: [R], stitches: [SS] }
