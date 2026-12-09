@@ -46,3 +46,17 @@ variants:
     name: Square neck shell
     description: A square neckline on the same continuous darted body.
     options: { neckShape: square, neckWiden: 0.1, neckDepth: 0.32 }
+
+patternMap:
+  pieces: { front: 1, back: 2 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: binding, key: bind the edge with a bias strip, or face it with a lining }
+  codes:
+    D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, hipSide] }, { part: back, between: [armhole, hipSide] }] }
+    N: { name: neckline binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
+    R: { name: armhole binding, stitch: BD, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, between: [hipCenter, hipSide] }, { part: back, between: [hipCenter, hipSide] }] }
