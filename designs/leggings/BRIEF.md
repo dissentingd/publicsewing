@@ -38,7 +38,8 @@ The draft uses a measured front and back joined into one leg piece rather than t
 
 ## Construction
 
-1. Cut two mirrored legs with the fabric's strongest stretch across the body. Mark the hip, knee, waist fold and hem fold.
-2. Sew each inseam from ankle to crotch using a stretch-compatible seam. Turn one leg right side out, place it inside the other, and sew the continuous front and back crotch seam.
-3. Fold the waist extension at its marked line, enclose elastic, and stitch while leaving a short opening. Check the elastic's comfortable finished circumference, join its ends, and close the opening.
-4. Turn and stitch the hems with a stretch-compatible stitch.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. Cut two mirrored legs (1) with the fabric's strongest stretch across the body, and mark the hip, knee, waist fold and hem fold.
+2. I and X: sew each inseam from ankle to crotch with a stretch-compatible seam. Turn one leg right side out, place it inside the other, and sew the continuous front and back crotch seam.
+3. C: fold the waist extension at its marked line, enclose the elastic, and stitch, leaving a short opening. Check the elastic's comfortable finished length, join its ends, and close the opening.
+4. H: turn and stitch the hems with a stretch-compatible stitch.

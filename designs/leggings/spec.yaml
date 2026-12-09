@@ -44,3 +44,15 @@ variants:
     name: Closer fit
     description: For a very stretchy knit with strong recovery.
     options: { seatEase: -0.14, kneeEase: -0.12, leggingAnkleEase: -0.1 }
+
+patternMap:
+  pieces: { leg: 1 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    ES: { name: elastic casing, key: fold the waist extension over elastic and stitch }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    I: { name: inseam, stitch: SS, at: [{ part: leg, between: [frontFork, frontKnee] }, { part: leg, between: [backFork, backKnee] }] }
+    X: { name: crotch seam, stitch: SS, at: [{ part: leg, between: [frontWaist, frontFork] }, { part: leg, between: [backFork, backWaist] }] }
+    C: { name: waist casing, stitch: ES, at: [{ part: leg, between: [frontTop, backTop] }] }
+    H: { name: hem, stitch: TN, at: [{ part: leg, between: [frontHem, backHem] }] }

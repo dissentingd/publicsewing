@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: churidar
+steps:
+  - { order: 1, action: inseams, pieces: [1], seams: [I], stitches: [SS] }
+  - { order: 2, action: crotch seam, seams: [X], stitches: [SS] }
+  - { order: 3, action: belt ends and gather legs into belt, pieces: [2], seams: [S, G], stitches: [SS, GS] }
+  - { order: 4, action: casing, placements: [C], stitches: [ES] }
+  - { order: 5, action: ankle hems, seams: [H], stitches: [HS] }

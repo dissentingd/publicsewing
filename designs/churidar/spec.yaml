@@ -85,3 +85,20 @@ pieces:
     allowance: [1, 1, 1, 0]
     fold: 3
     lines: [[[0, a], [w, a]]] # the casing's fold line
+
+patternMap:
+  pieces: { leg: 1, belt: 2 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    GS: { name: gathered seam, key: gather to fit, then stitch }
+    ES: { name: casing, key: fold the casing and edge-stitch; thread a drawstring or elastic }
+    HS: { name: hem, key: turn and stitch the hem }
+  # corners (lib/flat.mjs polygonPart). Leg: top c0 to c1, crotch c1 to c2 (its notch), inseam c2 to c7
+  # (knee notch c6), ankle c7 to c8, fold c8 to c0. Belt: casing edge c0 to c1, ends c1 to c2, lower edge c2 to c3
+  codes:
+    I: { name: inseam, stitch: SS, at: [{ part: leg, between: [c6, c7] }] }
+    X: { name: crotch seam, stitch: SS, at: [{ part: leg, between: [c1, c2] }] }
+    S: { name: belt ends, stitch: SS, at: [{ part: belt, between: [c1, c2] }] }
+    G: { name: legs gathered into belt, stitch: GS, at: [{ part: leg, between: [c0, c1] }, { part: belt, between: [c2, c3] }] }
+    C: { name: belt casing, stitch: ES, kind: placement, at: [{ part: belt, path: mark0, along: 0.8 }] }
+    H: { name: ankle hems, stitch: HS, at: [{ part: leg, between: [c7, c8] }] }
