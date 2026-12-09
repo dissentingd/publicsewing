@@ -446,6 +446,8 @@ export function tunicPart({ name, after, nr }) {
       const frontEdge = new Path().move(at(hemRadius, 0)).line(front)
       paths.seam = waist.join(backEdge).join(hem).join(frontEdge).close().addClass('fabric')
       if (sa) paths.sa = paths.seam.offset(-sa).addClass('fabric sa')
+      // The corners, for pattern-map anchors: waist and hem at the front and back edges, and the hem's middle
+      Object.assign(sh.points, { frontWaist: front, backWaist: back, frontHem: at(hemRadius, 0), backHem: at(hemRadius, angle), hemMiddle: hemPts[12] })
       if (dartAngle > 0.001) {
         paths.dart = new Path().move(leg1).line(tip).line(leg2).addClass('mark')
         snippets.dart = new Snippet('notch', tip)
