@@ -38,7 +38,11 @@ This inset is distinct from the book's one-piece high cowl, which transfers dart
 
 ## Construction
 
-1. Sew the front bust dart and front and back waist darts. Stabilize the shoulder seams, then join shoulders and sides.
-2. Cut the cowl on true bias. Join its two angled short edges into a loop, matching the lower and upper corners without twisting.
-3. Match the inset's lower edge and notches to the neck opening, distributing the fabric evenly, then sew and finish that seam.
-4. Turn and stitch the free upper edge with a narrow soft hem. Finish armholes and lower hem. Hang and fit the top, correcting any cowl twist or bias growth.
+The following order is a proposed method for this unsewn draft. Letters are the seam codes on the pattern pieces; numbers are the pieces.
+1. D: sew the front (1) bust dart, then the front and back (2) waist darts.
+2. A and B: stabilize the shoulder seams, then join the shoulders and sides.
+3. J: with the cowl (3) cut on the true bias, join its two angled short edges into a loop, matching the corners without twisting.
+4. N: match the cowl's lower edge and notches to the neck opening, distributing the fabric evenly, then sew and finish the seam.
+5. K: turn and stitch the cowl's free upper edge with a narrow soft hem.
+6. R: bind the armholes with bias strips.
+7. H: hem the lower edge. Hang and fit the top, correcting any cowl twist or bias growth.

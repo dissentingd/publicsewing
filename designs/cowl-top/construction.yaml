@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: cowl-top
+steps:
+  - { order: 1, action: sew darts, pieces: [1, 2], seams: [D], stitches: [SS] }
+  - { order: 2, action: join shoulders and sides, seams: [A, B], stitches: [SS] }
+  - { order: 3, action: join the bias cowl into a loop, pieces: [3], seams: [J], stitches: [SS] }
+  - { order: 4, action: sew cowl to neckline, seams: [N], stitches: [SS] }
+  - { order: 5, action: hem cowl upper edge, seams: [K], stitches: [HS] }
+  - { order: 6, action: bind armholes, seams: [R], stitches: [BD] }
+  - { order: 7, action: hem and fit, seams: [H], stitches: [HS] }
