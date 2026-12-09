@@ -38,8 +38,14 @@ Front body, back body and back yoke; sleeves, cuffs, convertible collar and fron
 
 ## Construction
 
-1. Mark the yoke, armholes, body and trouser waistlines, fly and pocket positions. Attach breast pockets and flaps if selected.
-2. Sew the back yoke to the back body and join the shoulders and side seams. Sew the sleeves and cuffs, then set the sleeves. Attach the collar and face the button front.
-3. Construct the trouser pockets and fly, then sew trouser outseams, inseams and crotch.
-4. Ease the body lower edge evenly to the trouser waist, matching centres and side seams. Sew and finish the waist join.
-5. Work the front fasteners, then hem and fit the complete garment for sitting and reaching.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. P7: when selected, topstitch the breast pockets (7) to the fronts (1) at their marks and set the flaps (8) above them.
+2. Y and A: sew the back yoke (2) to the back body (11) and topstitch, then join the fronts (1) to the yoke at the shoulders.
+3. E and D: sew the facings (5) to the front edges and turn them, then attach the convertible collar (4) to the neckline.
+4. F, K and C: close each sleeve's (3) underarm, attach its cuff (17), then set the sleeve into the armhole.
+5. B: close the body's side seams.
+6. SP: when selected, sew the side pocket bags (14) to their openings on the trouser fronts (12).
+7. Z: put in the front opening with the fly shield (15) and fly facing (16).
+8. O, I and X: join the trouser fronts (12) and backs (13) at the outseams and inseams, then sew the crotch seam.
+9. W: ease the body's lower edge evenly to the trouser waist, matching centres and side seams, then sew and finish the waist join.
+10. BH and H: work the buttonholes and set the buttons, then hem the legs. Fit the whole garment sitting and reaching.

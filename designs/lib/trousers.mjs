@@ -176,7 +176,7 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  *   pieces' paths go to `trousers.paths.<which>`, the waist Titan's own as `fit` in its store.
  */
 export function draftTrouserLeg(sh, args) {
-  const { which, dart = 0, dartAt = 0.4, dartLength = 0, dartFrom = 'side', hemWidth = 1, hemSag = 0, hemSa = 4 } = args
+  const { which, dart = 0, dartAt = 0.4, dartLength = 0, dartFrom = 'side', hemWidth = 1, hemSag = 0, hemSa = 4, nr } = args
   const { points, paths, Path, Point, store, sa, macro, part, snippets, Snippet } = sh
   cleanup(sh)
   macro('rmscalebox')
@@ -539,7 +539,7 @@ export function draftTrouserLeg(sh, args) {
   const bottomY = cut ? cutY : points.floor.y
   macro('grainline', { from: new Point(points.floor.x, bottomY - 30), to: new Point(points.floor.x, points.fork.y) })
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
-  title(macro, { at: new Point(points.knee.x, cut ? (points.fork.y + cutY) / 2 : (points.fork.y + points.knee.y) / 2), nr: back ? 2 : 1, title: which })
+  title(macro, { at: new Point(points.knee.x, cut ? (points.fork.y + cutY) / 2 : (points.fork.y + points.knee.y) / 2), nr: nr ?? (back ? 2 : 1), title: which })
   return part
 }
 

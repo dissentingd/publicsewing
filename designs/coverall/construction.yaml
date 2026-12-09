@@ -1,0 +1,14 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap, merged with the service shirt's).
+design: coverall
+steps:
+  - { order: 1, action: attach optional breast pockets and flaps, pieces: [7, 8, 1], placements: [P7], stitches: [TS], whenAny: [breastPocket] }
+  - { order: 2, action: join yoke and shoulders, pieces: [2, 11, 1], seams: [Y, A], stitches: [TS, SS] }
+  - { order: 3, action: face fronts and set collar, pieces: [5, 4], seams: [E, D], stitches: [SS] }
+  - { order: 4, action: make sleeves with cuffs and set them, pieces: [3, 17], seams: [F, K, C], stitches: [SS] }
+  - { order: 5, action: close body sides, seams: [B], stitches: [SS] }
+  - { order: 6, action: make optional side pockets, pieces: [14, 12], seams: [SP], stitches: [SS], whenAny: [sidePockets] }
+  - { order: 7, action: make fly, pieces: [15, 16], placements: [Z], stitches: [TS] }
+  - { order: 8, action: join trouser seams, pieces: [12, 13], seams: [O, I, X], stitches: [SS] }
+  - { order: 9, action: join body to trousers, seams: [W], stitches: [SS] }
+  - { order: 10, action: work buttonholes and hem legs, placements: [BH], seams: [H], stitches: [BH, TS] }
