@@ -67,3 +67,49 @@ variants:
     options: { princessFlare: 0, sideFlare: 0 }
 
 
+
+patternMap:
+  pieces: { backInside: 1, backOutside: 2, frontInside: 3, frontOutside: 4 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; press open" }
+    HS: { name: hem, key: turn and stitch the hem }
+    CH: { name: boning channel, key: stitch channel tape to the lining along the guide }
+    ZS: { name: zip, key: set the zip with a zip foot }
+  # each panel's top edge runs straplessLeft to straplessRight, its hem princessHip to outerHip;
+  # seam labels sit in the bodice, above the titles; a chord's middle is moved onto the seam line
+  codes:
+    P:
+      name: princess seam
+      stitch: SS
+      at:
+        - { part: backInside, between: [straplessRight, dartBottomLeft] }
+        - { part: backOutside, between: [straplessLeft, dartBottomRight] }
+        - { part: frontInside, between: [straplessRight, waistDartLeft] }
+        - { part: frontOutside, between: [straplessLeft, waistDartRight] }
+    BC:
+      name: boning channels
+      stitch: CH
+      kind: placement
+      at:
+        - { part: backInside, path: boningChannel, along: 0.5 }
+        - { part: backOutside, path: boningChannel, along: 0.5 }
+        - { part: frontInside, path: boningChannel, along: 0.5 }
+        - { part: frontOutside, path: boningChannel, along: 0.5 }
+    T:
+      name: upper edge with stay tape
+      stitch: SS
+      at:
+        - { part: backInside, between: [straplessLeft, straplessRight] }
+        - { part: backOutside, between: [straplessLeft, straplessRight] }
+        - { part: frontInside, between: [straplessLeft, straplessRight] }
+        - { part: frontOutside, between: [straplessLeft, straplessRight] }
+    B: { name: side seam, stitch: SS, at: [{ part: backOutside, between: [straplessRight, waistSide] }, { part: frontOutside, between: [straplessRight, sideHem] }] }
+    Z: { name: centre back seam and zip, stitch: ZS, at: [{ part: backInside, between: [straplessLeft, cbWaist] }] }
+    H:
+      name: hem
+      stitch: HS
+      at:
+        - { part: backInside, between: [princessHip, outerHip] }
+        - { part: backOutside, between: [princessHip, outerHip] }
+        - { part: frontInside, between: [princessHip, outerHip] }
+        - { part: frontOutside, between: [princessHip, outerHip] }

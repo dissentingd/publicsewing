@@ -38,7 +38,8 @@ Two each of four dress panels in fabric, and two each in lining. Cut boning chan
 
 ## Construction
 
-1. Sew the front and back princess panels together in fabric, then repeat in lining. Fit the outer shell before adding support.
-2. Sew channel tape along each marked guide on the lining. Insert boning cut short of the top and waist edges, with protected ends. Add a waist stay anchored to the panel seams.
-3. Join the fabric and lining at the strapless upper edge with a stay tape. Turn, press, and secure the lining at the side seams.
-4. Install the centre-back zip, join the remaining back seam, and finish both hems. Test the finished upper edge and support in a wearing trial.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. P and B: sew the princess panels together, centre backs (1) to back sides (2) and centre fronts (3) to front sides (4), and join the side seams; repeat in lining. Fit the outer shell before adding support.
+2. BC: sew channel tape along each marked guide on the lining, insert boning cut short of the top and waist edges with protected ends, and add a waist stay anchored to the panel seams.
+3. T: join the fabric and lining at the strapless upper edge with a stay tape. Turn, press, and secure the lining at the side seams.
+4. Z and H: put in the centre-back zip, join the rest of the back seam, and finish both hems. Test the finished upper edge and support in a wearing trial.
