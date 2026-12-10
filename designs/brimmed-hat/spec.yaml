@@ -57,3 +57,18 @@ variants:
     name: Wide front brim
     description: A brim deeper in front and shallower at the back.
     options: { brimFront: 0.25, brimBack: 0.1 }
+
+patternMap:
+  pieces: { brim: 1, tip: 2, band: 3 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; press open" }
+    BD: { name: binding, key: bind the edge with a soft binding, or line it }
+    TS: { name: turned edge, key: bind or turn the edge, topstitched if the fabric needs support }
+  # named points (lib/hat.mjs): brim frontIn/sideIn/backIn and frontOut/sideOut/backOut; tip front and
+  # side; band lowerStart, lowerEnd, upperEnd, upperStart
+  codes:
+    J: { name: band ends, stitch: SS, at: [{ part: band, between: [lowerStart, upperStart] }] }
+    T: { name: tip to band, stitch: SS, at: [{ part: tip, between: [front, side] }, { part: band, between: [upperEnd, upperStart] }] }
+    R: { name: brim front and back seams, stitch: SS, at: [{ part: brim, between: [frontIn, frontOut] }, { part: brim, between: [backIn, backOut] }] }
+    B: { name: band to brim opening, stitch: BD, at: [{ part: band, between: [lowerStart, lowerEnd] }, { part: brim, between: [sideIn, frontIn] }] }
+    O: { name: outer brim edge, stitch: TS, at: [{ part: brim, between: [sideOut, backOut] }] }
