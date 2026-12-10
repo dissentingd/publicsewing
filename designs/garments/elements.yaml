@@ -115,7 +115,7 @@ elements:
   neck-sweetheart:
     { name: Sweetheart neck, group: neckline, status: gap }
   neck-halter:
-    { name: Halter neck, group: neckline, status: covered, seen: [halter-dress], queue: "M17" }
+    { name: Halter neck, group: neckline, status: covered, lib: [halterBodice], seen: [halter-dress], queue: "M17" }
   neck-off-shoulder:
     { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: gap }
   neck-surplice:
@@ -339,7 +339,7 @@ elements:
 
   # --- Special construction ---
   corsetry:
-    { name: Boned corset panels, group: special, status: covered, seen: [strapless-dress], freesewing: [cathrin], note: "Lined panels with boning channel guides; support requires sewn fitting", queue: "M16" }
+    { name: Boned corset panels, group: special, status: covered, lib: [straplessPanel], seen: [strapless-dress], freesewing: [cathrin], note: "Lined panels with boning channel guides; support requires sewn fitting", queue: "M16" }
   crotch-gusset:
     { name: Crotch gusset, group: special, status: covered, lib: [babySuitGusset], seen: [sleepsuit], freesewing: [crux] }
   headwear-panels:

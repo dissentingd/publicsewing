@@ -323,7 +323,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 
 | Element | Status | Built by | Seen in | FreeSewing |
 |---|---|---|---|---|
-| Boned corset panels (`corsetry`) | covered: Lined panels with boning channel guides; support requires sewn fitting |  | strapless-dress | cathrin |
+| Boned corset panels (`corsetry`) | covered: Lined panels with boning channel guides; support requires sewn fitting | `straplessPanel` | strapless-dress | cathrin |
 | Crotch gusset (`crotch-gusset`) | covered | `babySuitGusset` | sleepsuit | crux |
 | Hat crown (`headwear-panels`) | gap |  |  | florent, holmes |
 | Oval brim (`headwear-brim-crown`) | covered | `hat` | brimmed-hat |  |
@@ -384,7 +384,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Keyhole neck (`neck-keyhole`) | gap |  |  |  |
 | Split neck (a slit at CF) (`neck-split`) | partial: The fitted kameez drafts the slit, but its neck, slit and side slits are bound or faced at sewing; separate facing pieces are not drafted | `placket`, `bodiceSlit` | fitted-kameez |  |
 | Sweetheart neck (`neck-sweetheart`) | gap |  |  |  |
-| Halter neck (`neck-halter`) | covered |  | halter-dress |  |
+| Halter neck (`neck-halter`) | covered | `halterBodice` | halter-dress |  |
 | Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap |  |  |  |
 | Surplice (crossed wrap) neck (`neck-surplice`) | covered | `wrapFront` | wrap-dress | tina |
 | Cowl neck (`neck-cowl`) | covered: A separate bias-cut inset; a one-piece cowl with transferred dart excess remains unmodelled | `polygon` | cowl-top | diana |
