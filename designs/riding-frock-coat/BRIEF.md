@@ -56,8 +56,10 @@ Front, side front, under-arm, side back and back (each cut 2), skirt (cut 2), fa
 collar, top and under sleeves; front, back and skirt lining.
 
 ## Construction
-1. Sew the upper panels.
-2. Join the skirt to the upper coat at the waist, matching the division marks.
-3. Shoulders; collar and facings, the lapels turned back on the roll line.
-4. Make and set the two-piece sleeves; line the coat and skirt.
-5. Hem, buttonholes and buttons.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. PF, PB, SF, SB and CB: sew the upper panels, front (1), side front (4), side back (3), back (2) and under-arm panel (20), and the centre-back seam.
+2. W and K: join the skirt (21) to the upper coat at the waist, matching the division marks, and close the back pleat and vent.
+3. A, D and E: sew the shoulders, then the collar (6) and facings (5), the lapels turned back on the roll line.
+4. F, G and C: make the two-piece sleeves (7, 8) and set them, then line the coat and skirt (10, 11, 22).
+5. H and BH: hem, then make the buttonholes and sew on the buttons.

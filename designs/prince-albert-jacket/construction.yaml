@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap, merged with the fitted jacket's).
+design: prince-albert-jacket
+steps:
+  - { order: 1, action: front and side panels, pieces: [1, 4, 3, 20], seams: [PF, SB, SF], stitches: [SS] }
+  - { order: 2, action: bodice to skirt, pieces: [21], seams: [W], stitches: [SS] }
+  - { order: 3, action: back seam and centre back, pieces: [2], seams: [PB, CB], stitches: [SS] }
+  - { order: 4, action: back pleat and vent, seams: [K], stitches: [SS] }
+  - { order: 5, action: shoulders, collar and facings, pieces: [6, 5], seams: [A, D, E], stitches: [SS] }
+  - { order: 6, action: make and set sleeves, pieces: [7, 8], seams: [F, G, C], stitches: [SS] }
+  - { order: 7, action: lining, hems and buttons, pieces: [10, 11, 22], seams: [H], placements: [BH], stitches: [HS, BH] }

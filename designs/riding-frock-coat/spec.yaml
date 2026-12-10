@@ -133,8 +133,8 @@ patternMap:
     P17: null
     PF: { name: front princess seam, stitch: SS, at: [{ part: front, between: [seamTop, seamBust] }, { part: sideFront, between: [seamTop, seamBust] }] }
     PB: { name: back princess seam, stitch: SS, at: [{ part: back, between: [seamTop, seamBust] }, { part: sideBack, between: [seamTop, seamBust] }] }
-    SF: { name: side front to under-arm panel, stitch: SS, at: [{ part: sideFront, between: [armhole, waist] }, { part: underArm, between: [frontTop, frontWaist] }] }
-    SB: { name: side back to under-arm panel, stitch: SS, at: [{ part: sideBack, between: [armhole, waist] }, { part: underArm, between: [backTop, backWaist] }] }
+    SF: { name: side front to under-arm panel, stitch: SS, at: [{ part: sideFront, between: [armhole, waist] }] }
+    SB: { name: side back to under-arm panel, stitch: SS, at: [{ part: underArm, between: [backTop, backWaist] }] }
     A:
       name: shoulder
       stitch: SS
@@ -148,7 +148,6 @@ patternMap:
       name: bodice to skirt at the waist
       stitch: SS
       at:
-        - { part: front, between: [waistEdge, seamWaist] }
         - { part: sideFront, between: [seamWaist, waist] }
         - { part: underArm, between: [frontWaist, backWaist] }
         - { part: sideBack, between: [seamWaist, waist] }
