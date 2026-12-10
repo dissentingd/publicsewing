@@ -38,6 +38,15 @@ const REFERENCE = {
   f_smpl_average_A40: { height: 165, head_l: 25, bust: 90, shoulder_w: 38 },
 }
 
+/** One shell word for the commands below (run over ssh or sh -c): single-quoted, so a name or path
+ * with spaces or shell characters stays one argument; a leading ~/ stays outside the quotes so
+ * the shell still expands it */
+const q = (v) => {
+  const s = String(v)
+  const home = s.startsWith('~/') ? '~/' : ''
+  return `${home}'${s.slice(home.length).replace(/'/g, `'\\''`)}'`
+}
+
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: DESIGNS, encoding: 'utf8', maxBuffer: 1 << 28, ...opts })
 
 /** A failed step, naming which: export, spec, upload, sim, inside, fetch or blender */
@@ -150,8 +159,8 @@ export function drape(design, { name, options: extra = {}, entry, upTo, set, ble
     const bodies = process.env.DRAPE_BODIES ?? '~/custom-clothing/datasets/garmentcodedata-v2/extract/bodies'
     const target = stage('upload', () => {
       h.put(join(HERE, 'drape_bodies.py'))
-      h.sh(`python3 ${h.dir}/drape_bodies.py install ${bodies} ${id} ${h.dir}`)
-      return parse(h.sh(`cat ${h.dir}/bodies/${body}.yaml`)).body
+      h.sh(`python3 ${q(`${h.dir}/drape_bodies.py`)} install ${q(bodies)} ${q(id)} ${q(h.dir)}`)
+      return parse(h.sh(`cat ${q(`${h.dir}/bodies/${body}.yaml`)}`)).body
     })
     const ref = REFERENCE[config.body]
     const sy = (target.height - target.head_l) / (ref.height - ref.head_l)
@@ -159,7 +168,7 @@ export function drape(design, { name, options: extra = {}, entry, upTo, set, ble
     scale = sy
     // Each body's right arm, measured from its mesh: a line, its angle down, its radius
     const container = hostSettings().container
-    const armOf = (path) => JSON.parse(stage('upload', () => h.sh(`docker exec ${container} python /data/drape_bodies.py arm ${path}`)).trim().split('\n').pop())
+    const armOf = (path) => JSON.parse(stage('upload', () => h.sh(`docker exec ${q(container)} python /data/drape_bodies.py arm ${q(path)}`)).trim().split('\n').pop())
     const armRef = armOf(`/opt/garmentcode/assets/bodies/${config.body}.obj`)
     const armT = armOf(`/data/bodies/${body}.obj`)
     const onAxis = (a, x) => {
@@ -195,7 +204,7 @@ export function drape(design, { name, options: extra = {}, entry, upTo, set, ble
   const { host, data, container } = hostSettings()
   const h = hostOps({ host, data })
   stage('upload', () => {
-    h.sh(`mkdir -p ${h.dir}/ps`)
+    h.sh(`mkdir -p ${q(`${h.dir}/ps`)}`)
     h.put(join(REPO, 'docker', 'ccat_sim.py'))
     h.put(join(HERE, 'drape_inside.py'))
     h.put(join(specs, name), 'ps')
@@ -204,11 +213,11 @@ export function drape(design, { name, options: extra = {}, entry, upTo, set, ble
   // lower_interface) kept for the whole run instead of released after 400 frames
   let props = ''
   if (r.holdWaist) {
-    stage('upload', () => h.sh(`docker exec ${container} sh -c "sed 's/attachment_frames: 400/attachment_frames: 100000/' /opt/garmentcode/assets/Sim_props/default_sim_props.yaml > /data/sim_props_hold.yaml"`))
+    stage('upload', () => h.sh(`docker exec ${q(container)} sh -c "sed 's/attachment_frames: 400/attachment_frames: 100000/' /opt/garmentcode/assets/Sim_props/default_sim_props.yaml > /data/sim_props_hold.yaml"`))
     props = ' -s /data/sim_props_hold.yaml'
   }
   const sim = stage('sim', () =>
-    h.sh(`docker exec -w /opt/garmentcode ${container} python /data/ccat_sim.py -p /data/ps/${name}/${name}_specification.json -b ${body}${props}`, TIMEOUT.sim),
+    h.sh(`docker exec -w /opt/garmentcode ${q(container)} python /data/ccat_sim.py -p ${q(`/data/ps/${name}/${name}_specification.json`)} -b ${q(body)}${props}`, TIMEOUT.sim),
   ).replace(/\r/g, '\n')
   const grab = (re) => sim.match(re)?.[1]
   const logDir = grab(/^OUT (\/data\/Logs\/\S+)/m)
@@ -228,7 +237,7 @@ export function drape(design, { name, options: extra = {}, entry, upTo, set, ble
   }
 
   // 4. Where the cloth is inside the body, and 5. the renders
-  const inside = stage('inside', () => h.sh(`docker exec ${container} python /data/drape_inside.py ${logDir}/${name}_sim.obj /opt/garmentcode/assets/bodies/${body}.obj --json --scale ${scale}`))
+  const inside = stage('inside', () => h.sh(`docker exec ${q(container)} python /data/drape_inside.py ${q(`${logDir}/${name}_sim.obj`)} ${q(`/opt/garmentcode/assets/bodies/${body}.obj`)} --json --scale ${q(scale)}`))
   result.inside = stage('inside', () => JSON.parse(inside.trim().split('\n').pop()))
   stage('fetch', () => {
     for (const view of ['front', 'back']) h.get(`${logDir}/${name}_render_${view}.png`, out)
@@ -244,11 +253,11 @@ export function drape(design, { name, options: extra = {}, entry, upTo, set, ble
       const exe = blenderPath()
       stage('blender', () => {
         h.put(join(HERE, 'drape_render.py'))
-        h.sh(`docker exec ${container} cat /opt/garmentcode/assets/bodies/${body}.obj > ${dir}/body.obj`)
-        const color = r.renderColor ? ` --color ${r.renderColor}` : ''
+        h.sh(`docker exec ${q(container)} cat ${q(`/opt/garmentcode/assets/bodies/${body}.obj`)} > ${q(`${dir}/body.obj`)}`)
+        const color = r.renderColor ? ` --color ${q(r.renderColor)}` : ''
         // Buttons and overlap edges from the drafting (tools/drape_spec.py), on the drape
-        const trims = ` --rest ${dir}/${name}_boxmesh.obj --decals ${h.dir}/ps/${name}/${name}_decals.json`
-        h.sh(`${exe} -b -P ${h.dir}/drape_render.py -- ${dir}/${name}_sim.obj ${dir}/body.obj ${dir}/${name}_blender${color}${trims} > ${dir}/blender.log 2>&1 || (tail -20 ${dir}/blender.log; exit 1)`, TIMEOUT.sim)
+        const trims = ` --rest ${q(`${dir}/${name}_boxmesh.obj`)} --decals ${q(`${h.dir}/ps/${name}/${name}_decals.json`)}`
+        h.sh(`${q(exe)} -b -P ${q(`${h.dir}/drape_render.py`)} -- ${q(`${dir}/${name}_sim.obj`)} ${q(`${dir}/body.obj`)} ${q(`${dir}/${name}_blender`)}${color}${trims} > ${q(`${dir}/blender.log`)} 2>&1 || (tail -20 ${q(`${dir}/blender.log`)}; exit 1)`, TIMEOUT.sim)
         for (const v of views) h.get(`${logDir}/${name}_blender_${v}.png`, out)
       })
       result.blender = views.map((v) => join('out', 'drape', name, `${name}_blender_${v}.png`).replace(/\\/g, '/'))

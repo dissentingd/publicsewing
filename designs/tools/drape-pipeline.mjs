@@ -523,7 +523,7 @@ function report(rows, stopped) {
       if (r.result?.blender) renders += `; Blender ${r.result.blender.map((p, i) => `[${['front', '¾', 'back'][i]}](${rel(p)})`).join(' ')}`
       if (r.result?.blenderError) renders += `; Blender failed: ${firstLine(r.result.blenderError)}`
       const notes = [r.change ? `**${r.change}**` : '', r.reason ?? ''].filter(Boolean).join('. ')
-      return `| ${r.design} | ${r.set ?? ''} | ${r.status} | ${r.source ?? ''} | ${g ? `${g.intersections} (self ${g.selfIntersections}, ${g.frames} frames)` : ''} | ${deep ? `${deep[1].deepest} cm (${deep[0]})` : ''} | ${renders} | ${notes.replace(/\|/g, '\\|').replace(/\n/g, ' ').slice(0, 300)} |`
+      return `| ${r.design} | ${r.set ?? ''} | ${r.status} | ${r.source ?? ''} | ${g ? `${g.intersections} (self ${g.selfIntersections}, ${g.frames} frames)` : ''} | ${deep ? `${deep[1].deepest} cm (${deep[0]})` : ''} | ${renders} | ${notes.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ').slice(0, 300)} |`
     }),
   ]
   writeFileSync(join(RUN, 'report.md'), lines.join('\n') + '\n')
