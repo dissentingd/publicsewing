@@ -197,3 +197,33 @@ variants:
   barman: { name: Barman's, description: "Diagram 6: short apron with buttonhole; use an elastic tab and button.", options: { apronType: barman } }
   grocer: { name: Grocer's, description: "Diagram 7: square apron, fringed at top and bottom, fastened with a hook.", options: { apronType: grocer } }
   painter: { name: Painter's, description: "Diagram 8: bib apron with a broad central tool pocket.", options: { apronType: painter } }
+
+patternMap:
+  # every style's body prints 1, the tab or waist ties 2 and the pockets 4; the map numbers one of each
+  pieces: { bibBody: 1, waistTies: 2, neckTie: 3, sidePockets: 4 }
+  stitches:
+    TS: { name: turned edge, key: turn the edge twice and topstitch }
+    SS: { name: straight seam, key: "stitch the tie or tab, turn and press" }
+    BH: { name: buttonhole, key: machine buttonhole }
+  # body corners (lib/flat.mjs polygonPart). Bib: neck c0 to c1, side c3 to c4, hem c4 to c5. Square and
+  # short bodies: top c0 to c1, side c1 to c2, hem c2 to c3. Pointed body: side c1 to c2, hem c2 to c3
+  codes:
+    E:
+      name: side edges
+      stitch: TS
+      at:
+        - { part: bibBody, between: [c3, c4], optional: true }
+        - { part: squareBody, between: [c1, c2], optional: true }
+        - { part: pointedBody, between: [c1, c2], optional: true }
+        - { part: shortBody, between: [c1, c2], optional: true }
+    H:
+      name: hem
+      stitch: TS
+      at:
+        - { part: bibBody, between: [c4, c5], optional: true }
+        - { part: squareBody, between: [c2, c3], optional: true }
+        - { part: pointedBody, between: [c2, c3], optional: true }
+        - { part: shortBody, between: [c2, c3], optional: true }
+    P: { name: pocket top, stitch: TS, at: [{ part: sidePockets, between: [c0, c1], optional: true }, { part: toolPocket, between: [c0, c1], optional: true }] }
+    T: { name: ties and tab, stitch: SS, at: [{ part: waistTies, path: seam, along: 0.3, optional: true }, { part: neckTie, path: seam, along: 0.3, optional: true }, { part: elasticTab, between: [c1, c2], optional: true }] }
+    BH: { name: buttonhole, stitch: BH, kind: closure, at: [{ part: pointedBody, snippet: buttonhole0, optional: true }, { part: shortBody, snippet: buttonhole0, optional: true }] }
