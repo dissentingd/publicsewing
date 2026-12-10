@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: henley
+steps:
+  - { order: 1, action: prepare plackets, pieces: [4] }
+  - { order: 2, action: cut and sew placket opening, pieces: [1, 4], placements: [P], stitches: [SS] }
+  - { order: 3, action: join shoulders, pieces: [2], seams: [A], stitches: [SS] }
+  - { order: 4, action: attach neckband or collar, pieces: [5, 6], seams: [N], stitches: [SS] }
+  - { order: 5, action: set sleeves and close sides, pieces: [3], seams: [C, B], stitches: [SS] }
+  - { order: 6, action: attach optional rib cuffs and hem band, pieces: [7, 8], seams: [R], stitches: [SS], whenAny: [useCuffRibbing] }
+  - { order: 7, action: hem and make buttonholes, seams: [H], placements: [BH], stitches: [TN, BH] }

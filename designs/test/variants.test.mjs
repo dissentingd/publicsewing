@@ -9,6 +9,7 @@ import { readSpec, loadSpec } from '../lib/load-spec.mjs'
 import { sets, checkClean } from './coat-checks.mjs'
 import { checkKnitClean } from './knit-checks.mjs'
 import { checkNobleClean } from './bodice-checks.mjs'
+import { babies } from '../sizes/babies.mjs'
 
 const root = new URL('../', import.meta.url)
 const designs = readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root)))
@@ -45,7 +46,7 @@ for (const d of designs) {
     // A setting can do nothing while another holds it off (`if:` in a spec): raglan sleeves under
     // the mackinaw's ulster collar. So each has to matter with the variant's other settings in place.
     test(`variant ${d}.${key}: each setting changes the draft`, () => {
-      const measurements = sets[Design.designConfig.data?.preview ?? 'cisMaleAdult38']
+      const measurements = { ...sets, ...babies }[Design.designConfig.data?.preview ?? 'cisMaleAdult38']
       const full = drawn(Design, measurements, v.options)
       assert.notEqual(full, drawn(Design, measurements, {}), 'drafts the same as the design')
       for (const name of Object.keys(v.options)) {
@@ -53,7 +54,7 @@ for (const d of designs) {
         assert.notEqual(full, drawn(Design, measurements, rest), `${name} changes nothing`)
       }
     })
-    for (const [name, measurements] of Object.entries(sets)) {
+    for (const [name, measurements] of Object.entries(spec.about?.sizes === 'babies' ? babies : sets)) {
       test(`variant ${d}.${key}: ${name}`, () => {
         // (a knit design on Bibi allows Bibi's own warning: test/knit-checks.mjs)
         ;(spec.block === 'bibi' ? checkKnitClean : spec.block === 'noble' ? checkNobleClean : checkClean)(new Design({ measurements, sa: 10, options: v.options }).draft())

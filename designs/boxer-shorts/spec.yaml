@@ -1,0 +1,103 @@
+# Boxer shorts on the pyjama trouser's full Titan legs. Aldrich's flat-block shorts supply the
+# casing, shallow curved hem and front patch pocket; our pull-on fit and proportions are in BRIEF.md.
+extends: ../pyjama-trousers/spec.yaml
+
+about:
+  id: boxer-shorts
+  name: Boxer shorts
+  category: sleepwear
+  description: Loose woven boxer shorts with an elastic casing, a shallow curved hem and optional front patch pockets, drafted from your measurements
+  difficulty: 2
+  tags: [bottoms, underwear]
+  techniques: [elastic, patch pocket, hemming]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: casing, shaped hem and patch pocket # the design page: "its ... follow" the book
+  preview: cisMaleAdult38
+
+options:
+  seatEase: { pct: 10, min: 5, max: 25, of: seat, menu: fit } # ours: roomier than a trouser block, less than pyjamas
+  shortsInseam: { pct: 18, min: 12, max: 40, of: inseam, menu: style } # ours
+  legFlare: { pct: 0, min: -5, max: 15, of: seat, menu: style } # straight side seams, as on the plate
+  casingDepth: { pct: 5.5, min: 3, max: 8, of: seat, menu: style } # ours: about 5 cm at the reference size
+  hemDepth: { pct: 4.4, min: 2, max: 8, of: waistToFloor, menu: style } # ours: about 4 cm at the reference size
+  boxerHemDip: { pct: 2, min: 0, max: 4, of: seat, menu: style } # back hem 2 cm; front half that on the reference size
+  boxerPocket: { bool: true, menu: style } # front patch pocket
+  boxerPocketWidth: { pct: 11, min: 7, max: 16, of: seat, menu: style } # estimated from the plate
+  boxerPocketHeight: { pct: 12, min: 8, max: 18, of: seat, menu: style } # estimated from the plate
+  boxerPocketFacing: { pct: 4, min: 2, max: 6, of: seat, menu: style } # ours: about 4 cm at the reference size
+  boxerPocketDrop: { pct: 22, min: 12, max: 35, of: waistToUpperLeg, menu: style } # ours: below the waist casing
+
+pieces:
+  front:
+    from: titan.front
+    hide: tree
+    options: all
+    ops:
+      - gatheredLeg:
+          which: front
+          bandY: waistToUpperLeg + (waistToFloor - waistToUpperLeg) * shortsInseam
+          hemY: bandY + waistToFloor * hemDepth
+          flare: seat * legFlare
+          casing: seat * casingDepth
+          hem: waistToFloor * hemDepth
+          hemCurve: seat * boxerHemDip / 2
+          patchPocket: { if: boxerPocket, width: seat * boxerPocketWidth, height: seat * boxerPocketHeight, facing: seat * boxerPocketFacing, down: waistToUpperLeg * boxerPocketDrop }
+  back:
+    from: titan.back
+    hide: tree
+    options: all
+    ops:
+      - gatheredLeg:
+          which: back
+          bandY: waistToUpperLeg + (waistToFloor - waistToUpperLeg) * shortsInseam
+          hemY: bandY + waistToFloor * hemDepth
+          flare: seat * legFlare
+          casing: seat * casingDepth
+          hem: waistToFloor * hemDepth
+          hemCurve: seat * boxerHemDip
+  band:
+    part: legBand
+    after: [back, front]
+    length: knee
+    width: knee * 0.1
+    if: "false"
+  patchPocket:
+    part: polygon
+    after: front
+    nr: 3
+    cut: 2
+    if: boxerPocket
+    let:
+      w: seat * boxerPocketWidth
+      h: seat * boxerPocketHeight
+      f: seat * boxerPocketFacing
+      c: min(w * 0.18, h * 0.18)
+    points: [[0, 0], [w, 0], [w, f + h - c], [w - c, f + h], [c, f + h], [0, f + h - c]]
+    lines: [[[0, f], [w, f]]]
+
+patternMap:
+  merge: true
+  pieces: { patchPocket: 3 }
+  stitches:
+    SS: { name: straight seam, key: join seams and finish raw edges }
+    GS: { name: gathering, key: gather seam }
+    ES: { name: edge-stitch, key: fold casing; insert elastic }
+    HS: { name: hem stitch, key: turn and stitch hem }
+    PS: { name: patch-pocket stitch, key: fold and stitch pocket }
+  codes:
+    P:
+      name: patch pocket
+      stitch: PS
+      kind: placement
+      at: [{ part: patchPocket, path: seam, along: 0.5, optional: true }, { part: front, path: patchPocket, along: 0.5, optional: true }]
+
+variants:
+  plain:
+    name: Plain boxers
+    description: Straight hem, no patch pocket.
+    options: { boxerPocket: false, boxerHemDip: 0 }
+  long:
+    name: Long boxers
+    description: A longer leg and slightly wider hem.
+    options: { shortsInseam: 0.3, legFlare: 0.04 }

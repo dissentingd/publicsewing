@@ -43,10 +43,10 @@ As the fitted jacket without its pockets, plus the middle front: front, middle f
 under-arm, side back, back (all cut 2), facing, back-neck facing, top and under sleeves, lining.
 
 ## Construction
-Proposed making-up order for this unsewn draft:
 
-1. Join each front, middle front and side front in that order, matching the bust notches. Join the side backs to the backs and the under-arm panels between the front and back assemblies. Sew the centre-back seam.
-2. Close the shoulder seams. Join the shawl collar at centre back and sew its neck edge to the back neckline.
-3. Join the facings and their shawl collar at centre back. Sew them to the front edges and outer collar, turn and press.
-4. Sew each top and under sleeve together, then set the sleeves into the armholes, including the under-arm panels at their lower edges.
-5. Assemble and attach the lining to the facings. Finish the jacket and sleeve hems, then work the front buttonholes and sew on the buttons. This draft has no pockets.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. PF, SD, PB, SF, SB and CB: join each front (1), middle front (21) and side front (4) in that order, matching the bust notches; join the side backs (3) to the backs (2) and the under-arm panels (20) between the front and back assemblies, then sew the centre-back seam.
+2. A and D: close the shoulder seams, join the shawl collar at centre back, and sew its neck edge to the back neckline.
+3. E: join the facings (5) and their shawl collar at centre back, sew them to the front edges and outer collar, turn and press.
+4. F, G and C: sew each top sleeve (7) and under sleeve (8) together, then set the sleeves into the armholes, including the under-arm panels at their lower edges.
+5. H and BH: assemble the lining (10, 11) and attach it to the facings, finish the jacket and sleeve hems, then work the front buttonholes and sew on the buttons. This draft has no pockets.

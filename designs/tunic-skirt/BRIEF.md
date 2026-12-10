@@ -31,7 +31,8 @@ The plate's lower figure confirms a central dart and a curved hem after the wedg
 
 ## Construction
 
-1. Sew each marked waist dart, then join the front seam. Leave the marked zipper opening in the back seam and sew the rest of that seam.
-2. Insert the back zipper. Cut a waist facing from the drafted waist edge, interface it as needed, and sew it to the waist; turn, understitch, and secure its ends at the zipper.
-3. Let the skirt hang before levelling the curved, partly bias hem. Turn and stitch the hem without stretching its edge.
-4. Fit the waist, hip, and hem in a muslin before final cloth. Schorr does not specify a closure or waist finish; the zipper and facing are this draft's choices.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. D and F: sew each marked waist dart on the panels (1), then join the front seam.
+2. Z and W: sew the back seam below the marked zip opening and put in the zip. Cut a waist facing from the drafted waist edge, interface it as needed, and sew it to the waist; turn, understitch, and secure its ends at the zip.
+3. H: let the skirt hang before levelling the curved, partly bias hem, then turn and stitch the hem without stretching its edge.
+4. Fit the waist, hip and hem in a muslin before the final cloth. Schorr does not specify a closure or waist finish; the zip and facing are this draft's choices.

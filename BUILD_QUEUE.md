@@ -83,13 +83,11 @@ neckwear, and garments from outside Western tailoring. Pages are **book pages fr
 contents list**: find the PDF page and the plate before starting, and add the offset to
 SOURCE_NOTES.md. Same-source alternatives (a second button count, a double-breasted front)
 are probably variants of the row above them, not designs: decide after reading the plate.
-Rows 38–46, 48, 49, 52–55, 54b and 54c are done, and 47, 50 and 51 were dropped for FreeSewing's Devon, Trayvon and Benjamin:
+Rows 38–46, 48, 49, 52–57, 54b and 54c are done, and 47, 50 and 51 were dropped for FreeSewing's Devon, Trayvon and Benjamin:
 [BUILT_QUEUE.md](BUILT_QUEUE.md).
 
 | # | Design id | Garment | Source and pages | Start from | Lane | Notes | Status |
 |---|---|---|---|---|---|---|---|
-| 56 | `choli` | Choli (saree blouse) | **Inspired by** CBSE practicals | Bella block (B1) | I | Methods only; darted, short. After B1 | open |
-| 57 | `brimmed-hat` | Brimmed hat (sailor or boater shape), with a soft bucket-hat variant | Ben-Yûsuf, *The Art of Millinery* (1909), Lesson I "Drafting Buckram Frames", book pp. 7–24 (supplied as `The_Art_of_Millinery.pdf`, not in the corpus) | — (no block: drafted from `head`) | G | The book drafts a buckram frame: an oval or round brim set out from the head's length and width with its own front, back and side depths; a crown tip (head size, smaller for a conical crown, larger for a bell crown); and the crown's side band, a straight strip or a curved band from the head size, tip size and crown height. Make it in fabric with interfacing, not wire and buckram. Head length and width aren't measurements we have: take them as options proportional to `head`. Opens a Hats section of our own beside FreeSewing's Florent; `garments/tree.yaml` needs a brimmed-hat type (`bucket-hat` exists) | open |
 
 ### Modern books (2026-11-15)
 
@@ -103,20 +101,7 @@ use also confirms that book.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M3 | (variants) | Empire-waist and drop-waist dresses | Joseph-Armstrong 2010; Aldrich 2015 women's wear | `fitted-dress` | I | Raised and dropped waist seams: one waist-height option on the Bella bodice; empire-waist and drop-waist dresses | open |
-| M4 | `boxer-shorts` | Boxer shorts | Aldrich 2006 menswear | `pyjama-trousers` | A | A buildable type with no source yet; confirms the menswear book | open |
-| M5 | `slip` | Bias slip and slip dress | Joseph-Armstrong 2010 | Bella block | I | Bias-cut body (also the churidar's missing element); a rule for bias stretch | open |
-| M6 | `formal-shirt` | Formal (tuxedo) shirt | Joseph-Armstrong 2010; Aldrich 2015 women's wear | `dress-shirt` | C | Tucks and French cuffs: unblocks the formal shirt | open |
-| M7 | `t-shirt-dress`, `undershirt` | T-shirt dress, undershirt | Cole 2016; Aldrich 2009 children's wear | `t-shirt`, Bibi | I | Buildable on Bibi now; Cole's stretch categories as an option on the knit designs; confirms Cole | open |
-| M8 | `camisole` | Camisole, chemise, petticoat | Aldrich 2015 women's wear; Joseph-Armstrong 2010 | Bella block | I | Camisole buildable now; chemise and petticoat leave research once read | open |
-| M9 | `leggings` | Leggings | Cole 2016 | new knit leg | I | Knit leg with negative ease, and its checks | open |
-| M10 | `sleepsuit` | Infant sleepsuit | Aldrich 2009 children's wear | `lib/flat.mjs` | G | Leaves research once read; infant safety review in `designs/safety` before it's offered at baby sizes; confirms the children's book | open |
 | M11 | `smock-dress`, `shirt-dress` | Smock dress, shirt dress (children's first) | Aldrich 2009 children's wear | `childs-dress` or `shift-dress` | C | Buildable types with no source yet | open |
-| M13 | `dungarees`, `coverall` | Dungarees, coverall | Aldrich 2006 menswear; Aldrich 2009 children's wear | `bib-overall`, `jumpsuit` | A | Buildable types with no source yet | open |
-| M14 | `cowl-top` | Cowl-neck top | Joseph-Armstrong 2010 | Bella block | I | Cowl neck | open |
-| M15 | `duffle-coat` | Duffle coat, children's and adults' | Aldrich 2009 children's wear | `mackinaw` or `box-overcoat` | D | Frog closures still ours to model | open |
-| M16 | `strapless-dress` | Strapless dress | Joseph-Armstrong 2010 | `princess-dress` | I | Boned panels (corsetry) | open |
-| M17 | `halter-dress` | Halter dress | Cole 2016 | `fitted-dress` or Bibi | I | Halter neck | open |
 | M18 | `swimsuit` | Swimsuit and leotard | Cole 2016; Joseph-Armstrong 2010 | new knit body | I | Swim and sports knit: lining, elastic edges | open |
 | M19 | — | Kim and Kim, *Patternmaking for Menswear* | On hold until the maintainer's print copy arrives | — | — | — | held |
 

@@ -5,12 +5,12 @@
 // paths, and the store holds the dart (`dart`) and the neck sizes (`block.neckSizeBack` and
 // `block.neckSizeFront` in a spec: half the neck each). test/knit-checks.mjs checks it
 // (BUILD_QUEUE B2, 2026-11-10).
-import { back, front, sleeve, neckBinding, cuff, waistband } from '@freesewing/bibi'
+import { back, front, sleeve, neckBinding, armholeBinding, cuff, waistband } from '@freesewing/bibi'
 
 export const bibi = {
   // cuff and waistband: Bibi's rib cuffs and hem band, drafted (and shown) only with
   // useCuffRibbing / useWaistRibbing; a piece from them needs that `if:`
-  parts: { back, front, sleeve, neckBinding, cuff, waistband },
+  parts: { back, front, sleeve, neckBinding, armholeBinding, cuff, waistband },
   landmarks: {
     underarm: 'armhole', // side seam meets the armhole
     neckPoint: 'hps', // shoulder seam meets the neckline

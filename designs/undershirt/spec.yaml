@@ -1,0 +1,83 @@
+# Sleeveless knit underwear top; Aldrich's vest block supplies the silhouette.
+about:
+  id: undershirt
+  name: Undershirt
+  category: sleepwear
+  description: A hip-length sleeveless knit vest with a scoop neck and bound armholes
+  difficulty: 2
+  tags: [underwear, knits]
+  techniques: [knit, neckband, armhole-binding, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009); Julie Cole, Patternmaking with Stretch Knit Fabrics (Fairchild Books, 2016)
+  taken: sleeveless shape, scoop neck and stretch categories # the design page: "its ... follow" the book
+  preview: usdaGirlC8
+
+block: bibi
+
+options:
+  length: { dflt: hips, list: [waist, hips, seat], menu: style.length }
+  sleeves: { bool: false, menu: false }
+  strapWidth: { pct: 40, min: 15, max: 100, menu: style }
+  flare: { pct: 0, min: 0, max: 30, menu: style.length }
+  chestEase: { pct: 0, min: -5, max: 20, menu: fit }
+  seatEase: { pct: 3, min: -5, max: 25, menu: fit }
+  necklineWidth: { pct: 25, min: 15, max: 75, menu: style }
+  necklineDepth: { pct: 45, min: 25, max: 110, menu: style }
+
+pieces:
+  back:
+    from: bibi.back
+    hide: tree
+    options: [length, sleeves, strapWidth, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    ops:
+      - brand: { nr: 2, title: back }
+  front:
+    from: bibi.front
+    hide: tree
+    options: [length, sleeves, strapWidth, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    ops:
+      - brand: { nr: 1, title: front }
+  sleeve:
+    from: bibi.sleeve
+    hide: tree
+    if: false
+  neckBinding:
+    from: bibi.neckBinding
+    hide: tree
+    ops:
+      - brand: { nr: 3, title: neckBinding }
+  armholeBinding:
+    from: bibi.armholeBinding
+    hide: tree
+    ops:
+      - brand: { nr: 4, title: armholeBinding }
+
+variants:
+  camisole:
+    name: Round-neck camisole
+    description: A low round neckline and narrow shoulder straps on the sleeveless knit top.
+    options: { necklineWidth: 0.75, necklineDepth: 0.7, strapWidth: 0.15 }
+  high-neck:
+    name: High-neck vest
+    description: A higher, narrower scoop for more coverage.
+    options: { necklineWidth: 0.18, necklineDepth: 0.3 }
+  minimal-stretch:
+    name: Minimal-stretch knit
+    description: Extra room for a less elastic knit; check recovery and fit.
+    options: { chestEase: 0.08, seatEase: 0.1 }
+  very-stretch:
+    name: Very stretchy knit
+    description: A closer fit for high crosswise stretch and good recovery.
+    options: { chestEase: -0.03, seatEase: 0 }
+
+patternMap:
+  pieces: { front: 1, back: 2, neckBinding: 3, armholeBinding: 4 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    A: { name: shoulder or strap, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    N: { name: neck binding, stitch: SS, at: [{ part: front, path: frontNeck, along: 0.5 }, { part: back, path: backNeck, along: 0.5 }, { part: neckBinding, path: seam, along: 0.6 }] }
+    R: { name: armhole binding, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: armholeBinding, path: seam, along: 0.6 }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }] }
+    H: { name: hem, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }] }

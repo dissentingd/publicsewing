@@ -21,10 +21,12 @@ page + offset.** Confirm the offset once by looking at a printed page number: so
 | Weiler, *Ladies' Tailor* (1915) `weilerladiestail00weil` | 4 | no |
 | Schorr, *The Expert Designer* (1917) `expertdesignerpr00scho` | not established | no |
 | Sheifer, *System of Designing and Grading Ladies', Misses' & Children's Garments* (1908) `nssheiferssystem00shei` | not established | no |
+| Ben-Yûsuf, *The Art of Millinery* (1909) `gb_benyusuf1909_artofmillinery` | 5 | no (local corpus copy) |
 
 ## All scans
 - The OCR drops or confuses fractions ("\ l/2" for 1½, a blank for ¼). Read numbers from the image.
 - A contents page can be wrong. Search the text for the garment's name.
+- Ben-Yûsuf's Google Books scan has a text layer, but OCR mangles the fractional dimensions in its head-size table. Lesson I starts at book p. 7/PDF p. 12; check its diagrams on PDF pp. 14–19 for the brim and crown geometry. The copy's PDF has 265 pages.
 
 ## Books still in copyright
 Notes on where things are in these books are kept out of the public repository. Their designs are

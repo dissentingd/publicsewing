@@ -1,0 +1,58 @@
+# One-piece, outseam-free leggings adapted from Cole's four-way stretch pant slopers.
+about:
+  id: leggings
+  name: Leggings
+  category: swim
+  description: Close-fitting four-way stretch leggings with no outer leg seam and a folded elastic waist
+  difficulty: 2
+  tags: [bottoms, activewear, knits]
+  techniques: [knit, elastic, crotch-seam, hem]
+  version: 0.1.0
+  source: Julie Cole, Patternmaking with Stretch Knit Fabrics (Fairchild Books, 2016)
+  taken: outseam-free leg and waist casing # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: flat
+
+options:
+  seatEase: { pct: -8, min: -20, max: 5, menu: fit } # share of seat circumference
+  waistEase: { pct: -2, min: -15, max: 10, menu: fit } # share of waist, subject to pull-on minimum
+  kneeEase: { pct: -5, min: -20, max: 10, menu: fit } # share of knee circumference
+  leggingAnkleEase: { pct: -5, min: -20, max: 10, menu: fit } # share of ankle circumference
+  leggingFrontExtension: { pct: 3, min: 2, max: 10, menu: fit } # share of seat, past front hip
+  leggingBackExtension: { pct: 8, min: 5, max: 18, menu: fit } # share of seat, past back hip
+  legLength: { pct: 97, min: 70, max: 105, menu: style } # share of waist to floor
+  leggingCasingDepth: { pct: 10, min: 5, max: 15, menu: style } # share of waist to upper leg
+  hemDepth: { pct: 3, min: 1, max: 5, menu: style } # share of waist to floor
+
+pieces:
+  leg:
+    part: knitLeg
+    nr: 1
+    options: all
+
+variants:
+  capri:
+    name: Capri leggings
+    description: Cropped below the knee.
+    options: { legLength: 0.72 }
+  roomier:
+    name: Roomier fit
+    description: More ease for a firm four-way knit; check the swatch and fit.
+    options: { seatEase: -0.02, kneeEase: 0, leggingAnkleEase: 0 }
+  close:
+    name: Closer fit
+    description: For a very stretchy knit with strong recovery.
+    options: { seatEase: -0.14, kneeEase: -0.12, leggingAnkleEase: -0.1 }
+
+patternMap:
+  pieces: { leg: 1 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    ES: { name: elastic casing, key: fold the waist extension over elastic and stitch }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    I: { name: inseam, stitch: SS, at: [{ part: leg, between: [frontFork, frontKnee] }, { part: leg, between: [backFork, backKnee] }] }
+    X: { name: crotch seam, stitch: SS, at: [{ part: leg, between: [frontWaist, frontFork] }, { part: leg, between: [backFork, backWaist] }] }
+    C: { name: waist casing, stitch: ES, at: [{ part: leg, between: [frontTop, backTop] }] }
+    H: { name: hem, stitch: TN, at: [{ part: leg, between: [frontHem, backHem] }] }

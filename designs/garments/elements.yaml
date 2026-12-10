@@ -51,13 +51,13 @@ elements:
   body-knit:
     { name: Knit body with negative or zero ease, group: body, status: covered, lib: [brand], seen: [turtleneck], note: "The Bibi block (blocks/bibi.mjs, 2026-11-10) as drafted, its pieces retitled by `brand`; stretch-aware checks in test/knit-checks.mjs", freesewing: [bibi, teagan, aaron] }
   body-bias:
-    { name: Bias-cut body, group: body, status: partial, lib: [polygon.grain], seen: [churidar], note: "The churidar is cut on the bias; a rule for bias stretch is still to come", queue: "M5" }
+    { name: Bias-cut body, group: body, status: covered, lib: [polygon.grain], seen: [churidar, slip], note: "The slip reduces chest, waist and seat widths from a measured fabric bias stretch, then requires a hanging fit and hem correction" }
   waist-seam:
     { name: Waist seam joining bodice and skirt, group: body, status: covered, lib: [yokePiece, jacketLayout.waistSeam, bodiceWaist, dressSkirt], seen: [shirtwaist-dress, prince-albert-jacket, riding-frock-coat, fitted-dress] }
   waist-raised:
-    { name: Raised (empire) waist seam, group: body, status: gap, queue: "M3" }
+    { name: Raised (empire) waist seam, group: body, status: covered, lib: [dressWaist], seen: [fitted-dress], note: "Empire variant" }
   waist-dropped:
-    { name: Dropped waist seam, group: body, status: partial, lib: [yokeSide], note: "A deep yoke reaches it; no hip-level bodice", queue: "M3" }
+    { name: Dropped waist seam, group: body, status: covered, lib: [yokeSide, dressWaist], seen: [fitted-dress], note: "Dropped variant" }
 
   # --- Sleeves ---
   sleeve-set-in:
@@ -91,7 +91,7 @@ elements:
   cuff-turnback:
     { name: Turned-back or gauntlet cuff, group: cuff, status: partial, lib: [polygon], seen: [smoking-jacket], note: "A flat piece; no shaped cuff" }
   cuff-french:
-    { name: French (double) cuff, group: cuff, status: gap, note: "The barrel cuff doubled, with link holes", queue: "M6" }
+    { name: French (double) cuff, group: cuff, status: covered, lib: [polygon], seen: [formal-shirt], note: "One-piece cuff opens to four finished depths, folds twice and marks paired link holes" }
   cuff-rib:
     { name: Knit rib cuff, group: cuff, status: covered, lib: [rib], seen: [turtleneck], note: "The rib piece type (lib/rib.mjs), or Bibi's own cuffs (useCuffRibbing)", freesewing: [sven, hugo, huey, jett] }
   cuff-tab:
@@ -111,17 +111,17 @@ elements:
   neck-keyhole:
     { name: Keyhole neck, group: neckline, status: gap }
   neck-split:
-    { name: Split neck (a slit at CF), group: neckline, status: partial, lib: [placket], note: "A placket slit; no faced slit without buttons", queue: "54" }
+    { name: Split neck (a slit at CF), group: neckline, status: partial, lib: [placket, bodiceSlit], seen: [fitted-kameez], note: "The fitted kameez drafts the slit, but its neck, slit and side slits are bound or faced at sewing; separate facing pieces are not drafted" }
   neck-sweetheart:
     { name: Sweetheart neck, group: neckline, status: gap }
   neck-halter:
-    { name: Halter neck, group: neckline, status: gap, queue: "M17" }
+    { name: Halter neck, group: neckline, status: covered, lib: [halterBodice], seen: [halter-dress], queue: "M17" }
   neck-off-shoulder:
     { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: gap }
   neck-surplice:
     { name: Surplice (crossed wrap) neck, group: neckline, status: covered, lib: [wrapFront], seen: [wrap-dress], freesewing: [tina] }
   neck-cowl:
-    { name: Cowl neck, group: neckline, status: gap, note: "Pivnick 1949 ch. XVI, p. 236", freesewing: [diana], queue: "M14" }
+    { name: Cowl neck, group: neckline, status: covered, lib: [polygon], seen: [cowl-top], note: "A separate bias-cut inset; a one-piece cowl with transferred dart excess remains unmodelled", freesewing: [diana], queue: "M14" }
   neck-raised:
     { name: Raised or turtle neck, cut on, group: neckline, status: partial, lib: [rib], seen: [turtleneck], note: "As a separate folded rib collar (turtleneck); cut on, as Pivnick 1949 ch. XVI, p. 235, isn't modelled" }
 
@@ -173,7 +173,7 @@ elements:
   closure-side-opening:
     { name: Side or leg opening (buttoned, or a side zip), group: closure, status: covered, lib: [trouserLeg.openingBelow, trouserLeg.sideZip], seen: [breeches, womens-trousers] }
   closure-frogs:
-    { name: Frogs or toggles, group: closure, status: partial, lib: [buttons], seen: [smoking-jacket], note: "Marked as buttons", queue: "M15" }
+    { name: Frogs or toggles, group: closure, status: covered, lib: [polygon, buttons], seen: [smoking-jacket, duffle-coat], note: "Duffle coat cuts fabric tabs and loops and marks three toggle placements; hardware attached when sewn", queue: "M15" }
   closure-lacing:
     { name: Lacing, group: closure, status: gap, freesewing: [cathrin] }
   closure-snaps:
@@ -181,7 +181,7 @@ elements:
 
   # --- Pockets ---
   pocket-patch:
-    { name: Patch pocket, group: pocket, status: covered, lib: [pocket, markPocket], seen: [chore-coat, barbers-coat] }
+    { name: Patch pocket, group: pocket, status: covered, lib: [pocket, markPocket, gatheredLeg.patchPocket], seen: [chore-coat, barbers-coat, boxer-shorts] }
   pocket-patch-flap:
     { name: Patch pocket with a flap, group: pocket, status: covered, lib: [pocket, flap], seen: [service-shirt, scout-coat] }
   pocket-welt:
@@ -229,7 +229,7 @@ elements:
   pleats-box-body:
     { name: Box pleats down a body (Norfolk), group: shaping, status: covered, lib: [backPanel, frontPanel], seen: [norfolk-jacket] }
   tucks:
-    { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: gap, note: "Trucker jacket, tucked blouse", queue: "M6" }
+    { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: covered, lib: [polygon], seen: [formal-shirt], note: "Applied shirt-front bib includes four tuck allowances and fold/stitch guides per side" }
   shirring:
     { name: Shirring or smocking, group: shaping, status: gap }
 
@@ -267,7 +267,7 @@ elements:
   turn-ups:
     { name: Turn-ups (cuff bottoms), group: leg, status: covered, lib: [trouserLeg.turnUp], seen: [suit-trousers, peg-pants] }
   leg-shorts:
-    { name: Shorts length, group: leg, status: covered, lib: [trouserLeg.shortInseam], seen: [shorts, knee-pants], freesewing: [ashley, shale, percy] }
+    { name: Shorts length, group: leg, status: covered, lib: [trouserLeg.shortInseam, gatheredLeg.hemY], seen: [shorts, knee-pants, boxer-shorts], freesewing: [ashley, shale, percy] }
   leg-rib-cuff:
     { name: Ankle rib or elastic cuff, group: leg, status: covered, lib: [gatheredLeg, rib], seen: [joggers] }
 
@@ -279,9 +279,9 @@ elements:
   belt:
     { name: Belt or half belt, group: waist, status: covered, lib: [belt, polygon], seen: [norfolk-jacket, button-middy] }
   waist-elastic:
-    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg], seen: [pyjama-trousers] }
+    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg, knitLeg], seen: [pyjama-trousers, boxer-shorts, leggings] }
   waist-drawstring:
-    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg], note: "Elastic channel only", queue: "53" }
+    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg, polygon], seen: [salwar], note: "The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted" }
   waist-faced:
     { name: Faced waist (no band), group: waist, status: covered, lib: [goreFacing], seen: [two-piece-skirt] }
   waist-high:
@@ -327,11 +327,11 @@ elements:
   flat-polygon:
     { name: Straight-edged flat piece, group: flat, status: covered, lib: [polygon, strip], seen: [aprons] }
   flat-bias-tie:
-    { name: Bias-cut tie with interlining, group: flat, status: gap, note: "Necktie, queue 50", freesewing: [trayvon, benjamin] }
+    { name: Bias-cut tie with interlining, group: flat, status: gap, note: "The necktie and bow tie are listed from FreeSewing; no PublicSewing ascot or cravat is drafted", freesewing: [trayvon, benjamin] }
 
   # --- Knit and stretch (2026-11-09) ---
   leg-knit:
-    { name: Knit leg with negative ease (leggings), group: knit, status: gap, freesewing: [lily, lumina, lumira], queue: "M9" }
+    { name: Knit leg with negative ease (leggings), group: knit, status: covered, lib: [knitLeg], seen: [leggings], freesewing: [lily, lumina, lumira], queue: "M9" }
   underwear-knit:
     { name: Knit underwear (briefs, pouch, elastic edges), group: knit, status: gap, freesewing: [bruce, uma, umbra] }
   swimwear-knit:
@@ -339,8 +339,10 @@ elements:
 
   # --- Special construction ---
   corsetry:
-    { name: Boned corset panels, group: special, status: gap, freesewing: [cathrin], queue: "M16" }
+    { name: Boned corset panels, group: special, status: covered, lib: [straplessPanel], seen: [strapless-dress], freesewing: [cathrin], note: "Lined panels with boning channel guides; support requires sewn fitting", queue: "M16" }
   crotch-gusset:
-    { name: Crotch gusset, group: special, status: gap, freesewing: [crux] }
+    { name: Crotch gusset, group: special, status: covered, lib: [babySuitGusset], seen: [sleepsuit], freesewing: [crux] }
   headwear-panels:
     { name: Hat crown, panels and brim, group: special, status: gap, freesewing: [florent, holmes] }
+  headwear-brim-crown:
+    { name: Oval brim, tip and crown band, group: special, status: covered, lib: [hat], seen: [brimmed-hat] }

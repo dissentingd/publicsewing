@@ -122,4 +122,42 @@ variants:
     options: { skirtSpread: 0.11 }
 
 # No pattern map yet: the fitted jacket's would label pieces this design changes.
-patternMap: false
+patternMap:
+  # merged with the fitted jacket's map: the bodice stops at a waist seam joined to a skirt (21),
+  # with a stand collar (6) for the lapels; this draft has no pockets (their options are off and not offered)
+  merge: true
+  pieces: { collar: 6, skirt: 21, skirtLining: 22 }
+  codes:
+    P12: null
+    P14: null
+    P17: null
+    PF: { name: front princess seam, stitch: SS, at: [{ part: front, between: [seamTop, seamBust] }, { part: sideFront, between: [seamTop, seamBust] }] }
+    PB: { name: back princess seam, stitch: SS, at: [{ part: back, between: [seamTop, seamBust] }, { part: sideBack, between: [seamTop, seamBust] }] }
+    SF: { name: side front to under-arm panel, stitch: SS, at: [{ part: sideFront, between: [armhole, waist] }] }
+    SB: { name: side back to under-arm panel, stitch: SS, at: [{ part: underArm, between: [backTop, backWaist] }] }
+    A:
+      name: shoulder
+      stitch: SS
+      at:
+        - { part: front, between: [hps, seamTop] }
+        - { part: sideFront, between: [seamTop, shoulder] }
+        - { part: back, between: [hps, seamTop] }
+    D: { name: collar and back neck, stitch: SS, at: [{ part: front, between: [hps, gorge] }, { part: back, between: [hps, cbNeck] }, { part: collar, path: neck, along: 0.15 }] }
+    E: { name: front edge, lapel and facing, stitch: SS, at: [{ part: front, between: [break, waistEdge] }] }
+    W:
+      name: bodice to skirt at the waist
+      stitch: SS
+      at:
+        - { part: sideFront, between: [seamWaist, waist] }
+        - { part: underArm, between: [frontWaist, backWaist] }
+        - { part: sideBack, between: [seamWaist, waist] }
+        - { part: skirt, between: [seam1Waist, seam2Waist] }
+    K: { name: back pleat and vent, stitch: SS, at: [{ part: back, between: [seamWaist, hemSeam] }, { part: skirt, between: [backSeamWaist, backSeamHem] }] }
+    H:
+      name: coat and sleeve hems
+      stitch: HS
+      at:
+        - { part: back, between: [cbHem, hemSeam] }
+        - { part: skirt, between: [seam1Hem, seam2Hem] }
+        - { part: topsleeve, between: [tsWristLeft, tsWristRight] }
+        - { part: undersleeve, between: [usWristLeft, usWristRight] }

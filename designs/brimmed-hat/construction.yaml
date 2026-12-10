@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: brimmed-hat
+steps:
+  - { order: 1, action: check the head opening with a trial band, pieces: [3] }
+  - { order: 2, action: join band ends and sew in the tip, pieces: [2], seams: [J, T], stitches: [SS] }
+  - { order: 3, action: join brim halves, pieces: [1], seams: [R], stitches: [SS] }
+  - { order: 4, action: band to brim, finish the opening, seams: [B], stitches: [BD] }
+  - { order: 5, action: finish the outer brim edge, seams: [O], stitches: [TS] }

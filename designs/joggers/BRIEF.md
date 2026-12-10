@@ -38,7 +38,8 @@
 
 ## Construction
 
-1. If using pockets, sew a bag to each front and back pocket opening, matching the notches. Join each bag pair around its free edge.
-2. Sew front to back at the outseams above and below the pocket mouths. Sew inseams and crotch seam.
-3. Turn and stitch the elastic casing, leaving an opening to insert and adjust elastic.
-4. Join each rib cuff into a ring, fold it and stretch it evenly onto the corresponding leg hem.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. SP: if using pockets, sew a bag (4) to each front and back pocket opening, matching the notches, then join each bag pair around its free edge.
+2. O, I and X: sew the front (1) to the back (2) at the outseams above and below the pocket mouths, then sew the inseams and crotch seam.
+3. C: turn and stitch the elastic casing, leaving an opening to insert and adjust the elastic.
+4. R: join each rib cuff (3) into a ring, fold it, and stretch it evenly onto its leg's hem.

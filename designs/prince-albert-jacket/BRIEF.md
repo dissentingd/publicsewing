@@ -53,14 +53,15 @@ facing; collar; two-piece sleeve; lining for the front, back and skirt (side pan
 cut in lining too).
 
 ## Construction
-1. Front to side front, side back to under-arm panel, under-arm panel to side front.
-2. Bodice to skirt at the waist seam, matching the skirt's seam ends to the bodice's.
-3. The back seam, from the armhole down to the waist (back to side back); CB seam to the top of the vent.
-4. Pleat: the back's extension and the skirt's together, pressed under, the rest of that seam
-   closed to the waist. Vent extensions lapped.
-5. Shoulders, collar, facings, as the tailored jacket.
-6. Sleeves: the two pieces together, then set in.
-7. Lining, hems, buttons.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. PF, SB and SF: join the front (1) to the side front (4), the side back (3) to the under-arm panel (20), then the under-arm panel to the side front.
+2. W: join the bodice to the skirt (21) at the waist seam, matching the skirt's seam ends to the bodice's.
+3. PB and CB: sew the back seam from the armhole down to the waist, back (2) to side back, then the centre-back seam to the top of the vent.
+4. K: press the back's extension and the skirt's under together as the pleat and close the rest of that seam to the waist; lap the vent extensions.
+5. A, D and E: sew the shoulders, then the collar (6) and facings (5), as the tailored jacket.
+6. F, G and C: sew the top (7) and under (8) sleeves together, then set them in.
+7. H and BH: line the body and skirt (10, 11, 22), hem, and work the buttonholes and buttons.
 
 ## Changes and what isn't modelled
 - **The ¼ in at 28 and 29 is left out.** Back and side back share one point on the chest line and

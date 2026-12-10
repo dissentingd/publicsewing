@@ -14,6 +14,24 @@
 #   instructions: what the design's page tells the sewer (shown there), by rule
 # A desk review of the pattern's code and its drafts at the six baby sets, not a sewn test.
 
+sleepsuit:
+  checklist: 1
+  date: 2026-12-03
+  by: project desk review
+  method: Read the draft and checked its default and roomy variant at all six baby and toddler sets; measured sleeve, side, gusset, cuff and opening lengths
+  result: conditions
+  options: [babyCuffHeight, babyCuffStretch, babyLegLength, babyPlacketWidth, babySleeveEase, babySleeveLength, babyWristCuffHeight, babyWristCuffStretch, babyWristEase, bodyEase, legHemEase, nappyRoom, openingAboveHem, seatEase]
+  findings:
+    cords: No cords, drawstrings, ties or toggles.
+    neck-and-head: The front snap facing opens from the neckline and continues down the inner leg; this is not a pullover neck. No hood.
+    fasteners: Snap positions are marked along the front and inner leg; the sewer selects and sets the snaps.
+    threads-and-openings: Drafted ankle and wrist ribs are shorter than their edges but at least as long as the measured ankle and wrist at all six baby sets and both variants.
+    changing: The front and inner-leg opening permits nappy changes without pulling the suit over the head.
+  instructions:
+    fasteners: Use snaps sold for infant clothing; set through the folded facing and interfacing with the proper tool, then pull-test each snap. Add no loose trim.
+    threads-and-openings: Secure and trim every thread end. Check inside sleeves, cuffs and legs before wear; a cuff should not leave pressure marks.
+    sleep: This unsewn draft has not been checked against regulatory tight-fit dimensions. For sizes above 9 months, use fabric that meets the applicable sleepwear flammability requirements unless a finished garment is independently verified and labeled as tight-fitting. Avoid overheating and keep the head uncovered.
+
 otis:
   checklist: 1
   freesewing: 4.10.2

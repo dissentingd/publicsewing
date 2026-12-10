@@ -1,0 +1,8 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are the double-dart jacket's (its spec.yaml patternMap), inherited.
+design: riding-habit-coat
+steps:
+  - { order: 1, action: join body panels, pieces: [1, 21, 4, 3, 2, 20], seams: [PF, SD, PB, SF, SB, CB], stitches: [SS] }
+  - { order: 2, action: shoulders, collar, facings and lining, pieces: [5, 10, 11], seams: [A, D, E], stitches: [SS] }
+  - { order: 3, action: make and set sleeves, pieces: [7, 8], seams: [F, G, C], stitches: [SS] }
+  - { order: 4, action: hem and fastening, seams: [H], placements: [BH], stitches: [HS, BH] }

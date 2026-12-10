@@ -39,9 +39,10 @@ leg, all gathered into a belt with a casing, at comparable proportions.
 Centre panels (two, on the fold), side panels (four), belt (two, on the fold: front and back).
 
 ## Construction
-1. Join a side panel to each long edge of each centre panel, straight edge to straight edge.
-2. For the crotch seam, join the two legs' front panels along their top inner edges, then the back
-   panels the same way.
-3. On each leg, join the front side panel to the back one along the sloping edges for the inseam.
-4. Join the belt pieces at the sides. Gather the legs' tops into the belt's lower edge.
-5. Fold the casing over and thread a drawstring or elastic. Hem the bottoms.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. K: join a side panel (kali, 2) to each long edge of each centre panel (1), straight edge to straight edge.
+2. X: for the crotch seam, join the two legs' front kalis along their top inner edges, then the back kalis the same way.
+3. I: on each leg, join the front kali to the back one along the sloping edges for the inseam.
+4. S and G: join the belt pieces (3) at the sides, then gather the legs' tops into the belt's lower edge.
+5. C and H: fold the casing over and thread a drawstring or elastic, then hem the bottoms.

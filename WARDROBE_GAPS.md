@@ -11,19 +11,18 @@ the research section adds candidates that those tables did not cover.
 build, with sources, pages, the design each starts from, and how agents claim them in parallel.
 
 ## Where expansion stands (2026-11-15)
-[designs/garments/COVERAGE.md](designs/garments/COVERAGE.md) counts 225 garment types: 102 built,
-35 listed from FreeSewing, 32 buildable from our library, 9 partly buildable, 12 blocked and 35
+[designs/garments/COVERAGE.md](designs/garments/COVERAGE.md) counts 229 garment types: 119 built,
+35 listed from FreeSewing, 25 buildable from our library, 7 partly buildable, 8 blocked and 35
 research candidates. Its "What to build next" table names the queue item for each missing element.
-- **The modern books** (SOURCING.md: Joseph-Armstrong 2010 and Aldrich 2015 in use; Aldrich's
-  children's wear and menswear and Cole's knits next) cover most of what's left that a Western
-  drafting book can: jeans (built 2026-11-15, `designs/jeans`), empire and dropped waists, bias cutting, tucks and French cuffs, cowls,
+- **The modern books** (SOURCING.md: Joseph-Armstrong 2010 and Aldrich 2015 women's wear and 2006 menswear in use; Aldrich's
+  children's wear and Cole's knits next) cover most of what's left that a Western
+  drafting book can: jeans (built 2026-11-15, `designs/jeans`), empire and dropped waists (built 2026-12-01 as `fitted-dress` variants), bias cutting, tucks and French cuffs, cowls,
   knits (leggings, T-shirt dress, swimwear), lingerie tops, babywear, and sources for buildable
-  types that had none (boxer shorts, dungarees, coverall, shirt and smock dresses, wide-leg
-  trousers). BUILD_QUEUE.md "Modern books", M3–M18.
+  types that had none (boxer shorts built 2026-12-02, dungarees, coverall, shirt and smock dresses, wide-leg
+  trousers). BUILD_QUEUE.md "Modern books", M5–M18.
 - **Still needing a source:** the non-Western traditions below; adaptive, nursing and maternity
   wear; scrubs and over-trousers; the tie-neck collar, wrist tab and snap closures.
-- **Cheapest wins:** variants of built designs (the empire and drop waists on the fitted dress)
-  and buildable types that now have a source.
+- **Cheapest wins:** variants of built designs and buildable types that now have a source.
 
 The wardrobe list is the style table in [SOURCING.md](SOURCING.md) (styles 1–5 plus knits).
 The FreeSewing list is `@freesewing/collection` 4.10.2 (npm, 2026-09-13, MIT): 73 designs.
@@ -64,7 +63,7 @@ leads, not a market-size ranking. No comparable demand dataset was provided.
 | Jeogori, chima, baji; qipao | Find garment-specific Korean- or Chinese-language drafts with measurements and documented period or regional form. | No equivalent traditional construction is recorded in the current tree. |
 | Boubou/mbubb, agbádá, djellaba, chapan/chopon | Identify a named maker or technical source, place and garment-specific draft; verify rights and attribution. | Generic robes and kaftans do not establish these forms. |
 | Huipil, unku, Andean poncho, lliclla; Pacific wraps | Name the community or island and record fabric width, weaving, finishing, assembly and wrapping where relevant. A sewing pattern may cover only part of the method. | Generic poncho and flat-cut traits do not establish these traditions. |
-| Infant sleepsuits and snowsuits | Lead: Aldrich 2009's flat jersey body and sleepsuit blocks (queue M10). Read the pages, then the infant safety review (`designs/safety`) before offering baby sizes. | Romper and baby one-piece listed from FreeSewing (Otis, Onyx). |
+| Infant sleepsuits and snowsuits | Cuffed sleepsuit drafted from Aldrich's flat jersey construction; unsewn, with an infant safety desk review. Snowsuit remains a source lead. | Romper and baby one-piece listed from FreeSewing (Otis, Onyx). |
 | Adaptive tops and trousers, nursing and maternity garments | Define the wearer need, measurements, openings and testing requirements before choosing a base. None of the modern books covers them. | Some ordinary blocks may help, but fit and use cannot be inferred from them. |
 | Medical scrubs and waterproof over-trousers | Find construction and sizing requirements for the intended use, including pocket placement, layering and fabric or seam treatment. | Existing shirts and trousers may supply bases, but do not establish functional performance. |
 | Chemise, petticoat and bra | Lead: Aldrich 2015's lingerie block and camisole, Joseph-Armstrong 2010's bra-top torso (queue M8); these are bra tops, not an underwired bra. Distinguish them from the slip, corset and FreeSewing underwear listings. | The tree already lists the latter types. |
@@ -166,6 +165,7 @@ new tradition flags without source review.
 | Cycling breeches (gathered knee band) | 3 | Cornelius | **Drafted 2026-11-05** (`designs/cycling-breeches`, not sewn) | d'Alessio 1906 Fig. 30 |
 | Service / camp-collar shirt | 3, 5 | Simon | Variant; **drafted 2026-10-28** (`designs/service-shirt`: Vincent's coat shirt on the pyjama jacket, back yoke, convertible collar, flapped breast pockets, shoulder straps; not sewn) | Vincent 1890 coat shirt, Simons 1918 collar |
 | Classic dress shirt (collar on a stand, cuffs) | 3, 5 | Simon | Variant; **drafted 2026-11-01** (`designs/dress-shirt`: Vincent's yoked shirt on the service shirt, collar on a stand, buttoned cuffs over a bound opening; not sewn) | Vincent 1890 `vincentmakingshirts18xx` |
+| Formal (tuxedo) shirt | 3, 5 | Simon is a plain shirt | **Drafted 2026-12-02** (`designs/formal-shirt`: applied pintuck bib panels and one-piece French cuffs; not sewn) | Joseph-Armstrong 2010 and Aldrich 2015, methods only |
 | Slacks | 5 | Charlie | Have | — |
 | **Nightshirt** | 4 | — | **Drafted 2026-10-23** (`designs/nightshirt`, not sewn) | Walker 1909 `krl00366374` |
 | **Pyjamas** | 4 | — (Paco is summer pants) | **Drafted 2026-10-28** (`designs/pyjama-jacket` on the barber's coat, `designs/pyjama-trousers` on the knickerbockers; not sewn) | Vincent, *Shirts, Undergarments* 1890 `vincentmakingshirts18xx` |
@@ -320,7 +320,13 @@ cuff (pp. 24–42). It has no jacket, shift dress or skirt, so it covers only th
 - **Built 2026-11-11:** a henley (`designs/henley`), our own design on Bibi, with a buttoned box placket (`lib/knit.mjs`, `lib/placket.mjs`) and polo and rugby-shirt variants. Drafted, not sewn.
 - **Built 2026-11-11:** a cardigan (`designs/cardigan`), our own design on Bibi, its front opened with a V neck (`openFront`) and a buttoned front band (`frontBand`). Drafted, not sewn.
 - **Built 2026-11-11:** a fitted dress (`designs/fitted-dress`), our own design and the first on the Bella block (`lib/bodice.mjs`), with sundress, sheath and jumper-dress variants. Drafted, not sewn.
+- **Extended 2026-12-01:** the fitted dress now has a raised direct underbust join and a dropped join above the seat, each with a gathered skirt. The classic empire midriff was intentionally omitted. Drafted, not sewn.
 - **Built 2026-11-12:** a shell top and a wrap dress (`designs/shell-top`, `designs/wrap-dress`), our own Bella-based designs. The shell continues its darts below the waist; the dress crosses at the front and ties. Drafted, not sewn.
+- **Built 2026-12-02:** woven boxer shorts (`designs/boxer-shorts`) on Titan's pull-on pyjama trouser construction, informed by Aldrich's 2006 menswear method. Elastic casing, shallow curved hems and front patch pockets; no fly. Drafted, not sewn.
+- **Built 2026-12-02:** a bias-cut slip and longer slip-dress variant (`designs/slip`) using a measured fabric stretch option to adjust the drafted widths. Front and back have matching side seams and a hanging hem correction is required. Inspired by Joseph-Armstrong's bias fitting method; drafted, not sewn.
+- **Built 2026-12-02:** a formal shirt (`designs/formal-shirt`) on the dress-shirt body, with two applied four-pintuck bib panels and one-piece French cuffs with paired link holes. Inspired by Joseph-Armstrong and Aldrich's methods; drafted, not sewn.
+- **Built 2026-12-01:** a short darted Bella blouse (`designs/choli`) inspired by CBSE's saree-blouse fitting methods, with short sleeves and a centre-back opening. Its continuous front differs from CBSE's separate cup and band. Drafted, not sewn.
+- **Built 2026-12-01:** a brimmed fabric hat (`designs/brimmed-hat`) from Ben-Yûsuf's 1909 measured frame method, with an oval opening, adjustable brim and crown, and a soft bucket variant. Drafted, not sewn.
 - **Built 2026-11-12:** a princess dress (`designs/princess-dress`), our own Noble-based design with four continuous panels, a flared skirt and a centre-back zip. Drafted, not sewn.
 - **Built 2026-11-12:** a Harrington-style jacket (`designs/harrington-jacket`), our own Brian-based short raglan zip jacket with a rib waistband and cuffs. Drafted, not sewn.
 - **Built 2026-11-12:** joggers (`designs/joggers`), our own Titan-based pull-on tapered trousers with in-seam pockets and rib ankle cuffs. Drafted, not sewn; knit fit needs a muslin.
@@ -430,3 +436,21 @@ drawings, so the work is mechanical, and they unlock children's sizes across the
   designs as our own packages. Copy their code only where we must change it. A website or
   front-end fork can wait until there are designs to show.
 - **Upstream.** Their code is upstream's; ours is ours. Track their releases (4.x).
+
+The T-shirt dress is now drafted on Bibi with straight, sleeveless and fabric-stretch fit variants (draft, not sewn).
+
+The undershirt is drafted as a sleeveless knit vest with a scoop neck (draft, not sewn).
+
+The round-neck knit camisole is available as the undershirt.camisole variant (draft, not sewn). Chemise and petticoat still need separate pattern work.
+
+Leggings now have a one-piece knit leg with negative ease and no outseam (designs/leggings; draft, not sewn).
+
+Work dungarees now have a separate measured draft with an integral raised back and front bib (`designs/dungarees`, draft, not sewn). A waist-seamed work coverall combines a yoked shirt body with two-piece trousers (`designs/coverall`, draft, not sewn).
+
+A cowl-neck top now uses a separate bias-cut inset on the Bella shell (`designs/cowl-top`, draft, not draped). A one-piece cowl made by transferring a dart into the neckline remains a separate construction.
+
+A hooded duffle coat with patch pockets and three cut toggle-tab pairs is drafted for child and adult sets (`designs/duffle-coat`, draft, not sewn).
+
+A strapless princess dress with lined panels and boning guides is drafted (`designs/strapless-dress`, draft, not sewn). Its upper-edge contour and support still need a cloth fitting.
+
+A halter dress with a darted front, low back, neck ties and raised skirt join is drafted (`designs/halter-dress`, draft, not sewn). It adapts a knit source to woven Bella geometry and needs a cloth fitting.

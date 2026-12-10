@@ -80,3 +80,25 @@ pieces:
   band: { part: suitPiece, piece: band, after: body, nr: 6, label: collarBand }
   breastPocket: { part: suitPiece, piece: breastPocket, after: body, nr: 7, if: breastPockets }
   lowerPocket: { part: suitPiece, piece: lowerPocket, after: body, nr: 8, if: lowerPockets }
+
+patternMap:
+  pieces: { body: 1, sleeve: 2, armGusset: 3, crotchGusset: 4, facing: 5, band: 6, breastPocket: 7, lowerPocket: 8 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    TS: { name: topstitch, key: turn the edges and topstitch }
+    HS: { name: hem, key: turn and stitch the hem }
+    BH: { name: buttonhole, key: machine buttonhole }
+  # body points (lib/flat.mjs draftSuitBody): L the wearer's left front, R the right. Sleeve corners:
+  # underarm c0 to c1, hem c1 to c2, top c3 to c0
+  codes:
+    P: { name: pocket placements, stitch: TS, kind: placement, at: [{ part: body, path: breastPocketL, along: 0.5, optional: true }, { part: body, path: lowerPocketL, along: 0.5, optional: true }] }
+    E: { name: front facings, stitch: SS, at: [{ part: body, between: [edgeTopL, openingL] }, { part: facing, between: [c0, c1] }] }
+    A: { name: shoulders, stitch: SS, at: [{ part: body, between: [neckL, slashFrontL] }] }
+    N: { name: collar band to neckline, stitch: SS, at: [{ part: body, between: [neckL, cfNeckL] }] }
+    U: { name: sleeve underarm and gusset, stitch: SS, at: [{ part: sleeve, between: [c0, c1] }, { part: armGusset, between: [c0, c1] }] }
+    S: { name: armhole slash, stitch: SS, at: [{ part: body, between: [slashFrontL, armL] }] }
+    I: { name: inseams, stitch: SS, at: [{ part: body, between: [hemSlitL, crotch] }, { part: body, between: [crotchCfL, hemCfL] }] }
+    G: { name: crotch gusset, stitch: SS, at: [{ part: crotchGusset, between: [c0, c1] }] }
+    X: { name: front crotch seam, stitch: SS, at: [{ part: body, between: [openingL, crotchCfL] }] }
+    H: { name: hems, stitch: HS, at: [{ part: body, between: [hemCfL, hemSlitL] }, { part: sleeve, between: [c1, c2] }] }
+    BH: { name: buttonholes, stitch: BH, kind: closure, at: [{ part: body, snippet: buttonhole2 }] }

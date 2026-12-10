@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: wrap-dress
+steps:
+  - { order: 1, action: sew darts, pieces: [1, 2], seams: [D], stitches: [SS] }
+  - { order: 2, action: join shoulders and finish necklines, seams: [A, N], stitches: [SS, BD] }
+  - { order: 3, action: join skirts to bodices, pieces: [3, 4], seams: [W], stitches: [SS] }
+  - { order: 4, action: side seams and ties, pieces: [5], seams: [B, T], stitches: [SS] }
+  - { order: 5, action: sleeves or armholes, front edges and hem, pieces: [6], seams: [C, F, E, H], stitches: [SS, BD, HS] }

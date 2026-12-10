@@ -9,7 +9,7 @@ import { cleanup, title } from './coat.mjs'
  * `flare` at the outseam) to `hemY`, where it gathers into a band at `bandY`. With `hem` (a
  * depth) the leg has no band: it ends in a plain hem turned up at `hemY - hem`.
  */
-export function draftGatheredLeg(sh, { which, bandY, hemY, flare, casing, hem, pocket, minimumHem = 0, matchOutseam }) {
+export function draftGatheredLeg(sh, { which, bandY, hemY, flare, casing, hem, pocket, patchPocket, hemCurve = 0, minimumHem = 0, matchOutseam }) {
   const { points, paths, Path, Point, measurements, store, sa, macro, part } = sh
   cleanup(sh)
   macro('rmscalebox')
@@ -43,15 +43,27 @@ export function draftGatheredLeg(sh, { which, bandY, hemY, flare, casing, hem, p
     points.hemOut = new Point(points.wOut.x + direction * dx, hemY)
   }
 
+  // A shallow curved shorts hem can be used with a plain turn-up. Its endpoints stay at the
+  // balanced inseam and outseam lengths; the curve bows below the straight hem between them.
+  const dx = points.hemOut.x - points.hemIn.x
+  const hemEdge = hemCurve > 0
+    ? new Path().move(points.hemIn).curve(
+        new Point(points.hemIn.x + dx * 0.3, points.hemIn.y + hemCurve),
+        new Point(points.hemIn.x + dx * 0.7, points.hemOut.y + hemCurve * 0.3),
+        points.hemOut,
+      )
+    : new Path().move(points.hemIn).line(points.hemOut)
   // Counter-clockwise on the page
   paths.seam = back
-    ? new Path().move(points.cOut).line(points.cIn).line(wIn).join(crotch).line(points.hemIn).line(points.hemOut).line(points.wOut).close()
-    : new Path().move(points.cIn).line(points.cOut).line(points.wOut).line(points.hemOut).line(points.hemIn).join(crotch).line(points.cIn).close()
+    ? new Path().move(points.cOut).line(points.cIn).line(wIn).join(crotch).line(points.hemIn).join(hemEdge).line(points.wOut).close()
+    : new Path().move(points.cIn).line(points.cOut).line(points.wOut).line(points.hemOut).join(hemEdge.clone().reverse()).join(crotch).line(points.cIn).close()
   paths.seam.addClass('fabric')
   if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
   paths.casingFold = new Path().move(wIn.shift(90, casing / 2)).line(points.wOut.shift(90, casing / 2)).addClass('help dashed')
   if (hem) {
-    paths.hemFold = new Path().move(points.hemIn.shift(90, hem)).line(points.hemOut.shift(90, hem)).addClass('help dashed')
+    paths.hemFold = hemCurve > 0
+      ? hemEdge.clone().translate(0, -hem).addClass('help dashed')
+      : new Path().move(points.hemIn.shift(90, hem)).line(points.hemOut.shift(90, hem)).addClass('help dashed')
   } else {
     paths.gathers = new Path().move(points.hemIn.shift(90, 8)).line(points.hemOut.shift(90, 8)).addClass('mark dotted')
     points.vent = points.hemOut.shiftTowards(points.wOut, measurements.waistToKnee * 0.12)
@@ -68,6 +80,18 @@ export function draftGatheredLeg(sh, { which, bandY, hemY, flare, casing, hem, p
     sh.snippets.pocketTop = new sh.Snippet('notch', top)
     sh.snippets.pocketBottom = new sh.Snippet('notch', bottom)
     store.set(`knickers.pocket.${which}`, { opening: top.dist(bottom), top: pocket.top, length: pocket.length, depth: pocket.depth })
+  }
+  if (patchPocket && !back) {
+    const width = Math.min(patchPocket.width, Math.abs(points.wOut.x - wIn.x) * 0.6)
+    const height = patchPocket.height
+    const x = (points.wOut.x + wIn.x - width) / 2
+    const y = Math.max(points.wOut.y, wIn.y) + patchPocket.down
+    const corner = Math.min(width * 0.18, height * 0.18)
+    paths.patchPocket = new Path().move(new Point(x, y)).line(new Point(x + width, y))
+      .line(new Point(x + width, y + height - corner)).line(new Point(x + width - corner, y + height))
+      .line(new Point(x + corner, y + height)).line(new Point(x, y + height - corner)).close().addClass('mark dashed')
+    paths.patchPocketFacing = new Path().move(new Point(x, y + patchPocket.facing)).line(new Point(x + width, y + patchPocket.facing)).addClass('help dashed')
+    store.set('knickers.patchPocket', { width, height, down: patchPocket.down, facing: patchPocket.facing })
   }
 
   store.set(`knickers.${which}`, {
@@ -152,7 +176,7 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  *   pieces' paths go to `trousers.paths.<which>`, the waist Titan's own as `fit` in its store.
  */
 export function draftTrouserLeg(sh, args) {
-  const { which, dart = 0, dartAt = 0.4, dartLength = 0, dartFrom = 'side', hemWidth = 1, hemSag = 0, hemSa = 4 } = args
+  const { which, dart = 0, dartAt = 0.4, dartLength = 0, dartFrom = 'side', hemWidth = 1, hemSag = 0, hemSa = 4, nr } = args
   const { points, paths, Path, Point, store, sa, macro, part, snippets, Snippet } = sh
   cleanup(sh)
   macro('rmscalebox')
@@ -515,7 +539,7 @@ export function draftTrouserLeg(sh, args) {
   const bottomY = cut ? cutY : points.floor.y
   macro('grainline', { from: new Point(points.floor.x, bottomY - 30), to: new Point(points.floor.x, points.fork.y) })
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
-  title(macro, { at: new Point(points.knee.x, cut ? (points.fork.y + cutY) / 2 : (points.fork.y + points.knee.y) / 2), nr: back ? 2 : 1, title: which })
+  title(macro, { at: new Point(points.knee.x, cut ? (points.fork.y + cutY) / 2 : (points.fork.y + points.knee.y) / 2), nr: nr ?? (back ? 2 : 1), title: which })
   return part
 }
 

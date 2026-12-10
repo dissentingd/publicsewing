@@ -41,8 +41,10 @@ ankle, with a gathered belt, at comparable proportions.
 Legs (two, each on the fold, on the bias), belt (one, on the fold).
 
 ## Construction
-1. Close each leg's inseam, from the ankle up to the crotch notch.
-2. Join the two legs along their crotch edges, front and back.
-3. Close the belt's ends. Gather the legs' tops into its lower edge.
-4. Fold the casing over and thread a drawstring or elastic.
-5. Hem the ankles. When worn, the extra length gathers in folds there.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. I: close each leg's (1) inseam, from the ankle up to the crotch notch.
+2. X: join the two legs along their crotch edges, front and back.
+3. S and G: close the belt's (2) ends, then gather the legs' tops into its lower edge.
+4. C: fold the casing over and thread a drawstring or elastic.
+5. H: hem the ankles. When worn, the extra length gathers in folds there.

@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: t-shirt
+steps:
+  - { order: 1, action: join shoulders, pieces: [1, 2], seams: [A], stitches: [SS] }
+  - { order: 2, action: attach neckband, pieces: [4], seams: [D], stitches: [SS] }
+  - { order: 3, action: set sleeves flat, pieces: [3], seams: [C], stitches: [SS] }
+  - { order: 4, action: close underarms and sides in one pass, seams: [F, B], stitches: [SS] }
+  - { order: 5, action: hem sleeves and body, seams: [H], stitches: [TN] }

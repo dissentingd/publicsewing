@@ -40,11 +40,24 @@ testCoat(
   'mackinaw.front',
   {
     default: {},
+    splitBack: { backSleeveInOne: false },
     setIn: { sleeveStyle: 'setIn', buttons: 5, armholeDepth: 0.1 },
     ulster: { collarStyle: 'ulster', buttonTop: 1.6, lining: true, hemFlare: 0 },
     plain: { lowerPockets: false, lengthBelowWaist: 1.8, collarStyle: 'military' },
   },
   (pattern) => {
+    const options = pattern.settings[0].options
+    const joined = pattern.parts[0]['mantle.backSleeveInOne']
+    const sourceBack = pattern.parts[0]['mackinaw.back']
+    const usesJoinedBack = options.sleeveStyle === 'raglan' && !['ulster', 'shawl'].includes(options.collarStyle) && options.raglanPieces === 'two' && options.backSleeveInOne !== false
+    assert.equal(joined.hidden, !usesJoinedBack, 'joined back-and-sleeve piece follows its option')
+    assert.equal(sourceBack.hidden, usesJoinedBack, 'separate back is hidden only when replaced by the joined piece')
+    if (usesJoinedBack) {
+      near(joined.paths.raglan.length(), pattern.parts[0]['mackinaw.front'].paths.raglan.length(), 0.01, 'front and joined-back raglan seams')
+      const sleeves = pattern.setStores[0].get('raglan.sleeve')
+      near(sleeves.front.overarm, sleeves.back.overarm, sleeves.front.overarm * 0.01, 'front and joined-back overarm seams')
+      near(sleeves.front.underarm, sleeves.back.underarm, 0.5, 'front and joined-back underarm seams')
+    }
     handPocket(pattern)
     topButton(pattern)
     liningVentLapel(pattern)

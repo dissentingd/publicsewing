@@ -1919,6 +1919,22 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 >
 > Leave out: buttons or a bib, pockets, a belt, gathers, a person.
 
+### fitted-dress.empire: Fitted dress, empire waist
+> A **sleeveless knee-length dress** in soft blue cotton, with a round neck, a fitted darted upper
+> bodice and a gathered skirt sewn directly to it below the bust. The joining seam crosses the
+> front without a separate midriff panel. Front three-quarter view on an invisible form, plain
+> background, clean technical editorial illustration.
+>
+> Leave out: a midriff panel, belt, sash, sleeves, pockets, tiers, ruffles, a person.
+
+### fitted-dress.dropped: Fitted dress, drop waist
+> A **sleeveless knee-length dress** in plain burgundy cotton, with a round neck and a long fitted
+> darted bodice reaching toward the hips before a gathered skirt begins. The low joining seam is
+> visible around the body. Front three-quarter view on an invisible form, plain background, clean
+> technical editorial illustration.
+>
+> Leave out: a belt, sash, sleeves, pockets, pleats, tiers, ruffles, a person.
+
 ### shell-top: Shell top
 > A **sleeveless woven shell top** in warm ivory linen, with a high round neck, shaped shoulders,
 > a side bust dart and long waist darts that taper below the waist. The body runs continuously
@@ -2015,3 +2031,127 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > The same short striped cotton Eton-style work jacket with four front buttons and a straight hem, with an uninterrupted plain front. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: pockets, pocket flaps, belt, vent, epaulettes, extra buttons, a person.
+
+### choli: Choli blouse (Bella interpretation)
+> A short, closely fitted woven saree blouse with a round neck, short plain set-in sleeves, and a hem just below the waist. Show the front bust darts and fitted waist shaping; the button opening is at centre back. Deep teal cotton, front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: separate bust cups, underbust band, front buttons, ties, embroidery, extra trim, a person.
+
+### choli.square: Square-neck choli blouse
+> The same short darted deep teal woven blouse with a wider square neckline, short plain set-in sleeves, and a centre-back button opening. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: separate bust cups, underbust band, front buttons, ties, embroidery, extra trim, a person.
+
+### choli.sleeveless: Sleeveless choli blouse
+> The same short darted deep teal woven blouse with a round neckline, finished sleeveless armholes, and a centre-back button opening. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: sleeves, separate bust cups, underbust band, front buttons, ties, embroidery, a person.
+
+### brimmed-hat: Brimmed hat
+> A crisp oval-crowned boater-style fabric hat in natural straw-coloured cotton canvas, with a straight medium-height crown, flat even brim, subtle interfacing and no trim. Show the brim and crown seam clearly, three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: wire, feathers, flowers, ribbon, chin ties, logos, a person.
+
+### brimmed-hat.bucket: Soft bucket hat
+> A soft navy cotton bucket hat with a tapered crown, oval tip and modest even brim hanging gently downward. Show its simple sewn crown and two joined brim halves, three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: stiff boater brim, wire, feathers, flowers, ribbon, chin ties, logos, a person.
+
+### brimmed-hat.wide-front: Wide front brim
+> An oval-crowned fabric hat in natural cotton canvas with a brim visibly deeper in front than at the back, a straight crown band and no decoration. Three-quarter view from the front on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: wire, feathers, flowers, ribbon, chin ties, logos, a person.
+
+### boxer-shorts: Boxer shorts
+> Loose **woven boxer shorts** in pale blue cotton poplin, with a soft elastic casing at the waist,
+> short full legs with a shallow curved hem, and one small patch pocket on each front. Show the
+> casing, two separate legs and pocket placement clearly, front three-quarter view on an invisible
+> form, plain background, clean technical editorial illustration.
+>
+> Leave out: a fly opening, buttons, drawstring, side pockets, cuffs, knit ribbing, a person.
+
+### boxer-shorts.plain: Plain boxer shorts
+> Loose woven boxer shorts in white cotton poplin with an elastic casing, straight short hems
+> and no pockets. Front three-quarter view on an invisible form, plain background, clean technical
+> editorial illustration.
+>
+> Leave out: a fly, buttons, drawstring, pockets, curved hems, cuffs, a person.
+
+### boxer-shorts.long: Long boxer shorts
+> Loose woven boxer shorts in muted blue cotton with an elastic casing, longer full legs,
+> gently curved hems and a small patch pocket on each front. Front three-quarter view on an
+> invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: a fly, buttons, drawstring, side pockets, cuffs, a person.
+
+### slip: Bias slip
+> A simple bias-cut woven slip in ivory silk, narrow shoulder straps, soft V front neckline and
+> shallow back neckline, fitted lightly at the waist and flared below the hip to a mid-thigh hem.
+> Front three-quarter view on an invisible form, plain background, clean technical editorial
+> illustration. Show the fluid bias drape and an even hem.
+>
+> Leave out: lace, cups, darts, waist seam, zipper, sleeves, pockets, a person.
+
+### formal-shirt: Formal shirt
+> Crisp white cotton formal shirt with a collar on a stand, full button front, a separate
+> rectangular tucked bib on each side of the opening with four fine vertical pintucks,
+> long sleeves and double French cuffs held by cufflinks. Front three-quarter view on an
+> invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: breast pockets, sleeve buttons, studs, ruffles, wing collar, a person.
+
+### formal-shirt.plain: Plain formal shirt
+> The same crisp white button-through formal shirt with a collar on a stand and French
+> cuffs with cufflinks, but a smooth front without the tucked bib. Front three-quarter
+> view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: breast pockets, sleeve buttons, studs, tucks, ruffles, wing collar, a person.
+
+### formal-shirt.wide-tucks: Wider pintucks
+> The same formal shirt in crisp white cotton, with the applied bib's four vertical tucks
+> on each side visibly deeper and farther apart than the standard version. Keep the
+> button front, collar on a stand and double French cuffs with links. Front three-quarter
+> view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: breast pockets, sleeve buttons, studs, ruffles, wing collar, a person.
+
+### slip.dress: Slip dress
+> The same bias-cut woven slip extended to a below-knee dress, with narrow shoulder straps,
+> a soft V neckline and a slightly fuller flared hem. Muted teal silk, front three-quarter view
+> on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: lace, cups, darts, waist seam, zipper, sleeves, pockets, a person.
+
+### t-shirt-dress: T-shirt dress
+> A simple knee-length jersey T-shirt dress, softly flared from the hip, with a round bound neckline and short set-in sleeves. Solid blue cotton knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
+>
+> Leave out: waist seam, darts, buttons, pockets, collar, ruffles, a person.
+
+### undershirt: Knit undershirt
+> A simple sleeveless hip-length jersey undershirt with a deep rounded front neckline and clean bound armholes, no flare. Soft ivory cotton knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
+>
+> Leave out: sleeves, lace, bra cups, buttons, pockets, collar, a person.
+
+### undershirt.camisole: Round-neck camisole
+> A simple hip-length soft jersey camisole with narrow shoulder straps, a deep round neckline, bound armholes and a plain hem. Pale blue knit on an invisible form, front three-quarter view, plain background, clean technical editorial illustration.
+>
+> Leave out: lace, bra cups, separate strap hardware, buttons, pockets, a person.
+
+### leggings: Four-way stretch leggings
+> Plain close-fitting full-length leggings in dark teal four-way stretch jersey, with a smooth folded elastic waist and tapered ankle hems. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: side seams, pockets, zippers, buttons, drawstrings, stripes, a person.
+### sleepsuit: Cuffed infant sleepsuit
+> A plain soft cotton jersey one-piece for an infant, with long sleeves, rib wrist and ankle cuffs, a small diamond crotch gusset and visible snaps down the front and inner legs. Ivory fabric, invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No feet, hood, ties or loose trim.
+### dungarees: Work dungarees
+> Plain sturdy cotton work dungarees, full straight trouser legs, a shaped front bib, narrow braces rising from an integral high back, a front fly, side pockets and small bib and back patch pockets. Faded indigo twill on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No jacket or person.
+### coverall: Waist-seamed work coverall
+> A utilitarian full-length cotton twill work coverall, buttoned shirt-style upper body with convertible collar, back yoke, breast patch pockets, long cuffed sleeves, visible waist seam, straight trouser legs and a separate trouser fly. Soft workwear blue on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No hood or belt.
+### cowl-top: Bias cowl top
+> A sleeveless hip-length woven shell with subtle bust and waist shaping, a soft bias-cut draped cowl loop falling at the front neckline, no sleeves or collar stand. Muted teal crepe on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No scarf, buttons or person.
+### duffle-coat: Hooded duffle coat
+> A straight, roomy wool duffle coat reaching the thigh, attached two-piece hood, three toggle-and-loop closures down the faced front, two large square patch pockets and plain set-in sleeves. Deep charcoal wool on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No drawstring, belt or person.
+### strapless-dress: Strapless princess dress
+> A fitted woven dress with a straight strapless upper edge, four long princess panels extending from the bust to a gently flared knee-length hem, and a low back. Deep indigo cotton sateen on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No straps, sleeves or person.
+### halter-dress: Halter dress
+> A fitted sleeveless dress with a V front halter neckline, narrow ties reaching behind the neck, curved bare arm openings, a low straight back edge and an A-line skirt joined just below the bust. Soft rust woven cotton on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No sleeves or person.

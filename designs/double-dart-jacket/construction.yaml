@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap, merged with the fitted jacket's).
+design: double-dart-jacket
+steps:
+  - { order: 1, action: join front, back and under-arm panels, pieces: [1, 21, 4, 3, 2, 20], seams: [PF, SD, PB, SF, SB, CB], stitches: [SS] }
+  - { order: 2, action: shoulders and shawl collar to back neck, seams: [A, D], stitches: [SS] }
+  - { order: 3, action: facings, pieces: [5], seams: [E], stitches: [SS] }
+  - { order: 4, action: make and set sleeves, pieces: [7, 8], seams: [F, G, C], stitches: [SS] }
+  - { order: 5, action: lining, hems and fastening, pieces: [10, 11], seams: [H], placements: [BH], stitches: [HS, BH] }

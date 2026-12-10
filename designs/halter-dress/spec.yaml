@@ -1,0 +1,126 @@
+# A Bella-based halter bodice with a low back, two neck ties, a raised skirt join and back zip.
+about:
+  id: halter-dress
+  name: Halter dress
+  category: dresses
+  description: A darted halter dress with a low back, narrow neck ties, a raised skirt join and a back zip, drafted from your measurements
+  difficulty: 3
+  tags: [dresses]
+  techniques: [darts, halter neck, zip]
+  version: 0.1.0
+  source: Julie Cole, Patternmaking with Stretch Knit Fabrics (Fairchild Books, 2016)
+  taken: halter front, low back and raised skirt join # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: bella
+
+options:
+  neckShape: { dflt: v, list: [v], menu: style }
+  neckWiden: { pct: 0, min: 0, max: 0, of: neck, menu: style }
+  neckDepth: { pct: 28, min: 15, max: 40, of: hpsToWaistFront, menu: style }
+  backNeckDepth: { pct: 5, min: 0, max: 5, of: hpsToWaistBack, menu: style }
+  halterStrapWidth: { pct: 9, min: 6, max: 12, of: neck, menu: style } # ours: a narrow strap
+  halterTieLength: { pct: 120, min: 90, max: 150, of: neck, menu: style } # ours: long enough to tie
+  backTopDrop: { pct: 2, min: 0, max: 4, of: chest, menu: style }
+  skirtStyle: { dflt: aline, list: [gathered, straight, aline], menu: style }
+  skirtLength: { pct: 45, min: 25, max: 85, of: waistToFloor, menu: style } # to the knee
+  dressJoinShift: { pct: -10, min: -12, max: 0, of: waistToSeat, menu: style }
+  gathers: { pct: 180, min: 120, max: 300, menu: style } # a gathered skirt's width, against the waist
+  seatEase: { pct: 4, min: 0, max: 15, menu: fit }
+  hemFlare: { pct: 6, min: 0, max: 20, of: seat, menu: style } # an A-line skirt's, at each side
+  zipLength: { pct: 60, min: 30, max: 100, of: waistToSeat, menu: style, description: 'How far the zip ends below the natural waist, as a share of waist to seat. A dropped join keeps at least 20% below its seam.' }
+
+pieces:
+  back:
+    from: bella.back
+    hide: tree
+    options: [neckWiden, backNeckDepth, dressJoinShift, backTopDrop]
+    measurements: [neck, hpsToWaistBack, waistToSeat, chest]
+    ops:
+      - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
+      - dressWaist: { which: back, shift: waistToSeat * dressJoinShift }
+      - halterBodice: { which: back, backTopDrop: chest * backTopDrop }
+      - brand: { nr: 2, title: back }
+  front:
+    from: bella.front
+    hide: tree
+    options: [neckShape, neckWiden, neckDepth, dressJoinShift, halterStrapWidth, backTopDrop]
+    measurements: [neck, hpsToWaistFront, waistToSeat, chest]
+    ops:
+      - bodiceNeck: { which: front, widen: neck * neckWiden, style: neckShape, depth: hpsToWaistFront * neckDepth }
+      - dressWaist: { which: front, shift: waistToSeat * dressJoinShift }
+      - halterBodice: { which: front, strapWidth: neck * halterStrapWidth, backTopDrop: chest * backTopDrop }
+      - brand: { nr: 1, title: front }
+  neckTies:
+    part: strip
+    after: front
+    nr: 5
+    label: Neck tie
+    cut: 2
+    fold: true
+    options: [halterTieLength, halterStrapWidth]
+    measurements: [neck]
+    length: neck * halterTieLength
+    width: neck * halterStrapWidth / 2
+  skirtFront:
+    part: dressSkirt
+    which: front
+    after: [front]
+    nr: 3
+    label: skirtFront
+    options: [skirtStyle, skirtLength, dressJoinShift, gathers, seatEase, hemFlare]
+    measurements: [seat, waistToSeat, waistToFloor]
+    style: skirtStyle
+    gathers: gathers
+    seat: seat
+    waistToSeat: waistToSeat * (1 - dressJoinShift)
+    seatEase: seatEase
+    flare: seat * hemFlare
+    length: waistToFloor * skirtLength - waistToSeat * dressJoinShift
+    dartDepth: 0.55 # the dart's tip, as a share of waist to seat
+  skirtBack:
+    part: dressSkirt
+    which: back
+    after: [back]
+    nr: 4
+    label: skirtBack
+    options: [skirtStyle, skirtLength, dressJoinShift, gathers, seatEase, hemFlare, zipLength]
+    measurements: [seat, waistToSeat, waistToFloor]
+    style: skirtStyle
+    gathers: gathers
+    seat: seat
+    waistToSeat: waistToSeat * (1 - dressJoinShift)
+    seatEase: seatEase
+    flare: seat * hemFlare
+    length: waistToFloor * skirtLength - waistToSeat * dressJoinShift
+    zip: waistToSeat * max(0.2, zipLength - dressJoinShift)
+    dartDepth: 0.7
+
+variants:
+  plain:
+    name: Straight halter dress
+    description: A straight skirt below the halter bodice.
+    options: { skirtStyle: straight }
+
+
+patternMap:
+  pieces: { front: 1, back: 2, skirtFront: 3, skirtBack: 4, neckTies: 5 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: facing or binding, key: face or bind the edge }
+  # skirt corners (lib/flat.mjs polygonPart): waist from c0, side r3 to r2, hem r2 to r1
+  codes:
+    D: { name: bodice darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [halterUnderarm, joinSide] }, { part: back, between: [halterBackSide, joinSide] }, { part: skirtFront, between: [r3, r2] }, { part: skirtBack, between: [r3, r2] }] }
+    T: { name: neck ties, stitch: SS, at: [{ part: neckTies, path: seam, along: 0.3 }] }
+    E:
+      name: V neck, arm openings and back edge
+      stitch: BD
+      at:
+        - { part: front, between: [neckCf, halterTip] }
+        - { part: front, between: [halterTip, halterUnderarm] }
+        - { part: back, between: [halterBackTop, halterBackSide] }
+    W: { name: skirt to bodice, stitch: SS, at: [{ part: front, between: [joinCenter, joinSide] }, { part: back, between: [joinCenter, joinSide] }, { part: skirtFront, between: [c0, c1] }, { part: skirtBack, between: [c0, c1] }] }
+    Z: { name: centre back seam and zip, stitch: SS, at: [{ part: back, between: [halterBackTop, joinCenter] }] }
+    H: { name: hem, stitch: HS, at: [{ part: skirtFront, between: [r2, r1] }, { part: skirtBack, between: [r2, r1] }] }

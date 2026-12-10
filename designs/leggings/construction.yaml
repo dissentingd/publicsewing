@@ -1,0 +1,8 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: leggings
+steps:
+  - { order: 1, action: cut and mark, pieces: [1] }
+  - { order: 2, action: inseams and crotch, seams: [I, X], stitches: [SS] }
+  - { order: 3, action: elastic waist casing, seams: [C], stitches: [ES] }
+  - { order: 4, action: hems, seams: [H], stitches: [TN] }

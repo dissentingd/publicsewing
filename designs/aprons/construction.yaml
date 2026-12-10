@@ -1,0 +1,8 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: aprons
+steps:
+  - { order: 1, action: cut and finish body edges, pieces: [1], seams: [E, H], placements: [BH], stitches: [TS, BH] }
+  - { order: 2, action: pockets for the plasterer's or painter's style, pieces: [4], seams: [P], stitches: [TS] }
+  - { order: 3, action: ties and tab, pieces: [2, 3], seams: [T], stitches: [SS] }
+  - { order: 4, action: grocer's hook and fringe; check on the wearer }

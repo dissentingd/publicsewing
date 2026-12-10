@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: choli
+steps:
+  - { order: 1, action: sew darts, pieces: [1, 2], seams: [D], stitches: [SS] }
+  - { order: 2, action: face the centre back opening, seams: [O], stitches: [BD] }
+  - { order: 3, action: join shoulders and finish neckline, seams: [A, N], stitches: [SS, BD] }
+  - { order: 4, action: set sleeves or finish armholes, close sides, pieces: [3], seams: [C, B], stitches: [SS] }
+  - { order: 5, action: buttonholes, buttons and hems, seams: [H], stitches: [HS, BH] }

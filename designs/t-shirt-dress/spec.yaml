@@ -1,0 +1,96 @@
+# Knit T-shirt dress on Bibi; length and hem flare informed by Aldrich's child tee-dress method.
+# Fabric-stretch fit variants use Cole's categories with our conservative ease mapping.
+about:
+  id: t-shirt-dress
+  name: T-shirt dress
+  category: dresses
+  description: A jersey T-shirt extended to the knee with a gently flared hem, crew neckband and short sleeves
+  difficulty: 2
+  tags: [dresses, knits]
+  techniques: [knit, set-in-sleeve, neckband, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009); Julie Cole, Patternmaking with Stretch Knit Fabrics (Fairchild Books, 2016)
+  taken: dress length, hem flare and stretch categories # the design page: "its ... follow" the book
+  preview: usdaGirlC8
+
+block: bibi
+
+options:
+  sleeves: { bool: true, menu: style.sleeves }
+  length: { dflt: knee, list: [seat, knee, floor], menu: style.length }
+  flare: { pct: 10, min: 0, max: 50, menu: style.length }
+  sleeveLength: { pct: 20, min: 0, max: 110, menu: style.sleeves }
+  chestEase: { pct: 2, min: -5, max: 20, menu: fit }
+  seatEase: { pct: 5, min: -5, max: 30, menu: fit }
+  necklineWidth: { pct: 15, min: 15, max: 40, menu: style }
+  necklineDepth: { pct: 25, min: 25, max: 50, menu: style }
+
+pieces:
+  back:
+    from: bibi.back
+    hide: tree
+    options: [length, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    ops:
+      - brand: { nr: 2, title: back }
+  front:
+    from: bibi.front
+    hide: tree
+    options: [length, flare, chestEase, seatEase, necklineWidth, necklineDepth]
+    ops:
+      - brand: { nr: 1, title: front }
+  sleeve:
+    from: bibi.sleeve
+    hide: tree
+    if: sleeves
+    options: [sleeveLength]
+    ops:
+      - brand: { nr: 3, title: sleeve }
+  neckBinding:
+    from: bibi.neckBinding
+    hide: tree
+    ops:
+      - brand: { nr: 4, title: neckBinding }
+  armholeBinding:
+    from: bibi.armholeBinding
+    hide: tree
+    if: not sleeves
+    ops:
+      - brand: { nr: 5, title: armholeBinding }
+  hemBand:
+    from: bibi.waistband
+    hide: tree
+    if: false
+
+variants:
+  straight:
+    name: Straight dress
+    description: A straight T-shirt body extended to the knee without added hem flare.
+    options: { flare: 0 }
+  sleeveless:
+    name: Sleeveless dress
+    description: A sleeveless knit dress with bound armholes.
+    options: { sleeves: false }
+  minimal-stretch:
+    name: Minimal-stretch knit
+    description: More room for a stable knit; verify the fabric's recovery and fit.
+    options: { chestEase: 0.08, seatEase: 0.1 }
+  very-stretch:
+    name: Very stretchy knit
+    description: A closer fit for a knit with about three-quarter crosswise stretch.
+    options: { chestEase: 0, seatEase: 0.02 }
+  super-stretch:
+    name: Super-stretch knit
+    description: A closer fit for a knit with about double crosswise stretch and good recovery.
+    options: { chestEase: -0.03, seatEase: 0 }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, neckBinding: 4, armholeBinding: 5 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    N: { name: neck binding, stitch: SS, at: [{ part: front, path: frontNeck, along: 0.5 }, { part: back, path: backNeck, along: 0.5 }, { part: neckBinding, path: seam, along: 0.6 }] }
+    C: { name: armhole, sleeve cap or armhole binding, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }, { part: armholeBinding, path: seam, along: 0.6, optional: true }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }, { part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    H: { name: hem, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }] }

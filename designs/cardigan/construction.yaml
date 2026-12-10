@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: cardigan
+steps:
+  - { order: 1, action: join shoulders, pieces: [1, 2], seams: [A], stitches: [SS] }
+  - { order: 2, action: set sleeves and close sides, pieces: [3], seams: [C, B], stitches: [SS] }
+  - { order: 3, action: attach hem band and cuffs, or hem, pieces: [6, 5], seams: [R, H], stitches: [SS, TN] }
+  - { order: 4, action: attach front band, pieces: [4], seams: [FB], stitches: [SS] }
+  - { order: 5, action: make buttonholes and sew buttons, placements: [BH], stitches: [BH] }

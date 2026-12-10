@@ -61,6 +61,18 @@ function onSeam(path, m) {
 
 const drafted = (part) => part && !part.hidden && part.paths.seam && !part.paths.seam.hidden
 
+/** The point `f` of the way along a path, its closing edge included (FreeSewing's
+ * shiftFractionAlong returns nothing on a path's `close`, the last edge of a polygon piece) */
+function along(path, f) {
+  const p = path.shiftFractionAlong(f)
+  if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) return p
+  if (path.ops.at(-1)?.type !== 'close') return p
+  const open = path.clone()
+  open.ops.pop()
+  open.line(path.start())
+  return open.shiftFractionAlong(f)
+}
+
 /** Every code's position in its piece's own frame: [{ code, part, x, y }], for this draft */
 export function resolve(pattern, map) {
   const parts = pattern.parts[0]
@@ -79,7 +91,7 @@ export function resolve(pattern, map) {
           if (a.optional) continue
           throw new Error(`pattern map: missing ${a.part}.${a.path}`)
         }
-        point = path.shiftFractionAlong(a.along)
+        point = along(path, a.along)
       } else if (a.between) {
         const [p, q] = a.between.map((k) => part.points[k])
         if (!p || !q) {

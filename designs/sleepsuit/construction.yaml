@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: sleepsuit
+steps:
+  - { order: 1, action: mark and cut; stabilize facings, pieces: [7, 8] }
+  - { order: 2, action: gusset, shoulders, sides and sleeves, pieces: [4, 1, 2, 3], seams: [G, A, B, C], stitches: [SS] }
+  - { order: 3, action: sleeve and inner-leg seams; facings, placements: [FC], stitches: [SS, FS] }
+  - { order: 4, action: rib cuffs and snaps, pieces: [5, 6], seams: [R], placements: [S], stitches: [SS, SN] }
+  - { order: 5, action: check on the wearer }

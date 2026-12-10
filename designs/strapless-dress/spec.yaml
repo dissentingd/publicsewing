@@ -1,0 +1,115 @@
+about:
+  id: strapless-dress
+  name: Strapless dress
+  category: dresses
+  description: A strapless princess-seam dress with a low back and lined panels
+  difficulty: 3
+  tags: [dresses]
+  techniques: [princess seams, boning, lining]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: boned, lined princess panels # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: noble
+
+options:
+  dartPosition: { dflt: armhole, list: [armhole], menu: style }
+  bustTopRise: { pct: 3, min: 1, max: 5, of: chest, menu: style }
+  backTopDrop: { pct: 2, min: 0, max: 5, of: chest, menu: style }
+  dressLength: { pct: 45, min: 30, max: 80, of: waistToFloor, menu: style }
+  princessFlare: { pct: 5, min: 0, max: 15, of: seat, menu: style }
+  sideFlare: { pct: 8, min: 0, max: 20, of: seat, menu: style }
+  zipLength: { pct: 60, min: 30, max: 100, of: waistToSeat, menu: style }
+
+pieces:
+  backInside:
+    from: noble.backInside
+    hide: tree
+    options: [dressLength, princessFlare, zipLength, backTopDrop]
+    measurements: [waistToFloor, waistToSeat, seat, chest]
+    ops:
+      - princessDress: { panel: backInside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare, zip: waistToSeat * zipLength }
+      - straplessPanel: { panel: backInside, backTopDrop: chest * backTopDrop }
+      - brand: { nr: 1, title: backInside }
+  backOutside:
+    from: noble.backOutside
+    hide: tree
+    options: [dressLength, princessFlare, sideFlare, backTopDrop]
+    measurements: [waistToFloor, seat, chest]
+    ops:
+      - princessDress: { panel: backOutside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare, sideFlare: seat * sideFlare }
+      - straplessPanel: { panel: backOutside, backTopDrop: chest * backTopDrop }
+      - brand: { nr: 2, title: backOutside }
+  frontInside:
+    from: noble.frontInside
+    hide: tree
+    options: [dressLength, princessFlare, bustTopRise]
+    measurements: [waistToFloor, seat, chest]
+    ops:
+      - princessDress: { panel: frontInside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare }
+      - straplessPanel: { panel: frontInside, bustTopRise: chest * bustTopRise }
+      - brand: { nr: 3, title: frontInside }
+  frontOutside:
+    from: noble.frontOutside
+    hide: tree
+    options: [dressLength, princessFlare, sideFlare, bustTopRise]
+    measurements: [waistToFloor, seat, chest]
+    ops:
+      - princessDress: { panel: frontOutside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare, sideFlare: seat * sideFlare }
+      - straplessPanel: { panel: frontOutside, bustTopRise: chest * bustTopRise }
+      - brand: { nr: 4, title: frontOutside }
+
+variants:
+  plain:
+    name: Plain strapless dress
+    description: A close fitted straight skirt.
+    options: { princessFlare: 0, sideFlare: 0 }
+
+
+
+patternMap:
+  pieces: { backInside: 1, backOutside: 2, frontInside: 3, frontOutside: 4 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; press open" }
+    HS: { name: hem, key: turn and stitch the hem }
+    CH: { name: boning channel, key: stitch channel tape to the lining along the guide }
+    ZS: { name: zip, key: set the zip with a zip foot }
+  # each panel's top edge runs straplessLeft to straplessRight, its hem princessHip to outerHip;
+  # seam labels sit in the bodice, above the titles; a chord's middle is moved onto the seam line
+  codes:
+    P:
+      name: princess seam
+      stitch: SS
+      at:
+        - { part: backInside, between: [straplessRight, dartBottomLeft] }
+        - { part: backOutside, between: [straplessLeft, dartBottomRight] }
+        - { part: frontInside, between: [straplessRight, waistDartLeft] }
+        - { part: frontOutside, between: [straplessLeft, waistDartRight] }
+    BC:
+      name: boning channels
+      stitch: CH
+      kind: placement
+      at:
+        - { part: backInside, path: boningChannel, along: 0.5 }
+        - { part: backOutside, path: boningChannel, along: 0.5 }
+        - { part: frontInside, path: boningChannel, along: 0.5 }
+        - { part: frontOutside, path: boningChannel, along: 0.5 }
+    T:
+      name: upper edge with stay tape
+      stitch: SS
+      at:
+        - { part: backInside, between: [straplessLeft, straplessRight] }
+        - { part: backOutside, between: [straplessLeft, straplessRight] }
+        - { part: frontInside, between: [straplessLeft, straplessRight] }
+        - { part: frontOutside, between: [straplessLeft, straplessRight] }
+    B: { name: side seam, stitch: SS, at: [{ part: backOutside, between: [straplessRight, waistSide] }, { part: frontOutside, between: [straplessRight, sideHem] }] }
+    Z: { name: centre back seam and zip, stitch: ZS, at: [{ part: backInside, between: [straplessLeft, cbWaist] }] }
+    H:
+      name: hem
+      stitch: HS
+      at:
+        - { part: backInside, between: [princessHip, outerHip] }
+        - { part: backOutside, between: [princessHip, outerHip] }
+        - { part: frontInside, between: [princessHip, outerHip] }
+        - { part: frontOutside, between: [princessHip, outerHip] }

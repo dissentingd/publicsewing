@@ -6,6 +6,100 @@
 # own labels. "x waist to seat" etc.: the option is a fraction of that measurement.
 
 options:
+  halterStrapWidth:
+    title: Halter strap width
+    description: Width of each front neck attachment and tie as a share of neck circumference.
+  halterTieLength:
+    title: Halter tie length
+    description: Length of each neck tie as a share of neck circumference.
+  bustTopRise:
+    title: Bust top rise
+    description: Height of the front strapless edge above the bust point, as a share of chest.
+  backTopDrop:
+    title: Back top drop
+    description: Position of the back strapless edge below the underarm, as a share of chest.
+  toggleInset:
+    title: Toggle inset
+    description: Distance from the front edge to the marked toggle placements as a share of chest.
+  cowlHeight:
+    title: Cowl depth
+    description: Height of the bias-cut inset cowl as a share of neck circumference.
+  cowlFullness:
+    title: Cowl fullness
+    description: Extra upper-edge width over the sewn neckline edge of the inset cowl.
+  dungareeBackHeight:
+    title: Raised back height
+    description: Height of the integral back above the waist as a share of waist to floor.
+  dungareeBackTop:
+    title: Raised back top width
+    description: Width of the narrow upper back as a share of waist circumference.
+  dungareeSideRise:
+    title: Raised side height
+    description: Height of the back at the side above the waist as a share of waist to floor.
+  dungareeStrapLength:
+    title: Dungaree strap length
+    description: Length of each shaped brace as a share of waist to floor.
+  dungareeStrapTop:
+    title: Strap back width
+    description: Strap width where it joins the raised back as a share of waist.
+  dungareeStrapEnd:
+    title: Strap button width
+    description: Strap width at the bib button as a share of waist.
+  nappyRoom:
+    title: Nappy room
+    description: Extra body rise below the waist as a share of chest circumference.
+  babyLegLength:
+    title: Sleepsuit leg length
+    description: Length below the crotch as a share of the inseam.
+  legHemEase:
+    title: Sleepsuit ankle opening
+    description: Leg opening width before gathering into the rib cuff, as a share of ankle circumference.
+  openingAboveHem:
+    title: Leg opening end
+    description: Distance above the ankle cuff where the snap opening ends, as a share of the ankle.
+  babySleeveEase:
+    title: Sleepsuit sleeve ease
+    description: Extra upper-sleeve half-width as a share of biceps circumference.
+  babyWristEase:
+    title: Sleepsuit wrist ease
+    description: Extra wrist half-width as a share of wrist circumference.
+  babySleeveLength:
+    title: Sleepsuit sleeve length
+    description: Sleeve length as a share of shoulder to wrist.
+  babyCuffStretch:
+    title: Sleepsuit cuff reduction
+    description: How much shorter the ankle rib is than the leg opening.
+  babyCuffHeight:
+    title: Sleepsuit cuff height
+    description: Finished ankle rib height as a share of ankle circumference.
+  babyWristCuffStretch:
+    title: Sleepsuit wrist cuff reduction
+    description: How much shorter the wrist rib is than the sleeve opening.
+  babyWristCuffHeight:
+    title: Sleepsuit wrist cuff height
+    description: Finished wrist rib height as a share of wrist circumference.
+  babyPlacketWidth:
+    title: Sleepsuit snap facing width
+    description: Finished width of the front snap facing as a share of ankle circumference.
+  kneeEase:
+    title: Knee ease
+    description: Finished knee circumference as a share of the measured knee circumference.
+  leggingAnkleEase:
+    title: Ankle ease
+    description: Finished ankle circumference as a share of the measured ankle circumference.
+  leggingFrontExtension:
+    title: Front crotch extension
+    description: Extra width of the front crotch past the hip, as a share of the seat.
+  leggingBackExtension:
+    title: Back crotch extension
+    description: Extra width of the back crotch past the hip, as a share of the seat.
+  leggingCasingDepth:
+    title: Elastic casing depth
+    description: Fold-over casing depth as a share of waist to upper leg.
+  length:
+    title: Garment length
+    description: Where the knit body ends on the wearer.
+    choices: { underbust: Underbust, waist: Waist, hips: Hips, seat: Seat, knee: Knee, floor: Floor }
   apronType:
     title: Apron style
     description: One of Vincent's eight work apron diagrams.
@@ -34,6 +128,30 @@ options:
   dressLength:
     title: Dress length below waist
     description: Distance from the waist to the hem as a share of waist to floor.
+  dressJoinShift:
+    title: Skirt join position
+    description: Signed share of waist to seat; negative raises the join below the bust, positive lowers it toward the seat.
+  boxerHemDip:
+    title: Hem curve
+    description: Depth of the back hem's shallow curve as a share of the seat; the front curves half as much.
+  boxerPocket:
+    title: Patch pockets
+    description: Add a patch pocket to each front leg.
+  boxerPocketWidth:
+    title: Pocket width
+    description: Width of each patch pocket as a share of the seat.
+  boxerPocketHeight:
+    title: Pocket height
+    description: Finished height of each patch pocket as a share of the seat.
+  boxerPocketFacing:
+    title: Pocket top facing
+    description: Depth folded inside each patch pocket's top as a share of the seat.
+  boxerPocketDrop:
+    title: Pocket position
+    description: Distance below the waist to the top of each patch pocket as a share of waist to upper leg.
+  casingDepth:
+    title: Casing depth
+    description: Depth folded down for the elastic or drawstring casing, as a share of the seat.
   princessFlare:
     title: Princess seam flare
     description: Width added at each princess seam edge at the hem as a share of the seat.
@@ -1140,6 +1258,9 @@ options:
     title: Raglan sleeve pieces
     description: The raglan sleeve in two pieces with an over-arm seam, or in one with a dart at the shoulder.
     choices: { two: Two pieces, one: One piece }
+  backSleeveInOne:
+    title: Back and sleeve together
+    description: Cut the back and back sleeve as one piece, as in the mantle source.
   sleeveSlit:
     title: Sleeve opening
     description: Length of the bound slit at the back of the sleeve's hem, as a share of the wrist (0 for none).
@@ -1277,6 +1398,7 @@ options:
     description: A welt pocket in the front lining at the chest line.
 
 parts:
+  patchPocket: Patch pocket
   skirtBack: Skirt back
   skirtFront: Skirt front
   frontBand: Front band
@@ -1361,6 +1483,8 @@ parts:
   neckBand: Neck band
   sleeveBand: Sleeve band
   cuff: Cuff
+  doubleCuff: French cuff
+  tuckedBib: Tucked shirt bib
   legBand: Knee band
   band: Band
   breastPocket: Breast pocket

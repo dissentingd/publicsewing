@@ -1,0 +1,8 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: halter-dress
+steps:
+  - { order: 1, action: sew darts and bodice sides, pieces: [1, 2], seams: [D, B], stitches: [SS] }
+  - { order: 2, action: make and attach neck ties, finish edges, pieces: [5], seams: [T, E], stitches: [SS, BD] }
+  - { order: 3, action: close skirt sides and join to bodice, pieces: [3, 4], seams: [W], stitches: [SS] }
+  - { order: 4, action: insert zip, close back and hem, seams: [Z, H], stitches: [SS, HS] }

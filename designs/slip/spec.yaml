@@ -1,0 +1,111 @@
+# A simple bias-cut slip on the Bella measurement block. Functional bias-fit method inspired by
+# Joseph-Armstrong; this is an independently drafted, unseamed front and back with narrow straps.
+block: bella
+
+about:
+  id: slip
+  name: Bias slip
+  category: sleepwear
+  description: A bias-cut sleeveless slip with a shaped waist, soft flare and narrow shoulder straps; lengthened as a slip dress
+  difficulty: 2
+  tags: [underwear, dresses]
+  techniques: [hem, binding]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: bias cut and bias-stretch allowance # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  biasStretch: { pct: 10, min: 0, max: 35, menu: fit, title: Measured bias stretch, description: "Stretch of the chosen fabric on the true bias as a share of its unstretched width. Measure a sample before cutting, then fit a test garment." }
+  chestEase: { pct: 8, min: 2, max: 20, menu: fit }
+  waistEase: { pct: 9, min: 2, max: 22, menu: fit }
+  seatEase: { pct: 9, min: 2, max: 22, menu: fit }
+  slipLength: { pct: 37, min: 22, max: 75, of: waistToFloor, menu: style, title: Length below waist, description: "Hem distance below the waist as a share of waist to floor; choose a longer value for a slip dress." }
+  hemFlare: { pct: 8, min: 0, max: 18, of: seat, menu: style, title: Hem flare, description: "Additional width at each side of each panel at the hem, as a share of the seat." }
+  strapWidth: { pct: 1.5, min: 1, max: 3, of: chest, menu: style, title: Strap width, description: "Finished strap width as a share of the chest." }
+
+pieces:
+  layout:
+    from: bella.back
+    hide: { self: true, from: true, inherited: true }
+    options: all
+  front:
+    part: polygon
+    after: layout
+    nr: 1
+    label: front
+    cut: 1
+    measurements: [chest, waist, seat, hpsToWaistFront, waistToSeat, waistToFloor]
+    let:
+      b: chest * (1 + chestEase) / (4 * (1 + biasStretch))
+      a: waist * (1 + waistEase) / (4 * (1 + biasStretch))
+      h: seat * (1 + seatEase) / (4 * (1 + biasStretch))
+      t: hpsToWaistFront
+      u: t + waistToSeat
+      l: t + waistToFloor * slipLength
+      f: h + seat * hemFlare
+      s: b * 0.54
+      sw: chest * strapWidth
+    points: [[0, t * 0.21], [s, 0], [s + sw, 0], [b * 0.9, t * 0.15], [b, t * 0.48], [a, t], [h, u], [f, l], [0, l]]
+    allowance: [1, 1, 1, 1, 1, 1, 1, 2, 0]
+    fold: 8
+    notches: [[a, t], [h, u]]
+    grain: [[b * 0.18, t * 0.7], [b * 0.18 + t * 0.4, t * 0.3]]
+  back:
+    part: polygon
+    after: layout
+    nr: 2
+    label: back
+    cut: 1
+    measurements: [chest, waist, seat, hpsToWaistFront, waistToSeat, waistToFloor]
+    let:
+      b: chest * (1 + chestEase) / (4 * (1 + biasStretch))
+      a: waist * (1 + waistEase) / (4 * (1 + biasStretch))
+      h: seat * (1 + seatEase) / (4 * (1 + biasStretch))
+      t: hpsToWaistFront
+      u: t + waistToSeat
+      l: t + waistToFloor * slipLength
+      f: h + seat * hemFlare
+      s: b * 0.54
+      sw: chest * strapWidth
+    points: [[0, t * 0.11], [s, 0], [s + sw, 0], [b * 0.9, t * 0.15], [b, t * 0.48], [a, t], [h, u], [f, l], [0, l]]
+    allowance: [1, 1, 1, 1, 1, 1, 1, 2, 0]
+    fold: 8
+    notches: [[a, t], [h, u]]
+    grain: [[b * 0.18, t * 0.7], [b * 0.18 + t * 0.4, t * 0.3]]
+  straps:
+    part: polygon
+    after: layout
+    nr: 3
+    label: straps
+    cut: 2
+    measurements: [chest, hpsToWaistFront]
+    let:
+      w: chest * strapWidth * 4
+      l: hpsToWaistFront * 0.48
+    points: [[0, 0], [w, 0], [w, l], [0, l]]
+    allowance: [1, 1, 1, 1]
+
+variants:
+  plain:
+    name: Straight slip
+    description: A straight hem with the fabric stretch reduction set to zero for a first fit.
+    options: { biasStretch: 0, hemFlare: 0 }
+  dress:
+    name: Slip dress
+    description: A longer bias-cut dress with extra flare below the hip.
+    options: { slipLength: 0.62, hemFlare: 0.12 }
+
+patternMap:
+  pieces: { front: 1, back: 2, straps: 3 }
+  stitches:
+    SS: { name: straight seam, key: "short stitch, eased with the bias; finish lightly" }
+    BD: { name: narrow edge, key: a narrow turned edge or bias binding }
+    HS: { name: narrow hem, key: a narrow hem, after the slip has hung }
+  # panel corners (lib/flat.mjs polygonPart): neck c0 to c1, strap end c1 to c2, arm opening c2 to c4,
+  # side c4 to c7 (waist notch c5, seat notch c6), hem c7 to c8, fold c8 to c0
+  codes:
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [c5, c6] }, { part: back, between: [c5, c6] }] }
+    N: { name: neckline and arm openings, stitch: BD, at: [{ part: front, between: [c0, c1] }, { part: back, between: [c0, c1] }, { part: front, between: [c2, c3] }, { part: back, between: [c2, c3] }] }
+    S: { name: straps to strap ends, stitch: SS, at: [{ part: front, between: [c1, c2] }, { part: back, between: [c1, c2] }, { part: straps, between: [c0, c1] }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, between: [c7, c8] }, { part: back, between: [c7, c8] }] }

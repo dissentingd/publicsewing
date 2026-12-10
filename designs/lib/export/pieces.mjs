@@ -102,6 +102,54 @@ function closeAlongSeam(sub, seam) {
   return { pts, closed: true, corners }
 }
 
+/**
+ * The cut line from an allowance drawn in several open pieces, each meeting the seam at its ends
+ * (Bibi's bindings add allowance at their two short ends only): the pieces joined in order, the
+ * seam itself between them. One piece, or a closed one, goes to closeAlongSeam as before.
+ */
+function closeAlongSeamMany(subs, seam) {
+  // Fragments a few mm long (a stray stub at a fold's end) aren't allowance pieces
+  const length = (x) => x.pts.slice(1).reduce((t, q, i) => t + Math.hypot(q[0] - x.pts[i][0], q[1] - x.pts[i][1]), 0)
+  const open = subs.filter((x) => !x.closed && x.pts.length > 1 && length(x) >= 20)
+  if (open.length < 2 || subs.some((x) => x.closed)) return closeAlongSeam(longest(subs), seam)
+  const near = (p) => seam.reduce((best, q, i) => (Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(seam[best][0] - p[0], seam[best][1] - p[1]) ? i : best), 0)
+  const n = seam.length
+  const walk = (i, j) => {
+    const way = (step) => {
+      const idx = []
+      for (let k = i; k !== j; k = (k + step + n) % n) idx.push(k)
+      idx.push(j)
+      return idx
+    }
+    const len = (idx) => idx.slice(1).reduce((t, k, m) => t + Math.hypot(seam[k][0] - seam[idx[m]][0], seam[k][1] - seam[idx[m]][1]), 0)
+    const [f, b] = [way(1), way(-1)]
+    return len(f) <= len(b) ? f : b
+  }
+  const left = open.map((x) => ({ pts: [...x.pts], corners: [...(x.corners ?? [])] }))
+  const first = left.shift()
+  const pts = [...first.pts]
+  const corners = [...first.corners, pts.length - 1]
+  const push = (q) => {
+    const a = pts.at(-1)
+    if (Math.hypot(a[0] - q[0], a[1] - q[1]) > 1e-6) pts.push(q)
+  }
+  while (left.length) {
+    const end = pts.at(-1)
+    const dist = (q) => Math.hypot(q[0] - end[0], q[1] - end[1])
+    let k = 0
+    left.forEach((x, m) => { if (Math.min(dist(x.pts[0]), dist(x.pts.at(-1))) < Math.min(dist(left[k].pts[0]), dist(left[k].pts.at(-1)))) k = m })
+    const [next] = left.splice(k, 1)
+    if (dist(next.pts.at(-1)) < dist(next.pts[0])) next.pts.reverse()
+    for (const q of walk(near(end), near(next.pts[0]))) push(seam[q])
+    corners.push(pts.length - 1)
+    for (const q of next.pts) push(q)
+    corners.push(pts.length - 1)
+  }
+  for (const q of walk(near(pts.at(-1)), near(pts[0]))) push(seam[q])
+  if (Math.hypot(pts[0][0] - pts.at(-1)[0], pts[0][1] - pts.at(-1)[1]) < 1e-6) pts.pop()
+  return { pts, closed: true, corners: [...new Set(corners.filter((c) => c < pts.length))].sort((x, y) => x - y) }
+}
+
 /** Direction (degrees, y down) across the outline at the point nearest p: the notch cut's direction */
 function across(pts, p) {
   let best = { d: Infinity, angle: 0 }
@@ -140,7 +188,7 @@ export function pieces(pattern) {
     if (part.hidden || !part.paths.seam || part.paths.seam.hidden) continue
     const seam = longest(flatten(part.paths.seam))
     const sa = part.paths.sa && !part.paths.sa.hidden ? flatten(part.paths.sa) : []
-    const cut = sa.length ? closeAlongSeam(longest(sa), seam.pts) : null
+    const cut = sa.length ? closeAlongSeamMany(sa, seam.pts) : null
     const internal = []
     let grain = null
     let fold = null

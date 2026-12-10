@@ -72,6 +72,68 @@ export function draftBodiceWaist(sh, { which, overlap = 0 }) {
   store.set(`bodice.waist.${which}`, { seam: seam + overlap, dartX, dart: dart ? l.dist(r) : 0 })
 }
 
+/** Move a dress's skirt join above or below Bella's waist. A negative shift cuts the darted
+ * bodice below the bust dart; a positive shift continues the bodice and its waist dart below
+ * the waist. The two side seams lose or gain the same length. */
+export function draftDressWaist(sh, { which, shift = 0 }) {
+  if (Math.abs(shift) < 0.01) return draftBodiceWaist(sh, { which })
+  const { points: p, paths, Path, Point, sa, store } = sh
+  const front = which === 'front'
+  const center = front ? p.cfHem : p.waistCenter
+  const side = front ? p.sideHem : p.waistSide
+  const left = front ? p.waistDartLeft : p.dartBottomLeft
+  const right = front ? p.waistDartRight : p.dartBottomRight
+  if (shift > 0) {
+    draftBodiceHip(sh, { which, length: shift })
+    p.joinCenter = p.hipCenter
+    p.joinSide = p.hipSide
+    const seam = p.hipCenter.dist(p.hipSide)
+    store.set(`bodice.waist.${which}`, { seam, dartX: seam / 2, dart: 0 })
+    store.set(`bodice.join.${which}`, { shift })
+    return
+  }
+  const rise = -shift
+  const sideAbove = front ? p.bustDartBottom : p.armhole
+  const sideLength = side.dist(sideAbove)
+  if (!(rise > 0 && rise < sideLength - 12)) throw new Error(`raised join reaches the ${front ? 'bust dart' : 'armhole'}`)
+  const fraction = rise / sideLength
+  const cutSide = new Point(side.x + (sideAbove.x - side.x) * fraction, side.y + (sideAbove.y - side.y) * fraction)
+  const cutCenter = front
+    ? new Point(center.x, center.y - rise)
+    : new Point(p.neckCb.x + (center.x - p.neckCb.x) * (center.y - rise - p.neckCb.y) / (center.y - p.neckCb.y), center.y - rise)
+  if (!cutCenter) throw new Error('raised join misses centre back')
+  const cutLeg = (leg, tip) => {
+    const t = rise / (leg.y - tip.y)
+    if (!(t > 0 && t < 0.8)) throw new Error('raised join reaches the waist dart tip')
+    return new Point(leg.x + (tip.x - leg.x) * t, leg.y - rise)
+  }
+  const tip = front ? p.waistDartTip : p.dartTip
+  const hasDart = left && right && left.dist(right) > 0.5 && baseHasPoint(paths.seam, left)
+  const cutLeft = hasDart ? cutLeg(left, tip) : null
+  const cutRight = hasDart ? cutLeg(right, tip) : null
+  p.joinCenter = cutCenter
+  p.joinSide = cutSide
+  if (hasDart) {
+    p.joinDartLeft = cutLeft
+    p.joinDartRight = cutRight
+  }
+  const old = paths.seam
+  const upper = front
+    ? old.split(cutSide)[1].split(cutCenter)[0]
+    : new Path().move(cutSide).line(p.armhole).join(old.split(p.armhole)[1]).line(cutCenter)
+  if (!upper) throw new Error('raised join does not meet Bella outline')
+  const lower = new Path().move(cutCenter)
+  if (hasDart) lower.line(cutLeft).line(tip).line(cutRight)
+  const outline = lower.line(cutSide).join(upper).close().attr('class', 'fabric')
+  paths.seam = outline
+  paths.saBase = outline.clone().hide()
+  if (sa) paths.sa = paths.saBase.offset(sa).attr('class', 'fabric sa')
+  else delete paths.sa
+  const seam = hasDart ? cutCenter.dist(cutLeft) + cutRight.dist(cutSide) : cutCenter.dist(cutSide)
+  store.set(`bodice.waist.${which}`, { seam, dartX: hasDart ? (cutLeft.x + cutRight.x) / 2 - cutCenter.x : seam / 2, dart: hasDart ? cutLeft.dist(cutRight) : 0 })
+  store.set(`bodice.join.${which}`, { shift })
+}
+
 /** A crossing front cut twice: the neckline runs from the shoulder to the other side of the
  * waist, and the waist edge carries on past centre front. The pair overlap when worn. */
 export function draftWrapFront(sh, { overlap }) {
@@ -138,6 +200,86 @@ export function draftPrincessDress(sh, { panel, length, princessFlare = 0, sideF
     lowerSide: inside ? null : outer.dist(outerHip),
     hem: princessHip.dist(outerHip),
   })
+}
+
+/** Trim a continuous Noble princess panel at a measured strapless upper edge. */
+export function draftStraplessPanel(sh, { panel, bustTopRise = 0, backTopDrop = 0 }) {
+  const { points, paths, Path, Point, sa, store } = sh
+  const back = panel.startsWith('back')
+  const name = panel === 'backInside' ? 'insideSeam' : panel === 'backOutside' ? 'outsideSeam' : 'seam'
+  const outline = paths[name]
+  const reference = back ? points.armhole.y : points.bust.y
+  const y = reference + (back ? backTopDrop : -bustTopRise)
+  const hits = outline.intersectsY(y).sort((a, b) => a.x - b.x)
+  if (hits.length < 2) throw new Error(`${panel} strapless line misses panel`)
+  const left = hits[0], right = hits[hits.length - 1]
+  const [first, second] = outline.split(left)[0].length() < outline.split(right)[0].length()
+    ? [left, right] : [right, left]
+  const suffix = outline.split(second)[1]
+  const prefix = outline.split(first)[0]
+  const cut = new Path().move(second).join(suffix).join(prefix).line(second).close()
+  paths[name] = cut.attr('class', 'fabric')
+  for (const [key, path] of Object.entries(paths)) {
+    if (key !== name && key !== 'sa' && key !== 'saBase') path.hide()
+  }
+  paths.saBase = cut.clone().hide()
+  if (sa) paths.sa = cut.offset(sa).attr('class', 'fabric sa')
+  else delete paths.sa
+  points.straplessLeft = left
+  points.straplessRight = right
+  points.title = new Point((left.x + right.x) / 2, y + (points.princessHip.y - y) * 0.5)
+  const waistY = back ? points.dartBottomLeft.y : points.waistDartLeft.y
+  const waistHits = cut.intersectsY(waistY).sort((a, b) => a.x - b.x)
+  if (waistHits.length >= 2) {
+    const topMid = new Point((left.x + right.x) / 2, y + 18)
+    const waistMid = new Point((waistHits[0].x + waistHits[waistHits.length - 1].x) / 2, waistY)
+    paths.boningChannel = new Path().move(topMid).line(waistMid).attr('class', 'help')
+  }
+  store.cutlist.addCut({ cut: 2, from: 'lining' })
+  store.set(`strapless.${panel}`, { top: left.dist(right), y })
+}
+
+/** A halter front with a narrow shoulder attachment; the back ends below the underarm. */
+export function draftHalterBodice(sh, { which, strapWidth = 30, backTopDrop = 0 }) {
+  const { points: p, paths, Path, Point, sa, store } = sh
+  let cut
+  if (which === 'front') {
+    const tip = p.neckPoint.shiftTowards(p.shoulder, strapWidth)
+    const toUnderarm = paths.seam.split(p.armhole)[0]
+    const underarm = toUnderarm.shiftAlong(toUnderarm.length() - backTopDrop)
+    const lower = paths.seam.split(underarm)[0]
+    const neck = paths.seam.split(tip)[1]
+    if (!lower || !neck) throw new Error('halter front misses the shoulder or underarm')
+    cut = new Path().move(lower.start()).join(lower)
+      .curve(underarm.shift(-strapWidth * 2, -10), tip.shift(strapWidth, 70), tip)
+      .join(neck).close()
+    p.halterTip = tip
+    p.halterUnderarm = underarm
+  } else {
+    const y = p.armhole.y + backTopDrop
+    const hits = paths.seam.intersectsY(y).sort((a, b) => a.x - b.x)
+    if (hits.length < 2) throw new Error('halter back upper edge misses bodice')
+    const [first, second] = paths.seam.split(hits[0])[0].length() < paths.seam.split(hits[hits.length - 1])[0].length()
+      ? [hits[0], hits[hits.length - 1]] : [hits[hits.length - 1], hits[0]]
+    cut = new Path().move(second).join(paths.seam.split(second)[1])
+      .join(paths.seam.split(first)[0]).line(second).close()
+    // The back waist dart must finish below the new upper edge.
+    if (p.dartTip.y < y + 25) {
+      const oldTip = p.dartTip
+      const newTip = new Point(oldTip.x, y + 25)
+      for (const op of cut.ops) if (op.to?.sitsRoughlyOn(oldTip)) op.to = newTip
+      p.dartTip = newTip
+    }
+    p.halterBackTop = second
+    p.halterBackSide = hits[hits.length - 1]
+  }
+  paths.seam = cut.attr('class', 'fabric')
+  paths.saBase = cut.clone().hide()
+  if (sa) paths.sa = cut.offset(sa).attr('class', 'fabric sa')
+  else delete paths.sa
+  p.title = new Point((cut.bbox().topLeft.x + cut.bbox().bottomRight.x) / 2,
+    (cut.bbox().topLeft.y + cut.bbox().bottomRight.y) / 2)
+  store.set(`halter.${which}`, { upperY: cut.bbox().topLeft.y })
 }
 
 /** Extend Bella's darted waist to a hip hem in the same piece. The waist dart continues below

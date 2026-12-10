@@ -1,0 +1,95 @@
+# Cuffed one-piece sleepsuit on a flat jersey baby body. Aldrich's footed version is not modelled.
+about:
+  id: sleepsuit
+  name: Infant sleepsuit
+  category: babies
+  sizes: babies
+  description: A cuffed knit sleepsuit with separate sleeves, a crotch gusset and a snap-front opening down the inner legs
+  difficulty: 3
+  tags: [babies, sleepwear, knits]
+  techniques: [knit, snaps, ribbing, gusset]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009)
+  taken: one-piece layout, crotch gusset and ankle cuffs # the design page: "its ... follow" the book
+  preview: cs151Baby3m
+
+block: flat
+
+options:
+  bodyEase: { pct: 7, min: 3, max: 12, menu: fit } # x chest per quarter body
+  seatEase: { pct: 5, min: 0, max: 12, menu: fit } # x seat per quarter body
+  nappyRoom: { pct: 11, min: 6, max: 16, menu: fit } # x chest below the body crotch depth
+  babyLegLength: { pct: 85, min: 70, max: 105, menu: style } # x inseam, allowing room above the cuff
+  legHemEase: { pct: 50, min: 20, max: 80, menu: fit } # x ankle, before gathering to rib cuff
+  openingAboveHem: { pct: 30, min: 20, max: 60, menu: style } # x ankle, unfastened length above the cuff
+  babySleeveEase: { pct: 16, min: 8, max: 25, menu: fit } # x biceps for each sleeve half
+  babyWristEase: { pct: 18, min: 10, max: 30, menu: fit } # x wrist for each sleeve half
+  babySleeveLength: { pct: 95, min: 80, max: 105, menu: style } # x shoulder to wrist
+  babyCuffStretch: { pct: 30, min: 20, max: 40, menu: fit } # rib cuff reduction from ankle edge
+  babyCuffHeight: { pct: 20, min: 12, max: 30, menu: style } # finished cuff height x ankle
+  babyWristCuffStretch: { pct: 15, min: 5, max: 20, menu: fit } # wrist rib reduction from sleeve edge
+  babyWristCuffHeight: { pct: 20, min: 12, max: 30, menu: style } # finished wrist rib height x wrist
+  babyPlacketWidth: { pct: 15, min: 10, max: 25, menu: style } # finished front facing width x ankle
+
+pieces:
+  front:
+    part: babySuitBody
+    side: front
+    nr: 1
+    options: all
+  back:
+    part: babySuitBody
+    side: back
+    nr: 2
+    options: all
+  sleeve:
+    part: babySuitSleeve
+    after: [front, back]
+    nr: 3
+    options: all
+  gusset:
+    part: babySuitGusset
+    after: [front, back]
+    nr: 4
+    options: all
+  ankleCuff:
+    part: babySuitCuff
+    after: [front, back]
+    nr: 5
+    options: all
+  wristCuff:
+    part: babySuitWristCuff
+    after: [sleeve]
+    nr: 6
+    options: all
+  frontFacing:
+    part: babySuitFrontFacing
+    after: [front, back]
+    nr: 7
+    options: all
+  legFacing:
+    part: babySuitLegFacing
+    after: [front, back]
+    nr: 8
+    options: all
+
+variants:
+  roomy:
+    name: More growing room
+    description: More body and leg space for a baby between sizes; check the sleepwear fabric requirements.
+    options: { seatEase: 0.1, babyLegLength: 0.95 }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, gusset: 4, ankleCuff: 5, wristCuff: 6, frontFacing: 7, legFacing: 8 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; secure thread ends" }
+    FS: { name: facing, key: fold and stitch the facing, its marked edge left open }
+    SN: { name: snaps, key: infant-clothing snaps through the reinforced facing; pull-test each }
+  codes:
+    G: { name: gusset to crotch edges, stitch: SS, at: [{ part: front, between: [centerCrotch, fork] }, { part: back, between: [centerCrotch, fork] }, { part: gusset, path: seam, along: 0.125 }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckShoulder, shoulder] }, { part: back, between: [neckShoulder, shoulder] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [underarm, hip] }, { part: back, between: [underarm, hip] }] }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.5 }, { part: back, path: armhole, along: 0.5 }, { part: sleeve, between: [apex, underarm] }] }
+    FC: { name: front and inner-leg facings, stitch: FS, kind: placement, at: [{ part: frontFacing, path: seam, along: 0.3 }, { part: legFacing, path: seam, along: 0.3 }] }
+    R: { name: rib cuffs, stitch: SS, at: [{ part: front, between: [outerHem, innerHem] }, { part: back, between: [outerHem, innerHem] }, { part: ankleCuff, path: seam, along: 0.3 }, { part: wristCuff, path: seam, along: 0.3 }] }
+    S: { name: snaps, stitch: SN, kind: closure, at: [{ part: front, snippet: snap3 }] }

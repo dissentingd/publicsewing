@@ -62,6 +62,16 @@ a check that the pieces sew together into the garment, not a fit result.
 | `bloomers` | Bloomers gathered into knee bands | Walker 1909 |
 | `pyjama-jacket` | Loose sleeping jacket buttoned to the throat under a stand collar | Vincent 1890 |
 | `pyjama-trousers` | Full sleeping trousers to the ankle, gathered at the waist | Vincent 1890 |
+| `boxer-shorts` | Loose woven boxers with an elastic casing, curved hem and optional front patch pockets; no fly | Aldrich 2006 (inspired by) |
+| `leggings` | Four-way stretch leggings with a one-piece leg and folded elastic waist | Cole 2016 (method inspired) |
+| `sleepsuit` | Cuffed infant sleepsuit with gusset and snap openings | Aldrich 2009 (method inspired) |
+| `dungarees` | Work dungarees with integral raised back, bib and fly | Aldrich 2006 (method inspired) |
+| `coverall` | Waist-seamed work coverall with yoked body and two-piece trousers | Aldrich 2006 (method inspired) |
+| `cowl-top` | Bella shell with a separate bias-cut inset cowl | Joseph-Armstrong 2010 (method inspired) |
+| `duffle-coat` | Hooded straight coat with patch pockets and toggle tabs | Aldrich 2009 (method inspired) |
+| `strapless-dress` | Lined strapless princess dress with boning guides and back zip | Joseph-Armstrong 2010 (method inspired) |
+| `halter-dress` | Darted halter dress with low back, neck ties and raised skirt join | Cole 2016 (method inspired) |
+| `slip` | Bias-cut slip with narrow straps, measured fabric stretch adjustment and a longer slip-dress variant | Joseph-Armstrong 2010 (method inspired) |
 | `drawers` | Easy-fitting drawers to just below the knee, each leg in one piece with no side seam, buttoned at the waist | Vincent 1890 |
 | `shirtwaist-dress` | Buttoned work dress with a turn-down collar and cuffs | Woman's Institute, *Pattern Drafting* (1915) |
 | `tailored-jacket` | Women's semi-fitted jacket, princess seams, peak lapel | Mitchell 1921 |
@@ -88,14 +98,19 @@ a check that the pieces sew together into the garment, not a fit result.
 | `work-pants` | Full straight work trousers for cotton and khaki, deep rise, no darts | Simons 1916 |
 | `service-shirt` | Button-through camp-collar shirt: back yoke, two flapped breast pockets, shoulder straps | Vincent 1890, Simons 1918 |
 | `dress-shirt` | Classic button-through shirt: back yoke, collar on a stand, buttoned cuffs, breast pocket | Vincent 1890 |
+| `formal-shirt` | Button-through formal shirt with a pintucked bib and link-fastened French cuffs | Joseph-Armstrong 2010; Aldrich 2015 (methods inspired) |
 | `anorak` | Boxy pullover anorak: front yoke, buttoned neck placket, hood, flapped chest pocket, kangaroo pocket | Open+Pattern (CC BY 4.0), US tactical smock |
 | `work-shirt` | Roomy pullover work shirt: back yoke, buttoned front fly, neck band or collar, breast pocket | Vincent 1890 |
+| `t-shirt-dress` | Knee-length knit tee dress with a gently flared hem | Aldrich 2009; Cole 2016 (methods inspired) |
+| `undershirt` | Sleeveless knit vest with a scoop neck and bound armholes; round-neck camisole variant | Aldrich 2009; Cole 2016 (methods inspired) |
 | `t-shirt` | Plain crew-neck T-shirt with short set-in sleeves, drafted from your measurements | Open+Pattern Standard T-shirt (CC BY 4.0) |
 | `turtleneck` | Close-fitting knit top with a tall folded rib collar and long sleeves | Built on FreeSewing's Bibi |
 | `henley` | Knit top with a buttoned placket at a round neck; polo and rugby-shirt variants with a knit collar | Built on FreeSewing's Bibi |
 | `cardigan` | Buttoned knit cardigan with a V neck, a front band, and rib cuffs and hem | Built on FreeSewing's Bibi |
-| `fitted-dress` | Darted bodice joined at the waist to a gathered, straight or A-line skirt, back zip; sundress, sheath and jumper-dress variants | Built on FreeSewing's Bella |
+| `fitted-dress` | Darted bodice joined to a gathered, straight or A-line skirt, back zip; sundress, sheath, jumper, empire-waist and drop-waist variants | Built on FreeSewing's Bella; raised join informed by Joseph-Armstrong 2010 |
 | `shell-top` | Sleeveless darted woven top, continuous from shoulder to hip, with round or square neck | Built on FreeSewing's Bella |
+| `choli` | Short darted Bella blouse with short sleeves and a centre-back button opening; square-neck and sleeveless variants | CBSE 2014 (inspired by) |
+| `brimmed-hat` | Oval fabric hat with an adjustable brim and crown; soft bucket-hat and wide-front variants | Ben-Yûsuf 1909 |
 | `wrap-dress` | Surplice dress with crossing front panels, A-line skirt and waist ties | Built on FreeSewing's Bella |
 | `princess-dress` | Sleeveless princess seam dress with continuous panels to a flared hem, back zip | Built on FreeSewing's Noble |
 | `harrington-jacket` | Short raglan zip jacket with stand collar, rib cuffs and waistband | Built on FreeSewing's Brian |

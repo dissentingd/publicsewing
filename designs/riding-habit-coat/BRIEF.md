@@ -58,8 +58,9 @@ Front, middle front, side front, under-arm, side back and back (each cut 2), fac
 top and under sleeves, front and back lining.
 
 ## Construction
-1. Sew the body panels, matching the waist notches; the seams below the waist are trued to equal length.
-2. Shoulders; collar and facings; lining.
-3. Make and set the two-piece sleeves.
-4. Hem, then buttonholes on the right front and buttons on the left. Try the length in the saddle, or
-   seated astride, before hemming.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. PF, SD, PB, SF, SB and CB: sew the body panels, front (1), middle front (21), side front (4), side back (3), back (2) and under-arm panel (20), matching the waist notches; the seams below the waist are trued to equal length.
+2. A, D and E: sew the shoulders, then the collar and facings (5), then the lining (10, 11).
+3. F, G and C: make the two-piece sleeves from the top (7) and under (8) sleeves and set them.
+4. H and BH: try the length in the saddle, or seated astride, then hem; work the buttonholes on the right front and sew the buttons on the left.

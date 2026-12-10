@@ -40,8 +40,9 @@
 
 ## Construction
 
-1. Sew the bust, waist and skirt darts.
-2. Sew shoulder seams and finish the front diagonal and back neckline.
-3. Join each front skirt to its front bodice; join back skirt to back bodice.
-4. Sew one side seam with a reinforced opening at the waist for the inner tie, then the other side seam. Attach ties to the two front waist tips.
-5. Set sleeves if selected, otherwise bind armholes. Finish the overlapping skirt fronts and hem.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. D: sew the bust and waist darts of the fronts (1) and back (2), and the skirt darts.
+2. A and N: sew the shoulder seams and finish the front diagonals and the back neckline.
+3. W: join each skirt front (3) to its bodice front, and the skirt back (4) to the back.
+4. B and T: sew one side seam with a reinforced opening at the waist for the inner tie, then the other; make the ties (5) and attach them to the two front waist tips.
+5. C, F, E and H: set the sleeves (6) if selected, otherwise bind the armholes; finish the overlapping skirt fronts and hem.

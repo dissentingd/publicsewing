@@ -31,6 +31,13 @@ MANIFEST = ROOT / 'corpus' / 'MANIFEST.yaml'
 # Sources not from archive.org: origin and rights, kept by hand.
 PD_GB = 'published before 1931: public domain in the US; saved from Google Books in a browser, 2026-10-19'
 LOCAL = {
+    'gb_benyusuf1909_artofmillinery': {
+        'title': 'Anna Ben-Yûsuf, The Art of Millinery, 1909',
+        'origin': 'https://books.google.com/books?id=Nr8wAQAAMAAJ',
+        'date': '1909',
+        'creator': 'Anna Ben-Yûsuf',
+        'rights': 'published 1909 in New York: public domain in the US (before 1931)',
+    },
     'emko': {'title': 'ЕМКО СЭВ т.3: Базовые конструкции мужской одежды (1988)',
              'origin': "a private copy", 'rights': 'methods uncopyrightable (project policy); personal copy, '
                                                          'processed offline; not for redistribution'},
@@ -111,6 +118,10 @@ LOCAL = {
         'origin': 'https://repository.si.edu/handle/10088/2441',
         'rights': 'Smithsonian publication (1979): reference only, not a drafting source'},
 }
+
+# Supplied Google Books scan held in the laptop corpus only, under the project's
+# policy that Google Books saves are not committed or copied to the primary archive.
+LAPTOP_ONLY = {'gb_benyusuf1909_artofmillinery'}
 
 # Cited in the docs but not held, with the reason (re-check before re-sourcing).
 NOT_HELD = {
@@ -208,9 +219,9 @@ def write(corpus, listing=None):
     corpus = Path(corpus)
     listed = read_listing(listing) if listing else None
     sources = {}
-    idents = sorted(listed) if listed else sorted(p.name for p in corpus.iterdir() if p.is_dir())
+    idents = sorted((set(listed) if listed else {p.name for p in corpus.iterdir() if p.is_dir()}) | LAPTOP_ONLY)
     for ident in idents:
-        folder = corpus / ident
+        folder = (ROOT / 'corpus' / ident) if ident in LAPTOP_ONLY else corpus / ident
         entry = {}
         if ident in LOCAL:
             entry.update(LOCAL[ident])
@@ -220,7 +231,10 @@ def write(corpus, listing=None):
             entry.update({k: m[k] for k in ('title', 'date', 'creator', 'publisher') if k in m})
             entry['rights'] = rights_basis(m.get('date'), m.get('possible-copyright-status'), ident)
         entry['cited_by'] = cited_by(ident)
-        entry['files'] = files_of(folder, listed[ident] if listed else None)
+        entry['files'] = files_of(folder, listed.get(ident) if listed and ident not in LAPTOP_ONLY else None)
+        if ident in LAPTOP_ONLY:
+            for f in entry['files'].values():
+                f['copies'] = ['laptop']
         if not any('laptop' in f['copies'] for f in entry['files'].values()):
             for name, f in entry['files'].items():      # no PDF held (e.g. archive.org 500s): laptop takes the images
                 f['copies'] = ['cloudbox', 'laptop']

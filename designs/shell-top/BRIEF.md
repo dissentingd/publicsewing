@@ -33,6 +33,8 @@
 
 ## Construction
 
-1. Sew the front bust dart, then the front and back waist darts through their lower points.
-2. Sew shoulder and side seams. Finish neck and armholes with binding or a lining.
-3. Hem the top.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. D: sew the front (1) bust dart, then the front and back (2) waist darts through their lower points.
+2. A and B: sew the shoulder and side seams.
+3. N and R: finish the neck and armholes with binding or a lining.
+4. H: hem the top.

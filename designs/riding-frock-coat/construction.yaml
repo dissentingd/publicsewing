@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap, merged with the fitted jacket's).
+design: riding-frock-coat
+steps:
+  - { order: 1, action: upper panels, pieces: [1, 4, 3, 2, 20], seams: [PF, PB, SF, SB, CB], stitches: [SS] }
+  - { order: 2, action: skirt to waist, back pleat and vent, pieces: [21], seams: [W, K], stitches: [SS] }
+  - { order: 3, action: shoulders, collar and facings, pieces: [6, 5], seams: [A, D, E], stitches: [SS] }
+  - { order: 4, action: sleeves and lining, pieces: [7, 8, 10, 11, 22], seams: [F, G, C], stitches: [SS] }
+  - { order: 5, action: hem and fastening, seams: [H], placements: [BH], stitches: [HS, BH] }

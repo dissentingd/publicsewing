@@ -5,7 +5,8 @@ const section = (id, label, ids) => ({ id, label, ids: ids.trim().split(/\s+/) }
 
 export const designGroups = [
   { id: 'outer-layers', label: 'Outer layers', image: 'balmacaan', sections: [
-    section('everyday-coats', 'Everyday & winter coats', `balmacaan reefer carlita carlton girls-coat peacoat skirt-coat winter-coat womens-box-coat womens-peacoat`),
+    section('everyday-coats', 'Everyday coats', `balmacaan reefer carlita carlton girls-coat skirt-coat womens-box-coat`),
+    section('winter-coats', 'Winter coats', `duffle-coat peacoat winter-coat womens-peacoat`),
     section('tailored-coats', 'Tailored & dress coats', `box-overcoat fitted-overcoat overcoat princess-coat riding-frock-coat riding-habit-coat surtout three-piece-long-coat topcoat ulster`),
     section('protective-coats', 'Rain, work coats & parkas', `raincoat shop-coat openpattern-us-m1951-fishtail-parka-pattern`),
     section('capes-wraps', 'Capes & wraps', `cape cape-overcoat dolman-cape mantle inverness-coat`),
@@ -17,10 +18,10 @@ export const designGroups = [
     section('dress-jackets', 'Shaped & dress jackets', `double-dart-jacket eton-jacket fitted-jacket frock-coat norfolk-jacket prince-albert-jacket tailcoat`),
   ] },
   { id: 'upper-layers', label: 'Upper layers', image: 'dress-shirt', sections: [
-    section('shirts-overshirts', 'Shirts & overshirts', `button-middy dress-shirt service-shirt simon simone openpattern-swiss-m59-field-shirt openpattern-m83-swiss-overshirt`),
+    section('shirts-overshirts', 'Shirts & overshirts', `button-middy dress-shirt formal-shirt service-shirt simon simone openpattern-swiss-m59-field-shirt openpattern-m83-swiss-overshirt`),
     section('blouses-smocks', 'Pullovers, blouses & smocks', `openpattern-british-army-cs95-ubacs-shirt openpattern-british-95-combat-shirt-pattern childrens-smock middy-blouse work-shirt`),
     section('tshirts-tanks', 'T-shirts & tanks', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
-    section('simple-tops', 'Other simple tops', `bibi diana shell-top tamiko tristan`),
+    section('simple-tops', 'Other simple tops', `bibi choli cowl-top diana shell-top tamiko tristan`),
     section('sweaters-hoodies', 'Sweaters, sweatshirts & hoodies', `cardigan hannah henley huey hugo sven turtleneck openpattern-us-navy-sweater yuri`),
     section('vests-waistcoats', 'Vests & waistcoats', `bar-vest openpattern-british-high-vis-vest db-waistcoat wahid waistcoat`),
   ] },
@@ -36,18 +37,18 @@ export const designGroups = [
     section('active-bottoms', 'Stretch & active bottoms', `crux joggers lily lumina lumira`),
   ] },
   { id: 'one-piece', label: 'One-piece garments', image: 'shirtwaist-dress.short-sleeves', sections: [
-    section('shaped-dresses', 'Shaped dresses & tunics', `fitted-dress fitted-kameez princess-dress sasha sophie wrap-dress`),
-    section('relaxed-dresses', 'Relaxed dresses & tunics', `childs-dress frock kimono-dress pinafore shift-dress shirtwaist-dress kameez kalidar-kurta`),
-    section('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall jumpsuit opal overall-pants openpattern-tuta-jumpsuit-thayaht-1920`),
-    section('baby-one-pieces', 'Baby one-pieces', `onyx otis`),
+    section('shaped-dresses', 'Shaped dresses & tunics', `fitted-dress fitted-kameez halter-dress princess-dress strapless-dress sasha sophie wrap-dress`),
+    section('relaxed-dresses', 'Relaxed dresses & tunics', `childs-dress frock kimono-dress pinafore shift-dress t-shirt-dress shirtwaist-dress kameez kalidar-kurta`),
+    section('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal overall-pants openpattern-tuta-jumpsuit-thayaht-1920`),
+    section('baby-one-pieces', 'Baby one-pieces', `onyx otis sleepsuit`),
   ] },
   { id: 'close-to-body', label: 'Close-to-body & home', image: 'nightshirt', sections: [
-    section('underwear', 'Underwear & foundations', `bloomers bruce cathrin drawers uma umbra`),
+      section('underwear', 'Underwear & foundations', `bloomers boxer-shorts bruce cathrin drawers slip uma umbra undershirt`),
     section('sleepwear', 'Sleepwear & robes', `dressing-gown nightgown nightshirt pyjama-jacket pyjama-trousers`),
-    section('swim-sport', 'Swim & sport tops', `bee sabrina shelly shin`),
+    section('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin`),
   ] },
   { id: 'accessory-group', label: 'Accessories', image: 'accessories', sections: [
-    section('hats', 'Hats', `florent holmes`),
+    section('hats', 'Hats', `brimmed-hat florent holmes`),
     section('aprons-bibs', 'Aprons & bibs', `albert aprons bob`),
     section('neckwear-bags', 'Neckwear & bags', `benjamin hortensia trayvon`),
   ] },

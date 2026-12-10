@@ -111,9 +111,10 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | Schorr, *The Expert Designer* (1917) `expertdesignerpr00scho` | A | tunic skirt (Diagram 7), four-gore panel skirt (Diagram 65) |
 | d'Alessio, *The Art of Designing, Cutting and Grading Gentlemen and Boys Clothes* (1906) `artofdesigningcu00ales` | A | cycling breeches (Fig. 30) |
 | ЕМКО СЭВ т.3 (1988) `emko` | A (tables) | windbreaker, quilted jacket, winter coat, topcoat, jacket, waistcoat, trousers |
-| Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans |
-| Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans |
-| CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta |
+| Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans, fitted-dress raised-waist variant, bias slip and slip dress, formal shirt |
+| Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt |
+| Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts |
+| CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta, Bella-based choli blouse |
 | Simons, *Drafting Pants and Overalls* (1916) `draftingpantsove00simo` | A | work pants, breeches, bib overall, overall pants, peg-top pants, turn-ups |
 | Simons, *Drafting Trousers for Men, Boys, Women* (1945, not renewed) `simonsdraftingtrousers1945` | A | slacks, shorts, women's trousers, jodhpurs |
 | Simons, *Designing Sack Coats and Vests* (1918) `designingsackcoa00simo` | A | sack coat, dinner jacket, tailcoat, frock coat |
@@ -170,8 +171,8 @@ the government documents below.
 ## Next modern sources, in copyright (2026-11-15)
 
 Modern pattern-cutting textbooks with dimensioned drafts, the maintainer's own copies, to be built
-from next, as Joseph-Armstrong and Aldrich's women's wear were (both now in "Sources in use"). Each
-moves to "Sources in use" when its first design is built. They're used as those two are: methods,
+from next, as Joseph-Armstrong and Aldrich's women's and men's wear were (now in "Sources in use"). Each
+moves to "Sources in use" when its first design is built. They're used as those books are: methods,
 formulas and proportions only, never text, figures or scans in the repo; each design credited
 "inspired by" with a full citation and what it takes from the book, and one entry on the Sources
 page.
@@ -179,9 +180,8 @@ page.
 | Source | Folder id | Potential use |
 |---|---|---|
 | Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear* (2009) | `aldrichchildren2009` | Babywear and toddler drafts (sleepsuits, all-in-ones) for the baby sets in `designs/sizes/babies.mjs` |
-| Aldrich, *Metric Pattern Cutting for Menswear* (2006) | `aldrichmenswear2006` | Modern men's fits, unisex garments |
 | Kim and Kim, *Patternmaking for Menswear* (2014) | `kimmen2014` | **On hold** (2026-11-15): don't use until the maintainer's print copy arrives. Then: modern men's fits |
-| Cole, *Professional Patternmaking for Stretch and Knits* (2016) | `colestretchknits2016` | Knit garments on Bibi; rib bands |
+| Cole, *Patternmaking with Stretch Knit Fabrics* (2016) | `colestretchknits2016` | Knit garments on Bibi; rib bands |
 
 They serve the research candidates in WARDROBE_GAPS.md (knits, babywear,
 chemise/petticoat/bra, maternity), not the non-Western traditions.
@@ -427,7 +427,30 @@ The newly supplied scans add two useful candidates to the expanded wardrobe sear
 | W. D. F. Vincent, *The Cutter's Practical Guide to Cutting Livery Garments*, supplied as `The Cutters Practical Guide_British Liveries.pdf` | The title page identifies coats, vests, trousers, breeches and gaiters for livery servants. This image-only scan adds a specific ceremonial and occupational clothing source. | Inspect the numbered plates visually for complete dimensions and usable resolution. It is not evidence for non-Western garments or ordinary suit sets. |
 | Walker and Strachan, *Manual of Needlework and Cutting Out*, revised edition (1914), supplied as `Manual_of_Needlework_and_Cutting_Out.pdf` | A substantially revised edition of the Walker work already held in a 1909 scan. Its later cutting section includes blouses, skirts, nightwear, children’s overalls, sleeping suits, and other basic garments. | Compare exact plates with the held edition; keep only drafts that add usable geometry or a distinct garment. |
 | Wakeman and Heller, *Scientific Sewing and Garment Cutting* (1898), supplied as `Scientific_Sewing_and_Garment_Cutting.pdf` | Another scan of a work already in the corpus manifest (`scientificsewing00wake`). It covers basic and children's garments. | Compare image quality and completeness with the held scan before replacing or adding anything. |
-| Anna Ben-Yûsuf, *The Art of Millinery* (New York 1909, public domain in the US), supplied as `The_Art_of_Millinery.pdf` (Google Books scan, 265 pp., text layer) | Reviewed 2026-11-09. **Grade A for brimmed hats: Lesson I (book pp. 7–24)** drafts a hat frame from head measures: round or oval brim with separate front, back and side depths; crown tip; straight, conical or bell crown side band. Lesson VII (children's bonnets, infant's cap, pp. 96–113) measures the head but fits the crown by pinning pleats: grade C/D. The rest (wire frames, covering, shirring, straw, trimming, flowers, business) isn't drafting. | Queued as BUILD_QUEUE 57, `brimmed-hat`. Add it to the corpus with the other supplied scans. |
+| [Anna Ben-Yûsuf, *The Art of Millinery*](https://books.google.com/books?id=Nr8wAQAAMAAJ) (New York 1909, public domain in the US), local corpus `gb_benyusuf1909_artofmillinery` (Google Books scan, 265 pp., text layer) | Reviewed 2026-11-09. **Grade A for brimmed hats: Lesson I (book pp. 7–24)** drafts a hat frame from head measures: round or oval brim with separate front, back and side depths; crown tip; straight, conical or bell crown side band. Lesson VII (children's bonnets, infant's cap, pp. 96–113) measures the head but fits the crown by pinning pleats: grade C/D. The rest (wire frames, covering, shirring, straw, trimming, flowers, business) isn't drafting. | Built as `brimmed-hat` with bucket and wide-front variants; the Google Books scan is copied into the local corpus and remains gitignored under the corpus policy. |
 | Vincent, *Making Shirts*, supplied as `vincentmakingshirts18xx.pdf` | Byte-identical to the held `vincentmakingshirts18xx` PDF. | No import needed. |
 
 These scans do not yet supply a verified adult romper, denim draft, neckwear pattern, or non-Western construction source. The livery volume broadens occupational and ceremonial menswear but does not resolve those gaps.
+
+### Knit tee dress (2026-12-02)
+Aldrich's child tee-dress method and Cole's knit-stretch categories informed designs/t-shirt-dress; source scans remain private and the ease presets are ours.
+
+The M7 undershirt uses Aldrich's vest silhouette, adapted to the Bibi knit block; Cole's fabric categories inform optional fit presets. Held scans remain private.
+
+For M8, Cole's round-neck camisole uses a sleeveless knit top foundation. It is drafted as an undershirt variant. Aldrich's lingerie block and high-waist flared example were reviewed for chemise/petticoat leads, which remain research.
+
+Cole's four-way stretch pant and leggings methods informed designs/leggings (2026-12-02). The front/back leg geometry and negative-ease defaults are newly calculated from body measurements; the held scan stays private.
+
+Aldrich's flat jersey body and sleepsuit construction informed designs/sleepsuit (2026-12-03). This measured, cuffed version uses independent geometry, a diamond gusset and front and inner-leg snap facings. The held scan stays private; infant safety conditions are recorded in designs/safety.
+
+Aldrich's 2006 workwear dungarees informed designs/dungarees (2026-12-03). The measured draft has an integral raised back, shaped braces and a separate bib; the held source remains private.
+
+The same Aldrich workwear chapter informed designs/coverall (2026-12-03). The waist-seamed coverall combines measured shirt and trouser blocks with a back yoke and two front closures; the source scan remains private.
+
+Joseph-Armstrong's cowl chapter informed designs/cowl-top (2026-12-03). Its bias and drape principles guide a separate inset on the measured Bella shell; the book's one-piece dart-transfer cowl is not copied. The scan remains private.
+
+Aldrich's children's overgarment chapter informed designs/duffle-coat (2026-12-03). The measured hooded coat uses front facings, patch pockets and cut toggle tabs and loops; the source scan remains private.
+
+Joseph-Armstrong's strapless foundation chapter informed designs/strapless-dress (2026-12-03). Noble princess panels are trimmed to an upper edge, lined, and marked for internal boning. The source scan remains private.
+
+Cole's halter dress chapter informed designs/halter-dress (2026-12-03). The woven Bella adaptation has a narrow front halter, low back, two neck ties and raised skirt join; the scan remains private.

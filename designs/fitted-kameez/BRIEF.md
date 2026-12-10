@@ -62,9 +62,10 @@ proportions of a fitted kameez.
 3. Sleeve, cut two.
 
 ## Construction
-1. Sew the waist darts front and back through their lower points, and the front bust darts.
-2. Cut and face or bind the neck slit; sew the shoulders; bind the neck.
-3. Set in the sleeves flat.
-4. Sew the right side seam from the sleeve's hem to the slit's notch; sew the left from the zip's
-   notch to the slit's, and from the sleeve's hem to just below the armhole. Set the zip.
-5. Finish the slits; hem the kameez and the sleeves.
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. D: sew the waist darts on the front (1) and back (2) through their lower points, and the front bust darts.
+2. L, A and N: cut and face or bind the neck slit, sew the shoulders, and bind the neck.
+3. C: set the sleeves (3) in flat.
+4. B and Z: sew the right side seam from the sleeve's hem to the slit's notch; sew the left from the zip's notch to the slit's, and from the sleeve's hem to just below the armhole. Set the zip.
+5. SL and H: finish the slits, then hem the kameez and the sleeves.

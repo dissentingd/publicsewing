@@ -101,3 +101,22 @@ variants:
     name: Sleeveless wrap dress
     description: The same surplice dress with bound armholes.
     options: { sleeves: false }
+
+patternMap:
+  pieces: { front: 1, back: 2, skirtFront: 3, skirtBack: 4, tie: 5, sleeve: 6 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: facing or binding, key: face or bind the edge }
+  # skirt corners (lib/flat.mjs polygonPart): waist from c0, side r3 to r2, hem r2 to r1, centre edge r1 to c0
+  codes:
+    D: { name: bodice darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
+    N: { name: front diagonal and back neck, stitch: BD, at: [{ part: front, between: [neckPoint, wrapTip] }, { part: back, between: [neckPoint, neckCb] }] }
+    W: { name: skirt to bodice, stitch: SS, at: [{ part: front, between: [wrapTip, sideHem] }, { part: back, between: [cbWaist, waistSide] }, { part: skirtFront, between: [c0, c1] }, { part: skirtBack, between: [c0, c1] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, sideHem] }, { part: back, between: [armhole, waistSide] }, { part: skirtFront, between: [r3, r2] }, { part: skirtBack, between: [r3, r2] }] }
+    T: { name: ties, stitch: SS, at: [{ part: tie, between: [c1, c2] }] }
+    C: { name: armhole binding, or sleeve, stitch: SS, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }] }
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    E: { name: skirt front edge, stitch: BD, at: [{ part: skirtFront, between: [r1, c0] }] }
+    H: { name: hem, stitch: HS, at: [{ part: skirtFront, between: [r2, r1] }, { part: skirtBack, between: [r2, r1] }] }

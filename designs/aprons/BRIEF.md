@@ -28,7 +28,8 @@ Draft all eight styles at adult, child and stout sizes; compare the default with
 
 ## Construction
 
-1. Cut the selected apron body and only the ties, pockets, or tab shown for that style. Finish the raw outer edges of the body, turning the hem and side edges neatly; finish a pointed top or buttonhole before fastening it.
-2. For the plasterer’s or painter’s style, finish the pocket top first, press the other edges under, and sew the pocket to the position shown on the plate.
-3. Make the neck and waist ties, then attach them to the matching body edges. For the barman’s style, make the separate elastic or tape tab and place its button to meet the body buttonhole.
-4. Add the grocer’s hook and fringe only for that style. Check tie or fastening length on the wearer before securing the ends. Vincent gives shapes and fastening types, but this order of assembly is proposed here.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. E, H and BH: cut the selected style's body (1) and only the ties, pockets or tab that style shows. Turn and stitch the body's side edges and hem; finish a pointed top or buttonhole before fastening it.
+2. P: for the plasterer's or painter's style, finish the pocket's (4) top first, press its other edges under, and sew it to the position shown.
+3. T: make the waist ties (2) and neck tie (3) and attach them to the matching body edges; for the barman's style, make the separate elastic or tape tab (2) and place its button to meet the body's buttonhole.
+4. Add the grocer's hook and fringe only for that style, and check the tie or fastening length on the wearer before securing the ends. Vincent gives the shapes and fastening types; this order of assembly is ours.

@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: fitted-kameez
+steps:
+  - { order: 1, action: sew darts, pieces: [1, 2], seams: [D], stitches: [SS] }
+  - { order: 2, action: neck slit, shoulders and neck, placements: [L], seams: [A, N], stitches: [BD, SS] }
+  - { order: 3, action: set sleeves flat, pieces: [3], seams: [C], stitches: [SS] }
+  - { order: 4, action: side seams and zip, seams: [B, Z], stitches: [SS, ZS] }
+  - { order: 5, action: finish slits and hem, seams: [SL, H], stitches: [BD, HS] }

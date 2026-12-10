@@ -83,3 +83,25 @@ variants:
     name: Plain hem
     description: No rib cuffs or hem band; the sleeves and body hemmed, the front band running to the hem.
     options: { useCuffRibbing: false, useWaistRibbing: false }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, frontBand: 4, cuff: 5, hemBand: 6 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+    BH: { name: buttonhole, key: machine buttonhole through the interfaced band }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }, { part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    R: { name: hem band and cuffs, stitch: SS, at: [{ part: hemBand, path: seam, along: 0.3, optional: true }, { part: cuff, path: seam, along: 0.3, optional: true }] }
+    H: { name: hem, or hem band join, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }] }
+    FB:
+      name: front band, fronts and neck
+      stitch: SS
+      at:
+        - { part: front, path: centerLine, along: 0.5 }
+        - { part: front, path: frontNeck, along: 0.5 }
+        - { part: back, path: backNeck, along: 0.5 }
+        - { part: frontBand, path: seam, along: 0.6 }
+    BH: { name: buttonholes, stitch: BH, kind: closure, at: [{ part: frontBand, snippet: buttonhole0 }] }

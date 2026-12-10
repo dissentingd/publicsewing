@@ -28,7 +28,7 @@ import {
   adaptedCredit,
 } from './coat.mjs'
 import { markPocket, pocketPart, flapPart, beltPart, setInPocketPart } from './pockets.mjs'
-import { applyRaglan, raglanSleevePart } from './raglan.mjs'
+import { applyRaglan, raglanSleevePart, raglanBackSleevePart } from './raglan.mjs'
 import { backYokeCut, backPanelPart, frontYokeCut, frontPanelPart } from './panels.mjs'
 import { hoodPart } from './hood.mjs'
 import {
@@ -61,22 +61,28 @@ import { breanna } from '../blocks/breanna.mjs'
 import { sarah } from '../blocks/sarah.mjs'
 import { bella } from '../blocks/bella.mjs'
 import { bibi } from '../blocks/bibi.mjs'
+import { joinOutline } from './outline.mjs'
 import { noble } from '../blocks/noble.mjs'
+import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
 import { brandPart, draftPlacketBox, draftOpenFront } from './knit.mjs'
+import { knitLegPart } from './knit-leg.mjs'
+import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
-import { draftBodiceNeck, draftBodiceWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, dressSkirtPart } from './bodice.mjs'
+import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, draftHalterBodice, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
+import { draftDungareeBack } from './dungarees.mjs'
 import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout, jacketPanelPart, flyPart } from './jacket.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
 import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
+import { hatPart } from './hat.mjs'
 import { prepareMap } from './pattern-map.mjs'
 
-const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble }
+const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble, hat, flat: { parts: {}, landmarks: {} } }
 /** FreeSewing library parts a piece can use as is (`part: library`) */
 const libraryParts = { topsleeve, undersleeve }
 
@@ -104,11 +110,14 @@ export const operations = {
   // record the waist seam for the skirt (`bodice.waist.<which>`)
   bodiceNeck: { run: draftBodiceNeck, literal: ['which'] },
   bodiceWaist: { run: draftBodiceWaist, literal: ['which'] },
+  dressWaist: { run: draftDressWaist, literal: ['which'] },
   bodiceHip: { run: draftBodiceHip, literal: ['which'] },
   bodiceSleeve: { run: draftBodiceSleeve },
   bodiceSlit: { run: draftBodiceSlit },
   wrapFront: { run: draftWrapFront },
   princessDress: { run: draftPrincessDress, literal: ['panel'] },
+  straplessPanel: { run: draftStraplessPanel, literal: ['panel'] },
+  halterBodice: { run: draftHalterBodice, literal: ['which'] },
   // Cut the back or front along its raglan line (after coatBack / coatFront)
   raglan: { run: (sh, { which, ...rest }) => applyRaglan(sh, which, rest), literal: ['which'] },
   // A shawl collar cut in one with the front (after coatFront with a neckY)
@@ -128,6 +137,7 @@ export const operations = {
   gatheredLeg: { run: draftGatheredLeg, literal: ['which'] },
   // A tailored leg on Titan's back or front: waist dart, tapered and curved hem, fly, pockets
   trouserLeg: { run: draftTrouserLeg, literal: ['which', 'dartFrom'] },
+  dungareeBack: { run: draftDungareeBack },
   // Jeans (lib/jeans.mjs), after trouserLeg with keepOutline: band cut off, back yoke, scooped pocket
   jeanLeg: { run: draftJeanLeg, literal: ['which'] },
   // Princess-seamed jackets on Breanna (lib/jacket.mjs): each base read in, then cut into panels
@@ -193,6 +203,18 @@ const optionLookup = (o) => (name) => {
 
 /** Pieces made whole by a library part factory instead of `ops` */
 const factories = {
+  babySuitBody: (p, ctx) => babySuitBodyPart({ name: p.name, side: p.side, nr: p.nr, options: ctx.options(p) }),
+  babySuitSleeve: (p, ctx) => babySuitSleevePart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitGusset: (p, ctx) => babySuitGussetPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitCuff: (p, ctx) => babySuitCuffPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitWristCuff: (p, ctx) => babySuitWristCuffPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitFrontFacing: (p, ctx) => babySuitFrontFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitLegFacing: (p, ctx) => babySuitLegFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  knitLeg: (p, ctx) => knitLegPart({ name: p.name, nr: p.nr, options: ctx.options(p) }),
+  hat: (p, ctx) => hatPart({
+    name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, kind: p.kind,
+    options: ctx.options(p),
+  }),
   facing: (p, ctx) => facingPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr }),
   backNeckFacing: (p, ctx) =>
     backNeckFacingPart({
@@ -230,6 +252,8 @@ const factories = {
   belt: (p, ctx) => beltPart({ name: p.name, after: ctx.after(p), piece: p.piece, nr: p.nr, enabled: enabledBy(p.if) }),
   raglanSleeve: (p, ctx) =>
     raglanSleevePart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
+  raglanBackSleeve: (p, ctx) =>
+    raglanBackSleevePart({ name: p.name, from: ctx.parts[p.from], front: ctx.parts[p.front], after: ctx.after(p), nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
   // One panel of a back cut across the body; `from` is the hidden whole back
   backPanel: (p, ctx) =>
     backPanelPart({
@@ -676,6 +700,8 @@ export function designFromSpec(spec) {
         if (cond !== undefined && !evalValue(cond, lookup, local)) continue
         if (op.run(sh, evalMap(rest, lookup, local, op.literal)) === STOP) break
       }
+      // A block part drawn as separate edges (Bibi's front and back) gets one seam (lib/outline.mjs)
+      if (!sh.part.hidden) joinOutline(sh)
       return sh.part
     }
     parts[key] = part

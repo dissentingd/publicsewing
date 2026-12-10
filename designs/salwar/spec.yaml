@@ -84,3 +84,22 @@ variants:
     name: Patiala salwar
     description: "Much wider side panels, for a fuller salwar falling in deep folds."
     options: { kaliWidth: 0.625 }
+
+patternMap:
+  pieces: { centrePanel: 1, kali: 2, belt: 3 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    GS: { name: gathered seam, key: gather to fit, then stitch }
+    ES: { name: casing, key: fold the casing and edge-stitch; thread a drawstring or elastic }
+    HS: { name: hem, key: turn and stitch the hem }
+  # corners (lib/flat.mjs polygonPart). Centre panel: top c0 to c1, long edge c1 to c2, hem c2 to c3,
+  # fold c3 to c0. Kali: crotch c0 to c2, inseam c2 to c3, hem c3 to c4, long edge c4 to c5, top c5 to c0.
+  # Belt: casing edge c0 to c1, side c1 to c2, lower edge c2 to c3, fold c3 to c0
+  codes:
+    K: { name: kali to centre panel, stitch: SS, at: [{ part: centrePanel, between: [c1, c2] }, { part: kali, between: [c4, c5] }] }
+    X: { name: crotch seam, stitch: SS, at: [{ part: kali, between: [c0, c1] }] }
+    I: { name: inseam, stitch: SS, at: [{ part: kali, between: [c2, c3] }] }
+    S: { name: belt side seams, stitch: SS, at: [{ part: belt, between: [c1, c2] }] }
+    G: { name: legs gathered into belt, stitch: GS, at: [{ part: centrePanel, between: [c0, c1] }, { part: kali, between: [c5, c0] }, { part: belt, between: [c2, c3] }] }
+    C: { name: belt casing, stitch: ES, kind: placement, at: [{ part: belt, path: mark0, along: 0.8 }] }
+    H: { name: hems, stitch: HS, at: [{ part: centrePanel, between: [c2, c3] }, { part: kali, between: [c3, c4] }] }

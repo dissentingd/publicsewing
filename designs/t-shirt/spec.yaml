@@ -54,3 +54,16 @@ pieces:
     part: sleeve
     after: [front]
     options: [sleeveLengthBonus]
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, collar: 4 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neck, shoulder] }, { part: back, between: [neck, shoulder] }] }
+    D: { name: neckband to neckline, stitch: SS, at: [{ part: front, path: frontCollar, along: 0.5 }, { part: back, path: backCollar, along: 0.5 }, { part: collar, path: neck, along: 0.15 }] }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: frontArmhole, along: 0.5 }, { part: back, path: backArmhole, along: 0.5 }, { part: sleeve, path: sleevecap, along: 0.5 }] }
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, between: [bicepsLeft, wristLeft] }, { part: sleeve, between: [bicepsRight, wristRight] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, waist] }, { part: back, between: [armhole, waist] }] }
+    H: { name: body and sleeve hems, stitch: TN, at: [{ part: front, path: hemBase, along: 0.5 }, { part: back, path: hemBase, along: 0.5 }, { part: sleeve, path: hemBase, along: 0.5 }] }

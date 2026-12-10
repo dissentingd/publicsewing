@@ -1,0 +1,64 @@
+# Bias-cut inset cowl added to a measured Bella shell top.
+extends: ../shell-top/spec.yaml
+
+about:
+  id: cowl-top
+  name: Cowl-neck top
+  category: tops
+  description: Sleeveless woven top with a soft bias-cut cowl collar at a measured round neckline
+  difficulty: 3
+  tags: [tops, drape]
+  techniques: [bias-cut, darts, cowl, binding]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: bias cowl folds # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  neckShape: { dflt: round, menu: false }
+  neckWiden: { pct: 8, min: 4, max: 15, of: neck, menu: style }
+  neckDepth: { pct: 16, min: 10, max: 28, of: hpsToWaistFront, menu: style }
+  cowlHeight: { pct: 55, min: 30, max: 90, of: neck, menu: style } # independent drape depth
+  cowlFullness: { pct: 30, min: 10, max: 60, menu: style } # upper edge wider than sewn neck edge
+
+pieces:
+  cowl:
+    part: polygon
+    after: [front, back]
+    options: [cowlHeight, cowlFullness]
+    measurements: [neck]
+    nr: 3
+    cut: 1
+    label: cowl
+    let:
+      base: 2 * (bodice.front.neck + bodice.back.neck)
+      top: base * (1 + cowlFullness)
+      h: neck * cowlHeight
+      d: (top - base) / 2
+    points: [[d, 0], [d + base, 0], [top, h], [0, h]]
+    allowance: [1, 1, 2, 1]
+    grain: [[d + 20, 10], [d + h - 10, h - 20]]
+    notches: [[d + base / 4, 0], [d + 3 * base / 4, 0]]
+
+variants:
+  deeper:
+    name: Deeper cowl
+    description: More collar depth and upper-edge fullness for a softer fold.
+    options: { cowlHeight: 0.75, cowlFullness: 0.45 }
+
+patternMap:
+  pieces: { front: 1, back: 2, cowl: 3 }
+  stitches:
+    SS: { name: straight seam, key: sew with a short stitch; finish raw edges }
+    HS: { name: narrow hem, key: turn a narrow soft hem and stitch }
+    BD: { name: binding, key: bind the edge with a bias strip }
+  # cowl corners (lib/flat.mjs polygonPart): neck edge c0 to c1, short edges c1 to c2 and c3 to c0, upper edge c2 to c3
+  codes:
+    D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, hipSide] }, { part: back, between: [armhole, hipSide] }] }
+    J: { name: cowl centre-back join, stitch: SS, at: [{ part: cowl, between: [c1, c2] }, { part: cowl, between: [c3, c0] }] }
+    N: { name: cowl to neckline, stitch: SS, at: [{ part: cowl, between: [c0, c1] }, { part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
+    K: { name: cowl upper edge, stitch: HS, at: [{ part: cowl, between: [c2, c3] }] }
+    R: { name: armhole binding, stitch: BD, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, between: [hipCenter, hipSide] }, { part: back, between: [hipCenter, hipSide] }] }

@@ -47,3 +47,17 @@ variants:
     name: Longer tunic
     description: A longer version of Schorr's radial panel.
     options: { tunicLength: 0.6 }
+
+patternMap:
+  pieces: { panel: 1 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; press open" }
+    ZS: { name: zip, key: set the zip with a zip foot }
+    FC: { name: waist facing, key: "sew on the facing; turn, understitch and secure at the zip" }
+    HS: { name: hem, key: turn and stitch without stretching the edge }
+  codes:
+    D: { name: waist darts, stitch: SS, kind: dart, at: [{ part: panel, path: dart, along: 0.2, optional: true }] }
+    F: { name: front seam, stitch: SS, at: [{ part: panel, between: [frontWaist, frontHem] }] }
+    Z: { name: back seam and zip, stitch: ZS, at: [{ part: panel, between: [backWaist, backHem] }] }
+    W: { name: waist facing, stitch: FC, at: [{ part: panel, between: [frontWaist, backWaist] }] }
+    H: { name: hem, stitch: HS, at: [{ part: panel, point: hemMiddle }] }

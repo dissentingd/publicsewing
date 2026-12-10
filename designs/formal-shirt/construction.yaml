@@ -1,0 +1,8 @@
+design: formal-shirt
+steps:
+  - { order: 1, action: stitch pintucks and apply bib, pieces: [15, 1], placements: [T], stitches: [TS], whenAny: [formalBib] }
+  - { order: 2, action: join yoke and shoulders and finish front edge, seams: [Y, A, E], stitches: [TS, SS] }
+  - { order: 3, action: make and attach collar, seams: [D], stitches: [SS] }
+  - { order: 4, action: set sleeves and join underarm and sides, seams: [C, F, B], stitches: [SS] }
+  - { order: 5, action: make folded cuffs and attach to pleated sleeve hems, pieces: [13, 14], stitches: [SS, BH] }
+  - { order: 6, action: finish hem and front closures, seams: [H], placements: [BH], stitches: [TS, BH] }

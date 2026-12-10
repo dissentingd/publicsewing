@@ -86,3 +86,16 @@ variants:
     name: Plain joggers
     description: The same relaxed pull-on leg without in-seam pockets.
     options: { pockets: false }
+
+patternMap:
+  pieces: { front: 1, back: 2, cuff: 3, pocketBag: 4 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    ES: { name: casing, key: fold the casing and edge-stitch; insert elastic }
+  codes:
+    SP: { name: side pocket bags, stitch: SS, at: [{ part: pocketBag, between: [c0, c1], optional: true }] }
+    O: { name: outseam, stitch: SS, at: [{ part: front, between: [seatOut, kneeOut] }, { part: back, between: [seatOut, kneeOut] }] }
+    I: { name: inseam, stitch: SS, at: [{ part: front, between: [fork, kneeIn] }, { part: back, between: [fork, kneeIn] }] }
+    X: { name: crotch seam, stitch: SS, at: [{ part: front, between: [styleWaistIn, fork] }, { part: back, between: [styleWaistIn, fork] }] }
+    C: { name: waist casing, stitch: ES, at: [{ part: front, between: [cIn, cOut] }, { part: back, between: [cIn, cOut] }] }
+    R: { name: rib cuffs, stitch: SS, at: [{ part: front, between: [hemOut, hemIn] }, { part: back, between: [hemOut, hemIn] }, { part: cuff, between: [c1, c2] }] }

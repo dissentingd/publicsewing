@@ -1,0 +1,10 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: fitted-dress
+steps:
+  - { order: 1, action: sew bodice and skirt darts, pieces: [1, 2], seams: [D], stitches: [SS] }
+  - { order: 2, action: join shoulders and finish neck, seams: [A, N], stitches: [SS, BD] }
+  - { order: 3, action: close bodice and skirt sides, pieces: [3, 4], seams: [B], stitches: [SS] }
+  - { order: 4, action: join skirt to bodice, seams: [W], stitches: [SS] }
+  - { order: 5, action: sew centre back and insert zip, seams: [Z], stitches: [SS] }
+  - { order: 6, action: finish armholes or set sleeves, and hem, pieces: [5], seams: [C, F, H], stitches: [SS, HS] }

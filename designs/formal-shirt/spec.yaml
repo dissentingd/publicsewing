@@ -1,0 +1,112 @@
+# Formal shirt: dress-shirt body with an applied pintuck bib and one-piece double cuffs.
+# Functional construction methods informed by Joseph-Armstrong and Aldrich; see BRIEF.md.
+extends: ../dress-shirt/spec.yaml
+
+about:
+  id: formal-shirt
+  name: Formal shirt
+  category: tops
+  description: A button-through shirt with a tucked dress bib, a collar on a stand and folded French cuffs for cufflinks
+  difficulty: 4
+  tags: [tops, formalwear]
+  techniques: [yoke, collar, cuff, placket, button, tucks]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010); Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: tucked bib and double cuffs # the design page: "its ... follow" the book
+  preview: cisMaleAdult38
+
+options:
+  breastPocket: { bool: false, menu: false }
+  cuffFit: { pct: 20, min: 15, max: 35, of: wrist, menu: fit }
+  cuffDepth: { pct: 28, min: 20, max: 40, of: wrist, menu: style }
+  cuffLap: { pct: 14, min: 8, max: 20, of: wrist, menu: style }
+  formalBib: { bool: true, menu: style, title: Tucked bib, description: "Add a separate pair of applied shirt-front panels with four pintucks each." }
+  dressBibWidth: { pct: 20, min: 16, max: 24, of: chest, menu: style, title: Bib width, description: "Finished width of each front bib panel as a share of the chest, measured from centre front." }
+  dressBibLength: { pct: 73, min: 55, max: 85, of: hpsToWaistFront, menu: style, title: Bib length, description: "Length of the applied bib panel as a share of the high point shoulder to front waist." }
+  tuckDepth: { pct: 0.4, min: 0.2, max: 0.8, of: chest, menu: style, title: Pintuck depth, description: "Finished depth of each stitched tuck as a share of the chest; the cut panel includes twice this amount for each tuck." }
+  tuckSpacing: { pct: 2, min: 1.4, max: 2.8, of: chest, menu: style, title: Tuck spacing, description: "Distance between successive tuck folds as a share of the chest." }
+
+pieces:
+  cuff:
+    part: polygon
+    after: sleeve
+    nr: 13
+    label: doubleCuff
+    cut: 2
+    measurements: [wrist]
+    options: [cuffFit, cuffDepth, cuffLap]
+    let:
+      d: wrist * cuffDepth
+      lap: wrist * cuffLap
+      w: wrist * (1 + cuffFit) + 2 * lap
+      h: 4 * d
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+    allowance: [1, 1, 1, 1]
+    notches: [[lap, 0], [w - lap, 0]]
+    lines:
+      - [[0, d], [w, d]]
+      - [[0, 2 * d], [w, 2 * d]]
+      - [[0, 3 * d], [w, 3 * d]]
+    buttonholes: [[lap / 2, d], [w - lap / 2, d], [lap / 2, 3 * d], [w - lap / 2, 3 * d]]
+  bib:
+    part: polygon
+    after: front
+    nr: 15
+    label: tuckedBib
+    cut: 2
+    if: formalBib
+    measurements: [chest, hpsToWaistFront]
+    options: [formalBib, dressBibWidth, dressBibLength, tuckDepth, tuckSpacing]
+    let:
+      d: chest * tuckDepth
+      s: chest * tuckSpacing
+      w: chest * dressBibWidth + 8 * d
+      h: hpsToWaistFront * dressBibLength
+      a: s
+      b: 2 * s + 2 * d
+      c: 3 * s + 4 * d
+      e: 4 * s + 6 * d
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+    allowance: [1, 1, 1, 1]
+    lines:
+      - [[a, 0], [a, h]]
+      - [[a + 2 * d, 0], [a + 2 * d, h]]
+      - [[b, 0], [b, h]]
+      - [[b + 2 * d, 0], [b + 2 * d, h]]
+      - [[c, 0], [c, h]]
+      - [[c + 2 * d, 0], [c + 2 * d, h]]
+      - [[e, 0], [e, h]]
+      - [[e + 2 * d, 0], [e + 2 * d, h]]
+
+patternMap:
+  merge: true
+  pieces: { bib: 15 }
+  codes:
+    P7: null
+    Y:
+      name: back yoke seam
+      stitch: TS
+      at: [{ part: backBody, between: [cbYoke, armYoke] }]
+    B:
+      name: side seam
+      stitch: SS
+      at: [{ part: backBody, between: [armhole, hem] }]
+    D:
+      name: neckline and collar
+      stitch: SS
+      at: [{ part: front, path: frontCollar, along: 0.5 }, { part: backYoke, path: backCollar, along: 0.5 }]
+    T:
+      name: bib pintucks
+      stitch: TS
+      kind: placement
+      at: [{ part: bib, path: mark0, along: 0.5, optional: true }]
+
+variants:
+  plain:
+    name: Plain formal shirt
+    description: A clean front with French cuffs and no tucked bib.
+    options: { formalBib: false }
+  wide-tucks:
+    name: Wider tucks
+    description: A bib with deeper, more widely spaced tucks.
+    options: { tuckDepth: 0.006, tuckSpacing: 0.025 }

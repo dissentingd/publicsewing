@@ -59,8 +59,15 @@ an arm opening, but the text does not explain it, so it is not copied.
 - At `cisMaleAdult38`, the available model's chest is 39.37 in, not the
   source's exact 38 in. The length default is calibrated to this stand-in.
 
-## Pieces and construction
+## Pieces
 
 Cut two foreparts, one back on the fold, and the collar on the fold.
-Sew the shoulder and side seams, finish the front stand and facing, attach
-the collar, level and hem the swept edge, then work buttonholes and buttons.
+
+## Construction
+
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. B and D: sew the foreparts (1) to the back (2) at the shoulder and side seams; cut in one piece, sew the shoulder darts instead.
+2. F: fold back and finish the front stand and facing.
+3. K: attach the collar (3) to the neck with the facing's top.
+4. H: let the cape hang, then level and hem the swept edge.
+5. BH: make the buttonholes and sew on the buttons.

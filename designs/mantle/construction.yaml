@@ -1,7 +1,7 @@
 design: mantle
 steps:
   - { order: 1, action: make lower patch pockets and flaps, placements: [P8], stitches: [TS], whenAny: [lowerPockets] }
-  - { order: 2, action: join split raglan sleeves and attach to body, seams: [A, C], stitches: [SS] }
-  - { order: 3, action: close underarm and side seams, seams: [F, B], stitches: [SS] }
+  - { order: 2, action: join the front sleeve to the back-and-sleeve piece, then join the raglan edge, seams: [A, C, F], stitches: [SS] }
+  - { order: 3, action: close the coat side seams, seams: [B], stitches: [SS] }
   - { order: 4, action: attach collar and front facings, seams: [G, D, E], stitches: [SS] }
-  - { order: 5, action: finish hems and buttons, seams: [H], placements: [BH], stitches: [TS, BH] }
+  - { order: 5, action: finish the coat and sleeve hems and buttons, seams: [H, SH], placements: [BH], stitches: [TS, BH] }

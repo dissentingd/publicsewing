@@ -117,10 +117,116 @@ function placeSection({ points, paths, Path, Point, store }, which) {
       if (s.y > notch.y) continue
       const section = mapPath(r.section, Path, f)
       const top = section.edge('top').y
-      if (!best || top < best.top) best = { f, section, top, s }
+      if (!best || top < best.top) best = { f, section, top, s, theta, mirror }
     }
   }
-  return { s: best.s, afterArm: best.section.split(best.s)[1], cap: front ? capFront : capBack, hps: best.f(r.neckPoint), raglanNeck: best.f(r.raglanNeck) }
+  const unplace = (q) => {
+    const dx = q.x - notch.x
+    const dy = q.y - notch.y
+    const x = dx * Math.cos(best.theta) + dy * Math.sin(best.theta)
+    const y = -dx * Math.sin(best.theta) + dy * Math.cos(best.theta)
+    return new Point(r.A.x + (best.mirror ? -x : x), r.A.y + y)
+  }
+  return { s: best.s, afterArm: best.section.split(best.s)[1], cap: front ? capFront : capBack, hps: best.f(r.neckPoint), raglanNeck: best.f(r.raglanNeck), unplace }
+}
+
+/** Back body and its back sleeve cut as one piece (the mantle's defining construction). */
+export function raglanBackSleevePart({ name, from, front, after, nr, options = {}, enabled = () => true, hemSa = 3 }) {
+  return {
+    name,
+    from: librarySleeve,
+    after,
+    hide: hidePresets.HIDE_TREE,
+    options: { ...options, libraryFitSleeve: true },
+    draft: (sh) => {
+      const { points, paths, Path, Point, store, sa, macro, snippets, options: o, part } = sh
+      for (const p in paths) if (p !== 'sleevecap') delete paths[p]
+      for (const s in snippets) delete snippets[s]
+      macro('rmtitle')
+      macro('rmgrainline')
+      if (!enabled(o)) return part.hide()
+      const body = sh.context.parts[from.name]
+      if (!body) return part.hide()
+      const { s: sleeveShoulder, cap, unplace } = placeSection(sh, 'back')
+      const back = store.get('raglan.back')
+      const frontPart = sh.context.parts[front.name]
+      const cbNeck = body.points.cbNeck.clone()
+      const raglanNeck = back.raglanNeck
+      const shoulder = unplace(sleeveShoulder)
+      const armhole = body.points.armhole.clone()
+      const topLength = frontPart?.paths.raglan?.length() ?? raglanNeck.dist(shoulder)
+      const chord = raglanNeck.dist(shoulder)
+      const normal = { x: -(raglanNeck.y - shoulder.y) / chord, y: (raglanNeck.x - shoulder.x) / chord }
+      const topEdgeAt = (depth) => {
+        const c1 = shoulder.shiftFractionTowards(raglanNeck, 1 / 3).translate(normal.x * depth, normal.y * depth)
+        const c2 = shoulder.shiftFractionTowards(raglanNeck, 2 / 3).translate(normal.x * depth, normal.y * depth)
+        return new Path().move(shoulder).curve(c1, c2, raglanNeck)
+      }
+      let lo = 0
+      let hi = chord
+      for (let i = 0; i < 32; i++) {
+        const mid = (lo + hi) / 2
+        if (topEdgeAt(mid).length() < topLength) lo = mid
+        else hi = mid
+      }
+      const topEdge = topEdgeAt((lo + hi) / 2)
+      const [armholeToPitch] = body.paths.saBase.split(armhole)[1].split(back.A)
+      const [, neckRest] = body.paths.saBase.split(back.raglanNeck)
+      const sleevePart = new Path()
+        .move(back.A)
+        .join(cap)
+        .line(points.wristLeft)
+        .line(points.centerWrist)
+        .line(sleeveShoulder)
+      const intoBody = armholeToPitch.join(mapPath(sleevePart, Path, unplace)).join(topEdge).join(neckRest).hide()
+      const [bodyToArmhole] = body.paths.seam.split(armhole)
+      const [sideToArmhole] = body.paths.saBase.split(armhole)
+      paths.hemBase = body.paths.hemBase.clone().hide()
+      paths.saBase = sideToArmhole.join(intoBody).hide()
+      paths.raglan = topEdge.hide()
+      paths.backCollar = neckRest.hide()
+      const bicepsLeft = unplace(points.bicepsLeft)
+      const wristLeft = unplace(points.wristLeft)
+      const centerWrist = unplace(points.centerWrist)
+      paths.overarm = new Path().move(shoulder).line(centerWrist).addClass('help dashed')
+      paths.underarm = new Path().move(bicepsLeft).line(wristLeft).hide()
+      paths.wristHem = new Path().move(wristLeft).line(centerWrist).hide()
+      paths.seam = bodyToArmhole.join(intoBody).close().addClass('fabric')
+      Object.assign(points, {
+        cbNeck, cbHem: body.points.cbHem.clone(), hem: body.points.hem.clone(), armhole, bicepsLeft, wristLeft, centerWrist,
+        raglanNeck,
+        overarmBottom: centerWrist, shoulder,
+      })
+      if (sa) {
+        const hem = paths.hemBase.offset(sa * hemSa)
+        const [beforeCuff, fromCuff] = paths.saBase.split(wristLeft)
+        const [cuff, afterCuff] = fromCuff.split(centerWrist)
+        const [bodyEdge, cuffEdge, upperEdge] = [beforeCuff, cuff, afterCuff].map((p, i) => p.offset(sa * (i === 1 ? hemSa : 1)))
+        paths.sa = new Path()
+          .move(points.cbHem)
+          .line(hem.start())
+          .join(hem)
+          .line(bodyEdge.start())
+          .join(bodyEdge)
+          .line(cuffEdge.start())
+          .join(cuffEdge)
+          .line(upperEdge.start())
+          .join(upperEdge)
+          .line(points.cbNeck)
+          .addClass('fabric sa')
+      }
+      store.set('raglan.sleeve.back', {
+        cap: cap.length(),
+        overarm: shoulder.dist(centerWrist),
+        underarm: bicepsLeft.dist(wristLeft),
+      })
+      store.set('mantle.backSleeve', { raglan: paths.raglan.length(), joined: true })
+      store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
+      macro('cutonfold', { from: points.cbNeck, to: points.cbHem, grainline: true })
+      title(macro, { at: new Point(points.armhole.x * 0.45, points.armhole.y + 80), nr, title: 'back and sleeve in one', scale: 0.55 })
+      return part
+    },
+  }
 }
 
 /**

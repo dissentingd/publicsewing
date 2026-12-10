@@ -65,14 +65,11 @@ graded and copyrighted; none made to measure or openly licensed. None was used.
 
 ## Construction
 
-1. Interface the plackets' buttonhole halves. Fold each placket in half lengthwise and press.
-2. Cut the front down the marked placket box (centre front) and across its foot, snipping into the
-   corners.
-3. Sew a placket to each side of the opening, right sides together, and turn them to the inside so
-   they meet at centre front, the buttonhole one on top. Stitch across the foot through both
-   plackets and the front's triangle.
-4. Sew the shoulder seams. Fold the band or collar in half lengthwise and sew it to the neck edge,
-   matching the quarter notches to the centre back and shoulders, stretching it to fit; turn in its
-   ends at the placket edges.
-5. Set in the sleeves flat, then sew each side seam and sleeve seam in one.
-6. Hem, or sew on the cuffs and hem band. Make the buttonholes and sew on the buttons.
+The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
+1. Interface the plackets' (4) buttonhole halves. Fold each placket in half lengthwise and press.
+2. P: cut the front (1) down the marked placket box and across its foot, snipping into the corners. Sew a placket (4) to each side of the opening, turn them inside so they meet at centre front with the buttonhole one on top, and stitch across the foot through both plackets and the front's triangle.
+3. A: join the front and back (2) at the shoulders.
+4. N: fold the neckband (5) or collar (6) in half lengthwise and sew it to the neck edge, matching its quarter notches to centre back and the shoulders and stretching it to fit; turn in its ends at the placket edges.
+5. C and B: set the sleeves (3) in flat, then sew each side and sleeve seam in one.
+6. R: when selected, sew on the rib cuffs (7) and hem band (8).
+7. H and BH: hem the body and sleeves where they have no rib, then make the buttonholes and sew on the buttons.

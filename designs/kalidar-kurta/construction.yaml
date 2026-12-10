@@ -1,0 +1,10 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: kalidar-kurta
+steps:
+  - { order: 1, action: neck slit and plackets, pieces: [6], placements: [P], stitches: [SS] }
+  - { order: 2, action: shoulders and neck, pieces: [1, 2], seams: [A, N], stitches: [SS, BD] }
+  - { order: 3, action: sleeve tops to panels, pieces: [3], seams: [SL], stitches: [SS] }
+  - { order: 4, action: kalis to centre panels, pieces: [4], seams: [K], stitches: [SS] }
+  - { order: 5, action: gusset, underarm and side seams, pieces: [5], seams: [G, U], stitches: [SS] }
+  - { order: 6, action: hems and buttons, seams: [H], stitches: [HS] }
