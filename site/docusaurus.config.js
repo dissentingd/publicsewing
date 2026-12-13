@@ -21,7 +21,7 @@ export default {
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
   headTags: [
-    // A request not to use the site for AI training (see static/robots.txt and ai.txt)
+    // No commercial AI training (a licence term) (see static/robots.txt and ai.txt)
     { tagName: 'meta', attributes: { name: 'robots', content: 'noai, noimageai' } },
     // Home-screen icon on iPhones and iPads; browsers without SVG icons use static/favicon.ico
     { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png' } },
@@ -108,8 +108,8 @@ export default {
     footer: {
       style: 'light',
       copyright:
-        'PublicSewing © David Borowski II. <a href="/sources#licence">Code PolyForm Noncommercial 1.0.0, content CC BY-NC 4.0</a>. ' +
-        '<a href="/sources#freesewing">Built on FreeSewing</a> (MIT), not part of it. Not for AI training. <a href="/sources#privacy">No cookies, no analytics</a>.',
+        'PublicSewing © David Borowski II. <a href="/sources#licence">Code MIT, content CC BY 4.0, no commercial AI training</a>. ' +
+        '<a href="/sources#freesewing">Built on FreeSewing</a> (MIT), not part of it. <a href="/sources#privacy">No cookies, no analytics</a>.',
     },
     prism: { theme: themes.github, darkTheme: themes.dracula },
   },

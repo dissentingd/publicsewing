@@ -1,6 +1,7 @@
-# publicsewing.org: not for AI training.
-# We ask that the text, patterns and images on this site not be used to train
-# machine-learning models. This is a request, not a licence term.
+# publicsewing.org: no commercial AI training.
+# The text, patterns and images on this site may not be used to train or fine-tune
+# commercial machine-learning models. This is a licence term: see
+# https://publicsewing.org/sources#licence
 User-Agent: *
 Disallow: /
 Disallow: *

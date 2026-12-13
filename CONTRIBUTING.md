@@ -577,11 +577,15 @@ the design you built. Delete any claim you can't back.
 - [ ] The preview PNG is committed, the prompt added and the docs updated.
 - [ ] The status says `draft`.
 
-Contributions are under the repository's licences: PolyForm Noncommercial for code, CC BY-NC
-for content (README.md, "License").
+Contributions are under the repository's licences: MIT for code, CC BY 4.0 terms for content,
+both with the Additional Term against commercial AI training (README.md, "License").
 
 ## Working with a coding agent
 
+- **Use an account that doesn't train on your work.** Coding agents are welcome and need no
+  permission, but the Additional Term means it's on you to make sure the service doesn't train on
+  this repository: a paid plan with model training turned off, an API or business plan whose terms
+  exclude training, or a model you run yourself.
 - **Give it the context:** this file, SPEC.md, the source's folder id and pages, and the nearest
   existing design.
 - **Make it look.** An agent that can read images should open both the diagram pages and its own
