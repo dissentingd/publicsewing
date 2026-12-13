@@ -1,5 +1,5 @@
-# publicsewing.org. Search engines are welcome. We ask that this site not be used to train
-# machine-learning models (a request, not a licence term), so AI-training crawlers are asked
+# publicsewing.org. Search engines are welcome. The licence forbids training commercial
+# machine-learning models on this site, so AI-training crawlers are asked
 # to stay out. See also /ai.txt.
 
 User-agent: GPTBot

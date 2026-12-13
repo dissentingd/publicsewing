@@ -2,7 +2,7 @@
 
 Made-to-measure sewing patterns for practical, timeless garments, available free of charge.
 PublicSewing brings documented designs together so more people can make and adapt useful clothes.
-Draft to your own measurements or use a size set, including children's sizes. Not for AI training.
+Draft to your own measurements or use a size set, including children's sizes. Not for commercial AI training.
 
 PublicSewing adds garments that [FreeSewing](https://freesewing.eu) doesn't have, and lists some of
 FreeSewing's own designs beside them, credited as theirs (`designs/freesewing.yaml`). Our designs
@@ -255,22 +255,25 @@ repository, recomputed by our code. Its text, figures and scans are not.
 
 ## License
 
-PublicSewing's own work is free for any noncommercial use: personal sewing, teaching, research,
-charities and other noncommercial organisations.
+PublicSewing's own work is free to use, share and adapt, commercially or not, with credit, under
+one extra condition: no commercial AI training (below).
 
 Copyright © 2026 David Borowski II.
 
 - **Source code** (JavaScript and Python files, Dockerfiles, build and test configuration,
-  wherever they are): [PolyForm Noncommercial 1.0.0](LICENSE).
+  wherever they are): [MIT](LICENSE), with the Additional Term below.
 - **Everything else of ours** (design specs, which are the patterns, briefs, documentation,
   rendered patterns and drape renders):
-  [Creative Commons Attribution-NonCommercial 4.0](LICENSE-CONTENT).
+  [Creative Commons Attribution 4.0](LICENSE-CONTENT) terms, with the Additional Term below.
 - **Not covered:** the scanned books in `corpus/` and the USDA measurements stay in the public
   domain; FreeSewing's packages, installed from npm, keep their own MIT licence; and the
   methods and measurements read from the books aren't anyone's to license.
 
-Selling the patterns themselves needs permission. Sewing garments from them is a different
-matter: copyright in a pattern doesn't extend to the clothes made from it.
+You may sell the patterns, as long as you credit PublicSewing and pass the Additional Term on.
+Garments sewn from them are yours to sell either way: copyright in a pattern doesn't extend to
+the clothes made from it.
 
-**Not for AI training.** We ask that this repository not be used to train machine-learning
-models. This is a request, not a licence term.
+**No commercial AI training.** This work may not be used to train or fine-tune commercial
+machine-learning models, including large language models. This is a licence term (the
+Additional Term in both licence files). Using AI tools to work with it is fine, as long as the
+service you use doesn't train on it: a paid plan with training turned off, or similar.
