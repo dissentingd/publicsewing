@@ -4,6 +4,7 @@
 import { hidePresets } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { lapelLines } from './lapel.mjs'
+import { allowanceOffFold } from './fold.mjs'
 
 export const BRAND = 'PublicSewing'
 
@@ -755,17 +756,20 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
         .line(points.liningCbTop)
         .close()
         .addClass('lining')
-      if (sa) paths.sa = paths.seam.offset(sa).addClass('lining sa')
-      paths.saBase.hide()
       const vent = store.get('coat.vent', null)
       if (vent) {
+        // Cut in two for the vent: an allowance all round, the CB seam included
+        if (sa) paths.sa = paths.seam.offset(sa).addClass('lining sa')
+        paths.saBase.hide()
         const gx = points.armhole.x * 0.3
         macro('grainline', { from: new Point(gx, points.cbHem.y - 40), to: new Point(gx, points.nfCb.y + 40) })
         store.cutlist.setCut({ cut: 2, from: 'lining' })
         points.ventTopMark = new Point(-p, vent.top)
       } else {
+        // Cut on the fold at the pleat's outer edge: no allowance along it
         macro('cutonfold', { from: points.liningCbTop, to: points.liningCbHem, grainline: true })
         store.cutlist.setCut({ cut: 1, from: 'lining', onFold: true })
+        allowanceOffFold(sh, paths.seam, 'lining sa')
       }
       paths.pleat = new Path().move(new Point(0, points.nfCb.y)).line(new Point(0, points.cbHem.y)).addClass('help dashed')
       store.set('coat.backLining', { shoulder: points.nfShoulder.dist(points.s3ArmholeSplit), pleat: p })

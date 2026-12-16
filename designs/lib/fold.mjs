@@ -5,13 +5,13 @@
  * but its centre line: the run of straight edges along the fold mark's line (x = the mark's). The
  * fold mark then covers that whole line (Bella's and Noble's run neck to waist only, and a
  * lengthened or reshaped piece's centre runs further). Leaves `paths.saBase` the allowance's base:
- * the outline opened at the centre on a fold piece, else the outline.
+ * the outline opened at the centre on a fold piece, else the outline. `cls`: the allowance's class.
  */
-export function allowanceOffFold(sh, outline) {
+export function allowanceOffFold(sh, outline, cls = 'fabric sa') {
   const { paths, sa, store, macro, Path } = sh
   const plain = () => {
     paths.saBase = outline.clone().hide()
-    if (sa) paths.sa = paths.saBase.offset(sa).attr('class', 'fabric sa')
+    if (sa) paths.sa = paths.saBase.offset(sa).attr('class', cls)
     else delete paths.sa
   }
   const fold = store.get(['cutlist', store.get('activePart'), 'cutOnFold'], null)
@@ -43,7 +43,7 @@ export function allowanceOffFold(sh, outline) {
   paths.saBase = open.hide()
   if (sa) {
     const off = open.offset(sa)
-    paths.sa = off.clone().line(v[a]).move(v[b]).line(off.start()).attr('class', 'fabric sa')
+    paths.sa = off.clone().line(v[a]).move(v[b]).line(off.start()).attr('class', cls)
   } else delete paths.sa
   // The new mark keeps the old one's order (it sets the side its bracket is drawn on) and reversal
   const [top, bottom] = v[a].y < v[b].y ? [v[a], v[b]] : [v[b], v[a]]

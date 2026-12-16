@@ -15,10 +15,6 @@ const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.y
 const sizes = ['cisFemaleAdult34', 'cisMaleAdult42', 'stoutMale48', 'usdaGirlC5']
 const SA = 10
 
-// Held (Dave, 2026-12-16): the lib/coat.mjs back linings build their centre-back ease pleat into
-// the outline and still offset the allowance round the fold. To fix separately.
-const HELD = new Set(['boys-suit-jacket', 'dinner-jacket', 'eton-jacket', 'frock-coat', 'pantry-jacket', 'sack-coat', 'smoking-jacket', 'surtout', 'tailcoat'].map((d) => `${d} backLining`))
-
 for (const name of designs) {
   test(`no seam allowance along a fold: ${name}`, async () => {
     const Design = await loadDesign(name)
@@ -26,7 +22,6 @@ for (const name of designs) {
       const ps = pieces(new Design({ measurements: measurementSet(size), sa: SA }).draft())
       for (const p of ps) {
         if (!p.onFold || !p.fold || !p.cut) continue
-        if (HELD.has(`${name} ${p.name}`)) continue
         const [a, b] = p.fold
         if (Math.abs(a[0] - b[0]) > 0.01) continue // a fold that isn't vertical: not checked
         const x = a[0]
