@@ -1,5 +1,6 @@
 // Every design's DXF export reads back as the pattern it came from: same pieces, net and cut
-// outlines the length of FreeSewing's seam and allowance paths, every notch, a grain line.
+// outlines the length of FreeSewing's seam and allowance paths, every notch (on the cut line,
+// with a depth short of the seam), a grain line.
 // The layered SVG has a layer per piece; the projector PDF's cross-reference table points at
 // its objects.
 import { test } from 'node:test'
@@ -9,10 +10,22 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadDesign, measurementSet } from '../tools/render.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
-import { toDxf } from '../lib/export/dxf.mjs'
+import { toDxf, notchOnCut } from '../lib/export/dxf.mjs'
 import { toLayeredSvg } from '../lib/export/svg.mjs'
 import { toProjectorPdf } from '../lib/export/pdf.mjs'
 import { parseDxf, summarise } from '../tools/dxf-aama.mjs'
+
+/** Distance (mm) from p to a closed polyline */
+const distTo = (pts, p) => {
+  let d = Infinity
+  for (let i = 0; i < pts.length; i++) {
+    const [a, b] = [pts[i], pts[(i + 1) % pts.length]]
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)))
+    d = Math.min(d, Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]))
+  }
+  return d
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml')))
@@ -27,7 +40,8 @@ for (const name of designs) {
       assert.ok(ps.length > 0, `${size}: pieces`)
       const text = toDxf(ps, { style: name, size })
       assert.ok(!/NaN|undefined/.test(text), `${size}: no NaN in the DXF`)
-      const back = summarise(parseDxf(text))
+      const { blocks } = parseDxf(text)
+      const back = summarise({ blocks })
       assert.equal(back.length, ps.length, `${size}: piece count`)
       back.forEach((b, i) => {
         const part = pattern.parts[0][ps[i].id]
@@ -48,7 +62,22 @@ for (const name of designs) {
           assert.ok(b.outerPerimeter >= saLength + gap - 1, `${tag}: cut ${b.outerPerimeter.toFixed(1)} vs sa ${saLength.toFixed(1)} + fold ${gap.toFixed(1)}`)
         }
         assert.ok(b.outerPerimeter > 0, `${tag}: cut line`)
-        assert.equal(b.notches, ps[i].notches.length, `${tag}: notches`)
+        // A notch inside the piece (a dart or bust point) is written as a drill hole
+        const inside = ps[i].notches.filter((n) => notchOnCut(n, ps[i].cut, ps[i].seam).inside).length
+        assert.equal(b.notches, ps[i].notches.length - inside, `${tag}: notches`)
+        assert.equal(b.drills, ps[i].drills.length + inside, `${tag}: drill holes`)
+        // AAMA notches sit on the boundary (layer 1, the cut line), with a depth that cuts into the
+        // allowance and stops short of the seam (layer 14)
+        const ents = blocks[i].ents
+        const outline = (layer) => ents.filter((e) => e.type === 'POLYLINE' && e.layer === layer).sort((a, c) => c.pts.length - a.pts.length)[0]?.pts
+        const [cutLine, sewLine] = [outline(1), outline(14)]
+        for (const n of ents.filter((e) => e.type === 'POINT' && e.layer === 4)) {
+          const on = distTo(cutLine, [n.x, n.y])
+          assert.ok(on < 0.01, `${tag}: notch ${on.toFixed(3)} mm off the cut line`)
+          assert.ok(n.z > 0 && n.z <= 6, `${tag}: notch depth ${n.z}`)
+          const toSeam = sewLine ? distTo(sewLine, [n.x, n.y]) : 0
+          if (toSeam > 0.01) assert.ok(n.z < toSeam, `${tag}: notch depth ${n.z} reaches the seam (${toSeam.toFixed(2)} mm in)`)
+        }
         assert.notEqual(b.grainDeg, null, `${tag}: grain line`)
       })
 

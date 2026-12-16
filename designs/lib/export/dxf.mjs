@@ -11,6 +11,43 @@
 
 const f = (n) => (Math.abs(n) < 5e-7 ? 0 : n).toFixed(6)
 
+/** A notch's usual depth, mm (1/4 in), kept to 60 % of the allowance where that is less */
+export const NOTCH_DEPTH = 6
+/** A FreeSewing notch further than this (mm) from the seam marks a point inside the piece */
+export const ON_SEAM = 0.5
+
+/** Distance (mm) from p to a closed polyline, and the nearest point on it */
+function nearest(pts, p) {
+  let best = { d: Infinity, at: p }
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i]
+    const b = pts[(i + 1) % pts.length]
+    const dx = b[0] - a[0]
+    const dy = b[1] - a[1]
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)))
+    const at = [a[0] + t * dx, a[1] + t * dy]
+    const d = Math.hypot(at[0] - p[0], at[1] - p[1])
+    if (d < best.d) best = { d, at }
+  }
+  return best
+}
+
+/**
+ * Where a FreeSewing notch `n` ({ x, y, angle }, y down) goes in the DXF. A notch on the seam
+ * moves to the nearest point of the cut line (AAMA's notches are on the boundary), its angle
+ * pointing from there into the piece, with a depth that stops short of the seam. A notch inside
+ * the piece (a dart or bust point) is a drill hole in AAMA: `{ inside: true }`.
+ */
+export function notchOnCut(n, cut, seam) {
+  const p = [n.x, n.y]
+  if (seam && nearest(seam, p).d > ON_SEAM) return { inside: true, at: p }
+  if (!cut) return { at: p, angle: n.angle, depth: NOTCH_DEPTH / 2 }
+  const { d, at } = nearest(cut, p)
+  if (d < 1e-6) return { at, angle: n.angle, depth: NOTCH_DEPTH / 2 }
+  const angle = ((((Math.atan2(n.y - at[1], n.x - at[0]) * 180) / Math.PI) % 360) + 360) % 360
+  return { at, angle, depth: Math.min(NOTCH_DEPTH, 0.6 * nearest(seam ?? [p], at).d) }
+}
+
 /**
  * @param pieces from pieces()
  * @param opts { style: design name, size: measurement-set label, notes: extra header texts
@@ -22,7 +59,11 @@ export function toDxf(pieces, { style = 'pattern', size = '', notes = [], gap = 
     for (let i = 0; i < pairs.length; i += 2) o.push(String(pairs[i]), String(pairs[i + 1]))
   }
   const text = (layer, x, y, s) => put(0, 'TEXT', 8, layer, 10, f(x), 20, f(y), 40, 2.5, 1, s.replace(/[\r\n]+/g, ' '))
-  const point = (layer, x, y, angle) => (angle == null ? put(0, 'POINT', 8, layer, 10, f(x), 20, f(y)) : put(0, 'POINT', 8, layer, 10, f(x), 20, f(y), 50, f(angle)))
+  const point = (layer, x, y, angle, depth) => {
+    put(0, 'POINT', 8, layer, 10, f(x), 20, f(y))
+    if (depth != null) put(30, f(depth))
+    if (angle != null) put(50, f(angle))
+  }
   const poly = (layer, pts, closed) => {
     put(0, 'POLYLINE', 8, layer, 66, 1, 70, closed ? 1 : 0)
     for (const [x, y] of pts) put(0, 'VERTEX', 8, layer, 10, f(x), 20, f(y))
@@ -57,8 +98,16 @@ export function toDxf(pieces, { style = 'pattern', size = '', notes = [], gap = 
     poly(1, outline.map(tx), true)
     const corners = new Set(p.corners)
     outline.forEach((q, i) => point(corners.has(i) ? 2 : 3, ...tx(q)))
-    // AAMA measures a notch's angle anticlockwise in y-up space: mirror FreeSewing's
-    for (const n of p.notches) point(4, ...tx([n.x, n.y]), (360 - n.angle) % 360)
+    // AAMA puts a notch on the boundary (the cut line), cut into the piece: FreeSewing's sits on
+    // the seam, so it moves to the nearest point of the cut line and points back at the seam.
+    // Its depth (group 30, mm) stays short of the seam. AAMA measures the angle anticlockwise
+    // in y-up space: mirror FreeSewing's.
+    // A notch inside the piece goes on layer 13 with the drill holes.
+    for (const n of p.notches) {
+      const { inside, at, angle, depth } = notchOnCut(n, p.cut, p.seam)
+      if (inside) point(13, ...tx(at))
+      else point(4, ...tx(at), (360 - angle) % 360, depth)
+    }
     if (p.fold) put(0, 'LINE', 8, 6, 10, f(tx(p.fold[0])[0]), 20, f(tx(p.fold[0])[1]), 11, f(tx(p.fold[1])[0]), 21, f(tx(p.fold[1])[1]))
     if (p.grain) put(0, 'LINE', 8, 7, 10, f(tx(p.grain[0])[0]), 20, f(tx(p.grain[0])[1]), 11, f(tx(p.grain[1])[0]), 21, f(tx(p.grain[1])[1]))
     for (const l of p.internal) poly(8, l.map(tx), false)
