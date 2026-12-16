@@ -5,11 +5,27 @@
 // One BLOCK per piece, laid side by side by INSERTs. AAMA layers, as the standard has them:
 //   1 boundary = the cut line (with seam allowance) and the piece's text, 2 turn points,
 //   3 curve points, 4 notches, 6 mirror (fold) line, 7 grain line, 8 internal lines,
-//   13 drill holes, 14 sew line (the seam). Without seam allowance the seam is the boundary.
+//   13 drill holes, 14 sew line (the seam), its turn points also on 2. Without seam allowance
+//   the seam is the boundary.
 // CLO writes these the other way round (net on 1, cut on 14); tools/dxf-aama.mjs reads both.
 // DXF's y axis points up, FreeSewing's down, so y is flipped.
 
 const f = (n) => (Math.abs(n) < 5e-7 ? 0 : n).toFixed(6)
+
+/** A turn of more than this (degrees) at a line or curve end makes it a corner */
+export const CORNER_DEGREES = 10
+
+/** The indexes in `corners` where the closed polyline `pts` turns more than CORNER_DEGREES */
+export function sharp(pts, corners) {
+  const n = pts.length
+  return corners.filter((i) => {
+    const [a, b, c] = [pts[(i + n - 1) % n], pts[i], pts[(i + 1) % n]]
+    const u = Math.atan2(b[1] - a[1], b[0] - a[0])
+    const v = Math.atan2(c[1] - b[1], c[0] - b[0])
+    const turn = Math.abs(((((v - u) * 180) / Math.PI + 540) % 360) - 180)
+    return turn > CORNER_DEGREES
+  })
+}
 
 /** A notch's usual depth, mm (1/4 in), kept to 60 % of the allowance where that is less */
 export const NOTCH_DEPTH = 6
@@ -112,7 +128,14 @@ export function toDxf(pieces, { style = 'pattern', size = '', notes = [], gap = 
     if (p.grain) put(0, 'LINE', 8, 7, 10, f(tx(p.grain[0])[0]), 20, f(tx(p.grain[0])[1]), 11, f(tx(p.grain[1])[0]), 21, f(tx(p.grain[1])[1]))
     for (const l of p.internal) poly(8, l.map(tx), false)
     for (const d of p.drills) point(13, ...tx([d.x, d.y]))
-    if (p.cut) poly(14, p.seam.map(tx), true)
+    if (p.cut) {
+      poly(14, p.seam.map(tx), true)
+      // The sew line's own turn points, at its corners: CAD splits it into boundaries there
+      // (FashionCraft falls back to arbitrary quarters when fewer than three turn points lie on
+      // it, which a cut-on-fold piece's cut line, touching the seam only at the fold's ends,
+      // gave it). Smooth joins between curves are left out: notches often sit on them.
+      for (const i of sharp(p.seam, p.seamCorners ?? [])) point(2, ...tx(p.seam[i]))
+    }
     put(0, 'ENDBLK', 8, 0)
   }
   put(0, 'ENDSEC')
