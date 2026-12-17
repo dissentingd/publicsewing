@@ -13,6 +13,7 @@ about:
 block: brian
 
 options:
+  collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   chestEase: { pct: 16, min: 10, max: 30, of: chest, menu: fit }
   bicepsEase: { pct: 25, min: 15, max: 45, of: biceps, menu: fit }
   cuffEase: { pct: 100, min: 60, max: 150, of: wrist, menu: fit }
@@ -32,7 +33,7 @@ pieces:
   back:
     from: brian.back
     hide: tree
-    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, hemFlare]
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, hemFlare]
     measurements: [seat, waist, waistToSeat]
     ops:
       - coatBack: { hemSa: 1 }

@@ -16,6 +16,7 @@ about:
 block: brian
 
 options:
+  collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   capePieces: { dflt: two, list: [two, one], menu: style }
   # "5 from 2 is the length of the cape": about 29 in as drawn on p. 59, of about 58 in from the nape to the floor
   capeLength: { pct: 50, min: 20, max: 95, menu: style }
