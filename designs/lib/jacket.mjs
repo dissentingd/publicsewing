@@ -15,6 +15,7 @@
 // the collar's neckline as `coat.jacketNeck` { back, front }; the sleeve's armhole for
 // FreeSewing's two-part sleeve under `library.*`.
 import { title } from './coat.mjs'
+import { allowanceOffFold } from './fold.mjs'
 import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
 
@@ -1129,14 +1130,14 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
   return {
     name,
     after,
-    draft: ({ paths, Path, Point, points, store, sa, macro, snippets, Snippet, options, part }) => {
+    draft: (sh) => {
+      const { paths, Path, Point, points, store, sa, macro, snippets, Snippet, options, part } = sh
       const p = store.get('jacket.panels')[panel]
       if (!p || !enabled(options)) return part.hide()
       const outline = mapPath(p.outline, Path)
       // The panel's corners and seam ends, by name (for notches and the drape export)
       for (const [k, q] of Object.entries(p.marks ?? {})) points[k] = q.clone()
       paths.seam = outline.clone().close().addClass('fabric')
-      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       const bb = paths.seam.bbox()
       // Cut from `material`; when `lining(options)`, again from lining
       const cuts = (c) => [{ ...c, from: material }, ...(lining && lining(options) ? [{ ...c, from: 'lining' }] : [])]
@@ -1145,7 +1146,11 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
         const top = new Point(fx, bb.topLeft.y + 10)
         macro('cutonfold', { from: new Point(fx, bb.bottomRight.y - 10), to: top, grainline: true })
         store.cutlist.setCut(cuts({ cut: 1, onFold: true }))
+        // No allowance along the fold; the mark then runs the fold's length
+        allowanceOffFold(sh, paths.seam)
+        if (paths.sa) paths.sa.addClass('fabric sa')
       } else {
+        if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
         const x = (bb.topLeft.x + bb.bottomRight.x) / 2
         macro('grainline', { from: new Point(x, bb.bottomRight.y - 40), to: new Point(x, bb.topLeft.y + 60) })
         store.cutlist.setCut(cuts({ cut }))

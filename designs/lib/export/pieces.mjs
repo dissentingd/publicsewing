@@ -2,11 +2,12 @@
 // polylines in mm, FreeSewing's y-down coordinates. Runs in Node and the browser.
 //
 //   pieces(pattern) -> [{ name, quantity, material, onFold, seam, cut, internal, notches,
-//                         drills, grain, fold, corners }]
+//                         drills, grain, fold, corners, seamCorners }]
 //   seam, cut: closed polylines [[x, y], ...] (cut is null without seam allowance)
 //   internal: open or closed polylines; notches: [{ x, y, angle }]; drills: [{ x, y, kind }]
 //   grain, fold: two-point lines or null; corners: indexes into cut (or seam) of the
-//   outline's turn points (the ends of its lines and curves), the rest are curve points.
+//   outline's turn points (the ends of its lines and curves), the rest are curve points;
+//   seamCorners: the same for the seam.
 
 const TOL = 0.25 // mm: the most a flattened curve strays from the true curve
 
@@ -220,6 +221,7 @@ export function pieces(pattern) {
       seam: seam.pts,
       cut: cut?.pts ?? null,
       corners: (cut ?? seam).corners,
+      seamCorners: seam.corners,
       internal,
       notches,
       drills,
