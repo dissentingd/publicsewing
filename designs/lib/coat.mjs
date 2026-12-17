@@ -4,6 +4,7 @@
 import { hidePresets } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { lapelLines } from './lapel.mjs'
+import { allowanceOffFold } from './fold.mjs'
 
 export const BRAND = 'PublicSewing'
 
@@ -755,17 +756,20 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
         .line(points.liningCbTop)
         .close()
         .addClass('lining')
-      if (sa) paths.sa = paths.seam.offset(sa).addClass('lining sa')
-      paths.saBase.hide()
       const vent = store.get('coat.vent', null)
       if (vent) {
+        // Cut in two for the vent: an allowance all round, the CB seam included
+        if (sa) paths.sa = paths.seam.offset(sa).addClass('lining sa')
+        paths.saBase.hide()
         const gx = points.armhole.x * 0.3
         macro('grainline', { from: new Point(gx, points.cbHem.y - 40), to: new Point(gx, points.nfCb.y + 40) })
         store.cutlist.setCut({ cut: 2, from: 'lining' })
         points.ventTopMark = new Point(-p, vent.top)
       } else {
+        // Cut on the fold at the pleat's outer edge: no allowance along it
         macro('cutonfold', { from: points.liningCbTop, to: points.liningCbHem, grainline: true })
         store.cutlist.setCut({ cut: 1, from: 'lining', onFold: true })
+        allowanceOffFold(sh, paths.seam, 'lining sa')
       }
       paths.pleat = new Path().move(new Point(0, points.nfCb.y)).line(new Point(0, points.cbHem.y)).addClass('help dashed')
       store.set('coat.backLining', { shoulder: points.nfShoulder.dist(points.s3ArmholeSplit), pleat: p })
@@ -853,6 +857,17 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         return part.hide()
       }
       const cut = slit(sh)
+      // A shortened sleeve's hem sits on the taper from the biceps to the full-length wrist, not at
+      // the wrist's width (a short sleeve would not go over the arm). A cuffed one keeps the
+      // wrist's: its cuff sets the size.
+      const fullY = points.sleeveTop.y + sh.measurements.shoulderToWrist
+      if (cut <= 0 && points.wristRight.y < fullY && fullY > points.bicepsRight.y) {
+        const t = (points.wristRight.y - points.bicepsRight.y) / (fullY - points.bicepsRight.y)
+        const half = points.bicepsRight.x + (points.wristRight.x - points.bicepsRight.x) * Math.max(0, t)
+        points.wristRight = points.wristRight.clone()
+        points.wristRight.x = half
+        points.wristLeft = points.wristRight.rotate(180, points.centerWrist)
+      }
       paths.hemBase = new Path().move(points.wristLeft).line(points.wristRight).hide()
       paths.saBase = new Path()
         .move(points.wristRight)

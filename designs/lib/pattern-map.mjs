@@ -42,6 +42,38 @@ export function prepareMap(spec) {
   return { numbers, stitches: map.stitches ?? {}, codes }
 }
 
+/** A path as points every few mm, in order round it */
+function samples(path) {
+  const out = []
+  for (const piece of path.divide()) for (let k = 0; k < 16; k++) out.push(piece.shiftFractionAlong(k / 16))
+  return out
+}
+
+/** Halfway along a closed seam's run from `p` to `q`, going the way round that passes `via` */
+function midRun(path, p, q, via) {
+  const pts = samples(path)
+  const n = pts.length
+  const nearest = (m) => pts.reduce((b, s, i) => (Math.hypot(s.x - m.x, s.y - m.y) < Math.hypot(pts[b].x - m.x, pts[b].y - m.y) ? i : b), 0)
+  const [ip, iq, iv] = [p, q, via].map(nearest)
+  const fwd = (i) => (i - ip + n) % n
+  const step = fwd(iv) <= fwd(iq) ? 1 : -1
+  const run = [pts[ip]]
+  for (let i = ip; i !== iq; ) {
+    i = (i + step + n) % n
+    run.push(pts[i])
+  }
+  const lens = run.slice(1).map((s, k) => Math.hypot(s.x - run[k].x, s.y - run[k].y))
+  let half = lens.reduce((a, b) => a + b, 0) / 2
+  for (let k = 0; k < lens.length; k++) {
+    if (half <= lens[k]) {
+      const t = lens[k] ? half / lens[k] : 0
+      return { x: run[k].x + (run[k + 1].x - run[k].x) * t, y: run[k].y + (run[k + 1].y - run[k].y) * t }
+    }
+    half -= lens[k]
+  }
+  return run.at(-1)
+}
+
 /** The design's prepared map, or null */
 export const mapFor = (Design) => Design.designConfig.data?.patternMap ?? null
 
@@ -98,8 +130,11 @@ export function resolve(pattern, map) {
           if (a.optional) continue
           throw new Error(`pattern map: missing ${a.part} points ${a.between}`)
         }
-        // Midway between them on the piece's seam line: the chord's middle, moved onto a curve
-        point = onSeam(part.paths.seam, { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 })
+        // Midway between them on the piece's seam line: the chord's middle, moved onto a curve; with
+        // `via`, halfway along the outline's run between them that passes that point
+        const v = a.via && part.points[a.via]
+        if (a.via && !v) throw new Error(`pattern map: missing ${a.part} point ${a.via}`)
+        point = v ? midRun(part.paths.seam, p, q, v) : onSeam(part.paths.seam, { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 })
       } else if (a.snippet) point = part.snippets[a.snippet]?.anchor
       else point = part.points[a.point]
       // An optional anchor's point or snippet may be left out by the options, like a part

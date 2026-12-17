@@ -364,7 +364,7 @@ license before reusing pattern files.
 
 **Decisions (2026-11-09):**
 - **Atacac Sharewear is a reference only.** Its patterns are CC BY-SA, and share-alike
-  would carry over to an adapted design, against the repo's noncommercial licences. Jeans
+  would carry over to an adapted design and clash with the repo's own licences. Jeans
   are our own design instead, on our trousers, from public-domain work-trouser drafts.
 - **CBSE and Bharat Skills are queued as inspired designs,** methods and proportions only,
   under the copyright rule above: never their text, figures or page images.

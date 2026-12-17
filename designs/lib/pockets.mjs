@@ -2,6 +2,7 @@
 // A pocket spec p: { x, y, w, h, shape: 'square'|'pointed'|'rounded'|'chamfered', topHem, pleat, flap }
 // in mm on the front (x from CF, y from the neck line); `flap` is { h, gap } or absent.
 import { title } from './coat.mjs'
+import { allowanceOffFold } from './fold.mjs'
 
 /**
  * Pocket (or flap) outline, top-left corner at (x, y). `spread` opens a box pleat at the
@@ -121,7 +122,8 @@ export function beltPart({ name, after, piece, nr, enabled = () => true }) {
   return {
     name,
     after,
-    draft: ({ paths, Path, Point, store, sa, macro, options, part }) => {
+    draft: (sh) => {
+      const { paths, Path, Point, store, sa, macro, options, part } = sh
       if (!enabled(options)) return part.hide()
       const b = store.get('coat.belt')
       const L =
@@ -135,11 +137,16 @@ export function beltPart({ name, after, piece, nr, enabled = () => true }) {
         .line(new Point(L, b.w))
         .close()
         .addClass('fabric')
-      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       if (piece === 'back') {
         macro('cutonfold', { from: new Point(0, 0), to: new Point(0, b.w), grainline: false })
         store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: true })
-      } else store.cutlist.setCut({ cut: 4, from: 'fabric' })
+        // No allowance along the fold at CB
+        allowanceOffFold(sh, paths.seam)
+        if (paths.sa) paths.sa.addClass('fabric sa')
+      } else {
+        if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+        store.cutlist.setCut({ cut: 4, from: 'fabric' })
+      }
       macro('grainline', { from: new Point(L * 0.1, b.w / 2), to: new Point(L * 0.9, b.w / 2) })
       title(macro, { at: new Point(L * 0.35, b.w * 0.3), nr, title: `${piece}Belt`, scale: 0.25 })
       return part

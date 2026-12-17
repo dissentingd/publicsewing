@@ -16,6 +16,7 @@ about:
   source: ЕМКО СЭВ т.3 (1988), §3 winter coat, Table 3.3, Figs. 14–15 (emko)
 
 options:
+  collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   # Fit: about 29% over the chest, worn over a jacket
   chestEase: { pct: 27 }
   bicepsEase: { pct: 34 }
@@ -43,7 +44,7 @@ pieces:
   backBase:
     from: brian.back
     hide: { self: true, from: true, inherited: true }
-    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, yokeDepth, hemFlare]
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, yokeDepth, hemFlare]
     ops:
       - coatBack: {}
       - backYokeCut: { depth: yokeDepth }

@@ -1,7 +1,7 @@
 {
   "name": "publicsewing-site",
   "private": true,
-  "description": "publicsewing.org: the PublicSewing pattern tool and docs. Not for AI training.",
+  "description": "publicsewing.org: the PublicSewing pattern tool and docs. Not for commercial AI training.",
   "license": "SEE LICENSE IN ../LICENSE",
   "scripts": {
     "generate": "node scripts/generate.mjs",

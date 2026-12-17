@@ -1,5 +1,6 @@
 // Dresses on FreeSewing's Bella bodice block (blocks/bella.mjs): reshape its neckline, record its
 // waist seam, and the skirt joined to it at the waist (BUILD_QUEUE K4, 2026-11-11).
+import { allowanceOffFold } from './fold.mjs'
 import { polygonPart } from './flat.mjs'
 
 /**
@@ -126,9 +127,7 @@ export function draftDressWaist(sh, { which, shift = 0 }) {
   if (hasDart) lower.line(cutLeft).line(tip).line(cutRight)
   const outline = lower.line(cutSide).join(upper).close().attr('class', 'fabric')
   paths.seam = outline
-  paths.saBase = outline.clone().hide()
-  if (sa) paths.sa = paths.saBase.offset(sa).attr('class', 'fabric sa')
-  else delete paths.sa
+  allowanceOffFold(sh, outline)
   const seam = hasDart ? cutCenter.dist(cutLeft) + cutRight.dist(cutSide) : cutCenter.dist(cutSide)
   store.set(`bodice.waist.${which}`, { seam, dartX: hasDart ? (cutLeft.x + cutRight.x) / 2 - cutCenter.x : seam / 2, dart: hasDart ? cutLeft.dist(cutRight) : 0 })
   store.set(`bodice.join.${which}`, { shift })
@@ -182,9 +181,30 @@ export function draftPrincessDress(sh, { panel, length, princessFlare = 0, sideF
     outline = new Path().move(princessHip).line(outerHip).line(outer).join(upper).line(princessHip).close()
   }
   paths[pathName] = outline.attr('class', 'fabric')
-  paths.saBase = outline.clone().hide()
-  if (sa) paths.sa = paths.saBase.offset(sa).attr('class', 'fabric sa')
-  else delete paths.sa
+  // Named ends for the pattern map: the princess seam runs princessHip, princessWaist, princessTop;
+  // the shoulder edge (where this panel has one) shoulderInner to shoulderOuter
+  const armholeStyle = sh.options.dartPosition === 'armhole'
+  points.princessWaist = waist
+  points.princessTop = back
+    ? points.shoulderDart
+    : points[`${armholeStyle ? 'armhole' : 'shoulder'}Dart${inside ? 'Inside' : 'Outside'}`]
+  const corners = outline.ops.filter((o) => o.to).map((o) => o.to)
+  const at = (p) => corners.findIndex((c) => c.dist(p) < 0.01)
+  const nextTo = (p, pick) => {
+    const i = at(p)
+    if (i < 0) return undefined
+    const n = corners.length
+    return pick(corners[(i + n - 1) % n], corners[(i + 1) % n])
+  }
+  if (inside) {
+    points.shoulderInner = points.hps
+    points.shoulderOuter = nextTo(points.hps, (a, b) => (a.x > b.x ? a : b))
+  } else if (!armholeStyle) {
+    points.shoulderInner = points.princessTop
+    // The outline runs up the side and armhole to the shoulder, then the princess seam down
+    points.shoulderOuter = nextTo(points.princessTop, (before) => before)
+  }
+  allowanceOffFold(sh, outline)
   if (back && inside) {
     if (store.cutlist.getGrainOrigin() === 'cutonfold') store.cutlist.removeGrain()
     store.cutlist.removeCutOnFold()
@@ -222,9 +242,7 @@ export function draftStraplessPanel(sh, { panel, bustTopRise = 0, backTopDrop = 
   for (const [key, path] of Object.entries(paths)) {
     if (key !== name && key !== 'sa' && key !== 'saBase') path.hide()
   }
-  paths.saBase = cut.clone().hide()
-  if (sa) paths.sa = cut.offset(sa).attr('class', 'fabric sa')
-  else delete paths.sa
+  allowanceOffFold(sh, cut)
   points.straplessLeft = left
   points.straplessRight = right
   points.title = new Point((left.x + right.x) / 2, y + (points.princessHip.y - y) * 0.5)
@@ -274,9 +292,7 @@ export function draftHalterBodice(sh, { which, strapWidth = 30, backTopDrop = 0 
     p.halterBackSide = hits[hits.length - 1]
   }
   paths.seam = cut.attr('class', 'fabric')
-  paths.saBase = cut.clone().hide()
-  if (sa) paths.sa = cut.offset(sa).attr('class', 'fabric sa')
-  else delete paths.sa
+  allowanceOffFold(sh, cut)
   p.title = new Point((cut.bbox().topLeft.x + cut.bbox().bottomRight.x) / 2,
     (cut.bbox().topLeft.y + cut.bbox().bottomRight.y) / 2)
   store.set(`halter.${which}`, { upperY: cut.bbox().topLeft.y })
@@ -315,9 +331,7 @@ export function draftBodiceHip(sh, args) {
   // The dart is an internal closed diamond. The outside runs straight through the waist.
   const outline = new Path().move(hemCenter).line(hemSide).line(side).join(upper).line(hemCenter).close().attr('class', 'fabric')
   paths.seam = outline
-  paths.saBase = outline.clone().hide()
-  if (sa) paths.sa = paths.saBase.offset(sa).attr('class', 'fabric sa')
-  else delete paths.sa
+  allowanceOffFold(sh, outline)
   store.set(`bodice.hip.${which}`, { side: side.dist(hemSide), hem: hemCenter.dist(hemSide), dart: hasDart ? left.dist(lowerTip) - right.dist(lowerTip) : 0 })
 }
 
@@ -356,9 +370,7 @@ function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLe
   }
   const outline = new Path().move(hemCenter).line(hemSide).line(hipSide).line(side).join(upper).line(hemCenter).close().attr('class', 'fabric')
   paths.seam = outline
-  paths.saBase = outline.clone().hide()
-  if (sa) paths.sa = paths.saBase.offset(sa).attr('class', 'fabric sa')
-  else delete paths.sa
+  allowanceOffFold(sh, outline)
   // Notches on the side seam: the slit's top, the zip's end (a waist to hem path either way)
   const down = new Path().move(side).line(hipSide).line(hemSide)
   const sideLength = down.length()
@@ -460,6 +472,16 @@ export function dressSkirtPart({ name, after, nr, label, which, enabled, shape, 
         pts[n - 1][0] = -wrap
       }
       sh.store.set(`bodice.skirt.${which}`, { waist: waistEdge, side, top, dartLegs })
+      // Named corners for the pattern map, whatever the style adds (c0.. numbers shift with a dart)
+      const P = (p) => new sh.Point(...p)
+      sh.points.waistCentre = P(pts[0])
+      sh.points.waistSide = P(pts[dartLegs ? 4 : 1])
+      sh.points.hemSide = P(pts[n - 2])
+      sh.points.hemCentre = P(pts[n - 1])
+      if (dartLegs) {
+        sh.points.dartTip = P(pts[2])
+        sh.points.dartLegMid = P([(pts[1][0] + pts[2][0]) / 2, (pts[1][1] + pts[2][1]) / 2])
+      }
       return {
         points: pts,
         allowance,

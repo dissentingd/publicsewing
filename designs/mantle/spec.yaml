@@ -43,7 +43,7 @@ pieces:
     prefix: mackinaw # named like the inherited pieces
     from: brian.back
     hide: tree
-    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, belt, beltWidth, sleeveStyle, vent, ventLength, ventWidth, hemFlare, armholeDepth, backSleeveInOne] # hemFlare: the side seams let out to the hem; armholeDepth: Brian's, lowered
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, belt, beltWidth, sleeveStyle, vent, ventLength, ventWidth, hemFlare, armholeDepth, backSleeveInOne] # hemFlare: the side seams let out to the hem; armholeDepth: Brian's, lowered
     let:
       # Belt band: width from the chest, set a little above the waist (Simons: D down ~1 5/8")
       beltW: chest * beltWidth
