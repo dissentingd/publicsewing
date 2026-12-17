@@ -206,7 +206,7 @@ function Tool() {
 
   // Keep the address on what's showing, so it can be shared or come back to. The value stays out of it.
   useEffect(() => {
-    const query = designId ? `?for=${designId}` : ''
+    const query = designId ? `?for=${encodeURIComponent(designId)}` : ''
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${query}#${showing}`)
   }, [designId, showing])
   useEffect(() => {
@@ -270,7 +270,7 @@ function Tool() {
       <div className="measure-controls">
         <label>
           <strong>What are you making?</strong>{' '}
-          <select value={designId} onChange={(e) => setDesignId(e.target.value)}>
+          <select value={designId} onChange={(e) => setDesignId(findDesign(e.target.value) ?? '')}>
             <option value="">Show every measurement</option>
             {sorted.map(([id, d]) => (
               <option key={id} value={id}>
@@ -299,7 +299,7 @@ function Tool() {
         {design ? (
           <>
             {' '}
-            <a className={`button button--sm ${done === required.length ? 'button--primary' : 'button--secondary'}`} href={`/designs/${designId}`} onClick={useThem}>
+            <a className={`button button--sm ${done === required.length ? 'button--primary' : 'button--secondary'}`} href={`/designs/${encodeURIComponent(designId)}`} onClick={useThem}>
               {done === required.length ? 'Make the pattern with these' : 'Go to the pattern'}
             </a>
           </>
