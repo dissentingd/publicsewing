@@ -12,10 +12,10 @@ function backSeams(pattern) {
   const low = pts('backLower')
   const { pleat } = store.get('coat.backPleat')
   // Yoke seam: yoke bottom = middle top less the pleat
-  const midTop = mid.cbYoke.dist(mid.pleatTop) + mid.pleatTop.translate(pleat, 0).dist(mid.armYoke.translate(pleat, 0))
+  const midTop = mid.cbYoke.dist(mid.pleatTop) + mid.pleatTop.translate(pleat, 0).dist(mid.armYoke)
   near(midTop, yoke.cbYoke.dist(yoke.armYoke), 0.5, 'yoke seam')
   // Waist seam: middle bottom (less the pleat) = lower top
-  near(mid.cbWaist.dist(mid.sideWaist), low.cbWaist.dist(low.sideWaist), 0.5, 'waist seam')
+  near(mid.cbWaist.dist(mid.sideWaist) - pleat, low.cbWaist.dist(low.sideWaist), 0.5, 'waist seam')
   // Side seam: middle + lower = the front's
   const side = mid.armhole.dist(mid.sideWaist) + low.sideWaist.dist(low.seat) + low.seat.dist(low.hem)
   near(side, store.get('coat.front').side, 0.5, 'side seam over two back pieces')

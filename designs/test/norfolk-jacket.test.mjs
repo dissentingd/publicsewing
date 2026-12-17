@@ -13,14 +13,16 @@ function seams(pattern) {
   const mid = find('frontMiddle')
   const low = find('frontLower').points
   // Front waist seam: the middle's, pleats folded out, is the skirt's
-  const midWaist = mid.points.edgeAtWaist.dist(mid.points.sideWaist.translate(fp.pleat, 0)) - fp.pleat
+  const midWaist = mid.points.edgeAtWaist.dist(mid.points.sideWaist) - fp.pleat
   near(midWaist, low.edgeAtWaist.dist(low.sideWaist), 0.5, 'front waist seam')
   // Back waist seam
   const bm = find('backMiddle').points
   const bl = find('backLower').points
-  near(bm.cbWaist.dist(bm.sideWaist), bl.cbWaist.dist(bl.sideWaist), 0.5, 'back waist seam')
-  // The armhole moves out with the side seam, by all the pleats' cloth
-  near(find('backMiddle').paths.seam.bbox().bottomRight.x, Math.max(bm.armhole.x, bm.sideWaist.x) + bp.pleat, 0.5, 'back middle width')
+  near(bm.cbWaist.dist(bm.sideWaist) - bp.pleat, bl.cbWaist.dist(bl.sideWaist), 0.5, 'back waist seam')
+  // The armhole moves out with the side seam, by all the pleats' cloth, its corners with it
+  // (pattern-map anchors sit on the outline)
+  near(find('backMiddle').paths.seam.bbox().bottomRight.x, Math.max(bm.armhole.x, bm.sideWaist.x), 0.5, 'back middle width')
+  near(mid.paths.seam.bbox().bottomRight.x, Math.max(mid.points.armhole.x, mid.points.sideWaist.x), 0.5, 'front middle width')
   // The pleats stay on the panels, clear of the armhole
   assert.ok(fp.last < fp.width, `front pleats ${fp.last.toFixed(0)} clear the armhole ${fp.width.toFixed(0)}`)
   if (bp.last) assert.ok(bp.last < bp.width, `back pleats ${bp.last.toFixed(0)} clear the armhole ${bp.width.toFixed(0)}`)

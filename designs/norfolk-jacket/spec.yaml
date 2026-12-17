@@ -114,7 +114,7 @@ pieces:
   backBase:
     from: brian.back
     hide: { self: true, from: true, inherited: true }
-    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, yokeDepth, pleatDepth, pleats, pleatSpacing, pleatAt, beltWidth, belt, backVent, backVentWidth, frontPleatAt]
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, yokeDepth, pleatDepth, pleats, pleatSpacing, pleatAt, beltWidth, belt, backVent, backVentWidth, frontPleatAt]
     let:
       beltW: chest * beltWidth
     ops:
@@ -190,7 +190,7 @@ patternMap:
       name: neckline and collar
       stitch: SS
       at:
-        - { part: frontYoke, between: [hps, edgeNeck] }
+        - { part: frontYoke, between: [hps, collarEnd] }
         - { part: backYoke, path: backCollar, along: 0.5 }
         - { part: collar, path: neck, along: 0.5 }
     E:

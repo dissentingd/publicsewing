@@ -41,6 +41,13 @@ the shoulder to the hem, no waist seam.
 - **The CB is straight**, on the fold, not swung out below the waist; the flare is at the sides.
 - **Brian has no bust dart**, so the front isn't shaped over the bust; with the ease and flare
   the dress hangs straight from the shoulders, as a shift does.
+- **Underarm ease** (2026-12-17): the armhole is Brian's, unchanged. At `cisFemaleAdult36` its
+  base sits 26 mm below the armpit and each quarter is 29 mm wider than a quarter chest (12% ease),
+  the same as the frock and the shirtwaist dress. With no bust dart, the front's share of that ease
+  is what the bust takes, so the front underarm is the snug place on a full-busted figure. A 3D
+  drape (publicsewing#47) found pressure there with the arms raised, within the range our coats
+  show with the arms down. Not changed; if a muslin is tight at the front underarm, raise
+  `chestEase` first, or Brian's `frontArmholeDeeper` (up to 0.5% of the chest).
 - **The neckline variants are ours** (2026-11-09): scoop, square, boat and V. Pivnick keeps the
   foundation's neck here. `neckline` picks the shape; `neckWiden` (x the neck) moves both neck points
   out along the shoulder, so the shoulders still match, and `neckDrop` (x the neck point to the chest

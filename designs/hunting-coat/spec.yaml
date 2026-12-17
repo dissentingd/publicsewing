@@ -15,6 +15,7 @@ about:
 block: brian
 
 options:
+  collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   # Fit (cotton khaki, like the work coat). Until 2026-10-25 the coded design drafted with
   # Brian's 15/15/20% here instead (its parts were listed front first, so Brian's options won),
   # which left a 21 cm sleeve hem; see drape/README.md.
@@ -105,7 +106,7 @@ pieces:
   backBase:
     from: brian.back
     hide: { self: true, from: true, inherited: true }
-    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, yokeDepth, actionPleat, pleatAt, belt, beltWidth]
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, yokeDepth, actionPleat, pleatAt, belt, beltWidth]
     let:
       beltW: chest * beltWidth
     ops:

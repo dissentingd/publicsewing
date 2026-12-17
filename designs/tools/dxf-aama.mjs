@@ -51,6 +51,8 @@ export function parseDxf(text) {
     else if (code === '20') ent.y = Number(val)
     else if (code === '11') ent.x2 = Number(val)
     else if (code === '21') ent.y2 = Number(val)
+    else if (code === '30') ent.z = Number(val)
+    else if (code === '50') ent.angle = Number(val)
     else if (code === '1') ent.text = val
   }
   flush()

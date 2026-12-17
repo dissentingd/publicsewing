@@ -72,11 +72,18 @@ patternMap:
       name: princess seam
       stitch: SS
       at:
-        - { part: backInside, between: [princessHip, dartTip] }
-        - { part: backOutside, between: [princessHip, shoulder] }
-        - { part: frontInside, between: [princessHip, shoulderDartInside] }
-        - { part: frontOutside, between: [princessHip, shoulderDartOutside] }
-    A: { name: shoulder, stitch: SS, at: [{ part: backInside, between: [hps, shoulderPoint] }, { part: frontInside, between: [hps, shoulderDartInside] }] }
+        - { part: backInside, between: [princessHip, princessTop], via: princessWaist }
+        - { part: backOutside, between: [princessHip, princessTop], via: princessWaist }
+        - { part: frontInside, between: [princessHip, princessTop], via: princessWaist }
+        - { part: frontOutside, between: [princessHip, princessTop], via: princessWaist }
+    A:
+      name: shoulder
+      stitch: SS
+      at:
+        - { part: backInside, between: [shoulderInner, shoulderOuter] }
+        - { part: backOutside, between: [shoulderInner, shoulderOuter], optional: true }
+        - { part: frontInside, between: [shoulderInner, shoulderOuter] }
+        - { part: frontOutside, between: [shoulderInner, shoulderOuter], optional: true }
     B: { name: side seam, stitch: SS, at: [{ part: backOutside, between: [armhole, outerHip] }, { part: frontOutside, between: [armhole, outerHip] }] }
     N: { name: neckline, stitch: BD, at: [{ part: backInside, between: [hps, cbNeck] }, { part: frontInside, between: [hps, cfNeck] }] }
     R: { name: armhole, stitch: BD, at: [{ part: backOutside, path: armhole, along: 0.3 }, { part: frontOutside, between: [armhole, shoulder] }] }
