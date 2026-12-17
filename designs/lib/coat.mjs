@@ -857,6 +857,17 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         return part.hide()
       }
       const cut = slit(sh)
+      // A shortened sleeve's hem sits on the taper from the biceps to the full-length wrist, not at
+      // the wrist's width (a short sleeve would not go over the arm). A cuffed one keeps the
+      // wrist's: its cuff sets the size.
+      const fullY = points.sleeveTop.y + sh.measurements.shoulderToWrist
+      if (cut <= 0 && points.wristRight.y < fullY && fullY > points.bicepsRight.y) {
+        const t = (points.wristRight.y - points.bicepsRight.y) / (fullY - points.bicepsRight.y)
+        const half = points.bicepsRight.x + (points.wristRight.x - points.bicepsRight.x) * Math.max(0, t)
+        points.wristRight = points.wristRight.clone()
+        points.wristRight.x = half
+        points.wristLeft = points.wristRight.rotate(180, points.centerWrist)
+      }
       paths.hemBase = new Path().move(points.wristLeft).line(points.wristRight).hide()
       paths.saBase = new Path()
         .move(points.wristRight)
