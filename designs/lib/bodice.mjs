@@ -449,6 +449,16 @@ export function dressSkirtPart({ name, after, nr, label, which, enabled, shape, 
         pts[n - 1][0] = -wrap
       }
       sh.store.set(`bodice.skirt.${which}`, { waist: waistEdge, side, top, dartLegs })
+      // Named corners for the pattern map, whatever the style adds (c0.. numbers shift with a dart)
+      const P = (p) => new sh.Point(...p)
+      sh.points.waistCentre = P(pts[0])
+      sh.points.waistSide = P(pts[dartLegs ? 4 : 1])
+      sh.points.hemSide = P(pts[n - 2])
+      sh.points.hemCentre = P(pts[n - 1])
+      if (dartLegs) {
+        sh.points.dartTip = P(pts[2])
+        sh.points.dartLegMid = P([(pts[1][0] + pts[2][0]) / 2, (pts[1][1] + pts[2][1]) / 2])
+      }
       return {
         points: pts,
         allowance,
