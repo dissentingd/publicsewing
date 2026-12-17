@@ -190,7 +190,7 @@ patternMap:
       name: neckline and collar
       stitch: SS
       at:
-        - { part: frontYoke, between: [hps, edgeNeck] }
+        - { part: frontYoke, between: [hps, collarEnd] }
         - { part: backYoke, path: backCollar, along: 0.5 }
         - { part: collar, path: neck, along: 0.5 }
     E:

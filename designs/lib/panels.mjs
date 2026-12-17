@@ -57,13 +57,16 @@ const outlines = {
       }
     }
     store.set('coat.backPleat', { pleat: 2 * d * pleats, ...(pleats > 1 ? { last: px + (pleats - 1) * spacing, width: points.armYoke.x } : {}) })
-    return new Path()
+    const outline = new Path()
       .move(points.cbWaist)
       .line(shift(points.sideWaist))
       .line(shift(points.armhole))
       .join(below.translate(2 * d * pleats, 0))
       .line(points.pleatTop)
       .line(points.cbYoke)
+    // The side corners move out with the pleats' cloth, so pattern-map anchors sit on the outline
+    for (const k of ['sideWaist', 'armhole', 'armYoke']) points[k] = shift(points[k])
+    return outline
   },
   // `vent` (mm): a CB seam open from the waist to the hem, lapping that far past CB; cut in pairs
   lower: ({ points, Path, Point }, { vent = 0 }) => {
@@ -260,6 +263,12 @@ export function frontPanelPart({ name, from, panel, nr, label, keep = [], args =
         skirt: [points.cfHem.y - 40, points.cfWaist.y + 30],
       }[panel]
       macro('grainline', { from: new Point(gx, y0), to: new Point(gx, y1) })
+      // A pleated middle is wider by its pleats' cloth at the side: move the side corners with it,
+      // so pattern-map anchors sit on the outline (after the grainline, which stays put)
+      // Where the collar seam ends at the front: the gorge on a lapelled front, else the neck's edge
+      points.collarEnd = points.gorge ?? points.edgeNeck
+      const spread = panel === 'middle' ? store.get('coat.frontPleat')?.pleat ?? 0 : 0
+      if (spread) for (const k of ['sideWaist', 'armhole', 'armYoke']) points[k] = points[k].translate(spread, 0)
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
       if (lining(sh.options)) store.cutlist.addCut({ cut: 2, from: 'lining' })
       title(macro, { at: points.titleAt, nr, title: label, scale: 0.6 })
