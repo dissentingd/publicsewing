@@ -181,6 +181,29 @@ export function draftPrincessDress(sh, { panel, length, princessFlare = 0, sideF
     outline = new Path().move(princessHip).line(outerHip).line(outer).join(upper).line(princessHip).close()
   }
   paths[pathName] = outline.attr('class', 'fabric')
+  // Named ends for the pattern map: the princess seam runs princessHip, princessWaist, princessTop;
+  // the shoulder edge (where this panel has one) shoulderInner to shoulderOuter
+  const armholeStyle = sh.options.dartPosition === 'armhole'
+  points.princessWaist = waist
+  points.princessTop = back
+    ? points.shoulderDart
+    : points[`${armholeStyle ? 'armhole' : 'shoulder'}Dart${inside ? 'Inside' : 'Outside'}`]
+  const corners = outline.ops.filter((o) => o.to).map((o) => o.to)
+  const at = (p) => corners.findIndex((c) => c.dist(p) < 0.01)
+  const nextTo = (p, pick) => {
+    const i = at(p)
+    if (i < 0) return undefined
+    const n = corners.length
+    return pick(corners[(i + n - 1) % n], corners[(i + 1) % n])
+  }
+  if (inside) {
+    points.shoulderInner = points.hps
+    points.shoulderOuter = nextTo(points.hps, (a, b) => (a.x > b.x ? a : b))
+  } else if (!armholeStyle) {
+    points.shoulderInner = points.princessTop
+    // The outline runs up the side and armhole to the shoulder, then the princess seam down
+    points.shoulderOuter = nextTo(points.princessTop, (before) => before)
+  }
   allowanceOffFold(sh, outline)
   if (back && inside) {
     if (store.cutlist.getGrainOrigin() === 'cutonfold') store.cutlist.removeGrain()
