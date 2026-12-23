@@ -853,6 +853,9 @@ options:
   hoodDrawstring:
     title: Hood drawstring
     description: A casing for a drawstring along the hood's face edge.
+  neckStretch:
+    title: Neck stretch
+    description: How far the neck edge stretches to pass over the head. Less stretch gives a wider neck, for a firmer knit.
   collarStretch:
     title: Collar stretch
     description: How much shorter than the neck opening a knit collar is cut, so it hugs the neck when sewn on stretched.

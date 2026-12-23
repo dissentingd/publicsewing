@@ -299,7 +299,8 @@ export function draftHalterBodice(sh, { which, strapWidth = 30, backTopDrop = 0 
 }
 
 /** Extend Bella's darted waist to a hip hem in the same piece. The waist dart continues below
- * the waist and closes at the hip; there is no seam across the waist.
+ * the waist and closes at the hip; there is no seam across the waist. `zip` (mm down from the
+ * waist) notches a centre-back zip's end on a back cut in two; with `seat` it is the side seam's.
  * With `seat` (mm, the whole hip round with its ease) the side seam is shaped as a long tunic's:
  * in at the waist, out to a quarter of `seat` at `hipDepth` below it, then straight (plus `flare`)
  * to the hem; `dartLength` (mm below the waist) sets where the waist dart closes, `slit` (mm up from
@@ -307,8 +308,8 @@ export function draftHalterBodice(sh, { which, strapWidth = 30, backTopDrop = 0 
  * either order: the second matches its side seam's length below the hip to the first's. */
 export function draftBodiceHip(sh, args) {
   if (args.seat > 0) return draftBodiceTunic(sh, args)
-  const { which, length, flare = 0 } = args
-  const { points, paths, Path, Point, sa, store } = sh
+  const { which, length, flare = 0, zip = 0 } = args
+  const { points, paths, Path, Point, Snippet, snippets, store } = sh
   const front = which === 'front'
   const center = front ? points.cfHem : points.waistCenter
   const side = front ? points.sideHem : points.waistSide
@@ -332,7 +333,15 @@ export function draftBodiceHip(sh, args) {
   const outline = new Path().move(hemCenter).line(hemSide).line(side).join(upper).line(hemCenter).close().attr('class', 'fabric')
   paths.seam = outline
   allowanceOffFold(sh, outline)
-  store.set(`bodice.hip.${which}`, { side: side.dist(hemSide), hem: hemCenter.dist(hemSide), dart: hasDart ? left.dist(lowerTip) - right.dist(lowerTip) : 0 })
+  if (zip > 0) {
+    if (front) throw new Error('the centre zip is on the back')
+    if (!(zip < length - 10)) throw new Error(`zip ${zip.toFixed(0)} mm below the waist reaches the hem`)
+    const y = center.y + zip
+    const top = points.neckCb ?? points.cbNeck
+    points.zipEnd = new Point(top.x + ((hemCenter.x - top.x) * (y - top.y)) / (hemCenter.y - top.y), y)
+    snippets.zipEnd = new Snippet('notch', points.zipEnd)
+  }
+  store.set(`bodice.hip.${which}`, { side: side.dist(hemSide), hem: hemCenter.dist(hemSide), dart: hasDart ? left.dist(lowerTip) - right.dist(lowerTip) : 0, zip })
 }
 
 const baseHasPoint = (path, point) => path.divide().some((segment) => segment.end().sitsRoughlyOn(point))

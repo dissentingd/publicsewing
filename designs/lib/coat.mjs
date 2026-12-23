@@ -192,6 +192,57 @@ function cutArmhole(sh, cut) {
   return new Path().move(points.armhole).curve(points.armholeCp2, points.armholeShoulderCp, s)
 }
 
+/**
+ * A pullover's neck, big enough for the head: run on Brian's back (`which: back`) and front before
+ * coatBack / coatFront. The neck edge is opened until, stretched by `stretch`, it is as long as the
+ * `head`; a neck already that big is left alone. Both neck points move out along the shoulder by
+ * the same amount, so the shoulder seams still match, and the front drops nearly twice as much at CF.
+ * The shoulder seam stays where Brian draws it (`s3Collar` 0).
+ */
+export function draftPulloverNeck(sh, { which, head, stretch }) {
+  const { points, paths, Path, Point } = sh
+  if (sh.options.s3Collar) throw new Error('pulloverNeck: the shoulder seam is not shifted (s3Collar 0)')
+  const hps = points.hps
+  const shoulder = hps.dist(points.shoulder)
+  // Brian's neck curve carried to the new neck point and centre: scaled across, and down for `drop`
+  const reshape = (path, from, centre, w, drop) => {
+    const to = from.shiftTowards(points.shoulder, w)
+    const [kx, dy] = [to.x / from.x, to.y - from.y]
+    const ky = (centre.y - from.y + drop) / (centre.y - from.y)
+    const at = (p) => new Point(p.x * kx, from.y + (p.y - from.y) * ky + dy)
+    const next = new Path()
+    for (const op of path.ops) {
+      if (op.type === 'move') next.move(at(op.to))
+      else if (op.type === 'line') next.line(at(op.to))
+      else if (op.type === 'curve') next.curve(at(op.cp1), at(op.cp2), at(op.to))
+    }
+    return { path: next, to, centre: at(centre) }
+  }
+  // Brian's front overwrites the back neck's control point: set it again as Brian's base does (square
+  // to the shoulder, level with CB), so the back and front pieces open the neck by the same amount
+  const slope = (points.shoulder.y - hps.y) / (points.shoulder.x - hps.x)
+  const backCp = new Point(hps.x - slope * (points.cbNeck.y - hps.y), points.cbNeck.y)
+  const back = new Path().move(hps).curve_(backCp, points.cbNeck)
+  const front = new Path().move(hps).curve(points.neckCp2Front, points.cfNeckCp1, points.cfNeck)
+  const opening = (w) => 2 * (reshape(back, hps, points.cbNeck, w, 0).path.length() + reshape(front, hps, points.cfNeck, w, w * DROP).path.length())
+  const target = head / (1 + stretch)
+  if (opening(0) >= target) return
+  let [lo, hi] = [0, shoulder * 0.5]
+  if (opening(hi) < target) throw new Error(`a neck to pass a ${head.toFixed(0)} mm head leaves too little shoulder`)
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2
+    if (opening(mid) < target) lo = mid
+    else hi = mid
+  }
+  const [key, centre] = which === 'back' ? ['backCollar', 'cbNeck'] : ['frontCollar', 'cfNeck']
+  const neck = reshape(paths[key], points.s3CollarSplit, points[centre], hi, which === 'back' ? 0 : hi * DROP)
+  paths[key] = neck.path.hide()
+  points.s3CollarSplit = neck.to
+  points[centre] = neck.centre
+}
+/** How far a pullover's front neck drops for each mm its neck points move out: ours, by eye */
+const DROP = 1.8
+
 /** The back: Brian's back, boxy, on the fold, hem `lengthBelowWaist` below the waist */
 export function draftCoatBack(sh, { nr = 2, armholeCut, dart, hemSa } = {}) {
   const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
@@ -251,8 +302,11 @@ export function draftCoatHem({ paths, store }, { which }) {
  *   `cutArmhole`, `letOutForDart`).
  * - `neckY`: a V neck. The neckline runs straight-ish from the shoulder to the front edge at
  *   that height (no collar, or a shawl collar built on it), instead of Brian's round neck.
+ * - `fold`: no front opening (a pullover): CF is a fold, cut 1. The front edge stays straight, so
+ *   a stout figure's front share isn't added there; `ext` and `r` must be 0.
  */
-export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, straightHem = false, chamfer = false, armholeCut, dart, hemSa }) {
+export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, straightHem = false, chamfer = false, armholeCut, dart, hemSa, fold = false }) {
+  if (fold && (ext || r)) throw new Error('a front on the fold has no button stand or rounded corner')
   const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
   cleanup(sh, ['frontArmhole', 'frontCollar'])
   coatBody(sh, 'cf')
@@ -260,7 +314,7 @@ export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, st
   const frontArm = armholeCut ? cutArmhole(sh, armholeCut) : armhole(points, Path, paths.frontArmhole)
 
   const fat = stoutFat(sh)
-  const f = fat / 3 // half the fat, two thirds of it at the front
+  const f = fold ? 0 : fat / 3 // half the fat, two thirds of it at the front
   drop += fat / 6
   const chestY = points.armhole.y
   const waistY = points.cfWaist.y
@@ -316,7 +370,8 @@ export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, st
     .hide()
   paths.saBase = paths.bodyBase.clone().join(paths.neckline.reverse()).hide()
   paths.seam = paths.edge.join(paths.hemBase).join(paths.saBase).close().addClass('fabric')
-  if (sa) {
+  if (sa && fold) paths.sa = allowance(paths, Path, sa, [points.edgeHem, points.edgeNeck], hemSa).addClass('fabric sa')
+  else if (sa) {
     const edge = paths.edge.offset(sa)
     const rest = allowance(paths, Path, sa, undefined, hemSa)
     paths.sa = edge.line(rest.start()).join(rest).line(edge.start()).addClass('fabric sa')
@@ -334,18 +389,26 @@ export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, st
     waist: sideAt(points, Point, points.cfWaist.y).x,
   })
 
-  macro('grainline', {
-    from: points.cfHem.shift(90, r + 20).shift(0, points.armhole.x * 0.2),
-    to: new Point(0, Math.max(top, points.cfNeck.y)).shift(-90, 20).shift(0, points.armhole.x * 0.2),
-  })
-  store.cutlist.setCut({ cut: 2, from: 'fabric' })
+  if (fold) {
+    delete paths.cf
+    macro('cutonfold', { from: points.edgeNeck, to: points.edgeHem, grainline: true })
+    store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
+  } else {
+    macro('grainline', {
+      from: points.cfHem.shift(90, r + 20).shift(0, points.armhole.x * 0.2),
+      to: new Point(0, Math.max(top, points.cfNeck.y)).shift(-90, 20).shift(0, points.armhole.x * 0.2),
+    })
+    store.cutlist.setCut({ cut: 2, from: 'fabric' })
+  }
   points.title = new Point(points.armhole.x / 2, points.cfWaist.y)
   title(macro, { at: points.title, nr, title: 'front' })
   if (!armholeCut) snippets.armholePitch = new Snippet('notch', points.armholePitch)
   if (dart) drawDart(sh, dart, 'front')
   snippets.waist = new Snippet('notch', sideAt(points, Point, points.cfWaist.y))
-  if (neckY === undefined) snippets.cfNeck = new Snippet('notch', points.cfNeck)
-  snippets.cfHem = new Snippet('notch', new Point(-f, points.cfHem.y))
+  if (!fold) {
+    if (neckY === undefined) snippets.cfNeck = new Snippet('notch', points.cfNeck)
+    snippets.cfHem = new Snippet('notch', new Point(-f, points.cfHem.y))
+  }
   return part
 }
 

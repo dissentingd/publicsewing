@@ -2155,3 +2155,18 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > A fitted woven dress with a straight strapless upper edge, four long princess panels extending from the bust to a gently flared knee-length hem, and a low back. Deep indigo cotton sateen on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No straps, sleeves or person.
 ### halter-dress: Halter dress
 > A fitted sleeveless dress with a V front halter neckline, narrow ties reaching behind the neck, curved bare arm openings, a low straight back edge and an A-line skirt joined just below the bust. Soft rust woven cotton on an invisible form, front three-quarter view, neutral background, clean technical editorial illustration. No sleeves or person.
+
+### freesewing/yuri: Hooded sweater (replaces the current image)
+Save as `site/illustrations/freesewing/yuri.jpg`. The first image showed a closed pullover with a
+ribbed cowl, cuffs and hem, none of which the pattern has.
+> A loose **hooded wrap-front sweater** in soft heavy grey knit, on an invisible form, front
+> three-quarter view. **Two separate front panels**: each front edge runs straight down and outward
+> from the side of the neck to **a point at the lower chest, past the centre**, then slants back in to
+> the hem. The panels **overlap across the chest** and fasten with **one large round button** at the
+> wearer's shoulder side, leaving a diagonal front edge from the neck. A **soft full hood**
+> hangs down behind the neck. **Wide triangular gussets in both side seams** make the lower body
+> flare out like a swing coat, to the hips. Long plain set-in sleeves. **All hems plain and turned.**
+> Plain background, clean technical editorial illustration.
+>
+> Leave out: ribbing at the cuffs, hem or neck, a cowl or turtleneck, a closed front, a zip, pockets,
+> a drawstring, a row of buttons, a person.

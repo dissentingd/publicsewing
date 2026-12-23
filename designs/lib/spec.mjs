@@ -12,6 +12,7 @@ import {
   bodyMeasurements,
   draftCoatBack,
   draftCoatFront,
+  draftPulloverNeck,
   draftCoatHem,
   draftCollar,
   draftShawl,
@@ -93,6 +94,8 @@ const libraryParts = { topsleeve, undersleeve }
 export const operations = {
   coatBack: { run: draftCoatBack, options: bodyOptions, measurements: bodyMeasurements },
   coatFront: { run: draftCoatFront },
+  // A pullover's neck sized from the head, on Brian (before coatBack / coatFront)
+  pulloverNeck: { run: draftPulloverNeck, literal: ['which'] },
   coatHem: { run: draftCoatHem, literal: ['which'] },
   buttons: { run: placeButtons },
   // A zip up the front edge (after coatFront)

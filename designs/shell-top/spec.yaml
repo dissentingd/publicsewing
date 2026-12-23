@@ -2,10 +2,10 @@ about:
   id: shell-top
   name: Shell top
   category: tops
-  description: A sleeveless darted woven top running from shoulder to hip without a waist seam, drafted to your measurements
+  description: A sleeveless darted woven top running from shoulder to hip without a waist seam, with a zip down centre back, drafted to your measurements
   difficulty: 2
   tags: [shirts, tops]
-  techniques: [darts, binding]
+  techniques: [darts, zip, binding]
   version: 0.1.0
   source: Built on FreeSewing's Bella bodice block
   preview: cisFemaleAdult36
@@ -19,18 +19,19 @@ options:
   backNeckDepth: { pct: 5, min: 0, max: 30, of: hpsToWaistBack, menu: style }
   hipLength: { pct: 85, min: 55, max: 120, of: waistToSeat, menu: style }
   hipFlare: { pct: 5, min: 0, max: 15, of: seat, menu: fit }
+  zipLength: { pct: 60, min: 40, max: 80, of: waistToSeat, menu: style, description: 'How far the back zip ends below the waist, as a share of waist to seat. It stops short of the hem.' }
 
 pieces:
   back:
     from: bella.back
     hide: tree
-    options: [neckWiden, backNeckDepth, hipLength, hipFlare]
+    options: [neckWiden, backNeckDepth, hipLength, hipFlare, zipLength]
     measurements: [neck, hpsToWaistBack, waistToSeat, seat]
     ops:
       - brand: { nr: 2, title: back }
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
-      - bodiceHip: { which: back, length: waistToSeat * hipLength, flare: seat * hipFlare }
-      - cutlist: { cut: 1, from: fabric, onFold: true }
+      - bodiceHip: { which: back, length: waistToSeat * hipLength, flare: seat * hipFlare, zip: "waistToSeat * min(zipLength, hipLength - 0.15)" }
+      - cutlist: { cut: 2, from: fabric } # a centre-back seam: the neck is smaller than the head, the waist than the bust
   front:
     from: bella.front
     hide: tree
@@ -59,4 +60,5 @@ patternMap:
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, hipSide] }, { part: back, between: [armhole, hipSide] }] }
     N: { name: neckline binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
     R: { name: armhole binding, stitch: BD, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }] }
+    Z: { name: centre back seam and zip, stitch: SS, at: [{ part: back, between: [neckCb, hipCenter] }] }
     H: { name: hem, stitch: HS, at: [{ part: front, between: [hipCenter, hipSide] }, { part: back, between: [hipCenter, hipSide] }] }

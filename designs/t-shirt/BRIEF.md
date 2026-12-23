@@ -26,7 +26,8 @@ graded from XS through XXL.
 | Body fit | M garment width is about 1,061 mm across front and back; no body chart is supplied | `chestEase` 6% and `seatEase` 6%; assumes M is near a 1,000 mm chest/seat |
 | Length | M front outline height 720 mm; back 739 mm | Hem at the seat line (`lengthBelowWaist` 100% of waist to seat) |
 | Sleeve | M sleeve outline is about 232 mm high | `sleeveLengthBonus` −60% of shoulder to wrist; intended to land near the upper arm |
-| Neck band | M collar piece is 15 mm wide | `collarWidth` 4% of neck; no collar spring by default |
+| Neck opening | Not given as a body measurement | `neckStretch` 25%: the neck edge is long enough to pass the wearer's head with that much stretch; ours |
+| Neck band | M collar piece is 413.5 mm long, 15 mm wide | A straight rib strip, `collarStretch` 15% shorter than the neck edge (about 40 cm at men's 38), `bandHeight` 4% of neck |
 
 ## Changes and what isn't modelled
 
@@ -35,20 +36,26 @@ graded from XS through XXL.
   should be treated as a starting point and adjusted for the wearer's fabric and fit preference.
 - The source's XS–XXL grade rules are not reproduced. This design uses Brian's measurement-driven
   geometry, including for children and sizes outside that range.
-- The back-neck tape is omitted. The collar is generated as a shaped band from the measured
-  neckline; its length must be checked in a sewn muslin, especially for stretch fabric.
+- The back-neck tape is omitted.
+- **Neck opening (2026-12-23).** Brian's neck fits the neck, not the head: it needed 48% stretch at
+  men's 38 and 68% on a five-year-old. The neck points now move out along the shoulder and the
+  front drops until the edge passes the head at `neckStretch`. The band was as long as the neck
+  edge and interfaced, so it could not stretch on; it is now a shorter strip of rib, without
+  interfacing. The front was cut as a pair with no seam to join it; it is now cut on the fold.
+- On a stout figure the front has no extra width at the stomach, which needs a front edge to
+  shape; the seat and side seams give the room.
 - The source is a knit T-shirt. Use a suitable knit; this draft does not model fabric stretch or
   recovery.
 
 ## Pieces
 
-Back (on the fold), front (cut as a pair), two short sleeves and a crew-neck band.
+Front and back (each on the fold), two short sleeves and a rib neckband.
 
 ## Construction
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. A: join the front (1) and back (2) at the shoulders.
-2. D: sew the neckband (4) into a ring, quarter it, and stretch it evenly onto the neckline.
+2. D: sew the short ends of the neckband (4) together into a ring and fold it lengthwise, right side out. Quarter the band and the neckline, match the quarters, and stretch the band evenly onto the neckline.
 3. C: set the sleeves (3) into the armholes flat.
 4. F and B: sew each underarm and side seam in one pass.
 5. H: hem the sleeve ends and the body.

@@ -18,37 +18,43 @@ options:
   seatEase: { pct: 6, min: 0, max: 20, of: seat, menu: fit }
   lengthBelowWaist: { pct: 100, min: 70, max: 140, menu: style } # waist to seat
   sleeveLengthBonus: { pct: -60, min: -75, max: -30, menu: style } # source sleeve is about 23 cm long at M
-  collarWidth: { pct: 4, min: 2, max: 8, of: neck, menu: style } # Open+Pattern neckband is 15 mm wide at M
-  collarSpring: { pct: 0, min: 0, max: 8, menu: style }
+  s3Collar: { pct: 0, menu: false } # the neck is opened from Brian's own shoulder seam
+  s3Armhole: { pct: 0, menu: false }
+  neckStretch: { pct: 25, min: 5, max: 40, menu: fit } # ours: the neck edge is at least head / 1.25, about 47 cm at a 59 cm head
+  bandHeight: { pct: 4, min: 2, max: 8, of: neck, menu: style } # Open+Pattern neckband is 15 mm wide at M
+  collarStretch: { pct: 15, min: 0, max: 25, menu: fit } # ours; it comes to about 40 cm at M, Open+Pattern's band is 41 cm
 
 pieces:
   back:
     from: brian.back
     hide: tree
-    options: [chestEase, seatEase, lengthBelowWaist]
+    measurements: [head]
+    options: [chestEase, seatEase, lengthBelowWaist, neckStretch]
     ops:
+      - pulloverNeck: { which: back, head: head, stretch: neckStretch }
       - coatBack: {}
 
   front:
     from: brian.front
     hide: tree
-    measurements: [seat, waist, waistToSeat]
-    options: [chestEase, seatEase, lengthBelowWaist]
+    measurements: [seat, waist, waistToSeat, head]
+    options: [chestEase, seatEase, lengthBelowWaist, neckStretch]
     ops:
-      - coatFront: { ext: 0, r: 0, facing: 0 }
+      - pulloverNeck: { which: front, head: head, stretch: neckStretch }
+      - coatFront: { ext: 0, r: 0, facing: 0, fold: true }
 
-  collar:
+  # A straight strip of rib, folded lengthwise and joined into a ring, shorter than the neck edge
+  neckBand:
+    part: rib
     after: [back, front]
+    options: [bandHeight, collarStretch]
     measurements: [neck]
-    options: [collarWidth, collarSpring]
-    let:
-      target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
-    ops:
-      - collar:
-          target: target
-          spring: target * collarSpring
-          width: neck * collarWidth
-          point: 0
+    edge: 2 * (coat.back.neck + coat.front.neck)
+    stretch: collarStretch
+    height: neck * bandHeight
+    round: true
+    nr: 4
+    label: neckBand
 
   sleeve:
     part: sleeve
@@ -56,13 +62,13 @@ pieces:
     options: [sleeveLengthBonus]
 
 patternMap:
-  pieces: { front: 1, back: 2, sleeve: 3, collar: 4 }
+  pieces: { front: 1, back: 2, sleeve: 3, neckBand: 4 }
   stitches:
     SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
     TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
   codes:
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neck, shoulder] }, { part: back, between: [neck, shoulder] }] }
-    D: { name: neckband to neckline, stitch: SS, at: [{ part: front, path: frontCollar, along: 0.5 }, { part: back, path: backCollar, along: 0.5 }, { part: collar, path: neck, along: 0.15 }] }
+    D: { name: neckband to neckline, stitch: SS, at: [{ part: front, path: frontCollar, along: 0.5 }, { part: back, path: backCollar, along: 0.5 }, { part: neckBand, path: seam, along: 0.2 }] }
     C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: frontArmhole, along: 0.5 }, { part: back, path: backArmhole, along: 0.5 }, { part: sleeve, path: sleevecap, along: 0.5 }] }
     F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, between: [bicepsLeft, wristLeft] }, { part: sleeve, between: [bicepsRight, wristRight] }] }
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, waist] }, { part: back, between: [armhole, waist] }] }
