@@ -32,22 +32,27 @@ collar laced."
 | Length | 11 in below the waist of 21½ | `skirtLength` 35% of waist to floor below the waist |
 | V neck | To about the chest line | `vNeck` 95% of the neck point to the chest line |
 | Collar | 5¾ in at CB, square across the back | `collarDepth` 23% of the chest, `collarSpan` 95% of the way out to the shoulder point |
-| Shield | 6½ × 8½ in | Across the V's neck points plus 4% of the chest, 70% of the V's depth; cut 2 |
+| Shield | 6½ × 8½ in | Across the V's neck points plus 4% of the chest, 70% of the V's depth, or to below the slit where there is one; cut 2 |
 | Cuff | 2½ in wide, 7⅞ in round | `sleeveBand` 25% of the wrist, `sleeveBandEase` 50% |
 
 ## Changes and what isn't modelled
 - **No yoke seams**: Simons' yoke points are left off; the body is plain.
 - **The collar's front edge is straight** from the back corner to the V, not rounded.
 - **No laced short collar**, no tie, no trim.
+- **A front slit at most children's sizes (2026-12-23), ours.** A child's head is big for the V, so
+  the blouse could not go on. Where the neckline is less than 5% bigger than the head, a slit runs
+  down from the V's point far enough to make that up, 4 cm at least. The shield is longer there, to
+  sit behind it. Adult sizes have no slit.
 
 ## Pieces
-Front and back (on the fold), sleeves, cuffs, sailor collar (on the fold, cut 2: collar and
+Front and back (on the fold), slit binding (only where the front has a slit), sleeves, cuffs, sailor collar (on the fold, cut 2: collar and
 facing), shield (cut 2).
 
 ## Construction
-1. Sew the A shoulder seams; bind or face the D V and back neckline.
-2. Collar and its facing: sew round the outer edge, turn, press; attach at D to the neckline from the V
+1. If the front (1) has a Z slit marked below the V, cut it and bind both its edges with the strip (7).
+2. Sew the A shoulder seams; bind or face the D V and back neckline.
+3. Collar and its facing: sew round the outer edge, turn, press; attach at D to the neckline from the V
    round the back.
-3. Set sleeves at C; close the F underarm and B body side seams; pleat the sleeve fullness into the W cuffs.
-4. Finish the H hem. Shield: sew the two pieces round, turn; buttonholes at the top corners, buttons inside
-   the front at the V.
+4. Set sleeves at C; close the F underarm and B body side seams; pleat the sleeve fullness into the W cuffs.
+5. Finish the H hem. Shield: sew the two pieces round, turn; buttonholes at the top corners, buttons inside
+   the front at the V. Close a slit with a hook and thread loop at the V's point.

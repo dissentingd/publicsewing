@@ -273,7 +273,14 @@ export function draftYokeSide(sh, side) {
   // At least long enough that the neck and both edges of the opening pass the head with 5% to spare:
   // a small child's head is big for the neck (Brian's neck edge: neck x collarEase; a reshaped one is bigger)
   const forHead = (measurements.head * 1.055 - measurements.neck * (1 + options.collarEase)) / 2
-  const slitEnd = neckAtFold.y + Math.max(measurements.hpsToWaistBack * options.placketDepth, options.placketDepth > 0 ? forHead : 0)
+  let slitDepth = Math.max(measurements.hpsToWaistBack * options.placketDepth, options.placketDepth > 0 ? forHead : 0)
+  // `headSlit` (a design option, for a pullover with a big neck, opening at the front): a slit only
+  // where the neck as drafted is too small for the head, no shorter than can be sewn. Back drafted first
+  if (open && options.headSlit) {
+    const need = (measurements.head * 1.055) / 2 - store.get('yoke.back').neck - neck.length()
+    slitDepth = need > 0 ? Math.max(need, 40) : 0
+  }
+  const slitEnd = neckAtFold.y + slitDepth
   const slitTop = whole ? neckAtFold.y : yokeY
   const slit = open && !full && slitEnd > slitTop + 5 ? slitEnd - slitTop : 0
 
@@ -394,7 +401,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
           .filter((by) => y.whole || by > top + 10)
           .forEach((by, i) => (snippets[`b${i}`] = new Snippet('button', new Point(0, by))))
       }
-      if (piece === 'body' && y.whole && y.open && y.slit) {
+      if (piece === 'body' && y.whole && y.open && y.slit && !options.headSlit) {
         // Buttons down the placket
         const n = options.buttons
         for (let i = 0; i < n; i++) {

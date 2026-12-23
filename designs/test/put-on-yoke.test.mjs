@@ -7,7 +7,7 @@ import { sets, checkClean } from './coat-checks.mjs'
 import variants from '../tools/variants.json' with { type: 'json' }
 
 // Yoke garments that open part way down the front or back: the neck and both edges of the opening
-for (const name of ['anorak', 'childrens-smock', 'frock', 'kameez', 'kimono-dress', 'nightgown', 'nightshirt', 'pinafore', 'shift-dress', 'shirtwaist-dress', 'work-shirt']) {
+for (const name of ['anorak', 'childrens-smock', 'frock', 'kameez', 'kimono-dress', 'middy-blouse', 'nightgown', 'nightshirt', 'pinafore', 'shift-dress', 'shirtwaist-dress', 'work-shirt']) {
   const Design = await loadDesign(name)
   for (const [variant, options] of Object.entries(variants[name] ?? { default: {} })) for (const [set, measurements] of Object.entries(sets)) {
     test(`${name} ${variant} goes over the head: ${set}`, () => {
