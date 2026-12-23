@@ -982,7 +982,7 @@ options:
     description: Length of the slit down centre front from the neck, as a share of the neck point to the front waist. 0% is none.
   placketDepth:
     title: Placket length
-    description: Length of the placket opening from the neck, as a share of the back neck to waist.
+    description: Length of the placket opening from the neck, as a share of the back neck to waist. It is made longer where the head needs it to pass.
   belt:
     title: Belt
     description: A belt at the waist.
