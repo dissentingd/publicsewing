@@ -289,7 +289,7 @@ elements:
   waistband-cut-on:
     { name: Waistband cut in one with the trousers, group: waist, status: covered, lib: [trouserLeg.bandRise], seen: [slacks] }
   bib:
-    { name: Bib and straps, group: waist, status: covered, lib: [polygon], seen: [bib-overall, pinafore] }
+    { name: Bib and straps, group: waist, status: covered, lib: [polygon], seen: [bib-overall, pinafore, dungaree-dress] }
   waistband-jacket:
     { name: Hem band on a jacket, group: waist, status: covered, lib: [coatHem, rib], seen: [harrington-jacket], note: "Rib band sized from a Brian body's stored hem edge; a woven band is not modelled", freesewing: [sven, hugo, jett, devon] }
 

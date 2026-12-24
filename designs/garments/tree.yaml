@@ -231,6 +231,7 @@ nodes:
   pinafores: { name: Pinafores and jumpers, parent: whole }
   pinafore-t: { name: Pinafore, parent: pinafores, traits: [body-yoke, sleeveless, skirt-gathered, closure-buttons], designs: [pinafore] }
   jumper-dress: { name: Jumper (pinafore dress), parent: pinafores, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gored], variants: [fitted-dress.jumper], note: "Ours has an A-line skirt, not gores" }
+  dungaree-dress-t: { name: Dungaree dress, parent: pinafores, traits: [bib, skirt-two-piece, pocket-patch, closure-side-opening], designs: [dungaree-dress], variants: [dungaree-dress.long, dungaree-dress.straight] }
   one-pieces: { name: Jumpsuits, overalls and rompers, parent: whole }
   jumpsuit-t: { name: Jumpsuit, parent: one-pieces, traits: [body-flat, closure-buttons, belt], designs: [jumpsuit] }
   bib-overall-t: { name: Bib overall, parent: one-pieces, traits: [leg-in-one, bib, closure-side-opening], designs: [bib-overall], freesewing: [opal] }

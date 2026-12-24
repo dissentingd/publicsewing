@@ -106,7 +106,6 @@ for any of them: do that first.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M23 | `dungarees` (`dress` variant) | Dungaree dress | Aldrich 2009 children's wear (dungaree skirts) | `dungarees` | A | The bib, braces and pockets stay; a flared skirt replaces the legs. If the legs can't be swapped by option, make it a design | open |
 | M11a | `shirt-dress` | Shirt dress, adults' and children's | Aldrich 2015 women's wear (yoked, gathered, belted); Aldrich 2009 children's wear (shirt-style dress) | `shirtwaist-dress` | C | Compare with `shirtwaist-dress` first: what's new is the shirt yoke, front strap, collar and cuffs. A variant if that's only options | open |
 | M11b | `smock-dress` | Smocked dress, children's first | Aldrich 2009 children's wear | `childs-dress` | C | Front fullness gathered into a yoke, three times its width in the source. Supplies shirring or smocking (a gap): mark the smocking depth and rows | open |
 | M20 | `trench-coat` | Trench coat | Aldrich 2015 women's wear | `raincoat` or `ulster` | D | Double-breasted, storm flaps front and back, back pleat, shoulder and sleeve straps. The source's sleeve is set in; ours may offer the raglan. Supplies the wrist strap (`cuff-tab`) | open |

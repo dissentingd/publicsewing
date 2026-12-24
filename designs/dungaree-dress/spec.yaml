@@ -1,0 +1,224 @@
+# Dungaree dress: a flared skirt on the fold front and back, with a bib joined to each at the waist,
+# braces over the shoulders and buttoned side openings. Aldrich's method for the skirt (a straight
+# panel as wide as the bib, spread at the hem) and the two bibs; no block, drafted from the
+# measurements, for any size. See BRIEF.md.
+about:
+  id: dungaree-dress
+  name: Dungaree dress
+  category: dresses
+  description: "A bib-and-brace dress with a flared skirt, buttoned at both sides, with patch pockets"
+  difficulty: 2
+  tags: [dresses, children]
+  techniques: [patch-pocket, facing, buttonhole, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009)
+  taken: spread skirt and separate front and back bibs # the design page: "its ... follow" the book
+  preview: usdaGirlC6
+
+block: flat
+
+options:
+  # Fit: worn over other clothes and hung from the braces, so loose
+  waistEase: { pct: 15, min: 5, max: 35, of: waist, menu: fit, title: Waist ease, description: "Room in the waist seam, as a share of the waist. The dress hangs from its braces, so it needn't be close." } # ours
+  seatEase: { pct: 15, min: 5, max: 35, of: seat, menu: fit } # ours
+  # Skirt
+  skirtLength: { pct: 52, min: 30, max: 95, of: waistToFloor, menu: style } # ours: about the knee, a little above on a child
+  skirtFlare: { pct: 22, min: 0, max: 60, menu: style, title: Skirt flare, description: "How far each quarter of the skirt is spread at the hem, as a share of the skirt's length." } # the plate's panel, spread about half its width again
+  sideOpening: { pct: 95, min: 70, max: 120, of: waistToSeat, menu: style, title: Side opening, description: "Length of the buttoned opening below the waist at each side, as a share of waist to seat." } # ours: to the seat, to step into
+  # Bibs
+  bibHeight: { pct: 64, min: 45, max: 80, of: hpsToWaistFront, menu: style, title: Front bib height, description: "How far the front bib rises above the waist, as a share of the front from shoulder to waist." } # read from the plate, a little lower
+  bibWidth: { pct: 50, min: 35, max: 70, menu: style, title: Front bib width, description: "Width of the front bib's top, as a share of its width at the waist." } # read from the plate
+  backBibHeight: { pct: 62, min: 40, max: 80, of: hpsToWaistBack, menu: style, title: Back bib height, description: "How far the back bib rises above the waist, as a share of the back from shoulder to waist." } # read from the plate, a little lower
+  backBibWidth: { pct: 40, min: 28, max: 60, menu: style, title: Back bib width, description: "Width of the back bib's top, as a share of its width at the waist." } # read from the plate
+  bibSide: { pct: 9, min: 5, max: 18, of: hpsToWaistFront, menu: style, title: Bib side height, description: "Straight height of each bib at the side, above the waist, as a share of the front from shoulder to waist." } # the source's narrow band above the waist
+  # Braces
+  braceWidth: { pct: 9, min: 6, max: 14, of: hpsToWaistBack, menu: style, title: Brace width, description: "Finished width of the braces, as a share of the back from shoulder to waist." } # ours
+  braceSpare: { pct: 32, min: 15, max: 60, of: hpsToWaistBack, menu: fit, title: Brace spare, description: "Extra length on each brace for adjusting and for growth, as a share of the back from shoulder to waist." } # ours; the source adds some too
+  # Pockets
+  bibPocket: { bool: true, menu: style }
+  hipPockets: { bool: true, menu: style }
+  seatPockets: { bool: false, menu: style }
+
+pieces:
+  # One shape front and back: a quarter of the skirt on the fold, its side seams alike
+  frontSkirt:
+    part: dungareeSkirt
+    which: front
+    nr: 1
+    label: skirtFront
+    options: [waistEase, seatEase, skirtLength, skirtFlare, sideOpening, hipPockets]
+    measurements: [waist, seat, waistToSeat, waistToFloor]
+    let:
+      _q: waist * (1 + waistEase) / 4
+      waist: _q
+      seat: max(seat * (1 + seatEase) / 4, _q)
+      seatDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      flare: skirtFlare
+      opening: waistToSeat * sideOpening
+      # Hip pocket: its mouth below the waist, near the side
+      pocket: { x: _q * 0.36, y: waistToSeat * 0.3, w: _q * 0.52, h: "min(_q * 0.6, length * 0.78 - y)", if: hipPockets } # clear of a short hem
+  backSkirt:
+    part: dungareeSkirt
+    which: back
+    nr: 2
+    label: skirtBack
+    options: [waistEase, seatEase, skirtLength, skirtFlare, sideOpening, seatPockets]
+    measurements: [waist, seat, waistToSeat, waistToFloor]
+    let:
+      _q: waist * (1 + waistEase) / 4
+      waist: _q
+      seat: max(seat * (1 + seatEase) / 4, _q)
+      seatDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      flare: skirtFlare
+      opening: waistToSeat * sideOpening
+      pocket: { x: _q * 0.28, y: waistToSeat * 0.42, w: _q * 0.52, h: "min(_q * 0.6, length * 0.78 - y)", if: seatPockets }
+  # The bibs, each cut twice: one is its facing
+  frontBib:
+    part: dungareeBib
+    which: front
+    after: frontSkirt
+    nr: 3
+    label: frontBib
+    options: [bibHeight, bibWidth, bibSide, braceWidth, bibPocket]
+    measurements: [hpsToWaistFront, hpsToWaistBack]
+    let:
+      height: hpsToWaistFront * bibHeight
+      side: hpsToWaistFront * bibSide
+      top: bibWidth
+      strap: hpsToWaistBack * braceWidth
+      _p: skirt.dungaree.front.waist * bibWidth
+      pocket: { y: -height * 0.72, w: _p * 1.3, h: "min(_p * 1.2, height * 0.5)", if: bibPocket }
+  backBib:
+    part: dungareeBib
+    which: back
+    after: backSkirt
+    nr: 4
+    label: backBib
+    options: [backBibHeight, backBibWidth, bibSide, braceWidth]
+    measurements: [hpsToWaistFront, hpsToWaistBack]
+    let:
+      height: hpsToWaistBack * backBibHeight
+      side: hpsToWaistFront * bibSide
+      top: backBibWidth
+      strap: hpsToWaistBack * braceWidth
+  # Over the shoulder from the back bib's top to the front's, and the spare
+  brace:
+    part: strip
+    after: [frontBib, backBib]
+    nr: 5
+    cut: 2
+    fold: true
+    options: [braceWidth, braceSpare]
+    measurements: [hpsToWaistFront, hpsToWaistBack]
+    length: hpsToWaistFront - skirt.bib.front.height + hpsToWaistBack - skirt.bib.back.height + hpsToWaistBack * braceSpare
+    width: hpsToWaistBack * braceWidth
+  # The side openings, from the top of the bib's side to the notch: a stand on the back's edge, which
+  # goes under the front, and a facing on the front's
+  sideStand:
+    part: strip
+    after: [frontBib, backSkirt]
+    nr: 6
+    cut: 2
+    fold: true
+    length: skirt.bib.front.side + skirt.dungaree.front.opening.at + 15
+    width: 30
+  sideFacing:
+    part: strip
+    after: [frontBib, frontSkirt]
+    nr: 7
+    cut: 2
+    length: skirt.bib.front.side + skirt.dungaree.front.opening.at + 15
+    width: 35
+  bibPocketPiece:
+    part: polygon
+    after: frontBib
+    nr: 8
+    label: bibPocket
+    if: bibPocket
+    let:
+      _p: skirt.dungaree.front.waist * bibWidth
+      w: _p * 1.3
+      h: min(_p * 1.2, skirt.bib.front.height * 0.5)
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+    allowance: [3, 1, 1, 1]
+  hipPocket:
+    part: polygon
+    after: frontSkirt
+    nr: 9
+    label: hipPocket
+    cut: 2
+    if: hipPockets
+    let:
+      w: skirt.dungaree.front.pocket.w
+      h: skirt.dungaree.front.pocket.h
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+    allowance: [3, 1, 1, 1]
+  seatPocket:
+    part: polygon
+    after: backSkirt
+    nr: 10
+    label: seatPocket
+    cut: 2
+    if: seatPockets
+    let:
+      w: skirt.dungaree.back.pocket.w
+      h: skirt.dungaree.back.pocket.h
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+    allowance: [3, 1, 1, 1]
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  long:
+    name: Long
+    description: A skirt to the lower calf with a little less spread, and pockets on the back as well.
+    options: { skirtLength: 0.8, skirtFlare: 0.16, seatPockets: true }
+  straight:
+    name: Straight skirt
+    description: "A short skirt with hardly any flare, closer at the waist and seat: a dungaree skirt with a bib."
+    options: { skirtLength: 0.42, skirtFlare: 0.04, waistEase: 0.1, seatEase: 0.1 }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { frontSkirt: 1, backSkirt: 2, frontBib: 3, backBib: 4, brace: 5, sideStand: 6, sideFacing: 7, bibPocketPiece: 8, hipPocket: 9, seatPocket: 10 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish the raw edges" }
+    TS: { name: topstitch, key: turn the edges in and topstitch }
+    HS: { name: hem, key: turn and stitch the hem }
+    BH: { name: buttonhole, key: machine buttonhole }
+  codes:
+    P:
+      name: patch pocket placement
+      stitch: TS
+      kind: placement
+      at: [{ part: frontSkirt, path: pocket, along: 0.12, optional: true }, { part: backSkirt, path: pocket, along: 0.12, optional: true }, { part: frontBib, path: pocket, along: 0.5, optional: true }]
+    W:
+      name: bib to skirt
+      stitch: SS
+      at: [{ part: frontSkirt, between: [waistCentre, waistSide] }, { part: frontBib, between: [footCentre, footSide] }, { part: backSkirt, between: [waistCentre, waistSide] }, { part: backBib, between: [footCentre, footSide] }]
+    O:
+      name: side opening, stand and facing
+      stitch: SS
+      at: [{ part: frontSkirt, between: [waistSide, openingFoot] }, { part: backSkirt, between: [waistSide, openingFoot] }]
+    S:
+      name: side seam below the opening
+      stitch: SS
+      at: [{ part: frontSkirt, between: [openingFoot, hemSide] }, { part: backSkirt, between: [openingFoot, hemSide] }]
+    F:
+      name: bib edges and facing
+      stitch: SS
+      at: [{ part: frontBib, between: [sideTop, topSide] }, { part: backBib, between: [sideTop, topSide] }]
+    R:
+      name: brace ends
+      stitch: SS
+      at: [{ part: backBib, between: [strapIn, topSide] }]
+    H:
+      name: hem
+      stitch: HS
+      at: [{ part: frontSkirt, between: [hemCentre, hemSide] }, { part: backSkirt, between: [hemCentre, hemSide] }]
+    BH:
+      name: buttonholes
+      stitch: BH
+      kind: closure
+      at: [{ part: frontSkirt, snippet: buttonhole }, { part: frontBib, snippet: buttonhole }]

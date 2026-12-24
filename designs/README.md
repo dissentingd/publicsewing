@@ -102,6 +102,7 @@ without declaring them, so they are listed in our package.json.
 | `boxer-shorts/` | Loose woven boxer shorts on Titan with an elastic casing, balanced curved hems and optional front patch pockets; no fly. Inspired by Aldrich's menswear methods (2006). [BRIEF.md](boxer-shorts/BRIEF.md) | draft (not sewn) | not draped |
 | `leggings/` | Four-way stretch leggings with one front/back leg piece, no outseam, equalized inseams and an elastic waist casing; inspired by Cole's method. [BRIEF.md](leggings/BRIEF.md) | draft (not sewn) | not draped |
 | `sleepsuit/` | Cuffed infant jersey one-piece with a crotch gusset and front and inner-leg snap openings. [BRIEF.md](sleepsuit/BRIEF.md) | draft (not sewn; safety conditions) | not draped |
+| `dungaree-dress/` | Bib-and-brace dress: a flared skirt on the fold, front and back alike, with scooped front and back bibs, braces, patch pockets and buttoned sides; for any size. Inspired by Aldrich's children's wear methods (2009). [BRIEF.md](dungaree-dress/BRIEF.md) | draft (not sewn) | not draped |
 | `dungarees/` | Work dungarees with a raised back continuous with the trouser, shaped bib, fly and braces. [BRIEF.md](dungarees/BRIEF.md) | draft (not sewn) | not draped |
 | `coverall/` | Waist-seamed coverall with back yoke, convertible collar, patch pockets and two-piece trousers. [BRIEF.md](coverall/BRIEF.md) | draft (not sewn) | not draped |
 | `cowl-top/` | Darted Bella shell with a separate bias-cut inset cowl. [BRIEF.md](cowl-top/BRIEF.md) | draft (not sewn) | not draped |

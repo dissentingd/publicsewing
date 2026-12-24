@@ -2217,3 +2217,18 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 >
 > Leave out: ribbing at the cuffs, hem or neck, a cowl or turtleneck, a closed front, a zip, pockets,
 > a drawstring, a row of buttons, a person.
+
+### dungaree-dress.long: Long dungaree dress
+> A **dungaree dress** in mid-blue denim on an invisible form, front three-quarter view. A **front bib with scooped
+> sides** and one patch pocket, two braces fastened to it with clips, sewn at the waist to a **softly flared skirt to
+> the lower calf** with **no centre seam**. **Two buttons at each side, at the waist and hip**, two square patch pockets
+> at the hips. Plain background, clean technical editorial illustration.
+>
+> Leave out: a fly, trouser legs, gathers, a belt, a front button row, a shirt underneath, a person.
+
+### dungaree-dress.straight: Straight dungaree dress
+> The same dungaree dress in dark denim with a **short, nearly straight skirt ending above the knee**. A front bib with
+> scooped sides and one patch pocket, two braces with clips, two buttons at each side, two square hip patch pockets. Front
+> three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: a fly, trouser legs, gathers, a belt, a front button row, a shirt underneath, a person.

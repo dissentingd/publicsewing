@@ -456,3 +456,5 @@ Joseph-Armstrong's strapless foundation chapter informed designs/strapless-dress
 Cole's halter dress chapter informed designs/halter-dress (2026-12-03). The woven Bella adaptation has a narrow front halter, low back, two neck ties and raised skirt join; the scan remains private.
 
 Aldrich's children's school blazer informed the patch pocket sizes of the sack coat's `blazer` variant (2026-12-24), and her women's wear wing collar the formal shirt's `wing-collar` variant. The held scans remain private.
+
+Aldrich's children's dungaree skirt informed designs/dungaree-dress (2026-12-24): a spread panel skirt with separate front and back bibs, drafted from measurements with no block. The held scan stays private.
