@@ -865,8 +865,8 @@ options:
   fallCurve:
     title: Collar curve
     description: >
-      How much the turned-down collar curves. More makes its outer edge longer, so it covers the stand's
-      seam more easily. 0 is a slight curve.
+      How much the turned-down collar curves. More makes its outer edge longer, so it lies lower and covers
+      its seam more easily. 0 is a slight curve.
   collarSpring:
     title: Collar spring
     description: >

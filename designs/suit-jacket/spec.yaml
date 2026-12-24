@@ -32,7 +32,7 @@ options:
   lapelWidth: { pct: 22, min: 14, max: 32, of: neck, menu: style } # from the crease
   gorgeAt: { pct: 55, min: 30, max: 80, menu: style } # along the front neck from the neck point
   collarWidth: { pct: 19 }
-  collarSpring: { pct: 13, min: 5, max: 30, menu: style } # x the collar's neck edge
+  fallCurve: { deg: 0, min: 0, max: 30, menu: style } # CB to the gorge; 0: the first draft's slight curve
   breastPockets: { bool: true }
   pocketFlaps: { bool: true, menu: style }
   ventLength: { pct: 110 } # x waistToSeat, up from the hem
@@ -88,11 +88,12 @@ pieces:
   collar:
     after: [back, front]
     measurements: [neck]
-    options: [collarWidth, collarSpring]
+    options: [collarWidth, fallCurve]
     ops:
       - collar:
           target: coat.back.neck + coat.lapel.neck
-          spring: target * collarSpring
+          spring: target * 0.13
+          turn: if(fallCurve > 0, fallCurve, null)
           width: neck * collarWidth
           point: neck * 0.08
           nr: 6
