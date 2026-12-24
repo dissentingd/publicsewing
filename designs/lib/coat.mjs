@@ -35,6 +35,13 @@ export const adaptedCredit = (source) => {
     return ["Our own interpretation, inspired by Armstrong, Patternmaking for Fashion Design (2010), and Aldrich (2015).", 'More: publicsewing.org/sources#armstrong']
   if (/Central Board of Secondary Education/.test(source ?? ''))
     return ['Our own design, inspired by CBSE and NIFT, Basic Pattern Development, Class XII (2014).', 'More: publicsewing.org/sources#cbse']
+  // Aldrich's three books, each by its own title
+  if (/Aldrich, Metric Pattern Cutting for Menswear/.test(source ?? ''))
+    return ['Our own design, inspired by Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (2006).', 'More: publicsewing.org/sources#aldrich-menswear']
+  if (/Aldrich, Metric Pattern Cutting for Children/.test(source ?? '')) {
+    const cole = /Julie Cole/.test(source) ? ', and Julie Cole (2016)' : ''
+    return [`Our own design, inspired by Winifred Aldrich, Metric Pattern Cutting for Children's Wear (2009)${cole}.`, 'More: publicsewing.org/sources#aldrich-childrens']
+  }
   if (/Aldrich/.test(source ?? ''))
     return ["Our own design, inspired by Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (2015).", 'More: publicsewing.org/sources#aldrich']
   if (/Armstrong/.test(source ?? ''))
