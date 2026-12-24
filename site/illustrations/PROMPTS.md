@@ -44,6 +44,22 @@ viewer's right.
 >
 > Leave out: a separate waistband, pleats, cuffs, belt loops, an elastic waist, very short legs.
 
+### shorts.cargo: Cargo shorts
+> **Men's cargo shorts** in olive cotton twill on an invisible figure. A **plain flat front**, zip fly, separate
+> waistband with belt loops, side-seam pockets. **One large patch pocket on the front of each thigh**, a little
+> deeper than wide, with a **folded bellows at each side** and a **buttoned rectangular flap**. Straight legs **to the
+> knee**, plain hems. Front three-quarter view, plain background, clean technical editorial illustration.
+>
+> Leave out: pleats, turn-ups, drawstrings, zips on the pockets, an elastic waist, a person.
+
+### shorts.bermuda: Bermuda shorts
+> **Men's tailored Bermuda shorts** in stone cotton on an invisible figure. **One small stitched dart in each
+> front**, zip fly, separate waistband with belt loops, side-seam pockets. **Straight legs ending just above the
+> knee**, each with a **narrow turn-up** about an inch and a half deep. Front three-quarter view, plain background,
+> clean technical editorial illustration.
+>
+> Leave out: pleats, cargo pockets, flaps, an elastic or drawstring waist, a person.
+
 ### jeans: Jeans
 > **Classic five-pocket jeans** in mid-blue rigid denim with gold-orange topstitching, full length, on an
 > invisible figure. **A shaped waistband about an inch and a half deep** with five belt loops and a metal
@@ -172,6 +188,15 @@ viewer's right.
 > view on a man, full length to the knee, plain background, clean technical editorial illustration.
 >
 > Leave out: a third button, peaked lapels, a back vent, sleeve buttons, a belt, padded or wide shoulders.
+
+### sack-coat.blazer: Blazer
+> A **single-breasted navy wool blazer** on an invisible figure, hanging straight from the chest, length just
+> covering the seat. **Three buttons**, **notched lapels** rolling to the top button just below the chest. **Three
+> patch pockets with rounded lower corners and no flaps**: a small one on the wearer's left breast and two larger
+> ones below the waist. **Rounded front corners.** Plain two-piece sleeves. Front three-quarter view, plain
+> background, clean technical editorial illustration.
+>
+> Leave out: pocket flaps, a badge or crest, piping, a second row of buttons, sleeve buttons, a vent, a person.
 
 ### sack-coat: Sack coat
 > A **man's single-breasted sack suit jacket** of about 1918, in plain dark grey or navy worsted. **Straight
@@ -945,6 +970,15 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 >
 > Leave out: a third or fourth sleeve, a back view, sleeves spread out flat, a pointed pocket, a tie, epaulettes, a
 > second pocket, pocket flaps, French cuffs or cufflinks, a button-down collar, darts, a contrasting collar, a person.
+
+### dress-shirt.grandad: Grandad shirt
+> The same classic button-through white cotton shirt on an invisible form, with a **narrow band collar standing
+> round the neck, no turn-down collar**, its front ends **rounded** and meeting at the throat button. Seven small
+> buttons, one plain square patch pocket on the wearer's left breast, long sleeves pleated into buttoned barrel
+> cuffs, rounded front hem corners. Front three-quarter view, plain background, clean technical editorial
+> illustration.
+>
+> Leave out: a turn-down collar or lapels, a half placket, pocket flaps, a person.
 
 ### norfolk-jacket: Norfolk jacket
 > **A belted tweed jacket: one seam across the chest on each side, three narrow pleats running from that seam down to the belt,
@@ -2114,6 +2148,14 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > view on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: breast pockets, sleeve buttons, studs, ruffles, wing collar, a person.
+
+### formal-shirt.wing-collar: Wing-collar evening shirt
+> The crisp white cotton formal shirt with a **stiff standing wing collar**: a plain high band round the neck whose
+> **two small pointed front corners fold outward and down**. A rectangular bib of four fine vertical pintucks each
+> side of the buttoned opening, long sleeves, double French cuffs with cufflinks. Front three-quarter view on an
+> invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: a turn-down collar, a bow tie, breast pockets, ruffles, a person.
 
 ### slip.dress: Slip dress
 > The same bias-cut woven slip extended to a below-knee dress, with narrow shoulder straps,

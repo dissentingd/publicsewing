@@ -99,10 +99,34 @@ chosen by what the wardrobe lacks and what each unblocks for the least new code,
 categories: never by working through a book's chapters or list of blocks. A row in a book not yet in
 use also confirms that book.
 
+M20–M40 were added 2026-12-24 from Aldrich's three books, after comparing them with the catalog;
+rows are in suggested order (options on existing designs first, then the largest gaps), so their
+numbers aren't. The plates of most were looked at, not drafted from. Threadloop hasn't been searched
+for any of them: do that first.
+
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M11 | `smock-dress`, `shirt-dress` | Smock dress, shirt dress (children's first) | Aldrich 2009 children's wear | `childs-dress` or `shift-dress` | C | Buildable types with no source yet | open |
-| M18 | `swimsuit` | Swimsuit and leotard | Cole 2016; Joseph-Armstrong 2010 | new knit body | I | Swim and sports knit: lining, elastic edges | open |
+| M23 | `dungarees` (`dress` variant) | Dungaree dress | Aldrich 2009 children's wear (dungaree skirts) | `dungarees` | A | The bib, braces and pockets stay; a flared skirt replaces the legs. If the legs can't be swapped by option, make it a design | open |
+| M11a | `shirt-dress` | Shirt dress, adults' and children's | Aldrich 2015 women's wear (yoked, gathered, belted); Aldrich 2009 children's wear (shirt-style dress) | `shirtwaist-dress` | C | Compare with `shirtwaist-dress` first: what's new is the shirt yoke, front strap, collar and cuffs. A variant if that's only options | open |
+| M11b | `smock-dress` | Smocked dress, children's first | Aldrich 2009 children's wear | `childs-dress` | C | Front fullness gathered into a yoke, three times its width in the source. Supplies shirring or smocking (a gap): mark the smocking depth and rows | open |
+| M20 | `trench-coat` | Trench coat | Aldrich 2015 women's wear | `raincoat` or `ulster` | D | Double-breasted, storm flaps front and back, back pleat, shoulder and sleeve straps. The source's sleeve is set in; ours may offer the raglan. Supplies the wrist strap (`cuff-tab`) | open |
+| M21 | `track-jacket` (`raglan` fleece variant) | Track jacket and fleece jacket | Aldrich 2015 women's wear; Aldrich 2006 menswear | `cardigan` on Bibi | I | Zip front, rib cuffs and hem, stand collar; pairs with `joggers`. The raglan needs a knit raglan sleeve: build the set-in jacket first | open |
+| M18 | `swimsuit`, `bodysuit` | Swimsuit, leotard and bodysuit | Aldrich 2015 women's wear (separate body and swim blocks); Aldrich 2009 children's wear; Cole 2016; Joseph-Armstrong 2010 | new knit body | I | Swim and sports knit: lining, elastic edges, crotch gusset. Aldrich drafts the body from measurements, so start there and use Cole for stretch | open |
+| M25 | `collarless-jacket` (`peplum` variant) | Collarless dressmaker jacket | Aldrich 2015 women's wear | `tailored-jacket` | E | Round neck, side panel, welt pockets, one-piece sleeve; the variant adds a flared peplum from the waist | open |
+| M26 | `straight-skirt` (`godet` variant) | Straight skirt with a back vent | Aldrich 2015 women's wear | `two-piece-skirt` | B | We lack one (only FreeSewing's Penelope). The source gives inverted pleats, not a vent, so the vent is ours. Supplies `skirt-pencil`, which the knit skirt needs; the variant is panelled with godets | open |
+| M24 | `bathrobe` | Bathrobe with sleeves cut in one | Aldrich 2006 menswear; Aldrich 2009 children's wear | `kimono-dress` for the sleeve, `dressing-gown` for the roll collar and belt | D | Easier to sew than `dressing-gown`, which has set-in sleeves. The children's draft adds an underarm gusset. A robe with a kimono-cut sleeve, not a traditional kimono: name and mark it so | open |
+| M36 | `jersey-pyjamas` | Knit pyjamas, children's first | Aldrich 2009 children's wear | `t-shirt` or Bibi, and `joggers` | I | Easy top with rib neck and cuffs, one-piece pull-on trousers; long and short versions. Children's nightwear has flammability rules: state them, and review fit and fabric before offering it | open |
+| M38 | `wrap-top` | Wrap top with a midriff band | Aldrich 2015 women's wear | `wrap-dress` | I | FreeSewing's Tina, the only one listed, is held. Gathers at the midriff from the bust dart; a variant of `wrap-dress` if the skirt can be dropped | open |
+| M27 | `tunic-top` (`smock` variant) | Square-yoked jersey tunic | Aldrich 2015 women's wear | `shift-dress` or Bibi | I | Gathered body below a yoke, elastic waist casing; the variant has a flared body and gathered sleeves. Knit, unlike the tree's woven tunic with a split neck | open |
+| M39 | `shirt-jacket` | Shirt jacket (shacket) | Aldrich 2006 menswear (easy overjacket) | `chore-coat` or `service-shirt` | D | Front and back yokes, patch pockets, underarm ease in the sleeve. Must differ from `chore-coat` in more than its yoke, or be its variant | open |
+| M40 | `safari-jacket` | Safari jacket | Aldrich 2006 menswear (semi-fitted jacket) | `hunting-coat` | D | Four flapped patch pockets, shoulder straps, belt. The source's belt spans the back only; a full belt is our choice | open |
+| M28 | `swing-coat` | Swing coat | Aldrich 2015 women's wear | `kimono-jacket` or `balmacaan` | E | Raglan seams taken from a sleeve cut in one, flared panels, shaped collar. A new silhouette for us | open |
+| M31 | `sports-skirt` | Sports skirt with attached shorts | Aldrich 2015 women's wear | `leggings` | I | Flared knit skirt over fitted pants. After M18, which supplies the knit leg edges, and M26 | open |
+| M32 | `t-shirt-dress` (`panelled` variant) or `knit-dress` | Fitted panelled knit dress | Aldrich 2015 women's wear | `t-shirt-dress` | I | Front side panels shape the waist without darts | open |
+| M33 | `pleated-dress` | Pleated dress with a low waistband | Aldrich 2015 women's wear | `shift-dress` | C | Square neck, pleats from a yoke, a band at the hip, pleated skirt. Compare with `childs-dress` and `fitted-dress.dropped` | open |
+| M35 | `yoked-duster` | Full-backed coat with over-yokes | Aldrich 2006 menswear | `overcoat` | D | Back gathered into a yoke under a loose cape yoke, back vent, strap front, tie belt | open |
+| M30 | `baby-dungarees`; `sleepsuit` (`footed` variant) | Baby dungarees, footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | Snap opening along the inner legs. Needs the infant safety review (`designs/safety`) before baby sizes are offered | open |
+| M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
 | M19 | — | Kim and Kim, *Patternmaking for Menswear* | On hold until the maintainer's print copy arrives | — | — | — | held |
 
 ### FreeSewing designs
@@ -123,11 +147,14 @@ The Bella, Bibi, Noble blocks, rib bands (B1–B4) and our designs on them (K1�
 Every element of these is covered (`COVERAGE.md`, ◐), so each is a spec on an existing base. Queue them
 when a source turns up, or as our own designs.
 
-Button-down collar shirt (a `dress-shirt` variant), overshirt, grandad shirt, shirtwaist blouse,
-shawl-collar waistcoat, utility vest, blazer (a sack-coat variant), safari jacket, shirt jacket,
-kimono robe, wrap coat, poncho, neckerchief, track jacket, blouson dress. (Wide-leg trousers, shirt
-and smock dresses, coverall, dungarees, boxer shorts, camisole, T-shirt dress and undershirt are
-queued above, from the modern books.)
+Button-down collar shirt (a `dress-shirt` variant), shirtwaist blouse, shawl-collar waistcoat,
+utility vest, wrap coat, poncho, neckerchief, blouson dress. (The overshirt is covered by the shirt
+jacket, M39. The blazer, grandad shirt, safari jacket, bathrobe and track jacket are queued above.)
+
+**In Aldrich's books but not queued:** the denim jacket and swim trunks (listed from FreeSewing: Devon,
+Shin); anoraks, duffle coat, nightshirt, waistcoat, jeans and gored, circular and yoke skirts (built);
+medical trousers (a pull-on trouser only, with nothing on what scrubs need); the lingerie block's
+petticoats (close to `slip` and `princess-dress`; still research).
 
 ### Source-backed follow-ups
 

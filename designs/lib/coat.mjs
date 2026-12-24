@@ -851,9 +851,11 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
  * stored too, as `outer`, for the collar sewn to it. `title`: the part's title. `fold: 'front'`
  * (a garment opening at the back; `point` 0): cut on the fold at the front end instead, the CB
  * end open with an allowance, so that the collar opens with the garment. `shoulder`: the back
- * neck's length; names `shoulderNeck`, where the neck edge meets the shoulder seam.
+ * neck's length; names `shoulderNeck`, where the neck edge meets the shoulder seam. A negative
+ * `spring` curves a band the other way, up toward the front, so it stands in to the neck; `round`
+ * rounds its front end's outer corner by that radius.
  */
-export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder }) {
+export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
   const { points, paths, Path, Point, store, sa, macro, part } = sh
   const atFront = fold === 'front'
   // Square to a fold at the front, or the cut piece would come to a shallow V there
@@ -877,9 +879,20 @@ export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'c
   points.tipCp = towardCb(points.tip, points.cbOuter, span)
 
   // Counter-clockwise on the page (outer edge first), so the allowance offsets outward
+  const outer = new Path().move(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip)
+  // `round`: the front end's outer corner rounded by this radius (a band collar)
+  const r = Math.min(round, points.tip.dist(points.frontNeck) * 0.9)
+  let edge = outer
+  if (r > 0 && !atFront) {
+    points.roundStart = outer.shiftAlong(outer.length() - r)
+    points.roundEnd = points.tip.shiftTowards(points.frontNeck, r)
+    edge = outer
+      .split(points.roundStart)[0]
+      .curve(points.roundStart.shiftFractionTowards(points.tip, 0.55), points.roundEnd.shiftFractionTowards(points.tip, 0.55), points.roundEnd)
+  }
   paths.saBase = atFront
     ? paths.neck.reverse().line(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip).hide()
-    : new Path().move(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip).line(points.frontNeck).join(paths.neck.reverse()).hide()
+    : edge.line(points.frontNeck).join(paths.neck.reverse()).hide()
   paths.seam = paths.saBase.clone().close().unhide().addClass('fabric')
   paths.neck.hide()
   // The two ends of the fold, in the direction that puts the piece on the macro's inner side
@@ -896,6 +909,74 @@ export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'c
     { cut: 1, from: 'interfacing', onFold: true },
   ])
   title(macro, { at: new Point(span * 0.45, spring + width * 0.45), nr, title: label, scale: 0.5 })
+  return part
+}
+
+/**
+ * A wing collar, on the fold at CB: a standing band in one with the wings that turn out at the
+ * front. Its neck edge (`target` long, `rise` higher at the front than at CB) runs to the front
+ * edge; the band is `width` high at CB and `front` high at CF, where the wing starts, with a
+ * rounded lap (`ext`) past CF for the button. The wing's tip stands `wing` above the neck edge
+ * and `point` past CF. The dashed line is the wing's crease.
+ */
+export function draftWingCollar(sh, { target, ext, rise = 0, width, front, wing, point = 0, nr = 6, title: label = 'wingCollar' }) {
+  const { points, paths, Path, Point, store, sa, macro, part, snippets, Snippet } = sh
+  points.cbNeck = new Point(0, -rise)
+  let span = target
+  for (let run = 0; run < 20; run++) {
+    points.frontNeck = new Point(span, 0)
+    points.cbNeckCp = points.cbNeck.shift(0, span * 0.5)
+    points.frontNeckCp = points.frontNeck.shiftFractionTowards(points.cbNeck, 0.35)
+    paths.neck = new Path().move(points.cbNeck).curve(points.cbNeckCp, points.frontNeckCp, points.frontNeck)
+    const delta = paths.neck.length() - target
+    if (Math.abs(delta) < 0.2) break
+    span -= delta
+  }
+  points.cfNeck = paths.neck.shiftAlong(target - ext)
+  points.wingBase = points.cfNeck.shift(-90, front)
+  points.tip = new Point(points.cfNeck.x + point, points.cfNeck.y + wing)
+  points.cbOuter = points.cbNeck.shift(-90, width)
+  points.wingStart = points.cbOuter.shift(0, span * 0.5)
+  points.wingStartCp = points.wingStart.shift(0, span * 0.22)
+  points.tipCp = new Point(points.tip.x - span * 0.15, points.tip.y - (wing - width) * 0.55)
+  points.lapCp1 = points.wingBase.shift(0, ext * 0.7)
+  points.lapCp2 = points.frontNeck.shift(-90, front * 0.6)
+  const outer = new Path().move(points.cbOuter).line(points.wingStart).curve(points.wingStartCp, points.tipCp, points.tip)
+  // Outer edge first, as draftCollar, so the allowance offsets outward
+  paths.saBase = outer
+    .clone()
+    .line(points.wingBase)
+    .curve(points.lapCp1, points.lapCp2, points.frontNeck)
+    .join(paths.neck.reverse())
+    .hide()
+  paths.seam = paths.saBase.clone().close().unhide().addClass('fabric')
+  paths.neck.hide()
+  if (sa) {
+    // The notch under the wing is an inside corner: the two sides' allowances stop where they cross
+    let wingOff = outer.clone().line(points.wingBase).offset(sa)
+    let lapOff = new Path()
+      .move(points.wingBase)
+      .curve(points.lapCp1, points.lapCp2, points.frontNeck)
+      .join(paths.neck.reverse())
+      .offset(sa)
+    const at = wingOff.intersects(lapOff)[0]
+    if (at) {
+      wingOff = wingOff.split(at)[0]
+      lapOff = lapOff.split(at)[1]
+    }
+    paths.sa = new Path().move(points.cbOuter).line(wingOff.start()).join(wingOff).join(lapOff).line(points.cbNeck).addClass('fabric sa')
+  }
+  points.creaseTop = outer.intersectsX(span * 0.72)[0] ?? points.wingStart
+  paths.crease = new Path().move(points.wingBase).line(points.creaseTop).addClass('mark dashed').addText('fold', 'center text-sm')
+  points.button = points.cfNeck.shift(-90, front * 0.5)
+  snippets.buttonhole = new Snippet('buttonhole', points.button)
+  store.set('coat.collar', { neck: paths.neck.length(), target })
+  macro('cutonfold', { from: points.cbOuter, to: points.cbNeck, grainline: true })
+  store.cutlist.setCut([
+    { cut: 2, from: 'fabric', onFold: true },
+    { cut: 1, from: 'interfacing', onFold: true },
+  ])
+  title(macro, { at: new Point(span * 0.3, -rise + width * 0.45), nr, title: label, scale: 0.4 })
   return part
 }
 

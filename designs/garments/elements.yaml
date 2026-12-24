@@ -95,7 +95,7 @@ elements:
   cuff-rib:
     { name: Knit rib cuff, group: cuff, status: covered, lib: [rib], seen: [turtleneck], note: "The rib piece type (lib/rib.mjs), or Bibi's own cuffs (useCuffRibbing)", freesewing: [sven, hugo, huey, jett] }
   cuff-tab:
-    { name: Strap and button at the wrist, group: cuff, status: partial, lib: [polygon], note: "A strap can be a polygon; no placement on the sleeve" }
+    { name: Strap and button at the wrist, group: cuff, status: partial, lib: [polygon], note: "A strap can be a polygon; no placement on the sleeve", queue: "M20" }
 
   # --- Necklines ---
   neck-round:
@@ -231,7 +231,7 @@ elements:
   tucks:
     { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: covered, lib: [polygon], seen: [formal-shirt], note: "Applied shirt-front bib includes four tuck allowances and fold/stitch guides per side" }
   shirring:
-    { name: Shirring or smocking, group: shaping, status: gap }
+    { name: Shirring or smocking, group: shaping, status: gap, queue: "M11b" }
 
   # --- Skirts ---
   skirt-gored:
@@ -249,7 +249,7 @@ elements:
   skirt-divided:
     { name: Divided skirt, group: skirt, status: covered, lib: [culotte], seen: [culottes, riding-skirt] }
   skirt-pencil:
-    { name: Straight pencil skirt with a vent, group: skirt, status: partial, lib: [skirtLayout], note: "No back vent on skirts", freesewing: [penelope] }
+    { name: Straight pencil skirt with a vent, group: skirt, status: partial, lib: [skirtLayout], note: "No back vent on skirts", freesewing: [penelope], queue: "M26" }
   skirt-tiered:
     { name: Tiered skirt, group: skirt, status: covered, lib: [polygon], seen: [tiered-skirt] }
 

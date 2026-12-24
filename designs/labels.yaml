@@ -816,7 +816,7 @@ options:
   neckFinish:
     title: Neck finish
     description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar }
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.

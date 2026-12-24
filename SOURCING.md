@@ -113,7 +113,7 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | ЕМКО СЭВ т.3 (1988) `emko` | A (tables) | windbreaker, quilted jacket, winter coat, topcoat, jacket, waistcoat, trousers |
 | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans, fitted-dress raised-waist variant, bias slip and slip dress, formal shirt |
 | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt |
-| Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts |
+| Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts, dungarees, Bermuda shorts (front dart) |
 | CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta, Bella-based choli blouse |
 | Simons, *Drafting Pants and Overalls* (1916) `draftingpantsove00simo` | A | work pants, breeches, bib overall, overall pants, peg-top pants, turn-ups |
 | Simons, *Drafting Trousers for Men, Boys, Women* (1945, not renewed) `simonsdraftingtrousers1945` | A | slacks, shorts, women's trousers, jodhpurs |
@@ -454,3 +454,5 @@ Aldrich's children's overgarment chapter informed designs/duffle-coat (2026-12-0
 Joseph-Armstrong's strapless foundation chapter informed designs/strapless-dress (2026-12-03). Noble princess panels are trimmed to an upper edge, lined, and marked for internal boning. The source scan remains private.
 
 Cole's halter dress chapter informed designs/halter-dress (2026-12-03). The woven Bella adaptation has a narrow front halter, low back, two neck ties and raised skirt join; the scan remains private.
+
+Aldrich's children's school blazer informed the patch pocket sizes of the sack coat's `blazer` variant (2026-12-24), and her women's wear wing collar the formal shirt's `wing-collar` variant. The held scans remain private.

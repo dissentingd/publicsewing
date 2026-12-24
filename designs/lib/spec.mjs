@@ -15,6 +15,7 @@ import {
   draftPulloverNeck,
   draftCoatHem,
   draftCollar,
+  draftWingCollar,
   draftShawl,
   draftNotchLapel,
   draftBackVent,
@@ -101,6 +102,8 @@ export const operations = {
   // A zip up the front edge (after coatFront)
   zip: { run: placeZip },
   collar: { run: draftCollar, literal: ['key', 'title'] },
+  // A one-piece standing collar with turned-out wings (a formal shirt's)
+  wingCollar: { run: draftWingCollar, literal: ['title'] },
   markPocket: { run: (sh, { id, pocket }) => markPocket(sh, id, pocket), literal: ['id'] },
   store: { run: ({ store }, { key, value }) => store.set(key, value), literal: ['key'] },
   // A block's piece as it is, with our title in place of its own and no logo (Bibi's pieces)
@@ -587,7 +590,7 @@ function lookupIn(sh, block, local) {
       // `in` first: reading a missing name logs a FreeSewing warning
       if (head in measurements && measurements[head] !== undefined) return measurements[head]
       if (head in options && options[head] !== undefined) return options[head]
-    } else if (head === 'coat' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans') return store.get(name)
+    } else if (head === 'coat' || head === 'blouse' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans') return store.get(name)
     // A value the block stores under its own name (Bibi's `neckSizeBack`): `block.<key>`
     else if (head === 'block') return store.get(rest.join('.'))
     else {

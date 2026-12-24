@@ -49,6 +49,14 @@ gives the catalog its plain everyday shirt.
 | Sleeve | Slit faced to take buttons; fullness pleated in | `sleeveSlit` 90% of the wrist up from the hem, in the middle of the sleeve's back half, bound by a continuous placket; the hem (`cuffEase` 75% over the wrist) pleated into the cuff |
 | Pocket | (the coat shirt's out-breast pocket) | One plain breast pocket, left front, `pocketShape` square |
 
+## Variants
+`grandad`: Grandad shirt (`neckFinish: band`, `standHeight` 7% of the neck, about 2.7 cm on 38). The collar
+stand on its own, without the fall. As a band it curves up to the front by 3% of its length, so that it
+stands in to the neck, and its front corner is rounded: ours, after the usual standing collar draft. The
+shirt still opens all the way down; a pullover with a half placket would be another garment.
+
+**Threadloop (2026-12-24):** "grandad collar shirt" finds no free pattern.
+
 ## Changes and what isn't modelled
 - **Button-through, not fronted.** Vincent's yoked shirt is a pullover with an inserted front;
   the classic shirt opens all the way down.
@@ -68,7 +76,8 @@ placket (cut 2), breast pocket (cut 1).
 ## Construction
 1. Attach the left breast pocket at P7.
 2. Sew the Y back yoke seam; join the A shoulders. Finish the E front edge with its facings.
-3. Collar: make the fall, sew it between the two stand pieces, then attach the stand at D to the neckline.
+3. Collar: make the fall, sew it between the two stand pieces, then attach the stand at D to the neckline. For a band collar, sew the two stand pieces together
+   along the top and front ends, turn, and attach at D.
 4. Sleeves: bind each slit with the placket strip; set the sleeves at C; close the F underarm and B side seams in
    one, felled.
 5. Pleat each sleeve's hem into its cuff, the cuff lapping past the opening.
