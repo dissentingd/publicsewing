@@ -1263,7 +1263,13 @@ options:
     choices: { two: Two pieces, one: One piece }
   backSleeveInOne:
     title: Back and sleeve together
-    description: Cut the back and back sleeve as one piece, as in the mantle source.
+    description: Cut the back and the whole sleeve as one piece, as in the mantle source. The front then has no sleeve.
+  sleeveTopWidth:
+    title: One-piece sleeve, top width
+    description: How wide the sleeve is where it leaves the body, from the length of the front's slanting edge. Only with the back and sleeve together.
+  sleeveWristWidth:
+    title: One-piece sleeve, wrist width
+    description: How wide the sleeve is at the wrist, from its width at the top. Only with the back and sleeve together.
   sleeveSlit:
     title: Sleeve opening
     description: Length of the bound slit at the back of the sleeve's hem, as a share of the wrist (0 for none).
