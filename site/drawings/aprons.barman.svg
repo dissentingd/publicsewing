@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2015 657"><title>aprons.barman, front and back</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:4.4} .edge{fill:none;stroke:#111;stroke-width:3.2}
+  .seam{fill:none;stroke:#111;stroke-width:2.2}
+  .stitch{fill:none;stroke:#333;stroke-width:1.5;stroke-dasharray:6 3.6;stroke-linecap:butt}
+  .rib{fill:none;stroke:#555;stroke-width:1.2} .zip{fill:none;stroke:#111;stroke-width:5;stroke-dasharray:2.5 2.5;stroke-linecap:butt}
+  .fold{fill:#444;stroke:none} .button{fill:#fff;stroke:#111;stroke-width:2.4} .hole{fill:#111}
+  path,line,circle{stroke-linejoin:round}</style>
+<g id="front" transform="translate(503.9,50)"><path class="cloth" d="M-344.25,0.00 L344.25,0.00 L344.25,567.36 L-344.25,567.36 Z"/>
+<path id="body" class="outline" d="M-344.25,0.00 L344.25,0.00 L344.25,567.36 L-344.25,567.36 Z"/>
+<path class="stitch" d="M335.25,9.00 L335.25,558.36 L-335.25,558.36 L-335.25,9.00 Z"/>
+<path class="edge" d="M278.17,28.37 L300.17,28.37"/>
+<path class="cloth" d="M-344.25,16.22 L-473.85,16.22 L-473.85,40.52 L-344.25,40.52 Z"/>
+<path class="edge" d="M-344.25,16.22 L-473.85,16.22 L-473.85,40.52 L-344.25,40.52 Z"/>
+<circle class="button" data-button="1" cx="-447.93" cy="28.37" r="9"/><circle class="hole" cx="-445.23" cy="31.07" r="1.08"/><circle class="hole" cx="-445.23" cy="25.67" r="1.08"/><circle class="hole" cx="-450.63" cy="31.07" r="1.08"/><circle class="hole" cx="-450.63" cy="25.67" r="1.08"/></g>
+<g id="back" transform="translate(1511.6,50)"><path class="inside" d="M-344.25,0.00 L344.25,0.00 L344.25,567.36 L-344.25,567.36 Z"/>
+<path class="outline" d="M-344.25,0.00 L344.25,0.00 L344.25,567.36 L-344.25,567.36 Z"/>
+<path class="stitch" d="M335.25,9.00 L335.25,558.36 L-335.25,558.36 L-335.25,9.00 Z"/>
+<path class="edge" d="M-278.17,28.37 L-300.17,28.37"/>
+<path class="cloth" d="M344.25,16.22 L473.85,16.22 L473.85,40.52 L344.25,40.52 Z"/>
+<path class="edge" d="M344.25,16.22 L473.85,16.22 L473.85,40.52 L344.25,40.52 Z"/>
+<circle class="button" data-button="1" cx="447.93" cy="28.37" r="9"/><circle class="hole" cx="450.63" cy="31.07" r="1.08"/><circle class="hole" cx="450.63" cy="25.67" r="1.08"/><circle class="hole" cx="445.23" cy="31.07" r="1.08"/><circle class="hole" cx="445.23" cy="25.67" r="1.08"/></g>
+</svg>

@@ -26,7 +26,7 @@ night-shirt traces, and `pilot/` (what worked and what didn't in reading old dia
 | `tests/`, `pyproject.toml` | Its pytest suite: `cd archive && python -m pytest` |
 | `scripts/` | Its build, OCR, trace and search scripts (the live corpus scripts stay in `../scripts/`) |
 | `sourcing/` | A Google Books search sweep and its hits |
-| `illustrations/` | Not from the pipeline: the AI-made paintings of our designs that the site showed until 2026-12-24, when line drawings made from the patterns replaced them |
+| `illustrations/` | Not from the pipeline: the AI-made paintings the site showed until 2026-12-24 (our designs, their variants, FreeSewing's designs and Open+Pattern's garments), when line drawings and Open+Pattern's own renders replaced them |
 | `PIPELINE.md` | The pipeline's design and rules |
 
 Links inside these files were written for their old places at the repository root, so some

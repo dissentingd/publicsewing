@@ -21,7 +21,8 @@
 //   designs/tools/preview.mjs; <set> is the spec's about.preview, else cisMaleAdult38), beside
 //   the illustration
 // - a design's `variants` (its spec): a Variants section after the pattern tool, each with the
-//   settings to change, its illustration (illustrations/<id>.<variant>.jpg, when there is one)
+//   settings to change, its line drawing (drawings/<id>.<variant>.svg, or illustrations/<id>.<variant>.jpg
+//   until it has one)
 //   and its pattern pieces (preview-<set>-<variant>.png); see variantSteps
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -429,20 +430,24 @@ fsIds.forEach((id, i) => {
   const thanks = `They deserve more credit and have more to offer, so [check this design out there first](${d.url}).`
   const ours = (d.ours ?? []).map((o) => `[${specs[o].about.name}](/designs/${o})`)
   for (const o of d.ours ?? []) (alsoFs[o] ??= []).push(`[${name}](/designs/${id})`)
-  const fsPic = join(site, 'illustrations', 'freesewing', `${id}.jpg`)
+  // FreeSewing's own line drawing, or ours of the few it hasn't drawn (drawings/freesewing/README.md)
+  const fsPic = join(site, 'drawings', 'freesewing', `${id}.svg`)
   const fsIllustrated = existsSync(fsPic)
+  const fsOurs = ['jaeger', 'lily', 'opal', 'paco', 'sasha', 'tamiko'].includes(id)
   if (fsIllustrated) {
-    mkdirSync(out('static', 'img', 'illustrations', 'freesewing'), { recursive: true })
-    copyFileSync(fsPic, out('static', 'img', 'illustrations', 'freesewing', `${id}.jpg`))
+    mkdirSync(out('static', 'img', 'drawings', 'freesewing'), { recursive: true })
+    copyFileSync(fsPic, out('static', 'img', 'drawings', 'freesewing', `${id}.svg`))
+    copyFileSync(fsPic.replace('.svg', '-front.svg'), out('static', 'img', 'drawings', 'freesewing', `${id}-front.svg`))
   }
-  const fsImg = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/illustrations/freesewing/${id}.jpg')} alt="${name}: illustration of the finished garment"${lazy ? ' loading="lazy"' : ''} />`
+  const fsImg = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/drawings/freesewing/${id}.svg')} alt="${name}: line drawing of the finished garment"${lazy ? ' loading="lazy"' : ''} />`
   rows.inspired[d.category].push({
     name,
     entry: {
       id, name, href: `/designs/${id}`,
-      image: fsIllustrated ? `/img/illustrations/freesewing/${id}.jpg` : null,
+      image: fsIllustrated ? `/img/drawings/freesewing/${id}-front.svg` : null,
+      drawing: fsIllustrated,
       thumbnail: thumbnail(id),
-      imageCredit: fsIllustrated ? 'AI-generated illustration, not drawn from the pattern or by FreeSewing' : null,
+      imageCredit: fsIllustrated ? (fsOurs ? "our line drawing, made from FreeSewing's pattern" : "FreeSewing's line drawing, MIT licence") : null,
       description: d.about, difficulty: d.data.difficulty ?? null, status: 'FreeSewing design',
       source: { text: 'FreeSewing', href: d.url },
       licence: { text: 'MIT', href: '/sources#freesewing' },
@@ -466,8 +471,8 @@ import PatternEditor from '@site/src/components/PatternEditor'
 ${fsIllustrated ? `
 <div className="design-figures">
 <figure className="illustration">
-  ${fsImg('illustration-img')}
-  <figcaption>An <a href="/sources#illustrations">AI-generated illustration</a> of the design at its default options, not drawn from the pattern and not FreeSewing's.</figcaption>
+  <a href={useBaseUrl('/img/drawings/freesewing/${id}.svg')}>${fsImg('illustration-img drawing-img')}</a>
+  <figcaption>${fsOurs ? `Front and back, our <a href="/sources#illustrations">line drawing</a> made from FreeSewing's pattern at its default options, size Men 38.` : `FreeSewing's own <a href="/sources#illustrations">line drawing</a> (MIT licence).`} Click to enlarge.</figcaption>
 </figure>
 </div>
 ` : ''}
@@ -564,11 +569,18 @@ ids.forEach((id, i) => {
   )
   const variants = Object.entries(spec.variants ?? {}).map(([key, v]) => {
     const steps = variantSteps(spec, labelData, v.options, `${id} variant ${key}`)
-    const pic = existsSync(join(site, 'illustrations', `${id}.${key}.jpg`))
+    const drawn = existsSync(join(site, 'drawings', `${id}.${key}.svg`))
+    if (drawn) copyFileSync(join(site, 'drawings', `${id}.${key}.svg`), out('static', 'img', 'drawings', `${id}.${key}.svg`))
+    const pic = !drawn && existsSync(join(site, 'illustrations', `${id}.${key}.jpg`))
     if (pic) copyFileSync(join(site, 'illustrations', `${id}.${key}.jpg`), out('static', 'img', 'illustrations', `${id}.${key}.jpg`))
     const pieces = existsSync(join(designsDir, id, `preview-${previewSet}-${key}.png`))
     if (pieces) copyFileSync(join(designsDir, id, `preview-${previewSet}-${key}.png`), out('static', 'img', 'previews', `${id}.${key}.png`))
     const figs = [
+      drawn &&
+        `<figure className="illustration drawing">
+  <a href={useBaseUrl('/img/drawings/${id}.${key}.svg')}><img className="illustration-img drawing-img" src={useBaseUrl('/img/drawings/${id}.${key}.svg')} alt="${about.name}, ${v.name}: line drawing of the finished garment, front and back" loading="lazy" /></a>
+  <figcaption>Front and back, a <a href="/sources#illustrations">line drawing</a> made from the pattern with this variant's options, size Men 38. Click to enlarge.</figcaption>
+</figure>`,
       pic &&
         `<figure className="illustration">
   <img className="illustration-img" src={useBaseUrl('/img/illustrations/${id}.${key}.jpg')} alt="${about.name}, ${v.name}: illustration of the finished garment" loading="lazy" />
