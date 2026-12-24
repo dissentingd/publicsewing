@@ -108,7 +108,7 @@
   "scout-coat": {"default": {}, "plain": {"breastPockets": false, "lowerPockets": false, "frontDrop": 0, "buttons": 3}, "big": {"topPocketWidth": 0.2, "bottomPocketWidth": 0.24, "bottomPocketDepth": 0.32, "pocketBelowWaist": 0.8}},
   "db-waistcoat": {"default": {}, "plain": {"breastPocket": false, "lowerPockets": false, "backDart": 0, "frontDart": 0, "liningBack": false, "cutaway": 0, "buttons": 2}, "narrow": {"buttonExtension": 0.05, "buttonRow": 0.6, "buttons": 3}},
   "raincoat": {"default": {}, "plain": {"handPockets": false, "hemFlare": 0.02, "buttons": 3, "frontDrop": 0, "lengthBelowWaist": 2}, "closer": {"chestEase": 0.2, "hemFlare": 0.2}},
-  "smoking-jacket": {"default": {}, "lean": {"shawlLean": 12}, "tied": {"girdle": true}, "plain": {"handPockets": false, "gauntletCuff": false, "lining": false, "hemCurve": 0, "buttons": 2, "frontDrop": 0}},
+  "smoking-jacket": {"default": {}, "straight-collar": {"shawlLean": 0}, "tied": {"girdle": true}, "plain": {"handPockets": false, "gauntletCuff": false, "lining": false, "hemCurve": 0, "buttons": 2, "frontDrop": 0}},
   "kilt": {"default": {}, "short": {"kiltLength": 0.57}, "fewPleats": {"pleatFace": 0.08, "pleatDepth": 0.5, "apronShare": 0.6}, "deep": {"pleatFace": 0.02, "pleatDepth": 1.5, "wrapLap": 0.95, "apronShaping": 0.6}},
   "golf-pants": {"default": {}, "plain": {"sidePockets": false, "backPocket": false, "beltLoops": 0, "thighFlare": 0, "breechesButtons": 0}, "front": {"breechesOpening": "front"}, "long": {"breechesLength": 0.3, "calfAt": 0.15, "openingTop": -0.05}},
   "scout-pants": {"default": {}, "plain": {"sidePockets": false, "backPocket": false, "beltLoops": 0, "backKneeV": 0, "backHemPleat": 0}, "narrow": {"scoutCalfWidth": 0.93, "scoutHemWidth": 0.90}},

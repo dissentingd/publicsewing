@@ -27,6 +27,7 @@ const extra = (pattern) => {
 testCoat('smoking jacket', SmokingJacket, 'mackinaw.front', {
   default: {},
   tied: { girdle: true },
-  lean: { shawlLean: 12 },
+  straightCollar: { shawlLean: 0 },
+  mostLean: { shawlLean: 25 },
   plain: { handPockets: false, gauntletCuff: false, lining: false, hemCurve: 0, buttons: 2, frontDrop: 0 },
 }, extra)

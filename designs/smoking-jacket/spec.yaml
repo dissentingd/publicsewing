@@ -32,7 +32,7 @@ options:
   buttonBottom: { pct: 34 } # x waistToSeat: 3 5/8 of 10 5/8
   # "Wide roll collar", the turn at F; the gown's default, as drawn here too
   collarStyle: { dflt: shawl, list: [shawl], menu: false }
-  shawlLean: { deg: 0, min: 0, max: 25, menu: style } # ours
+  shawlLean: { deg: 18, min: 0, max: 25, menu: style } # ours: a deep collar's edge has to reach round the neck
   # "The sleeve ... making the elbow about 8 1/2 and cuff about 6 3/4 inches wide" (each half): 13 1/2
   # round the wrist on a 38 breast: about twice the wrist
   cuffEase: { pct: 190, min: 110, max: 220 } # x wrist: 13 1/2 of FreeSewing's 38's 7
