@@ -6,8 +6,11 @@ import { title } from './coat.mjs'
  * (brand PublicSewing) where the block put its own, or mid-piece. `nr`, `title` as the title macro
  */
 export function brandPart(sh, { nr, title: name }) {
-  const { points, paths, snippets, macro, Point } = sh
+  const { points, paths, snippets, store, macro, Point } = sh
   delete snippets.logo
+  // Bibi marks its body pieces' fold but never says how many to cut
+  const cut = store.get(['cutlist', sh.part.name], {})
+  if (cut.cutOnFold && !cut.materials) store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
   let at = points.title
   if (!at) {
     const box = Object.values(paths).find((p) => !p.hidden)?.bbox()
