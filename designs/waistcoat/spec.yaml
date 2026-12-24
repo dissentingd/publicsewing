@@ -1,4 +1,4 @@
-# Waistcoat: ЕМКО СЭВ т.3's men's semi-fitted waistcoat (§6, Tables 6.2-6.3, Figs. 30-32) on
+# Waistcoat: inspired by ЕМКО СЭВ т.3's men's semi-fitted waistcoat, on
 # FreeSewing's Brian block: a V neck, a single-breasted button stand, cutaway points, a back
 # fish dart and a front dart, welt pockets at the chest and the waist, cut-in armholes, lined.
 # See BRIEF.md for where each default is read.
@@ -11,27 +11,27 @@ about:
   tags: [vests]
   techniques: [dart, welt-pocket, button, facing, lining]
   version: 0.1.0
-  source: ЕМКО СЭВ т.3 (1988), §6 waistcoat, Tables 6.2-6.3, Figs. 30-32 (emko)
+  source: ЕМКО СЭВ т.3 (1988), men's waistcoat
 
 block: brian
 
 options:
-  # Fit: 7.5% over the chest, 13% over the waist
+  # Fit: close, over a shirt
   chestEase: { pct: 8, min: 4, max: 20, of: chest, menu: fit }
   waistShaping: { bool: true, menu: fit }
   waistEase: { pct: 13, min: 4, max: 30, of: waist, menu: fit }
   seatEase: { pct: 6, min: 2, max: 20, of: seat, menu: fit }
   # Style
-  lengthBelowWaist: { pct: 50, min: 25, max: 100, menu: style } # x waistToSeat: 9.6 of 19.2
-  frontDrop: { pct: 26, min: 0, max: 60, menu: style } # x waistToSeat: the point 5.0 below the side hem
-  cutaway: { pct: 4, min: 0, max: 7, of: chest, menu: style } # the point's corner cut off: 4.0
-  neckDepth: { pct: 16, min: 8, max: 30, of: chest, menu: style } # the V, below the CF neck: 16
+  lengthBelowWaist: { pct: 50, min: 25, max: 100, menu: style } # x waistToSeat
+  frontDrop: { pct: 26, min: 0, max: 60, menu: style } # x waistToSeat: the point below the side hem
+  cutaway: { pct: 4, min: 0, max: 7, of: chest, menu: style } # the point's corner cut off
+  neckDepth: { pct: 16, min: 8, max: 30, of: chest, menu: style } # the V, below the CF neck
   buttonExtension: { pct: 2.5, min: 1.5, max: 4, of: chest, menu: style }
   buttons: { count: 5, min: 3, max: 8, menu: style }
   armholeDrop: { pct: 3, min: 0, max: 8, of: chest, menu: style } # this design's: a sleeveless armhole
-  shoulderLength: { pct: 63, min: 40, max: 100, menu: style } # x the block's shoulder: 10.0 of 15.85
-  backDart: { pct: 3.2, min: 0, max: 5, of: chest, menu: style, title: "Back dart", description: "Width at the waist of the fish dart in each back, as a share of the chest." } # 3.2 at the waist
-  frontDart: { pct: 1.6, min: 0, max: 3, of: chest, menu: style, title: "Front dart", description: "Width at the waist of the dart in each front, as a share of the chest. 0 is none." } # 1.6 at the waist
+  shoulderLength: { pct: 63, min: 40, max: 100, menu: style } # x the block's shoulder
+  backDart: { pct: 3.2, min: 0, max: 5, of: chest, menu: style, title: "Back dart", description: "Width at the waist of the fish dart in each back, as a share of the chest." }
+  frontDart: { pct: 1.6, min: 0, max: 3, of: chest, menu: style, title: "Front dart", description: "Width at the waist of the dart in each front, as a share of the chest. 0 is none." }
   breastPocket: { bool: true, menu: style }
   lowerPockets: { bool: true, menu: style }
   # Construction
@@ -85,7 +85,7 @@ pieces:
           top: cfNeck.y + chest * neckDepth + ext * 0.6
           bottom: cfWaist.y + waistToSeat * lengthBelowWaist
           rows: [0]
-      # Welt pockets (Fig. 32): one just below the chest line, one at the waist across the dart
+      # Welt pockets: one just below the chest line, one at the waist across the dart
       - store:
           key: coat.welts
           value:

@@ -43,7 +43,7 @@ import {
   body3FrontLiningPart,
   body3BackLiningPart,
 } from './body3.mjs'
-import { topsleeve, undersleeve } from '@freesewing/library'
+import { topsleeve, undersleeve } from './two-part-sleeve.mjs'
 import {
   yokeOptions,
   yokeMeasurements,

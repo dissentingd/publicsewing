@@ -804,7 +804,7 @@ fails the gate.
 ## ЕМКО pilot (2026-10-17)
 Jacket base construction rows 1–12 transcribed, **12/12 self-consistent, formulas
 cross-check to ≤0.01 cm**; OCR ~90% with all error types detectable.
-See [archive/pilot/emko/FINDINGS.md](archive/pilot/emko/FINDINGS.md).
+Its findings are no longer published (the book is in copyright).
 
 ## Next steps (proposed)
 1. ~~Grid-vectorization pilot on Walker~~ **done 2026-10-17: ~1% accuracy,

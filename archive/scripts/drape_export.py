@@ -20,7 +20,7 @@ import catalog_build as CB                     # noqa: E402
 from ccat import garmentcode as GC             # noqa: E402
 from ccat import recipe as R                   # noqa: E402
 from ccat.checks import run_checks             # noqa: E402
-from ccat.sources import emko                  # noqa: E402
+from ccat.sources import emko                  # noqa: E402  (not published: the book is in copyright)
 
 
 def main(config, entry_id, out_dir):

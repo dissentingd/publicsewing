@@ -1,4 +1,4 @@
-# Winter coat: ЕМКО СЭВ т.3's men's winter coat (§3, Table 3.3, Figs. 14–15), on the
+# Winter coat: inspired by ЕМКО СЭВ т.3's men's winter coat, on the
 # windbreaker's yoked body (FreeSewing's Brian): a straight, knee-length coat with deep front
 # and back yokes, welt pockets at the hip, a turn-down collar and a lining. See BRIEF.md for
 # where each default is read.
@@ -13,21 +13,21 @@ about:
   tags: [coats]
   techniques: [button, welt-pocket, yoke, collar, facing, lining]
   version: 0.1.0
-  source: ЕМКО СЭВ т.3 (1988), §3 winter coat, Table 3.3, Figs. 14–15 (emko)
+  source: ЕМКО СЭВ т.3 (1988), men's winter coat
 
 options:
   collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
-  # Fit: about 29% over the chest, worn over a jacket
+  # Fit: worn over a jacket
   chestEase: { pct: 27 }
   bicepsEase: { pct: 34 }
   cuffEase: { pct: 95 }
   seatEase: { pct: 16 }
   hemFlare: { pct: 3 } # x seat, at each side seam: room to walk
   # Style
-  lengthBelowWaist: { pct: 230 } # x waistToSeat: 61.5 below the waist, about the knee
-  yokeDepth: { pct: 40 } # 12.0 of the 30.0 from the nape to the underarm
+  lengthBelowWaist: { pct: 230 } # x waistToSeat: to about the knee
+  yokeDepth: { pct: 40 } # x CB neck to the chest line
   frontYokeDepth: { pct: 86 } # at the front edge
-  frontYokeArm: { pct: 92 } # at the armhole, 1.8 above the underarm
+  frontYokeArm: { pct: 92 } # at the armhole, just above the underarm
   buttonExtension: { pct: 3.2, min: 2, max: 6, of: chest, menu: style }
   buttons: { count: 4, min: 3, max: 7, menu: style }
   hood: { bool: false }
@@ -92,7 +92,7 @@ pieces:
   frontYoke: { part: frontPanel, from: frontBase, panel: yoke, nr: 2, label: frontYoke, lining: lining }
   front: { part: frontPanel, from: frontBase, panel: lower, nr: 1, label: front, keep: [handPocket], lining: lining }
 
-  # Fig. 14: a turn-down collar, front edge to front edge
+  # A turn-down collar, front edge to front edge
   collar:
     after: [backBase, frontBase]
     measurements: [neck]

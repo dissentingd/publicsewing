@@ -1,5 +1,4 @@
-# Windbreaker: ЕМКО СЭВ т.3's men's summer jacket (§4, Table 4.3, Fig. 21; hood Table 4.2,
-# Figs. 19–20) on FreeSewing's Brian block. A hooded, zip-front jacket with front and back
+# Windbreaker: inspired by ЕМКО СЭВ т.3's men's summer jacket, on FreeSewing's Brian block. A hooded, zip-front jacket with front and back
 # yokes, slanted welt pockets and elastic at the hem and cuffs. See BRIEF.md for where each
 # default is read.
 about:
@@ -11,12 +10,12 @@ about:
   tags: [jackets, coats]
   techniques: [zip, hood, welt-pocket, yoke, facing, elastic]
   version: 0.1.0
-  source: ЕМКО СЭВ т.3 (1988), §4 summer jacket, Table 4.3, Figs. 19–22 (emko)
+  source: ЕМКО СЭВ т.3 (1988), men's summer jacket
 
 block: brian
 
 options:
-  # Fit: ЕМКО's straight silhouette, about 23% over the chest
+  # Fit: a straight silhouette
   chestEase: { pct: 22, min: 12, max: 40, of: chest, menu: fit }
   bicepsEase: { pct: 30, min: 15, max: 60, of: biceps, menu: fit }
   cuffEase: { pct: 110, min: 50, max: 170, of: wrist, menu: fit } # gathered by elastic
@@ -53,7 +52,7 @@ pieces:
     ops:
       - coatBack: {}
       - backYokeCut: { depth: yokeDepth }
-  # Table 4.3: a back yoke, and the lower back in one piece on the fold
+  # A back yoke, and the lower back in one piece on the fold
   backYoke: { part: backPanel, from: backBase, panel: yoke, nr: 4, label: backYoke }
   back: { part: backPanel, from: backBase, panel: body, nr: 5, label: back }
 
@@ -98,7 +97,7 @@ pieces:
     from: frontBase
     nr: 6
 
-  # Fig. 19: a two-piece hood, its neck edge sewn to the whole neckline to the front edges
+  # A two-piece hood, its neck edge sewn to the whole neckline to the front edges
   hood:
     part: hood
     after: [backBase, frontBase]
