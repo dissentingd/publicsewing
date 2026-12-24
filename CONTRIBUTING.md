@@ -529,10 +529,7 @@ the design you built. Delete any claim you can't back.
    the page builds without it.
    A choice that changes how the garment looks (a storm collar or lapels) is a **variant**: list
    it under `variants` in the spec ([designs/SPEC.md](designs/SPEC.md)) so its page explains it,
-   rerun the preview, and add a prompt headed `<design>.<variant>` to the bottom of
-   [site/illustrations/PROMPTS.md](site/illustrations/PROMPTS.md) for its image,
-   `site/illustrations/<design>.<variant>.jpg`. End it with a "Leave out" line naming what image
-   models tend to add wrongly (cuffs, tabs, extra pockets).
+   and rerun the preview. Its drawing, `site/drawings/<design>.<variant>.svg`, is made the same way.
    Adding a variant to an existing design also rewrites its default preview, with only the title
    block's date changed: restore that file with `git checkout` rather than committing it.
 3. **Docs:**

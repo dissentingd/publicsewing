@@ -1,6 +1,7 @@
 import { SkirtCoat } from '../skirt-coat/src/index.mjs'
 import { testJacket } from './jacket-checks.mjs'
 import { sets, near } from './coat-checks.mjs'
+import { crossings } from './outline-checks.mjs'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
@@ -16,11 +17,15 @@ testJacket('skirt coat', SkirtCoat, {
   if (s.frontSkirtDart) {
     near(s.frontSkirtDart[0], s.frontSkirtDart[1], 0.01, 'front hip dart legs')
     assert.ok(s.frontSkirtDartIntake > 0, 'front hip dart takes in fabric')
+    near(s.frontSkirtSide[0], s.frontSkirtSide[1], 0.01, 'front skirt side seam keeps its length')
   }
   near(s.sideBack, s.sideFront, 0.5, 'bodice side seams')
   const panels = store.get('jacket.panels')
   const f = store.get('jacket.front')
   assert.ok(f.buttonBottom < panels.frontSkirt.marks.topEdge.y, 'buttons stop above the skirt join')
+  for (const which of ['front', 'back', 'frontSkirt', 'backSkirt']) {
+    assert.deepEqual(crossings(panels[which].outline), [], `${which} outline doesn't cross itself`)
+  }
   for (const pocket of Object.values(panels.frontSkirt.pockets ?? {})) {
     assert.ok(pocket.y > panels.frontSkirt.marks.topEdge.y, 'pocket mouth is on the skirt')
   }

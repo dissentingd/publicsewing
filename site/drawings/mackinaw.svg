@@ -80,10 +80,10 @@
 <line class="seam" x1="-31.40" y1="323.70" x2="-24.40" y2="323.70"/>
 <circle class="button" data-button="1" cx="43.40" cy="323.70" r="11"/><circle class="hole" cx="46.70" cy="327.00" r="1.32"/><circle class="hole" cx="46.70" cy="320.40" r="1.32"/><circle class="hole" cx="40.10" cy="327.00" r="1.32"/><circle class="hole" cx="40.10" cy="320.40" r="1.32"/>
 <line class="seam" x1="55.40" y1="323.70" x2="62.40" y2="323.70"/>
-<circle class="button" data-button="1" cx="-43.40" cy="471.10" r="11"/><circle class="hole" cx="-40.10" cy="474.40" r="1.32"/><circle class="hole" cx="-40.10" cy="467.80" r="1.32"/><circle class="hole" cx="-46.70" cy="474.40" r="1.32"/><circle class="hole" cx="-46.70" cy="467.80" r="1.32"/>
-<line class="seam" x1="-31.40" y1="471.10" x2="-24.40" y2="471.10"/>
-<circle class="button" data-button="1" cx="43.40" cy="471.10" r="11"/><circle class="hole" cx="46.70" cy="474.40" r="1.32"/><circle class="hole" cx="46.70" cy="467.80" r="1.32"/><circle class="hole" cx="40.10" cy="474.40" r="1.32"/><circle class="hole" cx="40.10" cy="467.80" r="1.32"/>
-<line class="seam" x1="55.40" y1="471.10" x2="62.40" y2="471.10"/>
+<circle class="button" data-button="1" cx="-43.40" cy="439.60" r="11"/><circle class="hole" cx="-40.10" cy="442.90" r="1.32"/><circle class="hole" cx="-40.10" cy="436.30" r="1.32"/><circle class="hole" cx="-46.70" cy="442.90" r="1.32"/><circle class="hole" cx="-46.70" cy="436.30" r="1.32"/>
+<line class="seam" x1="-31.40" y1="439.60" x2="-24.40" y2="439.60"/>
+<circle class="button" data-button="1" cx="43.40" cy="439.60" r="11"/><circle class="hole" cx="46.70" cy="442.90" r="1.32"/><circle class="hole" cx="46.70" cy="436.30" r="1.32"/><circle class="hole" cx="40.10" cy="442.90" r="1.32"/><circle class="hole" cx="40.10" cy="436.30" r="1.32"/>
+<line class="seam" x1="55.40" y1="439.60" x2="62.40" y2="439.60"/>
 <circle class="button" data-button="1" cx="-43.40" cy="618.50" r="11"/><circle class="hole" cx="-40.10" cy="621.80" r="1.32"/><circle class="hole" cx="-40.10" cy="615.20" r="1.32"/><circle class="hole" cx="-46.70" cy="621.80" r="1.32"/><circle class="hole" cx="-46.70" cy="615.20" r="1.32"/>
 <line class="seam" x1="-31.40" y1="618.50" x2="-24.40" y2="618.50"/>
 <circle class="button" data-button="1" cx="43.40" cy="618.50" r="11"/><circle class="hole" cx="46.70" cy="621.80" r="1.32"/><circle class="hole" cx="46.70" cy="615.20" r="1.32"/><circle class="hole" cx="40.10" cy="621.80" r="1.32"/><circle class="hole" cx="40.10" cy="615.20" r="1.32"/>

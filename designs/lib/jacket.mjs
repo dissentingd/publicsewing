@@ -985,34 +985,39 @@ export function draftBoxSkirtLayout(sh, a) {
   const frontCut = split('front', backY + a.frontDrop, sideLength)
   if (a.dartIntake > 0) {
     const B = frontCut.curve.shiftAlong(frontCut.curve.length() * a.dartAt)
-    const tip = new Point(B.x, B.y + a.dartDepth)
     const hemEdge = front.marks.hemEdge
     const hemSide = front.marks.hemSide
-    const H = hemEdge.shiftFractionTowards(hemSide, (B.x - hemEdge.x) / (hemSide.x - hemEdge.x))
-    if (tip.y >= H.y) throw new Error('jacket: skirt dart reaches the hem')
-    const theta = (2 * Math.asin(Math.min(0.99, a.dartIntake / (2 * a.dartDepth))) * 180) / Math.PI
-    const angle = B.rotate(theta, tip).x > B.x ? theta : -theta
-    const rotate = (p) => p.rotate(angle, tip)
-    const [leftHem, rightHem] = frontCut.lower.split(H)
+    // The dart is cloth added to the join: everything behind B moves toward the side by the intake,
+    // and the side seam, its length kept, runs back in to the hem. Turning the side part about the
+    // dart's point instead would lay it over the front part below the point, which can't be cut.
+    const over = (p) => new Point(p.x + a.dartIntake, p.y)
+    const B2 = over(B)
+    const tip = new Point(B.x + a.dartIntake / 2, B.y + a.dartDepth)
+    const topSide = over(frontCut.side)
+    const newHem = topSide.shiftTowards(hemSide, frontCut.side.dist(hemSide))
+    const hemAt = hemEdge.y + ((newHem.y - hemEdge.y) * (tip.x - hemEdge.x)) / (newHem.x - hemEdge.x)
+    if (tip.y >= hemAt) throw new Error('jacket: skirt dart reaches the hem')
+    const [edge] = frontCut.lower.split(hemEdge)
     const [leftJoin, rightJoin] = frontCut.curve.split(B)
-    panels.frontSkirt.outline = leftHem.clone()
-      .line(rotate(H))
-      .join(mapPath(rightHem, Path, rotate))
-      .join(mapPath(rightJoin.clone().reverse(), Path, rotate))
+    panels.frontSkirt.outline = edge.clone()
+      .line(newHem)
+      .line(topSide)
+      .join(mapPath(rightJoin.clone().reverse(), Path, over))
       .line(tip.clone()).line(B.clone())
       .join(leftJoin.clone().reverse())
     panels.frontSkirt.marks = {
       ...panels.frontSkirt.marks,
-      topSide: rotate(frontCut.side),
-      hemSide: rotate(hemSide),
+      topSide,
+      hemSide: newHem,
       dartLeft: B,
-      dartRight: rotate(B),
+      dartRight: B2,
       dartTip: tip,
     }
     const seams = store.get('jacket.seams')
     seams.frontSkirtJoin = [frontCut.curve.length(), leftJoin.length() + rightJoin.length()]
-    seams.frontSkirtDart = [B.dist(tip), rotate(B).dist(tip)]
-    seams.frontSkirtDartIntake = B.dist(rotate(B))
+    seams.frontSkirtDart = [B.dist(tip), B2.dist(tip)]
+    seams.frontSkirtDartIntake = B.dist(B2)
+    seams.frontSkirtSide = [frontCut.side.dist(hemSide), topSide.dist(newHem)]
   }
   panels.frontSkirt.pockets = panels.front.pockets
   delete panels.front.pockets

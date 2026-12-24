@@ -40,7 +40,7 @@ Needs `../designs` installed (`npm install` there): the site builds the designs 
 - **Variants:** a spec's `variants` (designs/SPEC.md) become a Variants section on the design's
   page, after the pattern tool: the settings to change, read from `labels.yaml` so they match the
   tool's menus (the build fails on an option the tool doesn't show), the variant's pattern pieces,
-  and its illustration if `illustrations/<design>.<variant>.jpg` exists. Its **Use this variant**
+  and its line drawing if `drawings/<design>.<variant>.svg` exists. Its **Use this variant**
   button (`src/components/VariantButton.jsx`) sets those options in the tool and goes to it.
 - **The Help page** (`docs/how-to-use.mdx`) names the tool's menus and buttons as visitors see them: when a
   label or a download changes, change it there and in `docs/sew-and-test.mdx` too.

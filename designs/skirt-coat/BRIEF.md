@@ -14,7 +14,7 @@ Sheifer first cuts the coat's plain body parts. The skirt begins about 2 inches 
 
 ## How it maps onto the block
 
-The original box coat is divided into upper front/back and lower front/back pieces by one curved line on each half body. Both side cuts start the same distance from their armholes, keeping the bodice side seams matched. The front skirt is pivoted about a point below the join to open the hip dart. Its two top segments keep their original combined length, so after the dart is sewn the skirt join matches the bodice. The buttons stop above the join. The skirt-coat page has no pocket instruction or drawing, so the inherited pockets are off.
+The original box coat is divided into upper front/back and lower front/back pieces by one curved line on each half body. Both side cuts start the same distance from their armholes, keeping the bodice side seams matched. The hip dart is cloth added to the front skirt at the join: the side part moves out by the intake, and the side seam keeps its length and runs back in to the hem. The two top segments keep their original combined length, so after the dart is sewn the skirt join matches the bodice. The buttons stop above the join. The skirt-coat page has no pocket instruction or drawing, so the inherited pockets are off.
 
 | Feature | Source | Draft default |
 |---|---|---|
@@ -27,7 +27,7 @@ The original box coat is divided into upper front/back and lower front/back piec
 
 ## Changes and what is not modelled
 
-The plate lays several existing gores together to draw one skirt. This draft uses separate front and back skirts sewn at the side for the inherited box body. The dart opens a small wedge in the front skirt, with equal-length dart legs; its depth is a plate estimate. The source's overlapping gore layout is represented by the curved join and dart, not reproduced as a one-piece skirt. The inherited lapel is a design choice from the built base; Sheifer gives no new lapel for this skirt treatment.
+The plate lays several existing gores together to draw one skirt. This draft uses separate front and back skirts sewn at the side for the inherited box body. The dart takes out a small wedge at the join, with equal-length legs, and the cloth added for it leaves some fullness over the hip below its point; its depth is a plate estimate. The source's overlapping gore layout is represented by the curved join and dart, not reproduced as a one-piece skirt. The inherited lapel is a design choice from the built base; Sheifer gives no new lapel for this skirt treatment.
 
 ## Pieces
 
