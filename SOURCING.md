@@ -460,3 +460,5 @@ Aldrich's children's school blazer informed the patch pocket sizes of the sack c
 Aldrich's children's dungaree skirt informed designs/dungaree-dress (2026-12-24): a spread panel skirt with separate front and back bibs, drafted from measurements with no block. The held scan stays private.
 
 Aldrich's belted, yoked women's dress informed designs/shirt-dress (2026-12-24): our dress shirt with its back gathered into the yoke, joined to a gathered skirt and buttoned all the way down. The held scan stays private.
+
+Aldrich's children's smocked dress informed designs/smocked-dress (2026-12-24): a front spread and smocked below a high yoke, with a back bodice and gathered skirt, on our yoke garments. The held scan stays private.

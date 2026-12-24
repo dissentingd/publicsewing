@@ -2249,3 +2249,18 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > illustration.
 >
 > Leave out: a turn-down collar, a front yoke, pleats, pockets, a buckle, a person.
+
+### smocked-dress.short-sleeves: Smocked dress with short sleeves
+> A **little girl's dress** in pale blue cotton on an invisible form, front three-quarter view. A **high plain yoke**
+> across the upper chest, and below it a **deep band of hand smocking right across the front from armhole to armhole**, the
+> cloth falling in soft folds from the last row to the knee. **Short puffed sleeves gathered into bands**, a small flat
+> collar, ties at the sides of the waist going behind. Plain background, clean technical editorial illustration.
+>
+> Leave out: a waist seam in front, front buttons, embroidery motifs, lace, a belt, a person.
+
+### smocked-dress.gathered: Gathered yoke dress
+> The same dress in soft green cotton with **no smocking**: the front is **simply gathered into the high yoke** and hangs
+> loose to the knee. **Long sleeves gathered into narrow bands**, a small flat collar, ties at the sides of the waist going
+> behind. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: smocking, a waist seam in front, front buttons, lace, a belt, a person.

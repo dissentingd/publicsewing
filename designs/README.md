@@ -108,6 +108,7 @@ without declaring them, so they are listed in our package.json.
 | `coverall/` | Waist-seamed coverall with back yoke, convertible collar, patch pockets and two-piece trousers. [BRIEF.md](coverall/BRIEF.md) | draft (not sewn) | not draped |
 | `cowl-top/` | Darted Bella shell with a separate bias-cut inset cowl. [BRIEF.md](cowl-top/BRIEF.md) | draft (not sewn) | not draped |
 | `duffle-coat/` | Hooded straight coat with patch pockets and cut tabs and loops for three toggles. [BRIEF.md](duffle-coat/BRIEF.md) | draft (not sewn) | not draped |
+| `smocked-dress/` | Child's smocked dress: a high front yoke with the front below cut three times as wide and marked for smocking, a buttoned back bodice with a gathered skirt, flat collar, long sleeves and ties; short-sleeved and plain gathered variants, for any size. Inspired by Aldrich's children's wear methods (2009). [BRIEF.md](smocked-dress/BRIEF.md) | draft (not sewn) | not draped |
 | `strapless-dress/` | Lined strapless princess dress with boning guides and a back zip. [BRIEF.md](strapless-dress/BRIEF.md) | draft (not sewn) | not draped |
 | `halter-dress/` | Darted halter dress with a low back, two neck ties and a raised skirt join. [BRIEF.md](halter-dress/BRIEF.md) | draft (not sewn) | not draped |
 | `slip/` | Bias-cut sleeveless slip with narrow straps, measured fabric stretch adjustment and a longer dress variant. Inspired by Joseph-Armstrong's bias-fitting method (2010). [BRIEF.md](slip/BRIEF.md) | draft (not sewn) | not draped |

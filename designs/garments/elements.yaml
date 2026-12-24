@@ -231,7 +231,7 @@ elements:
   tucks:
     { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: covered, lib: [polygon], seen: [formal-shirt], note: "Applied shirt-front bib includes four tuck allowances and fold/stitch guides per side" }
   shirring:
-    { name: Shirring or smocking, group: shaping, status: gap, queue: "M11b" }
+    { name: Shirring or smocking, group: shaping, status: covered, lib: [yokeSide], seen: [smocked-dress], note: "Smocked front on yoke garments (`smockDepth`): spread and marked with rows; the stitches are the sewer's" }
 
   # --- Skirts ---
   skirt-gored:
