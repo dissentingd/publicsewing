@@ -17,6 +17,9 @@ about:
   preview: usdaBoyC6 # the size of the pattern-pieces preview on its page (tools/preview.mjs)
 
 options:
+  # The simple sleeve only: the suit jacket's tailored cut hasn't been tried on this body
+  sleeveCut: { dflt: simple, list: [simple], menu: false }
+  tailoredCapEase: { menu: false }
   # Fit: a little roomier than the men's jacket, for growing
   chestEase: { pct: 17 }
   # Style: Simons' size 6 is 20" long on a 10 1/2" waist length: 9 1/2" below the waist

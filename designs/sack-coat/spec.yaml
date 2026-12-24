@@ -18,6 +18,9 @@ about:
   preview: cisMaleAdult36 # Simons drafts size 36
 
 options:
+  # The simple sleeve only: the suit jacket's tailored cut hasn't been tried on this body
+  sleeveCut: { dflt: simple, list: [simple], menu: false }
+  tailoredCapEase: { menu: false }
   # Fit. Simons' widths include his seams' make-up: less 1/2" a half for the CB and side seams
   # (ours), the coat's net ease is
   chestEase: { pct: 15 } # 2 1/2" over the half breast to 32, + 3/4" (the stand's half) - 1/2": 2 3/4" on 18

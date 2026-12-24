@@ -37,6 +37,9 @@ options:
   ventLength: { pct: 110 } # x waistToSeat, up from the hem
   ventWidth: { pct: 4 }
   facingWidth: { pct: 9 }
+  # The sleeve's cut: FreeSewing's, or our own drawn from the armhole (lib/two-part-sleeve.mjs)
+  sleeveCut: { dflt: tailored, list: [simple, tailored], menu: style }
+  tailoredCapEase: { pct: 6, min: 3, max: 10, menu: fit } # x the armhole: about 3.5 cm on 60
   # Sleeve vent (Fig. 5: 8.0 long, two buttons): a closed vent at the hem of the back seam
   sleeveVent: { bool: true, menu: style }
   sleeveVentLength: { pct: 47, min: 25, max: 80, of: wrist, menu: style } # 8.0 on a wrist of about 17
@@ -98,7 +101,7 @@ pieces:
     part: library
     from: topsleeve
     after: [back, front]
-    options: [sleeveLengthBonus, lining, sleeveVent, sleeveVentLength, sleeveVentWidth, sleeveButtons]
+    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, lining, sleeveVent, sleeveVentLength, sleeveVentWidth, sleeveButtons]
     lining: lining
     vent: { if: sleeveVent, length: wrist * sleeveVentLength, width: wrist * sleeveVentWidth, buttons: sleeveButtons }
   undersleeve:
@@ -106,7 +109,7 @@ pieces:
     part: library
     from: undersleeve
     after: [back, front]
-    options: [sleeveLengthBonus, lining, sleeveVent, sleeveVentLength, sleeveVentWidth]
+    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, lining, sleeveVent, sleeveVentLength, sleeveVentWidth]
     lining: lining
     vent: { if: sleeveVent, length: wrist * sleeveVentLength, width: wrist * sleeveVentWidth }
 

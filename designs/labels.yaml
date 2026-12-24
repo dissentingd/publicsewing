@@ -1384,6 +1384,15 @@ options:
   doubleExtension:
     title: Double-breasted lap
     description: How far the front laps past the centre front when double-breasted, as a share of the chest.
+  sleeveCut:
+    title: Sleeve cut
+    description: >
+      Simple has little extra length in its cap and is easier to sew. Tailored is shaped to the
+      armhole, with less cloth under the arm and more length over the crown to shrink in; it suits wool.
+    choices: { simple: Simple, tailored: Tailored }
+  tailoredCapEase:
+    title: Tailored sleeve cap ease
+    description: Extra length in the tailored sleeve's cap, eased in over the crown, as a share of the armhole.
   sleeveVent:
     title: Sleeve vent
     description: A buttoned vent at the hem of the sleeve's back seam.

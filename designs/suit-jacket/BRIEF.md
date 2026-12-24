@@ -10,7 +10,8 @@ below are the book's centimetres, for its 176-100-88 figure. The archived pipeli
 `archive/data/emko/jacket_176-100-88.yaml`.
 
 **Block:** FreeSewing's Bent, with the three-piece body from `lib/body3.mjs` (as the topcoat,
-which this design extends), the notched lapel from `lib/coat.mjs` and Bent's two-piece sleeve.
+which this design extends), the notched lapel from `lib/coat.mjs` and a two-piece sleeve
+from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 
 **Status:** draft. Not sewn.
 
@@ -39,7 +40,7 @@ which this design extends), the notched lapel from `lib/coat.mjs` and Bent's two
 | Lower pockets | Straight, with flaps | Level welts 58% of the front's chest width, 45% of waist to seat below the waist; `pocketFlaps` on, the flap 32% of the mouth deep |
 | Breast pocket | A welt | `breastPockets` on |
 | Vent | At CB | `vent` on, `ventLength` 110% of waist to seat |
-| Sleeve | Two pieces, a closed vent 8.0 long with two buttons | Bent's two-piece sleeve; `sleeveVent` on: the back seam's last `sleeveVentLength` 47% of the wrist (8.0 on a wrist of about 17) extended `sleeveVentWidth` 18% of the wrist on both sleeves, its top cut at 45°; `sleeveButtons` 2 on the top sleeve |
+| Sleeve | Two pieces, a closed vent 8.0 long with two buttons | `sleeveCut` tailored (ours, below) or simple (Bent's); `sleeveVent` on: the back seam's last `sleeveVentLength` 47% of the wrist (8.0 on a wrist of about 17) extended `sleeveVentWidth` 18% of the wrist on both sleeves, its top cut at 45°; `sleeveButtons` 2 on the top sleeve |
 | Lining | Lined, inside breast pockets | The topcoat's: `lining` on (back-neck facing, front, side panel, back and sleeve linings), `insidePockets` on |
 
 ## Construction order
@@ -48,7 +49,7 @@ which this design extends), the notched lapel from `lib/coat.mjs` and Bent's two
 3. Close CB and finish the vent, then join the C back-body and B front-body seams.
 4. Sew the A shoulder seams.
 5. Attach the collar at E to the gorges and back neck; sew the F facings and under collar, then turn the lapels and front edges.
-6. Sew the G front and H back sleeve seams and vents, then set the sleeves at D into the armholes.
+6. Sew the G front and H back sleeve seams and vents, then set the sleeves at D into the armholes, matching the crown to the shoulder seam and the single, double and underarm marks; ease or shrink the fullness between the single and double marks.
 7. Make and attach the lining cut from the body pieces; finish the J body and sleeve hems.
 8. Work the BH front buttonholes and attach buttons, including the sleeve buttons on the vents.
 
@@ -61,5 +62,12 @@ which this design extends), the notched lapel from `lib/coat.mjs` and Bent's two
   panel, back and sleeve linings, and an inside breast welt (`insidePockets`) in the front
   lining at the chest line. ЕМКО's inside pockets aren't dimensioned; the opening is half the
   front's width at the chest.
+- **The tailored sleeve isn't ЕМКО's** (2026-12-24). The idea of drawing the under sleeve from the armhole,
+  with the ease kept over the crown, is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*,
+  4th ed. (Blackwell, 2006), the maintainer's own copy; in copyright, only the method is used, and the
+  geometry and proportions are ours. The under sleeve's cap is the armhole's own lower part, widened
+  if the arm needs it. `tailoredCapEase` 6% of the armhole is shrunk in over the crown between the two
+  cap marks; below them the cap and armhole are the same length. It suits wool, which shrinks; choose
+  simple for cotton or linen. Draped with the arms held out only, not with them hanging.
 - **The sleeve vent's lap is ours** (2026-11-01): ЕМКО gives the vent's length, not its lap;
   `sleeveVentWidth` 18% of the wrist (about 3 cm).

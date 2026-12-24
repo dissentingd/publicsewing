@@ -18,6 +18,7 @@ import { title } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
 import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
+import { storeArmhole } from './two-part-sleeve.mjs'
 
 const near = (a, b) => Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6
 
@@ -709,6 +710,14 @@ export function draftJacketLayout(sh, a) {
     store.set('jacket.kimono', { back: kb, front: kf, share, toWrist: [outer.back.r.hps.dist(outer.back.r.upper.c) + kb.over, outer.front.r.hps.dist(outer.front.r.upper.c) + kf.over] })
   }
 
+  // The marks that match the sleeve to the armhole, on whichever panel each falls
+  if (!a.kimono) {
+    const atBack = storeArmhole(store, 'back', bk.scye)
+    const onBack = ba && atBack.y < panels.back.marks.seamTop.y
+    panels[onBack ? 'back' : 'sideBack'].notches = { armholeBack: [atBack, 'bnotch'] }
+    panels.sideFront.notches = { armholeFront: [storeArmhole(store, 'front', fr.scye), 'notch'] }
+    if (panels.underArm) panels.underArm.notches = { underarm: [bk.armhole, 'notch'] }
+  }
   store.set('jacket.panels', panels)
   store.set('jacket.seams', seams)
   store.set('jacket.front', lap)
@@ -906,6 +915,8 @@ export function draftBoxLayout(sh, a) {
   seams.shoulderBack = bk.hps.dist(bk.shoulder)
   seams.shoulderFront = hps.dist(shoulder)
   seams.dart = [Qs.dist(tip), Q.dist(tip)]
+  panels.back.notches = { armholeBack: [storeArmhole(store, 'back', scyeB), 'bnotch'] }
+  panels.front.notches = { armholeFront: [storeArmhole(store, 'front', scyeF), 'notch'] }
   store.set('jacket.panels', panels)
   store.set('jacket.seams', seams)
   store.set('jacket.pockets', pockets)
@@ -1142,6 +1153,7 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
       const outline = mapPath(p.outline, Path)
       // The panel's corners and seam ends, by name (for notches and the drape export)
       for (const [k, q] of Object.entries(p.marks ?? {})) points[k] = q.clone()
+      for (const [k, [at, type]] of Object.entries(p.notches ?? {})) snippets[k] = new Snippet(type, at.clone())
       paths.seam = outline.clone().close().addClass('fabric')
       const bb = paths.seam.bbox()
       // Cut from `material`; when `lining(options)`, again from lining
