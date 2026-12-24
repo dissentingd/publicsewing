@@ -4,7 +4,7 @@
 //   pieces(pattern) -> [{ name, quantity, material, onFold, seam, cut, internal, notches,
 //                         drills, grain, fold, corners, seamCorners }]
 //   seam, cut: closed polylines [[x, y], ...] (cut is null without seam allowance)
-//   internal: open or closed polylines; notches: [{ x, y, angle }]; drills: [{ x, y, kind }]
+//   internal: polylines, a closed one (a pocket's placement) ending on its first point; notches: [{ x, y, angle }]; drills: [{ x, y, kind }]
 //   grain, fold: two-point lines or null; corners: indexes into cut (or seam) of the
 //   outline's turn points (the ends of its lines and curves), the rest are curve points;
 //   seamCorners: the same for the seam.
@@ -197,7 +197,7 @@ export function pieces(pattern) {
       if (name.includes('grainline')) grain = line(path)
       else if (name.includes('cutonfold')) fold = line(path)
       else if (path.hidden || name === 'seam' || name === 'sa' || name.startsWith('__macro')) continue
-      else for (const s of flatten(path)) internal.push(s.pts)
+      else for (const s of flatten(path)) internal.push(s.closed ? [...s.pts, s.pts[0]] : s.pts)
     }
     const c = cutlist[id] ?? {}
     // The cut-on-fold macro draws its line inset from the fold; the cutlist has the fold itself
