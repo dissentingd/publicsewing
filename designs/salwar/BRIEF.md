@@ -33,7 +33,7 @@ leg, all gathered into a belt with a casing, at comparable proportions.
 - **The hem** is plain; interface it for a stiffer finish. There's no ankle opening or cuff: the bottom
   is wide enough for the foot to pass.
 - **Wider styles** beyond the Patiala are past `kaliWidth`'s range.
-- **No tradition marker** yet: which to show is the maintainer's choice.
+- **Tradition marker:** Punjab patternmaking, with the flags of India and Pakistan (2026-11-16).
 
 ## Pieces
 Centre panels (two, on the fold), side panels (four), belt (two, on the fold: front and back).
