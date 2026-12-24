@@ -1,5 +1,6 @@
 // The two-piece sleeve: FreeSewing's two-part sleeve (MIT) with its inner seam trued and marks that
-// match it to the armhole, and a tailored cut of our own drawn from the armhole it's sewn to.
+// match it to the armhole, and a tailored cut drawn from the armhole it's sewn to: our own draft, inspired by
+// Winifred Aldrich's Metric Pattern Cutting for Menswear (credit and what we took: suit-jacket/BRIEF.md).
 //
 // The body stores its armholes with `storeArmhole`, and puts its marks where `armholeMark` says.
 // Points keep the library's names (front to the left; `ts` top sleeve, `us` under sleeve).

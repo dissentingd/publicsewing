@@ -63,12 +63,17 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
   panel, back and sleeve linings, and an inside breast welt (`insidePockets`) in the front
   lining at the chest line. ЕМКО's inside pockets aren't dimensioned; the opening is half the
   front's width at the chest.
-- **The tailored sleeve isn't ЕМКО's** (2026-12-24). The idea of drawing the under sleeve from the armhole,
-  with the ease kept over the crown, is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*,
-  4th ed. (Blackwell, 2006), the maintainer's own copy; in copyright, only the method is used, and the
-  geometry and proportions are ours. The under sleeve's cap is the armhole's own lower part, widened
-  if the arm needs it. `tailoredCapEase` 6% of the armhole is shrunk in over the crown between the two
-  cap marks; below them the cap and armhole are the same length. It suits wool, which shrinks; choose
-  simple for cotton or linen. Draped with the arms held out only, not with them hanging.
+- **The tailored sleeve isn't ЕМКО's** (2026-12-24); see "What we took" below. The under sleeve's cap is
+  the armhole's own lower part, widened if the arm needs it. `tailoredCapEase` 6% of the armhole is
+  shrunk in over the crown between the two cap marks; below them the cap and armhole are the same
+  length. It suits wool, which shrinks; choose simple for cotton or linen. Draped with the arms held
+  out only, not with them hanging.
 - **The sleeve vent's lap is ours** (2026-11-01): ЕМКО gives the vent's length, not its lap;
   `sleeveVentWidth` 18% of the wrist (about 3 cm).
+
+## What we took
+The tailored sleeve is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed.
+(Blackwell, 2006), the maintainer's own copy; in copyright and not in the repository. From it come the idea
+of an under sleeve that follows the armhole with the ease kept over the crown, and roughly how far the
+inner seam sits from the fold and how much it hollows at the elbow. The curves, the way each length is
+solved and the other proportions are our own.
