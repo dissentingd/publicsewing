@@ -37,6 +37,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `fitted-overcoat` | Close-fitting single-breasted overcoat flaring below the waist, three buttons, slanted pockets, a long back vent | Simons 1916 |
 | `princess-coat` | Long fitted coat with princess seams and a moderate flare, two rows of six buttons to the waist, a convertible collar | Pivnick 1949 |
 | `box-overcoat` | Loose, straight overcoat with a full sweep | Simons 1916 |
+| `track-jacket` | Zipped knit jacket with a rib collar, cuffs and hem band | Aldrich 2015 (method inspired) |
 | `trench-coat` | Belted double-breasted coat with storm flaps, straps and a back pleat | Aldrich 2015 (method inspired) |
 | `ulster` | Long double-breasted overcoat with a deep collar that buttons up | Simons 1916 |
 | `balmacaan` | Loose raglan-sleeved overcoat, buttoned to the throat under a stand collar | Simons 1916 |

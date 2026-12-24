@@ -67,7 +67,7 @@ import { joinOutline } from './outline.mjs'
 import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
-import { brandPart, draftPlacketBox, draftOpenFront } from './knit.mjs'
+import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAllowance, zipFacingPart } from './knit.mjs'
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
@@ -114,6 +114,10 @@ export const operations = {
   placketBox: { run: draftPlacketBox },
   // A cardigan's open front with a V neck, on Bibi's front; `knit.front` in the store
   openFront: { run: draftOpenFront },
+  // A track jacket's zip front, on Bibi's front: `gap` in from centre front each side, a facing `facing` wide
+  zipFront: { run: draftZipFront },
+  // Allowance at the neck of a Bibi piece on the fold, for a collar sewn to it (Bibi's edge is bound)
+  neckAllowance: { run: draftNeckAllowance, literal: ['which'] },
   // Bella bodices (lib/bodice.mjs): reshape the neckline (`which`, `widen`, `style`, `depth`), and
   // record the waist seam for the skirt (`bodice.waist.<which>`)
   bodiceNeck: { run: draftBodiceNeck, literal: ['which'] },
@@ -549,6 +553,8 @@ const factories = {
           {}
         ),
     }),
+  // A zip front's facing (after zipFront)
+  zipFacing: (p, ctx) => zipFacingPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label }),
   // A cardigan's front band (after openFront): `buttons`, `height`, `stretch` round the neck, `below`
   // (the hem band's height, which the band runs past)
   frontBand: (p, ctx) =>

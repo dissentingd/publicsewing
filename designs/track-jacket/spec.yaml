@@ -1,0 +1,161 @@
+# Track jacket: a roomy knit jacket with a zip from hem to collar, a straight rib stand collar, set-in
+# sleeves, rib cuffs and hem band, slanted pockets and a facing behind the zip. Aldrich's track suit
+# top and fleece jacket supply the layout; the body is FreeSewing's Bibi. For any size. See BRIEF.md.
+about:
+  id: track-jacket
+  name: Track jacket
+  category: jackets
+  description: "A zipped knit jacket with a rib stand collar, cuffs and hem band, and slanted front pockets"
+  difficulty: 3
+  tags: [jackets, knits, activewear]
+  techniques: [knit, zip, set-in-sleeve, ribbing, facing, welt-pocket]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: zip front, full-length facing and shortened rib collar # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: bibi
+
+options:
+  # Fit: roomy, over a T-shirt, hanging straight
+  chestEase: { pct: 18, min: 8, max: 25, of: chest, menu: fit } # near the source's track suit block
+  fitWaist: { bool: false, menu: false } # straight sides
+  hipsEase: { pct: 14, min: 4, max: 40, of: hips, menu: fit, title: Hips ease } # ours
+  seatEase: { pct: 10, min: 2, max: 40, of: seat, menu: fit } # ours
+  bicepsEase: { pct: 22, min: 8, max: 50, of: biceps, menu: fit } # ours
+  # The neck sits close under a stand collar: no wider than the zip needs, since it opens
+  necklineWidth: { pct: 9, min: 4, max: 20, menu: style, title: Neckline width, description: "How far the neckline is set out along the shoulder." } # ours
+  necklineDepth: { pct: 20, min: 20, max: 35, menu: style, title: Neckline depth, description: "How far the front neckline drops toward the bust line." } # ours
+  # Rib
+  useCuffRibbing: { bool: true, menu: style }
+  useWaistRibbing: { bool: true, menu: style }
+  collarHeight: { pct: 14, min: 8, max: 24, of: neck, menu: style, description: "Finished height of the rib stand collar, as a share of the neck." } # ours: about 5 cm
+  collarStretch: { pct: 15, min: 0, max: 30, menu: fit, description: "How much shorter the rib collar is cut than the neckline it's stretched to." } # ours; the source shortens it more
+  sleeveLength: { pct: 100, min: 60, max: 110, menu: style.sleeves }
+  # The zip and its facing
+  zipWidth: { pct: 1.4, min: 0.6, max: 3, of: chest, menu: construction, title: Zip width, description: "How much of the zip shows between the fronts, as a share of the chest. Set it to your zip." } # ours: about 12 mm
+  facingWidth: { pct: 7, min: 4, max: 11, of: chest, menu: construction } # ours
+  pockets: { bool: true, menu: style }
+  pocketSlant: { pct: 22, min: 0, max: 50, menu: style } # ours; the source's fleece has an upright zipped one
+
+pieces:
+  back:
+    from: bibi.back
+    hide: tree
+    options: [useWaistRibbing, chestEase, fitWaist, hipsEase, seatEase, necklineWidth]
+    ops:
+      - brand: { nr: 2, title: back }
+      - neckAllowance: { which: back }
+  front:
+    from: bibi.front
+    hide: tree
+    options: [useWaistRibbing, chestEase, fitWaist, hipsEase, seatEase, necklineWidth, necklineDepth, zipWidth, facingWidth, pockets, pocketSlant]
+    measurements: [chest, hpsToWaistBack]
+    let:
+      mouth: hpsToWaistBack * 0.34
+    ops:
+      - brand: { nr: 1, title: front }
+      - zipFront: { gap: chest * zipWidth / 2, facing: chest * facingWidth }
+      # A slanted pocket mouth, its foot toward the side, ending above the hem
+      - store:
+          key: knit.pocket
+          value:
+            _foot: hem.y - mouth * 0.25
+            _lean: mouth * pocketSlant
+            x1: hem.x * 0.8
+            y1: _foot
+            x0: x1 - _lean
+            y0: _foot - sqrt(mouth * mouth - _lean * _lean)
+            len: mouth
+          if: pockets
+      - markLine: { id: pocketMouth, from: [knit.pocket.x0, knit.pocket.y0], to: [knit.pocket.x1, knit.pocket.y1], class: mark, if: pockets }
+  sleeve:
+    from: bibi.sleeve
+    hide: tree
+    options: [sleeveLength, useCuffRibbing, bicepsEase]
+    ops:
+      - brand: { nr: 3, title: sleeve }
+  cuff:
+    from: bibi.cuff
+    hide: tree
+    if: useCuffRibbing
+    options: [useCuffRibbing]
+    ops:
+      - brand: { nr: 5, title: cuff }
+  hemBand:
+    from: bibi.waistband
+    hide: tree
+    if: useWaistRibbing
+    options: [useWaistRibbing]
+    ops:
+      - brand: { nr: 6, title: hemBand }
+  # Bibi's neck binding, drafted (Bibi's back and front read its height) but not cut
+  neckBinding:
+    from: bibi.neckBinding
+    hide: tree
+    if: false
+  # The stand collar: a straight rib, folded along its top, cut shorter than the neckline
+  collar:
+    part: rib
+    after: [back, front]
+    options: [collarHeight, collarStretch]
+    measurements: [neck]
+    edge: 2 * (block.neckSizeBack + block.neckSizeFront)
+    stretch: collarStretch
+    height: neck * collarHeight
+    round: false
+    nr: 4
+    label: collar
+  facing: { part: zipFacing, after: front, nr: 7, label: facing }
+  # A welt for each mouth, and a bag lying toward the zip, two layers a side
+  pocketWelt:
+    part: polygon
+    after: front
+    nr: 8
+    label: pocketWelt
+    cut: 2
+    if: pockets
+    let:
+      l: knit.pocket.len
+      w: knit.pocket.len * 0.32
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [1, 1, 1, 1]
+    lines: [[[0, w / 2], [l, w / 2]]]
+  pocketBag:
+    part: polygon
+    after: front
+    nr: 9
+    label: pocketBag
+    cut: 4
+    if: pockets
+    let:
+      l: knit.pocket.len
+      d: knit.pocket.x1 * 0.62
+    points: [[0, 0], [d, 0], [d, l * 1.15], [d * 0.35, l * 1.15], [0, l * 0.85]]
+    allowance: [1, 1, 1, 1, 1]
+
+variants:
+  high-collar:
+    name: High collar
+    description: "A taller collar and a roomier body and sleeves, for fleece or a thick sweatshirt knit."
+    options: { collarHeight: 0.2, chestEase: 0.24, bicepsEase: 0.32 }
+  hemmed:
+    name: Hemmed, no pockets
+    description: "The body and sleeves turned up and hemmed in place of the rib, with no pockets: the quickest to sew."
+    options: { useCuffRibbing: false, useWaistRibbing: false, pockets: false }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, collar: 4, cuff: 5, hemBand: 6, facing: 7, pocketWelt: 8, pocketBag: 9 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+    ZS: { name: straight stitch, key: "straight stitch on an interfaced edge: zip, facing, pocket" }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: sleeve, path: sleevecap, along: 0.5 }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }, { part: sleeve, between: [bicepsLeft, wristLeft] }] }
+    N: { name: collar to neckline, stitch: SS, at: [{ part: front, path: frontNeck, along: 0.5 }, { part: back, path: backNeck, along: 0.5 }, { part: collar, path: seam, along: 0.15 }] }
+    R: { name: rib cuffs and hem band, stitch: SS, at: [{ part: cuff, path: seam, along: 0.3, optional: true }, { part: hemBand, path: seam, along: 0.3, optional: true }] }
+    H: { name: hem, or hem band join, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }] }
+    Z: { name: zip and facing, stitch: ZS, at: [{ part: front, path: centerLine, along: 0.5 }, { part: facing, between: [top, foot] }] }
+    P: { name: pocket mouth and welt, stitch: ZS, kind: placement, at: [{ part: front, path: pocketMouth, along: 0.5, optional: true }] }

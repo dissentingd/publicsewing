@@ -2281,3 +2281,18 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > illustration.
 >
 > Leave out: patch pockets, raglan sleeves, a second front flap, a hood, a person.
+
+### track-jacket.high-collar: High-collar track jacket
+> A **roomy zipped fleece jacket** in heather grey on an invisible form, front three-quarter view. A **tall ribbed stand
+> collar** with the **zip running from the hem to the top of the collar**, half open at the neck. **Set-in sleeves**,
+> ribbed cuffs and a ribbed hem band, a **slanted welt pocket on each front**. Plain background, clean technical editorial
+> illustration.
+>
+> Leave out: a hood, raglan seams, sleeve stripes, a chest logo, buttons, a kangaroo pouch, a person.
+
+### track-jacket.hemmed: Hemmed track jacket
+> The same zipped knit jacket in navy jersey with **plain stitched hems at the wrists and body in place of ribbing**, a
+> **short ribbed stand collar**, a full-length zip, set-in sleeves and **no pockets**. Front three-quarter view on an
+> invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: ribbed cuffs, a ribbed hem band, pockets, a hood, stripes, a logo, a person.

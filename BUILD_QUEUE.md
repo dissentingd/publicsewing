@@ -106,7 +106,7 @@ for any of them: do that first.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M21 | `track-jacket` (`raglan` fleece variant) | Track jacket and fleece jacket | Aldrich 2015 women's wear; Aldrich 2006 menswear | `cardigan` on Bibi | I | Zip front, rib cuffs and hem, stand collar; pairs with `joggers`. The raglan needs a knit raglan sleeve: build the set-in jacket first | open |
+| M21b | `track-jacket` (`fleece` variant) or `fleece-jacket` | Fleece jacket with raglan sleeves | Aldrich 2015 women's wear; Aldrich 2006 menswear | `track-jacket` on Bibi | I | Needs a knit raglan sleeve cut from Bibi's body and sleeve, which would also serve a raglan sweatshirt. The zip front, facing and rib collar are done (`track-jacket`) | open |
 | M18 | `swimsuit`, `bodysuit` | Swimsuit, leotard and bodysuit | Aldrich 2015 women's wear (separate body and swim blocks); Aldrich 2009 children's wear; Cole 2016; Joseph-Armstrong 2010 | new knit body | I | Swim and sports knit: lining, elastic edges, crotch gusset. Aldrich drafts the body from measurements, so start there and use Cole for stretch | open |
 | M25 | `collarless-jacket` (`peplum` variant) | Collarless dressmaker jacket | Aldrich 2015 women's wear | `tailored-jacket` | E | Round neck, side panel, welt pockets, one-piece sleeve; the variant adds a flared peplum from the waist | open |
 | M26 | `straight-skirt` (`godet` variant) | Straight skirt with a back vent | Aldrich 2015 women's wear | `two-piece-skirt` | B | We lack one (only FreeSewing's Penelope). The source gives inverted pleats, not a vent, so the vent is ours. Supplies `skirt-pencil`, which the knit skirt needs; the variant is panelled with godets | open |
