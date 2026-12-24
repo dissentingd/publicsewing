@@ -37,7 +37,8 @@ measure or openly licensed. None was used.
 ## Changes and what isn't modelled
 
 - Bibi's front is cut on the fold with a curved neck and no allowance at the neck; here it's cut
-  twice, open at centre front, with a straight V and allowance all round.
+  twice, open at centre front, with a straight V and allowance all round. The back's neck has allowance
+  too, for the front band sewn to it.
 - Bibi's hem band is drafted as a ring for a closed top. Here don't join its ends: they lie under
   the front band, which runs past it to its foot.
 - No pockets.

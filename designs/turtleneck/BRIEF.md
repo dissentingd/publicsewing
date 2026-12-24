@@ -34,6 +34,8 @@ measure or openly licensed. None was used.
 
 ## Changes and what isn't modelled
 
+- **Allowance at the neck.** Bibi's neck edge is made to be bound, so has none; the back and front have
+  it here, for the collar sewn to them.
 - **Over the head.** The collar and the neck edge it's sewn to both pass over the head. At the
   defaults an adult's collar stretches up to 54% to do it (Women 28) and a child's up to 83%
   (Girls 1B), whose head is big for the neck; the body's neck edge then stretches up to 65%. That

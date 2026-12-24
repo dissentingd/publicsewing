@@ -33,6 +33,7 @@ pieces:
     hide: tree
     ops:
       - brand: { nr: 2, title: back }
+      - neckAllowance: { which: back } # Bibi's own neck edge is bound, so has none
   front:
     from: bibi.front
     hide: tree
@@ -40,6 +41,7 @@ pieces:
     options: [placketDepth, placketWidth]
     ops:
       - brand: { nr: 1, title: front }
+      - neckAllowance: { which: front }
       - placketBox: { length: hpsToWaistBack * placketDepth, width: neck * placketWidth }
   sleeve:
     from: bibi.sleeve

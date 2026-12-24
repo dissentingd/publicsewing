@@ -32,6 +32,7 @@ pieces:
     options: [useWaistRibbing, chestEase]
     ops:
       - brand: { nr: 2, title: back }
+      - neckAllowance: { which: back } # Bibi's own neck edge is bound, so has none
   front:
     from: bibi.front
     hide: tree
