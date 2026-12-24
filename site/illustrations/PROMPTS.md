@@ -2310,3 +2310,18 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > turned elastic and zigzag stitching. Clean technical editorial illustration.
 >
 > Leave out: a person, a body shape, crossed straps, ties, cut-outs, logos.
+
+### bodysuit.short-sleeves: Short-sleeved bodysuit
+> A plain **jersey bodysuit with short sleeves** in soft white, shown **as a garment laid flat on a plain background, no
+> body and no mannequin**, front view. A **round neck**, close set-in short sleeves, smooth sides and moderate leg openings
+> finished with narrow turned elastic; the lower front ends in a **small lapped tab with snaps**. Clean technical
+> editorial illustration.
+>
+> Leave out: a person, a body shape, buttons down the front, lace, cut-outs, logos.
+
+### bodysuit.leotard: Leotard
+> A plain **long-sleeved dance leotard** in deep burgundy stretch knit, **laid flat on a plain background, no body and no
+> mannequin**, front view. A **wide scooped neck**, close long sleeves, smooth sides and leg openings finished with narrow
+> turned elastic, no snaps. Clean technical editorial illustration.
+>
+> Leave out: a person, a body shape, a skirt, sequins, cut-outs, tights, logos.

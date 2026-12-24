@@ -191,6 +191,7 @@ credit on the Sources page). A book counts as a source in use once a design is b
 | M20 | `trench-coat` | Trench coat | Aldrich 2015 women's wear, methods only | `peacoat` | D | New `stormFlap` operation and piece (`lib/storm-flap.mjs`), `backVent`'s `pleat`, and a sleeve's `strap` place, which covers `cuff-tab`. Button pairs spaced from the waist so the belt falls between two. Set-in sleeves as the source's; slanted welt pockets by default, the source's patch pockets a variant; no raglan | done (2026-12-24) |
 | M21 | `track-jacket` | Track jacket, set-in sleeves | Aldrich 2015 women's wear, methods only | Bibi | I | New in `lib/knit.mjs`: `zipFront`, the `zipFacing` piece and `neckAllowance`. Rib collar, cuffs and hem band, slanted welt pockets. The raglan fleece jacket stays open as M21b | done (2026-12-24) |
 | M18 | `swimsuit` | One-piece swimsuit | Aldrich 2015 women's wear, methods only | no block | I | New `lib/bodysuit.mjs`: front and back share their side seam, and a gusset takes its edges from both, which the dropped first try lacked. The length between the legs comes from `crossSeam`. No cups or bust shaping | done (2026-12-24) |
+| M18b | `bodysuit` (`leotard` variant) | Bodysuit and leotard | Aldrich 2015 women's wear, methods only | `swimsuit` | I | Adds a sleeve fitted to the armhole and a lapped, snapped gusset. The front neck deepens until it passes the head (or, closed, the seat). Not offered at baby sizes | done (2026-12-24) |
 
 ## Source follow-ups
 

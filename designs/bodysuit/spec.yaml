@@ -1,0 +1,179 @@
+# Bodysuit: a close jersey top that runs on to the crotch, fastened there with snaps, with a round neck
+# and long, short or no sleeves; a leotard, closed and scooped at the neck, as a variant. The swimsuit's
+# one-piece draft with less stretch, after Aldrich's body block. For any size. See BRIEF.md.
+extends: ../swimsuit/spec.yaml
+
+about:
+  id: bodysuit
+  name: Bodysuit
+  category: tops
+  description: "A close jersey bodysuit with a round neck and long sleeves, snapped at the crotch"
+  difficulty: 3
+  tags: [tops, knits, activewear]
+  techniques: [knit, set-in-sleeve, elastic, gusset, snaps]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: block-free one-piece draft, sleeve and separate gusset # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  # Closer than a T-shirt, looser than swimwear
+  chestEase: { pct: -7, min: -20, max: 4 } # the source's
+  waistEase: { pct: -8, min: -20, max: 8 } # near the source's
+  seatEase: { pct: -9, min: -20, max: 4 } # ours
+  crotchEase: { pct: -3, min: -12, max: 6 } # ours: jersey stretches less than swimwear
+  armholeDrop: { pct: 0, max: 20 }
+  neckWidth: { pct: 19, min: 15, max: 32 } # a little wider than the source's
+  frontNeckDepth: { pct: 36, min: 25, max: 100, description: "How far the front neckline drops, as a share of the way from the shoulder to the underarm. It is made deeper where the head needs it to pass." } # ours: a round neck
+  backNeckDepth: { pct: 10, min: 5, max: 110 } # ours
+  strapWidth: { menu: false } # the shoulder's width instead
+  shoulderWidth: { pct: 90, min: 60, max: 100, menu: fit, title: Shoulder width, description: "Where the armhole starts, as a share of the way from the centre to the shoulder point." } # ours
+  legCut: { pct: 48 } # ours
+  frontLining: { bool: false, menu: false }
+  sleeves: { dflt: long, list: [long, short, none], menu: style.sleeves }
+  sleeveLength: { pct: 100, min: 70, max: 110, menu: style.sleeves, title: Sleeve length, description: "Length of a long sleeve, as a share of shoulder to wrist." }
+  shortSleeve: { pct: 26, min: 14, max: 50, menu: style.sleeves } # x shoulder to wrist, ours
+  bicepsEase: { pct: -4, min: -18, max: 15, of: biceps, menu: fit } # ours
+  wristEase: { pct: 6, min: -10, max: 40, of: wrist, menu: fit, title: Wrist ease, description: "Room at a long sleeve's hem, as a share of the wrist. The hem has to stretch over the hand." } # the source's
+  snapCrotch: { bool: true, menu: style, title: Snaps at the crotch, description: "The gusset laps over the front and fastens with snaps. Without them it's closed, and the neck is made at least wide and deep enough to step in through." }
+
+pieces:
+  back:
+    prefix: bodysuit
+    part: bodysuitPanel
+    which: back
+    nr: 2
+    label: back
+    options: [chestEase, waistEase, seatEase, bodyLength, crotchEase, armholeDrop, neckWidth, shoulderWidth, backNeckDepth, legCut, backCoverage, crotchWidth, sleeves, snapCrotch]
+    measurements: [chest, waist, seat, neck, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToUpperLeg, waistToSeat, crossSeam]
+    let:
+      waistY: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
+      armY: waistY - waistToArmpit * (1 - armholeDrop)
+      neckW: neck * max(neckWidth, if(snapCrotch, 0, 0.25)) # closed, it's stepped into through the neck
+      fullTip: shoulderToShoulder / 2
+      slope: (fullTip - neckW) * 0.23 # a 13 degree shoulder
+      chestW: chest * (1 + chestEase) / 4
+      # The shoulder's end, set in a little for the stretch, and never past the underarm
+      tipW: max(min(fullTip * shoulderWidth, chestW * 0.92), neckW + shoulderToShoulder * 0.05)
+      waistW: waist * (1 + waistEase) / 4
+      # Where the leg opening meets the side, never so low that it leaves no room above the crotch; and the
+      # girth there, between the waist's and the seat's
+      _cut: min(waistToUpperLeg * legCut, crossSeam * (1 + crotchEase) * 0.266)
+      legY: waistY + _cut
+      _down: min(1, _cut / waistToSeat)
+      hipW: (waist + (seat - waist) * _down) * (1 + seatEase) / 4
+      armIn: 0.45
+      neckY: armY * max(backNeckDepth, if(snapCrotch, 0, 0.85))
+      napeY: neck * 0.05
+      crotch: crossSeam * (1 + crotchEase) * 0.45
+      edge: seat * crotchWidth * 1.75
+      square: waistToUpperLeg * 0
+      bow: -backCoverage
+      lined: "false"
+      lap: 0
+  front:
+    prefix: bodysuit
+    part: bodysuitPanel
+    which: front
+    after: back
+    nr: 1
+    label: front
+    options: [chestEase, waistEase, seatEase, bodyLength, crotchEase, armholeDrop, neckWidth, shoulderWidth, frontNeckDepth, legCut, frontLegCurve, crotchWidth, sleeves, snapCrotch]
+    measurements: [head, chest, waist, seat, neck, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToUpperLeg, waistToSeat, crossSeam]
+    let:
+      waistY: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
+      armY: waistY - waistToArmpit * (1 - armholeDrop)
+      neckW: neck * max(neckWidth, if(snapCrotch, 0, 0.25)) # closed, it's stepped into through the neck
+      fullTip: shoulderToShoulder / 2
+      slope: (fullTip - neckW) * 0.23 # a 13 degree shoulder
+      chestW: chest * (1 + chestEase) / 4
+      # The shoulder's end, set in a little for the stretch, and never past the underarm
+      tipW: max(min(fullTip * shoulderWidth, chestW * 0.92), neckW + shoulderToShoulder * 0.05)
+      waistW: waist * (1 + waistEase) / 4
+      # Where the leg opening meets the side, never so low that it leaves no room above the crotch; and the
+      # girth there, between the waist's and the seat's
+      _cut: min(waistToUpperLeg * legCut, crossSeam * (1 + crotchEase) * 0.266)
+      legY: waistY + _cut
+      _down: min(1, _cut / waistToSeat)
+      hipW: (waist + (seat - waist) * _down) * (1 + seatEase) / 4
+      armIn: 0.45
+      neckY: armY * max(frontNeckDepth, if(snapCrotch, 0, 0.7))
+      napeY: neck * 0.05
+      crotch: crossSeam * (1 + crotchEase) * 0.36
+      edge: seat * crotchWidth
+      square: waistToUpperLeg * 0.07
+      bow: frontLegCurve
+      lined: "false"
+      lap: if(snapCrotch, 18, 0)
+      # Half the neck: stretched by 45% it passes the head, or, closed, by half the seat
+      neckMin: if(snapCrotch, head / 2.9, seat / 3)
+  gusset:
+    prefix: bodysuit
+    part: bodysuitGusset
+    after: [back, front]
+    nr: 3
+    label: gusset
+    options: [crotchEase, crotchWidth, snapCrotch]
+    measurements: [crossSeam, seat]
+    let:
+      length: crossSeam * (1 + crotchEase) * 0.19
+      front: seat * crotchWidth
+      back: seat * crotchWidth * 1.75
+      lap: if(snapCrotch, 18, 0)
+  sleeve:
+    part: bodysuitSleeve
+    after: [back, front]
+    nr: 7
+    label: sleeve
+    if: sleeves != 'none'
+    options: [sleeves, sleeveLength, shortSleeve, bicepsEase, wristEase]
+    measurements: [biceps, wrist, shoulderToWrist, shoulderToShoulder]
+    let:
+      biceps: biceps * (1 + bicepsEase) / 2
+      # From the shoulder's set-in end to the wrist, or part of the way
+      _in: suit.front.setIn
+      length: _in + shoulderToWrist * if(sleeves == 'short', shortSleeve, sleeveLength)
+      hem: if(sleeves == 'short', biceps * 0.95, wrist * (1 + wristEase) / 2)
+  armElastic:
+    prefix: bodysuit
+    part: polygon
+    after: gusset
+    nr: 5
+    label: armholeElastic
+    material: elastic
+    cut: 2
+    if: sleeves == 'none'
+    options: [elasticStretch, sleeves]
+    let:
+      l: (suit.front.armhole + suit.back.armhole) * (1 - elasticStretch)
+      w: chest * 0.0105
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [0, 1, 0, 1]
+
+variants:
+  short-sleeves:
+    name: Short sleeves
+    description: "A bodysuit with short sleeves, to wear as a T-shirt that stays tucked in."
+    options: { sleeves: short }
+  leotard:
+    name: Leotard
+    description: "A closed one-piece for dance or gymnastics, with long sleeves, a wide scooped neck and back to step in through, a closer fit and a higher leg."
+    options: { snapCrotch: false, neckWidth: 0.28, frontNeckDepth: 0.8, backNeckDepth: 1, chestEase: -0.11, seatEase: -0.12, legCut: 0.36 }
+
+# The swimsuit's pattern map, with the sleeve and the snaps (SPEC.md, "Pattern map").
+patternMap:
+  merge: true
+  pieces: { sleeve: 7 }
+  stitches:
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    G:
+      name: "front to gusset: snapped, or sewn when closed"
+      stitch: SS
+      at: [{ part: front, between: [crotchCentre, crotchSide] }, { part: gusset, between: [frontCentre, frontSide] }]
+    C:
+      name: armhole, and sleeve cap or elastic
+      stitch: SS
+      at: [{ part: front, between: [shoulder, underarm] }, { part: back, between: [shoulder, underarm] }, { part: sleeve, between: [capTop, underarm], optional: true }]
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, between: [underarm, hemSide], optional: true }] }
+    H: { name: sleeve hem, stitch: TN, at: [{ part: sleeve, between: [hemCentre, hemSide], optional: true }] }

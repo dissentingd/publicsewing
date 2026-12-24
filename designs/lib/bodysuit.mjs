@@ -20,7 +20,8 @@ const bowed = (Path, Point, a, b, bow) => {
  * - half widths: `neckW`, `tipW` (the shoulder's outer end), `chestW`, `waistW`, `hipW` where the leg
  *   opening meets the side, `legY`;
  * - `armIn`: how far the armhole comes in from the shoulder's end, x the way to the underarm;
- * - `neckY`, the neck's depth at the centre; `napeY`, the least it may be;
+ * - `neckY`, the neck's depth at the centre; `napeY`, the least it may be; `neckMin` (front), the least
+ *   half the whole neck may measure: the front is deepened to it. The back is drafted first;
  * - `crotch` (the centre from the waist to the gusset's seam), `edge` (that seam's half width),
  *   `square` (how far a front's leg runs straight up from it; 0 on a back), `bow` (the leg curve's hollow,
  *   x its chord, negative to cover more);
@@ -76,10 +77,15 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
         .curve(P(inX + (u.x - inX) * 0.45, u.y), P(inX, points.armIn.y + (u.y - points.armIn.y) * 0.55), points.armIn)
         .curve(P(inX, points.armIn.y - (points.armIn.y - t.y) * 0.4), P(t.x - (t.x - inX) * 0.4, t.y + (points.armIn.y - t.y) * 0.35), t)
       // The neck, square to the shoulder's line and to the centre
-      const drop = points.neckCentre.y
-      const neck = new Path()
-        .move(points.neck)
-        .curve(P(a.neckW * 0.98, drop * 0.55), P(a.neckW * 0.62, drop), points.neckCentre)
+      const neckAt = (drop) => new Path().move(points.neck).curve(P(a.neckW * 0.98, drop * 0.55), P(a.neckW * 0.62, drop), P(0, drop))
+      // Deepened, on the front, until half the neck (with the back's) is `neckMin` long, to go over the head
+      if (which === 'front' && a.neckMin > 0) {
+        const back = store.get('suit.back').neck
+        let drop = points.neckCentre.y
+        while (back + neckAt(drop).length() < a.neckMin && drop < a.armY * 1.05) drop += 1
+        points.neckCentre = P(0, drop)
+      }
+      const neck = neckAt(points.neckCentre.y)
 
       const edge = new Path().move(points.lapCentre).line(points.lapSide)
       if (lap > 0) edge.line(points.crotchSide)
@@ -106,6 +112,7 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
         armhole: armhole.length(),
         neck: neck.length(),
         shoulder: points.shoulder.dist(points.neck),
+        setIn: Math.max(0, a.fullTip - a.tipW), // the sleeve makes this up
         crotch: a.crotch,
         edge: a.edge,
         chest: a.chestW,

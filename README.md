@@ -65,6 +65,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `bloomers` | Bloomers gathered into knee bands | Walker 1909 |
 | `pyjama-jacket` | Loose sleeping jacket buttoned to the throat under a stand collar | Vincent 1890 |
 | `pyjama-trousers` | Full sleeping trousers to the ankle, gathered at the waist | Vincent 1890 |
+| `bodysuit` | Close jersey bodysuit with sleeves and a snapped crotch; leotard variant | Aldrich 2015 (method inspired) |
 | `boxer-shorts` | Loose woven boxers with an elastic casing, curved hem and optional front patch pockets; no fly | Aldrich 2006 (inspired by) |
 | `leggings` | Four-way stretch leggings with a one-piece leg and folded elastic waist | Cole 2016 (method inspired) |
 | `sleepsuit` | Cuffed infant sleepsuit with gusset and snap openings | Aldrich 2009 (method inspired) |
