@@ -254,6 +254,11 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
   flex: 1 1 280px;
   margin: 0;
 }
+/* Line drawings are black on nothing: they need white behind them in either theme */
+.drawing-img { background: #fff; padding: 0.5rem; border: 1px solid var(--ifm-color-emphasis-300); }
+.design-catalog-hero > img.is-drawing { background: #fff; object-fit: contain; padding: 0.4rem; }
+.home-hero-art img, .design-sections img { background: #fff; }
+.home-hero-art img[src*='/drawings/'], .design-sections img[src*='/drawings/'] { object-fit: contain; padding: 0.5rem; }
 .preview-img {
   background: #fff;
   border: 1px solid var(--ifm-color-emphasis-300);
