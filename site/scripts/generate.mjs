@@ -15,8 +15,8 @@
 // - FreeSewing's own designs (../designs/freesewing.yaml): a page each under Designs, with
 //   the pattern tool and a credit box but no brief, and src/generated/freesewing.mjs, which imports
 //   them from npm for the editor (src/lib/collection.mjs)
-// - static/img/illustrations/<id>.jpg: the finished-garment illustration from illustrations/,
-//   where there is one, at the top of the design's page and in the Designs index
+// - static/img/drawings/<id>.svg: the line drawing from drawings/, front and back, at the top of the
+//   design's page; <id>-front.svg, its front alone, for the Designs index and the home page
 // - static/img/previews/<id>.png: the design's preview-<set>.png (its pattern pieces, from
 //   designs/tools/preview.mjs; <set> is the spec's about.preview, else cisMaleAdult38), beside
 //   the illustration
@@ -227,17 +227,22 @@ writeFileSync(out('src', 'generated', 'labels.json'), JSON.stringify(labelData))
 writeFileSync(out('src', 'generated', 'specs.json'), JSON.stringify(specs))
 writeFileSync(out('src', 'generated', 'sizes.json'), JSON.stringify(sizes))
 
+// Drawings that already show a fix the published pattern is still waiting for. Remove a line when its
+// pattern has it (branch fix/garments-that-go-on)
+const drawingAhead = {
+  'cowl-top': "It shows a zip down the centre back, which this pattern doesn't have yet.",
+  'shell-top': "It shows a zip down the centre back, which this pattern doesn't have yet.",
+  't-shirt': "It shows a ribbed neckband and a front cut in one piece, which this pattern doesn't have yet.",
+}
+
 // Design pages
 rmSync(out('docs', 'designs'), { recursive: true, force: true })
 rmSync(out('docs', 'inspired'), { recursive: true, force: true })
 rmSync(out('static', 'img', 'drape'), { recursive: true, force: true })
 rmSync(out('static', 'img', 'illustrations'), { recursive: true, force: true })
 mkdirSync(out('static', 'img', 'illustrations'), { recursive: true })
-// A section's own illustration, when it isn't a design's (designs copy theirs below)
-for (const c of categories) {
-  const src = join(site, 'illustrations', `${c.image}.jpg`)
-  if (existsSync(src)) copyFileSync(src, out('static', 'img', 'illustrations', `${c.image}.jpg`))
-}
+rmSync(out('static', 'img', 'drawings'), { recursive: true, force: true })
+mkdirSync(out('static', 'img', 'drawings'), { recursive: true })
 rmSync(out('static', 'img', 'previews'), { recursive: true, force: true })
 mkdirSync(out('static', 'img', 'previews'), { recursive: true })
 
@@ -516,9 +521,16 @@ ids.forEach((id, i) => {
         '',
       ].join('\n')
     : ''
-  const illustrated = existsSync(join(site, 'illustrations', `${id}.jpg`))
-  if (illustrated) copyFileSync(join(site, 'illustrations', `${id}.jpg`), out('static', 'img', 'illustrations', `${id}.jpg`))
-  const img = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/illustrations/${id}.jpg')} alt="${about.name}: illustration of the finished garment"${lazy ? ' loading="lazy"' : ''} />`
+  // Front and back sit side by side in the drawing, each in half its width: half the width is the front
+  const illustrated = existsSync(join(site, 'drawings', `${id}.svg`))
+  if (illustrated) {
+    const svg = readFileSync(join(site, 'drawings', `${id}.svg`), 'utf8')
+    const front = svg.replace(/viewBox="0 0 ([\d.]+) ([\d.]+)"/, (_, w, h) => `viewBox="0 0 ${w / 2} ${h}"`).replace(/<g id="back"[\s\S]*(?=<\/svg>)/, '').replace(', front and back', ', front')
+    if (front.length >= svg.length) throw new Error(`${id}: its drawing has no separate front and back`)
+    writeFileSync(out('static', 'img', 'drawings', `${id}.svg`), svg)
+    writeFileSync(out('static', 'img', 'drawings', `${id}-front.svg`), front)
+  }
+  const img = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/drawings/${id}.svg')} alt="${about.name}: line drawing of the finished garment, front and back"${lazy ? ' loading="lazy"' : ''} />`
   // The pattern pieces beside it: the design's preview at its preview size (designs/tools/preview.mjs)
   const previewSet = about.preview ?? 'cisMaleAdult38'
   const previewSrc = join(designsDir, id, `preview-${previewSet}.png`)
@@ -526,9 +538,9 @@ ids.forEach((id, i) => {
   if (preview) copyFileSync(previewSrc, out('static', 'img', 'previews', `${id}.png`))
   const figures = [
     illustrated &&
-      `<figure className="illustration">
-  ${img('illustration-img')}
-  <figcaption>An <a href="/sources#illustrations">AI-generated illustration</a> of the design at its default options, not drawn from the pattern.</figcaption>
+      `<figure className="illustration drawing">
+  <a href={useBaseUrl('/img/drawings/${id}.svg')}>${img('illustration-img drawing-img')}</a>
+  <figcaption>Front and back, a <a href="/sources#illustrations">line drawing</a> made from the pattern at its default options, size Men 38.${drawingAhead[id] ? ` ${drawingAhead[id]}` : ''} Click to enlarge.</figcaption>
 </figure>`,
     preview && !mapped.has(id) &&
       `<figure className="illustration">
@@ -612,9 +624,10 @@ ${variants.join('\n')}
     name: about.name,
     entry: {
       id, name: about.name, href: `/designs/${id}`,
-      image: illustrated ? `/img/illustrations/${id}.jpg` : null,
+      image: illustrated ? `/img/drawings/${id}-front.svg` : null,
+      drawing: illustrated,
       thumbnail: thumbnail(id),
-      imageCredit: illustrated ? 'AI-generated illustration, not drawn from the pattern' : null,
+      imageCredit: illustrated ? 'line drawing made from the pattern' : null,
       description: info.garment, difficulty: about.difficulty ?? null, status: 'Draft · not yet sewn',
       source: original[id]
         ? { text: `Inspired by ${original[id].name}`, href: original[id].url }
@@ -748,8 +761,8 @@ ${intro}
 
 <nav className="design-sections" aria-label="Sections">
 ${groups
-  .map((g) => existsSync(join(site, 'illustrations', `${g.image}.jpg`))
-    ? `  <a href="#${g.id}"><img src={useBaseUrl('/img/illustrations/${g.image}.jpg')} alt="" /><span>${escapeHtml(g.label)}</span></a>`
+  .map((g) => existsSync(join(site, 'drawings', `${g.image}.svg`))
+    ? `  <a href="#${g.id}"><img src={useBaseUrl('/img/drawings/${g.image}-front.svg')} alt="" /><span>${escapeHtml(g.label)}</span></a>`
     : `  <a href="#${g.id}" className="no-image"><span>${escapeHtml(g.label)}</span></a>`)
   .join('\n')}
 </nav>

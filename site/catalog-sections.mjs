@@ -36,7 +36,7 @@ export const designGroups = [
     section('divided-skirts', 'Divided & riding skirts', `apron-riding-skirt culottes riding-skirt`),
     section('active-bottoms', 'Stretch & active bottoms', `crux joggers lily lumina lumira`),
   ] },
-  { id: 'one-piece', label: 'One-piece garments', image: 'shirtwaist-dress.short-sleeves', sections: [
+  { id: 'one-piece', label: 'One-piece garments', image: 'shirtwaist-dress', sections: [
     section('shaped-dresses', 'Shaped dresses & tunics', `fitted-dress fitted-kameez halter-dress princess-dress strapless-dress sasha sophie wrap-dress`),
     section('relaxed-dresses', 'Relaxed dresses & tunics', `childs-dress frock kimono-dress pinafore shift-dress t-shirt-dress shirtwaist-dress kameez kalidar-kurta`),
     section('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal overall-pants openpattern-tuta-jumpsuit-thayaht-1920`),
@@ -47,7 +47,7 @@ export const designGroups = [
     section('sleepwear', 'Sleepwear & robes', `dressing-gown nightgown nightshirt pyjama-jacket pyjama-trousers`),
     section('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin`),
   ] },
-  { id: 'accessory-group', label: 'Accessories', image: 'accessories', sections: [
+  { id: 'accessory-group', label: 'Accessories', image: 'brimmed-hat', sections: [
     section('hats', 'Hats', `brimmed-hat florent holmes`),
     section('aprons-bibs', 'Aprons & bibs', `albert aprons bob`),
     section('neckwear-bags', 'Neckwear & bags', `benjamin hortensia trayvon`),
