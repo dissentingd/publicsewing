@@ -27,6 +27,9 @@ const distTo = (pts, p) => {
   return d
 }
 
+/** Length of an open run of points */
+const run = (pts) => pts.slice(1).reduce((t, q, i) => t + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0)
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml')))
 const sizes = ['cisFemaleAdult34', 'cisMaleAdult42', 'stoutMale48', 'usdaGirlC5']
@@ -38,6 +41,13 @@ for (const name of designs) {
       const pattern = new Design({ measurements: measurementSet(size), sa: 10 }).draft()
       const ps = pieces(pattern)
       assert.ok(ps.length > 0, `${size}: pieces`)
+      // Every line inside a piece keeps its whole length: a pocket's placement has its closing side too
+      for (const p of ps) {
+        const inside = Object.entries(pattern.parts[0][p.id].paths).filter(([k, path]) => !path.hidden && !/^(seam|sa|__macro.*)$|grainline|cutonfold/.test(k))
+        const want = inside.reduce((t, [, path]) => t + path.length(), 0)
+        const drawn = p.internal.reduce((t, l) => t + run(l), 0)
+        assert.ok(Math.abs(drawn - want) <= Math.max(1, want * 0.001), `${size} ${p.name}: lines inside ${drawn.toFixed(1)} vs ${want.toFixed(1)}`)
+      }
       const text = toDxf(ps, { style: name, size })
       assert.ok(!/NaN|undefined/.test(text), `${size}: no NaN in the DXF`)
       const { blocks } = parseDxf(text)
