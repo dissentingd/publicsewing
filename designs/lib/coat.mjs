@@ -436,9 +436,12 @@ export function frontShift(store, y) {
  *   back neck it sews to; at its end the CB seam squares out `width` toward the front;
  * - the outer edge sweeps from there through the lapel's widest point (`lapel` from the roll
  *   line) down into the front edge at the break.
+ * - `lean` (degrees): the back of the collar turned that far from the roll line toward the shoulder.
+ *   Straight on (0), its outer edge is hardly longer than the neck seam and has to stretch to lie over
+ *   the shoulders; leaning, it's longer, and the fall lies lower.
  * Call after draftCoatFront; it replaces the front's seam.
  */
-export function draftShawl(sh, { stand, width, lapel }) {
+export function draftShawl(sh, { stand, width, lapel, lean = 0 }) {
   const { points, paths, Path, Point, store, sa, utils } = sh
   const hps = points.s3CollarSplit
   const B = points.edgeNeck
@@ -453,19 +456,24 @@ export function draftShawl(sh, { stand, width, lapel }) {
   // Back neck length (Brian's back neck curve, recomputed here on the front)
   const cp = utils.beamIntersectsY(points.neck, points._tmp4, points.cbNeck.y)
   const backNeck = new Path().move(points.hps).curve_(cp, points.cbNeck).length()
-  points.shawlCbNeck = along(hps, backNeck)
-  points.shawlCbOuter = across(points.shawlCbNeck, width)
+  // Up the back neck: the roll line's direction, turned away from the front edge by `lean`
+  const t = (lean * Math.PI) / 180
+  const ub = { x: u.x * Math.cos(t) - perp.x * Math.sin(t), y: u.y * Math.cos(t) - perp.y * Math.sin(t) }
+  const pb = { x: perp.x * Math.cos(t) + u.x * Math.sin(t), y: perp.y * Math.cos(t) + u.y * Math.sin(t) }
+  const up = (p, k) => new Point(p.x + ub.x * k, p.y + ub.y * k)
+  points.shawlCbNeck = up(hps, backNeck)
+  points.shawlCbOuter = new Point(points.shawlCbNeck.x + pb.x * width, points.shawlCbNeck.y + pb.y * width)
   points.lapelPoint = across(B.shiftFractionTowards(points.rollPoint, 0.45), lapel)
   const k1 = B.dist(points.lapelPoint) * 0.35
   const k2 = points.lapelPoint.dist(points.shawlCbOuter) * 0.35
   paths.shawl = new Path()
     .move(B)
     .curve(B.shift(90, k1), along(points.lapelPoint, -k1), points.lapelPoint)
-    .curve(along(points.lapelPoint, k2), along(points.shawlCbOuter, -k2), points.shawlCbOuter)
+    .curve(along(points.lapelPoint, k2), up(points.shawlCbOuter, -k2), points.shawlCbOuter)
     .line(points.shawlCbNeck)
     .line(hps)
     .hide()
-  paths.roll = new Path().move(B).line(along(B, len + backNeck * 0.5)).addClass('help dotted')
+  paths.roll = new Path().move(B).line(points.rollPoint).line(up(points.rollPoint, backNeck * 0.5)).addClass('help dotted')
 
   paths.saBase = paths.bodyBase.clone().join(paths.shawl.reverse()).hide()
   paths.seam = paths.edge.join(paths.hemBase).join(paths.saBase).close().unhide().addClass('fabric')

@@ -4,7 +4,7 @@ import { Jacket } from '../suit-jacket/src/index.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
 
 const variants = {
-  default: {},
+  default: {}, lean: { collarSpring: 0.21 },
   simple: { sleeveCut: 'simple' },
   // wide arm and cuff, a long vent, a straight sleeve and the most cap ease
   tailoredWide: { sleeveVentLength: 0.8, sleeveBend: 0, tailoredCapEase: 0.1, bicepsEase: 0.4, cuffEase: 1 },

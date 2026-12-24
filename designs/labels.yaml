@@ -880,6 +880,11 @@ options:
   rollOut:
     title: Lapel roll line
     description: How far in front of the neck point the lapel's fold line starts.
+  shawlLean:
+    title: Shawl collar lean
+    description: >
+      How far the back of a shawl collar turns from the roll line toward the shoulder. More lean makes
+      its outer edge longer, so the collar lies lower and flatter.
   gorgeAt:
     title: Gorge position
     description: Where the collar meets the lapel, along the front neck from the neck point.
