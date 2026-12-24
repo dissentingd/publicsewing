@@ -38,6 +38,7 @@ options:
   ventWidth: { pct: 4 }
   facingWidth: { pct: 9 }
   # The sleeve's cut: FreeSewing's, or our own drawn from the armhole (lib/two-part-sleeve.mjs)
+  sleeveLengthBonus: { pct: 0 } # to the wrist
   sleeveCut: { dflt: tailored, list: [simple, tailored], menu: style }
   tailoredCapEase: { pct: 6, min: 3, max: 10, menu: fit } # x the armhole: about 3.5 cm on 60
   # Sleeve vent (Fig. 5: 8.0 long, two buttons): a closed vent at the hem of the back seam

@@ -41,6 +41,7 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 | Breast pocket | A welt | `breastPockets` on |
 | Vent | At CB | `vent` on, `ventLength` 110% of waist to seat |
 | Sleeve | Two pieces, a closed vent 8.0 long with two buttons | `sleeveCut` tailored (ours, below) or simple (Bent's); `sleeveVent` on: the back seam's last `sleeveVentLength` 47% of the wrist (8.0 on a wrist of about 17) extended `sleeveVentWidth` 18% of the wrist on both sleeves, its top cut at 45°; `sleeveButtons` 2 on the top sleeve |
+| Sleeve length | Not read | `sleeveLengthBonus` 0: the middle of the tailored hem at the wrist (ours; 3% past it until 2026-12-24) |
 | Lining | Lined, inside breast pockets | The topcoat's: `lining` on (back-neck facing, front, side panel, back and sleeve linings), `insidePockets` on |
 
 ## Construction order
