@@ -112,7 +112,7 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | d'Alessio, *The Art of Designing, Cutting and Grading Gentlemen and Boys Clothes* (1906) `artofdesigningcu00ales` | A | cycling breeches (Fig. 30) |
 | ЕМКО СЭВ т.3 (1988) `emko` | A (tables) | windbreaker, quilted jacket, winter coat, topcoat, jacket, waistcoat, trousers |
 | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans, fitted-dress raised-waist variant, bias slip and slip dress, formal shirt |
-| Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt |
+| Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt, shirt dress |
 | Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts, dungarees, Bermuda shorts (front dart) |
 | CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta, Bella-based choli blouse |
 | Simons, *Drafting Pants and Overalls* (1916) `draftingpantsove00simo` | A | work pants, breeches, bib overall, overall pants, peg-top pants, turn-ups |
@@ -458,3 +458,5 @@ Cole's halter dress chapter informed designs/halter-dress (2026-12-03). The wove
 Aldrich's children's school blazer informed the patch pocket sizes of the sack coat's `blazer` variant (2026-12-24), and her women's wear wing collar the formal shirt's `wing-collar` variant. The held scans remain private.
 
 Aldrich's children's dungaree skirt informed designs/dungaree-dress (2026-12-24): a spread panel skirt with separate front and back bibs, drafted from measurements with no block. The held scan stays private.
+
+Aldrich's belted, yoked women's dress informed designs/shirt-dress (2026-12-24): our dress shirt with its back gathered into the yoke, joined to a gathered skirt and buttoned all the way down. The held scan stays private.

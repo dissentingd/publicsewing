@@ -219,7 +219,7 @@ nodes:
   empire-dress: { name: Empire-waist dress, parent: dresses, traits: [body-darted-bodice, waist-raised, skirt-gathered], variants: [fitted-dress.empire], note: "Direct underbust skirt join; no separate midriff" }
   drop-waist: { name: Drop-waist dress, parent: dresses, traits: [body-darted-bodice, waist-dropped, skirt-gathered], variants: [fitted-dress.dropped], note: "Gathered skirt below an extended darted bodice" }
   sundress: { name: Sundress, parent: dresses, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gathered], variants: [fitted-dress.sundress] }
-  shirt-dress: { name: Shirt dress, parent: dresses, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, belt], note: "Queue M11a" }
+  shirt-dress: { name: Shirt dress, parent: dresses, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, waist-seam, skirt-gathered, belt], designs: [shirt-dress], variants: [shirt-dress.long, shirt-dress.band-collar] }
   princess-dress: { name: Princess-line dress, parent: dresses, traits: [body-princess, neck-round, closure-zip-back], designs: [princess-dress], variants: [princess-dress.armhole] }
   smock-dress: { name: Smock dress, parent: dresses, traits: [body-yoke, yoke-front, gathers, sleeve-gathered], note: "Queue M11b" }
   maternity-dress: { name: Maternity dress, parent: dresses, research: true, note: "Specify stage and fit requirements" }

@@ -2232,3 +2232,20 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > three-quarter view on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: a fly, trouser legs, gathers, a belt, a front button row, a shirt underneath, a person.
+
+### shirt-dress.long: Long shirt dress
+> A **shirt dress to the ankle** in washed navy cotton on an invisible form, front three-quarter view. A shirt's pointed
+> **collar on a stand**, long sleeves pleated into buttoned cuffs, **one plain patch pocket on the wearer's left breast**,
+> a **seam at the waist under a tie belt** with the bodice blousing over it a little, and a **gathered skirt**. **One row of
+> small buttons runs from the collar through the skirt**, stopping at two thirds of its length. Plain background, clean
+> technical editorial illustration.
+>
+> Leave out: a front yoke, pleats, pocket flaps, a buckle, a second row of buttons, a person.
+
+### shirt-dress.band-collar: Band-collar shirt dress
+> The same shirt dress in white linen, **knee length**, with a **narrow band collar and no turn-down collar**, long cuffed
+> sleeves, no pocket, a tie belt at the waist seam and a **slim, lightly gathered skirt**. One row of small buttons from the
+> neck through the skirt. Front three-quarter view on an invisible form, plain background, clean technical editorial
+> illustration.
+>
+> Leave out: a turn-down collar, a front yoke, pleats, pockets, a buckle, a person.

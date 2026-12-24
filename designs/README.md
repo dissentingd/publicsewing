@@ -58,6 +58,7 @@ without declaring them, so they are listed in our package.json.
 | `childrens-smock/` | Yoked smock / child's overall, back opening, Walker 1909. [BRIEF.md](childrens-smock/BRIEF.md) | draft (not sewn) | OK, 2026-10-26 |
 | `frock/` | Bodice and gathered skirt dress, Walker 1909. [BRIEF.md](frock/BRIEF.md) | draft (not sewn) | OK, 2026-10-26 |
 | `pinafore/` | Sleeveless gathered pinafore, Walker 1909. [BRIEF.md](pinafore/BRIEF.md) | draft (not sewn) | REVIEW (pose), 2026-10-26 |
+| `shirt-dress/` | Shirt dress: the dress shirt joined to a gathered skirt and buttoned all the way down, the back gathered into its yoke, a tie belt; long and band-collar variants, for any size. Inspired by Aldrich's women's wear methods (2015). [BRIEF.md](shirt-dress/BRIEF.md) | draft (not sewn) | not draped |
 | `shirtwaist-dress/` | Buttoned work dress: easy bodice, turn-down collar, full sleeves into cuffs, gathered skirt, Woman's Institute *Pattern Drafting* §2. [BRIEF.md](shirtwaist-dress/BRIEF.md) | draft (not sewn) | OK, 2026-10-26 |
 | `tailored-jacket/` | Women's semi-fitted jacket: princess seams flared below the waist, peak or notched lapel, collar, breast welt, set-in flap pockets, back-neck facing, lining, two-piece sleeves, on Breanna, Mitchell 1921. [BRIEF.md](tailored-jacket/BRIEF.md) | draft (not sewn) | OK, 2026-10-26 |
 | `kimono-jacket/` | Kimono jacket: the tailored jacket's body and princess seams, the sleeve cut in one with the side back and side front, Mitchell 1921 pp. 40-41. [BRIEF.md](kimono-jacket/BRIEF.md) | draft (not sewn) | not draped |

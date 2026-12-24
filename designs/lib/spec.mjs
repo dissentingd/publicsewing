@@ -265,6 +265,7 @@ const factories = {
   raglanBackSleeve: (p, ctx) =>
     raglanBackSleevePart({ name: p.name, from: ctx.parts[p.from], front: ctx.parts[p.front], after: ctx.after(p), nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
   // One panel of a back cut across the body; `from` is the hidden whole back
+  // `gather` (the body panel): cloth added at the fold, gathered into the yoke
   backPanel: (p, ctx) =>
     backPanelPart({
       name: p.name,
@@ -272,7 +273,7 @@ const factories = {
       panel: p.panel,
       nr: p.nr,
       label: p.label,
-      args: (sh) => evalMap({ pleat: p.pleat, pleatAt: p.pleatAt, pleats: p.pleats, spacing: p.spacing, vent: p.vent }, lookupIn(sh, ctx.block, {}), {}),
+      args: (sh) => evalMap({ pleat: p.pleat, pleatAt: p.pleatAt, pleats: p.pleats, spacing: p.spacing, vent: p.vent, gather: p.gather }, lookupIn(sh, ctx.block, {}), {}),
       lining: p.lining === undefined ? () => false : enabledBy(p.lining),
     }),
   // One panel of a front cut by frontYokeCut; `from` is the hidden whole front, `keep` names

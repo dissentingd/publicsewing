@@ -74,6 +74,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `halter-dress` | Darted halter dress with low back, neck ties and raised skirt join | Cole 2016 (method inspired) |
 | `slip` | Bias-cut slip with narrow straps, measured fabric stretch adjustment and a longer slip-dress variant | Joseph-Armstrong 2010 (method inspired) |
 | `drawers` | Easy-fitting drawers to just below the knee, each leg in one piece with no side seam, buttoned at the waist | Vincent 1890 |
+| `shirt-dress` | Dress with a shirt's yoke, collar and cuffs, buttoned down a gathered skirt | Aldrich 2015 (method inspired) |
 | `shirtwaist-dress` | Buttoned work dress with a turn-down collar and cuffs | Woman's Institute, *Pattern Drafting* (1915) |
 | `tailored-jacket` | Women's semi-fitted jacket, princess seams, peak lapel | Mitchell 1921 |
 | `kimono-jacket` | Semi-fitted jacket with princess seams and sleeves cut in one with the side panels | Mitchell 1921 |
