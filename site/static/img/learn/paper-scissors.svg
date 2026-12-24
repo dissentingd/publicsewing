@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Paper scissors: straight handles, cutting a pattern along its line</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M40,120 H728 V360 H40 Z"/><path class="outline" d="M40,120 H728 V360 H40 Z"/>
+<path class="bold" d="M384,120 V340"/>
+<g transform="translate(384,0)"><g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M-58,140 C-40,230 -8,330 24,420 L70,520 L98,506 L54,400 C28,320 -20,220 -58,140 Z"/><ellipse cx="108" cy="590" rx="62" ry="86" transform="rotate(-14 108 590)"/></g><g fill="#fff" stroke="none"><path d="M-58,140 C-40,230 -8,330 24,420 L70,520 L98,506 L54,400 C28,320 -20,220 -58,140 Z"/><ellipse cx="108" cy="590" rx="62" ry="86" transform="rotate(-14 108 590)"/></g><ellipse class="outline" cx="110" cy="594" rx="36" ry="58" transform="rotate(-14 110 594)" style="fill:#fff"/><g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M58,140 C40,230 8,330 -24,420 L-70,520 L-98,506 L-54,400 C-28,320 20,220 58,140 Z"/><ellipse cx="-108" cy="590" rx="62" ry="86" transform="rotate(14 -108 590)"/></g><g fill="#fff" stroke="none"><path d="M58,140 C40,230 8,330 -24,420 L-70,520 L-98,506 L-54,400 C-28,320 20,220 58,140 Z"/><ellipse cx="-108" cy="590" rx="62" ry="86" transform="rotate(14 -108 590)"/></g><ellipse class="outline" cx="-110" cy="594" rx="36" ry="58" transform="rotate(14 -110 594)" style="fill:#fff"/><circle class="edge" cx="0" cy="372" r="13" style="fill:#fff"/><path class="seam" d="M-7,379 L7,365"/></g>
+</svg>

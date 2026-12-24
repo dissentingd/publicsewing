@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A sewing machine</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M96,560 H690 V622 H96 Z"/><path d="M150,250 Q150,206 196,206 H610 Q664,206 664,260 V560 H540 V356 H262 V430 H150 Z"/></g><g fill="#fff" stroke="none"><path d="M96,560 H690 V622 H96 Z"/><path d="M150,250 Q150,206 196,206 H610 Q664,206 664,260 V560 H540 V356 H262 V430 H150 Z"/></g>
+<path class="edge" d="M540,560 H664 M96,560 H690"/>
+<path class="outline" d="M206,430 V492"/>
+<path class="edge" d="M206,492 V548"/>
+<path class="edge" d="M178,540 H200 M212,540 H238 M192,540 V470 H206"/>
+<path class="edge" d="M160,560 H254"/>
+<rect class="outline" x="664" y="268" width="30" height="104" rx="8" style="fill:#fff"/>
+<path class="seam" d="M664,294 H694 M664,320 H694 M664,346 H694"/>
+<circle class="edge" cx="602" cy="300" r="28" style="fill:#fff"/>
+<path class="seam" d="M602,300 V280"/>
+<circle class="edge" cx="602" cy="420" r="20" style="fill:#fff"/>
+<path class="seam" d="M602,420 L612,408"/>
+<rect class="edge" x="460" y="136" width="56" height="66" rx="4" style="fill:#fff"/>
+<path class="seam" d="M460,152 H516 M460,166 H516 M460,180 H516"/>
+<path class="edge" d="M488,136 V120 M450,204 H526 M450,134 H526"/>
+<path class="seam" d="M460,160 C380,150 300,170 246,206 M178,290 V356 C178,376 206,376 206,356 V260"/>
+</svg>

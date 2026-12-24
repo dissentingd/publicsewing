@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A clear ruler laid over a pattern edge, whose line shows through it</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="outline" d="M44,250 C240,330 470,440 724,610"/>
+<g transform="rotate(-14 384 400)"><rect x="60" y="300" width="650" height="170" rx="6" fill="#fff" fill-opacity=".82"/><rect class="outline" x="60" y="300" width="650" height="170" rx="6"/><path class="seam" d="M85.0,301 v34 M105.0,301 v18 M125.0,301 v18 M145.0,301 v18 M165.0,301 v18 M185.0,301 v34 M205.0,301 v18 M225.0,301 v18 M245.0,301 v18 M265.0,301 v18 M285.0,301 v34 M305.0,301 v18 M325.0,301 v18 M345.0,301 v18 M365.0,301 v18 M385.0,301 v34 M405.0,301 v18 M425.0,301 v18 M445.0,301 v18 M465.0,301 v18 M485.0,301 v34 M505.0,301 v18 M525.0,301 v18 M545.0,301 v18 M565.0,301 v18 M585.0,301 v34 M605.0,301 v18 M625.0,301 v18 M645.0,301 v18 M665.0,301 v18 M685.0,301 v34"/><path class="fine" d="M60,370 H710 M60,410 H710 M60,440 H710 M185,340 V470 M285,340 V470 M385,340 V470 M485,340 V470 M585,340 V470"/><text x="199" y="360" style="font-size:24px">1</text><text x="299" y="360" style="font-size:24px">2</text><text x="399" y="360" style="font-size:24px">3</text><text x="499" y="360" style="font-size:24px">4</text><text x="599" y="360" style="font-size:24px">5</text></g>
+<path class="seam" d="M44,250 C240,330 470,440 724,610"/>
+</svg>
