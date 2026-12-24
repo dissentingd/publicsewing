@@ -32,7 +32,7 @@ options:
   lapelWidth: { pct: 22, min: 14, max: 32, of: neck, menu: style } # from the crease
   gorgeAt: { pct: 55, min: 30, max: 80, menu: style } # along the front neck from the neck point
   collarWidth: { pct: 19 }
-  fallCurve: { deg: 0, min: 0, max: 30, menu: style } # CB to the gorge; 0: the first draft's slight curve
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # CB to the gorge, ours; 0: the first draft's slight curve
   breastPockets: { bool: true }
   pocketFlaps: { bool: true, menu: style }
   ventLength: { pct: 110 } # x waistToSeat, up from the hem

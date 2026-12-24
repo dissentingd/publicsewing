@@ -5,7 +5,7 @@ import { sets, checkClean, near } from './coat-checks.mjs'
 
 const variants = {
   default: {},
-  curvedCollar: { fallCurve: 18 },
+  slightCollar: { fallCurve: 0 },
   mostCurve: { fallCurve: 30 },
   simple: { sleeveCut: 'simple' },
   // wide arm and cuff, a long vent, a straight sleeve and the most cap ease
