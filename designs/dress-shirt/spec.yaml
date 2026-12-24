@@ -54,7 +54,8 @@ options:
   cuffLap: { pct: 15, min: 8, max: 25, of: wrist, menu: style } # 1 in, buttoned
 
 pieces:
-  # The collar stand: the whole neckline, front edge to front edge, rising a little to the front
+  # The collar stand: the whole neckline, front edge to front edge, curving up a little to the front so
+  # that it leans in to the neck (ours: Vincent gives only its depths)
   collar:
     prefix: barberscoat # named like the inherited pieces
     after: [back, front]
@@ -63,10 +64,10 @@ pieces:
     ops:
       - collar:
           target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
-          # Alone as a band it curves up to the front, to stand in to the neck, its end rounded
-          spring: target * if(neckFinish == 'band', -0.03, 0.06)
+          spring: -target * 0.03
           width: neck * standHeight
           point: 0
+          # Alone as a band, its front end is rounded
           round: if(neckFinish == 'band', neck * standHeight * 0.6, 0)
           key: coat.collarStand
           title: collarStand

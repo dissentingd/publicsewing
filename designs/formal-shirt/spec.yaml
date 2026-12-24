@@ -44,7 +44,7 @@ pieces:
     ops:
       - collar:
           target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
-          spring: target * if(neckFinish == 'band', -0.03, 0.06)
+          spring: -target * 0.03
           width: neck * standHeight
           point: 0
           round: if(neckFinish == 'band', neck * standHeight * 0.6, 0)

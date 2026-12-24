@@ -25,6 +25,11 @@ testCoat('formal shirt', FormalShirt, 'barberscoat.front', variants, (pattern) =
   assert.equal(parts['barberscoat.collar'].hidden, neckFinish === 'wing', 'no stand under a wing collar')
   assert.equal(parts['shirt.collarFall'].hidden, neckFinish !== 'collar', 'a fall only on the turn-down collar')
   assert.equal(parts['formal-shirt.wingCollar'].hidden, neckFinish !== 'wing', 'the wing collar only when chosen')
+  if (neckFinish !== 'wing') {
+    const S = parts['barberscoat.collar'].points
+    assert.ok(S.frontNeck.y > S.cbNeck.y, 'the stand curves up to the front, in to the neck')
+    near(store.get('coat.collarStand').neck, store.get('coat.collarStand').target, 1, 'stand vs neckline')
+  }
   if (neckFinish === 'wing') {
     const collar = store.get('coat.collar')
     near(collar.neck, store.get('coat.back').neck + store.get('coat.front').neck + store.get('coat.frontEdge').ext, 1, 'wing collar vs neckline')

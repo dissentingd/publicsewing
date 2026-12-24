@@ -16,15 +16,15 @@ testCoat(
     // The stand fits the neckline to the front edge, and the fall the stand's top edge to CF
     const stand = store.get('coat.collarStand')
     near(stand.neck, stand.target, 1, 'stand vs neckline')
+    const S = pattern.parts[0]['barberscoat.collar'].points
+    assert.ok(S.frontNeck.y > S.cbNeck.y, 'the stand curves up to the front, in to the neck')
     const band = pattern.settings[0].options.neckFinish === 'band'
     assert.equal(pattern.parts[0]['shirt.collarFall'].hidden, band, 'no fall on a band collar')
     if (!band) {
       const fall = store.get('coat.collar')
       near(fall.neck, stand.outer - store.get('coat.frontEdge').ext, 1, 'fall vs stand')
     } else {
-      const P = pattern.parts[0]['barberscoat.collar'].points
-      assert.ok(P.frontNeck.y > P.cbNeck.y, 'the band curves up to the front')
-      assert.ok(P.roundEnd.dist(P.frontNeck) > 5, 'a straight edge left below the rounded corner')
+      assert.ok(S.roundEnd.dist(S.frontNeck) > 5, 'a straight edge left below the rounded corner')
     }
     // The sleeve's opening is bound and buttoned into the cuff; its hem pleats into the cuff
     const sleeve = store.get('coat.sleeve')
