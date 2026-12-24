@@ -2296,3 +2296,17 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: ribbed cuffs, a ribbed hem band, pockets, a hood, stripes, a logo, a person.
+
+### swimsuit.full: Fuller-cut swimsuit
+> A plain **one-piece swimsuit** in navy swimwear knit, shown **as a garment laid flat on a plain background, no body and no
+> mannequin**, front view. **Broad shoulder straps**, a moderate scooped neck, a **modest low-cut leg** and smooth sides.
+> Every edge finished with narrow turned elastic and zigzag stitching. Clean technical editorial illustration.
+>
+> Leave out: a person, a body shape, cups, ties, cut-outs, ruffles, a skirt, logos.
+
+### swimsuit.low-back: Low-backed swimsuit
+> The same one-piece swimsuit in deep green, **laid flat on a plain background, no body and no mannequin**, back view. The
+> **back scooped to below the underarms**, narrower shoulder straps, a slightly higher leg. Every edge finished with narrow
+> turned elastic and zigzag stitching. Clean technical editorial illustration.
+>
+> Leave out: a person, a body shape, crossed straps, ties, cut-outs, logos.

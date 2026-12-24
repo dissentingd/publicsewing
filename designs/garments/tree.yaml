@@ -306,7 +306,7 @@ nodes:
   bikini-top: { name: Bikini top, parent: active, traits: [swimwear-knit], knit: true, freesewing: [bee] }
   sports-top: { name: Sports top, parent: active, traits: [body-knit, swimwear-knit], knit: true, freesewing: [sabrina] }
   rash-guard: { name: Raglan swim shirt (rash guard), parent: active, traits: [body-knit, sleeve-raglan], knit: true, freesewing: [shelly] }
-  swimsuit: { name: Swimsuit (one-piece), parent: active, traits: [body-knit, swimwear-knit], knit: true, note: "Queue M18" }
+  swimsuit: { name: Swimsuit (one-piece), parent: active, traits: [body-knit, swimwear-knit], knit: true, designs: [swimsuit], variants: [swimsuit.full, swimsuit.low-back], note: "No bust shaping" }
   leotard: { name: Leotard and bodysuit, parent: active, traits: [body-knit, swimwear-knit, sleeve-set-in], knit: true, note: "Queue M18" }
   deerstalker: { name: Deerstalker hat, parent: headwear, traits: [headwear-panels], freesewing: [holmes] }
   baby-bib: { name: Baby bib, parent: accessory, traits: [flat-polygon], freesewing: [bob] }
