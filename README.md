@@ -171,7 +171,7 @@ has and lists what's next.
 ## Using it
 
 **On the web: [publicsewing.org](https://publicsewing.org).** Each design has a page with the
-pattern tool (your measurements or a size set, options, a tiled PDF to print), its 3D drape and
+pattern tool (your measurements or a size set, options, a tiled A4 or Letter PDF to print), its 3D drape and
 its brief, plus a measuring guide, a muslin checklist with a report form, sewing lessons and a guide to
 copying a garment and submitting it. The site is in
 [`site/`](site/README.md).

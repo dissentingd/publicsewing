@@ -10,10 +10,11 @@ const bounds = (pts) => {
 
 /**
  * @param pieces from pieces()
+ * @param opts.extent (piece) => points: keep room for these, when more than the outline is drawn
  * @returns { placed: [{ piece, dx, dy, box }], width, height }: add (dx, dy) to a piece's
  *          points to place it; box is its outline's bounds before moving
  */
-export function shelves(pieces, { width = 1400, gap = 30, margin = 20 } = {}) {
+export function shelves(pieces, { width = 1400, gap = 30, margin = 20, extent = null } = {}) {
   const placed = []
   let x = margin
   let y = margin
@@ -21,14 +22,15 @@ export function shelves(pieces, { width = 1400, gap = 30, margin = 20 } = {}) {
   let W = 0
   for (const piece of pieces) {
     const box = bounds(piece.cut ?? piece.seam)
-    if (x > margin && x + box.w > width - margin) {
+    const room = extent ? bounds(extent(piece)) : box
+    if (x > margin && x + room.w > width - margin) {
       x = margin
       y += row + gap
       row = 0
     }
-    placed.push({ piece, dx: x - box.x, dy: y - box.y, box })
-    x += box.w + gap
-    row = Math.max(row, box.h)
+    placed.push({ piece, dx: x - room.x, dy: y - room.y, box })
+    x += room.w + gap
+    row = Math.max(row, room.h)
     W = Math.max(W, x - gap + margin)
   }
   return { placed, width: Math.max(W, margin * 2), height: y + row + margin }

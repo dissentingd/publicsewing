@@ -98,11 +98,13 @@ for (const design of designs) {
     return ok
   }
   const select = page.locator('.pattern-editor select').filter({ hasText: /\d/ }).first()
-  const labels = await select.locator('option').allInnerTexts()
+  // A design that needs no measurements (the handbag, the bow tie) has no size to pick: it's drafted at once
+  const noSizes = await page.locator('.size-picker').getByText('No measurements needed').count()
+  const labels = noSizes ? [] : await select.locator('option').allInnerTexts()
   const size = args.size ?? labels.find((l) => /^Women 36/.test(l)) ?? labels.find((l) => /^Men 38/.test(l)) ?? labels.at(-1)
-  await select.selectOption({ label: size })
+  if (!noSizes) await select.selectOption({ label: size })
   // With no drawing nothing else on the page can be tested: say why, and go on to the next design
-  if (!(await drafted(`the tool drafts at ${size}`))) {
+  if (!(await drafted(`the tool drafts ${noSizes ? 'with no size to pick' : `at ${size}`}`))) {
     check(false, `not tested further:\n  ${[...new Set(errors)].slice(0, 3).join('\n  ').slice(0, 500)}`)
     await context.close()
     continue
@@ -146,7 +148,9 @@ for (const design of designs) {
 
   // Every download
   if (!(await page.locator('details.other-software').evaluate((el) => el.open))) await page.locator('details.other-software summary').click()
-  for (const [name, valid] of Object.entries(downloads)) {
+  // A design with a map has our own sheets for a home printer; the others have the stock Export view's
+  const sheets = map ? { 'A4 PDF': downloads['Projector PDF'], 'Letter PDF': downloads['Projector PDF'] } : {}
+  for (const [name, valid] of Object.entries({ ...downloads, ...sheets })) {
     const [file] = await Promise.all([
       page.waitForEvent('download', { timeout: 30000 }).catch(() => null),
       page.getByRole('button', { name, exact: true }).click(),
@@ -154,7 +158,7 @@ for (const design of designs) {
     const path = file && (await file.path())
     const text = path ? readFileSync(path, 'latin1') : ''
     check(text.length > 100 && valid(text), `${name} downloads (${text.length} bytes)`)
-    if (map && ['Layered SVG', 'Projector PDF', 'Projector PDF, dark'].includes(name)) {
+    if (map && ['Layered SVG', 'Projector PDF', 'Projector PDF, dark', ...Object.keys(sheets)].includes(name)) {
       const [code, { name: seam }] = Object.entries(map.codes).find(([, record]) => record !== null)
       // A PDF string escapes backslashes and parentheses
       const line = name === 'Layered SVG' ? `${code} ${seam}` : `${code} ${seam}`.replace(/[\\()]/g, '\\$&')

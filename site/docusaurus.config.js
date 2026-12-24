@@ -96,6 +96,7 @@ export default {
       items: [
         { to: '/designs', label: 'Designs', position: 'left' },
         { to: '/wardrobe', label: 'Wardrobe', position: 'left' },
+        { to: '/how-to-use', label: 'Help', position: 'left' },
         { to: '/measure', label: 'Measure', position: 'left' },
         { to: '/sew-and-test', label: 'Sew & Test', position: 'left' },
         { to: '/learn', label: 'Learn', position: 'left' },
