@@ -42,7 +42,7 @@ function levels({ points, measurements, options }, c) {
   const waistY = points[`${c}Waist`].y
   // From the neck point (y = 0) down: the same level on back and front, unless a design cuts its
   // back elsewhere (`backYokeAt`, a design option)
-  const at = (c === 'cb' && options.backYokeAt) || options.yokeAt
+  const at = (c === 'cb' && 'backYokeAt' in options && options.backYokeAt) || options.yokeAt
   const yokeY = at === 'waist' ? waistY : points.armhole.y * options.yokeDepth
   const hemY = waistY + measurements.waistToFloor * options.skirtLength
   return { waistY, yokeY, hemY }
@@ -211,7 +211,7 @@ export function draftYokeSide(sh, side) {
   const hemOut = new Point((smocked ? S * gathers : S + spread) + flare, hemY)
   const armTop = whole ? points.armhole : lowerArm ? points.armhole : armYoke
   // A back cut at another level has its own side seams' lengths: the front's is trued to them
-  const backSide = side === 'front' && options.backYokeAt ? store.get('yoke.back') : null
+  const backSide = side === 'front' && 'backYokeAt' in options ? store.get('yoke.back') : null
   if (backSide && lowerArm) hemOut.y = points.armhole.y + Math.sqrt((backSide.yokeSide + backSide.side) ** 2 - flare ** 2)
   // Side slit and a rounded corner at the foot of the side seam
   const slitLen = (hemY - waistY) * options.sideSlit
