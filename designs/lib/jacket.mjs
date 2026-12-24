@@ -1077,7 +1077,7 @@ function closeOver(path, scye, shoulder, end) {
 
 
 /** Copy of a path (a stored one, or one moved rigidly), every point mapped through f */
-function mapPath(path, Path, f = (p) => p.clone()) {
+export function mapPath(path, Path, f = (p) => p.clone()) {
   let out = new Path()
   for (const op of path.ops) {
     if (op.type === 'move') out = out.move(f(op.to))
@@ -1157,10 +1157,12 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
       } else {
         if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
         const x = (bb.topLeft.x + bb.bottomRight.x) / 2
-        macro('grainline', { from: new Point(x, bb.bottomRight.y - 40), to: new Point(x, bb.topLeft.y + 60) })
+        // (`grain`: [bottom, top], for a panel too narrow or slanted for its box's middle)
+        const [from, to] = p.grain ?? [new Point(x, bb.bottomRight.y - 40), new Point(x, bb.topLeft.y + 60)]
+        macro('grainline', { from: from.clone(), to: to.clone() })
         store.cutlist.setCut(cuts({ cut }))
       }
-      points.titleAt = new Point((bb.topLeft.x + bb.bottomRight.x) / 2, bb.topLeft.y + (bb.bottomRight.y - bb.topLeft.y) * 0.45)
+      points.titleAt = p.titleAt?.clone() ?? new Point((bb.topLeft.x + bb.bottomRight.x) / 2, bb.topLeft.y + (bb.bottomRight.y - bb.topLeft.y) * 0.45)
       title(macro, { at: points.titleAt, nr, title: label, scale: 0.5 })
       if (buttons) {
         // Buttons from the break to below the waist: on CF, or (with holeX) a buttonhole near

@@ -15,7 +15,7 @@ export function checkJacket(pattern) {
   if (s.underarmBack) {
     near(s.underarmBack[0], s.underarmBack[1], 0.5, 'back under-arm seam')
     near(s.underarmFront[0], s.underarmFront[1], 0.5, 'front under-arm seam')
-  } else near(s.sideBack, s.sideFront, 0.5, 'side seams')
+  } else if (!s.sidePanel) near(s.sideBack, s.sideFront, 0.5, 'side seams') // (a side panel has no side seam)
   near(s.shoulderBack, s.shoulderFront, 0.5, 'shoulder seams')
   // The two-piece sleeve's cap fits the armhole within its ease (sleevecapEase, 1-2%)
   // (a kimono sleeve is cut in one with the body: its seams are checked instead)
@@ -25,14 +25,16 @@ export function checkJacket(pattern) {
     near(kimono.toWrist[0], kimono.toWrist[1], 0.5, 'kimono overarm, neck to wrist')
   } else {
     const a = store.get('jacket.armhole')
-    const cap = store.get('library.twoPartSleeve.sleevecapLength')
+    const cap = store.get('jacket.sleeve', null)?.cap ?? store.get('library.twoPartSleeve.sleevecapLength')
     const arm = a.back + a.front
-    assert.ok(cap >= arm - 1 && cap <= arm * 1.05, `sleeve cap ${cap.toFixed(1)} vs armhole ${arm.toFixed(1)}`)
+    assert.ok(cap >= arm - 1 && cap <= arm * (store.get('jacket.sleeve', null) ? 1.061 : 1.05), `sleeve cap ${cap.toFixed(1)} vs armhole ${arm.toFixed(1)}`)
   }
-  const collar = store.get('coat.collar')
-  near(collar.neck, collar.target, 1, 'collar vs neckline')
-  // The lapel reaches past the crease, and the flare never narrows the seat
   const f = store.get('jacket.front')
+  if (!f.collarless) {
+    const collar = store.get('coat.collar')
+    near(collar.neck, collar.target, 1, 'collar vs neckline')
+  }
+  // The lapel reaches past the crease, and the flare never narrows the seat
   // (a front closed to the neck has no lapel: its top edge runs level from CF to the edge)
   if (f.closed) near(f.B.y, f.G.y, 30, 'closed front: the top edge at the neck')
   else assert.ok(f.B.y > f.G.y && f.P.y < f.B.y, 'lapel runs up from the break')

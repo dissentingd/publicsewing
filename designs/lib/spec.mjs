@@ -77,6 +77,7 @@ import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
 import { draftDungareeBack } from './dungarees.mjs'
 import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout, jacketPanelPart, flyPart } from './jacket.mjs'
+import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
@@ -160,6 +161,8 @@ export const operations = {
   boxLayout: { run: draftBoxLayout, literal: ['sleeveStore'] },
   boxSkirtLayout: { run: draftBoxSkirtLayout },
   jacketLayout: { run: draftJacketLayout, literal: ['sleeveStore'] },
+  // A collarless jacket with one side panel between armhole seams (lib/side-panel.mjs)
+  sidePanelLayout: { run: draftSidePanelLayout },
   // A three-piece body (lib/body3.mjs): back panel, then the forepart
   body3Back: { run: draftBody3Back },
   body3Front: { run: draftBody3Front },
@@ -473,6 +476,9 @@ const factories = {
       lining: p.lining === undefined ? false : enabledBy(p.lining),
       enabled: enabledBy(p.if),
     }),
+  // Its peplum, front or back (`which`), and its one-piece sleeve (lib/side-panel.mjs); sizes in `let`
+  peplum: (p, ctx) => peplumPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  setInSleeve: (p, ctx) => setInSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, lining: p.lining === undefined ? undefined : enabledBy(p.lining), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A jacket's fly-front button strip: `width` x the lap (lib/jacket.mjs)
   fly: (p, ctx) => flyPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, width: (sh) => evaluate(p.width ?? 1.5, lookupIn(sh, ctx.block, {})), enabled: enabledBy(p.if) }),
   sideBody: (p, ctx) =>
