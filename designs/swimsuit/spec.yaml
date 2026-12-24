@@ -18,22 +18,22 @@ block: flat
 
 options:
   # Fit: smaller than the body, for a four-way knit that stretches half as long again
-  chestEase: { pct: -14, min: -25, max: 0, of: chest, menu: fit, description: "How much smaller than the body the suit is at the chest. The knit stretches to fit." } # near the source's
-  waistEase: { pct: -10, min: -22, max: 5, of: waist, menu: fit, description: "How much smaller than the body the suit is at the waist." } # near the source's
+  chestEase: { pct: -14, min: -25, max: 0, of: chest, menu: fit, description: "How much smaller than the body the suit is at the chest. The knit stretches to fit." } # guided by the source
+  waistEase: { pct: -10, min: -22, max: 5, of: waist, menu: fit, description: "How much smaller than the body the suit is at the waist." } # guided by the source
   seatEase: { pct: -14, min: -25, max: 0, of: seat, menu: fit, description: "How much smaller than the body the suit is at the hips." } # ours
   bodyLength: { pct: 0, min: -8, max: 8, menu: fit, title: Body length, description: "Longer or shorter from the shoulder to the waist, as a share of that length." } # ours
   crotchEase: { pct: -8, min: -16, max: 4, of: crossSeam, menu: fit, title: Crotch length, description: "How much shorter than the body the suit is from the waist, between the legs, to the waist. Raise it if the suit pulls." } # ours
   armholeDrop: { pct: 5, min: 0, max: 35, menu: style, title: Armhole drop, description: "How far the armhole drops below the armpit, as a share of armpit to waist." } # ours
   # Neck and straps
-  neckWidth: { pct: 21, min: 14, max: 32, of: neck, menu: style, title: Neck width, description: "How far each strap sits from the centre, as a share of the neck." } # ours; wider than the source's
-  strapWidth: { pct: 10, min: 4, max: 24, of: shoulderToShoulder, menu: style, title: Strap width, description: "Width of each shoulder strap, as a share of the shoulders." } # ours; narrower than the source's
-  frontNeckDepth: { pct: 75, min: 25, max: 105, menu: style, title: Front neck depth, description: "How far the front neckline drops, as a share of the way from the shoulder to the underarm." } # the source's
-  backNeckDepth: { pct: 100, min: 5, max: 135, menu: style, title: Back neck depth, description: "How far the back neckline drops, as a share of the way from the shoulder to the underarm." } # the source's: level with the underarm
+  neckWidth: { pct: 21, min: 14, max: 32, of: neck, menu: style, title: Neck width, description: "How far each strap sits from the centre, as a share of the neck." } # ours
+  strapWidth: { pct: 10, min: 4, max: 24, of: shoulderToShoulder, menu: style, title: Strap width, description: "Width of each shoulder strap, as a share of the shoulders." } # ours
+  frontNeckDepth: { pct: 75, min: 25, max: 105, menu: style, title: Front neck depth, description: "How far the front neckline drops, as a share of the way from the shoulder to the underarm." } # guided by the source
+  backNeckDepth: { pct: 100, min: 5, max: 135, menu: style, title: Back neck depth, description: "How far the back neckline drops, as a share of the way from the shoulder to the underarm." } # guided by the source
   # Legs
-  legCut: { pct: 42, min: 15, max: 70, menu: style, title: Leg height, description: "Where the leg opening meets the side seam, below the waist, as a share of waist to the top of the leg. Less is cut higher." } # ours; the source's is higher
-  frontLegCurve: { pct: 11, min: 3, max: 18, menu: style, title: Front leg curve, description: "How far the front leg opening curves in, as a share of its length." } # near the source's
-  backCoverage: { pct: 4, min: -8, max: 12, menu: style, title: Back coverage, description: "How far the back leg opening curves out over the seat, as a share of its length. Below zero it curves in." } # a little more than the source's
-  crotchWidth: { pct: 3.6, min: 2.6, max: 5, of: seat, menu: fit, title: Crotch width, description: "Half the gusset's width at its front seam, as a share of the seat. The back seam is wider." } # near the source's
+  legCut: { pct: 42, min: 15, max: 70, menu: style, title: Leg height, description: "Where the leg opening meets the side seam, below the waist, as a share of waist to the top of the leg. Less is cut higher." } # ours
+  frontLegCurve: { pct: 11, min: 3, max: 18, menu: style, title: Front leg curve, description: "How far the front leg opening curves in, as a share of its length." } # guided by the source
+  backCoverage: { pct: 4, min: -8, max: 12, menu: style, title: Back coverage, description: "How far the back leg opening curves out over the seat, as a share of its length. Below zero it curves in." } # guided by the source
+  crotchWidth: { pct: 3.6, min: 2.6, max: 5, of: seat, menu: fit, title: Crotch width, description: "Half the gusset's width at its front seam, as a share of the seat. The back seam is wider." } # guided by the source
   # Finish
   frontLining: { bool: true, menu: construction, title: Front lining, description: "Cut the front again in swimwear lining. The gusset always is." }
   elasticStretch: { pct: 10, min: 0, max: 20, menu: construction, title: Elastic stretch, description: "How much shorter each elastic is cut than the edge it's sewn to." } # ours

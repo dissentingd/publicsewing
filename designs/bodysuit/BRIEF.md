@@ -10,7 +10,7 @@
 
 ## What we took
 
-A close body drafted straight from the measurements, with the front and back alike but for the neck and leg. The sleeve is one shape front and back, folded down its middle. The gusset is a separate piece, narrow in front and wider behind.
+A close body drafted straight from the measurements, front and back alike but for the neck and leg, with a one-shape sleeve and a separate gusset.
 
 It's a design of its own, not a swimsuit variant: it has sleeves, a round neck, snaps, and jersey in place of lined swimwear.
 
@@ -18,13 +18,15 @@ It's a design of its own, not a swimsuit variant: it has sleeves, a round neck, 
 
 | Feature | Our default | Option |
 |---|---|---|
-| Size against the body | 7% smaller at the chest, the source's; 8% at the waist, near it; 9% at the hips (ours) | `chestEase`, `waistEase`, `seatEase` |
+| Size against the body | 7% smaller at the chest, 8% at the waist; 9% at the hips (ours) | `chestEase`, `waistEase`, `seatEase` |
 | Length between the legs | the wearer's own, waist to waist, less 3% (ours) | `crotchEase`, `bodyLength` |
 | Neck | round; as wide as 38% of the neck measurement, 36% of the way down to the underarm in front (ours) | `neckWidth`, `frontNeckDepth`, `backNeckDepth` |
 | Shoulders | set in to 90% of the way to the shoulder point (ours) | `shoulderWidth` |
-| Sleeve | 4% smaller than the upper arm (ours), 6% room at the wrist, the source's; its cap as long as the armhole | `sleeves`, `sleeveLength`, `shortSleeve`, `bicepsEase`, `wristEase` |
+| Sleeve | 4% smaller than the upper arm (ours), 6% room at the wrist; its cap as long as the armhole | `sleeves`, `sleeveLength`, `shortSleeve`, `bicepsEase`, `wristEase` |
 | Leg | meets the side 48% of the way from the waist to the top of the leg (ours) | `legCut`, `frontLegCurve`, `backCoverage` |
 | Crotch | the gusset laps 18 mm over the front, with three snaps | `snapCrotch`, `crotchWidth` |
+
+Values not marked as ours were set with the source as a guide.
 
 **Getting into it.** Two things follow the wearer's measurements, whatever the options say:
 - With snaps, the front neck is made deep enough to pull over the head, stretching by 45%. An adult's stays as set. On small children, whose heads are big for their necks, it can drop most of the way to the underarm.

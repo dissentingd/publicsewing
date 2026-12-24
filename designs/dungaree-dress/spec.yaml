@@ -23,17 +23,17 @@ options:
   seatEase: { pct: 15, min: 5, max: 35, of: seat, menu: fit } # ours
   # Skirt
   skirtLength: { pct: 52, min: 30, max: 95, of: waistToFloor, menu: style } # ours: about the knee, a little above on a child
-  skirtFlare: { pct: 22, min: 0, max: 60, menu: style, title: Skirt flare, description: "How far each quarter of the skirt is spread at the hem, as a share of the skirt's length." } # the plate's panel, spread about half its width again
+  skirtFlare: { pct: 22, min: 0, max: 60, menu: style, title: Skirt flare, description: "How far each quarter of the skirt is spread at the hem, as a share of the skirt's length." } # guided by the source
   sideOpening: { pct: 95, min: 70, max: 120, of: waistToSeat, menu: style, title: Side opening, description: "Length of the buttoned opening below the waist at each side, as a share of waist to seat." } # ours: to the seat, to step into
   # Bibs
-  bibHeight: { pct: 64, min: 45, max: 80, of: hpsToWaistFront, menu: style, title: Front bib height, description: "How far the front bib rises above the waist, as a share of the front from shoulder to waist." } # read from the plate, a little lower
-  bibWidth: { pct: 50, min: 35, max: 70, menu: style, title: Front bib width, description: "Width of the front bib's top, as a share of its width at the waist." } # read from the plate
-  backBibHeight: { pct: 62, min: 40, max: 80, of: hpsToWaistBack, menu: style, title: Back bib height, description: "How far the back bib rises above the waist, as a share of the back from shoulder to waist." } # read from the plate, a little lower
-  backBibWidth: { pct: 40, min: 28, max: 60, menu: style, title: Back bib width, description: "Width of the back bib's top, as a share of its width at the waist." } # read from the plate
-  bibSide: { pct: 9, min: 5, max: 18, of: hpsToWaistFront, menu: style, title: Bib side height, description: "Straight height of each bib at the side, above the waist, as a share of the front from shoulder to waist." } # the source's narrow band above the waist
+  bibHeight: { pct: 64, min: 45, max: 80, of: hpsToWaistFront, menu: style, title: Front bib height, description: "How far the front bib rises above the waist, as a share of the front from shoulder to waist." } # guided by the source
+  bibWidth: { pct: 50, min: 35, max: 70, menu: style, title: Front bib width, description: "Width of the front bib's top, as a share of its width at the waist." } # guided by the source
+  backBibHeight: { pct: 62, min: 40, max: 80, of: hpsToWaistBack, menu: style, title: Back bib height, description: "How far the back bib rises above the waist, as a share of the back from shoulder to waist." } # guided by the source
+  backBibWidth: { pct: 40, min: 28, max: 60, menu: style, title: Back bib width, description: "Width of the back bib's top, as a share of its width at the waist." } # guided by the source
+  bibSide: { pct: 9, min: 5, max: 18, of: hpsToWaistFront, menu: style, title: Bib side height, description: "Straight height of each bib at the side, above the waist, as a share of the front from shoulder to waist." } # guided by the source
   # Braces
   braceWidth: { pct: 9, min: 6, max: 14, of: hpsToWaistBack, menu: style, title: Brace width, description: "Finished width of the braces, as a share of the back from shoulder to waist." } # ours
-  braceSpare: { pct: 32, min: 15, max: 60, of: hpsToWaistBack, menu: fit, title: Brace spare, description: "Extra length on each brace for adjusting and for growth, as a share of the back from shoulder to waist." } # ours; the source adds some too
+  braceSpare: { pct: 32, min: 15, max: 60, of: hpsToWaistBack, menu: fit, title: Brace spare, description: "Extra length on each brace for adjusting and for growth, as a share of the back from shoulder to waist." } # ours
   # Pockets
   bibPocket: { bool: true, menu: style }
   hipPockets: { bool: true, menu: style }

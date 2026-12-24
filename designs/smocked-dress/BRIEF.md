@@ -10,7 +10,7 @@
 
 ## What we took
 
-The front is cut across at a high yoke. Everything below it, under the arms as well, is spread to about three times its width and drawn back in with smocking that ends just past the underarm. The back has a bodice to the waist, buttoned down the centre, and a gathered skirt. A flat collar, long sleeves gathered at the head, and ties at the waist finish it.
+A front cut wide below a high yoke, under the arms as well, and drawn in by smocking. A buttoned back bodice to the waist, with a gathered skirt.
 
 It isn't a variant of the [child's dress](../childs-dress/BRIEF.md): that has pleats or a yoke at one level all round, and no waist seam.
 
@@ -19,15 +19,17 @@ It isn't a variant of the [child's dress](../childs-dress/BRIEF.md): that has pl
 | Feature | Our default | Option |
 |---|---|---|
 | Chest room | 16% ease (ours) | `chestEase` |
-| Front yoke | halfway from the shoulder to the chest line, read from the plate | `yokeDepth` |
-| Front fullness | cut three times as wide as it finishes, the source's | `gathers` |
+| Front yoke | halfway from the shoulder to the chest line | `yokeDepth` |
+| Front fullness | cut three times as wide as it finishes | `gathers` |
 | Smocking depth | 60% of shoulder to chest line, from the yoke seam down, to just past the underarm | `smockDepth` |
 | Rows marked | nine (ours) | `smockRows` |
-| Back skirt | its top 220% of the bodice, a little less than the source's | `backGathers` |
+| Back skirt | its top 220% of the bodice (ours) | `backGathers` |
 | Length | 45% of waist to floor below the waist (ours) | `skirtLength` |
 | Sleeves | long, 25% fuller at the head, gathered into a band (ours) | `sleeves`, `sleevePuff`, `sleeveBandEase` |
 | Collar | flat, 21% of the neck wide (ours) | `neckFinish`, `collarWidth`, `collarSpring` |
 | Ties | two, 95% of the waist long and 7% wide | `ties`, `tieLength`, `tieWidth` |
+
+Values not marked as ours were set with the source as a guide.
 
 ## Variants
 

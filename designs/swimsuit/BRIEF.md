@@ -10,7 +10,7 @@
 
 ## What we took
 
-The source drafts a one-piece straight from the body, smaller than it all round, since the knit stretches to fit. The front and back are one shape with the same shoulder and side seam. They differ only in the depth of the neck and the curve of the leg. The front ends in a narrow edge at the crotch and the back in a wider one, and a gusset joins them.
+A one-piece drafted straight from the body and smaller than it, front and back sharing a shoulder and side seam and differing only in the neck and leg. A gusset joins them at the crotch.
 
 An earlier try at this garment was dropped because its crotch seams didn't match on every body. Here the gusset takes its two edges from the front's and back's, so they always do.
 
@@ -18,16 +18,18 @@ An earlier try at this garment was dropped because its crotch seams didn't match
 
 | Feature | Our default | Option |
 |---|---|---|
-| Size against the body | 14% smaller at the chest, 10% at the waist, both near the source's; 14% at the hips (ours) | `chestEase`, `waistEase`, `seatEase` |
+| Size against the body | 14% smaller at the chest, 10% at the waist; 14% at the hips (ours) | `chestEase`, `waistEase`, `seatEase` |
 | Length between the legs | the wearer's own, waist to waist, less 8% (ours): 45% of it in the back, 36% in the front, 19% in the gusset | `crotchEase` |
 | Body length | shoulder to waist as measured, front and back averaged | `bodyLength` |
-| Front neck | three quarters of the way from the shoulder to the underarm, the source's | `frontNeckDepth`, `neckWidth` |
-| Back neck | level with the underarm, the source's | `backNeckDepth` |
+| Front neck | three quarters of the way from the shoulder to the underarm | `frontNeckDepth`, `neckWidth` |
+| Back neck | level with the underarm | `backNeckDepth` |
 | Straps | 10% of the shoulders wide (ours) | `strapWidth` |
-| Leg | meets the side 42% of the way from the waist to the top of the leg (ours; the source's is cut higher) | `legCut` |
-| Leg curves | the front hollowed, the back bowed out over the seat, near the source's | `frontLegCurve`, `backCoverage` |
-| Gusset | 7% of the seat wide at the front, 13% at the back, near the source's | `crotchWidth` |
+| Leg | meets the side 42% of the way from the waist to the top of the leg (ours) | `legCut` |
+| Leg curves | the front hollowed, the back bowed out over the seat | `frontLegCurve`, `backCoverage` |
+| Gusset | 7% of the seat wide at the front, 13% at the back | `crotchWidth` |
 | Elastic | 10% shorter than its edge (ours) | `elasticStretch` |
+
+Values not marked as ours were set with the source as a guide.
 
 **Fabric.** Four-way stretch swimwear knit (nylon or polyester with elastane) that stretches at least 60% both ways and springs back. Check a swatch: 10 cm should reach 16 cm without strain. Use swimwear lining and chlorine-resistant elastic.
 

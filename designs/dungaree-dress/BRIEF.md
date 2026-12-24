@@ -10,7 +10,7 @@
 
 ## What we took
 
-The skirt starts as a plain panel as wide as the bib, is cut from the hem and spread to flare it, and is the same front and back, each on the fold. A front bib and a back bib with scooped sides are sewn to it at the waist. Braces go over the shoulders, and the sides button.
+A plain panel spread into a flared skirt, the same front and back, with a scooped bib joined to each at the waist. Braces and buttoned sides.
 
 A design of its own, not a variant of the [work dungarees](../dungarees/BRIEF.md): those raise the back in one with the trouser leg and have a fly, and no option turns two legs into a skirt on the fold.
 
@@ -20,13 +20,15 @@ A design of its own, not a variant of the [work dungarees](../dungarees/BRIEF.md
 |---|---|---|
 | Waist and seat room | 15% ease each (ours) | `waistEase`, `seatEase` |
 | Skirt length | 52% of waist to floor, about the knee (ours) | `skirtLength` |
-| Flare | each quarter spread at the hem by 22% of the skirt's length, close to the source's | `skirtFlare` |
+| Flare | each quarter spread at the hem by 22% of the skirt's length | `skirtFlare` |
 | Side opening | from the bib's side down 95% of waist to seat (ours) | `sideOpening` |
 | Front bib | 64% of shoulder to waist high; its top half as wide as its foot | `bibHeight`, `bibWidth` |
 | Back bib | 62% of shoulder to waist high; its top 40% as wide as its foot | `backBibHeight`, `backBibWidth` |
-| Bib's straight side | 9% of shoulder to waist, the source's narrow band above the waist | `bibSide` |
+| Bib's straight side | 9% of shoulder to waist | `bibSide` |
 | Braces | 9% of shoulder to waist wide; as long as the way over the shoulder between the bibs, plus 32% to adjust | `braceWidth`, `braceSpare` |
 | Pockets | one on the bib, two at the hips, none at the back | `bibPocket`, `hipPockets`, `seatPockets` |
+
+Values not marked as ours were set with the source as a guide.
 
 ## Variants
 

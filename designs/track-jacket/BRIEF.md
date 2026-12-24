@@ -10,20 +10,22 @@
 
 ## What we took
 
-A roomy body and set-in sleeves in sweatshirt knit, shortened by the depth of the rib. Each front stops short of the centre by half the zip's width, with a facing behind it from the shoulder to the hem. A straight rib makes the stand collar, cut shorter than the neckline. Rib finishes the wrists and hem.
+A roomy knit body with its fronts trimmed for the zip and faced to the shoulder. A straight rib collar cut shorter than the neckline.
 
 ## Options and proportions
 
 | Feature | Our default | Option |
 |---|---|---|
-| Chest room | 18% ease, near the source's track suit | `chestEase` |
+| Chest room | 18% ease | `chestEase` |
 | Hips, seat, upper arm | 14%, 10% and 22% ease (ours) | `hipsEase`, `seatEase`, `bicepsEase` |
 | Zip | 1.4% of the chest showing between the fronts, about 12 mm (ours) | `zipWidth` |
 | Facing | 7% of the chest wide, running up to the shoulder (ours) | `facingWidth` |
-| Collar | a folded rib 14% of the neck high, cut 15% shorter than the neckline (ours; the source shortens it more) | `collarHeight`, `collarStretch` |
+| Collar | a folded rib 14% of the neck high, cut 15% shorter than the neckline (ours) | `collarHeight`, `collarStretch` |
 | Neckline | close, since the zip opens it (ours) | `necklineWidth`, `necklineDepth` |
 | Cuffs and hem band | Bibi's rib, on | `useCuffRibbing`, `useWaistRibbing` |
 | Pockets | slanted, with a welt (ours) | `pockets`, `pocketSlant` |
+
+Values not marked as ours were set with the source as a guide.
 
 **The zip.** Buy a separating zip as long as the front edge, plus the hem band's finished height, plus the collar's. Set `zipWidth` to what shows of your zip between the fronts.
 

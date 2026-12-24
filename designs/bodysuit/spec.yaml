@@ -18,12 +18,12 @@ about:
 
 options:
   # Closer than a T-shirt, looser than swimwear
-  chestEase: { pct: -7, min: -20, max: 4 } # the source's
-  waistEase: { pct: -8, min: -20, max: 8 } # near the source's
+  chestEase: { pct: -7, min: -20, max: 4 } # guided by the source
+  waistEase: { pct: -8, min: -20, max: 8 } # guided by the source
   seatEase: { pct: -9, min: -20, max: 4 } # ours
   crotchEase: { pct: -3, min: -12, max: 6 } # ours: jersey stretches less than swimwear
   armholeDrop: { pct: 0, max: 20 }
-  neckWidth: { pct: 19, min: 15, max: 32 } # a little wider than the source's
+  neckWidth: { pct: 19, min: 15, max: 32 } # guided by the source
   frontNeckDepth: { pct: 36, min: 25, max: 100, description: "How far the front neckline drops, as a share of the way from the shoulder to the underarm. It is made deeper where the head needs it to pass." } # ours: a round neck
   backNeckDepth: { pct: 10, min: 5, max: 110 } # ours
   strapWidth: { menu: false } # the shoulder's width instead
@@ -34,7 +34,7 @@ options:
   sleeveLength: { pct: 100, min: 70, max: 110, menu: style.sleeves, title: Sleeve length, description: "Length of a long sleeve, as a share of shoulder to wrist." }
   shortSleeve: { pct: 26, min: 14, max: 50, menu: style.sleeves } # x shoulder to wrist, ours
   bicepsEase: { pct: -4, min: -18, max: 15, of: biceps, menu: fit } # ours
-  wristEase: { pct: 6, min: -10, max: 40, of: wrist, menu: fit, title: Wrist ease, description: "Room at a long sleeve's hem, as a share of the wrist. The hem has to stretch over the hand." } # the source's
+  wristEase: { pct: 6, min: -10, max: 40, of: wrist, menu: fit, title: Wrist ease, description: "Room at a long sleeve's hem, as a share of the wrist. The hem has to stretch over the hand." } # guided by the source
   snapCrotch: { bool: true, menu: style, title: Snaps at the crotch, description: "The gusset laps over the front and fastens with snaps. Without them it's closed, and the neck is made at least wide and deep enough to step in through." }
 
 pieces:

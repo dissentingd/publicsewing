@@ -26,14 +26,14 @@ options:
   lengthBelowWaist: { pct: 14, min: 4, max: 30, menu: style, title: Blousing, description: "How far the bodice runs on below the waist, to blouse over the belt, as a share of waist to seat." } # ours
   frontDrop: { pct: 0, menu: false }
   hemCurve: { pct: 0, menu: false }
-  yokeGather: { pct: 9, min: 0, max: 25, of: chest, menu: style, title: Back fullness, description: "Extra width in the back below the yoke, gathered into it, as a share of the chest." } # ours, near the source's
+  yokeGather: { pct: 9, min: 0, max: 25, of: chest, menu: style, title: Back fullness, description: "Extra width in the back below the yoke, gathered into it, as a share of the chest." } # ours
   buttonExtension: { pct: 2.2 } # ours
   buttons: { count: 5 }
   breastPocket: { bool: false }
   # Skirt
   skirtLength: { pct: 58, min: 30, max: 95, of: waistToFloor, menu: style, title: Skirt length, description: "Waist seam to hem, as a share of waist to floor." } # ours: below the knee
-  skirtGathers: { pct: 130, min: 100, max: 250, menu: style, title: Skirt gathers, description: "Width of the skirt's top before gathering, against the bodice it's sewn to." } # ours; fuller on the source's child's dress
-  skirtFlare: { pct: 7, min: 0, max: 25, menu: style, title: Skirt flare, description: "How far each side seam runs out at the hem, as a share of the skirt's length." } # ours, near the source's
+  skirtGathers: { pct: 130, min: 100, max: 250, menu: style, title: Skirt gathers, description: "Width of the skirt's top before gathering, against the bodice it's sewn to." } # ours
+  skirtFlare: { pct: 7, min: 0, max: 25, menu: style, title: Skirt flare, description: "How far each side seam runs out at the hem, as a share of the skirt's length." } # ours
   belt: { bool: true, menu: style }
   beltWidth: { pct: 4.5, min: 2.5, max: 9, of: waist, menu: style } # ours
 

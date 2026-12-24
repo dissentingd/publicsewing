@@ -44,7 +44,7 @@ options:
   lowerPocketWidth: { pct: 18, min: 12, max: 24, of: chest, menu: style } # 44-45, 3 1/4" each side of 43: 6 1/2" on 36
   pocketFromCF: { pct: 13.5, min: 6, max: 20, of: chest, menu: style } # 44 is about 4 7/8" behind CF
   pocketSlant: { pct: 13, min: -25, max: 25, menu: style } # x the mouth's length: 45 is about 7/8" higher than 44
-  # Patch pockets, for the blazer: sizes after Aldrich's school blazer (its 134 cm size, chest 70)
+  # Patch pockets, for the blazer: proportions guided by Aldrich's school blazer
   patchPockets: { bool: false, menu: style, title: Patch pockets, description: "Patch pockets with rounded corners in place of the flap pockets and the breast welt." }
   patchDepth: { pct: 20.5, min: 14, max: 26, of: chest, menu: style, title: Patch pocket depth, description: "Depth of the lower patch pockets, as a share of the chest." }
   breastPatch: { pct: 12, min: 8, max: 16, of: chest, menu: style, title: Breast patch size, description: "Width and depth of the breast patch pocket, as a share of the chest." }

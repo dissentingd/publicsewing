@@ -18,7 +18,7 @@ block: bibi
 
 options:
   # Fit: roomy, over a T-shirt, hanging straight
-  chestEase: { pct: 18, min: 8, max: 25, of: chest, menu: fit } # near the source's track suit block
+  chestEase: { pct: 18, min: 8, max: 25, of: chest, menu: fit } # guided by the source
   fitWaist: { bool: false, menu: false } # straight sides
   hipsEase: { pct: 14, min: 4, max: 40, of: hips, menu: fit, title: Hips ease } # ours
   seatEase: { pct: 10, min: 2, max: 40, of: seat, menu: fit } # ours
@@ -30,13 +30,13 @@ options:
   useCuffRibbing: { bool: true, menu: style }
   useWaistRibbing: { bool: true, menu: style }
   collarHeight: { pct: 14, min: 8, max: 24, of: neck, menu: style, description: "Finished height of the rib stand collar, as a share of the neck." } # ours: about 5 cm
-  collarStretch: { pct: 15, min: 0, max: 30, menu: fit, description: "How much shorter the rib collar is cut than the neckline it's stretched to." } # ours; the source shortens it more
+  collarStretch: { pct: 15, min: 0, max: 30, menu: fit, description: "How much shorter the rib collar is cut than the neckline it's stretched to." } # ours
   sleeveLength: { pct: 100, min: 60, max: 110, menu: style.sleeves }
   # The zip and its facing
   zipWidth: { pct: 1.4, min: 0.6, max: 3, of: chest, menu: construction, title: Zip width, description: "How much of the zip shows between the fronts, as a share of the chest. Set it to your zip." } # ours: about 12 mm
   facingWidth: { pct: 7, min: 4, max: 11, of: chest, menu: construction } # ours
   pockets: { bool: true, menu: style }
-  pocketSlant: { pct: 22, min: 0, max: 50, menu: style } # ours; the source's fleece has an upright zipped one
+  pocketSlant: { pct: 22, min: 0, max: 50, menu: style } # ours
 
 pieces:
   back:

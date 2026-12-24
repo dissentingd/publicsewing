@@ -10,7 +10,7 @@
 
 ## What we took
 
-A double-breasted coat, flared a little at the side seams. A loose flap covers the front shoulder and another the back, each cut from the coat's own shoulder and armhole. An inverted pleat opens the lower back, with a separate facing behind it. The collar is in two parts, a stand and a fall, and a small tab closes it. Straps button on the shoulders and round the sleeves, and a belt holds the waist.
+Loose storm flaps cut from the coat's own shoulder and armhole, and an inverted back pleat with a separate facing. A two-part collar with a tab, and straps at the shoulders and sleeves.
 
 ## Options and proportions
 
@@ -18,15 +18,17 @@ A double-breasted coat, flared a little at the side seams. A loose flap covers t
 |---|---|---|
 | Room | 24% over the chest, to go over a jacket (ours) | `chestEase`, `bicepsEase` |
 | Length | 260% of waist to seat below the waist, below the knee (ours) | `lengthBelowWaist` |
-| Flare | 3% of the seat at each side seam, near the source's | `hemFlare` |
-| Front storm flap | 80% of the way from shoulder to chest line, read from the plate | `stormFlaps`, `frontFlapDepth` |
-| Back storm flap | 72% of the way, read from the plate | `backFlapDepth` |
-| Back pleat | from 35% of waist to seat below the waist to the hem; each side 5% of the seat deep, near the source's | `backPleat`, `backPleatTop`, `backPleatWidth` |
-| Buttons | four pairs, the source's; the lapel turns at the top one, at the chest line (ours) | `buttons`, `buttonTop`, `buttonRow`, `buttonExtension` |
+| Flare | 3% of the seat at each side seam | `hemFlare` |
+| Front storm flap | 80% of the way from shoulder to chest line | `stormFlaps`, `frontFlapDepth` |
+| Back storm flap | 72% of the way | `backFlapDepth` |
+| Back pleat | from 35% of waist to seat below the waist to the hem; each side 5% of the seat deep | `backPleat`, `backPleatTop`, `backPleatWidth` |
+| Buttons | four pairs; the lapel turns at the top one, at the chest line (ours) | `buttons`, `buttonTop`, `buttonRow`, `buttonExtension` |
 | Collar | a stand 9% of the neck high, curved in to it, and a fall 19% wide (ours) | `standHeight`, `collarWidth`, `collarPoint`, `throatTab` |
-| Straps | 21% of the wrist wide, near the source's | `shoulderStraps`, `sleeveStraps`, `strapSize` |
+| Straps | 21% of the wrist wide | `shoulderStraps`, `sleeveStraps`, `strapSize` |
 | Belt | 5% of the chest wide (ours) | `belt`, `beltWidth` |
 | Pockets | slanted welts below the belt (ours) | `handPockets`, `lowerPockets` |
+
+Values not marked as ours were set with the source as a guide.
 
 The button pairs are spaced from the waist, so that the belt always lies midway between the second pair and the third.
 
@@ -34,7 +36,7 @@ The button pairs are spaced from the waist, so that the belt always lies midway 
 
 | Variant | Options |
 |---|---|
-| `patch-pockets`: the source's square patch pockets with flaps | `handPockets` off, `lowerPockets` on |
+| `patch-pockets`: square patch pockets with flaps at the hips | `handPockets` off, `lowerPockets` on |
 | `short`: to the thigh, three pairs of buttons | `lengthBelowWaist` 170%, `buttons` 3 |
 
 ## Changes and what isn't modelled

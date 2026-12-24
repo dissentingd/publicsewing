@@ -10,7 +10,7 @@
 
 ## What we took
 
-The source's dress has a shirt's yoke, collar and buttoned cuffs. The back is gathered into the yoke, the bodice is easy and gathered at the waist seam under a belt, and the front buttons from the collar on down the skirt.
+A dress with a shirt's yoke, collar and cuffs, its back gathered into the yoke and its easy bodice belted at a waist seam, buttoned on down the skirt.
 
 It isn't a variant of the [shirtwaist dress](../shirtwaist-dress/BRIEF.md): that one has no yoke, a flat turn-down collar, and buttons to the waist only.
 
@@ -21,13 +21,15 @@ It isn't a variant of the [shirtwaist dress](../shirtwaist-dress/BRIEF.md): that
 | Chest room | 14% ease, a little more than the shirt's (ours) | `chestEase` |
 | Waist room | 40% over the waist before it's belted, the sides coming in to it (ours) | `waistEase` |
 | Blousing | the bodice runs on 14% of waist to seat below the waist (ours) | `lengthBelowWaist` |
-| Back fullness | 9% of the chest gathered into the yoke, near the source's | `yokeGather` |
+| Back fullness | 9% of the chest gathered into the yoke | `yokeGather` |
 | Skirt length | 58% of waist to floor from the waist seam, below the knee (ours) | `skirtLength` |
 | Skirt gathers | its top 130% of the bodice (ours) | `skirtGathers` |
-| Skirt flare | each side out at the hem by 7% of the length, near the source's | `skirtFlare` |
+| Skirt flare | each side out at the hem by 7% of the length | `skirtFlare` |
 | Buttons | five on the bodice, four on the skirt (ours) | `buttons` (the bodice's) |
 | Belt | a tie belt 4.5% of the waist wide | `belt`, `beltWidth` |
 | Collar, cuffs, sleeve, yoke depth | the dress shirt's | `neckFinish`, `standHeight`, `collarWidth`, `cuffDepth` and others |
+
+Values not marked as ours were set with the source as a guide.
 
 ## Variants
 

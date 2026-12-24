@@ -21,15 +21,15 @@ options:
   chestEase: { pct: 16, min: 8, max: 30, of: chest, menu: fit } # ours; the smocking gives a little too
   # The front: a high yoke, then the smocking
   yokeAt: { dflt: chest, list: [chest], menu: false }
-  yokeDepth: { pct: 50, min: 35, max: 70, menu: style } # read from the plate
+  yokeDepth: { pct: 50, min: 35, max: 70, menu: style } # guided by the source
   frontYoke: { bool: true, menu: false }
-  gathers: { pct: 300, min: 150, max: 350, menu: style, title: Front fullness, description: "Width of the front below the yoke as it's cut, against its finished width. Smocking usually takes about three times." } # the source's
-  smockDepth: { pct: 60, min: 0, max: 100, menu: style, title: Smocking depth, description: "How far the smocking runs down from the yoke seam, as a share of shoulder to chest line. None gives a plain gathered front." } # read from the plate: just past the underarm
+  gathers: { pct: 300, min: 150, max: 350, menu: style, title: Front fullness, description: "Width of the front below the yoke as it's cut, against its finished width. Smocking usually takes about three times." } # guided by the source
+  smockDepth: { pct: 60, min: 0, max: 100, menu: style, title: Smocking depth, description: "How far the smocking runs down from the yoke seam, as a share of shoulder to chest line. None gives a plain gathered front." } # guided by the source
   smockRows: { count: 9, min: 3, max: 20, menu: style, title: Smocking rows, description: "Rows of gathering threads marked for the smocking, evenly spaced." } # ours
   # The back: a bodice to the waist, buttoned, and a gathered skirt
   backYokeAt: { dflt: waist, list: [waist], menu: false }
   backYoke: { bool: true, menu: false }
-  backGathers: { pct: 220, min: 120, max: 300, menu: style, title: Back skirt gathers, description: "Width of the back skirt's top before gathering, against the bodice it's sewn to." } # ours, a little less than the source's
+  backGathers: { pct: 220, min: 120, max: 300, menu: style, title: Back skirt gathers, description: "Width of the back skirt's top before gathering, against the bodice it's sewn to." } # ours
   opening: { dflt: back, list: [back], menu: false }
   placketDepth: { pct: 0, min: 0, max: 80, menu: false } # the back bodice opens all the way
   buttons: { count: 5, min: 3, max: 8, menu: style }
@@ -40,11 +40,11 @@ options:
   collarWidth: { pct: 21, min: 12, max: 30, of: neck, menu: style } # ours: a small flat collar
   collarSpring: { pct: 18, min: 0, max: 25, menu: style } # ours: flat
   sleeves: { dflt: long, list: [long, short, none], menu: style }
-  sleevePuff: { pct: 25, min: 0, max: 80, menu: style } # ours: gathered at the head, as the source's
+  sleevePuff: { pct: 25, min: 0, max: 80, menu: style } # ours
   sleeveBandEase: { pct: 45, min: 5, max: 70, menu: style } # ours: passes the hand
   ties: { bool: true, menu: style, title: Ties, description: "Two ties sewn into the side seams at the waist, tied behind in a bow." }
   tieLength: { pct: 95, min: 60, max: 150, of: waist, menu: style, title: Tie length, description: "Length of each tie, as a share of the waist." } # ours: long enough for a bow
-  tieWidth: { pct: 7, min: 3, max: 14, of: waist, menu: style, title: Tie width, description: "Finished width of each tie, as a share of the waist." } # near the source's
+  tieWidth: { pct: 7, min: 3, max: 14, of: waist, menu: style, title: Tie width, description: "Finished width of each tie, as a share of the waist." } # guided by the source
   sideSlit: { pct: 0, menu: false }
   hemCorner: { pct: 0, menu: false }
 
