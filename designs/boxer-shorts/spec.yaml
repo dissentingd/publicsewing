@@ -23,8 +23,8 @@ options:
   hemDepth: { pct: 4.4, min: 2, max: 8, of: waistToFloor, menu: style } # ours: about 4 cm at the reference size
   boxerHemDip: { pct: 2, min: 0, max: 4, of: seat, menu: style } # back hem 2 cm; front half that on the reference size
   boxerPocket: { bool: true, menu: style } # front patch pocket
-  boxerPocketWidth: { pct: 11, min: 7, max: 16, of: seat, menu: style } # estimated from the plate
-  boxerPocketHeight: { pct: 12, min: 8, max: 18, of: seat, menu: style } # estimated from the plate
+  boxerPocketWidth: { pct: 11, min: 7, max: 16, of: seat, menu: style } # guided by the source
+  boxerPocketHeight: { pct: 12, min: 8, max: 18, of: seat, menu: style } # guided by the source
   boxerPocketFacing: { pct: 4, min: 2, max: 6, of: seat, menu: style } # ours: about 4 cm at the reference size
   boxerPocketDrop: { pct: 22, min: 12, max: 35, of: waistToUpperLeg, menu: style } # ours: below the waist casing
 

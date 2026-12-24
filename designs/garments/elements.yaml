@@ -95,7 +95,7 @@ elements:
   cuff-rib:
     { name: Knit rib cuff, group: cuff, status: covered, lib: [rib], seen: [turtleneck], note: "The rib piece type (lib/rib.mjs), or Bibi's own cuffs (useCuffRibbing)", freesewing: [sven, hugo, huey, jett] }
   cuff-tab:
-    { name: Strap and button at the wrist, group: cuff, status: partial, lib: [polygon], note: "A strap can be a polygon; no placement on the sleeve", queue: "M20" }
+    { name: Strap and button at the wrist, group: cuff, status: covered, lib: [sleeve.strap, polygon], seen: [trench-coat], note: "Placed on one-piece sleeves (`strap`)" }
 
   # --- Necklines ---
   neck-round:
@@ -231,7 +231,7 @@ elements:
   tucks:
     { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: covered, lib: [polygon], seen: [formal-shirt], note: "Applied shirt-front bib includes four tuck allowances and fold/stitch guides per side" }
   shirring:
-    { name: Shirring or smocking, group: shaping, status: gap, queue: "M11b" }
+    { name: Shirring or smocking, group: shaping, status: covered, lib: [yokeSide], seen: [smocked-dress], note: "Smocked front on yoke garments (`smockDepth`): spread and marked with rows; the stitches are the sewer's" }
 
   # --- Skirts ---
   skirt-gored:
@@ -289,7 +289,7 @@ elements:
   waistband-cut-on:
     { name: Waistband cut in one with the trousers, group: waist, status: covered, lib: [trouserLeg.bandRise], seen: [slacks] }
   bib:
-    { name: Bib and straps, group: waist, status: covered, lib: [polygon], seen: [bib-overall, pinafore] }
+    { name: Bib and straps, group: waist, status: covered, lib: [polygon], seen: [bib-overall, pinafore, dungaree-dress] }
   waistband-jacket:
     { name: Hem band on a jacket, group: waist, status: covered, lib: [coatHem, rib], seen: [harrington-jacket], note: "Rib band sized from a Brian body's stored hem edge; a woven band is not modelled", freesewing: [sven, hugo, jett, devon] }
 
@@ -335,7 +335,7 @@ elements:
   underwear-knit:
     { name: Knit underwear (briefs, pouch, elastic edges), group: knit, status: gap, freesewing: [bruce, uma, umbra] }
   swimwear-knit:
-    { name: Swim and sports knit (lining, elastic edges, cups), group: knit, status: gap, freesewing: [bee, sabrina], queue: "M18" }
+    { name: "Swim and sports knit (lining, elastic edges, gusset)", group: knit, status: covered, lib: [bodysuitPanel, bodysuitGusset], seen: [swimsuit, bodysuit], freesewing: [bee, sabrina], note: "No cups or bust shaping" }
 
   # --- Special construction ---
   corsetry:

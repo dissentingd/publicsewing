@@ -162,7 +162,7 @@ variants:
   bermuda:
     name: Bermuda shorts
     description: "Tailored shorts to just above the knee with a straight leg and narrow turn-ups. The small dart in each front is inspired by Winifred Aldrich's Metric Pattern Cutting for Menswear; the length and turn-up depth are ours."
-    # Her dart, 1.5 cm by 8 cm, of about 10 cm of waist shaping and 27 cm from waist to seat
+    # A small dart: shares of the waist shaping and of waist to seat
     options: { turnUps: true, shortsInseam: 0.37, shortsFlare: 0, frontDart: 0.15, frontDartLength: 0.3 }
 
 # The suit trousers' pattern map, with the cargo pockets numbered (SPEC.md, "Pattern map").

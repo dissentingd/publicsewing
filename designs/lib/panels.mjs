@@ -83,10 +83,17 @@ const outlines = {
       .line(points.sideWaist)
       .line(points.cbWaist)
   },
-  // Everything below the yoke in one piece, yoke line to hem (no waist seam)
-  body: ({ points, paths, Path, Point }) => {
-    const [below] = paths.armhole.split(points.armYoke)
+  // Everything below the yoke in one piece, yoke line to hem (no waist seam). `gather` (mm): cloth
+  // added at the fold, gathered into the yoke (and at the hem, into what it is sewn to)
+  body: ({ points, paths, Path, Point, store }, { gather = 0 }) => {
+    let [below] = paths.armhole.split(points.armYoke)
     points.titleAt = new Point(points.hem.x * 0.4, points.cbWaist.y)
+    if (gather > 0) {
+      // Every point but the fold's moves out, so pattern-map anchors sit on the outline
+      for (const k of ['armYoke', 'armhole', 'sideWaist', 'seat', 'hem']) points[k] = points[k].translate(gather, 0)
+      below = below.translate(gather, 0)
+      store.set('coat.backGather', { gather, yoke: points.armYoke.x })
+    }
     return new Path().move(points.cbHem).line(points.hem).join(sidePath(points, Path)).join(below).line(points.cbYoke)
   },
 }

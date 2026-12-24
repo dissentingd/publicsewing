@@ -8,7 +8,7 @@ export const designGroups = [
     section('everyday-coats', 'Everyday coats', `balmacaan reefer carlita carlton girls-coat skirt-coat womens-box-coat`),
     section('winter-coats', 'Winter coats', `duffle-coat peacoat winter-coat womens-peacoat`),
     section('tailored-coats', 'Tailored & dress coats', `box-overcoat fitted-overcoat overcoat princess-coat riding-frock-coat riding-habit-coat surtout three-piece-long-coat topcoat ulster`),
-    section('protective-coats', 'Rain, work coats & parkas', `raincoat shop-coat openpattern-us-m1951-fishtail-parka-pattern`),
+    section('protective-coats', 'Rain, work coats & parkas', `raincoat trench-coat shop-coat openpattern-us-m1951-fishtail-parka-pattern`),
     section('capes-wraps', 'Capes & wraps', `cape cape-overcoat dolman-cape mantle inverness-coat`),
     section('rain-wind-jackets', 'Rain & wind jackets', `anorak openpattern-british-army-combat-rain-jacket-pattern harrington-jacket openpattern-us-pt-windbreaker-jacket windbreaker`),
     section('cold-weather-jackets', 'Cold-weather jackets', `openpattern-bundeswehr-reversible-jacket-snow openpattern-finnish-m62-reversible-jacket openpattern-ma-1-bomber-jacket-1971 mackinaw quilted-jacket openpattern-swedish-army-motorcycle-jacket-ordonnansjacka-m-1954 openpattern-swedish-army-m90-air-combat-jacket`),
@@ -21,8 +21,8 @@ export const designGroups = [
     section('shirts-overshirts', 'Shirts & overshirts', `button-middy dress-shirt formal-shirt service-shirt simon simone openpattern-swiss-m59-field-shirt openpattern-m83-swiss-overshirt`),
     section('blouses-smocks', 'Pullovers, blouses & smocks', `openpattern-british-army-cs95-ubacs-shirt openpattern-british-95-combat-shirt-pattern childrens-smock middy-blouse work-shirt`),
     section('tshirts-tanks', 'T-shirts & tanks', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
-    section('simple-tops', 'Other simple tops', `bibi choli cowl-top diana shell-top tamiko tristan`),
-    section('sweaters-hoodies', 'Sweaters, sweatshirts & hoodies', `cardigan hannah henley huey hugo sven turtleneck openpattern-us-navy-sweater yuri`),
+    section('simple-tops', 'Other simple tops', `bibi bodysuit choli cowl-top diana shell-top tamiko tristan`),
+    section('sweaters-hoodies', 'Sweaters, sweatshirts & hoodies', `cardigan hannah henley huey hugo sven track-jacket turtleneck openpattern-us-navy-sweater yuri`),
     section('vests-waistcoats', 'Vests & waistcoats', `bar-vest openpattern-british-high-vis-vest db-waistcoat wahid waistcoat`),
   ] },
   { id: 'lower-layers', label: 'Lower layers', image: 'work-pants', sections: [
@@ -38,14 +38,15 @@ export const designGroups = [
   ] },
   { id: 'one-piece', label: 'One-piece garments', image: 'shirtwaist-dress', sections: [
     section('shaped-dresses', 'Shaped dresses & tunics', `fitted-dress fitted-kameez halter-dress princess-dress strapless-dress sasha sophie wrap-dress`),
-    section('relaxed-dresses', 'Relaxed dresses & tunics', `childs-dress frock kimono-dress pinafore shift-dress t-shirt-dress shirtwaist-dress kameez kalidar-kurta`),
+    section('relaxed-dresses', 'Relaxed dresses & tunics', `childs-dress dungaree-dress frock kimono-dress pinafore shift-dress smocked-dress t-shirt-dress kameez kalidar-kurta`),
+    section('shirt-dresses', 'Shirt dresses', `shirt-dress shirtwaist-dress`),
     section('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal overall-pants openpattern-tuta-jumpsuit-thayaht-1920`),
     section('baby-one-pieces', 'Baby one-pieces', `onyx otis sleepsuit`),
   ] },
   { id: 'close-to-body', label: 'Close-to-body & home', image: 'nightshirt', sections: [
       section('underwear', 'Underwear & foundations', `bloomers boxer-shorts bruce cathrin drawers slip uma umbra undershirt`),
     section('sleepwear', 'Sleepwear & robes', `dressing-gown nightgown nightshirt pyjama-jacket pyjama-trousers`),
-    section('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin`),
+    section('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin swimsuit`),
   ] },
   { id: 'accessory-group', label: 'Accessories', image: 'brimmed-hat', sections: [
     section('hats', 'Hats', `brimmed-hat florent holmes`),
