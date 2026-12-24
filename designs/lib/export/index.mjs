@@ -6,7 +6,7 @@ import { toDxf } from './dxf.mjs'
 import { toSeamly } from './seamly.mjs'
 import { toSmis } from './smis.mjs'
 import { toLayeredSvg } from './svg.mjs'
-import { toProjectorPdf } from './pdf.mjs'
+import { toProjectorPdf, toTiledPdf } from './pdf.mjs'
 import { mapData } from '../pattern-map.mjs'
 
 export { fromSmis } from './smis.mjs'
@@ -40,4 +40,15 @@ export function exportFiles(Design, settings, { name, size = 'own measurements',
     pdf: toProjectorPdf(ps, { title: name, size, notes, sa, map }),
     darkPdf: toProjectorPdf(ps, { title: name, size, notes, sa, map, dark: true }),
   }
+}
+
+/**
+ * The pattern on home-printer sheets, drafted only when it's asked for. Arguments as exportFiles, plus
+ * @param meta.paper 'a4' or 'letter'
+ * @returns the PDF (one byte per character: write it as 'latin1')
+ */
+export function exportTiled(Design, settings, { name, size = 'own measurements', source, paper = 'a4' } = {}) {
+  const sa = settings.sa ?? 10
+  const pattern = new Design({ ...settings, sa, complete: true }).draft()
+  return toTiledPdf(pieces(pattern), { title: name, size, notes: credits(source), sa, map: mapData(Design, pattern), paper })
 }
