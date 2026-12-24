@@ -18,6 +18,9 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  # The shirt's collar as first drafted: its new curves are on the shirts only
+  standCurve: { deg: 0, menu: false }
+  fallCurve: { deg: 0, menu: false }
   # Bodice: easy through the chest, the sides coming in a little; it runs on below the waist to blouse
   # over the belt
   chestEase: { pct: 14, max: 30 } # ours: a little looser than the shirt, over a bust with no dart

@@ -879,8 +879,12 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
  * neck's length; names `shoulderNeck`, where the neck edge meets the shoulder seam. A negative
  * `spring` curves a band the other way, up toward the front, so it stands in to the neck; `round`
  * rounds its front end's outer corner by that radius.
+ *
+ * `turn` (degrees), in place of `spring`: the neck edge an even arc turning that far from CB to the front,
+ * the outer edge parallel to it and the front end square. Positive, the outer edge is longer (a fall);
+ * negative, shorter (a stand, leaning in to the neck).
  */
-export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
+export function draftCollar(sh, { target, spring = 0, turn = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
   const { points, paths, Path, Point, store, sa, macro, part } = sh
   const atFront = fold === 'front'
   // Square to a fold at the front, or the cut piece would come to a shallow V there
@@ -896,12 +900,35 @@ export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'c
     if (Math.abs(delta) < 0.2) break
     span -= delta
   }
+  if (turn !== null) {
+    // An arc of `target` turning by `turn`, CB level; y runs down the page, toward the outer edge
+    const t = (turn * Math.PI) / 180
+    const at = (r) => (Math.abs(t) < 1e-6 ? [target, 0] : [r * Math.sin(t), r * (Math.cos(t) - 1)])
+    const [x, y] = at(target / t)
+    points.cbNeck = new Point(0, -y)
+    points.frontNeck = new Point(x, 0)
+    const k = (4 / 3) * Math.tan(t / 4)
+    const handle = Math.abs(t) < 1e-6 ? target / 3 : (k * target) / t
+    points.cbNeckCp = points.cbNeck.shift(0, handle)
+    points.frontNeckCp = points.frontNeck.shift(180 + turn, handle)
+    paths.neck = new Path().move(points.cbNeck).curve(points.cbNeckCp, points.frontNeckCp, points.frontNeck)
+    // The outer edge: `width` out all along, then on past the front end by `point`
+    points.cbOuter = points.cbNeck.shift(-90, width)
+    points.outerEnd = points.frontNeck.shift(turn - 90, width)
+    points.tip = points.outerEnd.shift(turn, point)
+    const reach = handle * (1 + (t * width) / target) + point / 3
+    points.cbOuterCp = points.cbOuter.shift(0, reach)
+    points.tipCp = points.tip.shift(180 + turn, reach)
+    span = x
+  }
   // `shoulder`: the back neck's length, so the neck edge names where it meets the shoulder seam
   if (shoulder) points.shoulderNeck = paths.neck.shiftAlong(Math.min(shoulder, paths.neck.length() - 1))
-  points.cbOuter = new Point(0, spring + width)
-  points.tip = new Point(span + point, width)
-  points.cbOuterCp = points.cbOuter.shift(0, span * 0.5)
-  points.tipCp = towardCb(points.tip, points.cbOuter, span)
+  if (turn === null) {
+    points.cbOuter = new Point(0, spring + width)
+    points.tip = new Point(span + point, width)
+    points.cbOuterCp = points.cbOuter.shift(0, span * 0.5)
+    points.tipCp = towardCb(points.tip, points.cbOuter, span)
+  }
 
   // Counter-clockwise on the page (outer edge first), so the allowance offsets outward
   const outer = new Path().move(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip)
@@ -933,7 +960,7 @@ export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'c
     { cut: 2, from: 'fabric', onFold: true },
     { cut: 1, from: 'interfacing', onFold: true },
   ])
-  title(macro, { at: new Point(span * 0.45, spring + width * 0.45), nr, title: label, scale: 0.5 })
+  title(macro, { at: new Point(span * 0.45, (points.cbNeck.y + points.frontNeck.y) / 2 + (turn === null ? spring / 2 : 0) + width * 0.45), nr, title: label, scale: 0.5 })
   return part
 }
 

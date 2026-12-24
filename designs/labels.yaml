@@ -859,6 +859,14 @@ options:
   collarStretch:
     title: Collar stretch
     description: How much shorter than the neck opening a knit collar is cut, so it hugs the neck when sewn on stretched.
+  standCurve:
+    title: Stand curve
+    description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
+  fallCurve:
+    title: Collar curve
+    description: >
+      How much the turned-down collar curves. More makes its outer edge longer, so it covers the stand's
+      seam more easily. 0 is a slight curve.
   collarSpring:
     title: Collar spring
     description: >

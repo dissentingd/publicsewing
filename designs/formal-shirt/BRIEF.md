@@ -45,6 +45,7 @@ blouse collar with large wings; ours is cut down to an evening shirt's (about 4 
 
 ## Changes and what isn't modelled
 
+- The stand and fall have the dress shirt's curves (`standCurve`, `fallCurve`); the wing collar doesn't change with them.
 - The tucked bib is a separate straight rectangular overlay. It starts below the collar and
   is topstitched to the ordinary shirt front; it is not an inset cut from the shirt body.
 - Tuck spacing and depth scale with the chest so the layout remains buildable for child and
