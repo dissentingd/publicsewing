@@ -8,6 +8,8 @@ const variants = {
   plain: { pocketFlaps: false, hemCurve: 0, buttons: 2, breakAt: 1, pocketSlant: 0 },
   double: { doubleBreasted: true, lapelStyle: 'peak', buttons: 2, breakAt: 0.95, buttonBottom: 0.47, hemCurve: 0, breastPockets: true },
   english: { buttons: 2, breakAt: 0.7, buttonBottom: 0.33, chestEase: 0.14, waistEase: 0.16, breastPockets: true, pocketSlant: -0.2 },
+  blazer: { patchPockets: true, breastPockets: true, lowerPocketBelow: 0.37, pocketFromCF: 0.08 },
+  patchApart: { patchPockets: true, breastPockets: true, lowerPocketWidth: 0.24, patchDepth: 0.26, breastPatch: 0.16, lowerPocketBelow: 0.7, pocketFromCF: 0.2 },
   vent: { vent: true, breastPockets: true, sleeveVent: true, buttons: 4, breakAt: 0, lowerPocketBelow: 0.6, lowerPocketWidth: 0.22, pocketSlant: 0.25 },
 }
 
@@ -39,6 +41,19 @@ for (const [v, options] of Object.entries(variants)) {
       for (const [k, w] of Object.entries(get('blouse.welts'))) {
         assert.ok(w.len > 0, `${k} welt has a length`)
         assert.ok(w.x + w.len < front.seamStart.x, `${k} welt clears the front seam`)
+      }
+      // Patch pockets take the place of the welts and flaps, and lie on the front
+      const patch = options.patchPockets === true
+      assert.equal(parts['sackcoat.lowerPatchPocket'].hidden, !patch, 'patch pockets only when chosen')
+      for (const k of ['militaryblouse.lowerWelt', 'militaryblouse.lowerBag', 'jacket.lowerFlap']) if (patch) assert.ok(parts[k].hidden, `no ${k} with patch pockets`)
+      if (patch) {
+        for (const [k, p] of Object.entries(get('coat.pockets'))) {
+          assert.ok(p.w > 0 && p.h > 0, `${k} patch has a size`)
+          assert.ok(p.x > 0 && p.x + p.w < Math.min(front.seamStart.x, front.seamHem.x), `${k} patch clears the seam`)
+          assert.ok(p.y + p.h < front.cfHem.y, `${k} patch above the hem`)
+        }
+        const { breast, lower } = get('coat.pockets')
+        assert.ok(breast.y + breast.h < lower.y, 'the breast patch clears the lower one')
       }
       const b = get('coat.buttons')
       assert.ok(b.top < b.bottom, 'buttons run down the front')

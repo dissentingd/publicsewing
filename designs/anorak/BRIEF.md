@@ -45,6 +45,8 @@ Size M, 27 pieces:
 - **A two-piece hood**, not three, unlined.
 - **Buttons, not a zip or hook and loop**, at the placket; no button tabs.
 - **The chest pocket's place** is the yoke seam (the flap is sewn into it); it isn't marked.
+- **Opening (2026-12-23).** At the smallest children's sizes the front opening is made longer than
+  `placketDepth` so the neck passes the head with 5% to spare. Larger sizes are unchanged.
 
 ## Pieces
 Front body (on the fold), back body (on the fold), front and back yokes, sleeves, sleeve bands,

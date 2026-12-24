@@ -19,7 +19,7 @@ research candidates. Its "What to build next" table names the queue item for eac
   drafting book can: jeans (built 2026-11-15, `designs/jeans`), empire and dropped waists (built 2026-12-01 as `fitted-dress` variants), bias cutting, tucks and French cuffs, cowls,
   knits (leggings, T-shirt dress, swimwear), lingerie tops, babywear, and sources for buildable
   types that had none (boxer shorts built 2026-12-02, dungarees, coverall, shirt and smock dresses, wide-leg
-  trousers). BUILD_QUEUE.md "Modern books", M5–M18.
+  trousers). BUILD_QUEUE.md "Modern books", M5–M40 (M20–M40 added 2026-12-24 from Aldrich).
 - **Still needing a source:** the non-Western traditions below; adaptive, nursing and maternity
   wear; scrubs and over-trousers; the tie-neck collar, wrist tab and snap closures.
 - **Cheapest wins:** variants of built designs and buildable types that now have a source.

@@ -53,6 +53,8 @@ the shoulder to the hem, no waist seam.
   out along the shoulder, so the shoulders still match, and `neckDrop` (x the neck point to the chest
   line) deepens the front. A scoop is the round neck widened and deepened. The binding follows the new
   neck's length. Pivnick's chapter XVI (pp. 210–236) has collars and raised and cowl necklines, for later.
+- **Opening (2026-12-23).** At the smallest children's sizes the back opening is made longer than
+  `placketDepth` so the neck passes the head with 5% to spare. Larger sizes are unchanged.
 
 ## Pieces
 Front (on the fold), back (on the fold, with the placket slit), sleeves and sleeve bands, placket,

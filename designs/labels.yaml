@@ -816,7 +816,7 @@ options:
   neckFinish:
     title: Neck finish
     description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar }
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.
@@ -853,6 +853,9 @@ options:
   hoodDrawstring:
     title: Hood drawstring
     description: A casing for a drawstring along the hood's face edge.
+  neckStretch:
+    title: Neck stretch
+    description: How far the neck edge stretches to pass over the head. Less stretch gives a wider neck, for a firmer knit.
   collarStretch:
     title: Collar stretch
     description: How much shorter than the neck opening a knit collar is cut, so it hugs the neck when sewn on stretched.
@@ -979,7 +982,7 @@ options:
     description: Length of the slit down centre front from the neck, as a share of the neck point to the front waist. 0% is none.
   placketDepth:
     title: Placket length
-    description: Length of the placket opening from the neck, as a share of the back neck to waist.
+    description: Length of the placket opening from the neck, as a share of the back neck to waist. It is made longer where the head needs it to pass.
   belt:
     title: Belt
     description: A belt at the waist.

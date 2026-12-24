@@ -22,7 +22,7 @@ export const yokeOptions = {
   skirtLength: { pct: 45, min: 15, max: 98, menu: 'style' }, // waist to hem, x waistToFloor
   opening: { dflt: 'back', list: ['back', 'front'], menu: 'style' },
   openingExt: { pct: 2.5, min: 1.5, max: 5, ...pctBasedOn('chest'), menu: 'style' },
-  placketDepth: { pct: 45, min: 10, max: 80, menu: 'style' }, // from the neck, x hpsToWaistBack
+  placketDepth: { pct: 45, min: 10, max: 80, menu: 'style' }, // from the neck, x hpsToWaistBack; longer if the head needs it
   buttons: { count: 3, min: 1, max: 8, menu: 'style' },
   neckFinish: { dflt: 'binding', list: ['binding', 'band'], menu: 'style' },
   bandHeight: { pct: 9, min: 5, max: 15, ...pctBasedOn('neck'), menu: 'style' },
@@ -35,7 +35,7 @@ export const yokeOptions = {
   sideSlit: { pct: 0, min: 0, max: 60, menu: 'style' }, // up from the hem, x waist-to-hem
   hemCorner: { pct: 0, min: 0, max: 100, menu: 'style' }, // round the side hem corner, x slit
 }
-export const yokeMeasurements = ['seat', 'waist', 'waistToFloor', 'hpsToWaistBack', 'shoulderToWrist']
+export const yokeMeasurements = ['seat', 'waist', 'waistToFloor', 'hpsToWaistBack', 'shoulderToWrist', 'neck', 'head']
 
 /** Where the yoke seam, waist and hem fall (y), and the body's fullness */
 function levels({ points, measurements, options }, c) {
@@ -270,7 +270,17 @@ export function draftYokeSide(sh, side) {
   if (pleatW > 0) for (const k of ['hemSide', 'sideTop', 'shoulder', 'hps']) if (marks.body[k]) marks.body[k] = marks.body[k].translate(pleatW, 0)
 
   // Placket slit below the yoke (or from the neck, with no yoke) on the opening side
-  const slitEnd = neckAtFold.y + measurements.hpsToWaistBack * options.placketDepth
+  // At least long enough that the neck and both edges of the opening pass the head with 5% to spare:
+  // a small child's head is big for the neck (Brian's neck edge: neck x collarEase; a reshaped one is bigger)
+  const forHead = (measurements.head * 1.055 - measurements.neck * (1 + options.collarEase)) / 2
+  let slitDepth = Math.max(measurements.hpsToWaistBack * options.placketDepth, options.placketDepth > 0 ? forHead : 0)
+  // `headSlit` (a design option, for a pullover with a big neck, opening at the front): a slit only
+  // where the neck as drafted is too small for the head, no shorter than can be sewn. Back drafted first
+  if (open && optional('headSlit')) {
+    const need = (measurements.head * 1.055) / 2 - store.get('yoke.back').neck - neck.length()
+    slitDepth = need > 0 ? Math.max(need, 40) : 0
+  }
+  const slitEnd = neckAtFold.y + slitDepth
   const slitTop = whole ? neckAtFold.y : yokeY
   const slit = open && !full && slitEnd > slitTop + 5 ? slitEnd - slitTop : 0
 
@@ -281,6 +291,7 @@ export function draftYokeSide(sh, side) {
     open,
     ext,
     slit,
+    opening: full ? hemY - neckAtFold.y : open ? Math.max(0, slitEnd - neckAtFold.y, whole ? 0 : yokeY - neckAtFold.y) : 0, // from the neck down
     whole,
     ...(full ? { openFull: { top: whole ? neckAtFold.y : yokeY, bottom: hemY } } : {}),
     ...(pleatW > 0 ? { pleats: { lines: pleatLines, width: pleatW } } : {}),
@@ -390,7 +401,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
           .filter((by) => y.whole || by > top + 10)
           .forEach((by, i) => (snippets[`b${i}`] = new Snippet('button', new Point(0, by))))
       }
-      if (piece === 'body' && y.whole && y.open && y.slit) {
+      if (piece === 'body' && y.whole && y.open && y.slit && !('headSlit' in options)) {
         // Buttons down the placket
         const n = options.buttons
         for (let i = 0; i < n; i++) {

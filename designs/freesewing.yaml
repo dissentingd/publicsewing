@@ -146,7 +146,7 @@ designs:
     export: Yuri
     name: Hooded sweater
     category: tops
-    about: "A loose knit pullover whose wide hood wraps around the neck like a cowl, with a gusset where the hood meets the front, and set-in sleeves"
+    about: "A loose hooded sweater whose two angled fronts wrap over each other and fasten with a large button, with flared gussets in the side seams, set-in sleeves and plain hems"
   charlie:
     package: '@freesewing/charlie'
     export: Charlie

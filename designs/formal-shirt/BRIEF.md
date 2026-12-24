@@ -29,6 +29,20 @@ the wrist and an extension at each end.
 | Cuff | `cuffFit` 20% over wrist, `cuffLap` 14% of wrist at each end, `cuffDepth` 28% of wrist; open height four finished depths |
 | Link holes | Two pairs per cuff, one near each end on both halves |
 
+## Variants
+
+| Variant | Options |
+|---|---|
+| `plain` | `formalBib` off |
+| `wide-tucks` | `tuckDepth` 0.6%, `tuckSpacing` 2.5% of the chest |
+| `wing-collar` | `neckFinish: wing`; `wingHeight` 11% of the neck at centre back, `wingTip` 19% |
+
+The wing collar is one piece, the band and its wings together, which is Aldrich's method. Hers is a
+blouse collar with large wings; ours is cut down to an evening shirt's (about 4 cm high and a 7 cm tip on a
+38 cm neck). It takes the place of the stand and the fall. `neckFinish: band` is also offered.
+
+**Threadloop (2026-12-24):** "wing collar" finds no free shirt or collar pattern.
+
 ## Changes and what isn't modelled
 
 - The tucked bib is a separate straight rectangular overlay. It starts below the collar and
@@ -46,7 +60,7 @@ the wrist and an extension at each end.
 
 The parent shirt's two fronts, back body and yoke, facings, two sleeves, collar stand and
 fall, and sleeve plackets; plus two double cuffs (piece 13) and, when selected, two tucked
-bib panels (piece 15). Interface both cuffs.
+bib panels (piece 15). With a wing collar, piece 16 replaces the stand and fall. Interface both cuffs.
 
 ## Construction
 
@@ -54,7 +68,8 @@ bib panels (piece 15). Interface both cuffs.
    lower edges. Place the inner edge beside the opening, below the collar,
    and topstitch each panel in place.
 2. Sew the back yoke seam Y, join the shoulders A, and finish the front facings E.
-3. Make the collar and stand and sew them to the neckline D.
+3. Make the collar and stand and sew them to the neckline D. For a wing collar, interface it firmly, sew the two layers
+   round the wings and lap, turn, attach it at D, and press the wings out along the marked fold.
 4. Prepare the sleeve plackets, set the sleeves at C, and sew the underarm F and side B seams.
 5. Interface each cuff (13) and prepare the sleeve placket (14). Fold and stitch the cuff's long edges to form a double layer and make
    the paired link holes. Pleat each sleeve hem beside its placket to the cuff's wrist

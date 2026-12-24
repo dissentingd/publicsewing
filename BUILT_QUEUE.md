@@ -182,6 +182,9 @@ credit on the Sources page). A book counts as a source in use once a design is b
 | M16 | `strapless-dress` | Strapless princess dress | Joseph-Armstrong 2010, methods only | Noble princess dress | I | Four continuous trimmed panels with lining and boning guides; upper edges require cloth fitting. Unsewn. | done (2026-12-03) |
 | M17 | `halter-dress` | Halter dress | Cole 2016, methods only | Bella fitted dress | I | Darted woven halter bodice, low back, two neck ties and raised skirt join; source uses knit and a single strap. Unsewn. | done (2026-12-03) |
 | M12 | `womens-trousers` (`wide-leg` variant) | Wide-leg trousers | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015) | `womens-trousers` | A | Options only: `kneeEase` 146%, `hemWidth` 133%, `lengthBonus` 0 | draft |
+| M22 | `shorts` (`cargo`, `bermuda` variants) | Cargo and Bermuda shorts | Open+Pattern CS95 (cargo pocket); Aldrich 2006 menswear (front dart) | `shorts` | A | Cargo pockets from `field-trousers`, held above the hem on a short leg; `trouserLeg`'s turn-up now works on a cut-off leg. Aldrich's own flapped seat and front pockets weren't built | done (2026-12-24) |
+| M34 | `sack-coat` (`blazer` variant) | Blazer, adults' and school | Aldrich 2009 children's wear, proportions only | `sack-coat` | F | `patchPockets` in place of the welts and flaps. The school blazer is the same variant at a child's size. Lower patches stay inside the front panel, so are narrower than the source's | done (2026-12-24) |
+| M37 | `dress-shirt` (`grandad` variant), `formal-shirt` (`wing-collar` variant) | Band-collar shirt, wing-collar evening shirt | Aldrich 2015 women's wear, method only (wing collar) | `dress-shirt`, `formal-shirt` | C | `neckFinish` option; the band is the stand alone, curved in to the neck and rounded; new `wingCollar` operation in `lib/coat.mjs` | done (2026-12-24) |
 
 ## Source follow-ups
 
