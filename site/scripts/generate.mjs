@@ -227,13 +227,9 @@ writeFileSync(out('src', 'generated', 'labels.json'), JSON.stringify(labelData))
 writeFileSync(out('src', 'generated', 'specs.json'), JSON.stringify(specs))
 writeFileSync(out('src', 'generated', 'sizes.json'), JSON.stringify(sizes))
 
-// Drawings that already show a fix the published pattern is still waiting for. Remove a line when its
-// pattern has it (branch fix/garments-that-go-on)
-const drawingAhead = {
-  'cowl-top': "It shows a zip down the centre back, which this pattern doesn't have yet.",
-  'shell-top': "It shows a zip down the centre back, which this pattern doesn't have yet.",
-  't-shirt': "It shows a ribbed neckband and a front cut in one piece, which this pattern doesn't have yet.",
-}
+// Drawings that already show a fix the published pattern is still waiting for: `<id>: sentence`.
+// Remove a line when its pattern has it
+const drawingAhead = {}
 
 // Design pages
 rmSync(out('docs', 'designs'), { recursive: true, force: true })
