@@ -334,7 +334,7 @@ cuff (pp. 24–42). It has no jacket, shift dress or skirt, so it covers only th
 ## ЕМКО СЭВ vol. 3 (1988): done (2026-10-27)
 Corpus `emko`, a private copy, untracked: still in copyright, used only for its methods,
 proportions and construction (CLAUDE.md, Copyright). All seven of its men's garments are
-drafted. The archived pipeline had read six of them (`archive/recipes/emko/`), which guided
+drafted. The archived pipeline had read six of them (no longer published), which guided
 most of the defaults. The briefs give our own numbers only. Seven designs, each tested at 20 adult, 3 stout and 75 children's sizes; none
 sewn, none draped yet:
 - `windbreaker` (summer jacket): new shared pieces, `lib/hood.mjs` (a two-piece hood),

@@ -256,9 +256,8 @@ outside `corpus/`.
 
 ЕМКО СЭВ (1988) is still in copyright. Its designs (windbreaker, quilted jacket, winter coat,
 topcoat, jacket, waistcoat, trousers) take only its methods, proportions and construction, which copyright doesn't cover;
-their geometry is FreeSewing's and their briefs are our own words. The archived pipeline
-(`archive/`) also read its formulas and sizing tables: only its numbers and methods are in the
-repository, recomputed by our code. Its text, figures and scans are not.
+their geometry is FreeSewing's and their briefs are our own words. Its text, tables,
+figures and scans aren't in the repository.
 
 ## License
 

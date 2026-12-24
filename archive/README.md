@@ -18,7 +18,7 @@ night-shirt traces, and `pilot/` (what worked and what didn't in reading old dia
 | Folder | What it was |
 |---|---|
 | `ccat/` | The pipeline: recipes, geometry, checks, exports, source adapters |
-| `recipes/` | Drafting recipes per book (ЕМКО СЭВ 1988, Walker 1909, Mitchell 1921) |
+| `recipes/` | Drafting recipes per book (Walker 1909, Mitchell 1921) |
 | `data/` | Tables transcribed from the books, by source |
 | `catalog/` | Built catalog entries (entry.json, pattern.svg) |
 | `pilot/` | Pilot runs and their findings (OCR, figure reading, grids) |
@@ -33,5 +33,6 @@ Links inside these files were written for their old places at the repository roo
 point nowhere now. The suite still passes as of the move (2026-10-26); the scripts that read
 `corpus/` expect it at `archive/corpus` and won't find it without a path change.
 
-ЕМКО СЭВ (1988) is still in copyright. Only its formulas, sizing tables and the pipeline's own
-readings and output are here; its text and scans are not.
+ЕМКО СЭВ (1988) is still in copyright. Its tables, and the pipeline's readings, code and output for it, were
+here until 2026-12-24 and are no longer published, so the documents here name some files that are missing,
+and the tests that need them are skipped.
