@@ -7,7 +7,7 @@ import pytest
 
 from ccat import garmentcode as GC
 from ccat import recipe as R
-from ccat.sources import emko
+emko = pytest.importorskip('ccat.sources.emko')  # noqa: E402  not published: the book is in copyright
 
 ROOT = Path(__file__).resolve().parents[1]
 

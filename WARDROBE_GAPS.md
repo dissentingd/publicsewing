@@ -121,9 +121,9 @@ new tradition flags without source review.
 | Garment | Style | FreeSewing | Status | PD source for the style |
 |---|---|---|---|---|
 | Dress shirt | 1 | Simon | Have | — |
-| Sack/suit jacket | 1 | Jaeger (on Bent) | Have; **drafted 2026-10-27** (`designs/suit-jacket`: two-button, notched lapel, side panels, flap pockets, vent; not sewn) | ЕМКО 1988 §1 |
-| Waistcoat | 1 | Wahid | Have; **drafted 2026-10-27** (`designs/waistcoat`: V neck, cutaway points, darts, welts, lined; not sewn) | ЕМКО 1988 §6 |
-| Dress trousers (pleats, cuffs) | 1 | Titan, Charlie (Theo dropped in v4) | Variant; **darted trousers drafted 2026-10-27** (`designs/trousers`, on Titan: fly, pockets, waistband; not sewn); **pleated peg-top pants 2026-10-28** (`designs/peg-pants`); **slacks with a cut-on waistband 2026-11-11** (`designs/slacks`, Simons 1945); **shorts 2026-11-11** (`designs/shorts`, Simons 1945); **women's trousers 2026-11-15** (`designs/womens-trousers`, Simons 1945: side zip, pleated slacks variant); **jodhpurs 2026-11-15** (`designs/jodhpurs`, Simons 1945); no cuffs yet; ЕМКО 1988 §7 | Simons *Pants and Overalls* 1916 `draftingpantsove00simo` |
+| Sack/suit jacket | 1 | Jaeger (on Bent) | Have; **drafted 2026-10-27** (`designs/suit-jacket`: two-button, notched lapel, side panels, flap pockets, vent; not sewn) | ЕМКО 1988 |
+| Waistcoat | 1 | Wahid | Have; **drafted 2026-10-27** (`designs/waistcoat`: V neck, cutaway points, darts, welts, lined; not sewn) | ЕМКО 1988 |
+| Dress trousers (pleats, cuffs) | 1 | Titan, Charlie (Theo dropped in v4) | Variant; **darted trousers drafted 2026-10-27** (`designs/trousers`, on Titan: fly, pockets, waistband; not sewn); **pleated peg-top pants 2026-10-28** (`designs/peg-pants`); **slacks with a cut-on waistband 2026-11-11** (`designs/slacks`, Simons 1945); **shorts 2026-11-11** (`designs/shorts`, Simons 1945); **women's trousers 2026-11-15** (`designs/womens-trousers`, Simons 1945: side zip, pleated slacks variant); **jodhpurs 2026-11-15** (`designs/jodhpurs`, Simons 1945); no cuffs yet; ЕМКО 1988 | Simons *Pants and Overalls* 1916 `draftingpantsove00simo` |
 | Overcoat (Chesterfield) | 1 | Carlton is a belted long coat | Variant; **drafted 2026-10-27** (`designs/overcoat`, `designs/box-overcoat`: Simons' regular and medium box overcoats; `designs/balmacaan` 2026-10-28: raglan sleeves, military collar; not sewn) | Simons *Overcoat Patterns* 1916 `designingovercoa00simo` |
 | Work shirt | 2 | Simon | Variant; **drafted 2026-10-28** (`designs/work-shirt`: Vincent's working-man's shirt on the yoke template, fly front, breast pocket; not sewn) | Vincent 1890 `vincentmakingshirts18xx` (Simons 1918 has no shirt) |
 | Work trousers / dungarees | 2 | Titan, Charlie | Variant; **work pants drafted 2026-10-27** (`designs/work-pants`: the trousers with Simons' work-pants proportions; not sewn); **overall pants 2026-10-28** (`designs/overall-pants`: Simons' one-piece overall, no side seam) | Simons 1916 `draftingpantsove00simo` |
@@ -133,7 +133,7 @@ new tradition flags without source review.
 | **Peacoat / reefer** | 3 | — | **Drafted 2026-10-26** (`designs/peacoat`: the mackinaw at hip length with Simons' D.B. overcoat details: ulster collar and notched lapel, hand-warmer pockets, vent, lining; not sewn) | Simons 1916 D.B. overcoats (no reefer as such) |
 | Boys' reefer | 3 | — | **Drafted 2026-11-05** (`designs/reefer`: longer double-breasted coat with a high welt, on the peacoat; not sewn) | Simons 1922 Diagram 23 |
 | Trench / ulster | 3 | Carlton | Variant; **ulster drafted 2026-10-27** (`designs/ulster`: the peacoat at 50", four sizes up; not sewn) | Simons 1916 |
-| **Overcoat, straight, yoked** | 1, 3 | Carlton is a belted long coat | **Drafted 2026-10-27** (`designs/winter-coat`: deep front and back yokes, hip welts, turn-down collar, lining; not sewn) | ЕМКО 1988 §3 |
+| **Overcoat, straight, yoked** | 1, 3 | Carlton is a belted long coat | **Drafted 2026-10-27** (`designs/winter-coat`: deep front and back yokes, hip welts, turn-down collar, lining; not sewn) | ЕМКО 1988 |
 | Surtout (fitted, waist seam) | 1 | — | Variant; **drafted 2026-11-03** (`designs/surtout`, on the suit jacket; not sewn) | Simons 1916 pp. 38-39 |
 | Fitted overcoat (flared, long vent) | 1 | — | Variant; **drafted 2026-11-03** (`designs/fitted-overcoat`, on the suit jacket; not sewn) | Simons 1916 pp. 18-19 |
 | Raincoat (loose, full sweep, buttoned to the neck, two-piece collar) | 1 | — | Variant; **drafted 2026-11-04** (`designs/raincoat`, on the overcoat; not sewn) | Simons 1922 pp. 105-107 |
@@ -144,10 +144,10 @@ new tradition flags without source review.
 | Smoking jacket (short, wide roll collar, frogs, gauntlet cuffs) | 1 | — | Variant; **drafted 2026-11-03** (`designs/smoking-jacket`, on the dressing gown; not sewn) | Vincent 1890 p. 28 |
 | High-waisted skirt (runs on above the waist, faced) | 1 | — | Variant of `designs/two-piece-skirt`; **drafted 2026-11-03** (not sewn) | Mitchell 1921 pp. 88-89 |
 | Kilt (wrap, flat aprons, pleated sides and back) | 1 | — | **Drafted 2026-11-03** (`designs/kilt`, flat-cut; not sewn) | Simons 1922 pp. 50-52, hem and length only |
-| **Topcoat, semi-fitted** | 1 | Carlton | **Drafted 2026-10-27** (`designs/topcoat`: side panels, back vent, slanted welts, two-piece sleeves; not sewn) | ЕМКО 1988 §2 |
+| **Topcoat, semi-fitted** | 1 | Carlton | **Drafted 2026-10-27** (`designs/topcoat`: side panels, back vent, slanted welts, two-piece sleeves; not sewn) | ЕМКО 1988 |
 | **Hooded smock / anorak** | 3, 5 | — | **Drafted 2026-10-28** (`designs/anorak`: pullover, front yoke, hood, kangaroo pocket; not sewn) | Open+Pattern US tactical smock (CC BY 4.0) |
-| **Hooded windbreaker** | 3, 5 | — (Jett is a bomber) | **Drafted 2026-10-27** (`designs/windbreaker`: zip, yokes, hood or stand collar, slanted welts; not sewn) | ЕМКО 1988 §4 |
-| **Quilted / insulated jacket** | 3 | — | **Drafted 2026-10-27** (`designs/quilted-jacket`: the windbreaker buttoned to the throat, sloped front yoke, quilted lining; not sewn) | ЕМКО 1988 §5 |
+| **Hooded windbreaker** | 3, 5 | — (Jett is a bomber) | **Drafted 2026-10-27** (`designs/windbreaker`: zip, yokes, hood or stand collar, slanted welts; not sewn) | ЕМКО 1988 |
+| **Quilted / insulated jacket** | 3 | — | **Drafted 2026-10-27** (`designs/quilted-jacket`: the windbreaker buttoned to the throat, sloped front yoke, quilted lining; not sewn) | ЕМКО 1988 |
 | **Field jacket / military blouse** | 3 | — (Jett is a bomber) | **Military blouse drafted 2026-10-23** (`designs/military-tunic`, not sewn) | Simons 1918 (military blouse) |
 | **Hunting / field coat** (belted, action back, bellows pockets) | 3 | — | **Drafted 2026-10-23** (`designs/hunting-coat`, not sewn) | Simons 1918 (hunting coat) |
 | Cape (circular) | 3 | — | **Drafted 2026-11-03** (`designs/cape`, `lib/cape.mjs`; not sewn); **dolman drafted 2026-11-03** (`designs/dolman-cape`, on Breanna; not sewn) | Mitchell 1921 pp. 58-59 |
@@ -334,24 +334,22 @@ cuff (pp. 24–42). It has no jacket, shift dress or skirt, so it covers only th
 ## ЕМКО СЭВ vol. 3 (1988): done (2026-10-27)
 Corpus `emko`, a private copy, untracked: still in copyright, used only for its methods,
 proportions and construction (CLAUDE.md, Copyright). All seven of its men's garments are
-drafted. The archived pipeline had read six of them (`archive/recipes/emko/`), so most briefs
-take their numbers from there, and it still computes any point of them (`python -m ccat run
---source emko-garment ...`); the trousers' model construction (Table 7.3) was read from the scan
-for the brief. Seven designs, each tested at 20 adult, 3 stout and 75 children's sizes; none
+drafted. The archived pipeline had read six of them (no longer published), which guided
+most of the defaults. The briefs give our own numbers only. Seven designs, each tested at 20 adult, 3 stout and 75 children's sizes; none
 sewn, none draped yet:
-- `windbreaker` (§4 summer jacket): new shared pieces, `lib/hood.mjs` (a two-piece hood),
+- `windbreaker` (summer jacket): new shared pieces, `lib/hood.mjs` (a two-piece hood),
   `frontYokeCut` / `frontPanel` and the back `body` panel (`lib/panels.mjs`), `zip`
   (`lib/coat.mjs`);
-- `quilted-jacket` (§5 insulated jacket), on the windbreaker: buttons to the throat, a sloping
+- `quilted-jacket` (insulated jacket), on the windbreaker: buttons to the throat, a sloping
   front yoke, quilted lining cuts;
-- `winter-coat` (§3), on the windbreaker's yoked body: knee length, turn-down collar, lining;
-- `topcoat` (§2 demi-season coat), on the military blouse's three-piece body, with a new back vent
+- `winter-coat`, on the windbreaker's yoked body: knee length, turn-down collar, lining;
+- `topcoat` (demi-season coat), on the military blouse's three-piece body, with a new back vent
   (`lib/body3.mjs`);
-- `suit-jacket` (§1), on the topcoat: two buttons, a notched lapel on the three-piece body, rounded
+- `suit-jacket`, on the topcoat: two buttons, a notched lapel on the three-piece body, rounded
   front corners, flap pockets (`lib/body3.mjs`: `r`, `lapel`, welt `flap`);
-- `waistcoat` (§6), on Brian: V neck, cutaway points, back fish dart and front dart, cut-in
+- `waistcoat`, on Brian: V neck, cutaway points, back fish dart and front dart, cut-in
   armholes, welts (`lib/coat.mjs`: `armholeCut`, `dart`, `chamfer`);
-- `suit-trousers` (§7), on Titan: back and front waist darts, legs narrowing to a curved hem, zip fly,
+- `suit-trousers`, on Titan: back and front waist darts, legs narrowing to a curved hem, zip fly,
   side and back pockets, waistband (`lib/trousers.mjs`: `trouserLeg`, `strip`).
 
 FreeSewing has a jacket (Jaeger), a waistcoat (Wahid) and the Titan block; ЕМКО's versions are

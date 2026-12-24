@@ -52,9 +52,10 @@ archive/catalog/*/*/*.pdf
 archive/catalog/*/*/*.dxf
 archive/catalog/**/.*.building/
 
-# ЕМКО СЭВ page OCR: verbatim text of an in-copyright book, kept out of the repo
-# (regenerate with archive/scripts/emko_ocr_pages.py in the tools image)
-archive/data/emko/ocr/p-*.txt
+# ЕМКО СЭВ, a book in copyright: the archived pipeline's tables, readings, code and output for it are
+# kept locally, not published
+archive/**/*emko*
+archive/tests/fixtures/
 
 # your own notes file (BUILD_NOTES.example.md) and scratch scripts
 BUILD_NOTES.md

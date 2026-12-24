@@ -23,7 +23,10 @@ from ccat import __version__ as CCAT_VERSION  # noqa: E402
 from ccat import export as X                  # noqa: E402
 from ccat import recipe as R                  # noqa: E402
 from ccat.checks import run_checks            # noqa: E402
-from ccat.sources import emko                 # noqa: E402
+try:
+    from ccat.sources import emko             # noqa: E402
+except ImportError:  # its files aren't published: the book is in copyright
+    emko = None
 
 
 MODEL_SECTIONS = ('imk', 'imk_sleeve', 'mk', 'traces')   # Table x.3 rows (+ traced curves): one per garment model
