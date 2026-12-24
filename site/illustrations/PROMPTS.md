@@ -1,9 +1,8 @@
 # Illustration prompts
 
-**Since 2026-12-24 a design's own page shows a line drawing made from its pattern
-(`site/drawings/<design>.svg`), not a painting.** The earlier paintings are in
-[`archive/illustrations/`](../../archive/illustrations/). Prompts are still used for variants
-(`<design>.<variant>`), which have no drawings yet.
+**Kept for reference: nothing on the site uses these prompts since 2026-12-24.** Every design and variant
+now shows a line drawing made from its pattern (`site/drawings/`), and the paintings are in
+[`archive/illustrations/`](../../archive/illustrations/). New designs and variants need no prompt.
 
 One finished-garment illustration per design, for the top of its page and the Designs table.
 Each prompt describes the design **at its default options**, which is what the pattern drafts
