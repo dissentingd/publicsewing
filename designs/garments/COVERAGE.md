@@ -186,7 +186,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Shirtwaist dress [shirtwaist-dress]
     - ● Kimono-sleeve dress [kimono-dress]
     - ● Child's frock [frock]
-    - ● Child's dress [childs-dress, childs-dress.yoked]
+    - ● Child's dress [childs-dress, childs-dress.yoked, childs-dress.flat-collar]
     - ● Sheath dress [fitted-dress.sheath] _(Ours has a waist seam; a true sheath carries its darts through with none)_
     - ◆ Fit-and-flare dress {FreeSewing: sasha}
     - ● Fitted dress with a waist seam [fitted-dress]
@@ -396,12 +396,12 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Shirt collar on a stand (`collar-shirt`) | covered | `collar` | dress-shirt |  |
 | Convertible (camp) collar (`collar-convertible`) | covered | `collar` | service-shirt |  |
 | Turn-down collar (`collar-turndown`) | covered | `collar`, `neckBand` | work-shirt, button-middy |  |
-| Flat (Peter Pan) collar (`collar-flat`) | covered | `neckBand` | shift-dress |  |
+| Flat (Peter Pan) collar (`collar-flat`) | covered | `flatCollar` | childs-dress |  |
 | Sailor collar (`collar-sailor`) | covered | `sailorCollar` | middy-blouse |  |
 | Notched lapel and collar (`collar-notched`) | covered | `lapel`, `jacketLayout`, `collar` | suit-jacket, tailored-jacket |  |
 | Peak lapel (`collar-peak`) | covered | `lapel`, `jacketLayout` | womens-box-coat, tailored-jacket |  |
 | Shawl collar (`collar-shawl`) | covered | `shawl`, `jacketLayout.shawl` | mackinaw, fitted-jacket |  |
-| Storm (funnel) collar (`collar-storm`) | covered | `jacketLayout.closed`, `collar` | womens-peacoat, three-piece-long-coat |  |
+| Storm (funnel) collar (`collar-storm`) | covered | `jacketLayout.closed`, `collar` | womens-peacoat, three-piece-long-coat, winter-coat |  |
 | Tie or bow collar (`collar-tie`) | gap |  |  |  |
 | Ruffled collar or jabot (`collar-ruffle`) | gap |  |  |  |
 | Hood (`hood`) | covered | `hood` | anorak, windbreaker |  |

@@ -882,10 +882,11 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
  *
  * `turn` (degrees), in place of `spring`: the neck edge an even arc turning that far from CB to the front,
  * the outer edge parallel to it and the front end square. Positive, the outer edge is longer (a fall);
- * negative, shorter (a stand, leaning in to the neck).
+ * negative, shorter (a stand, leaning in to the neck). With `turn`, `buttons` { count, ext } closes a tall
+ * collar up its front: that many, evenly spaced, on the CF line `ext` back from the front edge.
  */
-export function draftCollar(sh, { target, spring = 0, turn = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
-  const { points, paths, Path, Point, store, sa, macro, part } = sh
+export function draftCollar(sh, { target, spring = 0, turn = null, buttons = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
+  const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
   const atFront = fold === 'front'
   // Square to a fold at the front, or the cut piece would come to a shallow V there
   const towardCb = (p, to, span) => (atFront ? p.shift(180, span * 0.35) : p.shiftFractionTowards(to, 0.35))
@@ -919,6 +920,12 @@ export function draftCollar(sh, { target, spring = 0, turn = null, width, point,
     const reach = handle * (1 + (t * width) / target) + point / 3
     points.cbOuterCp = points.cbOuter.shift(0, reach)
     points.tipCp = points.tip.shift(180 + turn, reach)
+    if (buttons) {
+      points.cfNeck = paths.neck.shiftAlong(target - buttons.ext)
+      points.cfOuter = points.cfNeck.shift(turn - 90, width)
+      paths.cf = new Path().move(points.cfNeck).line(points.cfOuter).addClass('help dashed')
+      for (let i = 0; i < buttons.count; i++) snippets[`button${i}`] = new Snippet('button', points.cfNeck.shiftFractionTowards(points.cfOuter, (i + 0.5) / buttons.count))
+    }
     span = x
   }
   // `shoulder`: the back neck's length, so the neck edge names where it meets the shoulder seam

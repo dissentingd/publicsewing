@@ -32,6 +32,10 @@ options:
   buttons: { count: 4, min: 3, max: 7, menu: style }
   hood: { bool: false }
   collarWidth: { pct: 27 }
+  # A tall funnel in place of the turn-down collar, ours: it stands straight up to the chin and buttons closed
+  funnel: { bool: false, menu: style }
+  funnelHeight: { pct: 24, min: 14, max: 32, of: neck, menu: style }
+  funnelFlare: { deg: 4, min: 0, max: 12, menu: style }
   # The welt pocket runs from the front of the hip back toward the side seam, rising a little
   handPocketTop: { pct: -35, min: -70, max: 30, title: "Pocket height", description: "How far above the waist the pocket's front end sits (below it when negative), as a share of waist to seat." } # x waistToSeat: its front end below the waist
   handPocketAt: { pct: 50, title: "Pocket position", description: "How far behind the centre front the pocket's front end sits, as a share of the front's width." } # x the front's chest width: its front end behind CF
@@ -92,18 +96,20 @@ pieces:
   frontYoke: { part: frontPanel, from: frontBase, panel: yoke, nr: 2, label: frontYoke, lining: lining }
   front: { part: frontPanel, from: frontBase, panel: lower, nr: 1, label: front, keep: [handPocket], lining: lining }
 
-  # A turn-down collar, front edge to front edge
+  # A turn-down collar, or the funnel, front edge to front edge
   collar:
     after: [backBase, frontBase]
     measurements: [neck]
-    options: [hood, collarWidth]
+    options: [hood, collarWidth, funnel, funnelHeight, funnelFlare]
     ops:
       - hidePiece: { if: hood }
       - collar:
-          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * 0.9
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * if(funnel, 1, 0.9)
           spring: target * 0.13
-          width: neck * collarWidth
-          point: neck * 0.06
+          turn: if(funnel, funnelFlare, null)
+          width: neck * if(funnel, funnelHeight, collarWidth)
+          point: if(funnel, 0, neck * 0.06)
+          buttons: { if: funnel, count: 2, ext: coat.frontEdge.ext }
           nr: 8
 
   sleeve:
@@ -118,6 +124,10 @@ variants:
     name: Hooded
     description: "A two-piece hood sewn around the neckline in place of the turn-down collar, with a drawstring in its face edge."
     options: { hood: true }
+  funnel:
+    name: Funnel neck
+    description: "A tall funnel collar in place of the turn-down one: it stands up to the chin, a little wider at the top, and buttons closed in line with the coat."
+    options: { funnel: true, collarEase: 0.22 }
 
 # The windbreaker's pattern map, with the collar numbered (SPEC.md, "Pattern map").
 patternMap:

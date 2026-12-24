@@ -40,10 +40,20 @@ All eleven yoke designs snapshot identical. Drafted from the wearer's measuremen
 |---|---|---|
 | Front pleats | Three each side of CF (Figure 31) | `frontPleats` 3; `pleatDepth` 1.2% of the chest (about ¼ in on a 24 in chest), `pleatSpacing` 1.8% (about ⅜ in), read from the figure |
 | Back opening | Extension for buttons and facing, neck to near the hem, ten buttonholes | `opening` back, `openFull`, `buttons` 10; a facing strip three stands wide |
-| Collar | Flat collar | `neckFinish` collar (the shift dress's flat collar) |
+| Collar | Flat collar | `neckFinish` collar (the shift dress's square-ended turn-down); `flat` in the `flat-collar` variant |
 | Sleeves | Short, spread "to the desired width", gathered, bound | `sleeves` short, `sleevePuff` 40% (ours), `sleeveBand` 10% of the wrist (a narrow binding) |
 | Sash | Straight, "the desired width" | `sash`, `sashWidth` 15% of the back length (about 1½ in, read from Figure 29), `sashLength` 2½ waists (ours) |
 | Pattern 106 | Yokes to about the chest line, skirt gathered, front buttoned | the `yoked` variant: `frontYoke`, `backYoke`, `opening` front; `yokeDepth` 90%, `gathers` 140% |
+
+## Variant: `flat-collar`
+`neckFinish: flat`, a true Peter Pan collar, ours (2026-12-24), nearer to Pivnick's flat collar than the default's
+turn-down, which is cut nearly straight. The back and front necks are laid together at the neck point and the
+collar is drawn round them, `flatCollarWidth` 17% of the neck wide, with rounded ends, so its neck edge is the
+dress's own. `flatCollarLap` turns the front 10° over the back there: the outer edge is a little short, and the
+collar rolls enough to hide its seam. Over the back opening it's in two halves; with a front opening it's on the
+fold at the back.
+
+**Threadloop (2026-12-24):** "peter pan collar" finds 24 free patterns, some of them the collar alone.
 
 ## Changes and what isn't modelled
 - **The shoulder gathers** of Pattern 105's front aren't added: the pleats take the fullness.
@@ -56,13 +66,13 @@ All eleven yoke designs snapshot identical. Drafted from the wearer's measuremen
 
 ## Pieces
 Front and back (or, in the yoked variant, front and back yokes and skirts), sleeves, sleeve bindings,
-collar, opening facing, sash.
+collar (or, in the `flat-collar` variant, a flat collar: two halves, each with its under collar), opening facing, sash.
 
 ## Construction
 Proposed making-up order for this unsewn draft; Pivnick gives none:
 
 1. Lay and press the front pleats and tack them at the neck. Face the Z back opening.
-2. Join the A shoulders; make the collar and attach it at D to the neckline.
+2. Join the A shoulders; make the collar and attach it at D to the neckline. For the flat collar, sew each half to its under collar round the outer edge, clip, turn and press; match its notch to the shoulder seam and the halves to CF and CB, and bind the neck seam with a bias strip.
 3. Gather the sleeve caps into the C armholes, then close the F sleeve underarm and B body side seams.
 4. Gather each sleeve's W lower edge into its binding.
 5. Finish the H dress hem and make the sash. Work the back buttonholes and attach buttons opposite.

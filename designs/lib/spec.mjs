@@ -55,6 +55,7 @@ import {
   placketPart,
   neckBandPart,
   sailorCollarPart,
+  flatCollarPart,
 } from './yoke.mjs'
 import { brian } from '../blocks/brian.mjs'
 import { bent } from '../blocks/bent.mjs'
@@ -337,6 +338,9 @@ const factories = {
     }),
   placket: (p, ctx) => placketPart({ name: p.name, after: ctx.after(p), nr: p.nr }),
   neckBand: (p, ctx) => neckBandPart({ name: p.name, after: ctx.after(p), nr: p.nr }),
+  // A flat (Peter Pan) collar traced from the joined neck: `width`, `round` expressions in mm, `lap` degrees
+  flatCollar: (p, ctx) =>
+    flatCollarPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ width: p.width, lap: p.lap, round: p.round }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),
   // A sailor collar on a yoke garment's V neck: `depth` below the CB neck, `width` out from CB
   sailorCollar: (p, ctx) =>
     sailorCollarPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ depth: p.depth, width: p.width }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),

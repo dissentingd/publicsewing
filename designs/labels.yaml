@@ -816,7 +816,7 @@ options:
   neckFinish:
     title: Neck finish
     description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar }
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.
@@ -859,6 +859,23 @@ options:
   collarStretch:
     title: Collar stretch
     description: How much shorter than the neck opening a knit collar is cut, so it hugs the neck when sewn on stretched.
+  flatCollarWidth:
+    title: Flat collar width
+    description: Width of the flat collar all the way round, as a share of the neck.
+  flatCollarLap:
+    title: Flat collar roll
+    description: >
+      How far the front of the flat collar is lapped over the back at the shoulder when it's drafted. More
+      makes the collar roll up a little at the neck; 0 lies quite flat.
+  funnel:
+    title: Funnel collar
+    description: A tall collar standing up to the chin, buttoned closed, in place of the turn-down collar.
+  funnelHeight:
+    title: Funnel height
+    description: Height of the funnel collar, as a share of the neck.
+  funnelFlare:
+    title: Funnel flare
+    description: How much the funnel widens toward its top edge. 0 stands straight.
   standCurve:
     title: Stand curve
     description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
@@ -1478,6 +1495,7 @@ parts:
   front: Front
   facing: Facing
   collar: Collar
+  flatCollar: Flat collar
   sleeve: Sleeve
   topsleeve: Top sleeve
   undersleeve: Under sleeve

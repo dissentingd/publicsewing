@@ -135,7 +135,7 @@ elements:
   collar-turndown:
     { name: Turn-down collar, one piece, group: collar, status: covered, lib: [collar, neckBand], seen: [work-shirt, button-middy] }
   collar-flat:
-    { name: Flat (Peter Pan) collar, group: collar, status: covered, lib: [neckBand], seen: [shift-dress] }
+    { name: Flat (Peter Pan) collar, group: collar, status: covered, lib: [flatCollar], seen: [childs-dress] }
   collar-sailor:
     { name: Sailor collar, group: collar, status: covered, lib: [sailorCollar], seen: [middy-blouse] }
   collar-notched:
@@ -145,7 +145,7 @@ elements:
   collar-shawl:
     { name: Shawl collar, group: collar, status: covered, lib: [shawl, jacketLayout.shawl], seen: [mackinaw, fitted-jacket] }
   collar-storm:
-    { name: Storm (funnel) collar, closed to the neck, group: collar, status: covered, lib: [jacketLayout.closed, collar], seen: [womens-peacoat, three-piece-long-coat] }
+    { name: Storm (funnel) collar, closed to the neck, group: collar, status: covered, lib: [jacketLayout.closed, collar], seen: [womens-peacoat, three-piece-long-coat, winter-coat] }
   collar-tie:
     { name: Tie or bow collar, group: collar, status: gap }
   collar-ruffle:
