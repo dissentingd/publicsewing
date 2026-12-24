@@ -221,3 +221,10 @@ pantry-jacket:
   pieces: [back, sideBody, front, topsleeve, undersleeve]
   sources: { back: topcoat.back, sideBody: militaryblouse.sideBody, front: jacket.front, topsleeve: militaryblouse.topsleeve, undersleeve: militaryblouse.undersleeve }
   clip: { front: 0 }
+
+shift-dress:
+  config: body-sleeveless.yaml
+  size: cisFemaleAdult34
+  measurements: { chest: 900, waist: 800, seat: 1070 }
+  options: { sleeves: none }
+  pieces: [frontBody, backBody]
