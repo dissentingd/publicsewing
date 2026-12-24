@@ -3,6 +3,20 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { sets, checkClean, near } from './coat-checks.mjs'
 
+/**
+ * A princess jacket's waist, buttoned: twice its panels' widths there, as drawn, less the lap (the
+ * front from CF, the back from its centre seam, not its vent)
+ */
+function finishedWaist(store) {
+  const p = store.get('jacket.panels')
+  const across = (k, a, b) => (p[k] ? p[k].marks[a].dist(p[k].marks[b]) : 0)
+  const cb = store.get('jacket.raw.back').centerWaist.x
+  const { seamWaist } = p.back.marks
+  const left = Math.min(...p.back.outline.clone().close().intersectsY(seamWaist.y - 1).map((q) => q.x))
+  const side = p.middleFront ? across('middleFront', 'seamWaist', 'secondWaist') + across('sideFront', 'secondWaist', 'waist') : across('sideFront', 'seamWaist', 'waist')
+  return 2 * (p.front.marks.seamWaist.x - store.get('jacket.front').cfx + side + across('underArm', 'frontWaist', 'backWaist') + across('sideBack', 'waist', 'seamWaist') + seamWaist.x - Math.max(cb, left))
+}
+
 export function checkJacket(pattern) {
   const store = checkClean(pattern)
   const s = store.get('jacket.seams')
@@ -17,6 +31,12 @@ export function checkJacket(pattern) {
     near(s.underarmFront[0], s.underarmFront[1], 0.5, 'front under-arm seam')
   } else if (!s.sidePanel) near(s.sideBack, s.sideFront, 0.5, 'side seams') // (a side panel has no side seam)
   near(s.shoulderBack, s.shoulderFront, 0.5, 'shoulder seams')
+  // A princess body's waist goes round the wearer's (Breanna's own doesn't on a very full figure)
+  if (s.backPrincess && !s.sidePanel) {
+    const body = pattern.settings[0].measurements.waist
+    const waist = finishedWaist(store)
+    assert.ok(waist > body * 1.01, `finished waist ${waist.toFixed(0)} on a body of ${body}`)
+  }
   // The two-piece sleeve's cap fits the armhole within its ease (sleevecapEase, 1-2%)
   // (a kimono sleeve is cut in one with the body: its seams are checked instead)
   const kimono = store.get('jacket.kimono', null)
