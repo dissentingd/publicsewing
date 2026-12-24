@@ -2264,3 +2264,20 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > behind. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
 >
 > Leave out: smocking, a waist seam in front, front buttons, lace, a belt, a person.
+
+### trench-coat.patch-pockets: Trench coat with patch pockets
+> A **double-breasted trench coat to below the knee** in stone cotton gabardine on an invisible form, front three-quarter
+> view. **Notched lapels**, a **turn-down collar on a stand**, a **loose storm flap over the front shoulder on one side
+> only**, straps on the shoulders and round the sleeves above the hem, and a **buckled belt in loops at the waist**. **Four
+> pairs of buttons**, the belt lying between the second pair and the third. **Two square patch pockets with flaps at the
+> hips.** Set-in sleeves. Plain background, clean technical editorial illustration.
+>
+> Leave out: slanted welt pockets, raglan sleeves, a second front flap, a checked lining on show, a hood, a person.
+
+### trench-coat.short: Short trench coat
+> The same trench coat in navy cotton cut **to the thigh**, with **three pairs of buttons** and **slanted welt pockets below
+> the belt**. One storm flap over a front shoulder, shoulder and sleeve straps, a buckled belt, notched lapels and a collar
+> on a stand, set-in sleeves. Front three-quarter view on an invisible form, plain background, clean technical editorial
+> illustration.
+>
+> Leave out: patch pockets, raglan sleeves, a second front flap, a hood, a person.

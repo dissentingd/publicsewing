@@ -106,7 +106,6 @@ for any of them: do that first.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M20 | `trench-coat` | Trench coat | Aldrich 2015 women's wear | `raincoat` or `ulster` | D | Double-breasted, storm flaps front and back, back pleat, shoulder and sleeve straps. The source's sleeve is set in; ours may offer the raglan. Supplies the wrist strap (`cuff-tab`) | open |
 | M21 | `track-jacket` (`raglan` fleece variant) | Track jacket and fleece jacket | Aldrich 2015 women's wear; Aldrich 2006 menswear | `cardigan` on Bibi | I | Zip front, rib cuffs and hem, stand collar; pairs with `joggers`. The raglan needs a knit raglan sleeve: build the set-in jacket first | open |
 | M18 | `swimsuit`, `bodysuit` | Swimsuit, leotard and bodysuit | Aldrich 2015 women's wear (separate body and swim blocks); Aldrich 2009 children's wear; Cole 2016; Joseph-Armstrong 2010 | new knit body | I | Swim and sports knit: lining, elastic edges, crotch gusset. Aldrich drafts the body from measurements, so start there and use Cole for stretch | open |
 | M25 | `collarless-jacket` (`peplum` variant) | Collarless dressmaker jacket | Aldrich 2015 women's wear | `tailored-jacket` | E | Round neck, side panel, welt pockets, one-piece sleeve; the variant adds a flared peplum from the waist | open |

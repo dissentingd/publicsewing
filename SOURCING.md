@@ -112,7 +112,7 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | d'Alessio, *The Art of Designing, Cutting and Grading Gentlemen and Boys Clothes* (1906) `artofdesigningcu00ales` | A | cycling breeches (Fig. 30) |
 | ЕМКО СЭВ т.3 (1988) `emko` | A (tables) | windbreaker, quilted jacket, winter coat, topcoat, jacket, waistcoat, trousers |
 | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans, fitted-dress raised-waist variant, bias slip and slip dress, formal shirt |
-| Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt, shirt dress |
+| Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt, shirt dress, trench coat |
 | Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts, dungarees, Bermuda shorts (front dart) |
 | CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta, Bella-based choli blouse |
 | Simons, *Drafting Pants and Overalls* (1916) `draftingpantsove00simo` | A | work pants, breeches, bib overall, overall pants, peg-top pants, turn-ups |
@@ -462,3 +462,5 @@ Aldrich's children's dungaree skirt informed designs/dungaree-dress (2026-12-24)
 Aldrich's belted, yoked women's dress informed designs/shirt-dress (2026-12-24): our dress shirt with its back gathered into the yoke, joined to a gathered skirt and buttoned all the way down. The held scan stays private.
 
 Aldrich's children's smocked dress informed designs/smocked-dress (2026-12-24): a front spread and smocked below a high yoke, with a back bodice and gathered skirt, on our yoke garments. The held scan stays private.
+
+Aldrich's trench coat informed designs/trench-coat (2026-12-24): storm flaps, straps, a back pleat and a collar on a stand, on our peacoat's double-breasted front. The held scan stays private.

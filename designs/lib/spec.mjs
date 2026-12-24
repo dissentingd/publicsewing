@@ -82,6 +82,7 @@ import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
 import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
 import { hatPart } from './hat.mjs'
+import { markStormFlap, stormFlapPart } from './storm-flap.mjs'
 import { dungareeSkirtPart, dungareeBibPart } from './dungaree-dress.mjs'
 import { prepareMap } from './pattern-map.mjs'
 
@@ -133,6 +134,8 @@ export const operations = {
   lapel: { run: draftNotchLapel },
   // A back vent and CB seam (after coatBack)
   backVent: { run: draftBackVent },
+  // A trench coat's storm flap marked on its back or front (after coatBack / coatFront)
+  stormFlap: { run: markStormFlap, literal: ['which'] },
   // A yoke garment's back or front (lib/yoke.mjs), drafted into the store on a hidden base
   yokeSide: {
     run: (sh, { side }) => draftYokeSide(sh, side),
@@ -242,7 +245,10 @@ const factories = {
       enabled: enabledBy(p.if),
       lining: p.lining === undefined ? false : enabledBy(p.lining),
       ...(p.slit === undefined ? {} : { slit: (sh) => evaluate(p.slit, lookupIn(sh, ctx.block, {})) }),
+      // `strap: { if, above, width }`: a strap's place round the sleeve
+      ...(p.strap === undefined ? {} : { strap: (sh) => evalValue(p.strap, lookupIn(sh, ctx.block, {}), {}) }),
     }),
+  stormFlapPiece: (p, ctx) => stormFlapPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, enabled: enabledBy(p.if) }),
   // A Brian coat's lining: the front (from the front) and the back (from the back, below a
   // back-neck facing `width` deep, the same expression as that facing's), `pleat` extra at CB
   frontLining: (p, ctx) =>

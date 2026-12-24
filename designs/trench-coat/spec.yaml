@@ -1,0 +1,276 @@
+# Trench coat: double-breasted to below the knee, with lapels and a collar on a stand, a storm flap
+# over the front shoulder and another across the back, an inverted pleat below the waist at centre
+# back, shoulder and sleeve straps and a belt, lined. Aldrich's trench coat, on our peacoat (Simons'
+# double-breasted front and lapel, FreeSewing's Brian). For any size. See BRIEF.md.
+extends: ../peacoat/spec.yaml
+
+about:
+  id: trench-coat
+  name: Trench coat
+  category: coats
+  description: "A belted double-breasted raincoat: storm flaps, shoulder and sleeve straps, a collar on a stand and a deep back pleat"
+  difficulty: 5
+  tags: [coats]
+  techniques: [welt-pocket, collar, lapel, facing, button, pleat, flap, belt, lining]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: storm flaps, back pleat, straps and collar on a stand # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  chestEase: { pct: 24 } # ours: over a jacket, as our overcoat
+  bicepsEase: { pct: 32 }
+  cuffEase: { pct: 100 } # ours: drawn in by the strap
+  lengthBelowWaist: { pct: 260, max: 340 } # x waistToSeat, ours: below the knee
+  frontDrop: { pct: 5 }
+  hemFlare: { pct: 3, min: 0, max: 10, menu: style } # x seat, near the source's
+  # Double-breasted: four pairs, the lapel turning at the top one
+  buttonExtension: { pct: 8.6 } # ours
+  buttons: { count: 4 } # the source's
+  buttonTop: { pct: 0, max: 60 } # x the stand: at the chest line, ours
+  buttonBottom: { menu: false } # the pairs are spaced from the waist, so that the belt falls between two
+  collarStyle: { dflt: ulster, list: [ulster], menu: false } # the notched lapel only
+  sleeveStyle: { dflt: setIn, list: [setIn], menu: false } # as the source's
+  lapelWidth: { pct: 28 } # ours
+  # The collar: a stand curved in to the neck, and the fall sewn to it
+  standHeight: { pct: 9, min: 6, max: 14, of: neck, menu: style } # ours
+  collarWidth: { pct: 19, min: 13, max: 28, of: neck, menu: style } # the fall, ours
+  collarPoint: { pct: 9, min: 0, max: 16, of: neck, menu: style } # ours
+  throatTab: { bool: true, menu: style, title: Throat tab, description: "A small tab to button the collar closed at the throat." }
+  # Storm flaps
+  stormFlaps: { bool: true, menu: style, title: Storm flaps, description: "A loose flap over the front shoulder on the side that laps over, and one across the back." }
+  frontFlapDepth: { pct: 80, min: 50, max: 98, menu: style, title: Front flap depth, description: "How far down the armhole the front storm flap reaches, as a share of shoulder to chest line." } # read from the plate
+  backFlapDepth: { pct: 72, min: 50, max: 98, menu: style, title: Back flap depth, description: "How far down the armhole the back storm flap reaches, as a share of shoulder to chest line." } # read from the plate
+  # The back pleat, from below the waist to the hem
+  backPleat: { bool: true, menu: style, title: Back pleat, description: "An inverted pleat at the centre back, from below the belt to the hem, for walking." }
+  backPleatWidth: { pct: 5, min: 3, max: 8, of: seat, menu: style, title: Back pleat depth, description: "How far each side of the back pleat folds under, as a share of the seat." } # near the source's
+  backPleatTop: { pct: 35, min: 15, max: 90, menu: style, title: Back pleat top, description: "Where the back pleat starts below the waist, as a share of waist to seat." } # read from the plate
+  vent: { bool: false, menu: false } # the pleat instead
+  ventLength: { menu: false }
+  ventWidth: { menu: false }
+  # Straps and belt
+  shoulderStraps: { bool: true, menu: style }
+  sleeveStraps: { bool: true, menu: style, title: Sleeve straps, description: "A strap round each sleeve above the hem, caught in the underarm seam and buttoned to draw the sleeve in." }
+  strapSize: { pct: 21, min: 14, max: 30, of: wrist, menu: style, title: Strap width, description: "Finished width of the sleeve and shoulder straps, as a share of the wrist." } # near the source's
+  belt: { bool: true, description: "A separate belt with a buckle, held by loops." }
+  beltWidth: { pct: 5 } # x chest, ours
+  # Slanted welt pockets, ours; the source's patch pockets with flaps are the variant
+  handPockets: { bool: true }
+  handPocketTop: { pct: -22 } # x waistToSeat: clear of the belt
+  pocketShape: { dflt: square }
+
+pieces:
+  back:
+    prefix: mackinaw # named like the inherited pieces
+    from: brian.back
+    hide: tree
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, belt, beltWidth, sleeveStyle, collarStyle, vent, ventLength, ventWidth, hemFlare, stormFlaps, backFlapDepth, backPleat, backPleatWidth, backPleatTop]
+    let:
+      beltW: chest * beltWidth
+      beltY: cbWaist.y - beltW * 0.5
+    ops:
+      - coatBack: {}
+      - stormFlap: { which: back, depth: backFlapDepth, drop: chest * 0.012, if: stormFlaps }
+      - backVent: { if: backPleat, pleat: "true", length: cbHem.y - cbWaist.y - waistToSeat * backPleatTop, width: seat * backPleatWidth }
+      - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: belt }
+      - markLine: { id: beltTop, from: [0, beltY], to: [sideWaist.x, beltY], class: mark dashed, if: belt }
+      - markLine: { id: beltBottom, from: [0, beltY + beltW], to: [sideWaist.x, beltY + beltW], class: mark dashed, if: belt }
+
+  front:
+    prefix: mackinaw # named like the inherited pieces
+    from: brian.front
+    hide: tree
+    measurements: [seat, waist, waistToSeat]
+    options: [buttonExtension, buttons, buttonTop, buttonBottom, buttonRow, hemCurve, hemFlare, frontDrop, facingWidth, breastPockets, lowerPockets, pocketShape, pocketFlaps, handPockets, handPocketTop, handPocketAt, handPocketLength, handPocketLean, handPocketWelt, lapelWidth, gorgeAt, lining, liningPleat, neckFacingWidth, stormFlaps, frontFlapDepth]
+    let:
+      ext: chest * buttonExtension
+      q: underarm.x # the front's width at the chest, CF to side seam
+      topButton: max(cfNeck.y + neck * 0.15, underarm.y + ext * buttonTop)
+      beltW: chest * beltWidth
+      beltY: cfWaist.y - beltW * 0.5
+      apart: (cfWaist.y - topButton) / 1.5 # the waist midway between the second pair and the third
+    ops:
+      - coatFront: { ext: ext, r: ext * hemCurve, drop: waistToSeat * frontDrop, facing: chest * facingWidth }
+      - stormFlap: { which: front, depth: frontFlapDepth, drop: chest * 0.012, inner: 0.95, if: stormFlaps }
+      - lapel: { breakY: topButton, rollOut: neck * 0.05, gorgeAt: gorgeAt, width: neck * lapelWidth }
+      # A lined coat's front facings run to the shoulder as wide as the back-neck facing
+      - store: { key: coat.neckFacing, value: { width: neck * neckFacingWidth }, if: lining }
+      - buttons: { count: buttons, top: topButton, bottom: topButton + apart * (buttons - 1), rows: [-ext * buttonRow, ext * buttonRow] }
+      - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: belt }
+      - markLine: { id: beltTop, from: [-ext, beltY], to: [sideWaist.x, beltY], class: mark dashed, if: belt }
+      - markLine: { id: beltBottom, from: [-ext, beltY + beltW], to: [sideWaist.x, beltY + beltW], class: mark dashed, if: belt }
+      # Patch pockets with flaps at the hips, below the belt
+      - store:
+          key: coat.pockets
+          value:
+            lower:
+              x: max(q * 0.36, ext * buttonRow + chest * 0.03) # clear of the inner buttons
+              _top: cfWaist.y + beltW * 0.5 + waistToSeat * 0.32
+              h: min(q * 0.72, cfHem.y - q * 0.08 - _top)
+              w: min(q * 0.62, sideHem.x - q * 0.06 - x)
+              shape: pocketShape
+              topHem: w * 0.15
+              flap: { if: pocketFlaps, h: w * 0.34, gap: w * 0.07 }
+              y: _top + if(pocketFlaps, flap.gap, 0)
+      - markPocket: { id: lowerPocket, pocket: coat.pockets.lower, if: lowerPockets }
+      # Slanted welt pockets below the belt, their feet toward the side
+      - store:
+          if: handPockets
+          key: coat.welts
+          value:
+            hand:
+              _x0: q * handPocketAt
+              _y0: cfWaist.y - waistToSeat * handPocketTop
+              _down: min(q * handPocketLength, cfHem.y - q * 0.1 - _y0)
+              _dx: min(_down * handPocketLean, sideHem.x - q * 0.1 - _x0)
+              x0: _x0
+              y0: _y0
+              x1: _x0 + _dx
+              y1: _y0 + _down
+              len: sqrt(_down * _down + _dx * _dx)
+              welt: len * handPocketWelt
+              bag: len * 0.85
+      - markLine: { id: handPocket, from: [coat.welts.hand.x0, coat.welts.hand.y0], to: [coat.welts.hand.x1, coat.welts.hand.y1], class: mark, if: handPockets }
+
+  # The stand, from gorge to gorge, curving up to the front to lean in to the neck
+  collar:
+    prefix: mackinaw
+    after: [back, front]
+    measurements: [neck]
+    options: [standHeight, collarStyle]
+    ops:
+      - collar:
+          target: coat.back.neck + coat.lapel.neck
+          spring: -target * 0.03
+          width: neck * standHeight
+          point: 0
+          key: coat.collarStand
+          title: collarStand
+          nr: 4
+  collarFall:
+    after: [collar]
+    measurements: [neck]
+    options: [collarWidth, collarPoint]
+    ops:
+      - collar: { target: coat.collarStand.outer, spring: target * 0.13, width: neck * collarWidth, point: neck * collarPoint, nr: 21 }
+
+  sleeve:
+    prefix: mackinaw
+    part: sleeve
+    after: front
+    options: [sleeveLengthBonus, sleeveStraps, strapSize]
+    lining: lining
+    strap: { if: sleeveStraps, above: shoulderToWrist * 0.08, width: wrist * strapSize }
+
+  # The belt, in two halves joined at the back, and a strip to cut its loops from
+  backBelt:
+    name: beltHalf
+    part: strip
+    after: [back, front]
+    nr: 10
+    cut: 2
+    fold: true
+    if: belt
+    length: waist * 0.6 + chest * 0.28
+    width: chest * beltWidth
+  frontBelt:
+    name: beltLoops
+    part: strip
+    after: [back, front]
+    nr: 11
+    if: belt
+    length: (chest * beltWidth + 40) * 5
+    width: 35
+
+  backFlap: { part: stormFlapPiece, which: back, after: back, nr: 22, label: backStormFlap, if: stormFlaps }
+  frontFlap: { part: stormFlapPiece, which: front, after: front, nr: 23, label: frontStormFlap, if: stormFlaps }
+  # Behind the back pleat: sewn to both backs' pleat edges, folded inward down its middle
+  pleatFacing:
+    part: strip
+    after: back
+    nr: 24
+    if: backPleat
+    length: coat.backPleat.length
+    width: 2 * coat.backPleat.width
+  # Shoulder straps: into the armhole seam, buttoned near the neck; two layers each
+  shoulderStrap:
+    part: polygon
+    after: front
+    nr: 25
+    label: shoulderStrap
+    cut: 4
+    if: shoulderStraps
+    options: [shoulderStraps, strapSize]
+    measurements: [wrist]
+    let:
+      l: coat.front.shoulder * 0.82
+      w: wrist * strapSize
+    points: [[0, 0], [l, 0], [l, w], [0, w], [-w * 0.4, w / 2]]
+    buttonholes: [[w * 0.15, w / 2]]
+  # Sleeve straps: one end in the underarm seam, round the sleeve and lapping past it
+  sleeveStrap:
+    part: polygon
+    after: sleeve
+    nr: 26
+    label: sleeveStrap
+    cut: 4
+    if: sleeveStraps
+    let:
+      w: coat.sleeveStrap.width
+      l: coat.sleeveStrap.round + w * 0.8
+    points: [[0, 0], [l, 0], [l, w], [0, w], [-w * 0.4, w / 2]]
+    buttonholes: [[w * 0.15, w / 2]]
+  throatTabPiece:
+    part: polygon
+    after: collar
+    nr: 27
+    label: throatTab
+    cut: 2
+    if: throatTab
+    options: [throatTab]
+    measurements: [neck]
+    let:
+      w: neck * standHeight
+      l: neck * 0.24
+    points: [[0, 0], [l, 0], [l + w * 0.4, w / 2], [l, w], [0, w], [-w * 0.4, w / 2]]
+    buttonholes: [[w * 0.15, w / 2], [l - w * 0.15, w / 2]]
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  patch-pockets:
+    name: Patch pockets
+    description: "Square patch pockets with flaps at the hips, in place of the slanted welt pockets."
+    options: { handPockets: false, lowerPockets: true }
+  short:
+    name: Short trench
+    description: "A thigh-length coat with three pairs of buttons and a shorter pleat."
+    options: { lengthBelowWaist: 1.7, buttons: 3 }
+
+# The peacoat's pattern map, with this design's own pieces (SPEC.md, "Pattern map").
+patternMap:
+  merge: true
+  pieces: { backBelt: 10, frontBelt: 11, collarFall: 21, backFlap: 22, frontFlap: 23, pleatFacing: 24, shoulderStrap: 25, sleeveStrap: 26, throatTabPiece: 27, frontSleeve: null, backSleeve: null, lowerWeltPiece: null, lowerWeltBag: null, breastPocket: null, breastFlap: null }
+  codes:
+    P6: null
+    BT:
+      name: belt and its loops
+      stitch: TS
+      kind: placement
+      at: [{ part: front, path: beltTop, along: 0.6, optional: true }, { part: back, path: beltTop, along: 0.5, optional: true }]
+    G:
+      name: collar outer edge
+      stitch: SS
+      at: [{ part: collarFall, between: [cbOuter, tip] }]
+    S:
+      name: storm flaps, caught in the shoulder and armhole seams
+      stitch: SS
+      at: [{ part: frontFlap, between: [neck, tip], optional: true }, { part: backFlap, between: [neck, tip], optional: true }, { part: frontFlap, between: [tip, arm], optional: true }, { part: backFlap, between: [tip, arm], optional: true }]
+    V:
+      name: back pleat and its facing
+      stitch: SS
+      at: [{ part: back, between: [ventCorner, ventHem], optional: true }]
+    T:
+      name: sleeve strap
+      stitch: TS
+      kind: placement
+      at: [{ part: sleeve, path: strapTop, along: 0.3, optional: true }]

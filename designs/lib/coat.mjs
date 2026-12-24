@@ -523,17 +523,26 @@ export function draftNotchLapel(sh, { breakY, rollOut, gorgeAt, width, peak = fa
 /**
  * A back vent, and so a CB seam: from the hem `length` up, `width` wide past CB, its top cut
  * at 45 degrees. Call after draftCoatBack; the back is then cut in pairs. Store: `coat.vent`.
+ * `pleat`: half an inverted pleat instead, its top cut square, a facing twice as wide sewn to both
+ * backs' edges behind it (a trench coat's); store: `coat.backPleat`, and the lining needs no vent.
  */
-export function draftBackVent(sh, { length, width }) {
+export function draftBackVent(sh, { length, width, pleat = false }) {
   const { points, paths, Path, Point, store, sa, macro } = sh
   points.ventTop = new Point(0, points.cbHem.y - length)
-  points.ventCorner = new Point(-width, points.ventTop.y + width)
+  points.ventCorner = new Point(-width, points.ventTop.y + (pleat ? 0 : width))
   points.ventHem = new Point(-width, points.cbHem.y)
   paths.cbEdge = new Path().move(points.cbNeck).line(points.ventTop).line(points.ventCorner).line(points.ventHem).hide()
   paths.hemBase = new Path().move(points.ventHem).line(points.hem).hide()
   paths.seam = paths.cbEdge.join(paths.hemBase).join(paths.saBase).close().addClass('fabric')
   if (sa) {
-    const edge = paths.cbEdge.offset(sa)
+    // The pleat's square top is an inside corner: its allowance is drawn, not offset, so as not to loop
+    const edge = pleat
+      ? new Path()
+          .move(new Point(-sa, points.cbNeck.y))
+          .line(new Point(-sa, points.ventTop.y - sa))
+          .line(new Point(-width - sa, points.ventTop.y - sa))
+          .line(new Point(-width - sa, points.ventHem.y))
+      : paths.cbEdge.offset(sa)
     const rest = allowance(paths, Path, sa)
     paths.sa = edge.line(rest.start()).join(rest).line(edge.start()).addClass('fabric sa')
   }
@@ -541,7 +550,8 @@ export function draftBackVent(sh, { length, width }) {
   const gx = points.armhole.x * 0.3
   macro('grainline', { from: new Point(gx, points.cbHem.y - 40), to: new Point(gx, points.cbNeck.y + 60) })
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
-  store.set('coat.vent', { length, width, top: points.ventTop.y })
+  store.set(pleat ? 'coat.backPleat' : 'coat.vent', { length, width, top: points.ventTop.y })
+  if (pleat) paths.pleatFold = new Path().move(points.ventTop).line(points.cbHem).addClass('help dashed').addText('fold: inverted pleat', 'center text-sm')
 }
 
 /** Buttons in one or two rows (x offsets from CF), evenly spaced from `top` to `bottom` */
@@ -990,9 +1000,11 @@ export function draftWingCollar(sh, { target, ext, rise = 0, width, front, wing,
 /**
  * One-piece sleeve: FreeSewing's sleeve fitted to the armhole, straight to a hem. `slit(sh)`:
  * a cuffed sleeve's opening, this long up from the hem in the middle of the back half (0:
- * none, a turned hem); with one the hem takes a plain seam allowance, for the cuff.
+ * none, a turned hem); with one the hem takes a plain seam allowance, for the cuff. `strap(sh)`:
+ * { above, width }, a strap's place round the sleeve, that far above the hem, caught in the underarm
+ * seam; store `coat.sleeveStrap` { round, width }.
  */
-export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0 }) {
+export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0, strap = () => null }) {
   return {
     name,
     from: librarySleeve,
@@ -1036,6 +1048,17 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         paths.slit = new Path().move(points.slitHem).line(points.slitTop).addClass('mark')
         snippets.slitTop = new Snippet('notch', points.slitTop)
         paths.pleats = new Path().move(points.wristLeft.shift(90, 8)).line(points.wristRight.shift(90, 8)).addClass('mark dotted').addText('pleats', 'center text-sm')
+      }
+      const st = strap(sh)
+      if (st) {
+        const at = (side, y) => new Path().move(points[`wrist${side}`]).line(points[`biceps${side}`]).intersectsY(y)[0]
+        const y = points.wristLeft.y - st.above
+        for (const [k, yy] of [['strapBottom', y], ['strapTop', y - st.width]]) {
+          points[`${k}Left`] = at('Left', yy)
+          points[`${k}Right`] = at('Right', yy)
+          paths[k] = new Path().move(points[`${k}Left`]).line(points[`${k}Right`]).addClass('mark dashed')
+        }
+        store.set('coat.sleeveStrap', { round: points.strapTopLeft.dist(points.strapTopRight), width: st.width })
       }
       store.set('coat.sleeve', {
         ...(cut > 0 ? { slit: cut, hem: points.wristLeft.dist(points.wristRight) } : {}),

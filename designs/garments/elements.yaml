@@ -95,7 +95,7 @@ elements:
   cuff-rib:
     { name: Knit rib cuff, group: cuff, status: covered, lib: [rib], seen: [turtleneck], note: "The rib piece type (lib/rib.mjs), or Bibi's own cuffs (useCuffRibbing)", freesewing: [sven, hugo, huey, jett] }
   cuff-tab:
-    { name: Strap and button at the wrist, group: cuff, status: partial, lib: [polygon], note: "A strap can be a polygon; no placement on the sleeve", queue: "M20" }
+    { name: Strap and button at the wrist, group: cuff, status: covered, lib: [sleeve.strap, polygon], seen: [trench-coat], note: "Placed on one-piece sleeves (`strap`)" }
 
   # --- Necklines ---
   neck-round:

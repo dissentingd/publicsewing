@@ -8,7 +8,7 @@ export const designGroups = [
     section('everyday-coats', 'Everyday coats', `balmacaan reefer carlita carlton girls-coat skirt-coat womens-box-coat`),
     section('winter-coats', 'Winter coats', `duffle-coat peacoat winter-coat womens-peacoat`),
     section('tailored-coats', 'Tailored & dress coats', `box-overcoat fitted-overcoat overcoat princess-coat riding-frock-coat riding-habit-coat surtout three-piece-long-coat topcoat ulster`),
-    section('protective-coats', 'Rain, work coats & parkas', `raincoat shop-coat openpattern-us-m1951-fishtail-parka-pattern`),
+    section('protective-coats', 'Rain, work coats & parkas', `raincoat trench-coat shop-coat openpattern-us-m1951-fishtail-parka-pattern`),
     section('capes-wraps', 'Capes & wraps', `cape cape-overcoat dolman-cape mantle inverness-coat`),
     section('rain-wind-jackets', 'Rain & wind jackets', `anorak openpattern-british-army-combat-rain-jacket-pattern harrington-jacket openpattern-us-pt-windbreaker-jacket windbreaker`),
     section('cold-weather-jackets', 'Cold-weather jackets', `openpattern-bundeswehr-reversible-jacket-snow openpattern-finnish-m62-reversible-jacket openpattern-ma-1-bomber-jacket-1971 mackinaw quilted-jacket openpattern-swedish-army-motorcycle-jacket-ordonnansjacka-m-1954 openpattern-swedish-army-m90-air-combat-jacket`),

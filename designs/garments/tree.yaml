@@ -128,7 +128,7 @@ nodes:
   balmacaan-t: { name: Balmacaan, parent: overcoats, traits: [body-boxy, sleeve-raglan, collar-stand, closure-buttons], designs: [balmacaan, mantle] }
   duster: { name: Duster and shop coat, parent: overcoats, traits: [body-boxy, closure-buttons, collar-notched, pocket-patch], designs: [shop-coat] }
   winter: { name: Winter coat, parent: overcoats, traits: [body-boxy, yoke-front, yoke-shirt-back, pocket-welt, collar-turndown], designs: [winter-coat] }
-  trench: { name: Trench coat, parent: overcoats, traits: [body-boxy, sleeve-raglan, closure-double-breasted, collar-notched, belt, yoke-shirt-back, cuff-tab, pocket-welt], note: "Queue M20; its source has a set-in sleeve" }
+  trench: { name: Trench coat, parent: overcoats, traits: [body-boxy, sleeve-set-in, closure-double-breasted, collar-notched, belt, cuff-tab, pocket-welt, lining], designs: [trench-coat], variants: [trench-coat.patch-pockets, trench-coat.short], note: "Set-in sleeves, as its source; no raglan" }
   duffle: { name: Duffle coat, parent: overcoats, traits: [body-boxy, hood, closure-frogs, pocket-patch], designs: [duffle-coat], variants: [duffle-coat.short], note: "One-piece sleeve departure from source; queue M15" }
   chapan: { name: Chapan / chopon, parent: overcoats, research: true }
   womens-coats: { name: Women's coats, parent: coats }

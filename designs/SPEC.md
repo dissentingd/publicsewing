@@ -110,6 +110,7 @@ type's `if:` is an expression over options; when it is false the piece is left o
 | `suitBody` | A flat-cut one-piece suit's body, no block: one piece round the figure, armhole slashes, a V leg slit up the back, neck, button stand, buttons, pocket marks (`width`, `length`, `crotch`, `taper`, `slit`, `neckWidth`, `neckDrop`, `ext`, `opening`, `buttons`, `hem`; maps `sleeve`, `crotchGusset`, `breastPocket`, `lowerPocket`; `facing`, `band`). Store: `suit.body`, `suit.pieces`; the `suitPiece` pieces add `suit.<piece>`. | `lib/flat.mjs` |
 | `store` | Put a value in the store (`key: coat.pockets`), e.g. pocket sizes for later pieces. | |
 | `markPocket` | Draw a pocket's place on the piece. | `lib/pockets.mjs` |
+| `stormFlap` | Mark a trench coat's storm flap on its back or front (`which`), after `coatBack` / `coatFront`: `depth` (x shoulder to chest line), `drop` mm, the front's `inner` edge (x the neck point's distance from CF). Cut by the `stormFlapPiece` piece type (`which`). Store: `coat.stormFlap.<which>`. | `lib/storm-flap.mjs` |
 | `markLine` | Draw a marked line (a belt's place). | |
 | `cutlist` | Change the piece's cutting: `cut`, `from` (e.g. `lining`), `onFold`. | |
 | `hidePiece` | Leave the piece out (with `if:`); its later operations don't run. | |
