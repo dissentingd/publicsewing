@@ -157,7 +157,7 @@ function tailoredEdges({ points: p, Point, Path, measurements: m, options: o, st
     usLeftEdge: at(new Point(xF + dF, yF)),
     underarm: at(new Point(ux, 0)),
     elbowCenter: new Point(0, yE),
-    armCenter: new Point(0, h),
+    armCenter: new Point(-H * 0.2, h + 90), // the title, clear of the cap
   })
   const inner = (s, x) => {
     p[`${s}ElbowLeft`] = new Point(x + hollow, yE)
