@@ -482,8 +482,8 @@ ${d.about}.${ours.length ? ` We also draft our own: ${ours.join(', ')}.` : ''}
 
 ${safetySection(id)}## Make the pattern
 
-Pick a size set or enter your own measurements, change options, then **Export** a tiled PDF
-(A4 or Letter). Your measurements stay in this browser. See [Measure yourself](/measure?for=${id}).
+New here? See [how to use the pattern tool](/how-to-use). Pick a size set or enter your own measurements, change options, then
+choose **Export Pattern** in the first menu for a tiled PDF (A4 or Letter). Your measurements stay in this browser.
 
 <PatternEditor design="${id}"${d.sizes ? ` sizes="${d.sizes}"` : ''}${d.skip ? ` skip="${d.skip.join(' ')}"` : ''} />
 `
@@ -695,9 +695,9 @@ ${construction || '## Construction\n\nStep-by-step sewing instructions are being
 
 ${safetySection(id)}## Make the pattern
 
-Pick a size set or enter your own measurements, change options, then **Export** a tiled PDF
-(A4 or Letter). Your measurements stay in this browser. See [Measure yourself](/measure?for=${id}) and
-[Sew & Test](/sew-and-test).
+New here? See [how to use the pattern tool](/how-to-use). Pick a size set or [enter your own
+measurements](/measure?for=${id}), change options, then download an A4 or Letter PDF below the drawing
+([how to print it](/how-to-use#print)). Your measurements stay in this browser. Next: [Sew & Test](/sew-and-test).
 
 <PatternEditor design="${about.id}" />
 

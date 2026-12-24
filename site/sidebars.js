@@ -21,6 +21,6 @@ export default {
     'index', 'search', 'designs/index', ...designItems,
     { type: 'link', label: 'Blocks', href: '/designs#blocks', className: 'sidebar-section-link' },
     ...blockDocs,
-    'wardrobe', 'measure', 'sew-and-test', 'learn', 'contribute', 'sources', 'credits',
+    'wardrobe', 'how-to-use', 'measure', 'sew-and-test', 'learn', 'contribute', 'sources', 'credits',
   ],
 }

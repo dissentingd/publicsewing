@@ -42,6 +42,8 @@ Needs `../designs` installed (`npm install` there): the site builds the designs 
   tool's menus (the build fails on an option the tool doesn't show), the variant's pattern pieces,
   and its illustration if `illustrations/<design>.<variant>.jpg` exists. Its **Use this variant**
   button (`src/components/VariantButton.jsx`) sets those options in the tool and goes to it.
+- **The Help page** (`docs/how-to-use.mdx`) names the tool's menus and buttons as visitors see them: when a
+  label or a download changes, change it there and in `docs/sew-and-test.mdx` too.
 - **The Measure page** (`src/components/Measure.jsx`): enter measurements beside an animated figure,
   saved as the pattern tool's "my measurements"; `/measure?for=<design>` shows only what a design needs.
   A new measurement needs its wording in `guide` there. The figures are FreeSewing's, copied into
