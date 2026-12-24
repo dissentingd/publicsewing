@@ -53,6 +53,8 @@ export default {
         { from: '/designs/smock', to: '/designs/childrens-smock' },
         { from: '/designs/box-coat', to: '/designs/womens-box-coat' },
         { from: '/designs/military-blouse', to: '/designs/military-tunic' },
+        // FreeSewing's blocks, listed until 2026-12-24: drafting tools, not garments
+        ...['bella', 'bent', 'breanna', 'brian', 'noble', 'sarah', 'titan'].map((id) => ({ from: `/designs/${id}`, to: '/designs' })),
       ],
     }],
     // The pattern editor (@freesewing/react): Tailwind 4 + daisyUI, our designs in place of

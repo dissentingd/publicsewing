@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A pocket bag: a coat front from outside, showing only the pocket's welt, and from inside, showing the bag of two layers behind it</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="768" height="768" fill="#fff"/>
+<g id="outside" transform="translate(48,42)"><path class="cloth" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/>
+  <path class="edge" d="M75.0,372 H225.0 V398 H75.0 Z"/>
+  <path class="outline" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/></g>
+<g id="inside" transform="translate(720,42) scale(-1,1)"><path class="inside" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/><path class="outline" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/>
+  <path class="cloth" d="M172,578 L206,578 Q250,578 250,534 L250,500 Z"/><path class="edge" d="M172,578 L206,578 Q250,578 250,534 L250,500"/>
+  <path class="stitch" d="M168,562 L206,562 Q234,562 234,534 L234,496"/>
+  <path class="cloth" d="M50,366 L50,534 Q50,578 94,578 L172,578 L250,500 L250,366 Z"/><path class="edge" d="M50,366 L50,534 Q50,578 94,578 L172,578 L250,500 L250,366 Z"/>
+  <path class="stitch" d="M66,374 L66,534 Q66,562 94,562 L156,562 M234,484 L234,374"/>
+  <path class="stitch" d="M75.0,382 H225.0"/>
+  <path class="inside" d="M172,578 L250,500 Q216,502 176,496 Q166,544 172,578 Z"/>
+  <path class="edge" d="M172,578 L250,500 Q216,502 176,496 Q166,544 172,578 Z"/></g>
+<text x="198" y="722">Outside</text><text x="570" y="722">Inside</text>
+</svg>

@@ -31,6 +31,7 @@ import { parse } from 'yaml'
 import { readSpec } from '../../designs/lib/load-spec.mjs'
 import { categories } from '../../designs/lib/categories.mjs'
 import { designGroups } from '../catalog-sections.mjs'
+import { linkTerms, termNames } from '../learn-terms.mjs'
 import { designFromSpec } from '../../designs/lib/spec.mjs'
 import { mappedDesigns, validateConstruction } from '../../designs/tools/validate-construction.mjs'
 import { sets, stoutSets } from '../../designs/test/coat-checks.mjs'
@@ -123,6 +124,7 @@ const fs = {}
 for (const [id, d] of Object.entries(fsList.designs)) {
   if (ids.includes(id)) throw new Error(`freesewing.yaml: ${id} is also one of our design ids`)
   for (const o of d.ours ?? []) if (!ids.includes(o)) throw new Error(`freesewing.yaml, ${id}: no design ${o}`)
+  for (const key of d.traditions ?? []) if (!traditions[key]) throw new Error(`freesewing.yaml, ${id}: no tradition ${key}`)
   const Design = (await import(d.package))[d.export]
   if (!Design) throw new Error(`freesewing.yaml, ${id}: ${d.package} has no export ${d.export}`)
   fs[id] = { ...d, data: Design.designConfig.data, url: `${fsList.upstream}${id}/` }
@@ -292,7 +294,9 @@ function variantSteps(spec, labels, options, where) {
 function mdx(md, id) {
   return md
     .replace(/^# .*\n+/, '')
-    .replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, p) => `](${repo}/designs/${id}/${p})`)
+    // Links to our own pages, absolute so that they work on GitHub too
+    .replaceAll('](https://publicsewing.org/', '](/')
+    .replace(/\]\((?!https?:|#|\/)([^)]+)\)/g, (_, p) => `](${repo}/designs/${id}/${p})`)
     .replace(/[{}]/g, (c) => `\\${c}`)
     .replace(/<(?=[^a-zA-Z/!])/g, '&lt;')
 }
@@ -313,10 +317,12 @@ function conditionalSteps(construction, id) {
   return out
 }
 
+const learnTerms = termNames(readFileSync(out('docs', 'learn.mdx'), 'utf8'))
 function briefSections(brief, id) {
   const converted = mdx(brief, id)
   const sections = converted.split(/(?=^## )/m)
   const pieces = []
+  const before = []
   const construction = []
   const background = []
   for (const section of sections) {
@@ -324,6 +330,7 @@ function briefSections(brief, id) {
     if (/^Pieces.*construction/i.test(heading)) construction.push(section)
     else if (/^Pieces\b/i.test(heading)) pieces.push(section)
     else if (/^Construction\b/i.test(heading)) construction.push(section)
+    else if (/^Before you sew\b/i.test(heading)) before.push(section)
     else {
       const label = /^What (?:the source|the sources|Mitchell)\b/i.test(heading) ? 'What Source Shows'
         : /^How (?:it|the source) maps\b|^Mapping\b/i.test(heading) ? 'How It Maps'
@@ -333,7 +340,12 @@ function briefSections(brief, id) {
         : section)
     }
   }
-  return { pieces: pieces.join('\n'), construction: construction.join('\n'), background: background.join('\n') }
+  // Fixed anchors for the page's section links, however the brief words its headings
+  const anchor = (list, name) => { if (list.length) list[0] = list[0].replace(/^## (.+)$/m, `## $1 {#${name}}`) }
+  anchor(pieces, 'pieces')
+  anchor(before, 'before-you-sew')
+  anchor(construction, 'construction')
+  return { pieces: pieces.join('\n'), before: linkTerms(before.join('\n'), learnTerms), construction: linkTerms(construction.join('\n'), learnTerms), background: background.join('\n') }
 }
 
 const newRows = () => Object.fromEntries(categories.map((c) => [c.id, []]))
@@ -357,10 +369,15 @@ const traditionTag = (key) => {
 const traditionKeys = (id, about) => {
   const keys = new Set([...(designTraditions[id] ?? []), ...(about.garmentTraditions ?? (about.garmentTradition ? [about.garmentTradition] : []))])
   for (const [source, inherited] of Object.entries(sourceTraditions))
-    if (about.source?.includes(`(${source})`) || about.source?.includes(`; ${source})`))
-      for (const key of inherited) keys.add(key)
+    if (citesSource(about, source)) for (const key of inherited) keys.add(key)
   return [...keys]
 }
+// A spec cites a book by its id, "(id)" or "; id)"; a book in copyright, only by name (methodSources)
+const citesSource = (about, source) =>
+  about.source?.includes(`(${source})`) || about.source?.includes(`; ${source})`) ||
+  methodSources.find((m) => m.test.test(about.source ?? ''))?.anchor === source
+for (const source of Object.keys(sourceTraditions))
+  if (!ids.some((id) => citesSource(specs[id].about, source))) throw new Error(`source-traditions.yaml: no design cites ${source}, so its marker shows nowhere`)
 const traditionTags = (id, about) => traditionKeys(id, about).map(traditionTag).join(' ')
 const supportNote = (project, href) =>
   `<small className="support-note">[${project}](${href}) did the hard part, so please support them and use their design from them first. Feel free to use ours if it offers something you need.</small>`
@@ -451,7 +468,7 @@ fsIds.forEach((id, i) => {
       description: d.about, difficulty: d.data.difficulty ?? null, status: 'FreeSewing design',
       source: { text: 'FreeSewing', href: d.url },
       licence: { text: 'MIT', href: '/sources#freesewing' },
-      traditions: [],
+      traditions: (d.traditions ?? []).map((key) => ({ key, ...traditions[key] })),
       sizing: d.sizes === 'babies' ? 'Baby and toddler sizes' : d.sizes === 'all' ? 'Adult, child and baby sizes' : 'Adult and child sizes',
       related: (d.ours ?? []).map((o) => ({ name: specs[o].about.name, href: `/designs/${o}` })),
     },
@@ -484,7 +501,7 @@ FreeSewing's name.
 :::
 
 ${d.about}.${ours.length ? ` We also draft our own: ${ours.join(', ')}.` : ''}
-
+${d.traditions ? `\n${d.traditions.map(traditionTag).join(' ')}\n` : ''}
 ${safetySection(id)}## Make the pattern
 
 New here? See [how to use the pattern tool](/how-to-use). Pick a size set or enter your own measurements, change options, then
@@ -501,7 +518,7 @@ ids.forEach((id, i) => {
   const info = order.find((o) => o.id === id) ?? { garment: about.description, source: about.source }
   const brief = readFileSync(join(designsDir, id, 'BRIEF.md'), 'utf8')
   const sections = briefSections(brief, id)
-  const { pieces, background } = sections
+  const { pieces, before, background } = sections
   const construction = conditionalSteps(sections.construction, id)
   const drapeSrc = join(designsDir, 'drape', id)
   const renders = existsSync(drapeSrc) ? readdirSync(drapeSrc).filter((f) => /\.png$/.test(f)).sort() : []
@@ -659,6 +676,22 @@ ${variants.join('\n')}
         ? `\n\nOur own design: its ${about.taken} follow [${methodSource.name}](/sources#${methodSource.anchor}), and the rest is drafted from your measurements.`
         : `\n\nOur own interpretation, inspired by [${methodSource.name}](/sources#${methodSource.anchor}).`
       : ''
+  // The page's sections in order, the way a sewer uses them: make the pattern, then cut, then sew.
+  // Only those this design has
+  const safety = safetySection(id)
+  const sectionLinks = `<nav className="design-jump" aria-label="On this design page">
+${[
+    [safety, 'safety-at-baby-sizes', 'Baby safety'],
+    [true, 'make-the-pattern', 'Make the pattern'],
+    [variantsSection, 'variants', 'Variants'],
+    [patternMap, 'pattern-map-title', 'Pattern map'],
+    [pieces, 'pieces', 'Pieces'],
+    [before, 'before-you-sew', 'Before you sew'],
+    [true, 'construction', 'Construction'],
+    [drape, '3d-drape', '3D drape'],
+    [true, 'the-brief', 'Source notes'],
+  ].filter(([has]) => has).map(([, anchor, label]) => `<a href="#${anchor}">${label}</a>`).join('\n')}
+</nav>`
   writeFileSync(
     out('docs', folder, about.category, `${id}.mdx`),
     `---
@@ -673,6 +706,8 @@ import PatternEditor from '@site/src/components/PatternEditor'
 import VariantButton from '@site/src/components/VariantButton'
 
 <div className="design-page">
+${sectionLinks}
+
 <div className="design-hero">
 <div className="design-hero-art">
 ${illustration}
@@ -691,29 +726,24 @@ ${traditionTags(id, about) ? `${traditionTags(id, about)}\n` : ''}
 </div>
 </div>
 
-${patternMap}
-
-<nav className="design-jump" aria-label="On this design page">
-<a href="#make-the-pattern">Make the pattern</a>
-<a href="#construction">Construction</a>
-<a href="#the-brief">Source notes</a>
-</nav>
-
-${pieces ? `<section className="design-pieces">\n${pieces}\n</section>` : ''}
-
-<section className="design-construction">
-${construction || '## Construction\n\nStep-by-step sewing instructions are being prepared for this draft. Check the source notes below before sewing a test garment.'}
-</section>
-
-${safetySection(id)}## Make the pattern
+${safety}## Make the pattern
 
 New here? See [how to use the pattern tool](/how-to-use). Pick a size set or [enter your own
 measurements](/measure?for=${id}), change options, then download an A4 or Letter PDF below the drawing
-([how to print it](/how-to-use#print)). Your measurements stay in this browser. Next: [Sew & Test](/sew-and-test).
+([how to print it](/how-to-use#print)). Your measurements stay in this browser. New to sewing? Read
+[Sew & Test](/sew-and-test) first.
 
 <PatternEditor design="${about.id}" />
 
 ${variantsSection}
+${patternMap}
+
+${pieces ? `<section className="design-pieces">\n${pieces}\n</section>` : ''}
+
+${before ? `<section className="design-construction">\n${before}\n</section>\n\n` : ''}<section className="design-construction">
+${construction || '## Construction {#construction}\n\nStep-by-step sewing instructions are being prepared for this draft. Check the source notes below before sewing a test garment.'}
+</section>
+
 ${drape}
 <details className="brief-detail brief-main" id="the-brief">
 <summary>The Brief</summary>
@@ -743,7 +773,7 @@ for (const [folder, sections] of Object.entries(catalog))
     }
 const sectionIds = designGroups.flatMap((group) => group.sections.flatMap((section) => section.ids))
 if (new Set(sectionIds).size !== sectionIds.length) throw new Error('A design appears in more than one catalog section')
-const expectedIds = [...entriesById.values()].filter((entry) => entry.category !== 'blocks').map((entry) => entry.id)
+const expectedIds = [...entriesById.keys()]
 const missing = expectedIds.filter((id) => !sectionIds.includes(id))
 const unknown = sectionIds.filter((id) => !entriesById.has(id))
 if (missing.length || unknown.length) throw new Error(`Catalog placement mismatch: missing ${missing.join(', ') || 'none'}; unknown ${unknown.join(', ') || 'none'}`)
@@ -754,7 +784,6 @@ catalog.sections = Object.fromEntries(designGroups.flatMap((group) => group.sect
 writeFileSync(out('src', 'generated', 'catalog.json'), JSON.stringify(catalog))
 
 const designsPage = (folder, title, slug, position, intro) => {
-  const groups = [...designGroups, { id: 'blocks', label: 'Blocks', image: 'blocks', sections: [] }]
   writeFileSync(
     out('docs', folder, 'index.mdx'),
     `---
@@ -768,17 +797,17 @@ import DesignCatalog from '@site/src/components/DesignCatalog'
 ${intro}
 
 <nav className="design-sections" aria-label="Sections">
-${groups
+${designGroups
   .map((g) => existsSync(join(site, 'drawings', `${g.image}.svg`))
     ? `  <a href="#${g.id}"><img src={useBaseUrl('/img/drawings/${g.image}-front.svg')} alt="" /><span>${escapeHtml(g.label)}</span></a>`
     : `  <a href="#${g.id}" className="no-image"><span>${escapeHtml(g.label)}</span></a>`)
   .join('\n')}
 </nav>
 
-${groups
+${designGroups
   .map((g) => `## ${g.label} {#${g.id}}
 
-${g.id === 'blocks' ? '<DesignCatalog folder="all" category="blocks" />' : g.sections.map((c) => `### ${c.label} {#${c.id}}
+${g.sections.map((c) => `### ${c.label} {#${c.id}}
 
 <DesignCatalog folder="section" category="${c.id}" />
 `).join('\n')}
