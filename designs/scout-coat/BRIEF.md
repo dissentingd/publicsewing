@@ -41,6 +41,8 @@ Proposed making-up order for this unsewn draft:
 6. Work the BH front buttonholes on the overlapping side and sew on corresponding buttons, along with the pocket buttons.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **The forepart is narrower than Simons',** about a quarter of the chest at the waist, not a third, so the bottom pocket is usually narrower than 5½ in in proportion: about 6 in on a 39 in chest, where Simons' proportion is 7. Its width is limited to fit, and moved nearer CF.
 - **The neck and forepart darts (20, 22) aren't drafted.** The body's seams take the waist in; the bust on Bent is a man's.
 - **The waist's ¼ in hollow** in the front edge isn't drafted.

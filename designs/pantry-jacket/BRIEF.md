@@ -24,6 +24,9 @@ Plate 24 draws a whole back, a side body and a forepart. The forepart has a deep
 
 ## Changes and what is not modelled
 
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+
 The inherited jacket has a shaped side body and a cut-on-fold back, but its back is not as narrow as Vincent's plate. The source's removable ring buttons and its omitted underarm fish are construction instructions, not separate pattern pieces here. The two-piece sleeve, collar, facing, lining and an optional inside pocket come from the parent; Plate 24 does not draft those pieces. Pocket and button positions are approximated from the plate.
 
 ## Pieces

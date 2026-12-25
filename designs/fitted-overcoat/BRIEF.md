@@ -31,6 +31,8 @@ French overcoat the queue asked for, if the book has one, under a plain name. Th
 | Chest and waist | Drafted on 20-21 for 36 | `chestEase` 18%, `waistEase` 14% (ours) |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Three panels, not two.** Simons has a back and forepart with a waist dart; here Bent's side body does the shaping in two seams. The look from outside is closer to a fitted coat than a seam-for-seam copy.
 - **Flare:** it goes on the seam edges, not by crossing the two pieces at the side seam as he draws it.
 - **Lining and inside pocket** are the suit jacket's. He doesn't mention one, and a real overcoat wants it. It can be turned off.

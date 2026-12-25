@@ -44,6 +44,8 @@ several back pleats (`pleats`, `spacing`), and a vent on the lower back (`vent`)
 | Chest ease | Not stated | `chestEase` 17%, as the boys' suit jacket |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Any size:** Simons drafts for boys. The proportions apply to any figure; men's sizes are ours to check.
 - **The lapel sits on the yoke.** Simons' yoke seam crosses the lapel; here the lapel breaks just above the
   seam, so no seam shows on it.

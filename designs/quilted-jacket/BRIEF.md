@@ -37,6 +37,8 @@ The joining order below is a proposed method for this unsewn draft.
 8. H and BH: turn the hem and cuffs into casings, insert the specified elastic, then work front buttonholes and attach buttons.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **The placket is cut in one with the front** (`buttonExtension`), not sewn on as ЕМКО's is.
 - **The sleeve** is FreeSewing's one-piece sleeve, not ЕМКО's two-piece sleeve.
 - **No chest or belly dart.** ЕМКО turns the chest dart into the sloping yoke seam; Brian's front

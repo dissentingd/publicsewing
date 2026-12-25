@@ -60,6 +60,8 @@ Our own advice for this coat at its default options.
 8. Finish the J body and sleeve hems; work BH buttonholes on the right front and attach buttons opposite.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Geometry from Bent**, through the military blouse's three-piece body; only ЕМКО's
   proportions are kept.
 - **No chest or belly dart.** The waist is taken in at the side panel's seams instead, and stout

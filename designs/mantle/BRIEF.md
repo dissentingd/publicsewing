@@ -38,6 +38,8 @@ A loose overcoat whose back is cut in one with the whole sleeve:
 | Vent | None | `vent` off |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **The one-piece back** follows Simons' construction on Brian's block: the front is cut straight from
   the neck point to the underarm and has no sleeve; the sleeve is square to the line from the underarm
   to its top, and its two edges (straight here, slightly shaped in the source) are the same length.

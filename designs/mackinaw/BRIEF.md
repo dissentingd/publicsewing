@@ -48,6 +48,8 @@ waist and flapped patch pockets.
 | Sleeve | regular coat sleeve, roomy | `bicepsEase` 30%, `cuffEase` 110%, `sleeveLengthBonus` 5% |
 
 ## Changes from the source (deliberate)
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Button placement and hand pockets are options** (2026-10-26), so the peacoat can extend
   this spec: `buttonTop`, `buttonBottom` and `buttonRow` default to the values used here, and
   `handPockets` (a slanted welt pocket) is off. The `ulster` collar style (a notched lapel and

@@ -46,6 +46,8 @@ Proposed making-up order for this unsewn draft; the source does not draft pocket
 9. Finish the H coat and sleeve hems, allowing an ease fold in the lining. Work the BH buttonholes in one row on the overlapping front and sew the corresponding buttons to the underlap.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **No CB shaping:** Simons' CB comes in ¾ in at the waist and the hem; here it's straight, as
   on the peacoat, its vent below.
 - **Pockets and lining** are the peacoat's: Simons' regular draft has none.

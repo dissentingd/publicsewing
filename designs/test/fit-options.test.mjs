@@ -6,6 +6,8 @@ import { ChoreCoat } from '../chore-coat/src/index.mjs'
 import { Jacket } from '../suit-jacket/src/index.mjs'
 import { MEASURED_LIMIT } from '../blocks/fit.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
+import { existsSync, readdirSync } from 'node:fs'
+import { loadDesign } from '../tools/render.mjs'
 
 const settings = {
   stooped: { fitStance: 0.04 },
@@ -76,4 +78,27 @@ for (const [name, Design] of [['chore coat', ChoreCoat], ['suit jacket', Jacket]
       }
     })
   }
+}
+
+// Every coat that takes the measured front length: the seams that join front to back still match. A few sizes, the
+// front shorter, longer and at the limit; each design's own tests cover the rest
+const root = new URL('../', import.meta.url)
+for (const id of readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root)))) {
+  const Design = await loadDesign(id)
+  if (!Design.patternConfig.options.fitMeasured?.bool) continue
+  test(`${id}: the measured front length keeps the seams`, () => {
+    assert.ok(Design.patternConfig.optionalMeasurements.includes('hpsToWaistFront'), 'the front measurement is asked for')
+    for (const set of ['cisMaleAdult34', 'cisMaleAdult46', 'cisFemaleAdult36', 'usdaBoyC8']) {
+      for (const share of [null, 1 - MEASURED_LIMIT, 1 + MEASURED_LIMIT]) {
+        const measurements = share ? { ...sets[set], hpsToWaistFront: sets[set].hpsToWaistBack * share } : sets[set]
+        const store = checkClean(new Design({ measurements, sa: 10 }).draft())
+        const at = `${set}${share ? ` at x${share}` : ''}`
+        near(store.get('coat.front').shoulder, store.get('coat.back').shoulder, 0.5, `${at}: shoulder seams`)
+        const [f, b] = ['front', 'back'].map((s) => store.get(`raglan.sleeve.${s}`, null))
+        if (f && b) near(f.overarm, b.overarm, f.overarm * 0.01, `${at}: over-arm seam`)
+        const sleeve = store.get('coat.sleeve', null)
+        if (sleeve) near(sleeve.cap, sleeve.armhole, 3, `${at}: sleeve cap`)
+      }
+    }
+  })
 }

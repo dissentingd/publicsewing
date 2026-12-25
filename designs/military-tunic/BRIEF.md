@@ -38,6 +38,8 @@ Harry Simons, *Drafting Cotton Garments and Mackinaws* (1918), corpus `draftingc
 | Pockets | slanted openings at the breast and 11" below the breast line | welt pockets: breast opening 36% of the front chest width, lower 50%, both rising toward the side |
 
 ## Changes and open points
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Welt pockets.** The diagram shows only slanted lines at the pocket positions. We read them
   as welt (slash) pockets. Patch pockets with flaps (like the hunting coat's) would be the
   other reading.

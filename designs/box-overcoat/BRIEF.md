@@ -25,6 +25,8 @@ front, notched lapel and collar, vent, pockets and lining, cut looser and flared
 | Everything else | — | As the overcoat |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **The flare starts at the seat line**, as the coat body lets out a side seam, not on a
   straight line from the armhole; the CB stays straight (with the vent) rather than slanting out.
 - **Shoulder and neck:** Simons' narrower shoulder and wider back neck aren't modelled.

@@ -36,6 +36,8 @@ The body and sleeve are the work coat's (the chore coat's rules).
 | Neck facing | "about two inches wide" | 14% of neck, front facing meeting it at the shoulder |
 
 ## Changes and open points
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **A line runs through X's buttons.** It may mark a fly (concealed buttons). We sew the
   buttons through.
 - **Two slanted lines on XI** may be welt pockets. Both versions get the patch pockets.

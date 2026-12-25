@@ -42,6 +42,8 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 7. Turn up the hem of the fronts **1** and back **5** and the sleeve cuffs **3** as casings **H** (**CS**), with elastic in the cuffs and the sides of the hem.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Geometry from Brian, not ЕМКО's tables.** ЕМКО drafts its own base construction from its
   own measurements; here only its proportions are kept, on Brian's back and front, so the
   jacket drafts at any size.

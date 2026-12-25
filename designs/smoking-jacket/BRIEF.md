@@ -53,6 +53,8 @@ Proposed making-up order for this unsewn draft:
 8. If a girdle is selected, sew and turn it and attach its loops at the sides.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **"D.B." here means a wide overlap, not two rows.** The diagram has one row of frogs across a 3¼ in lap. The marks are at CF, for the frogs' centres, and the
   frogs themselves are bought or made. Buttons work too.
 - **The collar leans back** (`shawlLean` 18°, 2026-12-24), where Vincent's text gives no angle and ours ran straight on up the roll line. Straight, its outer edge is no longer than the neck seam, so it folds too high to cover the seam. The angle is ours, from the pattern's geometry; the collar hasn't been draped.

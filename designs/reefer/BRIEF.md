@@ -26,6 +26,8 @@ Diagram 23 gives single-breasted and double-breasted outlines on the same back a
 
 ## Changes and what isn't modelled
 
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - The source's single-breasted outline is not a variant: the inherited double-breasted front has two button rows, and a single-breasted version needs a different front draft.
 - The lower mark has no drafting or construction instructions in Simons. Its welt and bag use the same construction as the chest welt, with position and angle read from the plate. The lower bag is raised as needed to clear the hem on short sizes.
 - The exact side-seam flare, centre-back shaping, and source collar construction are simplified to the Brian coat block. The source does not detail a lining or vent, so both are off.

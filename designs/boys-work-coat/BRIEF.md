@@ -23,6 +23,9 @@ the coat clears a boy's tummy.
 - **Girls too.** Nothing in it is boys-only; the girls' sets draft the same.
 
 ## Defaults changed from the chore coat
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+
 | What | Diagram XV | Option |
 |---|---|---|
 | Buttons | 5, neck to below the waist | `buttons` 5 |

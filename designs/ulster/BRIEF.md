@@ -27,6 +27,9 @@ full length, drafted looser.
 | Everything else | As the peacoat | As the peacoat |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+
 As the peacoat's brief. The higher nape isn't modelled.
 
 ## Construction

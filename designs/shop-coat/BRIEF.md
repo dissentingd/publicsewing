@@ -33,6 +33,8 @@ Named for that wider use: a long work overcoat (shop coat, lab coat, duster).
 | Pencil pocket | narrow, standing up out of the lower pocket's inner side | 11% × 58% of the front chest width, half inside the lower pocket; `pencilPocket` |
 
 ## Changes
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **The pencil pocket stands upright**; the source tilts it a little. **Pocket tops level.**
 - **Back on the fold**: the source has a CB seam ("for a whole back, take off ¼ inch").
 - **No back vent.** The flare gives the walking room.

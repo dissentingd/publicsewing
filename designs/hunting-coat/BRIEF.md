@@ -42,6 +42,8 @@ The geometry is the work coat's, so this design shares its body and collar rules
 | Pockets | rounded bottoms, box plait down the middle, flap with button; breast pockets at the chest line, lower below the belt | breast 42% × 48%, lower 70% × 74% of the front chest width; `pocketPleat` 6% of the pocket width |
 
 ## Changes and open points
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **The shape 20–26 on the back hip is the collar** laid on the draft. The grocers' gown
   (Diagram XIII) draws its collar the same way with the same numbering (20–26), and the text
   says the collar is like the work coat's. Read off the figure, it's about 1¾" spring and 4"
