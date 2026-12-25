@@ -453,9 +453,9 @@ export function draftShawl(sh, { stand, width, lapel, lean = 0 }) {
   const along = (p, k) => new Point(p.x + u.x * k, p.y + u.y * k)
   const across = (p, k) => new Point(p.x + perp.x * k, p.y + perp.y * k)
 
-  // Back neck length (Brian's back neck curve, recomputed here on the front)
+  // Back neck length: the back's own, or before it's drafted, Brian's back neck curve recomputed on the front
   const cp = utils.beamIntersectsY(points.neck, points._tmp4, points.cbNeck.y)
-  const backNeck = new Path().move(points.hps).curve_(cp, points.cbNeck).length()
+  const backNeck = store.get('coat.back', null)?.neck ?? new Path().move(points.hps).curve_(cp, points.cbNeck).length()
   // Up the back neck: the roll line's direction, turned away from the front edge by `lean`
   const t = (lean * Math.PI) / 180
   const ub = { x: u.x * Math.cos(t) - perp.x * Math.sin(t), y: u.y * Math.cos(t) - perp.y * Math.sin(t) }

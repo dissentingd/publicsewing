@@ -168,7 +168,7 @@ function overarmCentre(sh) {
     let last = 0
     for (let x = 2; x <= most; x += 2) {
       const g = gap(way * x)
-      if (g === null || Math.abs(g) > Math.abs(start) + 0.01) break
+      if (g === null) break
       if (Math.sign(g) !== Math.sign(start)) {
         let [near, far] = [last, x]
         for (let i = 0; i < 25; i++) {
@@ -178,6 +178,7 @@ function overarmCentre(sh) {
         }
         return (way * (near + far)) / 2
       }
+      if (Math.abs(g) > Math.abs(start) + 0.01) break // going the wrong way
       last = x
     }
   }

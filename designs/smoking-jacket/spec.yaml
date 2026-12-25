@@ -18,6 +18,9 @@ about:
 
 options:
   fitMeasured: { bool: true, menu: fit } # as the other coats
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # "9 to 20 3/4 half chest plus 2 3/4": 5 1/2 in round of a 38 in breast, as the gown's
   chestEase: { pct: 14.5 }
   # "O to 30 full length plus 1/2 in", 17 to the waist: 13 in below it as drawn
