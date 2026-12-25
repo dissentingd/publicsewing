@@ -890,6 +890,23 @@ options:
   standCurve:
     title: Stand curve
     description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
+  fitStance:
+    title: Stance
+    description: >
+      For a figure that stoops or stands very upright. Raise it if the coat's back rides up and its hem swings out
+      behind (a rounded upper back); lower it if the front does (a chest held up and back). As a share of the back length to
+      the waist; 1% is about half a centimetre.
+  fitBack:
+    title: Upper back length
+    description: >
+      Makes the back longer or shorter between the neck and the middle of the armhole, all the way across. Raise it if a level
+      back still pulls up; lower it if spare cloth lies in a fold across the shoulder blades. Measure your back length
+      first: the pattern already follows it.
+  fitChest:
+    title: Upper chest length
+    description: >
+      Makes the front longer or shorter between the neck and the middle of the armhole. The pattern gives the front the back's
+      length, so lower it if spare cloth lies in a fold across the upper chest, and raise it if the front pulls up.
   collarEnd:
     title: Collar end
     description: >

@@ -23,6 +23,10 @@ options:
   seatEase: { pct: 10 }
   bicepsEase: { pct: 22 }
   cuffEase: { pct: 75 }
+  # The wearer's figure (blocks/fit.mjs), ours: x the back length to the waist. 0 changes nothing
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # Style
   lengthBelowWaist: { pct: 154 } # x waistToSeat
   frontDrop: { pct: 3 }
@@ -54,7 +58,7 @@ pieces:
     from: bent.front
     hide: tree
     measurements: [seat, waist, waistToSeat, neck]
-    options: [frontDrop, hemCurve, buttonExtension, buttons, breastPockets, lowerPockets, pocketFlaps, facingWidth, lapelWidth, gorgeAt, lining, neckFacingWidth, insidePockets]
+    options: [frontDrop, hemCurve, buttonExtension, buttons, breastPockets, lowerPockets, pocketFlaps, facingWidth, lapelWidth, gorgeAt, lining, neckFacingWidth, insidePockets, fitStance, fitBack, fitChest]
     let:
       ext: chest * buttonExtension
       q: underarm.x # the front's width at the chest, CF to the old side seam

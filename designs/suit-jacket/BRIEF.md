@@ -27,6 +27,17 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 | Sleeve length | `sleeveLengthBonus` 0: the middle of the tailored hem at the wrist (ours; 3% past it until 2026-12-24) |
 | Lining | The topcoat's: `lining` on (back-neck facing, front, side panel, back and sleeve linings), `insidePockets` on |
 
+## Fitting the figure
+Three settings for figures the measurements don't describe, ours (2026-12-25, `blocks/fit.mjs`), all 0 by default. Each is a
+share of the back length to the waist and changes the pattern only above the middle of the armhole:
+- `fitStance`: up for a stoop, which opens the back at CB, tapering to nothing at the armhole; down for a very upright stance,
+  which opens the front the same way.
+- `fitBack`, `fitChest`: the back or the front longer or shorter, level across. The back already follows the wearer's own back
+  length; the front is given the same length, so `fitChest` is the one to try when the two differ.
+
+The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
+adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
+
 ## Construction order
 1. If lower pockets are selected, make their P flaps, jets and bags while the fronts are flat.
 2. If a breast pocket is selected, make its P8 welt and bag before closing the coat body.

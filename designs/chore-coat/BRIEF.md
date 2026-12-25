@@ -60,6 +60,17 @@ goes into the half-body draft:
 
 The tests include three stout figures, and check that the coat clears the waist.
 
+## Fitting the figure
+Three settings for figures the measurements don't describe, ours (2026-12-25, `blocks/fit.mjs`), all 0 by default. Each is a
+share of the back length to the waist and changes the pattern only above the middle of the armhole:
+- `fitStance`: up for a stoop, which opens the back at CB, tapering to nothing at the armhole; down for a very upright stance,
+  which opens the front the same way.
+- `fitBack`, `fitChest`: the back or the front longer or shorter, level across. The back already follows the wearer's own back
+  length; the front is given the same length, so `fitChest` is the one to try when the two differ.
+
+The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
+adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
+
 ## Changes from the source (deliberate)
 - **Side seam at the side.** Simons puts it toward the back (the forepart wraps round under
   the arm). We keep the Brian block's side seam, the usual modern placement.

@@ -122,6 +122,12 @@ type's `if:` is an expression over options; when it is false the piece is left o
 | `cutlist` | Change the piece's cutting: `cut`, `from` (e.g. `lining`), `onFold`. | |
 | `hidePiece` | Leave the piece out (with `if:`); its later operations don't run. | |
 
+## Figure settings
+
+A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`) by defining them and listing them in a
+piece's `options`. `blocks/fit.mjs` then adjusts the drafted block before any operation runs, and stores the new armhole lengths
+for the sleeve. Without them, or at 0, the block is untouched. The suit jacket and chore coat offer them.
+
 ## Expressions
 
 Argument values are expressions: numbers, `'strings'`, `null`, `+ - * / ( )`, comparisons
