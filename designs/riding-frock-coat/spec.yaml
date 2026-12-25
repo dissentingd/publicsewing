@@ -54,7 +54,7 @@ pieces:
     after: [backBase]
     hide: { self: true, from: true, inherited: true }
     options: all
-    measurements: [chest, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
+    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
     let:
       # As the fitted jacket
       d: max(0, seat * (1 + seatEase) - waist * (1 + waistEase)) / 2
@@ -62,6 +62,7 @@ pieces:
     ops:
       - jacketBase: { side: front }
       - jacketLayout:
+          waistGirth: waist * (1 + waistEase)
           seat: seat * (1 + seatEase)
           hipDepth: waistToSeat
           length: waistToFloor * lengthBelowWaist

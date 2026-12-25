@@ -219,13 +219,7 @@ sources:
     - SOURCING.md
     - scripts/corpus_fetch.py
     - scripts/corpus_manifest.py
-    - archive/scripts/emko_blind_run.py
-    - archive/scripts/emko_fill_gaps.py
-    - archive/scripts/emko_ocr_bench.py
-    - archive/scripts/emko_ocr_pages.py
     - archive/scripts/gbooks_sweep.py
-    - archive/tests/test_emko.py
-    - archive/tests/test_emko_jacket.py
     files:
       CAT31314740.txt:
         bytes: 121320
@@ -1352,49 +1346,8 @@ sources:
     - SOURCING.md
     - archive/ccat/__main__.py
     - archive/ccat/recipe.py
-    - archive/ccat/sources/emko.py
-    - archive/ccat/sources/emko_formula.py
-    - archive/ccat/sources/emko_ocr.py
-    - archive/ccat/sources/emko_tsolve.py
-    - archive/data/emko/coat_demi_176-100-88.yaml
-    - archive/data/emko/coat_winter_176-100-88.yaml
-    - archive/data/emko/jacket_176-100-88.yaml
-    - archive/data/emko/jacket_graded.yaml
-    - archive/data/emko/jacket_insulated_176-100-88.yaml
-    - archive/data/emko/summer_jacket_176-100-88.yaml
-    - archive/data/emko/waistcoat_176-100-88.yaml
-    - archive/pilot/emko/FINDINGS.md
-    - archive/pilot/emko/emko_check.py
-    - archive/pilot/emko/emko_grade_check.py
-    - archive/pilot/emko/emko_grade_jacket.py
-    - archive/pilot/emko/emko_hood.py
-    - archive/pilot/emko/emko_jacket.py
-    - archive/pilot/emko/emko_trousers.py
-    - archive/pilot/emko/jacket_table14.yaml
-    - archive/pilot/emko/trousers_table74.yaml
-    - archive/recipes/emko/BLIND_RUN.md
-    - archive/recipes/emko/OCR_STEP4.md
-    - archive/recipes/emko/blind_run_A.md
-    - archive/recipes/emko/blind_run_B.md
-    - archive/recipes/emko/blind_run_C.md
-    - archive/recipes/emko/jacket.yaml
-    - archive/recipes/emko/jacket_framework.yaml
-    - archive/recipes/emko/jacket_imk.yaml
-    - archive/recipes/emko/sleeve.yaml
-    - archive/recipes/emko/torso.yaml
-    - archive/recipes/emko/waistcoat.yaml
     - scripts/corpus_manifest.py
-    - archive/scripts/emko_blind_run.py
-    - archive/scripts/emko_fill_gaps.py
-    - archive/scripts/emko_ocr_bench.py
-    - archive/scripts/emko_ocr_pages.py
-    - archive/tests/fixtures/make_pilot_garments_ref.py
-    - archive/tests/fixtures/make_pilot_ref.py
-    - archive/tests/fixtures/pilot_garments_ref.json
     - archive/tests/test_checks.py
-    - archive/tests/test_emko.py
-    - archive/tests/test_emko_jacket.py
-    - archive/tests/test_emko_ocr.py
     files:
       emko-sev3-1988.pdf:
         bytes: 51144001

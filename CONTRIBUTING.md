@@ -507,7 +507,9 @@ expressive from the book. Replace "What the source shows" with `## What we took`
 of your own on the idea and proportions used. Give the citation without pages or chapter titles. The
 mapping table shows our option defaults only, not the book's numbers. Write the pieces and sewing order
 from the finished design, not by rewording the book's steps. Spec comments follow the same rule: no
-quotations, no book measurements.
+quotations, no book measurements. Mark a default as ours or as guided by the source, never as "the
+source's" or "read from the plate". The same goes for a variant that follows such a book on a design
+from another source. `test/brief.test.mjs` checks this.
 
 `test/brief.test.mjs` fails if a brief lacks any of these sections, or the Threadloop line. Briefs older
 than the test are listed with what they lack in `test/brief-exemptions.json`. Never add a new design to
@@ -524,15 +526,12 @@ the design you built. Delete any claim you can't back.
    ```bash
    NODE_PATH=$(npm root -g) node tools/preview.mjs <design>
    ```
-2. **Illustration prompt:** add one to the bottom of
-   [site/illustrations/PROMPTS.md](site/illustrations/PROMPTS.md). Describe the garment at its
-   defaults, then end with a "Leave out" line naming what image models tend to add wrongly
-   (cuffs, tabs, extra pockets). The image, `site/illustrations/<design>.jpg` (square, at least
-   1024 px), can come later.
+2. **Drawing:** the picture on a design's page is a front and back line drawing,
+   `site/drawings/<design>.svg`, made from the pattern by the maintainer's scripts. It can come later;
+   the page builds without it.
    A choice that changes how the garment looks (a storm collar or lapels) is a **variant**: list
    it under `variants` in the spec ([designs/SPEC.md](designs/SPEC.md)) so its page explains it,
-   rerun the preview, and add a prompt headed `<design>.<variant>` for its image,
-   `site/illustrations/<design>.<variant>.jpg`.
+   and rerun the preview. Its drawing, `site/drawings/<design>.<variant>.svg`, is made the same way.
    Adding a variant to an existing design also rewrites its default preview, with only the title
    block's date changed: restore that file with `git checkout` rather than committing it.
 3. **Docs:**

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Basting: long loose stitches that hold layers for now</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M60,180 H728 V640 H60 Z"/><path class="outline" d="M60,180 H728 V640 H60 Z"/>
+<path class="cloth" d="M40,210 H708 V640 H40 Z"/><path class="outline" d="M40,210 H708 V640 H40 Z"/>
+<path d="M40,300 H520" stroke="#111" stroke-width="5" stroke-dasharray="46 26" fill="none"/>
+<path class="edge" d="M514,300 C550,300 560,350 592,350"/>
+<g transform="translate(690,262) rotate(228)"><path class="cloth" d="M0,0 L-14,-150 Q0,-170 14,-150 Z"/><path class="edge" d="M0,0 L-14,-150 Q0,-170 14,-150 Z"/><path class="edge" d="M0,-146 V-118"/></g>
+<path class="stitch" d="M40,470 H708"/>
+<text x="200" y="270" style="font-size:28px">basting</text>
+<text x="236" y="440" style="font-size:28px">ordinary stitching</text>
+</svg>

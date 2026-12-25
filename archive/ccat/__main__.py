@@ -15,7 +15,12 @@ import sys
 from . import recipe as R
 from . import svg
 from .checks import run_checks
-from .sources import emko, mitchell
+from .sources import mitchell
+
+try:
+    from .sources import emko
+except ImportError:  # its files aren't published: the book is in copyright
+    emko = None
 
 
 def load_data(path, kind):
@@ -31,8 +36,9 @@ def load_data(path, kind):
     return doc
 
 
-PRINTED_STEP = {'plain': None, 'emko-table': emko.PRINTED_STEP, 'emko-garment': emko.PRINTED_STEP,
-                'mitchell-garment': mitchell.PRINTED_STEP}
+PRINTED_STEP = {'plain': None, 'mitchell-garment': mitchell.PRINTED_STEP}
+if emko:
+    PRINTED_STEP |= {'emko-table': emko.PRINTED_STEP, 'emko-garment': emko.PRINTED_STEP}
 
 
 def main(argv=None):

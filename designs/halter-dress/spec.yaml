@@ -41,6 +41,7 @@ pieces:
       - dressWaist: { which: back, shift: waistToSeat * dressJoinShift }
       - halterBodice: { which: back, backTopDrop: chest * backTopDrop }
       - brand: { nr: 2, title: back }
+      - cutlist: { cut: 2, from: fabric, onFold: false } # a centre-back seam, for the zip
   front:
     from: bella.front
     hide: tree

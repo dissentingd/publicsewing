@@ -29,6 +29,7 @@ options:
   collarStyle: { dflt: ulster, title: Collar, description: "Notched lapel and collar (\"ulster\"), or the mackinaw's collars." }
   collarWidth: { pct: 24 } # x neck: about 2 1/2" and its stand
   lapelWidth: { pct: 22 } # x neck: about 3 1/4" from the crease
+  shawlLean: { deg: 0, min: 0, max: 25, menu: false } # tried on the smoking jacket first
 
 pieces:
   # The mackinaw's back and front, taking this spec's hemFlare
@@ -58,7 +59,7 @@ pieces:
     from: brian.front
     hide: tree
     measurements: [seat, waist, waistToSeat]
-    options: [buttonExtension, buttons, buttonTop, buttonBottom, hemCurve, hemFlare, frontDrop, facingWidth, breastPockets, lowerPockets, pocketShape, pocketFlaps, handPockets, handPocketTop, handPocketAt, handPocketLength, handPocketLean, handPocketWelt, lapelWidth, gorgeAt, lining, liningPleat, neckFacingWidth]
+    options: [buttonExtension, buttons, buttonTop, buttonBottom, hemCurve, hemFlare, frontDrop, facingWidth, breastPockets, lowerPockets, pocketShape, pocketFlaps, handPockets, handPocketTop, handPocketAt, handPocketLength, handPocketLean, handPocketWelt, lapelWidth, shawlLean, gorgeAt, lining, liningPleat, neckFacingWidth]
     let:
       # Single-breasted: a lap past CF, hem sweeping down toward the front edge
       ext: chest * buttonExtension
@@ -82,6 +83,7 @@ pieces:
           stand: neck * 0.05
           width: neck * collarWidth
           lapel: ext * 1.15
+          lean: shawlLean
       # Ulster collar: the lapel turns back at the top button
       - lapel:
           if: collarStyle == 'ulster'

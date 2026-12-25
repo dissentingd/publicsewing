@@ -1,4 +1,4 @@
-# Topcoat: ЕМКО СЭВ т.3's men's demi-season coat (§2, Table 2.3, Figs. 9–10), on the military
+# Topcoat: inspired by ЕМКО СЭВ т.3's men's demi-season coat, on the military
 # blouse's three-piece body (lib/body3.mjs, FreeSewing's Bent): a semi-fitted, knee-length
 # spring and autumn coat with side panels, a back vent, slanted welt pockets, a turn-down collar
 # and two-piece sleeves. See BRIEF.md for where each default is read.
@@ -13,17 +13,17 @@ about:
   tags: [coats]
   techniques: [button, welt-pocket, collar, facing, vent]
   version: 0.1.0
-  source: ЕМКО СЭВ т.3 (1988), §2 demi-season coat, Table 2.3, Figs. 9–10 (emko)
+  source: ЕМКО СЭВ т.3 (1988), men's demi-season coat
 
 options:
-  # Fit: about 27% over the chest, taken in a little at the waist
+  # Fit: room over a jacket, taken in a little at the waist
   chestEase: { pct: 25 }
   waistEase: { pct: 22 }
   seatEase: { pct: 14 }
   bicepsEase: { pct: 28 }
   cuffEase: { pct: 85 }
   # Style
-  lengthBelowWaist: { pct: 230, max: 300 } # x waistToSeat: 61.45 below the waist, about the knee
+  lengthBelowWaist: { pct: 230, max: 300 } # x waistToSeat: to about the knee
   frontDrop: { pct: 5 }
   buttonExtension: { pct: 3.2 }
   buttons: { count: 4, min: 3, max: 6 }
@@ -80,7 +80,7 @@ pieces:
       # Lined: the facing meets a back-neck facing on the shoulder
       - store: { key: coat.neckFacing, value: { width: neck * neckFacingWidth }, if: lining }
 
-  # Fig. 9: a turn-down collar, front edge to front edge
+  # A turn-down collar, front edge to front edge
   collar:
     after: [back, front]
     measurements: [neck]
@@ -93,7 +93,7 @@ pieces:
           point: neck * 0.06
           nr: 6
 
-  # Lining (ours: ЕМКО lines the coat but tabulates no lining pieces); the side body and
+  # Lining (the pieces are ours); the side body and
   # sleeves are cut again from lining (military-blouse/spec.yaml)
   backNeckFacing: { part: backNeckFacing, from: back, nr: 13, width: neck * neckFacingWidth, if: lining }
   frontLining: { part: body3FrontLining, from: front, nr: 14, pocket: "if(insidePockets, underarm.x * 0.5, 0)", if: lining }

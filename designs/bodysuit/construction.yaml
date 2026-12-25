@@ -1,0 +1,10 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: bodysuit
+steps:
+  - { order: 1, action: join shoulders, pieces: [1, 2], seams: [A], stitches: [SS] }
+  - { order: 2, action: set sleeves and close sides, pieces: [7], seams: [C, F, B], stitches: [SS] }
+  - { order: 3, action: line gusset and join it, pieces: [3], seams: [K, G], stitches: [SS] }
+  - { order: 4, action: sew elastics to neck and legs, pieces: [4, 6], seams: [N, L], stitches: [EL] }
+  - { order: 5, action: hem sleeves, seams: [H], stitches: [TN], whenAny: [sleeves] }
+  - { order: 6, action: set snaps, whenAny: [snapCrotch] }

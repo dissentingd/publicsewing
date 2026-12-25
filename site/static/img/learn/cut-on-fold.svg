@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Cut on the fold: half a pattern on folded cloth opens out to a whole piece</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M60,130 H360 V650 H60 Z"/><path class="outline" d="M60,130 H360 V650 H60 Z"/>
+<path class="cloth" d="M60,130 H342 V634 H60 Z"/><path class="outline" d="M60,130 H342 V634 H60 Z"/>
+<path class="outline" d="M52,130 V650"/>
+<path class="outline" d="M60,130 H52 M60,650 H52"/>
+<path class="hatch" d="M56,214 C96,226 130,206 140,160 L238,190 C228,250 238,300 270,330 L262,580 H56 Z"/><path class="edge" d="M56,214 C96,226 130,206 140,160 L238,190 C228,250 238,300 270,330 L262,580 H56 Z"/>
+<text x="200" y="710">on the fold</text>
+<path class="edge" d="M376,390 L424,390 M407.6,397.3 L424,390 L407.6,382.7"/>
+<g transform="translate(436,0)"><path class="cloth" d="M104,178 C114,238 198,238 208,178 L276,202 C268,250 276,300 300,326 L294,536 H18 L12,326 C36,300 44,250 36,202 Z"/><path class="outline" d="M104,178 C114,238 198,238 208,178 L276,202 C268,250 276,300 300,326 L294,536 H18 L12,326 C36,300 44,250 36,202 Z"/><path class="fine" d="M156,224 V536"/></g>
+<text x="592" y="710">opened out</text>
+</svg>

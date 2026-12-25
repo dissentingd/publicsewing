@@ -64,7 +64,7 @@ jacket drafts, validate vs MIL spec finished measurements); HathiTrust needs
 browser (Cloudflare); the maintainer's *Dressmaking Made Easy* edition unknown.
 
 **ЕМКО pilot done:** tables self-validate (12/12 rows, ≤0.01 cm cross-check);
-OCR+validation+vision-fallback pipeline viable (archive/pilot/emko/FINDINGS.md).
+OCR+validation+vision-fallback pipeline viable.
 **Next:** full ЕМКО jacket (rows 13+, curves, other sizes via GOST); get Vols 2,4,5,6; DLA request
 decision; per-style garment→source build list.
 

@@ -33,6 +33,9 @@ options:
   pocketFlaps: { bool: false } # jetted: no flap drawn
   lowerPocketBelow: { pct: 43 } # x waistToSeat: 24, the mouth's front end, about 4 1/2" below the waist
   lowerPocketWidth: { pct: 16 } # 24-26, about 5 7/8" on 36
+  patchPockets: { menu: false } # jetted pockets only
+  patchDepth: { menu: false }
+  breastPatch: { menu: false }
   pocketFromCF: { pct: 16 } # 24 about 5 3/4" behind CF
   pocketSlant: { pct: 22 } # 26 about 1 1/4" higher than 24
 
@@ -75,3 +78,9 @@ pieces:
             width: neck * lapelWidth
             peak: lapelStyle == 'peak'
       - store: { key: coat.neckFacing, value: { width: neck * neckFacingWidth }, if: lining }
+
+# The sack coat's pattern map, without its patch pockets (SPEC.md, "Pattern map").
+patternMap:
+  merge: true
+  pieces: { lowerPatchPocket: null, breastPatchPocket: null }
+  codes: { PP: null }

@@ -7,7 +7,7 @@ def test_arithmetic_and_cyrillic_names():
     env = {'Т40': 45.5, 'П': 2.31}
     assert evaluate('Т40+П', env.__getitem__) == pytest.approx(47.81)
     assert evaluate('0.885*ДОР*sqrt(0.25-(ШОР/ДОР)**2)', {'ДОР': 59.15, 'ШОР': 21.1}.__getitem__) == \
-        pytest.approx(18.35, abs=0.02)   # ЕМКО row 72, suit jacket ВОР
+        pytest.approx(18.35, abs=0.02)
 
 
 def test_unknown_name_and_bad_syntax():

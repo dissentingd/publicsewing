@@ -53,10 +53,16 @@ testCoat(
     assert.equal(joined.hidden, !usesJoinedBack, 'joined back-and-sleeve piece follows its option')
     assert.equal(sourceBack.hidden, usesJoinedBack, 'separate back is hidden only when replaced by the joined piece')
     if (usesJoinedBack) {
-      near(joined.paths.raglan.length(), pattern.parts[0]['mackinaw.front'].paths.raglan.length(), 0.01, 'front and joined-back raglan seams')
-      const sleeves = pattern.setStores[0].get('raglan.sleeve')
-      near(sleeves.front.overarm, sleeves.back.overarm, sleeves.front.overarm * 0.01, 'front and joined-back overarm seams')
-      near(sleeves.front.underarm, sleeves.back.underarm, 0.5, 'front and joined-back underarm seams')
+      const store = pattern.setStores[0]
+      const sleeve = store.get('mantle.sleeve')
+      const { measurements } = pattern.settings[0]
+      near(sleeve.raglan, pattern.parts[0]['mackinaw.front'].paths.raglan.length(), 0.5, 'front edge and the back piece\'s top edge')
+      near(sleeve.over, sleeve.under, 0.5, 'the sleeve\'s two edges')
+      assert.ok(pattern.parts[0]['mackinaw.frontSleeve'].hidden, 'no front sleeve: the back piece carries the whole one')
+      assert.ok(sleeve.top > measurements.biceps * 1.15, `sleeve ${sleeve.top.toFixed(0)} goes round the arm ${measurements.biceps}`)
+      assert.ok(sleeve.wrist > measurements.wrist * 1.3, `cuff ${sleeve.wrist.toFixed(0)} goes over the hand`)
+      const p = joined.points
+      near(p.raglanNeck.dist(p.overWrist.shiftFractionTowards(p.underWrist, 0.5)), sourceBack.points.s3CollarSplit.dist(sourceBack.points.s3ArmholeSplit) + measurements.shoulderToWrist * (1 + options.sleeveLengthBonus), 1, 'neck point to wrist')
     }
     handPocket(pattern)
     topButton(pattern)

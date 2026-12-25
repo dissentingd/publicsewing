@@ -36,6 +36,7 @@ work dress (WARDROBE_GAPS.md, "Shirtwaist / work dress").
 | Body ease | The waist "should set easy": 4" over the bust (40" drafted for a 36" bust), 1" over chest width, ½" over back width (p. 28) | `chestEase` 11% (4/36) |
 | Front length | 1" added to the front length, so the waist blouses over the belt (p. 28) | `blouse` 2.8% of the chest (1/36) added at CF, tapering to nothing at the side seam |
 | Under-arm line | In 1" at the waist each side (pp. 34–35) | `waistShaping` 2.8% of the chest, front and back |
+| Least room at the waist | Not given: the source shapes the waist from the bust alone | `waistRoom` 5% of the wearer's waist (ours), for a waist as big as the bust |
 | Waist line | The waist runs 4" below the waist line to tuck into a skirt (pp. 35–36) | the dress joins bodice and skirt at the waist instead: `yokeAt` waist |
 | Sleeve fullness at the hand | Shirtwaist sleeve: half the hand measure + 1½" at the hand, where the plain sleeve has half the hand + ½" (pp. 38, 40) | `cuffEase` 80% of wrist (the template's), gathered into the cuff |
 | Cuff | 2½" deep, length the hand measure + 1" (pp. 39–40) | `sleeveBand` 40% of wrist (2½" on a 6–6½" wrist), `sleeveBandEase` 45% round the hand, plus `cuffLap` 15% of the wrist (1") past the opening, buttoned |

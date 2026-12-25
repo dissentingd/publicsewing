@@ -59,7 +59,7 @@ def test_bezier_straight_and_unit_zero():
 
 
 def test_arc_chain_runs_each_arc_between_touch_points():
-    """ЕМКО p. 126: radius |touch − п| (from the touch on the end side), centre by two arcs."""
+    """ЕМКО's arc method: radius |touch − п| (from the touch on the end side), centre by two arcs."""
     poly = [(0.0, 0.0), (2.0, -3.0), (6.0, -4.0), (9.0, -2.0)]
     touch = [G.lerp(poly[i], poly[i + 1], 0.5) for i in range(3)]
     pts, breaks = G.arc_chain(poly, touch)

@@ -7,6 +7,7 @@
 // Store: `blouse.back`, `blouse.front`, `blouse.sideBody`, `blouse.welts`, `blouse.insideWelts`.
 import { hidePresets } from '@freesewing/core'
 import { cleanup, armhole, title, placeButtons, draftNotchLapel, frontLiningPart, backLiningPart, BRAND } from './coat.mjs'
+import { storeArmhole } from './two-part-sleeve.mjs'
 
 /** Hem and the body's half widths (mm) at chest, waist and seat */
 function bodyTargets({ points, measurements, options }) {
@@ -121,6 +122,7 @@ export function draftBody3Back(sh, { seamAt = 0.3, vent, nr = 2, flare = 0 } = {
   }
   title(macro, { at: new Point(points.seamStart.x * 0.45, points.armhole.y), nr, title: 'back' })
   snippets.seamStart = new Snippet('bnotch', points.seamStart)
+  snippets.armhole = new Snippet('bnotch', storeArmhole(store, 'back', paths.armholeFull))
   snippets.waist = new Snippet('notch', left.intersectsY(waistY)[0] || points.seamStart)
   // The sleeves' titles (FreeSewing's sleeve parts read them from here)
   store.set('library.topsleeve.title', { nr: 4, brand: BRAND })
@@ -232,6 +234,7 @@ export function draftBody3Front(sh, { seamAt = 0.12, ext, drop, facing, buttons,
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
   title(macro, { at: new Point(points.seamStart.x * 0.4, waistY), nr, title: 'front' })
   snippets.seamStart = new Snippet('notch', points.seamStart)
+  snippets.armhole = new Snippet('notch', storeArmhole(store, 'front', paths.armholeFull))
   snippets.waist = new Snippet('notch', left.intersectsY(waistY)[0] || points.seamStart)
 
   // Flaps over welt openings that have `flap` (its depth x len): `coat.pockets.<id>` for flapPart
@@ -271,7 +274,7 @@ export function sideBodyPart({ name, after, nr = 3, lining = false }) {
   return {
     name,
     after,
-    draft: ({ points, paths, Path, Point, store, sa, macro, options, part }) => {
+    draft: ({ points, paths, Path, Point, store, sa, macro, snippets, Snippet, options, part }) => {
       const bk = store.get('blouse.back')
       const fr = store.get('blouse.front')
       const S = bk.S
@@ -285,6 +288,7 @@ export function sideBodyPart({ name, after, nr = 3, lining = false }) {
       points.backTop = backSeam.start()
       points.frontTop = frontSeam.start()
       points.armBottom = backArm.start()
+      snippets.underarm = new Snippet('notch', points.armBottom)
       // Counter-clockwise on the page: along the hem, up the front seam, over the armhole,
       // down the back seam
       const rest = frontSeam.reverse().join(frontArm.reverse()).join(backArm).join(backSeam)
@@ -534,7 +538,8 @@ function sleeveVent({ points, paths, Path, sa, snippets, Snippet }, s, { length,
   const W = points[`${s}WristRight`]
   const L = points[`${s}WristLeft`]
   const rad = (deg) => (deg * Math.PI) / 180
-  const up = W.angle(points.elbowRight)
+  // The tailored cut's back seam is straight as far as `OuterLow`; the simple one's, to the elbow
+  const up = W.angle(points[`${s}OuterLow`] ?? points.elbowRight)
   const hem = L.angle(W) // along the hem, away from the sleeve
   // Square to the seam, on the hem's side: the lap is `width` out from the seam on both sleeves
   const out = Math.cos(rad(up - 90 - hem)) > 0 ? up - 90 : up + 90

@@ -55,6 +55,8 @@ Proposed making-up order for this unsewn draft:
 ## Changes and what isn't modelled
 - **"D.B." here means a wide overlap, not two rows.** The diagram has one row of frogs across a 3¼ in lap. The marks are at CF, for the frogs' centres, and the
   frogs themselves are bought or made. Buttons work too.
+- **The collar leans back** (`shawlLean` 18°, 2026-12-24), where Vincent's text gives no angle and ours ran straight on up the roll line. Straight, its outer edge is no longer than the neck seam, so it folds too high to cover the seam. The angle is ours, from the pattern's geometry; the collar hasn't been draped.
+  Leaning the back of the collar is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only.
 - **The sleeve is the block's one-piece sleeve,** where Vincent says "as for an ordinary jacket", probably two-piece. The wide cuff comes through; the 8½ in elbow isn't set.
 - **Quilting, cord and frogs are finish:** the pattern marks where they go, not how to make them. The facing piece is the same for plain or quilted, and the cut list doesn't name a contrast.
 - **The pocket's a welt,** the family's set-in pocket, standing in for a corded mouth. Replace the welt with cord for Vincent's.

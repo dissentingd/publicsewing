@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: shirt-dress
+steps:
+  - { order: 1, action: gather back into yoke and join shoulders, placements: [P7], seams: [Y, A], stitches: [TS, SS] }
+  - { order: 2, action: face bodice fronts and attach collar, seams: [E, D], stitches: [SS] }
+  - { order: 3, action: set sleeves and join underarm and sides, seams: [C, F, B], stitches: [SS] }
+  - { order: 4, action: pleat sleeves into cuffs }
+  - { order: 5, action: join skirt sides and face skirt fronts, pieces: [15, 16, 17], seams: [S, G], stitches: [SS] }
+  - { order: 6, action: gather skirt to bodice, seams: [H], stitches: [SS] }
+  - { order: 7, action: hem and buttonholes, seams: [K], placements: [BH], stitches: [HS, BH] }
+  - { order: 8, action: make belt, pieces: [18], whenAny: [belt] }

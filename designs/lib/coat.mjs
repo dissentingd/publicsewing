@@ -35,6 +35,13 @@ export const adaptedCredit = (source) => {
     return ["Our own interpretation, inspired by Armstrong, Patternmaking for Fashion Design (2010), and Aldrich (2015).", 'More: publicsewing.org/sources#armstrong']
   if (/Central Board of Secondary Education/.test(source ?? ''))
     return ['Our own design, inspired by CBSE and NIFT, Basic Pattern Development, Class XII (2014).', 'More: publicsewing.org/sources#cbse']
+  // Aldrich's three books, each by its own title
+  if (/Aldrich, Metric Pattern Cutting for Menswear/.test(source ?? ''))
+    return ['Our own design, inspired by Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (2006).', 'More: publicsewing.org/sources#aldrich-menswear']
+  if (/Aldrich, Metric Pattern Cutting for Children/.test(source ?? '')) {
+    const cole = /Julie Cole/.test(source) ? ', and Julie Cole (2016)' : ''
+    return [`Our own design, inspired by Winifred Aldrich, Metric Pattern Cutting for Children's Wear (2009)${cole}.`, 'More: publicsewing.org/sources#aldrich-childrens']
+  }
   if (/Aldrich/.test(source ?? ''))
     return ["Our own design, inspired by Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (2015).", 'More: publicsewing.org/sources#aldrich']
   if (/Armstrong/.test(source ?? ''))
@@ -192,6 +199,57 @@ function cutArmhole(sh, cut) {
   return new Path().move(points.armhole).curve(points.armholeCp2, points.armholeShoulderCp, s)
 }
 
+/**
+ * A pullover's neck, big enough for the head: run on Brian's back (`which: back`) and front before
+ * coatBack / coatFront. The neck edge is opened until, stretched by `stretch`, it is as long as the
+ * `head`; a neck already that big is left alone. Both neck points move out along the shoulder by
+ * the same amount, so the shoulder seams still match, and the front drops nearly twice as much at CF.
+ * The shoulder seam stays where Brian draws it (`s3Collar` 0).
+ */
+export function draftPulloverNeck(sh, { which, head, stretch }) {
+  const { points, paths, Path, Point } = sh
+  if (sh.options.s3Collar) throw new Error('pulloverNeck: the shoulder seam is not shifted (s3Collar 0)')
+  const hps = points.hps
+  const shoulder = hps.dist(points.shoulder)
+  // Brian's neck curve carried to the new neck point and centre: scaled across, and down for `drop`
+  const reshape = (path, from, centre, w, drop) => {
+    const to = from.shiftTowards(points.shoulder, w)
+    const [kx, dy] = [to.x / from.x, to.y - from.y]
+    const ky = (centre.y - from.y + drop) / (centre.y - from.y)
+    const at = (p) => new Point(p.x * kx, from.y + (p.y - from.y) * ky + dy)
+    const next = new Path()
+    for (const op of path.ops) {
+      if (op.type === 'move') next.move(at(op.to))
+      else if (op.type === 'line') next.line(at(op.to))
+      else if (op.type === 'curve') next.curve(at(op.cp1), at(op.cp2), at(op.to))
+    }
+    return { path: next, to, centre: at(centre) }
+  }
+  // Brian's front overwrites the back neck's control point: set it again as Brian's base does (square
+  // to the shoulder, level with CB), so the back and front pieces open the neck by the same amount
+  const slope = (points.shoulder.y - hps.y) / (points.shoulder.x - hps.x)
+  const backCp = new Point(hps.x - slope * (points.cbNeck.y - hps.y), points.cbNeck.y)
+  const back = new Path().move(hps).curve_(backCp, points.cbNeck)
+  const front = new Path().move(hps).curve(points.neckCp2Front, points.cfNeckCp1, points.cfNeck)
+  const opening = (w) => 2 * (reshape(back, hps, points.cbNeck, w, 0).path.length() + reshape(front, hps, points.cfNeck, w, w * DROP).path.length())
+  const target = head / (1 + stretch)
+  if (opening(0) >= target) return
+  let [lo, hi] = [0, shoulder * 0.5]
+  if (opening(hi) < target) throw new Error(`a neck to pass a ${head.toFixed(0)} mm head leaves too little shoulder`)
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2
+    if (opening(mid) < target) lo = mid
+    else hi = mid
+  }
+  const [key, centre] = which === 'back' ? ['backCollar', 'cbNeck'] : ['frontCollar', 'cfNeck']
+  const neck = reshape(paths[key], points.s3CollarSplit, points[centre], hi, which === 'back' ? 0 : hi * DROP)
+  paths[key] = neck.path.hide()
+  points.s3CollarSplit = neck.to
+  points[centre] = neck.centre
+}
+/** How far a pullover's front neck drops for each mm its neck points move out: ours, by eye */
+const DROP = 1.8
+
 /** The back: Brian's back, boxy, on the fold, hem `lengthBelowWaist` below the waist */
 export function draftCoatBack(sh, { nr = 2, armholeCut, dart, hemSa } = {}) {
   const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
@@ -251,8 +309,11 @@ export function draftCoatHem({ paths, store }, { which }) {
  *   `cutArmhole`, `letOutForDart`).
  * - `neckY`: a V neck. The neckline runs straight-ish from the shoulder to the front edge at
  *   that height (no collar, or a shawl collar built on it), instead of Brian's round neck.
+ * - `fold`: no front opening (a pullover): CF is a fold, cut 1. The front edge stays straight, so
+ *   a stout figure's front share isn't added there; `ext` and `r` must be 0.
  */
-export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, straightHem = false, chamfer = false, armholeCut, dart, hemSa }) {
+export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, straightHem = false, chamfer = false, armholeCut, dart, hemSa, fold = false }) {
+  if (fold && (ext || r)) throw new Error('a front on the fold has no button stand or rounded corner')
   const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
   cleanup(sh, ['frontArmhole', 'frontCollar'])
   coatBody(sh, 'cf')
@@ -260,7 +321,7 @@ export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, st
   const frontArm = armholeCut ? cutArmhole(sh, armholeCut) : armhole(points, Path, paths.frontArmhole)
 
   const fat = stoutFat(sh)
-  const f = fat / 3 // half the fat, two thirds of it at the front
+  const f = fold ? 0 : fat / 3 // half the fat, two thirds of it at the front
   drop += fat / 6
   const chestY = points.armhole.y
   const waistY = points.cfWaist.y
@@ -316,7 +377,8 @@ export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, st
     .hide()
   paths.saBase = paths.bodyBase.clone().join(paths.neckline.reverse()).hide()
   paths.seam = paths.edge.join(paths.hemBase).join(paths.saBase).close().addClass('fabric')
-  if (sa) {
+  if (sa && fold) paths.sa = allowance(paths, Path, sa, [points.edgeHem, points.edgeNeck], hemSa).addClass('fabric sa')
+  else if (sa) {
     const edge = paths.edge.offset(sa)
     const rest = allowance(paths, Path, sa, undefined, hemSa)
     paths.sa = edge.line(rest.start()).join(rest).line(edge.start()).addClass('fabric sa')
@@ -334,18 +396,26 @@ export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, st
     waist: sideAt(points, Point, points.cfWaist.y).x,
   })
 
-  macro('grainline', {
-    from: points.cfHem.shift(90, r + 20).shift(0, points.armhole.x * 0.2),
-    to: new Point(0, Math.max(top, points.cfNeck.y)).shift(-90, 20).shift(0, points.armhole.x * 0.2),
-  })
-  store.cutlist.setCut({ cut: 2, from: 'fabric' })
+  if (fold) {
+    delete paths.cf
+    macro('cutonfold', { from: points.edgeNeck, to: points.edgeHem, grainline: true })
+    store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
+  } else {
+    macro('grainline', {
+      from: points.cfHem.shift(90, r + 20).shift(0, points.armhole.x * 0.2),
+      to: new Point(0, Math.max(top, points.cfNeck.y)).shift(-90, 20).shift(0, points.armhole.x * 0.2),
+    })
+    store.cutlist.setCut({ cut: 2, from: 'fabric' })
+  }
   points.title = new Point(points.armhole.x / 2, points.cfWaist.y)
   title(macro, { at: points.title, nr, title: 'front' })
   if (!armholeCut) snippets.armholePitch = new Snippet('notch', points.armholePitch)
   if (dart) drawDart(sh, dart, 'front')
   snippets.waist = new Snippet('notch', sideAt(points, Point, points.cfWaist.y))
-  if (neckY === undefined) snippets.cfNeck = new Snippet('notch', points.cfNeck)
-  snippets.cfHem = new Snippet('notch', new Point(-f, points.cfHem.y))
+  if (!fold) {
+    if (neckY === undefined) snippets.cfNeck = new Snippet('notch', points.cfNeck)
+    snippets.cfHem = new Snippet('notch', new Point(-f, points.cfHem.y))
+  }
   return part
 }
 
@@ -366,9 +436,12 @@ export function frontShift(store, y) {
  *   back neck it sews to; at its end the CB seam squares out `width` toward the front;
  * - the outer edge sweeps from there through the lapel's widest point (`lapel` from the roll
  *   line) down into the front edge at the break.
+ * - `lean` (degrees): the back of the collar turned that far from the roll line toward the shoulder.
+ *   Straight on (0), its outer edge is hardly longer than the neck seam and has to stretch to lie over
+ *   the shoulders; leaning, it's longer, and the fall lies lower.
  * Call after draftCoatFront; it replaces the front's seam.
  */
-export function draftShawl(sh, { stand, width, lapel }) {
+export function draftShawl(sh, { stand, width, lapel, lean = 0 }) {
   const { points, paths, Path, Point, store, sa, utils } = sh
   const hps = points.s3CollarSplit
   const B = points.edgeNeck
@@ -383,19 +456,24 @@ export function draftShawl(sh, { stand, width, lapel }) {
   // Back neck length (Brian's back neck curve, recomputed here on the front)
   const cp = utils.beamIntersectsY(points.neck, points._tmp4, points.cbNeck.y)
   const backNeck = new Path().move(points.hps).curve_(cp, points.cbNeck).length()
-  points.shawlCbNeck = along(hps, backNeck)
-  points.shawlCbOuter = across(points.shawlCbNeck, width)
+  // Up the back neck: the roll line's direction, turned away from the front edge by `lean`
+  const t = (lean * Math.PI) / 180
+  const ub = { x: u.x * Math.cos(t) - perp.x * Math.sin(t), y: u.y * Math.cos(t) - perp.y * Math.sin(t) }
+  const pb = { x: perp.x * Math.cos(t) + u.x * Math.sin(t), y: perp.y * Math.cos(t) + u.y * Math.sin(t) }
+  const up = (p, k) => new Point(p.x + ub.x * k, p.y + ub.y * k)
+  points.shawlCbNeck = up(hps, backNeck)
+  points.shawlCbOuter = new Point(points.shawlCbNeck.x + pb.x * width, points.shawlCbNeck.y + pb.y * width)
   points.lapelPoint = across(B.shiftFractionTowards(points.rollPoint, 0.45), lapel)
   const k1 = B.dist(points.lapelPoint) * 0.35
   const k2 = points.lapelPoint.dist(points.shawlCbOuter) * 0.35
   paths.shawl = new Path()
     .move(B)
     .curve(B.shift(90, k1), along(points.lapelPoint, -k1), points.lapelPoint)
-    .curve(along(points.lapelPoint, k2), along(points.shawlCbOuter, -k2), points.shawlCbOuter)
+    .curve(along(points.lapelPoint, k2), up(points.shawlCbOuter, -k2), points.shawlCbOuter)
     .line(points.shawlCbNeck)
     .line(hps)
     .hide()
-  paths.roll = new Path().move(B).line(along(B, len + backNeck * 0.5)).addClass('help dotted')
+  paths.roll = new Path().move(B).line(points.rollPoint).line(up(points.rollPoint, backNeck * 0.5)).addClass('help dotted')
 
   paths.saBase = paths.bodyBase.clone().join(paths.shawl.reverse()).hide()
   paths.seam = paths.edge.join(paths.hemBase).join(paths.saBase).close().unhide().addClass('fabric')
@@ -453,17 +531,26 @@ export function draftNotchLapel(sh, { breakY, rollOut, gorgeAt, width, peak = fa
 /**
  * A back vent, and so a CB seam: from the hem `length` up, `width` wide past CB, its top cut
  * at 45 degrees. Call after draftCoatBack; the back is then cut in pairs. Store: `coat.vent`.
+ * `pleat`: half an inverted pleat instead, its top cut square, a facing twice as wide sewn to both
+ * backs' edges behind it (a trench coat's); store: `coat.backPleat`, and the lining needs no vent.
  */
-export function draftBackVent(sh, { length, width }) {
+export function draftBackVent(sh, { length, width, pleat = false }) {
   const { points, paths, Path, Point, store, sa, macro } = sh
   points.ventTop = new Point(0, points.cbHem.y - length)
-  points.ventCorner = new Point(-width, points.ventTop.y + width)
+  points.ventCorner = new Point(-width, points.ventTop.y + (pleat ? 0 : width))
   points.ventHem = new Point(-width, points.cbHem.y)
   paths.cbEdge = new Path().move(points.cbNeck).line(points.ventTop).line(points.ventCorner).line(points.ventHem).hide()
   paths.hemBase = new Path().move(points.ventHem).line(points.hem).hide()
   paths.seam = paths.cbEdge.join(paths.hemBase).join(paths.saBase).close().addClass('fabric')
   if (sa) {
-    const edge = paths.cbEdge.offset(sa)
+    // The pleat's square top is an inside corner: its allowance is drawn, not offset, so as not to loop
+    const edge = pleat
+      ? new Path()
+          .move(new Point(-sa, points.cbNeck.y))
+          .line(new Point(-sa, points.ventTop.y - sa))
+          .line(new Point(-width - sa, points.ventTop.y - sa))
+          .line(new Point(-width - sa, points.ventHem.y))
+      : paths.cbEdge.offset(sa)
     const rest = allowance(paths, Path, sa)
     paths.sa = edge.line(rest.start()).join(rest).line(edge.start()).addClass('fabric sa')
   }
@@ -471,7 +558,8 @@ export function draftBackVent(sh, { length, width }) {
   const gx = points.armhole.x * 0.3
   macro('grainline', { from: new Point(gx, points.cbHem.y - 40), to: new Point(gx, points.cbNeck.y + 60) })
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
-  store.set('coat.vent', { length, width, top: points.ventTop.y })
+  store.set(pleat ? 'coat.backPleat' : 'coat.vent', { length, width, top: points.ventTop.y })
+  if (pleat) paths.pleatFold = new Path().move(points.ventTop).line(points.cbHem).addClass('help dashed').addText('fold: inverted pleat', 'center text-sm')
 }
 
 /** Buttons in one or two rows (x offsets from CF), evenly spaced from `top` to `bottom` */
@@ -788,10 +876,17 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
  * stored too, as `outer`, for the collar sewn to it. `title`: the part's title. `fold: 'front'`
  * (a garment opening at the back; `point` 0): cut on the fold at the front end instead, the CB
  * end open with an allowance, so that the collar opens with the garment. `shoulder`: the back
- * neck's length; names `shoulderNeck`, where the neck edge meets the shoulder seam.
+ * neck's length; names `shoulderNeck`, where the neck edge meets the shoulder seam. A negative
+ * `spring` curves a band the other way, up toward the front, so it stands in to the neck; `round`
+ * rounds its front end's outer corner by that radius.
+ *
+ * `turn` (degrees), in place of `spring`: the neck edge an even arc turning that far from CB to the front,
+ * the outer edge parallel to it and the front end square. Positive, the outer edge is longer (a fall);
+ * negative, shorter (a stand, leaning in to the neck). With `turn`, `buttons` { count, ext } closes a tall
+ * collar up its front: that many, evenly spaced, on the CF line `ext` back from the front edge.
  */
-export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder }) {
-  const { points, paths, Path, Point, store, sa, macro, part } = sh
+export function draftCollar(sh, { target, spring = 0, turn = null, buttons = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
+  const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
   const atFront = fold === 'front'
   // Square to a fold at the front, or the cut piece would come to a shallow V there
   const towardCb = (p, to, span) => (atFront ? p.shift(180, span * 0.35) : p.shiftFractionTowards(to, 0.35))
@@ -806,17 +901,57 @@ export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'c
     if (Math.abs(delta) < 0.2) break
     span -= delta
   }
+  if (turn !== null) {
+    // An arc of `target` turning by `turn`, CB level; y runs down the page, toward the outer edge
+    const t = (turn * Math.PI) / 180
+    const at = (r) => (Math.abs(t) < 1e-6 ? [target, 0] : [r * Math.sin(t), r * (Math.cos(t) - 1)])
+    const [x, y] = at(target / t)
+    points.cbNeck = new Point(0, -y)
+    points.frontNeck = new Point(x, 0)
+    const k = (4 / 3) * Math.tan(t / 4)
+    const handle = Math.abs(t) < 1e-6 ? target / 3 : (k * target) / t
+    points.cbNeckCp = points.cbNeck.shift(0, handle)
+    points.frontNeckCp = points.frontNeck.shift(180 + turn, handle)
+    paths.neck = new Path().move(points.cbNeck).curve(points.cbNeckCp, points.frontNeckCp, points.frontNeck)
+    // The outer edge: `width` out all along, then on past the front end by `point`
+    points.cbOuter = points.cbNeck.shift(-90, width)
+    points.outerEnd = points.frontNeck.shift(turn - 90, width)
+    points.tip = points.outerEnd.shift(turn, point)
+    const reach = handle * (1 + (t * width) / target) + point / 3
+    points.cbOuterCp = points.cbOuter.shift(0, reach)
+    points.tipCp = points.tip.shift(180 + turn, reach)
+    if (buttons) {
+      points.cfNeck = paths.neck.shiftAlong(target - buttons.ext)
+      points.cfOuter = points.cfNeck.shift(turn - 90, width)
+      paths.cf = new Path().move(points.cfNeck).line(points.cfOuter).addClass('help dashed')
+      for (let i = 0; i < buttons.count; i++) snippets[`button${i}`] = new Snippet('button', points.cfNeck.shiftFractionTowards(points.cfOuter, (i + 0.5) / buttons.count))
+    }
+    span = x
+  }
   // `shoulder`: the back neck's length, so the neck edge names where it meets the shoulder seam
   if (shoulder) points.shoulderNeck = paths.neck.shiftAlong(Math.min(shoulder, paths.neck.length() - 1))
-  points.cbOuter = new Point(0, spring + width)
-  points.tip = new Point(span + point, width)
-  points.cbOuterCp = points.cbOuter.shift(0, span * 0.5)
-  points.tipCp = towardCb(points.tip, points.cbOuter, span)
+  if (turn === null) {
+    points.cbOuter = new Point(0, spring + width)
+    points.tip = new Point(span + point, width)
+    points.cbOuterCp = points.cbOuter.shift(0, span * 0.5)
+    points.tipCp = towardCb(points.tip, points.cbOuter, span)
+  }
 
   // Counter-clockwise on the page (outer edge first), so the allowance offsets outward
+  const outer = new Path().move(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip)
+  // `round`: the front end's outer corner rounded by this radius (a band collar)
+  const r = Math.min(round, points.tip.dist(points.frontNeck) * 0.9)
+  let edge = outer
+  if (r > 0 && !atFront) {
+    points.roundStart = outer.shiftAlong(outer.length() - r)
+    points.roundEnd = points.tip.shiftTowards(points.frontNeck, r)
+    edge = outer
+      .split(points.roundStart)[0]
+      .curve(points.roundStart.shiftFractionTowards(points.tip, 0.55), points.roundEnd.shiftFractionTowards(points.tip, 0.55), points.roundEnd)
+  }
   paths.saBase = atFront
     ? paths.neck.reverse().line(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip).hide()
-    : new Path().move(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip).line(points.frontNeck).join(paths.neck.reverse()).hide()
+    : edge.line(points.frontNeck).join(paths.neck.reverse()).hide()
   paths.seam = paths.saBase.clone().close().unhide().addClass('fabric')
   paths.neck.hide()
   // The two ends of the fold, in the direction that puts the piece on the macro's inner side
@@ -832,16 +967,171 @@ export function draftCollar(sh, { target, spring, width, point, nr = 4, key = 'c
     { cut: 2, from: 'fabric', onFold: true },
     { cut: 1, from: 'interfacing', onFold: true },
   ])
-  title(macro, { at: new Point(span * 0.45, spring + width * 0.45), nr, title: label, scale: 0.5 })
+  title(macro, { at: new Point(span * 0.45, (points.cbNeck.y + points.frontNeck.y) / 2 + (turn === null ? spring / 2 : 0) + width * 0.45), nr, title: label, scale: 0.5 })
+  return part
+}
+
+/**
+ * A turn-down collar with a hidden stand: the collar divided on a curve just under its fold, `height` above the
+ * neck seam at CB and meeting that seam `reach` (0-1) of the way to the front, so that the join never shows. The
+ * two then curve apart, as one piece can't: the stand turns `standTurn` degrees in to the neck, the fall
+ * `fallTurn` the other way, over the same stretch. `piece`: `stand` or `fall`, both on the fold at CB, with a
+ * notch where the stand ends. The rest as `draftCollar`. Store: `coat.collar` (the whole neck edge, from
+ * the fall) and `coat.hiddenStand` { stand, fall }, the join's length on each.
+ */
+export function draftHiddenStand(sh, { piece, target, width, height, reach, standTurn, fallTurn, point, nr, title: label }) {
+  const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
+  const S = target * reach
+  const rad = Math.PI / 180
+  const divide = (s) => (s < S ? height * (1 - (s / S) ** 2) : 0) // the join, down from the neck seam
+  // Bend the flat collar: heading `k` radians a mm up to S, straight on after it; lengths kept on the line `v0`
+  const bend = (k, v0) => (s, v) => {
+    const a = k * Math.min(s, S)
+    const x = Math.abs(k) < 1e-9 ? Math.min(s, S) : Math.sin(a) / k
+    const y = Math.abs(k) < 1e-9 ? 0 : -(1 - Math.cos(a)) / k
+    const on = Math.max(0, s - S)
+    return new Point(x + on * Math.cos(a) + (v - v0) * Math.sin(a), y - on * Math.sin(a) + (v - v0) * Math.cos(a))
+  }
+  // A smooth path through f(s), from a to b, as cubics that keep its direction at each join
+  const trace = (path, f, a, b, n = 4) => {
+    const h = (b - a) / n
+    const e = 0.01 * Math.sign(h)
+    for (let i = 0; i < n; i++) {
+      const [s, t] = [a + i * h, a + (i + 1) * h]
+      const [p, q] = [f(s), f(t)]
+      const [p1, q1] = [f(s + e), f(t - e)]
+      const m = h / 3 / e
+      path.curve(new Point(p.x + (p1.x - p.x) * m, p.y + (p1.y - p.y) * m), new Point(q.x + (q1.x - q.x) * m, q.y + (q1.y - q.y) * m), q)
+    }
+    return path
+  }
+  const stand = bend((-standTurn * rad) / S, 0)
+  const joinOf = (f) => trace(new Path().move(f(0, divide(0))), (s) => f(s, divide(s)), 0, S)
+  const join = joinOf(stand).length()
+  // The fall's own bend, about the line that makes its join as long as the stand's
+  let [lo, hi] = [-width, width]
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2
+    if (joinOf(bend((fallTurn * rad) / S, m)).length() > join) lo = m
+    else hi = m
+  }
+  const fall = bend((fallTurn * rad) / S, (lo + hi) / 2)
+  let outline
+  let foldAt
+  if (piece === 'stand') {
+    points.cbNeck = stand(0, 0)
+    points.cbJoin = stand(0, height)
+    points.standEnd = stand(S, 0)
+    paths.neck = trace(new Path().move(points.cbNeck), (s) => stand(s, 0), 0, S).hide()
+    outline = joinOf(stand).join(paths.neck.reverse())
+    foldAt = [points.cbJoin, points.cbNeck]
+    snippets.standEnd = new Snippet('notch', points.standEnd)
+  } else {
+    points.cbJoin = fall(0, height)
+    points.cbOuter = fall(0, width)
+    points.standEnd = fall(S, 0)
+    points.frontNeck = fall(target, 0)
+    points.outerEnd = fall(target, width)
+    points.tip = points.outerEnd.shift(fallTurn, point)
+    const outer = trace(new Path().move(points.cbOuter), (s) => fall(s, width), 0, S).line(points.tip)
+    paths.neck = joinOf(fall).line(points.frontNeck).hide()
+    outline = outer.clone().line(points.frontNeck).join(paths.neck.reverse())
+    foldAt = [points.cbOuter, points.cbJoin]
+    snippets.standEnd = new Snippet('notch', points.standEnd)
+    store.set('coat.collar', { neck: S + points.standEnd.dist(points.frontNeck), target })
+    store.set('coat.hiddenStand', { stand: join, fall: joinOf(fall).length(), outer: outer.length() - point })
+  }
+  paths.seam = outline.clone().close().addClass('fabric')
+  if (sa) {
+    const off = outline.offset(sa)
+    paths.sa = new Path().move(foldAt[0]).line(off.start()).join(off).line(foldAt[1]).addClass('fabric sa')
+  }
+  macro('cutonfold', { from: foldAt[0], to: foldAt[1], grainline: true })
+  store.cutlist.setCut([
+    { cut: 2, from: 'fabric', onFold: true },
+    { cut: 1, from: 'interfacing', onFold: true },
+  ])
+  const mid = piece === 'stand' ? stand(S * 0.3, divide(S * 0.3) * 0.5) : fall(target * 0.45, height + (width - height) * 0.35)
+  title(macro, { at: mid, nr, title: label, scale: piece === 'stand' ? 0.25 : 0.5 })
+  return part
+}
+
+/**
+ * A wing collar, on the fold at CB: a standing band in one with the wings that turn out at the
+ * front. Its neck edge (`target` long, `rise` higher at the front than at CB) runs to the front
+ * edge; the band is `width` high at CB and `front` high at CF, where the wing starts, with a
+ * rounded lap (`ext`) past CF for the button. The wing's tip stands `wing` above the neck edge
+ * and `point` past CF. The dashed line is the wing's crease.
+ */
+export function draftWingCollar(sh, { target, ext, rise = 0, width, front, wing, point = 0, nr = 6, title: label = 'wingCollar' }) {
+  const { points, paths, Path, Point, store, sa, macro, part, snippets, Snippet } = sh
+  points.cbNeck = new Point(0, -rise)
+  let span = target
+  for (let run = 0; run < 20; run++) {
+    points.frontNeck = new Point(span, 0)
+    points.cbNeckCp = points.cbNeck.shift(0, span * 0.5)
+    points.frontNeckCp = points.frontNeck.shiftFractionTowards(points.cbNeck, 0.35)
+    paths.neck = new Path().move(points.cbNeck).curve(points.cbNeckCp, points.frontNeckCp, points.frontNeck)
+    const delta = paths.neck.length() - target
+    if (Math.abs(delta) < 0.2) break
+    span -= delta
+  }
+  points.cfNeck = paths.neck.shiftAlong(target - ext)
+  points.wingBase = points.cfNeck.shift(-90, front)
+  points.tip = new Point(points.cfNeck.x + point, points.cfNeck.y + wing)
+  points.cbOuter = points.cbNeck.shift(-90, width)
+  points.wingStart = points.cbOuter.shift(0, span * 0.5)
+  points.wingStartCp = points.wingStart.shift(0, span * 0.22)
+  points.tipCp = new Point(points.tip.x - span * 0.15, points.tip.y - (wing - width) * 0.55)
+  points.lapCp1 = points.wingBase.shift(0, ext * 0.7)
+  points.lapCp2 = points.frontNeck.shift(-90, front * 0.6)
+  const outer = new Path().move(points.cbOuter).line(points.wingStart).curve(points.wingStartCp, points.tipCp, points.tip)
+  // Outer edge first, as draftCollar, so the allowance offsets outward
+  paths.saBase = outer
+    .clone()
+    .line(points.wingBase)
+    .curve(points.lapCp1, points.lapCp2, points.frontNeck)
+    .join(paths.neck.reverse())
+    .hide()
+  paths.seam = paths.saBase.clone().close().unhide().addClass('fabric')
+  paths.neck.hide()
+  if (sa) {
+    // The notch under the wing is an inside corner: the two sides' allowances stop where they cross
+    let wingOff = outer.clone().line(points.wingBase).offset(sa)
+    let lapOff = new Path()
+      .move(points.wingBase)
+      .curve(points.lapCp1, points.lapCp2, points.frontNeck)
+      .join(paths.neck.reverse())
+      .offset(sa)
+    const at = wingOff.intersects(lapOff)[0]
+    if (at) {
+      wingOff = wingOff.split(at)[0]
+      lapOff = lapOff.split(at)[1]
+    }
+    paths.sa = new Path().move(points.cbOuter).line(wingOff.start()).join(wingOff).join(lapOff).line(points.cbNeck).addClass('fabric sa')
+  }
+  points.creaseTop = outer.intersectsX(span * 0.72)[0] ?? points.wingStart
+  paths.crease = new Path().move(points.wingBase).line(points.creaseTop).addClass('mark dashed').addText('fold', 'center text-sm')
+  points.button = points.cfNeck.shift(-90, front * 0.5)
+  snippets.buttonhole = new Snippet('buttonhole', points.button)
+  store.set('coat.collar', { neck: paths.neck.length(), target })
+  macro('cutonfold', { from: points.cbOuter, to: points.cbNeck, grainline: true })
+  store.cutlist.setCut([
+    { cut: 2, from: 'fabric', onFold: true },
+    { cut: 1, from: 'interfacing', onFold: true },
+  ])
+  title(macro, { at: new Point(span * 0.3, -rise + width * 0.45), nr, title: label, scale: 0.4 })
   return part
 }
 
 /**
  * One-piece sleeve: FreeSewing's sleeve fitted to the armhole, straight to a hem. `slit(sh)`:
  * a cuffed sleeve's opening, this long up from the hem in the middle of the back half (0:
- * none, a turned hem); with one the hem takes a plain seam allowance, for the cuff.
+ * none, a turned hem); with one the hem takes a plain seam allowance, for the cuff. `strap(sh)`:
+ * { above, width }, a strap's place round the sleeve, that far above the hem, caught in the underarm
+ * seam; store `coat.sleeveStrap` { round, width }.
  */
-export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0 }) {
+export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0, strap = () => null }) {
   return {
     name,
     from: librarySleeve,
@@ -885,6 +1175,17 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         paths.slit = new Path().move(points.slitHem).line(points.slitTop).addClass('mark')
         snippets.slitTop = new Snippet('notch', points.slitTop)
         paths.pleats = new Path().move(points.wristLeft.shift(90, 8)).line(points.wristRight.shift(90, 8)).addClass('mark dotted').addText('pleats', 'center text-sm')
+      }
+      const st = strap(sh)
+      if (st) {
+        const at = (side, y) => new Path().move(points[`wrist${side}`]).line(points[`biceps${side}`]).intersectsY(y)[0]
+        const y = points.wristLeft.y - st.above
+        for (const [k, yy] of [['strapBottom', y], ['strapTop', y - st.width]]) {
+          points[`${k}Left`] = at('Left', yy)
+          points[`${k}Right`] = at('Right', yy)
+          paths[k] = new Path().move(points[`${k}Left`]).line(points[`${k}Right`]).addClass('mark dashed')
+        }
+        store.set('coat.sleeveStrap', { round: points.strapTopLeft.dist(points.strapTopRight), width: st.width })
       }
       store.set('coat.sleeve', {
         ...(cut > 0 ? { slit: cut, hem: points.wristLeft.dist(points.wristRight) } : {}),

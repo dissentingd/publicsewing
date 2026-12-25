@@ -1,41 +1,29 @@
 # Quilted jacket
 
-**Source:** ЕМКО СЭВ, vol. 3, *Base constructions of men's clothing* (Moscow, 1988), corpus
-`emko` (a private copy, not in the repository). §5, the men's insulated jacket: the model on
-p. 81, model construction Table 5.3 with Figs. 27–28 (base construction Table 5.2). Still in
-copyright: only its proportions and construction are used here, as design references, in our
-own words. Lengths below are the book's centimetres, for its 176-100-88 figure. The archived
-pipeline's reading: `archive/recipes/emko/jacket_insulated_imk.yaml`.
+**Source:** inspired by ЕМКО СЭВ, vol. 3, *Base constructions of men's clothing* (Moscow, 1988):
+its men's insulated jacket. A private copy, not in the repository. In copyright: only its methods and
+proportions are used. This text and the pattern are our own.
 
-**Block:** FreeSewing's Brian, through the windbreaker (`designs/windbreaker`, ЕМКО §4), whose
+**Block:** FreeSewing's Brian, through the windbreaker (`designs/windbreaker`), whose
 yoked body, hood, welt pockets and sleeve it shares. The quilted jacket is the windbreaker's spec
 with these changes.
 
 **Status:** draft. Not sewn.
 
-## What the source shows
-The summer jacket's winter sibling:
-- **Back:** the summer jacket's back yoke (16.75 down CB) and one-piece lower back.
-- **Front:** a yoke whose seam slopes from the front edge (17.0 below the front neck) up to the
-  armhole 15.0 above the underarm, taking the chest dart; buttoned to the top on a sewn-on
-  placket 5.0 wide, the front cut back by half of it.
-- **Hood:** with a CB seam and a drawstring in the face edge.
-- **Insulation:** quilted yokes (and a quilted body), elastic at the hem.
-- **Sleeves:** two pieces, seams at the front and back of the arm.
-- **Pockets:** slanted welts.
-- **Ease:** half the chest is 64.55 across: 29% over the chest.
-- **Length:** 77.7 from the nape, 29.1 below the waist (as the summer jacket).
+## What we took
+The summer jacket's winter sibling: a front yoke seam sloping up to the armhole, buttons to the throat, a
+hood with a drawstring, and quilted insulation. Our defaults are guided by its proportions; the draft is ours.
 
 ## How it maps onto the block
-| Feature | ЕМКО (176-100-88) | Here (option default) |
-|---|---|---|
-| Ease | 29% over the chest | `chestEase` 27%, `bicepsEase` 34% |
-| Back yoke | 16.75 of the 30.5 from the nape to the underarm | `yokeDepth` 55% |
-| Front yoke | Front edge 17.0 below the front neck; armhole end 15.0 above the underarm, so the seam rises toward the armhole | `frontYokeDepth` 72% and `frontYokeArm` 36% of CF neck to the chest line |
-| Closure | Buttoned to the top on a 5.0 placket | `buttonExtension` 2.6% of chest each side of CF (half the placket); `buttons` 7 on CF, from just below the neck to above the hem |
-| Hood | CB seam, drawstring | As the windbreaker, `hoodDrawstring` on |
-| Quilting | Quilted body and yokes | `quilted` on: the yokes, body pieces, sleeves and hood cut again in quilted lining |
-| Facing | (not tabulated) | `facingWidth` 8% of chest |
+| Feature | Here (option default) |
+|---|---|
+| Ease | `chestEase` 27%, `bicepsEase` 34% |
+| Back yoke | `yokeDepth` 55% |
+| Front yoke | `frontYokeDepth` 72% and `frontYokeArm` 36% of CF neck to the chest line |
+| Closure | `buttonExtension` 2.6% of chest each side of CF (half the placket); `buttons` 7 on CF, from just below the neck to above the hem |
+| Hood | As the windbreaker, `hoodDrawstring` on |
+| Quilting | `quilted` on: the yokes, body pieces, sleeves and hood cut again in quilted lining |
+| Facing | `facingWidth` 8% of chest |
 
 ## Construction order
 The joining order below is a proposed method for this unsewn draft.

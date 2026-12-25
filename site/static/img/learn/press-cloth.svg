@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A press cloth between the iron and the fabric</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M40,560 L170,440 H728 L620,640 H40 Z"/><path class="outline" d="M40,560 L170,440 H728 L620,640 H40 Z"/>
+<path class="cloth" d="M150,560 C190,520 230,500 260,476 C400,466 540,490 660,470 C630,520 600,550 580,592 C440,600 300,580 150,560 Z"/><path class="outline" d="M150,560 C190,520 230,500 260,476 C400,466 540,490 660,470 C630,520 600,550 580,592 C440,600 300,580 150,560 Z"/>
+<path class="stitch" d="M176,556 C210,524 240,506 268,488 C400,480 530,500 638,484 C612,528 590,552 572,580 C440,586 310,570 176,556"/>
+<g transform="translate(150,50) scale(.72)"><path class="cloth" d="M110,584 C130,500 220,420 350,404 H620 C650,404 664,430 668,470 L682,584 Z"/><path class="outline" d="M110,584 C130,500 220,420 350,404 H620 C650,404 664,430 668,470 L682,584 Z"/><path class="edge" d="M124,546 H678"/><path class="cloth" d="M330,406 C330,300 380,250 470,250 H620 C666,250 676,280 660,310 L640,404 H590 L606,330 C610,312 604,306 590,306 H478 C420,306 392,340 388,404 Z"/><path class="outline" d="M330,406 C330,300 380,250 470,250 H620 C666,250 676,280 660,310 L640,404 H590 L606,330 C610,312 604,306 590,306 H478 C420,306 392,340 388,404 Z"/></g>
+<text x="380" y="556" style="font-size:26px">press cloth</text>
+<text x="160" y="616" style="font-size:26px">fabric</text>
+</svg>

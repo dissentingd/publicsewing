@@ -1,0 +1,223 @@
+# Collarless jacket: a short fitted jacket with a round neck, buttoned to the top, one side panel
+# between seams from the armholes, slanted welt pockets, a rounded front corner, one-piece sleeves and
+# a lining; a waist seam with a flared peplum as a variant. After Aldrich's dressmaker jackets, on
+# FreeSewing's Breanna block. For any size. See BRIEF.md.
+about:
+  id: collarless-jacket
+  name: Collarless jacket
+  category: jackets
+  description: "A short, fitted jacket with a round neck and no collar, one side panel, welt pockets and one-piece sleeves"
+  difficulty: 3
+  tags: [jackets]
+  techniques: [princess-seam, facing, button, welt-pocket, lining, set-in-sleeve]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: side panel, round neck, pocket and peplum layout # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: breanna
+
+options:
+  # Fit (Breanna's own options, with a jacket's ease; ours)
+  chestEase: { pct: 12, min: 5, max: 25, of: chest, menu: fit }
+  waistEase: { pct: 14, min: 5, max: 30, of: waist, menu: fit }
+  seatEase: { pct: 9, min: 4, max: 25, of: seat, menu: fit }
+  bicepsEase: { pct: 22, min: 10, max: 50, of: biceps, menu: fit } # also sets the armhole's depth
+  # Breanna's bust dart, split between the shoulder and the waist: the front seam takes both
+  primaryBustDart: { dflt: '06:00', list: ['06:00'], menu: false }
+  secondaryBustDart: { dflt: '12:00', list: ['12:00'], menu: false }
+  shoulderDart: { bool: false, menu: false }
+  waistDart: { bool: true, menu: false }
+  frontSeamClear: { pct: 3.5, min: 1.5, max: 8, of: chest, menu: false } # ours: the seam clear of the buttons
+  cbShape: { pct: 1, min: 0, max: 2, of: chest, menu: fit, title: Centre-back shaping, description: "How far the centre-back seam comes in at the waist, as a share of the chest." } # guided by the source
+  # Style
+  lengthBelowWaist: { pct: 21, min: 12, max: 45, menu: style, title: Length below the waist, description: "Hem length below the waist, as a share of the height from waist to floor." } # ours
+  neckWiden: { pct: 3, min: 0, max: 10, of: neck, menu: style, title: Neck width, description: "How far the neckline is widened along each shoulder, as a share of the neck." } # ours
+  neckDrop: { pct: 4, min: 0, max: 30, of: neck, menu: style, title: Neck depth, description: "How far the front neckline is lowered at the centre, as a share of the neck." } # ours
+  frontSeamAt: { pct: 42, min: 25, max: 65, menu: style, title: Front seam height, description: "Where the front seam meets the armhole, from the underarm (0%) up to the shoulder point." } # guided by the source
+  backSeamAt: { pct: 38, min: 25, max: 65, menu: style, title: Back seam height, description: "Where the back seam meets the armhole, from the underarm (0%) up to the shoulder point." } # guided by the source
+  buttonExtension: { pct: 2.4, min: 1.5, max: 5, of: chest, menu: style } # ours
+  buttons: { count: 5, min: 3, max: 8, menu: style }
+  hemCurve: { pct: 7, min: 0, max: 10, of: chest, menu: style, title: Front corner curve, description: "How far the lower front corner is rounded, as a share of the chest. 0% is a square corner." } # ours
+  peplum: { bool: false, menu: style, title: Peplum, description: "A seam at the waist with a flared, lined peplum below it, in place of the straight body and its pockets." }
+  peplumDepth: { pct: 62, min: 35, max: 110, menu: style, title: Peplum depth, description: "How far the peplum hangs below the waist, as a share of waist to seat." } # ours
+  peplumFlare: { pct: 60, min: 15, max: 120, menu: style, title: Peplum flare, description: "How much longer the peplum's hem is than its waist edge. It is made fuller where the seat needs it." } # ours
+  # Pockets
+  pockets: { bool: true, menu: style }
+  pocketBelow: { pct: 34, min: 20, max: 60, menu: style } # x waistToSeat, ours
+  pocketWidth: { pct: 72, min: 50, max: 85, menu: style, title: Pocket width, description: "Width of the pocket mouth, as a share of the side panel's width there." } # ours
+  pocketAngle: { deg: 9, min: 0, max: 25, menu: style, title: Pocket angle, description: "How much the pocket mouth rises towards the front, in degrees." } # ours
+  weltHeight: { pct: 17, min: 10, max: 30, menu: style, title: Welt height, description: "Height of the pocket's finished welt, as a share of about 12% of the chest." } # ours
+  # Sleeves
+  sleeveLength: { pct: 100, min: 40, max: 110, menu: style, title: Sleeve length, description: "Length from the shoulder point, as a share of shoulder to wrist." }
+  wristEase: { pct: 58, min: 25, max: 110, of: wrist, menu: fit, title: Wrist ease, description: "Room at the sleeve's hem, as a share of the wrist. The hand has to pass." } # ours
+  capEase: { pct: 3, min: 0, max: 6, menu: construction, title: Sleeve cap ease, description: "How much longer the sleeve's cap is than the armhole, to be eased in." } # ours
+  # Construction
+  facingWidth: { pct: 9.5, min: 6, max: 14, of: chest, menu: construction }
+  backFacingDepth: { pct: 7, min: 4, max: 14, of: chest, menu: construction }
+  lining: { bool: true, menu: construction }
+  liningPleat: { pct: 1.4, min: 0, max: 3, of: chest, menu: construction }
+
+pieces:
+  backBase:
+    from: breanna.back
+    hide: { self: true, from: true, inherited: true }
+    options: all
+    ops:
+      - jacketBase: { side: back }
+  frontBase:
+    from: breanna.front
+    after: [backBase]
+    hide: { self: true, from: true, inherited: true }
+    options: all
+    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck]
+    ops:
+      - jacketBase: { side: front }
+      - sidePanelLayout:
+          waist: waist * (1 + waistEase)
+          seat: seat * (1 + seatEase)
+          hipDepth: waistToSeat
+          length: waistToFloor * lengthBelowWaist
+          lap: chest * buttonExtension
+          neckWiden: neck * neckWiden
+          neckDrop: neck * neckDrop
+          backNeckDrop: neckWiden * 0.4 # of the width just set, in mm
+          frontSeamAt: frontSeamAt
+          backSeamAt: backSeamAt
+          frontSeamMin: chest * frontSeamClear
+          cbIn: chest * cbShape
+          hemCurve: chest * hemCurve
+          facing: chest * facingWidth
+          backFacing: chest * backFacingDepth
+          lining: lining
+          liningPleat: chest * liningPleat
+          buttonBottom: waistToSeat * 0.32
+          peplum: peplum
+          pocket:
+            if: pockets
+            below: waistToSeat * pocketBelow
+            share: pocketWidth
+            at: 0.52
+            rise: pocketAngle
+            welt: chest * 0.12 * weltHeight
+            bag: waistToSeat * 0.65
+
+  front: { part: jacketPanel, after: [backBase, frontBase], panel: front, nr: 1, label: front, cut: 2, buttons: true }
+  back: { part: jacketPanel, after: [backBase, frontBase], panel: back, nr: 2, label: back, cut: 2 }
+  sidePanel: { part: jacketPanel, after: [backBase, frontBase], panel: sidePanel, nr: 3, label: sidePanel, cut: 2, lining: lining }
+  sleeve:
+    part: setInSleeve
+    after: [backBase, frontBase]
+    nr: 4
+    label: sleeve
+    lining: lining
+    options: [bicepsEase, sleeveLength, wristEase, capEase, lining]
+    measurements: [biceps, wrist, shoulderToWrist]
+    let:
+      biceps: biceps * (1 + bicepsEase)
+      length: shoulderToWrist * sleeveLength
+      hem: wrist * (1 + wristEase)
+      ease: capEase
+  facing: { part: jacketPanel, after: [backBase, frontBase], panel: facing, nr: 5, label: facing, cut: 2 }
+  backNeckFacing: { part: jacketPanel, after: [backBase, frontBase], panel: backNeckFacing, nr: 6, label: backNeckFacing }
+  frontLining: { part: jacketPanel, after: [backBase, frontBase], panel: frontLining, nr: 7, label: frontLining, cut: 2, material: lining, if: lining }
+  backLining: { part: jacketPanel, after: [backBase, frontBase], panel: backLining, nr: 8, label: backLining, material: lining, if: lining }
+  hipWelt: { part: welt, after: [backBase, frontBase], key: hip, store: jacket.welts, nr: 9, if: pockets and not peplum }
+  hipBag: { part: weltBag, after: [backBase, frontBase], key: hip, store: jacket.welts, nr: 10, if: pockets and not peplum }
+  frontPeplum:
+    part: peplum
+    which: front
+    after: [backBase, frontBase]
+    nr: 11
+    label: frontPeplum
+    if: peplum
+    options: [peplum, peplumDepth, peplumFlare]
+    measurements: [waistToSeat]
+    let: &peplum { depth: waistToSeat * peplumDepth, flare: peplumFlare, round: waistToSeat * peplumDepth * 0.6 }
+  backPeplum:
+    part: peplum
+    which: back
+    after: [backBase, frontBase]
+    nr: 12
+    label: backPeplum
+    if: peplum
+    options: [peplum, peplumDepth, peplumFlare]
+    measurements: [waistToSeat]
+    let: *peplum
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  peplum:
+    name: Peplum
+    description: "Seamed at the waist, with a flared, lined peplum curving away from the front in place of the straight hem and pockets."
+    options: { peplum: true, buttons: 6 }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. Linings carry
+# numbers only.
+patternMap:
+  pieces:
+    { front: 1, back: 2, sidePanel: 3, sleeve: 4, facing: 5, backNeckFacing: 6, frontLining: 7, backLining: 8,
+      hipWelt: 9, hipBag: 10, frontPeplum: 11, backPeplum: 12 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam, pressed open" }
+    HS: { name: hem stitch, key: turn the hem and stitch it by hand or blind-hem }
+    BH: { name: buttonhole, key: reinforced machine buttonhole }
+  codes:
+    PF:
+      name: front seam, armhole to waist and hem
+      stitch: SS
+      at: [{ part: front, between: [seamTop, seamWaist] }, { part: sidePanel, between: [frontTop, frontWaist] }]
+    PB:
+      name: back seam, armhole to waist and hem
+      stitch: SS
+      at: [{ part: back, between: [seamTop, seamWaist] }, { part: sidePanel, between: [backTop, backWaist] }]
+    M:
+      name: centre-back seam
+      stitch: SS
+      at: [{ part: back, between: [cbNeck, cbWaist] }]
+    A:
+      name: shoulder
+      stitch: SS
+      at: [{ part: front, between: [neckShoulder, shoulder] }, { part: back, between: [neckShoulder, shoulder] }]
+    F:
+      name: sleeve underarm seam
+      stitch: SS
+      at: [{ part: sleeve, between: [underarmFront, hemFront] }, { part: sleeve, between: [underarmBack, hemBack] }]
+    C:
+      name: sleeve cap, set into the armhole
+      stitch: SS
+      at: [{ part: sleeve, between: [backNotch, shoulderNotch] }, { part: front, between: [seamTop, shoulder] }, { part: back, between: [seamTop, shoulder] }]
+    W:
+      name: waist seam
+      stitch: SS
+      at:
+        - { part: front, between: [waistEdge, seamWaist], optional: true }
+        - { part: sidePanel, between: [backWaist, sideWaist], optional: true }
+        - { part: frontPeplum, between: [waistCentre, waistSide], optional: true }
+        - { part: backPeplum, between: [waistCentre, waistSide], optional: true }
+    S:
+      name: peplum side seam
+      stitch: SS
+      at: [{ part: frontPeplum, between: [waistSide, hemSide], optional: true }, { part: backPeplum, between: [waistSide, hemSide], optional: true }]
+    E:
+      name: neckline, front edge and facing
+      stitch: SS
+      at: [{ part: front, between: [neckShoulder, cfNeck] }, { part: back, between: [neckShoulder, cbNeck] }]
+    H:
+      name: jacket and sleeve hems
+      stitch: HS
+      at:
+        - { part: front, between: [hemEdge, hemSeam], optional: true }
+        - { part: sidePanel, between: [backHem, frontHem], optional: true }
+        - { part: back, between: [cbHem, hemSeam], optional: true }
+        - { part: sleeve, between: [hemBack, hemFront] }
+    P9:
+      name: pocket mouth
+      stitch: SS
+      kind: placement
+      at: [{ part: sidePanel, path: hipWelt, along: 0.5, optional: true }]
+    BH:
+      name: buttons; buttonholes on the right front
+      stitch: BH
+      kind: closure
+      at: [{ part: front, snippet: button0 }]

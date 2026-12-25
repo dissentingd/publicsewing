@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Clipping: snips into an inward curve, and small wedges cut from an outward one</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M40,150 H100 V210 A95,95 0 0 0 290,210 V150 H350 V620 H40 Z"/><path class="outline" d="M40,150 H100 V210 A95,95 0 0 0 290,210 V150 H350 V620 H40 Z"/>
+<path class="bold" d="M68,150 V210 A127,127 0 0 0 322,210 V150"/>
+<path class="outline" d="M284.3,242.5 L304.9,250.0 M258.6,280.6 L273.3,296.9 M218.0,302.2 L223.3,323.5 M172.0,302.2 L166.7,323.5 M131.4,280.6 L116.7,296.9 M105.7,242.5 L85.1,250.0"/>
+<path class="cloth" d="M418,620 V400 A155,155 0 0 1 728,400 V620 Z"/><path class="outline" d="M418,620 V400 A155,155 0 0 1 728,400 V620 Z"/>
+<path class="bold" d="M452,620 V400 A121,121 0 0 1 694,400 V620"/>
+<path d="M418.1,359.9 L449.9,355.2 L428.6,331.1 Z" fill="#fff"/>
+<path class="edge" d="M423.3,359.9 L449.9,355.2 L432.5,334.5"/>
+<path d="M455.0,291.9 L485.3,302.6 L477.8,271.4 Z" fill="#fff"/>
+<path class="edge" d="M459.6,294.3 L485.3,302.6 L479.7,276.2"/>
+<path d="M519.6,249.2 L541.3,272.9 L549.4,241.8 Z" fill="#fff"/>
+<path class="edge" d="M522.5,253.4 L541.3,272.9 L548.8,246.9"/>
+<path d="M596.6,241.8 L604.7,272.9 L626.4,249.2 Z" fill="#fff"/>
+<path class="edge" d="M597.2,246.9 L604.7,272.9 L623.5,253.4"/>
+<path d="M668.2,271.4 L660.7,302.6 L691.0,291.9 Z" fill="#fff"/>
+<path class="edge" d="M666.3,276.2 L660.7,302.6 L686.4,294.3"/>
+<path d="M717.4,331.1 L696.1,355.2 L727.9,359.9 Z" fill="#fff"/>
+<path class="edge" d="M713.5,334.5 L696.1,355.2 L722.7,359.9"/>
+<text x="195" y="700" style="font-size:28px">inward: snip</text>
+<text x="573" y="700" style="font-size:28px">outward: wedges</text>
+</svg>

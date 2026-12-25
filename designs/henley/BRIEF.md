@@ -42,6 +42,8 @@ graded and copyrighted; none made to measure or openly licensed. None was used.
 
 ## Changes and what isn't modelled
 
+- **Allowance at the neck.** Bibi's neck edge is made to be bound, so has none; the back and front have
+  it here, for the band or collar sewn to them.
 - **Over the head.** With the placket open, the neck opens by twice the placket's length: at the
   defaults that is at least 89% of the head (Girls 1B), so the knit stretches at most 12%. The test
   allows 25%.

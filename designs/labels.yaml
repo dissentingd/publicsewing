@@ -816,7 +816,7 @@ options:
   neckFinish:
     title: Neck finish
     description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar }
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only) }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.
@@ -853,9 +853,48 @@ options:
   hoodDrawstring:
     title: Hood drawstring
     description: A casing for a drawstring along the hood's face edge.
+  neckStretch:
+    title: Neck stretch
+    description: How far the neck edge stretches to pass over the head. Less stretch gives a wider neck, for a firmer knit.
   collarStretch:
     title: Collar stretch
     description: How much shorter than the neck opening a knit collar is cut, so it hugs the neck when sewn on stretched.
+  flatCollarWidth:
+    title: Flat collar width
+    description: Width of the flat collar all the way round, as a share of the neck.
+  flatCollarLap:
+    title: Flat collar roll
+    description: >
+      How far the front of the flat collar is lapped over the back at the shoulder when it's drafted. More
+      makes the collar roll up a little at the neck; 0 lies quite flat.
+  halfCollarWidth:
+    title: Half collar width
+    description: Width of the front-only collar, as a share of the neck.
+  hiddenStand:
+    title: Hidden stand
+    description: >
+      Cut the turn-down collar in two just under its fold. The join doesn't show when it's worn; the collar
+      sits closer to the neck and its edge lies lower.
+  hiddenStandHeight:
+    title: Hidden stand height
+    description: Height of the hidden stand at the centre back, as a share of the collar's width.
+  funnel:
+    title: Funnel collar
+    description: A tall collar standing up to the chin, buttoned closed, in place of the turn-down collar.
+  funnelHeight:
+    title: Funnel height
+    description: Height of the funnel collar, as a share of the neck.
+  funnelFlare:
+    title: Funnel flare
+    description: How much the funnel widens toward its top edge. 0 stands straight.
+  standCurve:
+    title: Stand curve
+    description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
+  fallCurve:
+    title: Collar curve
+    description: >
+      How much the turned-down collar curves. More makes its outer edge longer, so it lies lower and covers
+      its seam more easily. 0 is a slight curve.
   collarSpring:
     title: Collar spring
     description: >
@@ -877,6 +916,11 @@ options:
   rollOut:
     title: Lapel roll line
     description: How far in front of the neck point the lapel's fold line starts.
+  shawlLean:
+    title: Shawl collar lean
+    description: >
+      How far the back of a shawl collar turns from the roll line toward the shoulder. More lean makes
+      its outer edge longer, so the collar lies lower and flatter.
   gorgeAt:
     title: Gorge position
     description: Where the collar meets the lapel, along the front neck from the neck point.
@@ -979,7 +1023,7 @@ options:
     description: Length of the slit down centre front from the neck, as a share of the neck point to the front waist. 0% is none.
   placketDepth:
     title: Placket length
-    description: Length of the placket opening from the neck, as a share of the back neck to waist.
+    description: Length of the placket opening from the neck, as a share of the back neck to waist. It is made longer where the head needs it to pass.
   belt:
     title: Belt
     description: A belt at the waist.
@@ -1260,7 +1304,13 @@ options:
     choices: { two: Two pieces, one: One piece }
   backSleeveInOne:
     title: Back and sleeve together
-    description: Cut the back and back sleeve as one piece, as in the mantle source.
+    description: Cut the back and the whole sleeve as one piece, as in the mantle source. The front then has no sleeve.
+  sleeveTopWidth:
+    title: One-piece sleeve, top width
+    description: How wide the sleeve is where it leaves the body, from the length of the front's slanting edge. Only with the back and sleeve together.
+  sleeveWristWidth:
+    title: One-piece sleeve, wrist width
+    description: How wide the sleeve is at the wrist, from its width at the top. Only with the back and sleeve together.
   sleeveSlit:
     title: Sleeve opening
     description: Length of the bound slit at the back of the sleeve's hem, as a share of the wrist (0 for none).
@@ -1381,6 +1431,15 @@ options:
   doubleExtension:
     title: Double-breasted lap
     description: How far the front laps past the centre front when double-breasted, as a share of the chest.
+  sleeveCut:
+    title: Sleeve cut
+    description: >
+      Simple has little extra length in its cap and is easier to sew. Tailored is shaped to the
+      armhole, with less cloth under the arm and more length over the crown to shrink in; it suits wool.
+    choices: { simple: Simple, tailored: Tailored }
+  tailoredCapEase:
+    title: Tailored sleeve cap ease
+    description: Extra length in the tailored sleeve's cap, eased in over the crown, as a share of the armhole.
   sleeveVent:
     title: Sleeve vent
     description: A buttoned vent at the hem of the sleeve's back seam.
@@ -1416,6 +1475,7 @@ parts:
   backApron: Back apron (Part II)
   legStrap: Long leg strap
   shortTab: Short button tab
+  openingStand: Opening stand
   pleats: Pleated length
   strap: Strap
   frontFacing: Front facing
@@ -1453,6 +1513,9 @@ parts:
   front: Front
   facing: Facing
   collar: Collar
+  flatCollar: Flat collar
+  halfCollar: Half collar
+  hiddenStand: Hidden stand
   sleeve: Sleeve
   topsleeve: Top sleeve
   undersleeve: Under sleeve
@@ -1478,6 +1541,9 @@ parts:
   backLower: Back lower
   sideBody: Side body
   sideBack: Side back
+  sidePanel: Side panel
+  frontPeplum: Front peplum
+  backPeplum: Back peplum
   sideFront: Side front
   placket: Placket
   neckBand: Neck band

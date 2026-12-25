@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Machine needles: a sharp point for wovens, a rounded ball point for knits</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M146,110 H194 V270 L182,300 V590 L170,668 L158,590 V300 L146,270 Z"/><path class="outline" d="M146,110 H194 V270 L182,300 V590 L170,668 L158,590 V300 L146,270 Z"/>
+<path class="seam" d="M178,110 V270 M170,306 V570"/>
+<ellipse class="edge" cx="170" cy="604" rx="4.5" ry="15" transform="rotate(0 170 604)" style="fill:#444"/>
+<path class="seam" d="M184,612 L372,318 M184,640 L352,592"/>
+<circle cx="500" cy="236" r="150" fill="#fff"/>
+<clipPath id="c1"><path d="M350,236 a150,150 0 1 0 300,0 a150,150 0 1 0 -300,0 Z"/></clipPath><g clip-path="url(#c1)"><path class="cloth" d="M452,60 V250 L500,352 L548,250 V60 Z"/><path class="outline" d="M452,60 V250 L500,352 L548,250 V60 Z"/><ellipse class="edge" cx="500" cy="176" rx="15" ry="48" transform="rotate(0 500 176)" style="fill:#444"/></g>
+<circle class="outline" cx="500" cy="236" r="150"/>
+<circle cx="500" cy="566" r="150" fill="#fff"/>
+<clipPath id="c2"><path d="M350,566 a150,150 0 1 0 300,0 a150,150 0 1 0 -300,0 Z"/></clipPath><g clip-path="url(#c2)"><path class="cloth" d="M452,390 V590 C452,640 478,664 500,664 C522,664 548,640 548,590 V390 Z"/><path class="outline" d="M452,390 V590 C452,640 478,664 500,664 C522,664 548,640 548,590 V390 Z"/><ellipse class="edge" cx="500" cy="506" rx="15" ry="48" transform="rotate(0 500 506)" style="fill:#444"/></g>
+<circle class="outline" cx="500" cy="566" r="150"/>
+<text x="690" y="246" style="font-size:28px">Sharp</text>
+<text x="690" y="576" style="font-size:28px">Ball</text>
+</svg>

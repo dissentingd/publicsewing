@@ -1,0 +1,171 @@
+# Shirt dress: the dress shirt cut off just below the waist and joined to a gathered skirt, buttoned
+# from the collar down through the skirt, with cloth gathered into the back yoke and a tie belt.
+# Aldrich's yoked, belted shirt-style dress supplies the layout; the shirt is ours (Vincent 1890, on
+# FreeSewing's Brian). For any size. See BRIEF.md.
+extends: ../dress-shirt/spec.yaml
+
+about:
+  id: shirt-dress
+  name: Shirt dress
+  category: dresses
+  description: "A dress with a shirt's yoke, collar and cuffs, a gathered skirt and a tie belt, buttoned all the way down"
+  difficulty: 4
+  tags: [dresses]
+  techniques: [yoke, collar, cuff, placket, gathering, button, waist-seam]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: gathered yoke, belted waist seam and buttoned skirt # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  # The shirt's collar as first drafted: its new curves are on the shirts only
+  standCurve: { deg: 0, menu: false }
+  fallCurve: { deg: 0, menu: false }
+  # Bodice: easy through the chest, the sides coming in a little; it runs on below the waist to blouse
+  # over the belt
+  chestEase: { pct: 14, max: 30 } # ours: a little looser than the shirt, over a bust with no dart
+  waistShaping: { bool: true, menu: false }
+  waistEase: { pct: 40, min: 20, max: 70, of: waist, menu: fit, title: Waist ease, description: "Room in the waist seam before it's belted, as a share of the waist." } # ours
+  lengthBelowWaist: { pct: 14, min: 4, max: 30, menu: style, title: Blousing, description: "How far the bodice runs on below the waist, to blouse over the belt, as a share of waist to seat." } # ours
+  frontDrop: { pct: 0, menu: false }
+  hemCurve: { pct: 0, menu: false }
+  yokeGather: { pct: 9, min: 0, max: 25, of: chest, menu: style, title: Back fullness, description: "Extra width in the back below the yoke, gathered into it, as a share of the chest." } # ours
+  buttonExtension: { pct: 2.2 } # ours
+  buttons: { count: 5 }
+  breastPocket: { bool: false }
+  # Skirt
+  skirtLength: { pct: 58, min: 30, max: 95, of: waistToFloor, menu: style, title: Skirt length, description: "Waist seam to hem, as a share of waist to floor." } # ours: below the knee
+  skirtGathers: { pct: 130, min: 100, max: 250, menu: style, title: Skirt gathers, description: "Width of the skirt's top before gathering, against the bodice it's sewn to." } # ours
+  skirtFlare: { pct: 7, min: 0, max: 25, menu: style, title: Skirt flare, description: "How far each side seam runs out at the hem, as a share of the skirt's length." } # ours
+  belt: { bool: true, menu: style }
+  beltWidth: { pct: 4.5, min: 2.5, max: 9, of: waist, menu: style } # ours
+
+pieces:
+  back:
+    prefix: barberscoat
+    from: brian.back
+    hide: { self: true, from: true, inherited: true }
+    options: [chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, neckStyle, yokeDepth, waistShaping, waistEase]
+    ops:
+      - coatBack: { hemSa: 1 }
+      - coatHem: { which: back }
+      - backYokeCut: { depth: yokeDepth }
+  backBody: { prefix: service-shirt, part: backPanel, from: back, panel: body, nr: 11, label: back, gather: chest * yokeGather / 2, options: [yokeGather] }
+
+  front:
+    prefix: barberscoat
+    from: brian.front
+    hide: tree
+    measurements: [seat, waist, waistToSeat]
+    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps, waistShaping, waistEase]
+    let:
+      ext: chest * buttonExtension
+      q: underarm.x
+    ops:
+      - coatFront: { ext: ext, r: 0, drop: 0, facing: chest * facingWidth, hemSa: 1 }
+      - coatHem: { which: front }
+      # From the neck to the waist seam; the skirt's carry on below it
+      - buttons: { count: buttons, buttonholes: true, top: cfNeck.y + ext * 0.9, bottom: cfHem.y - ext, rows: [0] }
+      - store:
+          key: coat.pockets
+          value:
+            breast:
+              x: q * 0.17
+              w: min(q * 0.45, armholeHollow.x - q * 0.05 - x)
+              y: underarm.y - q * 0.12
+              h: min(q * 0.52, cfHem.y - y - q * 0.06)
+              shape: pocketShape
+              topHem: w * 0.15
+      - markPocket: { id: breastPocket, pocket: coat.pockets.breast, if: breastPocket }
+
+  # The skirt, gathered to the bodice: two fronts, each with the shirt's button stand, and a back on
+  # the fold. Their sides are alike
+  skirtFront:
+    part: polygon
+    after: [front, back]
+    nr: 15
+    label: skirtFront
+    cut: 2
+    options: [skirtLength, skirtGathers, skirtFlare]
+    measurements: [waistToFloor]
+    let:
+      e: coat.frontEdge.ext
+      w: (coat.hem.front - e) * skirtGathers
+      len: waistToFloor * skirtLength
+      f: len * skirtFlare
+      d: len - sqrt(len * len - f * f) # the side as long as the centre
+    points: [[-e, 0], [w, 0], [w + f, len - d], [w * 0.4, len], [-e, len]]
+    allowance: [1, 1, 3, 3, 1]
+    buttonholes: [[0, len * 0.08], [0, len * 0.27], [0, len * 0.46], [0, len * 0.65]]
+    lines: [[[0, 0], [0, len]]]
+  skirtBack:
+    part: polygon
+    after: [front, back, skirtFront]
+    nr: 16
+    label: skirtBack
+    fold: 4
+    let:
+      w: coat.hem.back * skirtGathers
+      len: waistToFloor * skirtLength
+      f: len * skirtFlare
+      d: len - sqrt(len * len - f * f)
+    points: [[0, 0], [w, 0], [w + f, len - d], [w * 0.4, len], [0, len]]
+    allowance: [1, 1, 3, 3, 0]
+  # Faces the skirt's front edges, as the shirt's facing does the bodice's
+  skirtFacing:
+    part: strip
+    after: skirtFront
+    nr: 17
+    cut: 2
+    length: waistToFloor * skirtLength
+    width: coat.frontEdge.ext * 2.5
+  # A tie belt, folded lengthwise, in two halves joined at the back: once round and enough to tie
+  tieBelt:
+    part: strip
+    after: front
+    nr: 18
+    cut: 2
+    fold: true
+    if: belt
+    options: [belt, beltWidth]
+    length: waist * 1.05
+    width: waist * beltWidth
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  long:
+    name: Long
+    description: "The skirt to the ankle, a little fuller, with a breast pocket."
+    options: { skirtLength: 0.9, skirtGathers: 1.5, breastPocket: true }
+  band-collar:
+    name: Band collar
+    description: "The collar stand on its own as a band, and a shorter, slimmer skirt."
+    options: { neckFinish: band, skirtLength: 0.48, skirtGathers: 1.15 }
+
+# The dress shirt's pattern map, with the skirt's pieces; the shirt's hem becomes the waist seam.
+patternMap:
+  merge: true
+  pieces: { skirtFront: 15, skirtBack: 16, skirtFacing: 17, tieBelt: 18 }
+  stitches:
+    HS: { name: hem, key: turn and stitch the hem }
+  codes:
+    H:
+      name: waist seam, the skirt gathered to it
+      stitch: SS
+      at:
+        - { part: front, path: hemBase, along: 0.5 }
+        - { part: backBody, between: [cbHem, hem] }
+        - { part: skirtFront, between: [c0, c1] }
+        - { part: skirtBack, between: [c0, c1] }
+    S:
+      name: skirt side seam
+      stitch: SS
+      at: [{ part: skirtFront, between: [c1, c2] }, { part: skirtBack, between: [c1, c2] }]
+    G:
+      name: skirt front edge and facing
+      stitch: SS
+      at: [{ part: skirtFront, between: [c4, c0] }]
+    K:
+      name: skirt hem
+      stitch: HS
+      at: [{ part: skirtFront, between: [c2, c3] }, { part: skirtBack, between: [c2, c3] }]
