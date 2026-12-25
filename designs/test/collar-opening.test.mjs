@@ -6,10 +6,11 @@ import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { readSpec, loadSpec } from '../lib/load-spec.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const designs = ['shift-dress', 'shirtwaist-dress', 'kimono-dress', 'work-shirt', 'nightgown', 'nightshirt']
 
-for (const d of designs) {
+for (const d of only(designs)) {
   const file = fileURLToPath(new URL(`../${d}/spec.yaml`, import.meta.url))
   const finishes = readSpec(file).options.neckFinish.list.filter((f) => f === 'band' || f === 'collar')
   const { Design } = loadSpec(file)

@@ -48,7 +48,7 @@ Work in `designs/`, with one commit per garment. Stage files by name.
    **Infant wear:** a design offered at the baby sets or in the `babies` category needs a review in
    `designs/safety/infant-reviews.yaml` against `infant-checklist.yaml`; `test/infant-safety.test.mjs`
    fails without it.
-10. **Write `BRIEF.md`** from the template in CONTRIBUTING.md, Step 9, keeping apart what the text states, what you read from the plate and what's ours. A source still in copyright gets the shorter brief described there: nothing expressive from the book, and no quotations in the brief or spec comments. `test/brief.test.mjs` checks its sections.
+10. **Write `BRIEF.md`** from the template in CONTRIBUTING.md, Step 9, keeping apart what the text states, what you read from the plate and what's ours. A source still in copyright gets the shorter brief described there: nothing expressive from the book, and no quotations in the brief or spec comments. `test/brief.test.mjs` checks its sections. Then give the design its entry in `before-you-sew.yaml`: a garment family, plus only what's particular to it.
 11. **Finish.** Copy the shape of the last garment's commit: `git show --stat HEAD`, then
     `git show HEAD -- README.md designs/README.md SOURCING.md WARDROBE_GAPS.md BUILD_QUEUE.md`.
     Run `NODE_PATH=$(npm root -g) node tools/preview.mjs <design>`, add the illustration prompt, add the
@@ -59,7 +59,8 @@ Work in `designs/`, with one commit per garment. Stage files by name.
     your notes on what cost time.
 
 `$S` is any scratch directory outside the repo, not `designs/tools/_*` or another folder inside
-it. Run the full `npm test` (several minutes, in the background) only before a push.
+it. Run `npm run test:affected` (in the background) before a push: it tests what your changes can
+affect, as the pull request will. The full `npm test` runs nightly, so you rarely need it.
 
 ## Pattern maps (piece numbers, seam codes, stitch key)
 The chore coat has one (the boys' work coat inherits it); [PATTERN_MAP_ROLLOUT.md](PATTERN_MAP_ROLLOUT.md) is the plan and

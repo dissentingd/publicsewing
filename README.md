@@ -189,7 +189,8 @@ The designs are in [`designs/`](designs/), an npm workspace (Node 22).
 ```bash
 cd designs
 npm install
-npm test                                              # every design at every size
+npm test                                              # every design at every size (many minutes)
+npm run test:affected                                 # only what your changes can affect
 node tools/render.mjs chore-coat cisMaleAdult38       # 1:1 SVG in out/
 ```
 

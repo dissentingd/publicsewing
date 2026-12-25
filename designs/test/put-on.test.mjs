@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import { loadDesign } from '../tools/render.mjs'
 import { sets, checkClean } from './coat-checks.mjs'
 import variants from '../tools/variants.json' with { type: 'json' }
+import { only } from './only.mjs'
 
 const draft = (Design, measurements, options) => {
   const pattern = new Design({ measurements, options, sa: 10 }).draft()
@@ -21,7 +22,7 @@ function across(path, y) {
 }
 
 const TShirt = await loadDesign('t-shirt')
-for (const [variant, options] of Object.entries({ default: {}, firm: { neckStretch: 0.05 }, soft: { neckStretch: 0.4 } })) {
+if (only(['t-shirt']).length) for (const [variant, options] of Object.entries({ default: {}, firm: { neckStretch: 0.05 }, soft: { neckStretch: 0.4 } })) {
   for (const [set, measurements] of Object.entries(sets)) {
     test(`t-shirt ${variant} goes over the head: ${set}`, () => {
       const { store } = draft(TShirt, measurements, options)
@@ -35,7 +36,7 @@ for (const [variant, options] of Object.entries({ default: {}, firm: { neckStret
 }
 
 // Bella's woven tops: a centre-back zip from the neck; what stays closed below it must pass the body
-for (const name of ['shell-top', 'cowl-top']) {
+for (const name of only(['shell-top', 'cowl-top'])) {
   const Design = await loadDesign(name)
   const cases = { ...(variants[name] ?? { default: {} }), short: { hipLength: 0.55 }, 'short zip': { zipLength: 0.4 } }
   for (const [variant, options] of Object.entries(cases)) for (const [set, measurements] of Object.entries(sets)) {
