@@ -138,7 +138,10 @@ export function draftYokeSide(sh, side) {
     armYoke = arm.intersectsY(yokeY)[0]
     ;[lowerArm, upperArm] = arm.split(armYoke)
   } else {
-    armYoke = new Point(S - measurements.chest * optional('waistShaping'), yokeY)
+    // `waistRoom` (a design option: ease on the wearer's own waist) is the least it may be, for a figure
+    // whose waist is as big as the chest
+    const least = 'waistRoom' in options ? (measurements.waist * (1 + options.waistRoom)) / 4 : 0
+    armYoke = new Point(Math.max(S - measurements.chest * optional('waistShaping'), least), yokeY)
     upperArm = arm
     lowerArm = null
   }

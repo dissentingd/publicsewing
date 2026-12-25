@@ -1490,6 +1490,9 @@ parts:
   backLower: Back lower
   sideBody: Side body
   sideBack: Side back
+  sidePanel: Side panel
+  frontPeplum: Front peplum
+  backPeplum: Back peplum
   sideFront: Side front
   placket: Placket
   neckBand: Neck band

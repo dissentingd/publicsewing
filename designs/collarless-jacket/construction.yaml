@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: collarless-jacket
+steps:
+  - { order: 1, action: welt pockets in the side panels, pieces: [9, 10, 3], placements: [P9], stitches: [SS], whenAny: [pockets] }
+  - { order: 2, action: centre back and body seams, pieces: [1, 2, 3], seams: [M, PB, PF], stitches: [SS] }
+  - { order: 3, action: shoulders, seams: [A], stitches: [SS] }
+  - { order: 4, action: make and attach the peplum, pieces: [11, 12], seams: [S, W], stitches: [SS], whenAny: [peplum] }
+  - { order: 5, action: sleeves, pieces: [4], seams: [F, C], stitches: [SS] }
+  - { order: 6, action: make up the lining and facings, pieces: [5, 6, 7, 8] }
+  - { order: 7, action: neckline and front edge, seams: [E], stitches: [SS] }
+  - { order: 8, action: hems and buttonholes, seams: [H], placements: [BH], stitches: [HS, BH] }
