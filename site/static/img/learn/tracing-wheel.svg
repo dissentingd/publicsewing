@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A tracing wheel leaving a line of dots across a pattern</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M60,560 L520,500 L716,600 L250,700 Z"/><path class="outline" d="M60,560 L520,500 L716,600 L250,700 Z"/>
+<g transform="rotate(-34 300 470)"><g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M420,448 H690 Q724,448 724,470 Q724,492 690,492 H420 Q400,492 400,470 Q400,448 420,448 Z"/><path d="M404,460 H340 V480 H404 Z"/></g><g fill="#fff" stroke="none"><path d="M420,448 H690 Q724,448 724,470 Q724,492 690,492 H420 Q400,492 400,470 Q400,448 420,448 Z"/><path d="M404,460 H340 V480 H404 Z"/></g><path class="edge" d="M404,448 V492"/><path class="outline" d="M344,460 L286,452 M344,480 L286,488"/></g>
+<g transform="translate(286,520)"><path class="ink" d="M78.0,0.0 L61.5,8.1 L75.3,20.2 L57.3,23.7 L67.5,39.0 L49.2,37.7 L55.2,55.2 L37.7,49.2 L39.0,67.5 L23.7,57.3 L20.2,75.3 L8.1,61.5 L0.0,78.0 L-8.1,61.5 L-20.2,75.3 L-23.7,57.3 L-39.0,67.5 L-37.7,49.2 L-55.2,55.2 L-49.2,37.7 L-67.5,39.0 L-57.3,23.7 L-75.3,20.2 L-61.5,8.1 L-78.0,0.0 L-61.5,-8.1 L-75.3,-20.2 L-57.3,-23.7 L-67.5,-39.0 L-49.2,-37.7 L-55.2,-55.2 L-37.7,-49.2 L-39.0,-67.5 L-23.7,-57.3 L-20.2,-75.3 L-8.1,-61.5 L-0.0,-78.0 L8.1,-61.5 L20.2,-75.3 L23.7,-57.3 L39.0,-67.5 L37.7,-49.2 L55.2,-55.2 L49.2,-37.7 L67.5,-39.0 L57.3,-23.7 L75.3,-20.2 L61.5,-8.1 Z"/><circle class="seam" cx="0" cy="0" r="56" style="fill:#fff"/><circle class="ink" cx="0" cy="0" r="10"/></g>
+<path d="M300,604 L640,584" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="0 19" stroke-linecap="round"/>
+</svg>

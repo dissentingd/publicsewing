@@ -9,6 +9,8 @@ testCoat(
   {
     default: {},
     grandad: { neckFinish: 'band', standHeight: 0.07 },
+    straightCollar: { standCurve: 0, fallCurve: 0 },
+    mostCurve: { standCurve: 16, fallCurve: 30 },
     plain: { breastPocket: false, buttons: 6, hemCurve: 0.4, lengthBelowWaist: 1.1 },
   },
   (pattern) => {
@@ -18,6 +20,17 @@ testCoat(
     near(stand.neck, stand.target, 1, 'stand vs neckline')
     const S = pattern.parts[0]['barberscoat.collar'].points
     assert.ok(S.frontNeck.y > S.cbNeck.y, 'the stand curves up to the front, in to the neck')
+    const o = pattern.settings[0].options
+    if (o.standCurve === 6) {
+      // Buttoned, the stand's top edge still goes round the neck with room to spare
+      const room = 2 * (stand.outer - store.get('coat.frontEdge').ext) - pattern.settings[0].measurements.neck
+      assert.ok(room > 5, `room at the top of the stand: ${room.toFixed(1)}`)
+    }
+    if (o.standCurve > 0) {
+      // An even curve: the front end is square to the neck edge
+      const square = Math.abs(S.frontNeck.angle(S.tip) - S.frontNeck.angle(S.frontNeckCp))
+      near(Math.min(square, 360 - square), 90, 0.5, 'stand end square')
+    }
     const band = pattern.settings[0].options.neckFinish === 'band'
     assert.equal(pattern.parts[0]['shirt.collarFall'].hidden, band, 'no fall on a band collar')
     if (!band) {

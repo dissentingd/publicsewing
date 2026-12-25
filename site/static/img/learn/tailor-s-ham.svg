@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A tailor's ham with a dart laid over its curve</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M100,470 C90,330 230,230 400,240 C560,250 680,330 684,440 C688,560 560,620 400,616 C240,612 108,590 100,470 Z"/><path class="outline" d="M100,470 C90,330 230,230 400,240 C560,250 680,330 684,440 C688,560 560,620 400,616 C240,612 108,590 100,470 Z"/>
+<path class="edge" d="M100,470 C220,540 560,540 684,440"/>
+<path class="fine" d="M190,310 L240,524 M300,256 L330,538 M420,242 L420,540 M530,264 L510,532 M620,322 L590,508 M130,400 C260,460 540,450 676,400 M180,320 C300,370 510,360 640,330"/>
+<path class="cloth" d="M250,170 C330,250 470,250 560,190 L600,390 C500,440 380,450 286,420 Z"/><path class="outline" d="M250,170 C330,250 470,250 560,190 L600,390 C500,440 380,450 286,420 Z"/>
+<path class="edge" d="M404,232 L432,390 L452,230"/>
+<path class="seam" d="M432,390 V404"/>
+</svg>

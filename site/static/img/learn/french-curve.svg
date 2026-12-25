@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A French curve set against a neckline</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="bold" d="M96,250 C130,420 260,560 470,600"/>
+<path class="cloth" d="M120,220 C146,400 270,536 480,574 C600,594 690,540 690,440 C690,360 630,306 556,306 C500,306 462,340 462,386 C462,422 488,446 520,446 C494,470 440,470 392,436 C320,384 262,296 236,196 C222,142 170,120 138,150 C118,168 114,192 120,220 Z"/><path class="outline" d="M120,220 C146,400 270,536 480,574 C600,594 690,540 690,440 C690,360 630,306 556,306 C500,306 462,340 462,386 C462,422 488,446 520,446 C494,470 440,470 392,436 C320,384 262,296 236,196 C222,142 170,120 138,150 C118,168 114,192 120,220 Z"/>
+<path class="cloth" d="M548,360 C590,352 632,386 632,440 C632,500 584,526 530,516 C580,500 600,470 596,436 C592,406 572,390 540,392 C522,392 524,364 548,360 Z"/><path class="edge" d="M548,360 C590,352 632,386 632,440 C632,500 584,526 530,516 C580,500 600,470 596,436 C592,406 572,390 540,392 C522,392 524,364 548,360 Z"/>
+<path class="cloth" d="M176,196 C190,190 200,200 204,214 C226,300 276,384 344,444 C262,398 194,308 168,222 C164,208 166,200 176,196 Z"/><path class="edge" d="M176,196 C190,190 200,200 204,214 C226,300 276,384 344,444 C262,398 194,308 168,222 C164,208 166,200 176,196 Z"/>
+<path class="seam" d="M133,262 l16,-7 M147,305 l16,-8 M166,346 l15,-10 M190,386 l14,-11 M219,424 l12,-13 M253,458 l10,-14 M291,489 l8,-15 M333,515 l6,-16 M378,536 l5,-17 M425,552 l3,-17"/>
+</svg>

@@ -43,8 +43,8 @@ gives the catalog its plain everyday shirt.
 | Length | To the thigh; front 2 in shorter | `lengthBelowWaist` 130% of waist to seat, front and back level; `hemCurve` 100% of the stand (the corner rounded) |
 | Front | Inserted front, ¾ in stand, 3 holes | Button-through: `buttonExtension` 2.6% of the chest (1 in at 38), `buttons` 7 |
 | Back | Yoke 2 in at the scye, 3 in at CB (pointed) | The service shirt's straight yoke, `yokeDepth` 30% of CB neck to the chest line |
-| Collar stand | 1¼ in at the back, 1 in at the front | `standHeight` 8.6% of the neck (1¼/14½), front edge to front edge, curving up to the front by 3% of its length so that it leans in to the neck (ours; Vincent gives only the depths) |
-| Collar (fall) | 2–2½ in at the back, points | `collarWidth` 15.5% of the neck (2¼/14½), sewn to the stand's top from CB to CF, `collarPoint` 6% of the neck past the stand's end |
+| Collar stand | 1¼ in at the back, 1 in at the front | `standHeight` 8.6% of the neck (1¼/14½), front edge to front edge, an even curve up to the front (`standCurve` 6°) so that it leans in to the neck (ours; Vincent gives only the depths). Buttoned, its top edge keeps over 1 cm of room round the neck; more curve would use that up |
+| Collar (fall) | 2–2½ in at the back, points | `collarWidth` 15.5% of the neck (2¼/14½), sewn to the stand's top from CB to CF, `collarPoint` 6% of the neck past the stand's end. Curved the other way (`fallCurve` 18°, ours), so its outer edge is longer than its seam and lies over the stand. Curving the two apart is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only |
 | Cuff | Half cuff + 1 in; depth + 1 in | `cuffFit` 30% over the wrist, `cuffDepth` 36% of the wrist (2½ in on 7), `cuffLap` 15% (1 in), one button |
 | Sleeve | Slit faced to take buttons; fullness pleated in | `sleeveSlit` 90% of the wrist up from the hem, in the middle of the sleeve's back half, bound by a continuous placket; the hem (`cuffEase` 75% over the wrist) pleated into the cuff |
 | Pocket | (the coat shirt's out-breast pocket) | One plain breast pocket, left front, `pocketShape` square |

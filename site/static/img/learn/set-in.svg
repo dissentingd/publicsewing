@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Setting in a sleeve: its cap is eased into the armhole, matching the notch to the shoulder</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M60,90 L270,130 C300,200 290,330 370,390 V690 H60 Z"/><path class="outline" d="M60,90 L270,130 C300,200 290,330 370,390 V690 H60 Z"/>
+<path class="edge" d="M60,90 V690"/>
+<path class="hatch" d="M430,200 C470,160 520,160 548,190 L728,560 L590,640 L452,440 C400,400 392,250 430,200 Z"/><path class="outline" d="M430,200 C470,160 520,160 548,190 L728,560 L590,640 L452,440 C400,400 392,250 430,200 Z"/>
+<path class="stitch" d="M452,214 C424,262 430,384 470,424"/>
+<path class="edge" d="M410,250 L320,250 M336.4,242.7 L320,250 L336.4,257.3"/>
+<path class="edge" d="M424,380 L384,380 M400.4,372.7 L384,380 L400.4,387.3"/>
+<path class="ink" d="M262,122 h16 v26 h-16 Z M424,190 h16 v26 h-16 Z"/>
+<text x="560" y="716" style="font-size:28px">sleeve</text>
+<text x="214" y="740" style="font-size:28px">body</text>
+</svg>

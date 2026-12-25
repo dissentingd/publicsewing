@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>The bias: the diagonal across the threads, where woven cloth stretches</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M110,110 H658 V658 H110 Z"/><path class="outline" d="M110,110 H658 V658 H110 Z"/>
+<path class="fine" d="M149,110 V658 M110,149 H658 M188,110 V658 M110,188 H658 M227,110 V658 M110,227 H658 M266,110 V658 M110,266 H658 M305,110 V658 M110,305 H658 M344,110 V658 M110,344 H658 M383,110 V658 M110,383 H658 M422,110 V658 M110,422 H658 M461,110 V658 M110,461 H658 M500,110 V658 M110,500 H658 M539,110 V658 M110,539 H658 M578,110 V658 M110,578 H658 M617,110 V658 M110,617 H658"/>
+<path class="cloth" d="M168,520 L520,168 L600,248 L248,600 Z"/><path class="edge" d="M168,520 L520,168 L600,248 L248,600 Z"/>
+<path class="edge" d="M238,530 L530,238 M523.6,254.8 L530,238 L513.2,244.4 M244.4,513.2 L238,530 L254.8,523.6"/>
+</svg>

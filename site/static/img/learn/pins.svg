@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Pins holding two layers of cloth together along a seam</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M60,190 H708 V600 H60 Z"/><path class="outline" d="M60,190 H708 V600 H60 Z"/>
+<path class="cloth" d="M60,220 H690 V600 H60 Z"/><path class="outline" d="M60,220 H690 V600 H60 Z"/>
+<path class="stitch" d="M60,290 H690"/>
+<path class="outline" d="M170,150 V262 M170,330 V412"/>
+<path class="fine" d="M170,262 V330"/>
+<circle class="outline" cx="170" cy="138" r="17" style="fill:#fff"/>
+<path class="seam" d="M164,262 h12 M164,330 h12"/>
+<path class="outline" d="M340,150 V262 M340,330 V412"/>
+<path class="fine" d="M340,262 V330"/>
+<circle class="outline" cx="340" cy="138" r="17" style="fill:#fff"/>
+<path class="seam" d="M334,262 h12 M334,330 h12"/>
+<path class="outline" d="M510,150 V262 M510,330 V412"/>
+<path class="fine" d="M510,262 V330"/>
+<circle class="outline" cx="510" cy="138" r="17" style="fill:#fff"/>
+<path class="seam" d="M504,262 h12 M504,330 h12"/>
+</svg>

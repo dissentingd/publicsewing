@@ -45,6 +45,11 @@ options:
   standHeight: { pct: 8.6, min: 5, max: 14, of: neck, menu: style } # 1 1/4 / 14 1/2
   collarWidth: { pct: 15.5, min: 10, max: 25, of: neck, menu: style } # the fall: 2 1/4 / 14 1/2
   collarPoint: { pct: 6, min: 0, max: 15, of: neck, menu: style } # the fall's point past the stand's end
+  # How far the stand and the fall curve, CB to front: ours. The stand leans in to the neck; the fall's
+  # outer edge is longer than its seam, to lie over it. More curve
+  # on the stand takes up the neck's ease at its top edge. 0: nearly straight, as first drafted
+  standCurve: { deg: 6, min: 0, max: 16, menu: style }
+  fallCurve: { deg: 18, min: 0, max: 30, menu: style }
   # Sleeves into a cuff: the sleeve's fullness at the hand pleated in; a slit at the back bound
   # by a continuous placket ("the slit of the sleeve should be faced so as to take buttons")
   cuffEase: { pct: 75 } # x wrist: the sleeve at the hand
@@ -60,11 +65,12 @@ pieces:
     prefix: barberscoat # named like the inherited pieces
     after: [back, front]
     measurements: [neck]
-    options: [standHeight, neckFinish]
+    options: [standHeight, standCurve, neckFinish]
     ops:
       - collar:
           target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
           spring: -target * 0.03
+          turn: if(standCurve > 0, -standCurve, null)
           width: neck * standHeight
           point: 0
           # Alone as a band, its front end is rounded
@@ -78,11 +84,12 @@ pieces:
     after: [collar]
     if: neckFinish == 'collar'
     measurements: [neck]
-    options: [collarWidth, collarPoint, neckFinish]
+    options: [collarWidth, collarPoint, fallCurve, neckFinish]
     ops:
       - collar:
           target: coat.collarStand.outer - coat.frontEdge.ext
           spring: target * 0.13
+          turn: if(fallCurve > 0, fallCurve, null)
           width: neck * collarWidth
           point: neck * collarPoint
           nr: 6

@@ -9,7 +9,19 @@ extends: ../templates/yoke.yaml
 # The one-piece body has no yoke seam.
 patternMap:
   merge: true
-  codes: { Y: null }
+  pieces: { halfCollar: 12 }
+  codes:
+    Y: null
+    D:
+      name: neckline and band
+      stitch: SS
+      at:
+        - { part: frontBody, between: [hps, neckFold], optional: true }
+        - { part: backBody, between: [hps, neckFold], optional: true }
+        - { part: frontYoke, between: [hps, neckFold], optional: true }
+        - { part: backYoke, between: [hps, neckFold], optional: true }
+        - { part: neckBand, path: neck, along: 0.5, optional: true }
+        - { part: halfCollar, path: neck, along: 0.5, optional: true }
 
 about:
   id: shift-dress
@@ -32,7 +44,8 @@ options:
   opening: { dflt: back, list: [back, front], menu: style }
   placketDepth: { pct: 40, min: 20, max: 80, menu: style } # x HPS to waist: a neck opening down the CB
   buttons: { count: 2, min: 1, max: 6, menu: style }
-  neckFinish: { dflt: binding, list: [binding, band, collar], menu: style }
+  neckFinish: { dflt: binding, list: [binding, band, collar, half], menu: style }
+  halfCollarWidth: { pct: 18, min: 10, max: 30, of: neck, menu: style } # a flat collar on the front only, ours, when chosen
   # Neckline shapes: ours, not Pivnick's, who keeps the foundation's neck. Defaults leave it as drafted
   neckline: { dflt: round, list: [round, square, boat, v], menu: style }
   neckWiden: { pct: 0, min: 0, max: 25, of: neck, menu: style } # each neck point out along the shoulder
@@ -42,6 +55,17 @@ options:
   sleeves: { dflt: short, list: [long, short, none], menu: style }
   sideSlit: { pct: 0, min: 0, max: 30, menu: style }
   hemCorner: { pct: 0, min: 0, max: 100, menu: style }
+
+pieces:
+  halfCollar:
+    part: halfCollar
+    after: [backBase, frontBase]
+    nr: 12
+    if: neckFinish == 'half'
+    options: [neckFinish, halfCollarWidth]
+    measurements: [neck]
+    width: neck * halfCollarWidth
+    round: neck * halfCollarWidth * 0.6
 
 # The same pattern with other options, shown on its page after the pattern tool
 variants:
@@ -53,6 +77,10 @@ variants:
     name: With a collar
     description: "A flat collar around the neck in place of the plain binding, with the short buttoned opening moved to the front, under it."
     options: { neckFinish: collar, opening: front }
+  half-collar:
+    name: Half collar
+    description: "A flat, round-ended collar on the front only: its two halves meet at the centre front and end in the shoulder seams, and the back neck stays plain."
+    options: { neckFinish: half }
   scoop:
     name: Scoop neck
     description: "A wider, deeper round neck, finished with the same bias binding."
