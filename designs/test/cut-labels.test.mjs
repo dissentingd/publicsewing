@@ -8,9 +8,10 @@ import { designFromSpec } from '../lib/spec.mjs'
 import { cutLabel, cutText } from '../lib/cut-label.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
 import { sets } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
-for (const d of readdirSync(root)) {
+for (const d of only(readdirSync(root))) {
   if (!existsSync(new URL(`${d}/spec.yaml`, root))) continue
   test(`${d}: printed cutting lines match the cut list`, () => {
     const spec = readSpec(new URL(`${d}/spec.yaml`, root))

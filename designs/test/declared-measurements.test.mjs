@@ -9,11 +9,12 @@ import { join } from 'node:path'
 import { readSpec } from '../lib/load-spec.mjs'
 import { sets } from './coat-checks.mjs'
 import { loadDesign } from '../tools/render.mjs'
+import { only } from './only.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml')) && existsSync(join(root, d, 'src')))
 
-for (const id of designs) {
+for (const id of only(designs)) {
   test(`${id} drafts with only its declared measurements`, async () => {
     const Design = await loadDesign(id)
     const { measurements: required, optionalMeasurements: optional } = Design.patternConfig

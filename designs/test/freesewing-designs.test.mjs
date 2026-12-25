@@ -7,6 +7,7 @@ import { parse } from 'yaml'
 import { sets } from './coat-checks.mjs'
 import { babies } from '../sizes/babies.mjs'
 import { categories } from '../lib/categories.mjs'
+import { share } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
 const registry = parse(readFileSync(new URL('freesewing.yaml', root), 'utf8'))
@@ -14,7 +15,7 @@ const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
 const sitePkg = JSON.parse(readFileSync(new URL('../site/package.json', root), 'utf8'))
 const version = pkg.dependencies['@freesewing/core']
 
-for (const [id, d] of Object.entries(registry.designs)) {
+for (const [id, d] of share(Object.entries(registry.designs))) {
   test(`${id}: listed correctly`, () => {
     assert.ok(d.name && d.about, 'name and about')
     assert.ok(categories.some((c) => c.id === d.category), `category ${d.category}`)

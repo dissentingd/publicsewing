@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs'
 import * as models from '@freesewing/models'
 import { loadDesign } from '../tools/render.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
+import { only } from './only.mjs'
 
 const ref = JSON.parse(readFileSync(new URL('./grade/openpattern.json', import.meta.url), 'utf8'))
 const sets = ['cisMaleAdult34', 'cisMaleAdult36', 'cisMaleAdult38', 'cisMaleAdult40', 'cisMaleAdult42', 'cisMaleAdult44', 'cisMaleAdult46', 'cisMaleAdult48']
@@ -84,7 +85,7 @@ export async function rates(design) {
   }))
 }
 
-for (const design of Object.keys(checks)) {
+for (const design of only(Object.keys(checks))) {
   test(`grade ${design} against ${checks[design].source}`, async () => {
     for (const r of await rates(design)) {
       const ratio = r.ours / r.source
