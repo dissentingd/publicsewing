@@ -51,26 +51,6 @@ graded from XS through XXL.
 
 Front and back (each on the fold), two short sleeves and a rib neckband.
 
-## Before you sew
-Our own advice for this T-shirt at its default options.
-
-1. **Pick the cloth.** Light cotton [jersey](https://publicsewing.org/learn#jersey), or another [knit](https://publicsewing.org/learn#knit) that springs back. Fold a
-   scrap and pull it across the width: 10 cm should reach at least 12.5 cm without a struggle, or
-   the neck won't go over the head.
-2. **Gather the rest.** A strip of [rib knit](https://publicsewing.org/learn#rib-knit) for the neckband, which has to stretch further: 10 cm should
-   reach 15 cm. Polyester thread, and a ballpoint or stretch [needle](https://publicsewing.org/learn#machine-needle). No [interfacing](https://publicsewing.org/learn#interfacing).
-3. **Wash and dry the cloth** and the rib the way you'll wash the shirt. Cotton jersey can shrink
-   a lot, mostly in length.
-4. **Print and check.** Print at 100% and [measure the test square](https://publicsewing.org/sew-and-test#print) before cutting.
-5. **Lay out and cut.** Let the jersey lie flat without pulling it, with nothing hanging off the
-   table. Its stretch runs across the body and each [grainline](https://publicsewing.org/learn#grainline) runs along the length of the cloth. Cut
-   the front **1** and back **2** [on the fold](https://publicsewing.org/learn#cut-on-fold), two sleeves **3** as a mirrored pair, and one
-   neckband **4** from the rib, with the stretch along the band. [Seam](https://publicsewing.org/learn#seam-allowance) and [hem](https://publicsewing.org/learn#hem) allowances are included.
-6. **Mark the cloth.** Copy the [notches](https://publicsewing.org/learn#notch) on the [sleeve caps](https://publicsewing.org/learn#sleeve-cap) and armholes, and mark the front
-   with a pin: once cut, it's easy to mix up with the back.
-7. **Try a scrap.** Sew a seam with a narrow zigzag, or on a [serger](https://publicsewing.org/learn#serger), then stretch it. If the thread
-   snaps, use a wider or shorter stitch. Test a hem with a [twin needle](https://publicsewing.org/learn#twin-needle) or a zigzag.
-
 ## Construction
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
