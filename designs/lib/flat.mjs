@@ -348,7 +348,9 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
     notches.forEach((p, i) => p.length === 2 && p.every(Number.isFinite) && (snippets[`notch${i}`] = new Snippet('notch', new Point(...p))))
     buttons.forEach((p, i) => (snippets[`button${i}`] = new Snippet('button', new Point(...p))))
     buttonholes.forEach((p, i) => (snippets[`buttonhole${i}`] = new Snippet('buttonhole', new Point(...p))))
-    lines.forEach(([a, b], i) => (paths[`mark${i}`] = new Path().move(new Point(...a)).line(new Point(...b)).addClass('mark dashed')))
+    // (a line with a null coordinate is left out, as a notch is)
+    const drawn = (p) => p.length === 2 && p.every(Number.isFinite)
+    lines.forEach(([a, b], i) => drawn(a) && drawn(b) && (paths[`mark${i}`] = new Path().move(new Point(...a)).line(new Point(...b)).addClass('mark dashed')))
     const xs = pts.map((p) => p[0])
     const ys = pts.map((p) => p[1])
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]

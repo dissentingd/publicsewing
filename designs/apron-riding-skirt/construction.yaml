@@ -1,8 +1,10 @@
 # Sewing order for the independently written numbered steps in BRIEF.md.
-# The matching-mark code is defined in spec.yaml's patternMap.
+# The seam codes are defined in spec.yaml's patternMap.
 design: apron-riding-skirt
 steps:
-  - { order: 1, action: sew darts and join drapes at matching marks, placements: [GM], stitches: [SS] }
-  - { order: 2, action: finish cutaway and hem edges }
-  - { order: 3, action: attach leg strap and short tab }
-  - { order: 4, action: fit and fasten strap and tab }
+  - { order: 1, action: sew the knee dart and back darts, pieces: [1, 2], seams: [K, D], stitches: [SS] }
+  - { order: 2, action: join the aprons at both side seams, seams: [S, L], stitches: [SS] }
+  - { order: 3, action: finish the waist and its opening, seams: [W], stitches: [BD] }
+  - { order: 4, action: finish cutaway and hem edges }
+  - { order: 5, action: attach leg strap and short tab, pieces: [3, 4] }
+  - { order: 6, action: fit and fasten strap and tab }
