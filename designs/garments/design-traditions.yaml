@@ -1,4 +1,4 @@
-# First-pass named garment associations. These identify the tradition invoked by
+# Named garment associations, with their evidence in TRADITION_AUDIT.md. These identify the tradition invoked by
 # the garment name and construction, not an authentic reconstruction. National
 # reference-method traditions are inherited separately from source-traditions.yaml.
 designs:
@@ -8,3 +8,11 @@ designs:
   eton-jacket: [english-eton]
   norfolk-jacket: [english-norfolk]
   harrington-jacket: [british-harrington]
+  ulster: [irish-ulster]
+  mackinaw: [canadian-mackinaw]
+  duffle-coat: [british-duffle]
+  trench-coat: [british-trench]
+  henley: [english-henley]
+  jeans: [american-jeans]
+  jodhpurs: [jodhpur-breeches]
+  pyjama-trousers: [south-asian-paijama]

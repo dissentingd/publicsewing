@@ -87,6 +87,7 @@ import { bodysuitPanelPart, bodysuitGussetPart, bodysuitSleevePart } from './bod
 import { markStormFlap, stormFlapPart } from './storm-flap.mjs'
 import { dungareeSkirtPart, dungareeBibPart } from './dungaree-dress.mjs'
 import { prepareMap } from './pattern-map.mjs'
+import { cutLabelPlugin } from './cut-label.mjs'
 
 const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble, hat, flat: { parts: {}, landmarks: {} } }
 /** FreeSewing library parts a piece can use as is (`part: library`) */
@@ -767,5 +768,5 @@ export function designFromSpec(spec) {
   // A pattern map rides in the design's data, so the exporters find it in the browser too
   const patternMap = prepareMap(spec)
   const data = patternMap ? { ...spec.about, patternMap } : spec.about
-  return { Design: new Design({ data, parts: Object.values(parts) }), parts, about: spec.about }
+  return { Design: new Design({ data, parts: Object.values(parts), plugins: [cutLabelPlugin] }), parts, about: spec.about }
 }

@@ -35,7 +35,7 @@ ankle, with a gathered belt, at comparable proportions.
 - **The ankle** has no opening, since its width passes over the heel. Many churidars have a short slit
   with hooks or buttons there; this one doesn't.
 - **The lay:** place the pattern at 45° to the selvedge, following its grainline.
-- **No tradition marker** yet: which to show is the maintainer's choice.
+- **Tradition marker:** Punjab patternmaking, with the flags of India and Pakistan (2026-11-16).
 
 ## Pieces
 Legs (two, each on the fold, on the bias), belt (one, on the fold).
