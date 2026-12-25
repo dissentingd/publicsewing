@@ -46,7 +46,7 @@ pieces:
   back:
     from: brian.back
     hide: tree
-    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, fitMeasured, fitStance, fitBack, fitChest]
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist]
     ops:
       - coatBack: {}
 
@@ -54,7 +54,6 @@ pieces:
     from: brian.front
     hide: tree
     measurements: [seat, waist, waistToSeat]
-    optionalMeasurements: [hpsToWaistFront]
     options: [buttonExtension, buttons, hemCurve, frontDrop, facingWidth, breastPocket, lowerPockets, pocketShape]
     let:
       ext: chest * buttonExtension

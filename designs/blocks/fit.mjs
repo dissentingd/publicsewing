@@ -13,6 +13,8 @@
 // The centre stays straight and the shoulder and neckline keep their lengths. The armhole changes where it
 // must, and its new length is stored for the sleeve.
 
+export const FIT_OPTIONS = ['fitMeasured', 'fitStance', 'fitBack', 'fitChest']
+
 const value = (options, name) => (name in options ? options[name] : 0)
 
 /** The most the two measured lengths may move the front, x hpsToWaistBack: past this it's a slip, or a bust a dart should take */
@@ -36,6 +38,7 @@ function adjust(sh, side) {
   const open = Math.max(0, stance)
   if (Math.abs(longer) < 0.01 && open < 0.01) return
 
+  store.set(['fit', 'moved'], true) // a raglan sleeve trues its over-arm seam to it (lib/raglan.mjs)
   const B = points.armholePitch.clone() // on the armhole, level with the cut
   const neck = points[side === 'back' ? 'cbNeck' : 'cfNeck'].clone()
   // The part above the cut turned about B so that it opens by `open` at the centre, then slid level to

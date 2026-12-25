@@ -16,6 +16,7 @@ about:
   source: "Vincent, The Cutter's Practical Guide ... Shirts and Other Undergarments (1890), Dressing Gowns p. 27, Bath Robe pp. 30-31 (vincentmakingshirts18xx)"
 
 options:
+  fitMeasured: { bool: false, menu: false } # loose nightwear: the front keeps the back's length
   # "9 to 21 half chest plus 2 1/2 to 3 inches": 5 1/2 in round of a 38 in breast
   chestEase: { pct: 14.5 }
   # "0 to 46 full length": 46 in from the nape, 17 in to the waist, 29 in below it

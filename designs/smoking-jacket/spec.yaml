@@ -17,6 +17,7 @@ about:
   preview: cisMaleAdult38
 
 options:
+  fitMeasured: { bool: true, menu: fit } # as the other coats
   # "9 to 20 3/4 half chest plus 2 3/4": 5 1/2 in round of a 38 in breast, as the gown's
   chestEase: { pct: 14.5 }
   # "O to 30 full length plus 1/2 in", 17 to the waist: 13 in below it as drawn

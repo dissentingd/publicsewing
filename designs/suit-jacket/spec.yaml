@@ -59,8 +59,7 @@ pieces:
     from: bent.front
     hide: tree
     measurements: [seat, waist, waistToSeat, neck]
-    optionalMeasurements: [hpsToWaistFront]
-    options: [frontDrop, hemCurve, buttonExtension, buttons, breastPockets, lowerPockets, pocketFlaps, facingWidth, lapelWidth, gorgeAt, lining, neckFacingWidth, insidePockets, fitMeasured, fitStance, fitBack, fitChest]
+    options: [frontDrop, hemCurve, buttonExtension, buttons, breastPockets, lowerPockets, pocketFlaps, facingWidth, lapelWidth, gorgeAt, lining, neckFacingWidth, insidePockets]
     let:
       ext: chest * buttonExtension
       q: underarm.x # the front's width at the chest, CF to the old side seam
