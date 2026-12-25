@@ -77,9 +77,9 @@ elements:
   sleeve-puff-cap:
     { name: Puffed sleeve cap, group: sleeve, status: covered, lib: [yokeSleeve.sleevePuff], seen: [childs-dress] }
   sleeve-cap:
-    { name: Cap sleeve, group: sleeve, status: gap }
+    { name: Cap sleeve, group: sleeve, status: covered, lib: [yokeSleeve], seen: [shift-dress], note: "Cut double; the armhole below it is bound" }
   sleeve-bell:
-    { name: Bell or flared sleeve, group: sleeve, status: gap }
+    { name: Bell or flared sleeve, group: sleeve, status: covered, lib: [yokeSleeve], seen: [shift-dress] }
   sleeveless:
     { name: Sleeveless armhole, group: sleeve, status: covered, lib: [coatFront.armholeCut, yokeSleeve], seen: [waistcoat, shift-dress, fitted-dress] }
 

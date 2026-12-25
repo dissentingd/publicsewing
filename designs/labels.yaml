@@ -790,7 +790,19 @@ options:
   sleeves:
     title: Sleeves
     description: Whether the garment has sleeves, and which.
-    choices: { long: Long, short: Short, none: None }
+    choices: { long: Long, short: Short, cap: Cap, bell: Bell, none: None }
+  capSleeveLength:
+    title: Cap sleeve length
+    description: How far a cap sleeve reaches down from the top of the shoulder, as a share of shoulder to wrist.
+  capSleeveStart:
+    title: Cap sleeve start
+    description: How far up the armhole from the underarm a cap sleeve begins, as a share of the armhole. Less covers more of the arm.
+  bellLength:
+    title: Bell sleeve length
+    description: Length of a bell sleeve from the top of the shoulder, as a share of shoulder to wrist.
+  bellFlare:
+    title: Bell sleeve flare
+    description: How much wider a bell sleeve is at the hem than at the top of the arm.
   sleeveStyle:
     title: Sleeve style
     description: Set-in sleeves, or raglan sleeves running up to the neck.

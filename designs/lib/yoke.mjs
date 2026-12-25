@@ -9,6 +9,7 @@
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { cleanup, armhole, title, BRAND, draftCollar } from './coat.mjs'
+import { bellSleeve, capSleeve, capSleeveStart } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
 export const yokeOptions = {
@@ -404,6 +405,11 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
           const [x0, y0, x1, y1] = [pk.x, pk.y, pk.x + pk.w, pk.y + pk.h]
           paths.pocket = new Path().move(new Point(x0, y0)).line(new Point(x0, y1)).line(new Point(x1, y1)).line(new Point(x1, y0)).addClass('mark dashed').addText('pocket (left side)', 'center text-sm')
         }
+        // Where a cap sleeve starts, up the armhole from the underarm (a body with no yoke)
+        if (options.sleeves === 'cap' && y.whole) {
+          points.capSleeveStart = outline.split(points.sideTop)[1].shiftAlong(capSleeveStart(store, options))
+          snippets.capSleeveStart = new Snippet('notch', points.capSleeveStart)
+        }
         // Where the back's waist seam meets this side seam
         if (y.waistNotch) {
           const [a, b] = [y.marks.body.sideTop, y.marks.body.hemSide]
@@ -561,6 +567,8 @@ export function yokeSleevePart({ name, after, nr }) {
         for (const k in snippets) snippets[k] = new Snippet(snippets[k].def, tf(snippets[k].anchor))
         paths.capGathers = new Path().move(paths.sleevecap.shiftFractionAlong(0.3)).line(paths.sleevecap.shiftFractionAlong(0.7)).addClass('hidden').addText('gather the cap', 'center text-sm')
       }
+      // Shaped sleeves (lib/sleeve-shapes.mjs), where a design's `sleeves` offers them: no band
+      if (options.sleeves === 'cap' || options.sleeves === 'bell') return shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet, macro, options, measurements, part, nr })
       paths.hemBase = new Path().move(points.wristLeft).line(points.wristRight).hide()
       paths.saBase = new Path().move(points.wristRight).line(points.bicepsRight).join(paths.sleevecap).line(points.wristLeft).hide()
       paths.seam = paths.hemBase.join(paths.saBase).close().addClass('fabric')
@@ -602,6 +610,60 @@ export function yokeSleevePart({ name, after, nr }) {
 }
 
 /**
+ * A bell or cap sleeve in place of the fitted one. Bell: `bellLength` (x shoulder to wrist, from the
+ * top of the cap) and `bellFlare` (the hem's extra width, x the sleeve's). Cap: `capSleeveLength` (x
+ * shoulder to wrist, at the shoulder) and `capSleeveStart` (x the armhole, up from the underarm);
+ * the armhole below it is bound, and the sleeve is cut double, seamed along its hem.
+ */
+function shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet, macro, options, measurements, part, nr }) {
+  const armhole = store.get('library.sleeve.frontArmholeLength') + store.get('library.sleeve.backArmholeLength')
+  const tip = points.sleeveTip
+  const fitted = paths.sleevecap
+  const bell = options.sleeves === 'bell'
+  const start = bell ? 0 : capSleeveStart(store, options)
+  let shape
+  if (bell) {
+    const y = Math.max(tip.y + measurements.shoulderToWrist * options.bellLength, points.bicepsLeft.y + measurements.shoulderToWrist * 0.06)
+    shape = bellSleeve(fitted, { y, flare: options.bellFlare }, { Path, Point })
+    for (const k in snippets) snippets[k] = new Snippet(snippets[k].def, shape.turn(snippets[k].anchor))
+    Object.assign(points, { bicepsRight: shape.cap.start(), bicepsLeft: shape.cap.end(), wristLeft: shape.hem.start(), wristRight: shape.hem.end() })
+  } else {
+    shape = capSleeve(fitted, { start, length: measurements.shoulderToWrist * options.capSleeveLength, tip }, { Path, Point })
+    const lowest = Math.max(shape.from.y, shape.to.y)
+    for (const k in snippets) if (snippets[k].anchor.y > lowest - 1) delete snippets[k]
+    for (const k of ['bicepsLeft', 'bicepsRight', 'wristLeft', 'wristRight']) delete points[k]
+    Object.assign(points, { capStart: shape.from, capEnd: shape.to })
+  }
+  paths.sleevecap = shape.cap.hide()
+  paths.hemBase = shape.hem.hide()
+  paths.seam = bell
+    ? new Path().move(points.wristRight).line(points.bicepsRight).join(shape.cap).line(points.wristLeft).join(shape.hem).close().addClass('fabric')
+    : shape.cap.clone().unhide().join(shape.hem).close().addClass('fabric')
+  if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+  store.set('yoke.sleeve', {
+    cap: shape.cap.length(),
+    armhole: armhole - 2 * start,
+    underarm: bell ? [points.wristLeft.dist(points.bicepsLeft), points.wristRight.dist(points.bicepsRight)] : [0, 0],
+    hem: shape.hem.length(),
+    band: shape.hem.length(),
+    plainHem: true,
+    shape: options.sleeves,
+    ...(bell ? { width: shape.width } : { start }),
+  })
+  store.cutlist.setCut({ cut: bell ? 2 : 4, from: 'fabric' })
+  // The grain runs down the middle of the arm; a cap sleeve's title is small, to fit inside it
+  const foot = shape.hem.intersectsX(tip.x)[0].y
+  const grain = (share) => new Point(tip.x, tip.y + (foot - tip.y) * share)
+  macro('grainline', { from: grain(0.92), to: grain(0.08) })
+  if (!bell) {
+    macro('rmtitle')
+    points.titleAt = new Point(tip.x + 8, tip.y + (foot - tip.y) * 0.4)
+    title(macro, { at: points.titleAt, nr, title: 'sleeve', scale: 0.25 })
+  }
+  return part
+}
+
+/**
  * The sleeve band: a straight strip folded in half. With a sleeve opening (`yoke.sleeve.slit`)
  * it laps `cuffLap` (a design option, x wrist) past the opening, buttoned there.
  */
@@ -611,7 +673,7 @@ export function sleeveBandPart({ name, after, nr }) {
     after,
     draft: ({ points, paths, Path, Point, store, sa, macro, options, measurements, snippets, Snippet, part }) => {
       // A plain hemmed sleeve (`sleeveFinish: hem`, a design option) has no band
-      if (options.sleeves === 'none' || ('sleeveFinish' in options && options.sleeveFinish === 'hem')) {
+      if (['none', 'cap', 'bell'].includes(options.sleeves) || ('sleeveFinish' in options && options.sleeveFinish === 'hem')) {
         macro('rmtitle')
         return part.hide()
       }
