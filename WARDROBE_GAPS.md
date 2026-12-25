@@ -366,8 +366,8 @@ shift, the jacket's darts, lining and collar stand, the waistcoat's CB shaping. 
   mackinaw. Its regular, medium box and D.B. ulster collar overcoats are built (2026-10-27:
   `designs/overcoat`, `box-overcoat`, `ulster`, on the peacoat), and the balmacaan (2026-10-28:
   `designs/balmacaan`, the split-sleeve version; the one-piece raglan sleeve isn't built) and the mantle
-  (2026-10-28: `designs/mantle`, on the balmacaan; its back-and-sleeve-in-one cut isn't built). Still to
-  use: the one-piece raglan sleeve and the mantle's back-and-sleeve-in-one cut. The surtout, fitted overcoat and full-length cape are drafted.
+  (2026-10-28: `designs/mantle`, on the balmacaan; its back-and-sleeve-in-one cut since 2026-12-24). Still to
+  use: the one-piece raglan sleeve. The surtout, fitted overcoat and full-length cape are drafted.
 - **Later Woman's Institute volumes**, held but not tracked: `gb_wi1924_draftingpatterndesigning`
   and `gb_wi1928_patterndesigningdraping` (US 1924, 1928; public domain). Check what each scan
   actually holds before planning on it.
