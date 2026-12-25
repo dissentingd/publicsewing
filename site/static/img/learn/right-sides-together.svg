@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Right sides together: the two outside faces touch, and the seam is sewn along the edge</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M60,240 H620 V680 H60 Z"/><path class="outline" d="M60,240 H620 V680 H60 Z"/>
+<circle class="seam" cx="110" cy="300" r="13"/>
+<circle class="seam" cx="110" cy="400" r="13"/>
+<circle class="seam" cx="110" cy="500" r="13"/>
+<circle class="seam" cx="110" cy="600" r="13"/>
+<path class="inside" d="M150,160 H620 V680 H150 Z"/><path class="outline" d="M150,160 H620 V680 H150 Z"/>
+<path class="bold" d="M584,160 V680"/>
+<path class="cloth" d="M150,680 L150,520 C230,530 290,600 300,680 Z"/><path class="edge" d="M150,680 L150,520 C230,530 290,600 300,680 Z"/>
+<circle class="seam" cx="184" cy="580" r="13"/>
+<circle class="seam" cx="184" cy="640" r="13"/>
+<circle class="seam" cx="236" cy="640" r="13"/>
+<text x="384" y="400">wrong side</text>
+<text x="360" y="90" style="font-size:28px">right sides inside</text>
+<path class="seam" d="M250,100 L120,226"/>
+</svg>

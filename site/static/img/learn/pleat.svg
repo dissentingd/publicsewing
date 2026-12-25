@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A pleat: a fold held at the top that opens out below</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M90,170 H678 L720,650 H48 Z"/><path class="outline" d="M90,170 H678 L720,650 H48 Z"/>
+<path class="cloth" d="M80,110 H688 V170 H80 Z"/><path class="outline" d="M80,110 H688 V170 H80 Z"/>
+<path class="hatch" d="M210,170 L225.14285714285714,650 H179.14285714285714 Z"/><path class="seam" d="M210,170 L225.14285714285714,650 H179.14285714285714 Z"/><path class="edge" d="M210,170 L179.14285714285714,650"/>
+<path class="hatch" d="M330,170 L362.2857142857143,650 H316.2857142857143 Z"/><path class="seam" d="M330,170 L362.2857142857143,650 H316.2857142857143 Z"/><path class="edge" d="M330,170 L316.2857142857143,650"/>
+<path class="hatch" d="M450,170 L499.42857142857144,650 H453.42857142857144 Z"/><path class="seam" d="M450,170 L499.42857142857144,650 H453.42857142857144 Z"/><path class="edge" d="M450,170 L453.42857142857144,650"/>
+<path class="hatch" d="M570,170 L636.5714285714286,650 H590.5714285714286 Z"/><path class="seam" d="M570,170 L636.5714285714286,650 H590.5714285714286 Z"/><path class="edge" d="M570,170 L590.5714285714286,650"/>
+<path class="outline" d="M48,650 H720"/>
+<path class="edge" d="M330,710 L430,710 M413.6,717.3 L430,710 L413.6,702.7 M346.4,702.7 L330,710 L346.4,717.3"/>
+</svg>

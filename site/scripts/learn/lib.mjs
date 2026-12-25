@@ -54,3 +54,7 @@ export const arrow = (x1, y1, x2, y2, both) => {
   const head = (x, y, b) => `M${(x - 18 * Math.cos(b - 0.42)).toFixed(1)},${(y - 18 * Math.sin(b - 0.42)).toFixed(1)} L${x},${y} L${(x - 18 * Math.cos(b + 0.42)).toFixed(1)},${(y - 18 * Math.sin(b + 0.42)).toFixed(1)}`
   return p('edge', `M${x1},${y1} L${x2},${y2} ${head(x2, y2, a)}${both ? ` ${head(x1, y1, a + Math.PI)}` : ''}`)
 }
+/** A coat's front as a flat piece, about 300 x 600, its front edge at x = 296 (the pocket bag's) */
+export const FRONT = 'M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z'
+/** A yarn: a line drawn as a tube */
+export const yarn = (d, w = 20, fill = '#fff') => `<path d="${d}" fill="none" stroke="#111" stroke-width="${w + 5}"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}"/>`

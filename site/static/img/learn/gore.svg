@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Gores: panels narrow at the waist and wide at the hem, sewn into a flared skirt</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M270,130 C330,150 438,150 498,130 L700,640 C520,700 248,700 68,640 Z"/><path class="outline" d="M270,130 C330,150 438,150 498,130 L700,640 C520,700 248,700 68,640 Z"/>
+<path class="hatch" d="M340,143 C368,146 400,146 428,143 L494,682 C420,690 348,690 274,682 Z"/><path class="edge" d="M340,143 C368,146 400,146 428,143 L494,682 C420,690 348,690 274,682 Z"/>
+<path class="edge" d="M302,138 L170,665 M466,138 L598,665"/>
+<path class="cloth" d="M266,96 C330,118 438,118 502,96 V130 C438,150 330,150 266,130 Z"/><path class="outline" d="M266,96 C330,118 438,118 502,96 V130 C438,150 330,150 266,130 Z"/>
+<text x="384" y="740" style="font-size:28px">one gore</text>
+</svg>

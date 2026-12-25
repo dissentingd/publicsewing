@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A dart: a wedge marked on flat cloth, and the shape it makes once stitched</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M50,130 H340 V640 H50 Z"/><path class="outline" d="M50,130 H340 V640 H50 Z"/>
+<path class="bold" d="M130,640 L195,300 L260,640"/>
+<circle class="ink" cx="195" cy="300" r="6"/>
+<path class="fine" d="M195,322 V640"/>
+<path class="edge" d="M150,676 L240,676 M223.6,683.3 L240,676 L223.6,668.7 M166.4,668.7 L150,676 L166.4,683.3"/>
+<path class="edge" d="M362,390 L424,390 M407.6,397.3 L424,390 L407.6,382.7"/>
+<path class="cloth" d="M450,130 H722 C740,300 716,500 670,620 C630,646 540,646 500,620 C456,500 432,300 450,130 Z"/><path class="outline" d="M450,130 H722 C740,300 716,500 670,620 C630,646 540,646 500,620 C456,500 432,300 450,130 Z"/>
+<path class="edge" d="M586,300 V640"/>
+<path class="fine" d="M586,300 C540,286 512,300 494,330 M586,300 C632,286 660,300 678,330 M560,330 C546,344 540,360 536,380 M612,330 C626,344 632,360 636,380"/>
+</svg>

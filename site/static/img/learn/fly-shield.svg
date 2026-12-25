@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>The fly shield: the strip behind the zip</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M60,130 H330 V690 H90 Z"/><path class="outline" d="M60,130 H330 V690 H90 Z"/>
+<path class="cloth" d="M708,130 H470 V690 H690 Z"/><path class="outline" d="M708,130 H470 V690 H690 Z"/>
+<path class="hatch" d="M330,130 H470 V560 C470,600 420,610 330,610 Z"/><path class="outline" d="M330,130 H470 V560 C470,600 420,610 330,610 Z"/>
+<path class="cloth" d="M50,80 H340 V136 H50 Z"/><path class="outline" d="M50,80 H340 V136 H50 Z"/>
+<path class="cloth" d="M462,80 H718 V136 H462 Z"/><path class="outline" d="M462,80 H718 V136 H462 Z"/>
+<path class="edge" d="M330,136 L388,500 M470,136 L400,500 V600"/>
+<path d="M338,150 L388,490 M462,150 L400,490" fill="none" stroke="#111" stroke-width="9" stroke-dasharray="5 5" stroke-linecap="butt"/>
+<rect class="edge" x="384" y="470" width="20" height="34" rx="5" style="fill:#fff"/>
+<text x="400" y="740">shield</text>
+<path class="seam" d="M400,712 V590"/>
+</svg>

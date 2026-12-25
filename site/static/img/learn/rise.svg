@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>The rise: from the crotch up to the waist</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M224,80 H544 L600,700 H424 L384,330 L344,700 H168 Z"/><path class="outline" d="M224,80 H544 L600,700 H424 L384,330 L344,700 H168 Z"/>
+<path class="cloth" d="M224,50 H544 V92 H224 Z"/><path class="outline" d="M224,50 H544 V92 H224 Z"/>
+<path class="seam" d="M384,92 V330"/>
+<path class="fine" d="M384,330 H680 M544,50 H680"/>
+<path class="edge" d="M664,54 L664,326 M656.7,309.6 L664,326 L671.3,309.6 M671.3,70.4 L664,54 L656.7,70.4"/>
+<text x="664" y="370">rise</text>
+</svg>
