@@ -48,7 +48,7 @@ pieces:
       sx: hx * apronSweep
       sy: waistToFloor * apronLength / 39
     points:
-      - [-24.875 * hx, -1 * sy] # 22
+      - [skirt.apron.shortX, skirt.apron.shortY] # 22, on 21-22 as far as the back's 30-32 is long
       - [skirt.apron.wingX, skirt.apron.wingY] # 21
       - [-11.625 * hx, -4.5 * sy] # 20
       - [-13.5 * hx, 0]
@@ -60,7 +60,7 @@ pieces:
       - [0, 2 * sy] # 3
       - [6.375 * hx + skirt.apron.front, 0] # 8
       - [7.625 * hx + (22 * sx - 7.625 * hx) * 7 / 34, 7 * sy] # on 9-10, where the shaping from 8 ends
-      - [22 * sx, 34 * sy] # 10
+      - [skirt.apron.hemX, skirt.apron.hemY] # 10, on 9-10 as far as the back's 38-43 is long
       - [15 * sx, 36.5 * sy]
       - [8 * sx, 38.5 * sy]
       - [0, 39 * sy] # 7

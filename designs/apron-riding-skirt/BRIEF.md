@@ -20,7 +20,7 @@ Part II is separately drafted from the centre back. Its left hem extends 14¼ in
 |---|---|---|
 | Two asymmetric shapes | Part I and Part II on separate plates | Two single-cut polygon pieces, with source point coordinates scaled from the 40-inch hip |
 | Waist | 26½ in: 8 to 11 and 20 to 21 on Part I, 38 to 30 on Part II less its two darts, about 25½ in along straight lines | The wearer's own with `waistEase` 3% (ours). Every dart and side-seam top gives up the same share of its shaping; the darts go when under 5 mm is left |
-| Side seams | Shaped from 8, 30 and 38 into straight lines 6 to 7 in below the waist | The same points and lines, in two straight steps |
+| Side seams | Shaped from 8, 30 and 38 into straight lines 6 to 7 in below the waist | The same points and lines, in two straight steps. Scaled to other figures the front's edges come out up to 6 cm longer or shorter than the back's, so points 22 and 10 are moved along their own lines until both seams match (ours) |
 | Length | Point A to 7 and 24 to 29: 39 in | `apronLength` 92% of the adult model's waist-to-floor measurement, about 39 in |
 | Sweep | Part I point 23: 30¼ in from 6; point 10: 22 in from 5 | The hem's coordinates scaled from the hip, times `apronSweep`; the hips and waist keep their width |
 | Back opening | 10–11 in below point 38 | `openingLength` 27% of length, marked by a notch |
@@ -28,7 +28,7 @@ Part II is separately drafted from the centre back. Its left hem extends 14¼ in
 | Short tab | 1½ in long, "attached to Part I from point 15 up" | Longer (ours): point 15 is 4¼ in below the button on Part II, which a 1½ in tab can't reach. `tabLength` 130% of that drop, to trim at a fitting; six tenths of the strap's width |
 | Waist and opening | An opening; no finish given | A waistband (`waistbandHeight` 3% of waist to floor), with a buttoned stand and facing at the opening (ours) |
 
-The source's long curved edges are represented by short straight sections between measured points. Any back darts are marked for sewing. Mitchell's waist is about two thirds of his hip and most people's is nearer four fifths, so on most figures they are much narrower than his, or gone. The source does not specify an exact side-seam assembly, so the brief's order below is a proposed construction sequence. The original 37/38-inch worn front and back lengths are not reproduced directly: the point drafts reach 39 inches from their construction origins, which is the length used here. The front and back side lengths may need easing and levelling in muslin. The button's final position is deliberately a fitting decision, as Mitchell directs.
+The source's long curved edges are represented by short straight sections between measured points. Any back darts are marked for sewing. Mitchell's waist is about two thirds of his hip and most people's is nearer four fifths, so on most figures they are much narrower than his, or gone. The source does not specify an exact side-seam assembly, so the brief's order below is a proposed construction sequence. The original 37/38-inch worn front and back lengths are not reproduced directly: the point drafts reach 39 inches from their construction origins, which is the length used here. The hem may need levelling in muslin. The button's final position is deliberately a fitting decision, as Mitchell directs.
 
 ## Pieces
 
@@ -39,7 +39,7 @@ Cut one of each: front apron (Part I), back apron (Part II), leg strap, short bu
 Proposed making-up order for this unsewn draft:
 
 1. On the front apron (1), close the K knee dart: bring the side piece's inner edge to the slanted edge beside the front waist. The inner edge is the longer, so ease it over the knee. Sew any D darts in the back apron (2).
-2. Join the aprons at the S short side seam and the L long side seam, leaving L open above its notches. Lengths may differ a little; match them at the waist and level the hem.
+2. Join the aprons at the S short side seam and the L long side seam, leaving L open above its notches. Match both from the waist down.
 3. At the O opening, fold the stand (6) along its middle and sew it to the back apron's edge, so that it extends under the front. Sew the facing (7) to the front apron's edge and turn it in. Stitch across both at the foot of the opening.
 4. Interface the waistband (5). Sew it to the W waist from the front edge of the opening round to the back edge and on over the stand, matching its notches to the knee dart and the short side seam. Fold it over and finish it inside.
 5. Finish the cutaway and hem edges. Level the long hem in a muslin before cutting final cloth.

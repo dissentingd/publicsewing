@@ -17,7 +17,8 @@ const EACH = (ROOM.front + ROOM.left + ROOM.right + ROOM.wing) / 4
  * 30), wingX, wingY (point 21, moved along the waist), share, finished, toKnee and toShort (round the
  * finished waist from 8 to the knee dart and to the short side seam) }; and, for an opening `opening` inches
  * down the long side seam from 38 with the hem's coordinates times `sweep`: opening (its length along the
- * seam, mm), openX, openY (its end on Part I) and backX, backY (on Part II) }
+ * seam, mm), openX, openY (its end on Part I) and backX, backY (on Part II) }. The front's edges are cut to the back's
+ * length at both side seams, along their own lines: shortX, shortY (point 22) and hemX, hemY (point 10).
  */
 export function draftApronWaist({ store, part }, { waist, x, y, sweep = 1, opening = 10.5 }) {
   const len = (...pts) => pts.slice(1).reduce((sum, p, i) => sum + Math.hypot((p[0] - pts[i][0]) * x, (p[1] - pts[i][1]) * y), 0)
@@ -53,8 +54,18 @@ export function draftApronWaist({ store, part }, { waist, x, y, sweep = 1, openi
   const out = (22 * sweep - 7.625) / 34
   const hip = [(7.625 + 7 * out) * x, 7 * y]
   const past = (length - Math.hypot(hip[0] - 6.375 * x - found.front, hip[1])) / Math.hypot(out * x, y) // inches below it
+  // Mitchell's side seams match at his own measures only: across and down scale differently, and the front's
+  // edges lean more than the back's. So the front's ends go to where they're as long as the back's
+  const mm = ([ax, ay], [bx, by]) => Math.hypot(bx - ax, by - ay)
+  const short = mm([7.25 * x + found.right, 0], [9.25 * x, 6 * y]) + mm([9.25 * x, 6 * y], [10 * x, 12 * y])
+  const from21 = [-24.875 * x - found.wingX, -y - found.wingY]
+  const toEnd = short / Math.hypot(...from21)
+  const long = mm(back, bend) + mm(bend, [-14.25 * sweep * x, 36.5 * y])
+  const toHem = (long - mm([6.375 * x + found.front, 0], hip)) / Math.hypot(out * x, y)
   store.set('skirt.apron', {
     ...found, toKnee, toShort, opening: length,
+    shortX: found.wingX + from21[0] * toEnd, shortY: found.wingY + from21[1] * toEnd,
+    hemX: hip[0] + out * x * toHem, hemY: hip[1] + y * toHem,
     openX: hip[0] + out * x * past, openY: hip[1] + y * past, backX: (-8 - opening * lean) * x, backY: (0.625 + opening) * y,
   })
   return part

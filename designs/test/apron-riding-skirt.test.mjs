@@ -30,8 +30,13 @@ for (const [variant, options] of Object.entries({ default: {}, plain: { apronSwe
       const [a, b] = [xs('partI'), xs('partII')]
       const hips = a[1] - a[0] + a[3] - a[2] + b.at(-1) - b[0]
       assert.ok(hips > measurements.hips * 1.05, `hips ${hips.toFixed(0)} on a body of ${measurements.hips}`)
-      // The long side seam's two edges, and the darts' width on both sides
-      near(line('partI', 10, 11, 12), line('partII', 0, 14, 13), line('partII', 0, 14, 13) * 0.07, 'long side seam')
+      // Both side seams match, front and back, and the hem still runs down from their feet
+      near(line('partI', 10, 11, 12), line('partII', 0, 14, 13), 0.5, 'long side seam')
+      near(line('partI', 1, 0), line('partII', 2, 3, 4), 0.5, 'short side seam')
+      const corner = parts['apron-riding-skirt.partI'].points
+      assert.ok(corner.c12.y < corner.c13.y && corner.c12.x > corner.c13.x + 20, 'hem runs on from the long side seam')
+      assert.ok(corner.c0.x < corner.c1.x - 40 && corner.c0.y > corner.c1.y && corner.c0.y < corner.r1.y - 100, 'free edge below the short side seam')
+      // The darts' width on both sides
       if (darts) near(marks.mark0.start().dist(marks.mark1.start()), marks.mark2.start().dist(marks.mark3.start()), 0.1, 'back darts alike')
       near(store.get('polygon.longStrap').width, measurements.knee * (options.legStrapLength ?? 1.25), 0.5, 'leg strap length')
       const at = (k, name) => parts[`apron-riding-skirt.${k}`].snippets[name].anchor
