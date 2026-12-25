@@ -21,6 +21,7 @@ options:
   cuffEase: { pct: 100, min: 40, max: 160, of: wrist, menu: fit }
   seatEase: { pct: 12, min: 4, max: 30, of: seat, menu: fit }
   # The wearer's figure (blocks/fit.mjs), ours: x the back length to the waist. 0 changes nothing
+  fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
@@ -45,7 +46,7 @@ pieces:
   back:
     from: brian.back
     hide: tree
-    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, fitStance, fitBack, fitChest]
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, fitMeasured, fitStance, fitBack, fitChest]
     ops:
       - coatBack: {}
 
@@ -53,6 +54,7 @@ pieces:
     from: brian.front
     hide: tree
     measurements: [seat, waist, waistToSeat]
+    optionalMeasurements: [hpsToWaistFront]
     options: [buttonExtension, buttons, hemCurve, frontDrop, facingWidth, breastPocket, lowerPockets, pocketShape]
     let:
       ext: chest * buttonExtension

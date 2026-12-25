@@ -18,6 +18,7 @@ about:
 
 options:
   # The figure settings are tried on the chore coat first
+  fitMeasured: { bool: false, menu: false }
   fitStance: { pct: 0, menu: false }
   fitBack: { pct: 0, menu: false }
   fitChest: { pct: 0, menu: false }

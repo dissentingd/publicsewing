@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { ChoreCoat } from '../chore-coat/src/index.mjs'
 import { Jacket } from '../suit-jacket/src/index.mjs'
+import { MEASURED_LIMIT } from '../blocks/fit.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
 
 const settings = {
@@ -27,6 +28,26 @@ const read = (Design, measurements, options) => {
 }
 
 for (const [name, Design] of [['chore coat', ChoreCoat], ['suit jacket', Jacket]]) {
+  // The front's own length, when it's been measured (`fitMeasured`, on)
+  test(`${name}: the measured front length`, () => {
+    for (const [set, measurements] of Object.entries(sets)) {
+      const { hpsToWaistFront, ...without } = measurements
+      const off = read(Design, measurements, { fitMeasured: false })
+      const on = read(Design, measurements, {})
+      const most = measurements.hpsToWaistBack * MEASURED_LIMIT
+      near(off.f.cfNeck.y - on.f.cfNeck.y, hpsToWaistFront - measurements.hpsToWaistBack, 0.1, `${set}: CF neck`)
+      near(on.b.cbNeck.y, off.b.cbNeck.y, 0.01, `${set}: the back stays`)
+      near(on.coat.back.shoulder, on.coat.front.shoulder, 0.5, `${set}: shoulder seams`)
+      // Not entered: as long as the back. A slip: no further than the limit
+      near(read(Design, without, {}).f.cfNeck.y, off.f.cfNeck.y, 0.01, `${set}: not measured`)
+      for (const [slip, by] of [[hpsToWaistFront * 3, most], [hpsToWaistFront / 3, -most]]) {
+        const pattern = new Design({ measurements: { ...measurements, hpsToWaistFront: slip }, sa: 10 }).draft()
+        assert.deepEqual(pattern.setStores[0].logs.error, [], `${set}: drafts at ${slip}`)
+        const f = Object.entries(pattern.parts[0]).find(([k, v]) => k.endsWith('.front') && !v.hidden)[1].points
+        near(off.f.cfNeck.y - f.cfNeck.y, by, 0.1, `${set}: held to the limit`)
+      }
+    }
+  })
   for (const [set, measurements] of Object.entries(sets)) {
     test(`${name}: figure settings at ${set}`, () => {
       const plain = read(Design, measurements, {})

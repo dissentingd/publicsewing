@@ -731,6 +731,8 @@ export function designFromSpec(spec) {
     }
     options = { ...options, ...ctx.options(p) }
     if (measurements.length) part.measurements = measurements
+    // Used when the wearer has entered them; the design drafts without
+    if (p.optionalMeasurements) part.optionalMeasurements = p.optionalMeasurements
     if (Object.keys(options).length) part.options = options
     part.draft = (sh) => {
       // `if:` an option expression; when false the piece isn't cut (as a block part hides itself:

@@ -6,11 +6,24 @@
 // - `fitStance` (x hpsToWaistBack): forward (stooped) if positive: the back opens at the centre, level with
 //   the armhole pitch, tapering to nothing at the armhole. Backward (very upright) if negative: the front does.
 // - `fitBack`, `fitChest` (x hpsToWaistBack): the back or the front made longer or shorter across that line.
+// - `fitMeasured` (true): the front given the wearer's own front length. The blocks draft it to the back's; the
+//   difference between the two measurements is taken up across the same line, before `fitChest`. The front
+//   measurement is optional: without it the front keeps the back's length.
 //
 // The centre stays straight and the shoulder and neckline keep their lengths. The armhole changes where it
 // must, and its new length is stored for the sleeve.
 
 const value = (options, name) => (name in options ? options[name] : 0)
+
+/** The most the two measured lengths may move the front, x hpsToWaistBack: past this it's a slip, or a bust a dart should take */
+export const MEASURED_LIMIT = 0.06
+
+/** How much longer (mm) the wearer's front is than the back, from the neck point to the waist */
+function measuredFront(options, measurements) {
+  if (!value(options, 'fitMeasured') || !('hpsToWaistFront' in measurements) || !(measurements.hpsToWaistFront > 0)) return 0
+  const most = measurements.hpsToWaistBack * MEASURED_LIMIT
+  return Math.max(-most, Math.min(most, measurements.hpsToWaistFront - measurements.hpsToWaistBack))
+}
 
 /** Where the back's own points are kept while the front, which FreeSewing drafts from the back, is drawn */
 const KEPT = ['fit', 'back']
@@ -18,7 +31,7 @@ const KEPT = ['fit', 'back']
 function adjust(sh, side) {
   const { points, paths, Path, options, measurements, store } = sh
   const scale = measurements.hpsToWaistBack
-  const longer = scale * value(options, side === 'back' ? 'fitBack' : 'fitChest')
+  const longer = side === 'back' ? scale * value(options, 'fitBack') : scale * value(options, 'fitChest') + measuredFront(options, measurements)
   const stance = scale * value(options, 'fitStance') * (side === 'back' ? 1 : -1)
   const open = Math.max(0, stance)
   if (Math.abs(longer) < 0.01 && open < 0.01) return

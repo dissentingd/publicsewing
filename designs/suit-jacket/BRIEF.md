@@ -28,12 +28,16 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 | Lining | The topcoat's: `lining` on (back-neck facing, front, side panel, back and sleeve linings), `insidePockets` on |
 
 ## Fitting the figure
+**The front's own length** (`fitMeasured`, on; 2026-12-25). The block drafts the front to the wearer's back length. When the front length,
+neck point to waist (`hpsToWaistFront`), has been measured too, the difference is taken up level across the front above the middle of the
+armhole: about 1 cm shorter on FreeSewing's men's sets, ½ cm longer on the women's, none on the children's (their sets copy the back's). It's
+capped at 6% of the back length: a full bust needs a dart, which this has none of. The measurement is optional.
+
 Three settings for figures the measurements don't describe, ours (2026-12-25, `blocks/fit.mjs`), all 0 by default. Each is a
 share of the back length to the waist and changes the pattern only above the middle of the armhole:
 - `fitStance`: up for a stoop, which opens the back at CB, tapering to nothing at the armhole; down for a very upright stance,
   which opens the front the same way.
-- `fitBack`, `fitChest`: the back or the front longer or shorter, level across. The back already follows the wearer's own back
-  length; the front is given the same length, so `fitChest` is the one to try when the two differ.
+- `fitBack`, `fitChest`: the back or the front longer or shorter, level across, where the measurements don't settle it.
 
 The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
 adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.

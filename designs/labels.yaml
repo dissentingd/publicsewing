@@ -890,6 +890,11 @@ options:
   standCurve:
     title: Stand curve
     description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
+  fitMeasured:
+    title: Use my front length
+    description: >
+      Gives the front its own length from your neck-to-waist measurement at the front. Without that measurement, or
+      with this off, the front is as long as the back.
   fitStance:
     title: Stance
     description: >
@@ -905,8 +910,9 @@ options:
   fitChest:
     title: Upper chest length
     description: >
-      Makes the front longer or shorter between the neck and the middle of the armhole. The pattern gives the front the back's
-      length, so lower it if spare cloth lies in a fold across the upper chest, and raise it if the front pulls up.
+      Makes the front longer or shorter between the neck and the middle of the armhole. Lower it if spare cloth lies in a
+      fold across the upper chest, and raise it if the front pulls up. Measure your front length first: the pattern
+      follows it when it's entered.
   collarEnd:
     title: Collar end
     description: >
