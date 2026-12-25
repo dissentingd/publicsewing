@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { ShellTop } from '../shell-top/src/index.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
-import { along, onSeam } from './bodice-checks.mjs'
+import { along, onSeam, checkWaist } from './bodice-checks.mjs'
 
 const variants = {
   default: {},
@@ -14,6 +14,7 @@ for (const [variant, options] of Object.entries(variants)) for (const [set, meas
   test(`shell top ${variant}: ${set}`, () => {
     const pattern = new ShellTop({ measurements, options, sa: 10 }).draft()
     const store = checkClean(pattern)
+    checkWaist(pattern, 'shell-top.back', 'shell-top.front')
     const b = pattern.parts[0]['shell-top.back']
     const f = pattern.parts[0]['shell-top.front']
     near(store.get('bodice.hip.front').side, store.get('bodice.hip.back').side, 0.5, 'hip side seams')

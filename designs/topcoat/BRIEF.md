@@ -27,6 +27,28 @@ welts, a turn-down collar and two-piece sleeves. Our defaults are guided by its 
 | Sleeves | FreeSewing's two-part sleeve fitted to the armhole; `cuffEase` 85% of the wrist |
 | Lining | `lining` on: the facing runs to the shoulder and meets a back-neck facing `neckFacingWidth` 14% of neck deep; a front lining from the facing to the front seam, the side panel and sleeves cut again from lining, a back lining below the neck facing with `liningPleat` 2.5% of chest extra at CB (cut in pairs above the vent); `insidePockets` on: a welt in the left front lining at the chest line, half the front's width long |
 
+## Before you sew
+Our own advice for this coat at its default options.
+
+1. **Pick the cloth.** A medium-weight [woven](https://publicsewing.org/learn#woven) wool coating that presses well, and a smooth [lining](https://publicsewing.org/learn#lining) fabric.
+   Avoid very thick or loosely woven wool for a first try: the pocket [welts](https://publicsewing.org/learn#welt) and [lapels](https://publicsewing.org/learn#lapel) fold it several times.
+2. **Gather the rest.** Iron-on or sew-in [interfacing](https://publicsewing.org/learn#interfacing), matching thread, a [needle](https://publicsewing.org/learn#machine-needle) for heavy cloth, four coat
+   buttons and a [press cloth](https://publicsewing.org/learn#press-cloth). A [tailor's ham](https://publicsewing.org/learn#tailor-s-ham) helps with the collar and sleeves. If you change the button
+   count, buy that many.
+3. **Shrink the wool first.** Steam it all over with the [iron](https://publicsewing.org/learn#iron) held just above it and let it dry flat, or
+   ask a dry cleaner to do it. Pressing can shrink wool that hasn't been steamed.
+4. **Make a [muslin](https://publicsewing.org/learn#muslin).** Try the coat in cheap cloth, over what you'll wear under it. Coat wool is
+   expensive, and the fit is hard to change once the pockets are cut.
+5. **Print and check.** Print at 100% and [measure the test square](https://publicsewing.org/sew-and-test#print) before cutting.
+6. **Lay out and cut.** Keep each [grainline](https://publicsewing.org/learn#grainline) parallel to the [selvedge](https://publicsewing.org/learn#selvedge). If the wool has a [nap](https://publicsewing.org/learn#nap), lay
+   every piece the same way up. The cloth, lining and interfacing are cut separately, so follow the
+   label on each piece. The side panel **3** and sleeves **4** and **5** are cut again in lining.
+7. **Cut the interfacing.** The labels ask for it on one collar layer **6** and the pocket welts **10** and **16**.
+   Most wool coats also want it on the fronts **1** and [facings](https://publicsewing.org/learn#facing) **7**: cut it from those same pieces.
+8. **Mark the cloth.** Copy the [notches](https://publicsewing.org/learn#notch), [centre front](https://publicsewing.org/learn#centre-front-and-back), pocket openings, button positions and the top of
+   the [vent](https://publicsewing.org/learn#vent). Use thread or [chalk](https://publicsewing.org/learn#tailor-s-chalk) on wool, not a pen.
+9. **Try a scrap.** Make one whole welt pocket in spare wool and lining before you cut into the fronts.
+
 ## Construction order
 1. If lower pockets are selected, make their P welts and bags in the foreparts while they are flat.
 2. If a breast pocket is selected, make its P8 welt and bag before closing the coat body.

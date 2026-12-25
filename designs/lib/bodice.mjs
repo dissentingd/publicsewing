@@ -66,8 +66,8 @@ export function draftBodiceWaist(sh, { which, overlap = 0 }) {
   const [start, l, r, end] = front
     ? [points.cfHem, points.waistDartLeft, points.waistDartRight, points.sideHem]
     : [points.waistCenter, points.dartBottomLeft, points.dartBottomRight, points.waistSide]
-  // Bella leaves the front's waist dart out on figures whose waist is as big as the chest
-  const dart = front ? l && r && l.dist(r) > 0.5 : true
+  // Closed on figures whose waist is as big as the chest: the back's points meet, the front's cross
+  const dart = l && r && r.x - l.x > 0.5
   const seam = dart ? start.dist(l) + r.dist(end) : start.dist(end)
   const dartX = dart ? (l.x + r.x) / 2 - start.x : (end.x - start.x) / 2
   store.set(`bodice.waist.${which}`, { seam: seam + overlap, dartX, dart: dart ? l.dist(r) : 0 })

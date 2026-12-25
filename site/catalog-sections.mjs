@@ -1,6 +1,5 @@
 // Browsing hierarchy for the Designs index. These ids refer to catalog entries, including
 // linked Open+Pattern designs. Assign each entry once; the generator checks this list.
-// Drafting blocks intentionally remain outside this hierarchy.
 const section = (id, label, ids) => ({ id, label, ids: ids.trim().split(/\s+/) })
 
 export const designGroups = [
@@ -15,7 +14,7 @@ export const designGroups = [
     section('utility-jackets', 'Utility jackets', `openpattern-british-army-cs95-field-combat-smock field-jacket hunting-coat openpattern-swiss-m70-field-jacket openpattern-us-army-acu-jacket-2014 openpattern-us-army-bdu-jacket-1981 openpattern-us-army-m65-jacket openpattern-us-army-tropical-combat-jacket openpattern-us-tactical-smock`),
     section('everyday-jackets', 'Work & everyday jackets', `barbers-coat boys-work-coat chore-coat devon jett kimono-jacket military-tunic painters-jacket pantry-jacket scout-coat`),
     section('suit-jackets', 'Suit jackets', `boys-suit-jacket dinner-jacket jaeger sack-coat smoking-jacket suit-jacket tailored-jacket`),
-    section('dress-jackets', 'Shaped & dress jackets', `double-dart-jacket eton-jacket fitted-jacket frock-coat norfolk-jacket prince-albert-jacket tailcoat`),
+    section('dress-jackets', 'Shaped & dress jackets', `collarless-jacket double-dart-jacket eton-jacket fitted-jacket frock-coat norfolk-jacket prince-albert-jacket tailcoat`),
   ] },
   { id: 'upper-layers', label: 'Upper layers', image: 'dress-shirt', sections: [
     section('shirts-overshirts', 'Shirts & overshirts', `button-middy dress-shirt formal-shirt service-shirt simon simone openpattern-swiss-m59-field-shirt openpattern-m83-swiss-overshirt`),

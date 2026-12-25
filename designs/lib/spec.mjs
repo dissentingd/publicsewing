@@ -78,6 +78,7 @@ import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
 import { draftDungareeBack } from './dungarees.mjs'
 import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout, jacketPanelPart, flyPart } from './jacket.mjs'
+import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
@@ -87,6 +88,7 @@ import { bodysuitPanelPart, bodysuitGussetPart, bodysuitSleevePart } from './bod
 import { markStormFlap, stormFlapPart } from './storm-flap.mjs'
 import { dungareeSkirtPart, dungareeBibPart } from './dungaree-dress.mjs'
 import { prepareMap } from './pattern-map.mjs'
+import { cutLabelPlugin } from './cut-label.mjs'
 
 const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble, hat, flat: { parts: {}, landmarks: {} } }
 /** FreeSewing library parts a piece can use as is (`part: library`) */
@@ -161,6 +163,8 @@ export const operations = {
   boxLayout: { run: draftBoxLayout, literal: ['sleeveStore'] },
   boxSkirtLayout: { run: draftBoxSkirtLayout },
   jacketLayout: { run: draftJacketLayout, literal: ['sleeveStore'] },
+  // A collarless jacket with one side panel between armhole seams (lib/side-panel.mjs)
+  sidePanelLayout: { run: draftSidePanelLayout },
   // A three-piece body (lib/body3.mjs): back panel, then the forepart
   body3Back: { run: draftBody3Back },
   body3Front: { run: draftBody3Front },
@@ -279,7 +283,7 @@ const factories = {
   raglanSleeve: (p, ctx) =>
     raglanSleevePart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
   raglanBackSleeve: (p, ctx) =>
-    raglanBackSleevePart({ name: p.name, from: ctx.parts[p.from], front: ctx.parts[p.front], after: ctx.after(p), nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
+    raglanBackSleevePart({ name: p.name, from: ctx.parts[p.from], front: ctx.parts[p.front], after: ctx.after(p), nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if), args: (sh) => evalMap({ width: p.width, cuff: p.cuff, hollow: p.hollow, bonus: p.bonus }, lookupIn(sh, ctx.block, {}), {}) }),
   // One panel of a back cut across the body; `from` is the hidden whole back
   // `gather` (the body panel): cloth added at the fold, gathered into the yoke
   backPanel: (p, ctx) =>
@@ -477,6 +481,9 @@ const factories = {
       lining: p.lining === undefined ? false : enabledBy(p.lining),
       enabled: enabledBy(p.if),
     }),
+  // Its peplum, front or back (`which`), and its one-piece sleeve (lib/side-panel.mjs); sizes in `let`
+  peplum: (p, ctx) => peplumPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  setInSleeve: (p, ctx) => setInSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, lining: p.lining === undefined ? undefined : enabledBy(p.lining), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A jacket's fly-front button strip: `width` x the lap (lib/jacket.mjs)
   fly: (p, ctx) => flyPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, width: (sh) => evaluate(p.width ?? 1.5, lookupIn(sh, ctx.block, {})), enabled: enabledBy(p.if) }),
   sideBody: (p, ctx) =>
@@ -765,5 +772,5 @@ export function designFromSpec(spec) {
   // A pattern map rides in the design's data, so the exporters find it in the browser too
   const patternMap = prepareMap(spec)
   const data = patternMap ? { ...spec.about, patternMap } : spec.about
-  return { Design: new Design({ data, parts: Object.values(parts) }), parts, about: spec.about }
+  return { Design: new Design({ data, parts: Object.values(parts), plugins: [cutLabelPlugin] }), parts, about: spec.about }
 }

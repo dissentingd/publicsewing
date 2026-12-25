@@ -92,7 +92,7 @@ pieces:
     after: [backBase]
     hide: { self: true, from: true, inherited: true }
     options: all
-    measurements: [chest, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
+    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
     let:
       # Half the seat less half the waist, with ease; the CB and under-arm seams take their
       # shares of it, scaled down where that would leave less than about 6% ease round the waist (Breanna's waist comes out a few % under its waistEase)
@@ -101,6 +101,7 @@ pieces:
     ops:
       - jacketBase: { side: front }
       - jacketLayout:
+          waistGirth: waist * (1 + waistEase)
           seat: seat * (1 + seatEase)
           hipDepth: waistToSeat
           length: waistToFloor * lengthBelowWaist

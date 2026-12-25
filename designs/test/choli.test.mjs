@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Choli } from '../choli/src/index.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
-import { along, onSeam } from './bodice-checks.mjs'
+import { along, onSeam, checkWaist } from './bodice-checks.mjs'
 
 const variants = {
   default: {},
@@ -15,6 +15,7 @@ for (const [variant, options] of Object.entries(variants)) for (const [set, meas
   test(`choli ${variant}: ${set}`, () => {
     const pattern = new Choli({ measurements, options, sa: 10 }).draft()
     const store = checkClean(pattern)
+    checkWaist(pattern, 'choli.back', 'choli.front')
     const b = pattern.parts[0]['choli.back']
     const f = pattern.parts[0]['choli.front']
     near(store.get('bodice.hip.front').side, store.get('bodice.hip.back').side, 0.5, 'side seams below waist')

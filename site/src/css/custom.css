@@ -221,8 +221,9 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
 .design-hero-copy { padding-top: 0.5rem; font-size: 1.05rem; line-height: 1.7; }
 .design-hero-copy .alert { margin: 0 0 1.5rem; }
 .design-eyebrow { color: var(--ifm-color-emphasis-700); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 1rem; }
-.design-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 0 1.5rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); margin-bottom: 2.5rem; }
-.design-jump a { display: inline-block; padding: 0.55rem 0.85rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 4px; font-weight: 600; text-decoration: none; }
+.design-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0 1rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); margin: 1rem 0 1.5rem; }
+.design-page #pattern-map-title, .design-page #the-brief { scroll-margin-top: calc(var(--ifm-navbar-height) + 0.75rem); }
+.design-jump a { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 4px; font-size: 0.92rem; font-weight: 600; text-decoration: none; }
 .design-jump a:hover, .design-jump a:focus-visible { border-color: var(--ifm-color-primary); background: var(--ifm-color-emphasis-100); }
 .design-pieces, .design-construction { margin: 2rem 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--ifm-color-emphasis-300); border-radius: 5px; }
 .design-pieces { background: var(--ifm-color-emphasis-100); }
@@ -426,10 +427,10 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
 .wardrobe-research { padding: 0.08rem 0.35rem; border: 1px dashed var(--ifm-color-emphasis-500); border-radius: 3px; color: var(--ifm-color-emphasis-700); font-size: 0.72rem; font-weight: 400; }
 
 /* The Learn page's index: room for an illustration on each entry */
-.learn-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
+.learn-index { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
 .learn-term { padding: 1rem; border: 1px solid var(--ifm-color-emphasis-300); scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem); }
 .learn-term:target { border-color: var(--ifm-color-primary); }
-.learn-term img { display: block; width: 100%; margin-bottom: 0.75rem; }
+.learn-term img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 0.75rem; } /* the ratio holds its space until it loads, or links to an entry land short */
 .learn-term dt { margin-bottom: 0.25rem; }
 .learn-term dd { margin: 0; font-size: 0.9rem; line-height: 1.5; }
 
@@ -468,9 +469,9 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
 .design-catalog-dots { flex: none; color: var(--ifm-color-primary); font-size: 0.72rem; letter-spacing: 0.05em; white-space: nowrap; }
 .design-catalog-dots span { color: var(--ifm-color-emphasis-300); }
 .design-catalog-row-kind { flex: none; color: var(--ifm-color-emphasis-700); font-size: 0.7rem; }
-.sidebar-section-link { margin-top: 0.5rem; font-weight: 750; }
-.sidebar-subsection-link { padding-left: 0.6rem; font-size: 0.9rem; font-weight: 650; }
-.sidebar-design-link { padding-left: 1.25rem; font-size: 0.86rem; }
+.sidebar-section > .menu__list-item-collapsible { font-weight: 750; }
+.sidebar-subsection > .menu__list-item-collapsible, .sidebar-subsection > .menu__link { font-size: 0.9rem; font-weight: 650; }
+.sidebar-design-link { font-size: 0.86rem; font-weight: 400; }
 @media (max-width: 600px) {
   .design-catalog-thumb { width: 34px; height: 34px; }
   .design-catalog-row { padding: 0.5rem; gap: 0.35rem; }
