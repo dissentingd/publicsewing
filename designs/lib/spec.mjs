@@ -83,6 +83,7 @@ import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout
 import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftApronWaist } from './apron-skirt.mjs'
+import { straightSkirtPart, godetPart } from './straight-skirt.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
 import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
@@ -242,6 +243,10 @@ const factories = {
   bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitSleeve: (p, ctx) => bodysuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A straight skirt's front or back (`which`), whole or as a `panel` (centre, side), and the godets for a
+  // panelled one (lib/straight-skirt.mjs); sizes in `let`
+  straightSkirt: (p, ctx) => straightSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  godet: (p, ctx) => godetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A dungaree dress's skirt quarter and bib (`which: front` or `back`), on the fold; their sizes in `let`
   dungareeSkirt: (p, ctx) => dungareeSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   dungareeBib: (p, ctx) => dungareeBibPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),

@@ -249,7 +249,7 @@ elements:
   skirt-divided:
     { name: Divided skirt, group: skirt, status: covered, lib: [culotte], seen: [culottes, riding-skirt] }
   skirt-pencil:
-    { name: Straight pencil skirt with a vent, group: skirt, status: partial, lib: [skirtLayout], note: "No back vent on skirts", freesewing: [penelope], queue: "M26" }
+    { name: Straight pencil skirt with a vent, group: skirt, status: covered, lib: [straightSkirt], seen: [straight-skirt], freesewing: [penelope] }
   skirt-tiered:
     { name: Tiered skirt, group: skirt, status: covered, lib: [polygon], seen: [tiered-skirt] }
 
@@ -301,7 +301,7 @@ elements:
   hem-side-slits:
     { name: Side slits, group: hem, status: covered, lib: [yokeSide], seen: [work-shirt] }
   vent-back:
-    { name: Back vent, group: hem, status: covered, lib: [backVent, body3Back], seen: [suit-jacket, overcoat] }
+    { name: Back vent, group: hem, status: covered, lib: [backVent, body3Back, straightSkirt], seen: [suit-jacket, overcoat, straight-skirt] }
   front-cutaway:
     { name: Cutaway or pointed front, group: hem, status: covered, lib: [coatFront.chamfer, body3Front.cutaway], seen: [waistcoat, db-waistcoat, dinner-jacket] }
   front-drop:

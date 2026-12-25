@@ -31,7 +31,7 @@ export const designGroups = [
     section('shorts', 'Shorts', `ashley percy shale shorts`),
     section('breeches', 'Breeches & knee-length trousers', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs knee-pants`),
     section('full-skirts', 'Full & pleated skirts', `circular-skirt gathered-skirt kilt pleated-skirt sandy tiered-skirt`),
-    section('fitted-skirts', 'Fitted & panelled skirts', `four-gore-skirt gored-skirt penelope tunic-skirt two-piece-skirt yoke-skirt`),
+    section('fitted-skirts', 'Fitted & panelled skirts', `four-gore-skirt gored-skirt penelope straight-skirt tunic-skirt two-piece-skirt yoke-skirt`),
     section('divided-skirts', 'Divided & riding skirts', `apron-riding-skirt culottes riding-skirt`),
     section('active-bottoms', 'Stretch & active bottoms', `crux joggers lily lumina lumira`),
   ] },
