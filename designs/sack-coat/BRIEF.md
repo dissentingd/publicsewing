@@ -92,7 +92,7 @@ design with other options.
 **The school blazer is this variant at a child's size**, not a design of its own: three buttons, a notched
 lapel, three patch pockets with rounded corners and two-piece sleeves, for boys and girls. The girls' extra
 front dart isn't modelled; the side panel does its shaping. The lower patches stay inside the front, clear
-of the side panel's seam, so they come out 13–16% of the chest wide, narrower than the book's 19%; their
+of the side panel's seam, so they come out 13–16% of the chest wide; their
 depth is held to 1.3 times their width. `pocketFromCF` is ours. The breast patch is marked on both fronts
 (the front is cut 2); cut and sew it on the left only.
 

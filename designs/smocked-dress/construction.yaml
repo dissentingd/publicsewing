@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: smocked-dress
+steps:
+  - { order: 1, action: gather and smock front, pieces: [1], placements: [M], stitches: [TS] }
+  - { order: 2, action: join smocked front to yoke, pieces: [3] , seams: [Y], stitches: [TS] }
+  - { order: 3, action: face back bodice edges and gather skirt to it, pieces: [2, 4, 9], placements: [Z], stitches: [SS] }
+  - { order: 4, action: join shoulders and attach collar, seams: [A, D], stitches: [SS] }
+  - { order: 5, action: set sleeves and close underarms and sides with ties, pieces: [10], seams: [C, F, B], stitches: [SS] }
+  - { order: 6, action: band sleeve hems, seams: [W], stitches: [SS] }
+  - { order: 7, action: hem and buttons, seams: [H], stitches: [TS] }

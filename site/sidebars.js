@@ -4,23 +4,22 @@ import { join } from 'node:path'
 const catalog = JSON.parse(readFileSync(join(process.cwd(), 'src', 'generated', 'catalog.json'), 'utf8'))
 
 const localDoc = (entry) => entry.href.startsWith('/designs/')
-  ? { type: 'doc', id: `designs/${entry.category ?? 'blocks'}/${entry.id}`, className: 'sidebar-design-link' }
+  ? { type: 'doc', id: `designs/${entry.category}/${entry.id}`, className: 'sidebar-design-link' }
   : null
-const designItems = designGroups.flatMap((group) => [
-  { type: 'link', label: group.label, href: `/designs#${group.id}`, className: 'sidebar-section-link' },
-  ...group.sections.flatMap((section) => [
-    { type: 'link', label: section.label, href: `/designs#${section.id}`, className: 'sidebar-subsection-link' },
-    ...catalog.sections[section.id].map(localDoc).filter(Boolean),
-  ]),
-])
-const blockDocs = [...catalog.designs.blocks, ...catalog.inspired.blocks].map(localDoc).filter(Boolean)
+// Collapsed until opened, or until the reader is on one of its designs. The label also goes to the
+// section on the Designs page (src/theme/DocSidebarItem/Category). A section whose designs are all
+// on other sites has nothing to open: a plain link.
+const section = (id, label, className, items) => items.length
+  ? { type: 'category', label, items, collapsible: true, collapsed: true, className, customProps: { href: `/designs#${id}` } }
+  : { type: 'link', label, href: `/designs#${id}`, className }
+const designItems = designGroups.map((group) => section(group.id, group.label, 'sidebar-section',
+  group.sections.map(({ id, label }) => section(id, label, 'sidebar-subsection',
+    catalog.sections[id].map(localDoc).filter(Boolean)))))
 
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 export default {
   docs: [
     'index', 'search', 'designs/index', ...designItems,
-    { type: 'link', label: 'Blocks', href: '/designs#blocks', className: 'sidebar-section-link' },
-    ...blockDocs,
     'wardrobe', 'how-to-use', 'measure', 'sew-and-test', 'learn', 'contribute', 'sources', 'credits',
   ],
 }

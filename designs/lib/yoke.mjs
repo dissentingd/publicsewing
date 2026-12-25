@@ -40,8 +40,10 @@ export const yokeMeasurements = ['seat', 'waist', 'waistToFloor', 'hpsToWaistBac
 /** Where the yoke seam, waist and hem fall (y), and the body's fullness */
 function levels({ points, measurements, options }, c) {
   const waistY = points[`${c}Waist`].y
-  // From the neck point (y = 0) down: the same level on back and front
-  const yokeY = options.yokeAt === 'waist' ? waistY : points.armhole.y * options.yokeDepth
+  // From the neck point (y = 0) down: the same level on back and front, unless a design cuts its
+  // back elsewhere (`backYokeAt`, a design option)
+  const at = (c === 'cb' && 'backYokeAt' in options && options.backYokeAt) || options.yokeAt
+  const yokeY = at === 'waist' ? waistY : points.armhole.y * options.yokeDepth
   const hemY = waistY + measurements.waistToFloor * options.skirtLength
   return { waistY, yokeY, hemY }
 }
@@ -136,7 +138,10 @@ export function draftYokeSide(sh, side) {
     armYoke = arm.intersectsY(yokeY)[0]
     ;[lowerArm, upperArm] = arm.split(armYoke)
   } else {
-    armYoke = new Point(S - measurements.chest * optional('waistShaping'), yokeY)
+    // `waistRoom` (a design option: ease on the wearer's own waist) is the least it may be, for a figure
+    // whose waist is as big as the chest
+    const least = 'waistRoom' in options ? (measurements.waist * (1 + options.waistRoom)) / 4 : 0
+    armYoke = new Point(Math.max(S - measurements.chest * optional('waistShaping'), least), yokeY)
     upperArm = arm
     lowerArm = null
   }
@@ -197,11 +202,20 @@ export function draftYokeSide(sh, side) {
   // With no front (or back) yoke that body runs up to the shoulder and neck, ungathered.
   const whole = side === 'front' ? !options.frontYoke : options.backYoke === false
   const top = armYoke.x
-  const spread = whole ? 0 : top * (options.gathers - 1)
+  // `backGathers` (a design option): the back's own fullness
+  const gathers = side === 'back' && 'backGathers' in options ? options.backGathers : options.gathers
+  const spread = whole ? 0 : top * (gathers - 1)
+  // A smocked front (`smockDepth`, a design option: x neck point to chest line, below the yoke): every
+  // width is spread, the armhole's lower part too, so that smocking draws it all in to its own size
+  const smocked = side === 'front' && !whole && lowerArm && optional('smockDepth') > 0
+  const widen = (p) => new Point(p.x * gathers, p.y)
   const flare = measurements.seat * options.hemFlare
   const sh2 = (p) => p.translate(spread, 0)
-  const hemOut = new Point(S + spread + flare, hemY)
+  const hemOut = new Point((smocked ? S * gathers : S + spread) + flare, hemY)
   const armTop = whole ? points.armhole : lowerArm ? points.armhole : armYoke
+  // A back cut at another level has its own side seams' lengths: the front's is trued to them
+  const backSide = side === 'front' && 'backYokeAt' in options ? store.get('yoke.back') : null
+  if (backSide && lowerArm) hemOut.y = points.armhole.y + Math.sqrt((backSide.yokeSide + backSide.side) ** 2 - flare ** 2)
   // Side slit and a rounded corner at the foot of the side seam
   const slitLen = (hemY - waistY) * options.sideSlit
   const r = Math.min(slitLen * options.hemCorner, (S + spread) * 0.5)
@@ -212,7 +226,11 @@ export function draftYokeSide(sh, side) {
     body = body.line(hemOut.shift(180, r)).curve(hemOut.shift(180, r - k), hemOut.shiftTowards(sh2(armTop), r - k), up)
   } else body = body.line(hemOut)
   if (whole) body = body.line(points.armhole).join(arm).line(points.s3CollarSplit).join(neck)
-  else if (lowerArm) body = body.line(sh2(points.armhole)).join(lowerArm.translate(spread, 0)).line(new Point(0, yokeY))
+  else if (smocked) {
+    body = body.line(widen(points.armhole))
+    for (const op of lowerArm.ops.slice(1)) body = op.type === 'curve' ? body.curve(widen(op.cp1), widen(op.cp2), widen(op.to)) : op.type === 'line' ? body.line(widen(op.to)) : body
+    body = body.line(new Point(0, yokeY))
+  } else if (lowerArm) body = body.line(sh2(points.armhole)).join(lowerArm.translate(spread, 0)).line(new Point(0, yokeY))
   else body = body.line(sh2(armYoke)).line(new Point(0, yokeY))
   if (whole) yoke = null
 
@@ -256,14 +274,15 @@ export function draftYokeSide(sh, side) {
       shoulder: points.s3ArmholeSplit,
       hps: points.s3CollarSplit,
       neckFold: neckAtFold,
+      ...(open ? { openTop: new Point(-ext, neckAtFold.y) } : {}),
     },
     body: {
       hemFold: new Point(0, hemY),
       hemSide: r > 1 ? hemOut.shiftTowards(sh2(armTop), r) : hemOut,
-      sideTop: whole ? points.armhole : sh2(armTop),
+      sideTop: whole ? points.armhole : smocked ? widen(armTop) : sh2(armTop),
       ...(whole
         ? { shoulder: points.s3ArmholeSplit, hps: points.s3CollarSplit, neckFold: neckAtFold }
-        : { yokeSide: lowerArm ? lowerArm.end().translate(spread, 0) : sh2(armYoke), topFold: new Point(0, yokeY) }),
+        : { yokeSide: smocked ? widen(lowerArm.end()) : lowerArm ? lowerArm.end().translate(spread, 0) : sh2(armYoke), topFold: new Point(0, yokeY) }),
     },
   }
 
@@ -299,7 +318,10 @@ export function draftYokeSide(sh, side) {
     sideSlit: slitLen,
     yokeSeam: top,
     bodyTop: top + spread,
-    side: hemOut.dist(sh2(armTop)) - (r > 1 ? r : 0),
+    side: hemOut.dist(smocked ? widen(armTop) : sh2(armTop)) - (r > 1 ? r : 0),
+    // Smocked from the yoke seam down to `to`: `full` wide as cut, drawn in to `finished`, under the arm
+    ...(smocked ? { smock: { to: yokeY + points.armhole.y * options.smockDepth, full: S * gathers, finished: S } } : {}),
+    ...(backSide && lowerArm ? { waistNotch: backSide.yokeSide } : {}),
     yokeSide: kimono ? kimono.under : lowerArm ? 0 : points.armhole.dist(armYoke),
     ...(kimono ? { kimono: { over: kimono.over, hem: kimono.hem } } : {}),
     shoulder: points.s3CollarSplit.dist(points.s3ArmholeSplit),
@@ -355,7 +377,18 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
       title(macro, { at: points.titleAt, nr, title: label, scale: piece === 'yoke' ? 0.4 : 0.8 })
       if (piece === 'body') {
         // Gathering marks along the top, and the placket slit
-        if (!y.whole && y.bodyTop > y.yokeSeam + 1) {
+        if (y.smock) {
+          // Rows of gathering threads for the smocking, from just under the yoke seam to its foot
+          const n = Math.max(2, options.smockRows)
+          const first = y.yokeY + 5
+          for (let i = 0; i < n; i++) {
+            const ry = first + ((y.smock.to - first) * i) / (n - 1)
+            const hit = outline.intersectsY(ry).filter((p) => p.x > 1).sort((a, b) => b.x - a.x)[0]
+            if (!hit) continue
+            const row = new Path().move(new Point(0, ry)).line(hit)
+            paths[i === n - 1 ? 'smockFoot' : `smock${i}`] = i === n - 1 ? row.addClass('mark dashed').addText('smocking ends', 'center text-sm') : row.addClass('help dotted')
+          }
+        } else if (!y.whole && y.bodyTop > y.yokeSeam + 1) {
           points.gatherA = new Point(10, y.yokeY)
           points.gatherB = new Point(y.bodyTop - 10, y.yokeY)
           paths.gathers = new Path().move(points.gatherA).line(points.gatherB).addClass('mark dotted').addText('gathers', 'center text-sm')
@@ -370,6 +403,12 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
         if (pk) {
           const [x0, y0, x1, y1] = [pk.x, pk.y, pk.x + pk.w, pk.y + pk.h]
           paths.pocket = new Path().move(new Point(x0, y0)).line(new Point(x0, y1)).line(new Point(x1, y1)).line(new Point(x1, y0)).addClass('mark dashed').addText('pocket (left side)', 'center text-sm')
+        }
+        // Where the back's waist seam meets this side seam
+        if (y.waistNotch) {
+          const [a, b] = [y.marks.body.sideTop, y.marks.body.hemSide]
+          points.sideWaist = a.shiftTowards(b, y.waistNotch)
+          snippets.sideWaist = new Snippet('notch', points.sideWaist)
         }
         if (y.sideSlit > 1) {
           // Notch the top of the side slit on the side seam

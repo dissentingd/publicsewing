@@ -2,6 +2,7 @@
 // seam allowances lie outside the seams, and the seams that sew together match.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { checkTwoPartSleeve } from './sleeve-checks.mjs'
 import * as models from '@freesewing/models'
 import { all as children } from '../sizes/children.mjs'
 
@@ -40,6 +41,7 @@ export function checkClean(pattern) {
       b.bottomRight.y >= a.bottomRight.y - 0.01
     assert.ok(outside, `${p}: seam allowance is not outside the seam`)
   }
+  checkTwoPartSleeve(pattern)
   return store
 }
 

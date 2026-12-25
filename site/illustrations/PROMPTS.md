@@ -1864,11 +1864,6 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 >
 > Leave out: a knot, a tie clip or pin, a shirt or collar, a box or hanger, a label, a person.
 
-### blocks: Blocks section (the section link on the Designs pages, not a design's page)
-> A dressmaker's basic bodice block drawn as a flat pattern piece: the front of a close-fitting bodice with a neckline, a shoulder, an armhole curve, a side seam and a single waist dart, outlined in black ink on brown pattern card, with a straight grainline arrow, a few notches and faint pencil construction lines. Seen flat from above, centred, with margin all round. Square.
->
-> Leave out: any text or numbers, a garment made up, a dress form, scissors, pins or a tape measure, a person.
-
 ### turtleneck: Turtleneck
 > A **close-fitting long-sleeved knit turtleneck** in plain charcoal merino jersey. A **tall rib-knit collar folded
 > down once** so it sits doubled round the neck. Plain set-in sleeves to the wrist with **plain hemmed cuffs**, and a
@@ -2216,3 +2211,111 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 >
 > Leave out: ribbing at the cuffs, hem or neck, a cowl or turtleneck, a closed front, a zip, pockets,
 > a drawstring, a row of buttons, a person.
+
+### dungaree-dress.long: Long dungaree dress
+> A **dungaree dress** in mid-blue denim on an invisible form, front three-quarter view. A **front bib with scooped
+> sides** and one patch pocket, two braces fastened to it with clips, sewn at the waist to a **softly flared skirt to
+> the lower calf** with **no centre seam**. **Two buttons at each side, at the waist and hip**, two square patch pockets
+> at the hips. Plain background, clean technical editorial illustration.
+>
+> Leave out: a fly, trouser legs, gathers, a belt, a front button row, a shirt underneath, a person.
+
+### dungaree-dress.straight: Straight dungaree dress
+> The same dungaree dress in dark denim with a **short, nearly straight skirt ending above the knee**. A front bib with
+> scooped sides and one patch pocket, two braces with clips, two buttons at each side, two square hip patch pockets. Front
+> three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: a fly, trouser legs, gathers, a belt, a front button row, a shirt underneath, a person.
+
+### shirt-dress.long: Long shirt dress
+> A **shirt dress to the ankle** in washed navy cotton on an invisible form, front three-quarter view. A shirt's pointed
+> **collar on a stand**, long sleeves pleated into buttoned cuffs, **one plain patch pocket on the wearer's left breast**,
+> a **seam at the waist under a tie belt** with the bodice blousing over it a little, and a **gathered skirt**. **One row of
+> small buttons runs from the collar through the skirt**, stopping at two thirds of its length. Plain background, clean
+> technical editorial illustration.
+>
+> Leave out: a front yoke, pleats, pocket flaps, a buckle, a second row of buttons, a person.
+
+### shirt-dress.band-collar: Band-collar shirt dress
+> The same shirt dress in white linen, **knee length**, with a **narrow band collar and no turn-down collar**, long cuffed
+> sleeves, no pocket, a tie belt at the waist seam and a **slim, lightly gathered skirt**. One row of small buttons from the
+> neck through the skirt. Front three-quarter view on an invisible form, plain background, clean technical editorial
+> illustration.
+>
+> Leave out: a turn-down collar, a front yoke, pleats, pockets, a buckle, a person.
+
+### smocked-dress.short-sleeves: Smocked dress with short sleeves
+> A **little girl's dress** in pale blue cotton on an invisible form, front three-quarter view. A **high plain yoke**
+> across the upper chest, and below it a **deep band of hand smocking right across the front from armhole to armhole**, the
+> cloth falling in soft folds from the last row to the knee. **Short puffed sleeves gathered into bands**, a small flat
+> collar, ties at the sides of the waist going behind. Plain background, clean technical editorial illustration.
+>
+> Leave out: a waist seam in front, front buttons, embroidery motifs, lace, a belt, a person.
+
+### smocked-dress.gathered: Gathered yoke dress
+> The same dress in soft green cotton with **no smocking**: the front is **simply gathered into the high yoke** and hangs
+> loose to the knee. **Long sleeves gathered into narrow bands**, a small flat collar, ties at the sides of the waist going
+> behind. Front three-quarter view on an invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: smocking, a waist seam in front, front buttons, lace, a belt, a person.
+
+### trench-coat.patch-pockets: Trench coat with patch pockets
+> A **double-breasted trench coat to below the knee** in stone cotton gabardine on an invisible form, front three-quarter
+> view. **Notched lapels**, a **turn-down collar on a stand**, a **loose storm flap over the front shoulder on one side
+> only**, straps on the shoulders and round the sleeves above the hem, and a **buckled belt in loops at the waist**. **Four
+> pairs of buttons**, the belt lying between the second pair and the third. **Two square patch pockets with flaps at the
+> hips.** Set-in sleeves. Plain background, clean technical editorial illustration.
+>
+> Leave out: slanted welt pockets, raglan sleeves, a second front flap, a checked lining on show, a hood, a person.
+
+### trench-coat.short: Short trench coat
+> The same trench coat in navy cotton cut **to the thigh**, with **three pairs of buttons** and **slanted welt pockets below
+> the belt**. One storm flap over a front shoulder, shoulder and sleeve straps, a buckled belt, notched lapels and a collar
+> on a stand, set-in sleeves. Front three-quarter view on an invisible form, plain background, clean technical editorial
+> illustration.
+>
+> Leave out: patch pockets, raglan sleeves, a second front flap, a hood, a person.
+
+### track-jacket.high-collar: High-collar track jacket
+> A **roomy zipped fleece jacket** in heather grey on an invisible form, front three-quarter view. A **tall ribbed stand
+> collar** with the **zip running from the hem to the top of the collar**, half open at the neck. **Set-in sleeves**,
+> ribbed cuffs and a ribbed hem band, a **slanted welt pocket on each front**. Plain background, clean technical editorial
+> illustration.
+>
+> Leave out: a hood, raglan seams, sleeve stripes, a chest logo, buttons, a kangaroo pouch, a person.
+
+### track-jacket.hemmed: Hemmed track jacket
+> The same zipped knit jacket in navy jersey with **plain stitched hems at the wrists and body in place of ribbing**, a
+> **short ribbed stand collar**, a full-length zip, set-in sleeves and **no pockets**. Front three-quarter view on an
+> invisible form, plain background, clean technical editorial illustration.
+>
+> Leave out: ribbed cuffs, a ribbed hem band, pockets, a hood, stripes, a logo, a person.
+
+### swimsuit.full: Fuller-cut swimsuit
+> A plain **one-piece swimsuit** in navy swimwear knit, shown **as a garment laid flat on a plain background, no body and no
+> mannequin**, front view. **Broad shoulder straps**, a moderate scooped neck, a **modest low-cut leg** and smooth sides.
+> Every edge finished with narrow turned elastic and zigzag stitching. Clean technical editorial illustration.
+>
+> Leave out: a person, a body shape, cups, ties, cut-outs, ruffles, a skirt, logos.
+
+### swimsuit.low-back: Low-backed swimsuit
+> The same one-piece swimsuit in deep green, **laid flat on a plain background, no body and no mannequin**, back view. The
+> **back scooped to below the underarms**, narrower shoulder straps, a slightly higher leg. Every edge finished with narrow
+> turned elastic and zigzag stitching. Clean technical editorial illustration.
+>
+> Leave out: a person, a body shape, crossed straps, ties, cut-outs, logos.
+
+### bodysuit.short-sleeves: Short-sleeved bodysuit
+> A plain **jersey bodysuit with short sleeves** in soft white, shown **as a garment laid flat on a plain background, no
+> body and no mannequin**, front view. A **round neck**, close set-in short sleeves, smooth sides and moderate leg openings
+> finished with narrow turned elastic; the lower front ends in a **small lapped tab with snaps**. Clean technical
+> editorial illustration.
+>
+> Leave out: a person, a body shape, buttons down the front, lace, cut-outs, logos.
+
+### bodysuit.leotard: Leotard
+> A plain **long-sleeved dance leotard** in deep burgundy stretch knit, **laid flat on a plain background, no body and no
+> mannequin**, front view. A **wide scooped neck**, close long sleeves, smooth sides and leg openings finished with narrow
+> turned elastic, no snaps. Clean technical editorial illustration.
+>
+> Leave out: a person, a body shape, a skirt, sequins, cut-outs, tights, logos.

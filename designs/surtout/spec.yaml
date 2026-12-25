@@ -15,6 +15,10 @@ about:
   source: "Simons, Designing Overcoats (1916), Two Button D. B. Y. Men's Surtout, pp. 38-39 (designingovercoa00simo)"
 
 options:
+  # The simple sleeve only: the suit jacket's tailored cut hasn't been tried on this body
+  sleeveCut: { dflt: simple, list: [simple], menu: false }
+  tailoredCapEase: { menu: false }
+  sleeveLengthBonus: { pct: 3 } # the military tunic's, not the suit jacket's 0
   # Drafted on 21 and 20 for a 38 breast, as the overcoat's "two sizes up", taken in more at the high waist (ours)
   chestEase: { pct: 22 }
   waistEase: { pct: 14 }

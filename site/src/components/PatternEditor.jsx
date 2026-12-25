@@ -3,7 +3,7 @@
 // picker for our size sets. State lives in localStorage, one key per design (see
 // patches/@freesewing+react+4.10.2.patch); the visitor's own measurements are kept once, under
 // MY_KEY, so they carry from one design to the next.
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import BrowserOnly from '@docusaurus/BrowserOnly'
 import sizes from '@site/src/generated/sizes.json'
 
@@ -218,8 +218,15 @@ function OtherSoftware({ design, Design, useLocalStorageState }) {
 
 // A link to a section below the tool (a variant, the brief) lands short: the browser scrolls before
 // the tool has loaded and pushed the section down. Go back to the section as the page grows, for a
-// few seconds, until the visitor scrolls for themselves.
+// few seconds, until the visitor scrolls for themselves. The same for a section link pressed on the
+// page while the tool is still loading.
 function HashLanding() {
+  const [hash, setHash] = useState(0) // counts the section links pressed
+  useEffect(() => {
+    const pressed = () => setHash((n) => n + 1)
+    window.addEventListener('hashchange', pressed)
+    return () => window.removeEventListener('hashchange', pressed)
+  }, [])
   useEffect(() => {
     const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
     if (!target) return undefined
@@ -235,7 +242,7 @@ function HashLanding() {
     for (const e of ['wheel', 'touchstart', 'keydown', 'mousedown']) window.addEventListener(e, stop, { passive: true })
     land()
     return stop
-  }, [])
+  }, [hash])
   return null
 }
 

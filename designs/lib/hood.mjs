@@ -1,6 +1,6 @@
 // A hood sewn to the whole neckline, front edge to front edge, in two halves joined by a seam
-// over the crown and down the back of the head (ЕМКО СЭВ т.3, the summer jacket's hood, Table 4.2
-// and Figs. 19–20; drafted here from the head and the neckline instead of the book's table).
+// over the crown and down the back of the head (inspired by ЕМКО СЭВ т.3's summer jacket;
+// drafted here from the head and the neckline).
 import { title } from './coat.mjs'
 
 /**
@@ -8,7 +8,7 @@ import { title } from './coat.mjs'
  * - `target`: the neck edge's length, half the neckline it sews to;
  * - `spring`: how far the neck edge rises toward the face, so the hood sits round the neck;
  * - `height`: the face edge, from the neck up to the crown;
- * - `lean`: the face edge's tilt toward the face, in degrees from upright (ЕМКО: 10);
+ * - `lean`: the face edge's tilt toward the face, in degrees from upright;
  * - `depth`: the crown, face edge back to the back of the head;
  * - `corner`: the radius rounding the crown at the back;
  * - `casing`: a turned-back casing for a drawstring on the face edge (0 for none).

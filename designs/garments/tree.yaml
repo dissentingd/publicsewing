@@ -66,7 +66,7 @@ nodes:
   turtleneck-top: { name: Turtleneck, parent: knit-tops, traits: [body-knit, neck-raised], knit: true, designs: [turtleneck], variants: [turtleneck.mockNeck] }
   tank-top: { name: Tank top, parent: knit-tops, traits: [body-knit, sleeveless, neck-scoop], knit: true, freesewing: [aaron] }
   cardigan: { name: Cardigan, parent: knit-tops, traits: [body-knit, closure-buttons, neck-v, cuff-rib], knit: true, designs: [cardigan], variants: [cardigan.plain] }
-  track-jacket: { name: Track jacket, parent: knit-tops, traits: [body-knit, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], knit: true, note: "Queue M21" }
+  track-jacket: { name: Track jacket, parent: knit-tops, traits: [body-knit, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], knit: true, designs: [track-jacket], variants: [track-jacket.high-collar, track-jacket.hemmed], note: "The raglan fleece jacket is queue M21b" }
 
   waistcoats: { name: Waistcoats and vests, parent: upper }
   waistcoat-sb: { name: Single-breasted waistcoat, parent: waistcoats, traits: [body-boxy, sleeveless, neck-v, closure-buttons, front-cutaway, pocket-welt, lining], designs: [waistcoat], freesewing: [wahid] }
@@ -88,6 +88,7 @@ nodes:
   blazer: { name: Blazer, parent: suit-jackets, traits: [body-three-piece, sleeve-two-piece, collar-notched, closure-buttons, pocket-patch, lining], variants: [sack-coat.blazer], note: "Also the school blazer, at a child's size" }
   womens-tailored: { name: Women's tailored jackets, parent: jackets }
   tailored-t: { name: Semi-fitted tailored jacket, parent: womens-tailored, traits: [body-princess, collar-notched, sleeve-two-piece, pocket-flap-set-in, lining], designs: [tailored-jacket, double-dart-jacket] }
+  collarless-t: { name: Collarless jacket, parent: womens-tailored, traits: [body-princess, neck-round, closure-buttons, sleeve-set-in, pocket-welt, lining], designs: [collarless-jacket], variants: [collarless-jacket.peplum] }
   fitted-t: { name: Tight-fitted jacket, parent: womens-tailored, traits: [body-princess, collar-shawl, sleeve-two-piece, lining], designs: [fitted-jacket] }
   prince-albert-t: { name: Prince Albert jacket, parent: womens-tailored, traits: [body-princess, waist-seam, collar-notched, sleeve-two-piece, lining], designs: [prince-albert-jacket] }
   kimono-jacket-t: { name: Kimono jacket, parent: womens-tailored, traits: [body-princess, sleeve-kimono, collar-notched], designs: [kimono-jacket] }
@@ -128,7 +129,7 @@ nodes:
   balmacaan-t: { name: Balmacaan, parent: overcoats, traits: [body-boxy, sleeve-raglan, collar-stand, closure-buttons], designs: [balmacaan, mantle] }
   duster: { name: Duster and shop coat, parent: overcoats, traits: [body-boxy, closure-buttons, collar-notched, pocket-patch], designs: [shop-coat] }
   winter: { name: Winter coat, parent: overcoats, traits: [body-boxy, yoke-front, yoke-shirt-back, pocket-welt, collar-turndown], designs: [winter-coat] }
-  trench: { name: Trench coat, parent: overcoats, traits: [body-boxy, sleeve-raglan, closure-double-breasted, collar-notched, belt, yoke-shirt-back, cuff-tab, pocket-welt], note: "Queue M20; its source has a set-in sleeve" }
+  trench: { name: Trench coat, parent: overcoats, traits: [body-boxy, sleeve-set-in, closure-double-breasted, collar-notched, belt, cuff-tab, pocket-welt, lining], designs: [trench-coat], variants: [trench-coat.patch-pockets, trench-coat.short], note: "Set-in sleeves, as its source; no raglan" }
   duffle: { name: Duffle coat, parent: overcoats, traits: [body-boxy, hood, closure-frogs, pocket-patch], designs: [duffle-coat], variants: [duffle-coat.short], note: "One-piece sleeve departure from source; queue M15" }
   chapan: { name: Chapan / chopon, parent: overcoats, research: true }
   womens-coats: { name: Women's coats, parent: coats }
@@ -219,9 +220,9 @@ nodes:
   empire-dress: { name: Empire-waist dress, parent: dresses, traits: [body-darted-bodice, waist-raised, skirt-gathered], variants: [fitted-dress.empire], note: "Direct underbust skirt join; no separate midriff" }
   drop-waist: { name: Drop-waist dress, parent: dresses, traits: [body-darted-bodice, waist-dropped, skirt-gathered], variants: [fitted-dress.dropped], note: "Gathered skirt below an extended darted bodice" }
   sundress: { name: Sundress, parent: dresses, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gathered], variants: [fitted-dress.sundress] }
-  shirt-dress: { name: Shirt dress, parent: dresses, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, belt], note: "Queue M11a" }
+  shirt-dress: { name: Shirt dress, parent: dresses, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, waist-seam, skirt-gathered, belt], designs: [shirt-dress], variants: [shirt-dress.long, shirt-dress.band-collar] }
   princess-dress: { name: Princess-line dress, parent: dresses, traits: [body-princess, neck-round, closure-zip-back], designs: [princess-dress], variants: [princess-dress.armhole] }
-  smock-dress: { name: Smock dress, parent: dresses, traits: [body-yoke, yoke-front, gathers, sleeve-gathered], note: "Queue M11b" }
+  smock-dress: { name: Smock dress, parent: dresses, traits: [body-yoke, yoke-front, gathers, sleeve-gathered, shirring], designs: [smocked-dress], variants: [smocked-dress.short-sleeves, smocked-dress.gathered] }
   maternity-dress: { name: Maternity dress, parent: dresses, research: true, note: "Specify stage and fit requirements" }
   qipao: { name: Qipao / cheongsam, parent: dresses, research: true }
   t-shirt-dress: { name: T-shirt dress, parent: dresses, traits: [body-knit, neck-round, sleeve-set-in], knit: true, designs: [t-shirt-dress], variants: [t-shirt-dress.straight, t-shirt-dress.sleeveless], note: "Queue M7" }
@@ -231,6 +232,7 @@ nodes:
   pinafores: { name: Pinafores and jumpers, parent: whole }
   pinafore-t: { name: Pinafore, parent: pinafores, traits: [body-yoke, sleeveless, skirt-gathered, closure-buttons], designs: [pinafore] }
   jumper-dress: { name: Jumper (pinafore dress), parent: pinafores, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gored], variants: [fitted-dress.jumper], note: "Ours has an A-line skirt, not gores" }
+  dungaree-dress-t: { name: Dungaree dress, parent: pinafores, traits: [bib, skirt-two-piece, pocket-patch, closure-side-opening], designs: [dungaree-dress], variants: [dungaree-dress.long, dungaree-dress.straight] }
   one-pieces: { name: Jumpsuits, overalls and rompers, parent: whole }
   jumpsuit-t: { name: Jumpsuit, parent: one-pieces, traits: [body-flat, closure-buttons, belt], designs: [jumpsuit] }
   bib-overall-t: { name: Bib overall, parent: one-pieces, traits: [leg-in-one, bib, closure-side-opening], designs: [bib-overall], freesewing: [opal] }
@@ -305,8 +307,8 @@ nodes:
   bikini-top: { name: Bikini top, parent: active, traits: [swimwear-knit], knit: true, freesewing: [bee] }
   sports-top: { name: Sports top, parent: active, traits: [body-knit, swimwear-knit], knit: true, freesewing: [sabrina] }
   rash-guard: { name: Raglan swim shirt (rash guard), parent: active, traits: [body-knit, sleeve-raglan], knit: true, freesewing: [shelly] }
-  swimsuit: { name: Swimsuit (one-piece), parent: active, traits: [body-knit, swimwear-knit], knit: true, note: "Queue M18" }
-  leotard: { name: Leotard and bodysuit, parent: active, traits: [body-knit, swimwear-knit, sleeve-set-in], knit: true, note: "Queue M18" }
+  swimsuit: { name: Swimsuit (one-piece), parent: active, traits: [body-knit, swimwear-knit], knit: true, designs: [swimsuit], variants: [swimsuit.full, swimsuit.low-back], note: "No bust shaping" }
+  leotard: { name: Leotard and bodysuit, parent: active, traits: [body-knit, swimwear-knit, sleeve-set-in], knit: true, designs: [bodysuit], variants: [bodysuit.short-sleeves, bodysuit.leotard] }
   deerstalker: { name: Deerstalker hat, parent: headwear, traits: [headwear-panels], freesewing: [holmes] }
   baby-bib: { name: Baby bib, parent: accessory, traits: [flat-polygon], freesewing: [bob] }
   bags: { name: Bags, parent: accessory, freesewing: [hortensia] }

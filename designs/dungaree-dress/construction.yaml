@@ -1,0 +1,10 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: dungaree-dress
+steps:
+  - { order: 1, action: make and attach pockets, pieces: [8, 9, 10], placements: [P], stitches: [TS] }
+  - { order: 2, action: join bibs to skirts, pieces: [3, 4], seams: [W], stitches: [SS] }
+  - { order: 3, action: make braces and face bibs, pieces: [5], seams: [R, F], stitches: [SS] }
+  - { order: 4, action: sew sides and finish openings, pieces: [6, 7], seams: [S, O], stitches: [SS] }
+  - { order: 5, action: hem, seams: [H], stitches: [HS] }
+  - { order: 6, action: buttonholes, buttons and brace fastenings, placements: [BH], stitches: [BH] }

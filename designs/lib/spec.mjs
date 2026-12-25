@@ -43,7 +43,7 @@ import {
   body3FrontLiningPart,
   body3BackLiningPart,
 } from './body3.mjs'
-import { topsleeve, undersleeve } from '@freesewing/library'
+import { topsleeve, undersleeve } from './two-part-sleeve.mjs'
 import {
   yokeOptions,
   yokeMeasurements,
@@ -67,7 +67,7 @@ import { joinOutline } from './outline.mjs'
 import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
-import { brandPart, draftPlacketBox, draftOpenFront } from './knit.mjs'
+import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAllowance, zipFacingPart } from './knit.mjs'
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
@@ -77,12 +77,17 @@ import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
 import { draftDungareeBack } from './dungarees.mjs'
 import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout, jacketPanelPart, flyPart } from './jacket.mjs'
+import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
 import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
 import { hatPart } from './hat.mjs'
+import { bodysuitPanelPart, bodysuitGussetPart, bodysuitSleevePart } from './bodysuit.mjs'
+import { markStormFlap, stormFlapPart } from './storm-flap.mjs'
+import { dungareeSkirtPart, dungareeBibPart } from './dungaree-dress.mjs'
 import { prepareMap } from './pattern-map.mjs'
+import { cutLabelPlugin } from './cut-label.mjs'
 
 const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble, hat, flat: { parts: {}, landmarks: {} } }
 /** FreeSewing library parts a piece can use as is (`part: library`) */
@@ -112,6 +117,10 @@ export const operations = {
   placketBox: { run: draftPlacketBox },
   // A cardigan's open front with a V neck, on Bibi's front; `knit.front` in the store
   openFront: { run: draftOpenFront },
+  // A track jacket's zip front, on Bibi's front: `gap` in from centre front each side, a facing `facing` wide
+  zipFront: { run: draftZipFront },
+  // Allowance at the neck of a Bibi piece on the fold, for a collar sewn to it (Bibi's edge is bound)
+  neckAllowance: { run: draftNeckAllowance, literal: ['which'] },
   // Bella bodices (lib/bodice.mjs): reshape the neckline (`which`, `widen`, `style`, `depth`), and
   // record the waist seam for the skirt (`bodice.waist.<which>`)
   bodiceNeck: { run: draftBodiceNeck, literal: ['which'] },
@@ -132,6 +141,8 @@ export const operations = {
   lapel: { run: draftNotchLapel },
   // A back vent and CB seam (after coatBack)
   backVent: { run: draftBackVent },
+  // A trench coat's storm flap marked on its back or front (after coatBack / coatFront)
+  stormFlap: { run: markStormFlap, literal: ['which'] },
   // A yoke garment's back or front (lib/yoke.mjs), drafted into the store on a hidden base
   yokeSide: {
     run: (sh, { side }) => draftYokeSide(sh, side),
@@ -151,6 +162,8 @@ export const operations = {
   boxLayout: { run: draftBoxLayout, literal: ['sleeveStore'] },
   boxSkirtLayout: { run: draftBoxSkirtLayout },
   jacketLayout: { run: draftJacketLayout, literal: ['sleeveStore'] },
+  // A collarless jacket with one side panel between armhole seams (lib/side-panel.mjs)
+  sidePanelLayout: { run: draftSidePanelLayout },
   // A three-piece body (lib/body3.mjs): back panel, then the forepart
   body3Back: { run: draftBody3Back },
   body3Front: { run: draftBody3Front },
@@ -217,6 +230,13 @@ const factories = {
   babySuitFrontFacing: (p, ctx) => babySuitFrontFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitLegFacing: (p, ctx) => babySuitLegFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   knitLeg: (p, ctx) => knitLegPart({ name: p.name, nr: p.nr, options: ctx.options(p) }),
+  // A close one-piece in stretch knit (lib/bodysuit.mjs): its front or back (`which`), gusset and sleeve; sizes in `let`
+  bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  bodysuitSleeve: (p, ctx) => bodysuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A dungaree dress's skirt quarter and bib (`which: front` or `back`), on the fold; their sizes in `let`
+  dungareeSkirt: (p, ctx) => dungareeSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  dungareeBib: (p, ctx) => dungareeBibPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   hat: (p, ctx) => hatPart({
     name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, kind: p.kind,
     options: ctx.options(p),
@@ -238,7 +258,10 @@ const factories = {
       enabled: enabledBy(p.if),
       lining: p.lining === undefined ? false : enabledBy(p.lining),
       ...(p.slit === undefined ? {} : { slit: (sh) => evaluate(p.slit, lookupIn(sh, ctx.block, {})) }),
+      // `strap: { if, above, width }`: a strap's place round the sleeve
+      ...(p.strap === undefined ? {} : { strap: (sh) => evalValue(p.strap, lookupIn(sh, ctx.block, {}), {}) }),
     }),
+  stormFlapPiece: (p, ctx) => stormFlapPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, enabled: enabledBy(p.if) }),
   // A Brian coat's lining: the front (from the front) and the back (from the back, below a
   // back-neck facing `width` deep, the same expression as that facing's), `pleat` extra at CB
   frontLining: (p, ctx) =>
@@ -261,6 +284,7 @@ const factories = {
   raglanBackSleeve: (p, ctx) =>
     raglanBackSleevePart({ name: p.name, from: ctx.parts[p.from], front: ctx.parts[p.front], after: ctx.after(p), nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if), args: (sh) => evalMap({ width: p.width, cuff: p.cuff, hollow: p.hollow, bonus: p.bonus }, lookupIn(sh, ctx.block, {}), {}) }),
   // One panel of a back cut across the body; `from` is the hidden whole back
+  // `gather` (the body panel): cloth added at the fold, gathered into the yoke
   backPanel: (p, ctx) =>
     backPanelPart({
       name: p.name,
@@ -268,7 +292,7 @@ const factories = {
       panel: p.panel,
       nr: p.nr,
       label: p.label,
-      args: (sh) => evalMap({ pleat: p.pleat, pleatAt: p.pleatAt, pleats: p.pleats, spacing: p.spacing, vent: p.vent }, lookupIn(sh, ctx.block, {}), {}),
+      args: (sh) => evalMap({ pleat: p.pleat, pleatAt: p.pleatAt, pleats: p.pleats, spacing: p.spacing, vent: p.vent, gather: p.gather }, lookupIn(sh, ctx.block, {}), {}),
       lining: p.lining === undefined ? () => false : enabledBy(p.lining),
     }),
   // One panel of a front cut by frontYokeCut; `from` is the hidden whole front, `keep` names
@@ -453,6 +477,9 @@ const factories = {
       lining: p.lining === undefined ? false : enabledBy(p.lining),
       enabled: enabledBy(p.if),
     }),
+  // Its peplum, front or back (`which`), and its one-piece sleeve (lib/side-panel.mjs); sizes in `let`
+  peplum: (p, ctx) => peplumPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  setInSleeve: (p, ctx) => setInSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, lining: p.lining === undefined ? undefined : enabledBy(p.lining), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A jacket's fly-front button strip: `width` x the lap (lib/jacket.mjs)
   fly: (p, ctx) => flyPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, width: (sh) => evaluate(p.width ?? 1.5, lookupIn(sh, ctx.block, {})), enabled: enabledBy(p.if) }),
   sideBody: (p, ctx) =>
@@ -538,6 +565,8 @@ const factories = {
           {}
         ),
     }),
+  // A zip front's facing (after zipFront)
+  zipFacing: (p, ctx) => zipFacingPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label }),
   // A cardigan's front band (after openFront): `buttons`, `height`, `stretch` round the neck, `below`
   // (the hem band's height, which the band runs past)
   frontBand: (p, ctx) =>
@@ -739,5 +768,5 @@ export function designFromSpec(spec) {
   // A pattern map rides in the design's data, so the exporters find it in the browser too
   const patternMap = prepareMap(spec)
   const data = patternMap ? { ...spec.about, patternMap } : spec.about
-  return { Design: new Design({ data, parts: Object.values(parts) }), parts, about: spec.about }
+  return { Design: new Design({ data, parts: Object.values(parts), plugins: [cutLabelPlugin] }), parts, about: spec.about }
 }

@@ -39,6 +39,7 @@ pieces:
       - brand: { nr: 2, title: back }
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
       - dressWaist: { which: back, shift: waistToSeat * dressJoinShift }
+      - cutlist: { cut: 2, from: fabric, onFold: false } # a centre-back seam, for the zip
   front:
     from: bella.front
     hide: tree

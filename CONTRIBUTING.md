@@ -507,7 +507,9 @@ expressive from the book. Replace "What the source shows" with `## What we took`
 of your own on the idea and proportions used. Give the citation without pages or chapter titles. The
 mapping table shows our option defaults only, not the book's numbers. Write the pieces and sewing order
 from the finished design, not by rewording the book's steps. Spec comments follow the same rule: no
-quotations, no book measurements.
+quotations, no book measurements. Mark a default as ours or as guided by the source, never as "the
+source's" or "read from the plate". The same goes for a variant that follows such a book on a design
+from another source. `test/brief.test.mjs` checks this.
 
 `test/brief.test.mjs` fails if a brief lacks any of these sections, or the Threadloop line. Briefs older
 than the test are listed with what they lack in `test/brief-exemptions.json`. Never add a new design to

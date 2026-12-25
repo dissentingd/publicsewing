@@ -47,7 +47,7 @@ shorts, pyjama shorts, a minishort); whether any is drafted from measurements wa
 |---|---|---|
 | `banded`: Cut-on band | Simons' ladies' shorts, above | see the table above |
 | `cargo`: Cargo shorts | The field trousers' flapped bellows pocket, whose sizes are the British Army CS95 trouser's as digitised by Open+Pattern (CC BY 4.0). The length is ours, about 13 in on a man's 31 in inseam, with no flare | `cargoPockets`, `cargoWidth` 19%, `cargoDepth` 24% and `bellows` 4% of the seat; `shortsInseam` 42%, `shortsFlare` 0 |
-| `bermuda`: Bermuda shorts | Each front has a small dart (1.5 cm by 8 cm), inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (Blackwell, 2006), the maintainer's own copy; in copyright, only the method and proportions are used. Length and turn-up depth (about 1½ in) are ours; the turn-up is the suit trousers' | `turnUps`, `turnUpDepth` 3.7% of waist to floor, `shortsInseam` 37%, `shortsFlare` 0, `frontDart` 15%, `frontDartLength` 30% |
+| `bermuda`: Bermuda shorts | Each front has a small dart, inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (Blackwell, 2006), the maintainer's own copy; in copyright, only the method and proportions are used. Length and turn-up depth (about 1½ in) are ours; the turn-up is the suit trousers' | `turnUps`, `turnUpDepth` 3.7% of waist to floor, `shortsInseam` 37%, `shortsFlare` 0, `frontDart` 15%, `frontDartLength` 30% |
 
 The cargo pocket is marked on the front, centred on the crease, as on the field trousers. On a short leg its
 depth stops 3% of the seat above the hem, and its width stops inside the leg.

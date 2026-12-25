@@ -68,7 +68,7 @@ function drawPieces({ ops, X, Y, path, text, lw, dash, fg }, placed, { sa, map, 
     const cx = box.x + dx + 10
     const cy = box.y + dy + box.h / 2
     text(cx + 10, cy, map?.numbers[p.id] ? `${map.numbers[p.id]} ${p.name}` : p.name, 12)
-    text(cx + 10, cy + 10, `cut ${p.quantity}${p.onFold ? ' on the fold' : ''}`, 7)
+    p.cutLines.forEach((line, i) => text(cx + 10, cy + 10 + i * 9, line, 7))
     for (const mark of map?.marks ?? []) if (mark.part === p.id) {
       const x = mark.x + dx
       const y = mark.y + dy
@@ -305,7 +305,7 @@ export function toTiledPdf(pieces, { title = 'pattern', size = '', notes = [], s
 /** How far right a piece's name runs, from where drawPieces starts it: past the edge of a narrow piece */
 const labelEnd = (p) => {
   const pts = p.cut ?? p.seam
-  return [Math.min(...pts.map((q) => q[0])) + 20 + (p.name.length + 3) * 6.5, pts[0][1]]
+  return [Math.min(...pts.map((q) => q[0])) + 20 + Math.max((p.name.length + 3) * 6.5, ...p.cutLines.map((l) => l.length * 3.8)), pts[0][1]]
 }
 
 const height = (p) => {
