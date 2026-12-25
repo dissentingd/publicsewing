@@ -113,3 +113,54 @@ variants:
     name: Short robe
     description: "To the top of the thigh, with sleeves to just below the elbow: a light robe for summer or the pool."
     options: { robeLength: 0.32, sleeveLength: 0.6 }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { back: 1, front: 2, facing: 3, pocketPiece: 4, belt: 5, beltLoop: 6 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish the raw edges, or fell them" }
+    TS: { name: topstitch, key: turn the edges in and topstitch }
+    HS: { name: hem, key: turn and stitch the hem }
+  codes:
+    CB:
+      name: centre back
+      stitch: SS
+      at: [{ part: back, between: [cbNeck, cbHem] }]
+    A:
+      name: shoulder and overarm, in one
+      stitch: SS
+      at: [{ part: back, between: [cuffOver, neckPoint] }, { part: front, between: [cuffOver, neckPoint] }]
+    B:
+      name: side and underarm, in one
+      stitch: SS
+      at: [{ part: back, between: [sideHem, underarm] }, { part: front, between: [sideHem, underarm] }]
+    J:
+      name: collar's centre-back join
+      stitch: SS
+      at: [{ part: front, between: [collarNeck, collarOuter] }, { part: facing, between: [collarNeck, collarOuter] }]
+    N:
+      name: collar to back neck
+      stitch: SS
+      at: [{ part: back, between: [neckPoint, cbNeck] }, { part: front, between: [neckPoint, collarNeck] }]
+    E:
+      name: front edge and collar to facing
+      stitch: SS
+      at: [{ part: front, between: [breakPoint, edgeHem] }, { part: facing, between: [breakPoint, edgeHem] }]
+    P:
+      name: patch pocket
+      stitch: TS
+      kind: placement
+      at: [{ part: front, path: pocket, along: 0.5, optional: true }]
+    L:
+      name: belt loops, on the side seams at the waist
+      stitch: TS
+      kind: placement
+      at: [{ part: back, point: sideWaist }, { part: front, point: sideWaist }]
+    H:
+      name: robe and sleeve hems
+      stitch: HS
+      at:
+        - { part: back, between: [cbHem, sideHem] }
+        - { part: front, between: [edgeHem, sideHem] }
+        - { part: back, between: [cuffUnder, cuffOver] }
+        - { part: front, between: [cuffUnder, cuffOver] }

@@ -58,6 +58,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `bar-vest` | Short white jacket | Simons 1918 |
 | `nightshirt` | Yoked nightshirt | Walker 1909 |
 | `dressing-gown` | Long, easy-fitting gown with a roll collar, a wide overlap, patch pockets and a girdle | Vincent 1890 |
+| `bathrobe` | Wrapped robe with sleeves in one with the body, a roll collar and a tie belt | Aldrich 2006 (method inspired) |
 | `nightgown` | Yoked, gathered nightgown | Walker 1909 |
 | `childrens-smock` | Yoked smock / child's overall | Walker 1909 |
 | `frock` | Bodice-and-skirt dress | Walker 1909 |

@@ -44,7 +44,7 @@ export const designGroups = [
   ] },
   { id: 'close-to-body', label: 'Close-to-body & home', image: 'nightshirt', sections: [
       section('underwear', 'Underwear & foundations', `bloomers boxer-shorts bruce cathrin drawers slip uma umbra undershirt`),
-    section('sleepwear', 'Sleepwear & robes', `dressing-gown nightgown nightshirt pyjama-jacket pyjama-trousers`),
+    section('sleepwear', 'Sleepwear & robes', `bathrobe dressing-gown nightgown nightshirt pyjama-jacket pyjama-trousers`),
     section('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin swimsuit`),
   ] },
   { id: 'accessory-group', label: 'Accessories', image: 'brimmed-hat', sections: [

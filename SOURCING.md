@@ -113,7 +113,7 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | ЕМКО СЭВ т.3 (1988) `emko` | A (tables) | windbreaker, quilted jacket, winter coat, topcoat, jacket, waistcoat, trousers |
 | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans, fitted-dress raised-waist variant, bias slip and slip dress, formal shirt |
 | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt, shirt dress, trench coat, track jacket, swimsuit, bodysuit, collarless jacket, straight skirt |
-| Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts, dungarees, Bermuda shorts (front dart), suit jacket (tailored sleeve), smoking jacket (collar lean), dress and formal shirts (collar curves), winter coat (hidden stand), shift dress (half collar) |
+| Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts, dungarees, Bermuda shorts (front dart), suit jacket (tailored sleeve), smoking jacket (collar lean), dress and formal shirts (collar curves), winter coat (hidden stand), shift dress (half collar), bathrobe |
 | CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta, Bella-based choli blouse |
 | Simons, *Drafting Pants and Overalls* (1916) `draftingpantsove00simo` | A | work pants, breeches, bib overall, overall pants, peg-top pants, turn-ups |
 | Simons, *Drafting Trousers for Men, Boys, Women* (1945, not renewed) `simonsdraftingtrousers1945` | A | slacks, shorts, women's trousers, jodhpurs |
@@ -474,3 +474,5 @@ Aldrich's body block informed designs/bodysuit (2026-12-24), on the swimsuit's d
 Aldrich's dressmaker jackets informed designs/collarless-jacket (2026-12-24): a round neck, one side panel between armhole seams and a flared peplum, on Breanna. The held scan stays private.
 
 Aldrich's straight skirts informed designs/straight-skirt (2026-12-25): one front and two back darts, shaped sides, and panel lines with godets, drafted from the measurements. The vent is ours. The held scan stays private.
+
+Aldrich's menswear bathrobe informed designs/bathrobe (2026-12-25): sleeves in one with the body, a roll collar and patch pockets. Her children's version, with a gusset, was read and not built. The held scans stay private.

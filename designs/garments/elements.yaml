@@ -67,7 +67,7 @@ elements:
   sleeve-raglan:
     { name: Raglan sleeve, group: sleeve, status: covered, lib: [raglan, raglanSleeve], seen: [balmacaan, raincoat] }
   sleeve-kimono:
-    { name: Kimono sleeve, cut in one with the body, group: sleeve, status: covered, lib: [yokeSide, jacketLayout.kimono], seen: [kimono-dress, kimono-jacket] }
+    { name: Kimono sleeve, cut in one with the body, group: sleeve, status: covered, lib: [yokeSide, jacketLayout.kimono, robeBack, robeFront], seen: [kimono-dress, kimono-jacket, bathrobe] }
   sleeve-dolman:
     { name: Dolman (cape) sleeve, group: sleeve, status: covered, lib: [dolmanLayout], seen: [dolman-cape] }
   sleeve-short:
