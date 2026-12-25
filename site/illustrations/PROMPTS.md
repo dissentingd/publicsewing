@@ -2350,3 +2350,23 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > turned elastic, no snaps. Clean technical editorial illustration.
 >
 > Leave out: a person, a body shape, a skirt, sequins, cut-outs, tights, logos.
+
+## Shift dress sleeves (2026-12-25)
+
+### shift-dress.cap-sleeves: Shift dress, cap sleeves
+> A women's **simple shift dress** in plain cotton or linen (navy, rust or sage), **to the knee**, hanging **straight from
+> the shoulders** with **no waist seam and no waist shaping**, widening a little toward the hem. A **plain round neckline**,
+> finished flat. **Small cap sleeves**: each a short crescent that covers the point of the shoulder and **tapers to nothing
+> partway down the armhole**, so the underarm is bare. Clean edges with **no band**. Shown flat, front view.
+>
+> Leave out: sleeves that go round the arm, a sleeve band, puffed or gathered sleeves, ruffles, a collar, buttons on the front,
+> a belt, darts, pockets, a person.
+
+### shift-dress.bell-sleeves: Shift dress, bell sleeves
+> A women's **simple shift dress** in plain cotton or linen (navy, rust or sage), **to the knee**, hanging **straight from
+> the shoulders** with **no waist seam and no waist shaping**, widening a little toward the hem. A **plain round neckline**,
+> finished flat. **Bell sleeves**: smooth and ungathered at the shoulder, **flaring evenly to a wide, loose hem just below
+> the elbow**, falling in soft folds, with a narrow plain hem and **no band or cuff**. Shown flat, front view.
+>
+> Leave out: a seam or ruffle partway down the sleeve, puffed shoulders, cuffs, elastic, a collar, buttons on the front, a belt,
+> darts, pockets, a person.

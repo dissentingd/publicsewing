@@ -27,8 +27,6 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Raised or turtle neck (`neck-raised`) | partial | 0 |  |  |  |
 | Sweetheart neck (`neck-sweetheart`) | gap | 0 |  |  |  |
 | Quilted or padded layers (`quilting`) | partial | 0 |  |  |  |
-| Bell or flared sleeve (`sleeve-bell`) | gap | 0 |  |  |  |
-| Cap sleeve (`sleeve-cap`) | gap | 0 |  |  |  |
 | Knit underwear (briefs (`underwear-knit`) | gap | 0 |  | bruce, uma, umbra |  |
 
 ## The tree
@@ -183,7 +181,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◇ Pareu _(Record island, fabric dimensions and wrapping method)_
 - **Whole body (one piece)**
   - **Dresses**
-    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar]
+    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
     - ● Shirtwaist dress [shirtwaist-dress]
     - ● Kimono-sleeve dress [kimono-dress]
     - ● Child's frock [frock]
@@ -356,8 +354,8 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Short sleeve (`sleeve-short`) | covered | `yokeSleeve` | shift-dress, middy-blouse |  |
 | Full sleeve gathered into a band (bishop (`sleeve-gathered`) | covered | `yokeSleeve`, `sleeveBand` | frock, shirtwaist-dress |  |
 | Puffed sleeve cap (`sleeve-puff-cap`) | covered | `yokeSleeve.sleevePuff` | childs-dress |  |
-| Cap sleeve (`sleeve-cap`) | gap |  |  |  |
-| Bell or flared sleeve (`sleeve-bell`) | gap |  |  |  |
+| Cap sleeve (`sleeve-cap`) | covered: Cut double; the armhole below it is bound | `yokeSleeve` | shift-dress |  |
+| Bell or flared sleeve (`sleeve-bell`) | covered | `yokeSleeve` | shift-dress |  |
 | Sleeveless armhole (`sleeveless`) | covered | `coatFront.armholeCut`, `yokeSleeve` | waistcoat, shift-dress, fitted-dress |  |
 
 ### Cuffs and sleeve ends
