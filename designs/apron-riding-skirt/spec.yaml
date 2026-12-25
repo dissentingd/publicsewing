@@ -10,7 +10,7 @@ about:
   description: A long asymmetric two-part riding apron with side cutaways and a buttoned leg strap
   difficulty: 4
   tags: [bottoms]
-  techniques: [dart, button, hem]
+  techniques: [dart, button, waistband, facing, hem]
   version: 0.1.0
   source: Mitchell, Ladies' Tailor-Made Garments (1921), Ladies Apron Riding Skirt, Parts I-II, pp. 118-121 (newstandardworko00mitc)
   preview: cisFemaleAdult36
@@ -22,6 +22,8 @@ options:
   openingLength: { pct: 27, min: 20, max: 35, menu: style, title: Back opening, description: Length of the back seam opening as a share of the apron length. } # 10-11 in of 39 in
   legStrapLength: { pct: 125, min: 100, max: 160, menu: fit, title: Leg strap length, description: Length of the strap that passes around the leg above the knee, as a share of the knee circumference. }
   legStrapWidth: { pct: 6.35, min: 4, max: 9, of: waistToKnee, menu: style, title: Leg strap width, description: Finished strap width as a share of waist to knee. } # about 1 1/2 in
+  tabLength: { pct: 130, min: 105, max: 220, menu: fit, title: Button tab length, description: Length of the tab that holds the apron to its back button, as a share of the drop from the button to where the tab is sewn. Trim it at a fitting. } # ours
+  waistbandHeight: { pct: 3, min: 2, max: 6, of: waistToFloor, menu: style } # ours, finished
 
 pieces:
   layout:
@@ -30,7 +32,7 @@ pieces:
     options: all
     measurements: [waist, hips, waistToFloor]
     ops:
-      - apronWaist: { waist: waist * (1 + waistEase), x: hips / 40, y: waistToFloor * apronLength / 39 }
+      - apronWaist: { waist: waist * (1 + waistEase), x: hips / 40, y: waistToFloor * apronLength / 39, sweep: apronSweep, opening: 39 * openingLength }
   # Source plate coordinates in inches: A=(0,0), x positive to the right. hx scales the 40 in hip, sx
   # the hem's sweep (hx x apronSweep), sy the 39 in back length. `skirt.apron` (lib/apron-skirt.mjs)
   # moves the waist's ends out: points 8, 21, 30 and 38. Each side seam runs from there to Mitchell's
@@ -69,6 +71,7 @@ pieces:
     notches:
       - [-12.875 * hx, 11.5 * sy] # long leg strap at 17
       - [-17.625 * hx, 15.5 * sy] # short button tab above 15
+      - [skirt.apron.openX, skirt.apron.openY] # the opening's end, as far down as on Part II
   partII:
     part: polygon
     after: layout
@@ -98,7 +101,7 @@ pieces:
       - [-14.25 * sx, 36.5 * sy] # 43
       - [-8 * hx - 6 * _lean, 6.625 * sy] # on 39-43, where the shaping from 38 ends
     notches:
-      - [-8 * hx - 39 * openingLength * _lean, (0.625 + 39 * openingLength) * sy] # opening end, on the 39-43 edge
+      - [skirt.apron.backX, skirt.apron.backY] # opening end, on the 39-43 edge
       - [3.25 * hx, 11.25 * sy] # button a little above point 36
     buttons:
       - [3.25 * hx, 11.25 * sy]
@@ -108,24 +111,73 @@ pieces:
       - [["if(_half > 0, -2.9375 * hx + _half, null)", 0.85 * sy], [-3.25 * hx, 7 * sy]]
       - [["if(_half > 0, 2.9375 * hx - _half, null)", 0.6 * sy], [3.25 * hx, 7 * sy]]
       - [["if(_half > 0, 2.9375 * hx + _half, null)", 0.6 * sy], [3.25 * hx, 7 * sy]]
+  # Folded along the middle: the finished strap is half as wide
   longStrap:
-    part: strip
+    part: polygon
     after: partI
     nr: 3
     label: legStrap
-    fold: true
     measurements: [knee, waistToKnee]
-    length: knee * legStrapLength
-    width: waistToKnee * legStrapWidth
+    let: { w: waistToKnee * legStrapWidth, l: knee * legStrapLength }
+    points: [[0, 0], [0, 2 * w], [l, 2 * w], [l, 0]]
+    buttonholes: [[l - 0.6 * w, w / 2, 90]] # for the tab's button; place it at the fitting
+    lines: [[[0, w], [l, w]]]
+    grain: [[l * 0.55, w * 1.6], [l * 0.85, w * 1.6]]
+  # Ours: Mitchell's is 1 1/2 in, but point 15, where it's sewn, is 4 1/4 in below the button on Part II
   shortTab:
-    part: strip
+    part: polygon
     after: partI
     nr: 4
     label: shortTab
-    fold: true
+    measurements: [waistToKnee, waistToFloor]
+    let:
+      w: waistToKnee * legStrapWidth * 0.6
+      drop: (15.5 - 11.25) * waistToFloor * apronLength / 39
+      reach: drop * tabLength # from the seam to the buttonhole
+      l: reach + 0.7 * w
+    points: [[0, 0], [0, 2 * w], [l, 2 * w], [l, 0]]
+    buttons: [[1.2 * w, w / 2]] # the leg strap's
+    buttonholes: [[reach, w / 2, 90]] # for the button on Part II
+    lines: [[[0, w], [l, w]]]
+    grain: [[l * 0.55, w * 1.6], [l * 0.85, w * 1.6]]
+  # The waist and its opening are ours: Mitchell leaves both to the maker. The band runs from the front
+  # edge of the opening round to the back edge and on over the stand
+  waistband:
+    part: polygon
+    after: layout
+    nr: 5
+    label: waistband
+    measurements: [waistToFloor, waistToKnee]
+    let: { h: waistToFloor * waistbandHeight, stand: waistToKnee * 0.05, w: skirt.apron.finished, l: w + stand }
+    points: [[0, 0], [0, 2 * h], [l, 2 * h], [l, 0]]
+    notches: [[skirt.apron.toKnee, 2 * h], [skirt.apron.toShort, 2 * h], [w, 2 * h]]
+    buttons: [[w + stand / 2, 1.5 * h]]
+    buttonholes: [[stand / 2, 1.5 * h, 90]]
+    lines: [[[0, h], [l, h]]]
+    grain: [[l * 0.55, h * 0.6], [l * 0.85, h * 0.6]]
+  openingStand:
+    part: polygon
+    after: layout
+    nr: 6
+    label: openingStand
     measurements: [waistToKnee]
-    length: waistToKnee * legStrapWidth # source 1 1/2 in
-    width: waistToKnee * legStrapWidth / 3
+    let: { w: waistToKnee * 0.05, o: skirt.apron.opening, l: o + w / 2 }
+    points: [[0, 0], [0, 2 * w], [l, 2 * w], [l, 0]]
+    notches: [[o, 0]]
+    buttons: [[0.18 * o, w / 2], [0.5 * o, w / 2], [0.82 * o, w / 2]]
+    lines: [[[0, w], [l, w]]]
+    grain: [[l * 0.55, w * 1.6], [l * 0.85, w * 1.6]]
+  openingFacing:
+    part: polygon
+    after: layout
+    nr: 7
+    label: openingFacing
+    measurements: [waistToKnee]
+    let: { w: waistToKnee * 0.05, o: skirt.apron.opening, l: o + w / 2 }
+    points: [[0, 0], [0, 1.25 * w], [l, 1.25 * w], [l, 0]]
+    notches: [[o, 0]]
+    buttonholes: [[0.18 * o, w / 2], [0.5 * o, w / 2], [0.82 * o, w / 2]] # worked through the front too
+    grain: [[l * 0.55, w], [l * 0.85, w]]
 
 variants:
   plain:
@@ -144,9 +196,12 @@ patternMap:
     partII: 2
     longStrap: 3
     shortTab: 4
+    waistband: 5
+    openingStand: 6
+    openingFacing: 7
   stitches:
     SS: { name: straight seam, key: "straight seam, pressed open" }
-    BD: { name: binding or facing, key: bind the edge or face it }
+    BH: { name: buttonhole, key: reinforced machine buttonhole }
   codes:
     K:
       name: knee dart, the deep V beside the front waist
@@ -167,6 +222,15 @@ patternMap:
       stitch: SS
       at: [{ part: partI, between: [c11, c12] }, { part: partII, between: [c13, c14] }]
     W:
-      name: waist
-      stitch: BD
-      at: [{ part: partI, between: [c9, c10] }, { part: partII, between: [c0, c1] }]
+      name: waist to waistband
+      stitch: SS
+      at: [{ part: partI, between: [c9, c10] }, { part: partII, between: [c0, c1] }, { part: waistband, between: [c1, c2] }]
+    O:
+      name: opening, stand on the back edge and facing on the front
+      stitch: SS
+      at: [{ part: partI, between: [c10, c11] }, { part: partII, between: [c14, c0] }, { part: openingStand, between: [c0, c3] }, { part: openingFacing, between: [c0, c3] }]
+    BH:
+      name: buttons and buttonholes
+      stitch: BH
+      kind: closure
+      at: [{ part: partII, snippet: button0 }, { part: shortTab, snippet: buttonhole0 }, { part: longStrap, snippet: buttonhole0 }, { part: waistband, snippet: buttonhole0 }, { part: openingStand, snippet: button1 }, { part: openingFacing, snippet: buttonhole1 }]

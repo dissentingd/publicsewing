@@ -24,22 +24,24 @@ Part II is separately drafted from the centre back. Its left hem extends 14¼ in
 | Length | Point A to 7 and 24 to 29: 39 in | `apronLength` 92% of the adult model's waist-to-floor measurement, about 39 in |
 | Sweep | Part I point 23: 30¼ in from 6; point 10: 22 in from 5 | The hem's coordinates scaled from the hip, times `apronSweep`; the hips and waist keep their width |
 | Back opening | 10–11 in below point 38 | `openingLength` 27% of length, marked by a notch |
-| Long leg strap | About 1½ in wide, long enough around the leg above knee | `legStrapWidth` about 1½ in; `legStrapLength` 125% of knee circumference, to trim at fitting |
-| Short tab | 1½ in long | Same default length as strap width, one third as wide |
+| Long leg strap | About 1½ in wide, long enough around the leg above knee | `legStrapWidth` about 1½ in; `legStrapLength` 125% of knee circumference, to trim at fitting; its buttonhole is marked for the tab |
+| Short tab | 1½ in long, "attached to Part I from point 15 up" | Longer (ours): point 15 is 4¼ in below the button on Part II, which a 1½ in tab can't reach. `tabLength` 130% of that drop, to trim at a fitting; six tenths of the strap's width |
+| Waist and opening | An opening; no finish given | A waistband (`waistbandHeight` 3% of waist to floor), with a buttoned stand and facing at the opening (ours) |
 
-The source's long curved edges are represented by short straight sections between measured points. Any back darts are marked for sewing. Mitchell's waist is about two thirds of his hip and most people's is nearer four fifths, so on most figures they are much narrower than his, or gone. The source does not specify an exact side-seam assembly or a waist finish, so the brief's order below is a proposed construction sequence. The original 37/38-inch worn front and back lengths are not reproduced directly: the point drafts reach 39 inches from their construction origins, which is the length used here. The front and back side lengths may need easing and levelling in muslin. The button's final position is deliberately a fitting decision, as Mitchell directs.
+The source's long curved edges are represented by short straight sections between measured points. Any back darts are marked for sewing. Mitchell's waist is about two thirds of his hip and most people's is nearer four fifths, so on most figures they are much narrower than his, or gone. The source does not specify an exact side-seam assembly, so the brief's order below is a proposed construction sequence. The original 37/38-inch worn front and back lengths are not reproduced directly: the point drafts reach 39 inches from their construction origins, which is the length used here. The front and back side lengths may need easing and levelling in muslin. The button's final position is deliberately a fitting decision, as Mitchell directs.
 
 ## Pieces
 
-Cut one Part I, one Part II, one long leg strap and one short tab.
+Cut one of each: front apron (Part I), back apron (Part II), leg strap, short button tab, waistband, opening stand and opening facing. The strap, tab, waistband and stand are folded along their marked middles.
 
 ## Construction
 
 Proposed making-up order for this unsewn draft:
 
 1. On the front apron (1), close the K knee dart: bring the side piece's inner edge to the slanted edge beside the front waist. The inner edge is the longer, so ease it over the knee. Sew any D darts in the back apron (2).
-2. Join the aprons at the S short side seam and the L long side seam, leaving L open above its notch. Lengths may differ a little; match them at the waist and level the hem.
-3. Bind or face the W waist and the opening's edges, and close the opening with hooks or buttons at the waist.
-4. Finish the cutaway and hem edges. Level the long hem in a muslin before cutting final cloth.
-5. Attach the long strap (3) at Part I's point 17 and the short tab (4) above point 15.
-6. Fit the long strap around the leg just above the knee, button it to the short tab, then fit the tab's button on Part II above point 36 while the wearer stands off the horse.
+2. Join the aprons at the S short side seam and the L long side seam, leaving L open above its notches. Lengths may differ a little; match them at the waist and level the hem.
+3. At the O opening, fold the stand (6) along its middle and sew it to the back apron's edge, so that it extends under the front. Sew the facing (7) to the front apron's edge and turn it in. Stitch across both at the foot of the opening.
+4. Interface the waistband (5). Sew it to the W waist from the front edge of the opening round to the back edge and on over the stand, matching its notches to the knee dart and the short side seam. Fold it over and finish it inside.
+5. Finish the cutaway and hem edges. Level the long hem in a muslin before cutting final cloth.
+6. Fold and stitch the leg strap (3) and the short tab (4). Sew the strap on at Part I's point 17, and the tab at point 15, pointing up.
+7. Work the BH buttonholes in the waistband, through the front and its facing, and at the tab's free end, and sew on the buttons. At a fitting, take the strap round the leg just above the knee and place its buttonhole to meet the tab's button. Then, with the wearer standing off the horse, place the button on Part II above point 36 so that the tab reaches it without pulling, and trim the tab.

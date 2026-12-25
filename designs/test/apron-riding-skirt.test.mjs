@@ -9,7 +9,7 @@ for (const [variant, options] of Object.entries({ default: {}, plain: { apronSwe
       const pattern = new ApronRidingSkirt({ measurements, sa: 10, options }).draft()
       const store = checkClean(pattern)
       const parts = pattern.parts[0]
-      for (const piece of ['partI', 'partII', 'longStrap', 'shortTab']) assert.ok(!parts[`apron-riding-skirt.${piece}`].hidden, piece)
+      for (const piece of ['partI', 'partII', 'longStrap', 'shortTab', 'waistband', 'openingStand', 'openingFacing']) assert.ok(!parts[`apron-riding-skirt.${piece}`].hidden, piece)
       const front = store.get('polygon.partI')
       const back = store.get('polygon.partII')
       assert.ok(front.width > back.width, 'broad asymmetric front apron')
@@ -33,8 +33,34 @@ for (const [variant, options] of Object.entries({ default: {}, plain: { apronSwe
       // The long side seam's two edges, and the darts' width on both sides
       near(line('partI', 10, 11, 12), line('partII', 0, 14, 13), line('partII', 0, 14, 13) * 0.07, 'long side seam')
       if (darts) near(marks.mark0.start().dist(marks.mark1.start()), marks.mark2.start().dist(marks.mark3.start()), 0.1, 'back darts alike')
-      const strap = store.get('trousers.strips.longStrap')
-      near(strap.length, measurements.knee * (options.legStrapLength ?? 1.25), 0.5, 'leg strap length')
+      near(store.get('polygon.longStrap').width, measurements.knee * (options.legStrapLength ?? 1.25), 0.5, 'leg strap length')
+      const at = (k, name) => parts[`apron-riding-skirt.${k}`].snippets[name].anchor
+      const { points: I } = parts['apron-riding-skirt.partI']
+      const { points: II } = parts['apron-riding-skirt.partII']
+      // The tab reaches from its seam at point 15 up to the button on the back, with some over, and its
+      // leg-strap button sits clear of both ends
+      const drop = at('partI', 'notch1').y - at('partII', 'button0').y
+      const hole = at('shortTab', 'buttonhole0').x
+      assert.ok(hole >= drop * 1.05, `tab buttonhole at ${hole.toFixed(0)}, button ${drop.toFixed(0)} away`)
+      assert.ok(at('shortTab', 'button0').x > 10 && at('shortTab', 'button0').x < hole - 15, 'strap button on the tab')
+      assert.ok(hole + 8 < store.get('polygon.shortTab').width, 'cloth past the tab buttonhole')
+      // The opening ends as far down both edges of the long side seam, on the cut edge, and the stand and
+      // facing are marked to the same length
+      const run = (top, bend, end) => top.dist(bend) + bend.dist(end)
+      const [openI, openII] = [at('partI', 'notch2'), at('partII', 'notch0')]
+      near(run(I.c10, I.c11, openI), run(II.c0, II.c14, openII), 0.5, 'opening on both edges')
+      near(I.c11.dist(openI) + openI.dist(I.c12), I.c11.dist(I.c12), 0.1, 'its end on the front edge')
+      near(II.c14.dist(openII) + openII.dist(II.c13), II.c14.dist(II.c13), 0.1, 'its end on the back edge')
+      for (const k of ['openingStand', 'openingFacing']) near(at(k, 'notch0').x, run(II.c0, II.c14, openII), 0.5, `${k} length`)
+      for (const i of [0, 1, 2]) near(at('openingStand', `button${i}`).x, at('openingFacing', `buttonhole${i}`).x, 0.1, 'opening buttons meet')
+      // Open, the waist and the opening let the hips through
+      assert.ok(waist + 2 * run(II.c0, II.c14, openII) > measurements.hips, 'opening passes the hips')
+      // The band is the drawn waist and the stand's width over; closed, its button meets its buttonhole
+      const lap = store.get('polygon.waistband').width - at('waistband', 'notch2').x
+      near(at('waistband', 'notch2').x, waist, 1, 'waistband vs waist')
+      near(at('waistband', 'notch0').x, line('partI', 8, 9, 10), 0.5, 'waistband to the knee dart')
+      near(at('waistband', 'button0').x - at('waistband', 'buttonhole0').x, waist, 1, 'waistband closes at the waist')
+      near(lap, store.get('polygon.openingStand').height / 2, 0.1, 'waistband runs on over the stand')
     })
   }
 }

@@ -14,9 +14,12 @@ const EACH = (ROOM.front + ROOM.left + ROOM.right + ROOM.wing) / 4
  * `waist` (mm, with its ease). `x`, `y`: mm to one of Mitchell's inches across and down. Past the whole of
  * it (a waist as big as the hips) the four seam ends go on out alike; a small waist is taken in the same way.
  * Store: `skirt.apron` { dart (each back dart's width), front, left, right (mm out, of points 8, 38 and
- * 30), wingX, wingY (point 21, moved along the waist), share, finished }
+ * 30), wingX, wingY (point 21, moved along the waist), share, finished, toKnee and toShort (round the
+ * finished waist from 8 to the knee dart and to the short side seam) }; and, for an opening `opening` inches
+ * down the long side seam from 38 with the hem's coordinates times `sweep`: opening (its length along the
+ * seam, mm), openX, openY (its end on Part I) and backX, backY (on Part II) }
  */
-export function draftApronWaist({ store, part }, { waist, x, y }) {
+export function draftApronWaist({ store, part }, { waist, x, y, sweep = 1, opening = 10.5 }) {
   const len = (...pts) => pts.slice(1).reduce((sum, p, i) => sum + Math.hypot((p[0] - pts[i][0]) * x, (p[1] - pts[i][1]) * y), 0)
   const [w0, w1] = WAIST.wing
   const wl = Math.hypot(w1[0] - w0[0], w1[1] - w0[1])
@@ -39,6 +42,20 @@ export function draftApronWaist({ store, part }, { waist, x, y }) {
   }
   const found = at(hi)
   if (Math.abs(found.finished - waist) > 12) throw new Error(`apron skirt: the waist comes to ${found.finished.toFixed(0)}, not ${waist.toFixed(0)}`)
-  store.set('skirt.apron', found)
+  // Round the waist from the front edge of the opening, for the band's notches
+  const toKnee = len([WAIST.front[0][0] + found.front / x, 0], WAIST.front[1], WAIST.front[2])
+  const toShort = toKnee + len(w0, [found.wingX / x, found.wingY / y])
+  // The opening: down the shaped top of the back's edge and on along 39-43; as far down the front's, 9-10
+  const lean = (14.25 * sweep - 8) / 35.875
+  const back = [-7.375 * x - found.left, 0.625 * y]
+  const bend = [(-8 - 6 * lean) * x, 6.625 * y]
+  const length = Math.hypot(bend[0] - back[0], bend[1] - back[1]) + (opening - 6) * Math.hypot(lean * x, y)
+  const out = (22 * sweep - 7.625) / 34
+  const hip = [(7.625 + 7 * out) * x, 7 * y]
+  const past = (length - Math.hypot(hip[0] - 6.375 * x - found.front, hip[1])) / Math.hypot(out * x, y) // inches below it
+  store.set('skirt.apron', {
+    ...found, toKnee, toShort, opening: length,
+    openX: hip[0] + out * x * past, openY: hip[1] + y * past, backX: (-8 - opening * lean) * x, backY: (0.625 + opening) * y,
+  })
   return part
 }

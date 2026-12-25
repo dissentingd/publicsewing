@@ -4,7 +4,8 @@ design: apron-riding-skirt
 steps:
   - { order: 1, action: sew the knee dart and back darts, pieces: [1, 2], seams: [K, D], stitches: [SS] }
   - { order: 2, action: join the aprons at both side seams, seams: [S, L], stitches: [SS] }
-  - { order: 3, action: finish the waist and its opening, seams: [W], stitches: [BD] }
-  - { order: 4, action: finish cutaway and hem edges }
-  - { order: 5, action: attach leg strap and short tab, pieces: [3, 4] }
-  - { order: 6, action: fit and fasten strap and tab }
+  - { order: 3, action: face the opening and add its stand, pieces: [6, 7], seams: [O], stitches: [SS] }
+  - { order: 4, action: sew on the waistband, pieces: [5], seams: [W], stitches: [SS] }
+  - { order: 5, action: finish cutaway and hem edges }
+  - { order: 6, action: make and attach leg strap and short tab, pieces: [3, 4] }
+  - { order: 7, action: fit and fasten strap and tab, placements: [BH], stitches: [BH] }
