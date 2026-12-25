@@ -16,6 +16,7 @@
 | Back neck | lowered 5% of back neck-to-waist | `backNeckDepth` | Comfortable back edge |
 | Length | 85% of waist to seat below the waist | `hipLength` | Hip-length top |
 | Flare | 5% of seat added at each side below waist | `hipFlare` | Room over the hip |
+| Back zip | from the neck to 60% of waist to seat below the waist | `zipLength` | The neck is smaller than the head and the waist smaller than the bust, so the top can't be pulled on closed |
 
 ## Variants
 
@@ -24,17 +25,19 @@
 ## Changes and what isn't modelled
 
 - The original Bella bodice stops at the waist. These panels continue below it without a waist seam. The lower dart legs meet inside the piece and are sewn as part of each waist dart.
-- Neck and armhole facings are not separate pieces; finish with bias binding or a lining. No zip is drafted. Check that the finished opening passes over the wearer's shoulders and bust before cutting final fabric.
+- Neck and armhole facings are not separate pieces; finish with bias binding or a lining. 
+- **Back zip (2026-12-23).** The back was one piece with no opening, and could not be put on. It is now cut in two with a centre-back seam and zip. The zip stops at least 15% of waist to seat above the hem. No zip guard is drafted.
 
 ## Pieces
 
 1. Front, on the fold.
-2. Back, on the fold.
+2. Back, cut 2, the zip's end notched on centre back.
 
 ## Construction
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. D: sew the front (1) bust dart, then the front and back (2) waist darts through their lower points.
 2. A and B: sew the shoulder and side seams.
-3. N and R: finish the neck and armholes with binding or a lining.
-4. H: hem the top.
+3. Z: sew the back (2) pieces together at the centre back seam below the zip's notch, and put in the zip from the neck to the notch.
+4. N and R: finish the neck and armholes with binding or a lining, turning in the neck binding's ends at the zip.
+5. H: hem the top.

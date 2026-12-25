@@ -16,12 +16,16 @@ testYoke(
     // The sailor collar's neck edge is the whole neckline, back neck and V
     const c = store.get('yoke.sailorCollar')
     near(c.neck, c.target, 1, 'collar neck edge vs neckline')
-    // The V goes below the front neck, and there's no placket
+    // The V goes below the front neck; a slit and its binding only where the V won't pass the head
     const f = store.get('yoke.front')
     assert.ok(f.neckY > f.marks.body.hps.y + 20, 'V neck')
-    assert.ok(pattern.parts[0]['middy-blouse.placket'].hidden, 'no placket')
+    const { head } = pattern.settings[0].measurements
+    const neck = 2 * (store.get('yoke.back').neck + f.neck)
+    assert.equal(f.slit > 0, neck < head * 1.055, 'a slit where the neck needs one')
+    assert.equal(Boolean(pattern.parts[0]['middy-blouse.placket'].hidden), f.slit === 0, 'a binding for a slit')
     // The shield covers the V's width at the neck points
     const shield = store.get('polygon.shieldPiece', null)
     if (shield) assert.ok(shield.width > 2 * f.marks.body.hps.x, 'shield spans the V')
+    if (shield && f.slit) assert.ok(shield.height > f.neckY - f.marks.body.hps.y + f.slit, 'shield backs the slit')
   },
 )

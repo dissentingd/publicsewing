@@ -1,4 +1,4 @@
-# Winter coat: ЕМКО СЭВ т.3's men's winter coat (§3, Table 3.3, Figs. 14–15), on the
+# Winter coat: inspired by ЕМКО СЭВ т.3's men's winter coat, on the
 # windbreaker's yoked body (FreeSewing's Brian): a straight, knee-length coat with deep front
 # and back yokes, welt pockets at the hip, a turn-down collar and a lining. See BRIEF.md for
 # where each default is read.
@@ -13,25 +13,34 @@ about:
   tags: [coats]
   techniques: [button, welt-pocket, yoke, collar, facing, lining]
   version: 0.1.0
-  source: ЕМКО СЭВ т.3 (1988), §3 winter coat, Table 3.3, Figs. 14–15 (emko)
+  source: ЕМКО СЭВ т.3 (1988), men's winter coat
 
 options:
   collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
-  # Fit: about 29% over the chest, worn over a jacket
+  # Fit: worn over a jacket
   chestEase: { pct: 27 }
   bicepsEase: { pct: 34 }
   cuffEase: { pct: 95 }
   seatEase: { pct: 16 }
   hemFlare: { pct: 3 } # x seat, at each side seam: room to walk
   # Style
-  lengthBelowWaist: { pct: 230 } # x waistToSeat: 61.5 below the waist, about the knee
-  yokeDepth: { pct: 40 } # 12.0 of the 30.0 from the nape to the underarm
+  lengthBelowWaist: { pct: 230 } # x waistToSeat: to about the knee
+  yokeDepth: { pct: 40 } # x CB neck to the chest line
   frontYokeDepth: { pct: 86 } # at the front edge
-  frontYokeArm: { pct: 92 } # at the armhole, 1.8 above the underarm
+  frontYokeArm: { pct: 92 } # at the armhole, just above the underarm
   buttonExtension: { pct: 3.2, min: 2, max: 6, of: chest, menu: style }
   buttons: { count: 4, min: 3, max: 7, menu: style }
   hood: { bool: false }
   collarWidth: { pct: 27 }
+  # A tall funnel in place of the turn-down collar, ours: it stands straight up to the chin and buttons closed
+  funnel: { bool: false, menu: style }
+  funnelHeight: { pct: 24, min: 14, max: 32, of: neck, menu: style }
+  funnelFlare: { deg: 4, min: 0, max: 12, menu: style }
+  # The turn-down collar cut in two under its fold, ours: it looks the same worn, and sits closer to the neck
+  hiddenStand: { bool: false, menu: construction }
+  hiddenStandHeight: { pct: 36, min: 25, max: 42, menu: advanced } # x the collar's width at CB: about 1 cm under the fold
+  standCurve: { deg: 8, min: 0, max: 16, menu: advanced, title: "Hidden stand curve", description: "With a hidden stand, how much the stand curves in to the neck." }
+  fallCurve: { deg: 20, min: 0, max: 30, menu: advanced, title: "Collar curve over a hidden stand", description: "With a hidden stand, how much the fall curves. More makes its outer edge longer, so it lies lower." }
   # The welt pocket runs from the front of the hip back toward the side seam, rising a little
   handPocketTop: { pct: -35, min: -70, max: 30, title: "Pocket height", description: "How far above the waist the pocket's front end sits (below it when negative), as a share of waist to seat." } # x waistToSeat: its front end below the waist
   handPocketAt: { pct: 50, title: "Pocket position", description: "How far behind the centre front the pocket's front end sits, as a share of the front's width." } # x the front's chest width: its front end behind CF
@@ -92,19 +101,52 @@ pieces:
   frontYoke: { part: frontPanel, from: frontBase, panel: yoke, nr: 2, label: frontYoke, lining: lining }
   front: { part: frontPanel, from: frontBase, panel: lower, nr: 1, label: front, keep: [handPocket], lining: lining }
 
-  # Fig. 14: a turn-down collar, front edge to front edge
+  # A turn-down collar, or the funnel, front edge to front edge
   collar:
     after: [backBase, frontBase]
     measurements: [neck]
-    options: [hood, collarWidth]
+    options: [hood, collarWidth, funnel, funnelHeight, funnelFlare, hiddenStand, hiddenStandHeight, standCurve, fallCurve]
     ops:
       - hidePiece: { if: hood }
       - collar:
-          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * 0.9
+          if: funnel or not hiddenStand
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * if(funnel, 1, 0.9)
           spring: target * 0.13
+          turn: if(funnel, funnelFlare, null)
+          width: neck * if(funnel, funnelHeight, collarWidth)
+          point: if(funnel, 0, neck * 0.06)
+          buttons: { if: funnel, count: 2, ext: coat.frontEdge.ext }
+          nr: 8
+      # The same collar divided under its fold: this is the fall
+      - hiddenStand:
+          if: hiddenStand and not funnel
+          piece: fall
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * 0.9
           width: neck * collarWidth
+          height: width * hiddenStandHeight
+          reach: 0.78
+          standTurn: standCurve
+          fallTurn: fallCurve
           point: neck * 0.06
           nr: 8
+          title: collar
+  hiddenStand:
+    after: [backBase, frontBase]
+    if: hiddenStand and not funnel and not hood
+    measurements: [neck]
+    options: [hiddenStand, hood, funnel, collarWidth, hiddenStandHeight, standCurve, fallCurve]
+    ops:
+      - hiddenStand:
+          piece: stand
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * 0.9
+          width: neck * collarWidth
+          height: width * hiddenStandHeight
+          reach: 0.78
+          standTurn: standCurve
+          fallTurn: fallCurve
+          point: 0
+          nr: 16
+          title: hiddenStand
 
   sleeve:
     part: sleeve
@@ -118,11 +160,15 @@ variants:
     name: Hooded
     description: "A two-piece hood sewn around the neckline in place of the turn-down collar, with a drawstring in its face edge."
     options: { hood: true }
+  funnel:
+    name: Funnel neck
+    description: "A tall funnel collar in place of the turn-down one: it stands up to the chin, a little wider at the top, and buttons closed in line with the coat."
+    options: { funnel: true, collarEase: 0.22 }
 
 # The windbreaker's pattern map, with the collar numbered (SPEC.md, "Pattern map").
 patternMap:
   merge: true
-  pieces: { collar: 8 }
+  pieces: { collar: 8, hiddenStand: 16 }
   stitches:
     BH: { name: buttonhole, key: work buttonholes through the finished front }
     HS: { name: hem stitch, key: turn and secure the coat and sleeve hems }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Thread snips cutting a thread end close to a seam</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="outline" d="M40,600 H728"/>
+<path class="stitch" d="M60,622 H708"/>
+<path d="M150,600 C150,560 120,520 164,470 C196,432 170,400 200,380" fill="none" stroke="#111" stroke-width="3"/>
+<g transform="rotate(-20 420 400)"><g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M176,392 L372,352 C500,320 640,306 694,372 C704,388 700,400 692,408 C650,350 520,366 392,396 L360,404 Z"/></g><g fill="#fff" stroke="none"><path d="M176,392 L372,352 C500,320 640,306 694,372 C704,388 700,400 692,408 C650,350 520,366 392,396 L360,404 Z"/></g><g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M176,424 L372,464 C500,496 640,510 694,444 C704,428 700,416 692,408 C650,466 520,450 392,420 L360,412 Z"/></g><g fill="#fff" stroke="none"><path d="M176,424 L372,464 C500,496 640,510 694,444 C704,428 700,416 692,408 C650,466 520,450 392,420 L360,412 Z"/></g><path class="seam" d="M196,394 L360,366 M196,422 L360,450"/><circle class="edge" cx="384" cy="380" r="7" style="fill:#fff"/><circle class="edge" cx="384" cy="436" r="7" style="fill:#fff"/></g>
+</svg>

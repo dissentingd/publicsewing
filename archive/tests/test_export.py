@@ -14,7 +14,7 @@ from shapely.geometry import Polygon  # noqa: E402
 from ccat import export as X  # noqa: E402
 from ccat import recipe as R  # noqa: E402
 from ccat.checks import run_checks  # noqa: E402
-from ccat.sources import emko  # noqa: E402
+emko = pytest.importorskip('ccat.sources.emko')  # noqa: E402  not published: the book is in copyright
 
 ROOT = Path(__file__).resolve().parents[1]
 SA = 1.5

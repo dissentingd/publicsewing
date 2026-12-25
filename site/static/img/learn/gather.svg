@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Gathering: long stitches pulled up, so a wide edge fits a narrow one</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M60,90 H708 V270 H60 Z"/><path class="outline" d="M60,90 H708 V270 H60 Z"/>
+<path class="bold" d="M60,120 H708"/>
+<path class="outline" d="M708,120 h36 M60,120 h-36"/>
+<path class="edge" d="M384,300 L384,372 M376.7,355.6 L384,372 L391.3,355.6"/>
+<path class="cloth" d="M224,430 H544 C580,500 660,600 700,690 C650,672 610,704 560,688 C510,672 470,706 420,690 C370,674 330,706 280,690 C230,674 180,700 68,690 C110,600 190,500 224,430 Z"/><path class="outline" d="M224,430 H544 C580,500 660,600 700,690 C650,672 610,704 560,688 C510,672 470,706 420,690 C370,674 330,706 280,690 C230,674 180,700 68,690 C110,600 190,500 224,430 Z"/>
+<path class="bold" d="M218,452 H550"/>
+<path class="fine" d="M240,440 C232,500 200,540 176,570 M266,440 C259.5,500 233,540 220,596 M292,440 C287,500 266,540 264,622 M318,440 C314.5,500 299,540 290,648 M344,440 C342,500 332,540 334,570 M370,440 C369.5,500 365,540 378,596 M396,440 C397,500 398,540 404,622 M422,440 C424.5,500 431,540 448,648 M448,440 C452,500 464,540 492,570 M474,440 C479.5,500 497,540 518,596 M500,440 C507,500 530,540 562,622 M526,440 C534.5,500 563,540 606,648"/>
+<path class="outline" d="M544,452 C600,440 640,470 690,440 M224,452 C170,440 130,470 80,440"/>
+</svg>

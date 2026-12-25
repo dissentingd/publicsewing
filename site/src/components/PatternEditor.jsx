@@ -3,7 +3,7 @@
 // picker for our size sets. State lives in localStorage, one key per design (see
 // patches/@freesewing+react+4.10.2.patch); the visitor's own measurements are kept once, under
 // MY_KEY, so they carry from one design to the next.
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import BrowserOnly from '@docusaurus/BrowserOnly'
 import sizes from '@site/src/generated/sizes.json'
 
@@ -30,6 +30,9 @@ export const editorConfig = (design, Design) => ({
   hrefNewSet: false,
 })
 
+// A bag or a bow tie needs no body measurements: no size to pick, and it can be drafted and downloaded at once
+const needsNone = (Design) => !Design.patternConfig.measurements.length
+
 function SizePicker({ design, Design, useLocalStorageState, which, skip }) {
   // `skip` (freesewing.yaml): size sets the design can't draft at
   const skipped = (skip ?? '').split(' ')
@@ -44,6 +47,11 @@ function SizePicker({ design, Design, useLocalStorageState, which, skip }) {
   useEffect(() => {
     if (current && !setName && Object.keys(current).length) setMine((m) => ({ ...(m || {}), ...current }))
   }, [JSON.stringify(current), setName])
+
+  // With nothing to measure, open on the pattern: the editor would open on its menu of views
+  useEffect(() => {
+    if (needsNone(Design) && !state?.view) setState((cur) => ({ ...(cur || {}), view: 'draft' }))
+  }, [state?.view])
 
   const load = (measurements, name) => {
     const m = Object.fromEntries(needed.filter((k) => measurements[k] !== undefined).map((k) => [k, measurements[k]]))
@@ -63,6 +71,15 @@ function SizePicker({ design, Design, useLocalStorageState, which, skip }) {
     e.target.value = ''
   }
   const missingMine = mine ? needed.filter((k) => Design.patternConfig.measurements.includes(k) && mine[k] === undefined) : []
+
+  if (needsNone(Design))
+    return (
+      <div className="size-picker">
+        <span>
+          <strong>No measurements needed.</strong> This one isn't fitted to a body, so the pattern is ready. <a href="/how-to-use">How to use this tool</a>
+        </span>
+      </div>
+    )
 
   return (
     <div className="size-picker">
@@ -85,8 +102,8 @@ function SizePicker({ design, Design, useLocalStorageState, which, skip }) {
         </select>
       </label>{' '}
       <span className="size-picker-note">
-        Or <a href={`/measure?for=${design}`}>take your own, step by step</a>, or enter them under <em>Measurements</em>;
-        they're kept in this browser for every design.
+        Or <a href={`/measure?for=${design}`}>take your own, step by step</a>, or enter them under <em>Pattern Measurements</em>;
+        they're kept in this browser for every design. <a href="/how-to-use">How to use this tool</a>
       </span>
     </div>
   )
@@ -109,18 +126,20 @@ function OtherSoftware({ design, Design, useLocalStorageState }) {
   const [, setMine] = useLocalStorageState(MY_KEY, { defaultValue: null })
   const [note, setNote] = React.useState('')
   const settings = state?.settings ?? {}
-  const ready = settings.measurements && Object.keys(settings.measurements).length
-  const size = settings.metadata?.setName ?? 'own measurements'
+  const ready = needsNone(Design) || (settings.measurements && Object.keys(settings.measurements).length)
+  const size = settings.metadata?.setName ?? (needsNone(Design) ? 'one size' : 'own measurements')
 
   const download = (key, ext, type) => {
-    const { exportFiles } = require('../../../designs/lib/export/index.mjs')
+    const { exportFiles, exportTiled } = require('../../../designs/lib/export/index.mjs')
     const { about } = require('@site/src/lib/collection.mjs')
     // CAD and Seamly expect the allowance: the editor's width (kept in samm even while it's
     // switched off), else 10 mm
     const sa = settings.samm ?? settings.sa ?? 10
     try {
-      const files = exportFiles(Design, { ...settings, sa }, { name: design, size, source: about[design]?.source })
-      save(`${design}-${size.replace(/[^\w.-]+/g, '_')}${key === 'darkPdf' ? '-dark' : ''}.${ext}`, files[key], type)
+      const meta = { name: design, size, source: about[design]?.source }
+      const paper = { a4: 'a4', letter: 'letter' }[key]
+      const files = paper ? { [key]: exportTiled(Design, { ...settings, sa }, { ...meta, paper }) } : exportFiles(Design, { ...settings, sa }, meta)
+      save(`${design}-${size.replace(/[^\w.-]+/g, '_')}${{ darkPdf: '-dark', a4: '-a4', letter: '-letter' }[key] ?? ''}.${ext}`, files[key], type)
       setNote('')
     } catch (e) {
       setNote(`Couldn't make the file: ${e.message}`)
@@ -144,9 +163,24 @@ function OtherSoftware({ design, Design, useLocalStorageState }) {
   return (
     <details className="other-software" open={hasMap(Design)}>
       <summary>
-        <strong>{hasMap(Design) ? 'Download annotated pattern' : 'For other pattern software and projectors'}</strong> (Seamly2D, CLO3D and other CAD, Inkscape)
+        <strong>{hasMap(Design) ? 'Download the pattern' : 'For other pattern software and projectors'}</strong>{' '}
+        {hasMap(Design) ? '(PDF to print or project, SVG, CAD and Seamly2D)' : '(Seamly2D, CLO3D and other CAD, Inkscape)'}
       </summary>
+      {hasMap(Design) ? (
+        <p>
+          <strong>To print at home,</strong> choose your paper. Print at 100%, measure the square on the first page, then join the sheets.{' '}
+          <a href="/how-to-use#print">How to print it</a>
+          <br />
+          <button className="button button--primary button--sm" disabled={!ready} onClick={() => download('a4', 'pdf', 'application/pdf')}>
+            A4 PDF
+          </button>{' '}
+          <button className="button button--primary button--sm" disabled={!ready} onClick={() => download('letter', 'pdf', 'application/pdf')}>
+            Letter PDF
+          </button>
+        </p>
+      ) : null}
       <p>
+        {hasMap(Design) ? <strong>For a projector, a print shop or other software: </strong> : null}
         Drafted at the size and options above, with seam allowance. AAMA DXF opens in CLO3D, Marvelous Designer,
         Browzwear, Style3D, Optitex, Gerber and Lectra, and as a drawing in LibreCAD or Inkscape. The Seamly2D file
         is fixed at these measurements: draft again here for other ones. The SVG is full size with a layer per piece
@@ -184,8 +218,15 @@ function OtherSoftware({ design, Design, useLocalStorageState }) {
 
 // A link to a section below the tool (a variant, the brief) lands short: the browser scrolls before
 // the tool has loaded and pushed the section down. Go back to the section as the page grows, for a
-// few seconds, until the visitor scrolls for themselves.
+// few seconds, until the visitor scrolls for themselves. The same for a section link pressed on the
+// page while the tool is still loading.
 function HashLanding() {
+  const [hash, setHash] = useState(0) // counts the section links pressed
+  useEffect(() => {
+    const pressed = () => setHash((n) => n + 1)
+    window.addEventListener('hashchange', pressed)
+    return () => window.removeEventListener('hashchange', pressed)
+  }, [])
   useEffect(() => {
     const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
     if (!target) return undefined
@@ -201,7 +242,7 @@ function HashLanding() {
     for (const e of ['wheel', 'touchstart', 'keydown', 'mousedown']) window.addEventListener(e, stop, { passive: true })
     land()
     return stop
-  }, [])
+  }, [hash])
   return null
 }
 

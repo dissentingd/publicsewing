@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>The right side of the cloth shows when worn; the wrong side is the inside</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M80,120 H690 V640 H80 Z"/><path class="outline" d="M80,120 H690 V640 H80 Z"/>
+<circle class="seam" cx="180" cy="210" r="15"/>
+<circle class="seam" cx="330" cy="210" r="15"/>
+<circle class="seam" cx="480" cy="210" r="15"/>
+<circle class="seam" cx="255" cy="310" r="15"/>
+<circle class="seam" cx="180" cy="410" r="15"/>
+<circle class="seam" cx="330" cy="410" r="15"/>
+<circle class="seam" cx="180" cy="580" r="15"/>
+<circle class="seam" cx="255" cy="510" r="15"/>
+<circle class="seam" cx="405" cy="310" r="15"/>
+<circle class="seam" cx="555" cy="310" r="15"/>
+<circle class="seam" cx="620" cy="210" r="15"/>
+<path class="inside" d="M690,340 L390,640 C370,560 380,420 430,376 C500,330 610,320 690,340 Z"/><path class="outline" d="M690,340 L390,640 C370,560 380,420 430,376 C500,330 610,320 690,340 Z"/>
+<path d="M706,336 L386,656 H706 Z" fill="#fff"/>
+<path class="outline" d="M690,340 L390,640"/>
+<text x="300" y="170">right side</text>
+<text x="482" y="440" style="font-size:25px">wrong side</text>
+</svg>

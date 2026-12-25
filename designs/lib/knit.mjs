@@ -6,8 +6,11 @@ import { title } from './coat.mjs'
  * (brand PublicSewing) where the block put its own, or mid-piece. `nr`, `title` as the title macro
  */
 export function brandPart(sh, { nr, title: name }) {
-  const { points, paths, snippets, macro, Point } = sh
+  const { points, paths, snippets, store, macro, Point } = sh
   delete snippets.logo
+  // Bibi marks its body pieces' fold but never says how many to cut
+  const cut = store.get(['cutlist', sh.part.name], {})
+  if (cut.cutOnFold && !cut.materials) store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
   let at = points.title
   if (!at) {
     const box = Object.values(paths).find((p) => !p.hidden)?.bbox()
@@ -36,6 +39,42 @@ export function draftPlacketBox(sh, { length, width }) {
   store.set('knit.placket', { length, width, top, bottom })
 }
 
+/** An open front's allowance: round the whole piece, the neck and centre front too, which Bibi leaves without */
+function openFrontAllowance({ paths, store, sa, options, Path }) {
+  if (sa) {
+    // As Bibi's own allowance (deep at a plain hem), then on round the neck and down centre front
+    const sides = paths.sideSeam1 ? [paths.sideSeam1, paths.sideSeam2] : [paths.sideSeam]
+    let p = new Path().move(paths.hem.start()).join(paths.hem.offset(sa * (options.useWaistRibbing ? 1 : 3)))
+    for (const s of sides) p = p.join(s.offset(sa))
+    p = p
+      .join(paths.armhole.offset(sa * (store.get('separateSleeves') ? 1 : 0)))
+      .join(paths.shoulder.offset(sa))
+      .join(paths.frontNeck.offset(sa))
+      .join(paths.centerLine.offset(sa))
+      .close()
+    paths.sa = p.attr('class', 'fabric sa')
+  }
+}
+
+/**
+ * Allowance at the neck of a Bibi back or front cut on the fold (`which`), for a collar sewn to it. Bibi
+ * wraps a binding round its neck edge, so leaves it none
+ */
+export function draftNeckAllowance({ points, paths, store, sa, options, Path }, { which }) {
+  delete paths.neckBinding
+  if (!sa) return
+  const [neck, foot, top] = which === 'back' ? [paths.backNeck, points.cbHem, points.cbNeck] : [paths.frontNeck, points.cfHem, points.cfNeck]
+  const sides = paths.sideSeam1 ? [paths.sideSeam1, paths.sideSeam2] : [paths.sideSeam]
+  let p = new Path().move(foot).join(paths.hem.offset(sa * (options.useWaistRibbing ? 1 : 3)))
+  for (const s of sides) p = p.join(s.offset(sa))
+  paths.sa = p
+    .join(paths.armhole.offset(sa * (store.get('separateSleeves') ? 1 : 0)))
+    .join(paths.shoulder.offset(sa))
+    .join(neck.offset(sa))
+    .line(top)
+    .attr('class', 'fabric sa')
+}
+
 /**
  * An open front (a cardigan's), on Bibi's front cut on the fold at x = 0: a straight V neck from the
  * neck point down to centre front `depth` below it, centre front a cut edge, cut 2. Rebuilds the
@@ -44,7 +83,7 @@ export function draftPlacketBox(sh, { length, width }) {
  * `neckSizeFront` to the V's length, as Bibi sets it to its neckline's
  */
 export function draftOpenFront(sh, { depth }) {
-  const { points, paths, macro, store, sa, options, Path, Point } = sh
+  const { points, paths, macro, store, Path, Point } = sh
   const vY = points.neck.y + depth
   if (!(vY > points.neck.y + 20 && vY < points.cfHem.y - 50)) throw new Error(`V neck ${depth.toFixed(0)} mm deep doesn't fit the front`)
   points.vBottom = new Point(0, vY)
@@ -55,19 +94,73 @@ export function draftOpenFront(sh, { depth }) {
   const gx = Math.min(points.neck.x, points.armhole.x / 3)
   macro('grainline', { from: new Point(gx, points.cfHem.y - 30), to: new Point(gx, vY + 30) })
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
-  if (sa) {
-    // As Bibi's own allowance (deep at a plain hem), then on round the neck and down centre front
-    const sides = paths.sideSeam1 ? [paths.sideSeam1, paths.sideSeam2] : [paths.sideSeam]
-    let p = new Path().move(points.cfHem).join(paths.hem.offset(sa * (options.useWaistRibbing ? 1 : 3)))
-    for (const s of sides) p = p.join(s.offset(sa))
-    p = p
-      .join(paths.armhole.offset(sa * (store.get('separateSleeves') ? 1 : 0)))
-      .join(paths.shoulder.offset(sa))
-      .join(paths.frontNeck.offset(sa))
-      .join(paths.centerLine.offset(sa))
-      .close()
-    paths.sa = p.attr('class', 'fabric sa')
-  }
+  openFrontAllowance(sh)
   store.set('neckSizeFront', paths.frontNeck.length())
   store.set('knit.front', { edge: paths.centerLine.length(), neck: paths.frontNeck.length(), vY })
 }
+
+/**
+ * A front opened down centre front for a separating zip (a track jacket's), on Bibi's front cut on the
+ * fold at x = 0, its round neck kept: each front's edge is `gap` in from the centre (half the zip's
+ * showing width), cut 2. A facing `facing` wide down the front, its inner edge curving to the shoulder,
+ * goes to the store as `knit.zipFacing`, for the `zipFacing` piece type. Stores `knit.front`
+ * { edge, neck, gap }, and sets `neckSizeFront` to the trimmed neckline's length
+ */
+export function draftZipFront(sh, { gap, facing }) {
+  const { points, paths, macro, store, Path, Point } = sh
+  const top = paths.frontNeck.intersectsX(gap)[0]
+  const foot = paths.hem.intersectsX(gap)[0] ?? new Point(gap, points.cfHem.y)
+  if (!top) throw new Error('zip front: the neckline does not reach the zip')
+  points.zipTop = top
+  points.zipFoot = foot
+  // frontNeck runs neck point -> centre front; hem centre front -> side
+  paths.frontNeck = paths.frontNeck.split(top)[0].addClass('fabric')
+  const hem = paths.hem.split(foot)
+  paths.hem = hem[hem.length - 1].addClass('fabric')
+  paths.centerLine = new Path().move(top).line(foot).addClass('fabric')
+  delete paths.neckBinding
+  macro('rmcutonfold')
+  const gx = Math.max(gap + 15, Math.min(points.neck.x, points.armhole.x / 3))
+  macro('grainline', { from: new Point(gx, foot.y - 30), to: new Point(gx, points.cfNeck.y + 40) })
+  store.cutlist.setCut({ cut: 2, from: 'fabric' })
+  openFrontAllowance(sh)
+  const neck = paths.frontNeck.length()
+  const edge = paths.centerLine.length()
+  store.set('neckSizeFront', neck)
+  store.set('knit.front', { edge, neck, gap })
+  // The facing: down centre front, along the hem, up its inner edge to the shoulder, round the neck
+  const x = gap + facing
+  const hemAt = paths.hem.intersectsX(x)[0] ?? new Point(x, foot.y)
+  const s = points.neck.shiftTowards(points.shoulder, Math.min(facing * 0.6, points.neck.dist(points.shoulder) * 0.5))
+  const turn = new Point(x, points.cfNeck.y + (foot.y - points.cfNeck.y) * 0.3)
+  const inner = new Path().move(hemAt).line(turn).curve(turn.shift(90, turn.dy(s) * -0.5), s.shift(-90, Math.abs(turn.dy(s)) * 0.35), s)
+  store.set('knit.zipFacing', {
+    outline: new Path().move(top).line(foot).line(hemAt).join(inner).line(points.neck).join(paths.frontNeck),
+    top: top.clone(),
+    foot: foot.clone(),
+    hem: hemAt.clone(),
+    neck: points.neck.clone(),
+    shoulder: s.clone(),
+    edge,
+    neckLength: neck,
+  })
+  if (paths.waist) paths.waist = new Path().move(new Point(gap, points.waist.y)).line(points.waist).attr('class', 'help')
+  paths.facingLine = inner.clone().addClass('help dotted')
+}
+
+/** The zip front's facing, one for each front */
+export const zipFacingPart = ({ name, after, nr, label }) => ({
+  name,
+  after,
+  draft: ({ points, paths, Point, store, sa, macro, part }) => {
+    const f = store.get('knit.zipFacing')
+    for (const k of ['top', 'foot', 'hem', 'neck', 'shoulder']) points[k] = f[k].clone()
+    paths.seam = f.outline.clone().close().unhide().attr('class', 'fabric', true)
+    if (sa) paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa', true)
+    const x = (points.foot.x + points.hem.x) / 2
+    macro('grainline', { from: new Point(x, points.foot.y - 20), to: new Point(x, points.top.y + 60) })
+    store.cutlist.setCut({ cut: 2, from: 'fabric' })
+    title(macro, { at: new Point(points.foot.x + 8, points.top.y + (points.foot.y - points.top.y) * 0.6), nr, title: label, scale: 0.3, rotation: 90 })
+    return part
+  },
+})

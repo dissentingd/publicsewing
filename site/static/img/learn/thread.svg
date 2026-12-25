@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A spool of thread</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="outline" d="M480,462 C640,462 700,520 640,580 C580,640 470,600 540,680 C570,710 640,700 700,690"/>
+<g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M250,150 H518 V196 H250 Z"/><path d="M250,560 H518 V606 H250 Z"/><path d="M286,196 H482 V560 H286 Z"/></g><g fill="#fff" stroke="none"><path d="M250,150 H518 V196 H250 Z"/><path d="M250,560 H518 V606 H250 Z"/><path d="M286,196 H482 V560 H286 Z"/></g>
+<path class="edge" d="M250,196 H518 M250,560 H518"/>
+<path class="seam" d="M286,218 L482,210 M286,234 L482,226 M286,250 L482,242 M286,266 L482,258 M286,282 L482,274 M286,298 L482,290 M286,314 L482,306 M286,330 L482,322 M286,346 L482,338 M286,362 L482,354 M286,378 L482,370 M286,394 L482,386 M286,410 L482,402 M286,426 L482,418 M286,442 L482,434 M286,458 L482,450 M286,474 L482,466 M286,490 L482,482 M286,506 L482,498 M286,522 L482,514 M286,538 L482,530"/>
+<ellipse class="edge" cx="384" cy="150" rx="134" ry="22" transform="rotate(0 384 150)" style="fill:#fff"/>
+<ellipse class="edge" cx="384" cy="150" rx="34" ry="8" transform="rotate(0 384 150)" style="fill:#444"/>
+</svg>

@@ -33,6 +33,8 @@ options:
   # tapering to the side; the under-arm line in 1" at the waist each side (pp. 28, 34-35)
   blouse: { pct: 2.8, min: 0, max: 6, of: chest, menu: style, title: Blousing, description: "Extra length at the bodice's centre front, tapering to the side, so it blouses over the waist seam." }
   waistShaping: { pct: 2.8, min: 0, max: 5, of: chest, menu: fit, description: "How far the bodice's side seams come in at the waist, as a share of the chest." }
+  # Ours: the source shapes the waist from the bust alone, too small for a waist as big as the bust
+  waistRoom: { pct: 5, min: 2, max: 20, of: waist, menu: fit, title: Least waist ease, description: "The least room at the waist, as a share of the wearer's own. Most figures have more; it lets the side seams out on a full waist." }
   # Sleeve opening I-J, half the hand + 1/2" (p. 41): about 4 1/2" on a 6 1/2" wrist; the cuff
   # laps 1" past it, buttoned (cuff length the hand + 1", p. 40)
   sleeveSlit: { pct: 70, min: 0, max: 100, of: wrist, menu: style }

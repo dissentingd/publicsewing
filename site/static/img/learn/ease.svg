@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Ease: the room between the body and the garment</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<g transform="translate(184,30)"><path class="hatch" d="M130,60 C160,130 240,130 270,60 L372,96 C352,190 362,260 366,330 L380,660 H20 L34,330 C38,260 48,190 28,96 Z"/><path class="outline" d="M130,60 C160,130 240,130 270,60 L372,96 C352,190 362,260 366,330 L380,660 H20 L34,330 C38,260 48,190 28,96 Z"/><path d="M150,60 C170,110 230,110 250,60 L330,92 C330,190 296,250 300,330 C304,400 336,440 340,520 V640 H60 V520 C64,440 96,400 100,330 C104,250 70,190 70,92 Z" fill="#fff"/><path class="bold" d="M150,60 C170,110 230,110 250,60 L330,92 C330,190 296,250 300,330 C304,400 336,440 340,520 V640 H60 V520 C64,440 96,400 100,330 C104,250 70,190 70,92 Z"/></g>
+<text x="384" y="420">body</text>
+<text x="384" y="744">garment</text>
+<path class="edge" d="M486,366 L548,366 M531.6,373.3 L548,366 L531.6,358.7 M502.4,358.7 L486,366 L502.4,373.3"/>
+<text x="650" y="376">ease</text>
+<path class="seam" d="M612,366 H560"/>
+</svg>

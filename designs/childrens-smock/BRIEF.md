@@ -35,6 +35,9 @@ Made for any size: a child's overall, or an adult's smock.
 | Buttons | two | `buttons` 2 |
 | Sleeves | gathered into wristbands | `sleeves` long; `sleeveBand` 15% of wrist wide, 25% easy round the wrist |
 
+- **Opening (2026-12-23).** At the smallest children's sizes the back opening is made longer than
+  `placketDepth` so the neck passes the head with 5% to spare. Larger sizes are unchanged.
+
 ## Checks (test/childrens-smock.test.mjs, test/yoke-checks.mjs)
 At every adult, stout and children's set, default and a variant (front opening, short
 sleeves, neck band, shallow yoke, double fullness):

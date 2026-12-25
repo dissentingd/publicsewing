@@ -43,10 +43,41 @@ export function bellaSeams(pattern, { back, front, sleeve }) {
     bustDart: [along(f, 'bustDartBottom', 'bustDartTip'), along(f, 'bustDartTip', 'bustSide')],
     // (none where the waist is as big as the chest: Bella leaves the front's out on stout figures)
     frontWaistDart: onSeam(f, 'waistDartTip') ? [along(f, 'waistDartLeft', 'waistDartTip'), along(f, 'waistDartTip', 'waistDartRight')] : null,
-    backWaistDart: [along(b, 'dartBottomLeft', 'dartTip'), along(b, 'dartTip', 'dartBottomRight')],
+    // (closed on a full waist too: blocks/bella.mjs)
+    backWaistDart: onSeam(b, 'dartTip') ? [along(b, 'dartBottomLeft', 'dartTip'), along(b, 'dartTip', 'dartBottomRight')] : null,
     armhole: b.paths.armhole.length() + f.paths.armhole.length(),
     cap: sleeve ? parts[sleeve].paths.sleevecap.length() : undefined,
   }
+}
+
+/**
+ * Half a Bella piece's waist as drawn, from its centre to its side, less a waist dart only if one is
+ * really there: cut into the outline, or marked inside (`paths.waistDart`). Not read from the store,
+ * which could agree with a skirt and still be wrong about the piece
+ */
+export function drawnWaist(part) {
+  const p = part.points
+  const front = Boolean(p.sideHem)
+  const joined = p.joinCenter && onSeam(part, 'joinSide')
+  const [centre, side, l, r] = joined && !(p.hipSide && onSeam(part, 'hipSide'))
+    ? [p.joinCenter, p.joinSide, p.joinDartLeft, p.joinDartRight]
+    : front
+      ? [p.cfHem, p.sideHem, p.waistDartLeft, p.waistDartRight]
+      : [p.waistCenter, p.waistSide, p.dartBottomLeft, p.dartBottomRight]
+  assert.ok(part.paths.seam.divide().some((s) => s.end().sitsRoughlyOn(side)), `${part.name}: the waist's side is on the outline`)
+  const cut = l && r && [l, r].every((q) => part.paths.seam.divide().some((s) => s.end().sitsRoughlyOn(q)))
+  const marked = part.paths.waistDart && !part.paths.waistDart.hidden
+  if (!cut && !marked) return centre.dist(side)
+  assert.ok(r.x >= l.x, `${part.name}: the waist dart's legs don't cross`)
+  return centre.dist(l) + r.dist(side)
+}
+
+/** A garment on Bella goes round the wearer's waist (Bella's own doesn't once the waist is as big as the chest) */
+export function checkWaist(pattern, back, front) {
+  const parts = pattern.parts[0]
+  const body = pattern.settings[0].measurements.waist
+  const waist = 2 * (drawnWaist(parts[back]) + drawnWaist(parts[front]))
+  assert.ok(waist > body, `finished waist ${waist.toFixed(0)} on a body of ${body}`)
 }
 
 export function checkBodice(pattern, names) {
@@ -55,7 +86,7 @@ export function checkBodice(pattern, names) {
   near(s.sideBack, s.sideFront, 0.5, 'side seams')
   near(s.bustDart[0], s.bustDart[1], 0.5, 'bust dart legs')
   if (s.frontWaistDart) near(s.frontWaistDart[0], s.frontWaistDart[1], 0.5, 'front waist dart legs')
-  near(s.backWaistDart[0], s.backWaistDart[1], 0.5, 'back waist dart legs')
+  if (s.backWaistDart) near(s.backWaistDart[0], s.backWaistDart[1], 0.5, 'back waist dart legs')
   // The back shoulder is eased onto the front, by up to 5% or 6 mm (Bella eases it about 4.6 mm,
   // which is more than 5% of a shoulder narrowed by a wide neck)
   assert.ok(s.shoulderBack >= s.shoulderFront - 0.5 && s.shoulderBack <= Math.max(s.shoulderFront * 1.05, s.shoulderFront + 6), `shoulders ${s.shoulderBack.toFixed(1)} vs ${s.shoulderFront.toFixed(1)}`)
@@ -158,7 +189,11 @@ export function checkDress(pattern, prefix) {
     if (k.dartLegs) near(k.dartLegs[0], k.dartLegs[1], 0.5, `${which} skirt dart legs`)
     if (pattern.settings[0].options?.skirtStyle === 'gathered') assert.ok(k.waist >= w.seam * 1.2 - 0.01, `${which} gathers ${k.waist.toFixed(0)} into ${w.seam.toFixed(0)}`)
     else near(k.waist, w.seam, 0.5, `${which} waist seam, skirt to bodice`)
+    // The length the skirt is cut to is the bodice's real edge (a wrap's front runs past CF)
+    const past = which === 'front' ? (store.get('bodice.wrap', null)?.overlap ?? 0) : 0
+    near(drawnWaist(parts[`${prefix}.${which}`]), w.seam - past, 0.5, `${which} bodice waist as drawn`)
   }
+  checkWaist(pattern, `${prefix}.back`, `${prefix}.front`)
   near(store.get('bodice.skirt.front').side, store.get('bodice.skirt.back').side, 1, 'skirt side seams')
   return store
 }

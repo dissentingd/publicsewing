@@ -227,7 +227,7 @@ def subpolyline(pts, q0, q1, tol=1e-6):
 
 
 def arc_chain(polygon, touch):
-    """ЕМКО unified arc method (т.3 appendix p. 126, Fig. 36), generic form.
+    """ЕМКО unified arc method (т.3), generic form.
 
     polygon p0..pk is the tangent polygon, with pk the end the book numbers from
     (355 for the sleeve cap); touch[i] is the touch point on side i. The curve runs

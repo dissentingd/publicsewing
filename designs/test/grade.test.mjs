@@ -39,13 +39,13 @@ const checks = {
       ['body length', 'Front OSPP_3', 'h', 'front', 'h'],
       ['sleeve width', 'LHS Sleeve OSPP', 'w', 'sleeve', 'w'],
       ['sleeve length', 'LHS Sleeve OSPP', 'h', 'sleeve', 'h'],
-      ['neckband length', 'Collar OSPP', 'w', 'collar', 'w'],
+      ['neckband length', 'Collar OSPP', 'w', 'neckBand', 'w'],
     ],
     known: {
-      // The band follows the wearer's neck, and FreeSewing's adult sets grow the neck in step
-      // with the chest (340 to 480 mm over 895 to 1263 mm, 0.38 per mm); Open+Pattern's band
-      // grows 1 cm a size against 6 cm of girth. Ours is about 3.5 times faster.
-      'neckband length': "follows the wearer's neck, which FreeSewing's sets grow with the chest",
+      // The sleeve is a share of shoulder to wrist, which FreeSewing's sets grow 1 cm for about 5 cm
+      // of chest (610 to 680 mm over 895 to 1263 mm); Open+Pattern grades it faster. Ours grows at
+      // just under half the rate (0.498).
+      'sleeve length': "follows the wearer's arm, which FreeSewing's sets grow slowly with the chest",
     },
   },
   anorak: {

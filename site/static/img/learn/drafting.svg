@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Drafting: drawing a pattern from measurements</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M50,90 H718 V690 H50 Z"/><path class="outline" d="M50,90 H718 V690 H50 Z"/>
+<path class="fine" d="M120,150 V630 H560 M120,260 H470 M120,400 H470 M460,150 V630 M230,150 V260"/>
+<path class="outline" d="M120,250 C190,250 228,220 236,150 L400,190 C390,270 400,340 452,400 L460,630 H120 Z"/>
+<circle class="ink" cx="120" cy="250" r="6"/>
+<circle class="ink" cx="236" cy="150" r="6"/>
+<circle class="ink" cx="400" cy="190" r="6"/>
+<circle class="ink" cx="452" cy="400" r="6"/>
+<circle class="ink" cx="460" cy="630" r="6"/>
+<circle class="ink" cx="120" cy="630" r="6"/>
+<path class="edge" d="M120,664 L460,664 M443.6,671.3 L460,664 L443.6,656.7 M136.4,656.7 L120,664 L136.4,671.3"/>
+<path class="edge" d="M86,250 L86,630 M78.7,613.6 L86,630 L93.3,613.6 M93.3,266.4 L86,250 L78.7,266.4"/>
+<g transform="rotate(38 560 330) translate(0,-20)"><rect class="outline" x="470" y="330" width="220" height="26" rx="0" style="fill:#fff"/><path class="cloth" d="M470,330 L430,343 L470,356 Z"/><path class="outline" d="M470,330 L430,343 L470,356 Z"/><path class="ink" d="M442,339 L430,343 L442,347 Z"/><path class="edge" d="M650,330 V356"/><path class="seam" d="M470,343 H650"/></g>
+</svg>

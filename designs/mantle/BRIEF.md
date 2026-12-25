@@ -29,7 +29,7 @@ A loose overcoat whose back is cut in one with the whole sleeve:
 | Ease | Two sizes up | `chestEase` 24%, as the overcoat |
 | Length | 24½ in below the waist | `lengthBelowWaist` 230% of waist to seat |
 | Underarm | 3 in below the chest line | Brian's `armholeDepth` 40% (its own 2%, plus 3 in at FreeSewing's 38) |
-| Sleeve | Back and sleeve cut together; wide, with the front raglan edge matched to the combined back edge | `backSleeveInOne` is on by default; the top join is drafted to the same length as the front raglan seam. Set `backSleeveInOne` off for the split-back fallback. |
+| Sleeve | Back and whole sleeve in one; its top edge R–2 as long as the front's Q–3 and hollowed 1½ in; 20½ in wide at the top, 14½ in at the wrist | `backSleeveInOne` on: the top edge is drafted to the length of the front's; `sleeveTopWidth` 142% of that length (20½ over about 14½ in), `sleeveWristWidth` 71% of the top. Simons' 17 in sleeve becomes the wearer's shoulder and arm length, from the neck point to the middle of the wrist. Off: a split back with front and back raglan sleeves |
 | Collar | Gorge and lapel | `collarStyle` convertible: it buttons up, or opens into lapels |
 | Lap | About 2¼ in | `buttonExtension` 6% of the chest |
 | Buttons | Three | `buttons` 3; the top `buttonTop` 214% of the lap below the chest line, the last `buttonBottom` 75% of waist to seat below the waist |
@@ -38,23 +38,23 @@ A loose overcoat whose back is cut in one with the whole sleeve:
 | Vent | None | `vent` off |
 
 ## Changes and what isn't modelled
-- The joined back reuses the balmacaan raglan section and sleeve-cap placement. Its neck-to-sleeve
-  top edge is curved to equal the front raglan seam at each size; the shoulder and underarm sleeve
-  edges retain the library's matched sleeve lengths. This reconstructs the source's stated seam
-  relationship, but its curve is an adaptation to Brian's block rather than Simons' original point
-  draft. The garment has not been sewn or fitted.
+- **The one-piece back** follows Simons' construction on Brian's block: the front is cut straight from
+  the neck point to the underarm and has no sleeve; the sleeve is square to the line from the underarm
+  to its top, and its two edges (straight here, slightly shaped in the source) are the same length.
+  Until 2026-12-24 this piece held only the back half of a raglan sleeve, laid over the body at the
+  underarm, so it couldn't be cut from flat cloth. The garment has not been sewn or fitted.
 - **The pocket is straight**, not slanted.
 - **The lapel** is the convertible collar worn open, not a separately shaped gorge and lapel.
 
 ## Pieces
-Back and back sleeve together (on the fold, cut once), front, facing, collar, front raglan sleeve
-(cut 2), lower pocket and flap (cut 2 each; flaps also in lining).
+Back and whole sleeves together (on the fold, cut once), front, facing, collar
+(cut 2 each), lower pocket and flap (cut 2 each; flaps also in lining).
 
 ## Construction
 The following order is a proposed method for this unsewn draft.
 1. P8: with lower pockets on, hem and turn each patch, topstitch it on its front mark, and add its flap.
-2. A, C and F: join the front sleeve to the combined back-and-sleeve piece along the over-arm,
-   raglan and underarm seams.
+2. C, A and F: sew each front's slanting edge to the back piece's top edge, from the neck to the
+   underarm, then fold the sleeve and sew its upper edge (A) to its lower edge (F).
 3. B: close the coat side seams from underarm to hem.
 4. G, D and E: make the collar, attach it to the neck and join the facings to the front edges.
 5. H, SH and BH: turn the coat and sleeve hems, work right-front buttonholes, and attach

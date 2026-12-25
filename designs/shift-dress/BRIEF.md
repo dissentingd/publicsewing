@@ -36,6 +36,14 @@ the shoulder to the hem, no waist seam.
 | Neck | Not given | `neckFinish` binding (or a band, or a flat collar) |
 | Sleeves | "The regular instructions" | The yoke sleeve, `sleeves` short (or long, or none) |
 
+## Variant: `half-collar`
+`neckFinish: half` (2026-12-25): a flat collar on the front only, ours. Its neck edge is the front's own neckline and
+its shoulder edge lies along the front's shoulder, caught in the seam; `halfCollarWidth` 18% of the neck wide, narrower at
+the shoulder if little of it is left (a boat neck on a child). The two halves meet at CF with rounded ends. It works
+on the round, V and square necks; on a square neck it goes round the corner at its full width.
+
+The half collar is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only.
+
 ## Changes and what isn't modelled
 - **No waist darts**: the shift is the foundation without its optional darts.
 - **The CB is straight**, on the fold, not swung out below the waist; the flare is at the sides.
@@ -53,13 +61,15 @@ the shoulder to the hem, no waist seam.
   out along the shoulder, so the shoulders still match, and `neckDrop` (x the neck point to the chest
   line) deepens the front. A scoop is the round neck widened and deepened. The binding follows the new
   neck's length. Pivnick's chapter XVI (pp. 210–236) has collars and raised and cowl necklines, for later.
+- **Opening (2026-12-23).** At the smallest children's sizes the back opening is made longer than
+  `placketDepth` so the neck passes the head with 5% to spare. Larger sizes are unchanged.
 
 ## Pieces
 Front (on the fold), back (on the fold, with the placket slit), sleeves and sleeve bands, placket,
-neck binding (or band or collar).
+neck binding (or band or collar; or a half collar, two halves, each with its under collar).
 
 ## Construction
 1. Finish the Z placket at the CB slit and join the A shoulder seams.
-2. Bind the D neckline or attach the selected band or collar.
+2. Bind the D neckline or attach the selected band or collar. A half collar goes on before step 1's shoulder seams: sew each half to its under collar round the outer edge, turn and press, tack it to the front at the neck and shoulder with the ends meeting at CF, then sew the shoulders and bind the whole neckline over it.
 3. Set sleeves at C, attach the W sleeve bands, then close the F underarm and B body side seams in one.
 4. Finish the H hem; work the placket buttonholes and attach buttons opposite.

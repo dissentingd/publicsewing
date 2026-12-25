@@ -15,13 +15,14 @@
 // - FreeSewing's own designs (../designs/freesewing.yaml): a page each under Designs, with
 //   the pattern tool and a credit box but no brief, and src/generated/freesewing.mjs, which imports
 //   them from npm for the editor (src/lib/collection.mjs)
-// - static/img/illustrations/<id>.jpg: the finished-garment illustration from illustrations/,
-//   where there is one, at the top of the design's page and in the Designs index
+// - static/img/drawings/<id>.svg: the line drawing from drawings/, front and back, at the top of the
+//   design's page; <id>-front.svg, its front alone, for the Designs index and the home page
 // - static/img/previews/<id>.png: the design's preview-<set>.png (its pattern pieces, from
 //   designs/tools/preview.mjs; <set> is the spec's about.preview, else cisMaleAdult38), beside
 //   the illustration
 // - a design's `variants` (its spec): a Variants section after the pattern tool, each with the
-//   settings to change, its illustration (illustrations/<id>.<variant>.jpg, when there is one)
+//   settings to change, its line drawing (drawings/<id>.<variant>.svg, or illustrations/<id>.<variant>.jpg
+//   until it has one)
 //   and its pattern pieces (preview-<set>-<variant>.png); see variantSteps
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +31,7 @@ import { parse } from 'yaml'
 import { readSpec } from '../../designs/lib/load-spec.mjs'
 import { categories } from '../../designs/lib/categories.mjs'
 import { designGroups } from '../catalog-sections.mjs'
+import { linkTerms, termNames } from '../learn-terms.mjs'
 import { designFromSpec } from '../../designs/lib/spec.mjs'
 import { mappedDesigns, validateConstruction } from '../../designs/tools/validate-construction.mjs'
 import { sets, stoutSets } from '../../designs/test/coat-checks.mjs'
@@ -122,6 +124,7 @@ const fs = {}
 for (const [id, d] of Object.entries(fsList.designs)) {
   if (ids.includes(id)) throw new Error(`freesewing.yaml: ${id} is also one of our design ids`)
   for (const o of d.ours ?? []) if (!ids.includes(o)) throw new Error(`freesewing.yaml, ${id}: no design ${o}`)
+  for (const key of d.traditions ?? []) if (!traditions[key]) throw new Error(`freesewing.yaml, ${id}: no tradition ${key}`)
   const Design = (await import(d.package))[d.export]
   if (!Design) throw new Error(`freesewing.yaml, ${id}: ${d.package} has no export ${d.export}`)
   fs[id] = { ...d, data: Design.designConfig.data, url: `${fsList.upstream}${id}/` }
@@ -227,17 +230,18 @@ writeFileSync(out('src', 'generated', 'labels.json'), JSON.stringify(labelData))
 writeFileSync(out('src', 'generated', 'specs.json'), JSON.stringify(specs))
 writeFileSync(out('src', 'generated', 'sizes.json'), JSON.stringify(sizes))
 
+// Drawings that already show a fix the published pattern is still waiting for: `<id>: sentence`.
+// Remove a line when its pattern has it
+const drawingAhead = {}
+
 // Design pages
 rmSync(out('docs', 'designs'), { recursive: true, force: true })
 rmSync(out('docs', 'inspired'), { recursive: true, force: true })
 rmSync(out('static', 'img', 'drape'), { recursive: true, force: true })
 rmSync(out('static', 'img', 'illustrations'), { recursive: true, force: true })
 mkdirSync(out('static', 'img', 'illustrations'), { recursive: true })
-// A section's own illustration, when it isn't a design's (designs copy theirs below)
-for (const c of categories) {
-  const src = join(site, 'illustrations', `${c.image}.jpg`)
-  if (existsSync(src)) copyFileSync(src, out('static', 'img', 'illustrations', `${c.image}.jpg`))
-}
+rmSync(out('static', 'img', 'drawings'), { recursive: true, force: true })
+mkdirSync(out('static', 'img', 'drawings'), { recursive: true })
 rmSync(out('static', 'img', 'previews'), { recursive: true, force: true })
 mkdirSync(out('static', 'img', 'previews'), { recursive: true })
 
@@ -290,7 +294,9 @@ function variantSteps(spec, labels, options, where) {
 function mdx(md, id) {
   return md
     .replace(/^# .*\n+/, '')
-    .replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, p) => `](${repo}/designs/${id}/${p})`)
+    // Links to our own pages, absolute so that they work on GitHub too
+    .replaceAll('](https://publicsewing.org/', '](/')
+    .replace(/\]\((?!https?:|#|\/)([^)]+)\)/g, (_, p) => `](${repo}/designs/${id}/${p})`)
     .replace(/[{}]/g, (c) => `\\${c}`)
     .replace(/<(?=[^a-zA-Z/!])/g, '&lt;')
 }
@@ -311,10 +317,12 @@ function conditionalSteps(construction, id) {
   return out
 }
 
+const learnTerms = termNames(readFileSync(out('docs', 'learn.mdx'), 'utf8'))
 function briefSections(brief, id) {
   const converted = mdx(brief, id)
   const sections = converted.split(/(?=^## )/m)
   const pieces = []
+  const before = []
   const construction = []
   const background = []
   for (const section of sections) {
@@ -322,6 +330,7 @@ function briefSections(brief, id) {
     if (/^Pieces.*construction/i.test(heading)) construction.push(section)
     else if (/^Pieces\b/i.test(heading)) pieces.push(section)
     else if (/^Construction\b/i.test(heading)) construction.push(section)
+    else if (/^Before you sew\b/i.test(heading)) before.push(section)
     else {
       const label = /^What (?:the source|the sources|Mitchell)\b/i.test(heading) ? 'What Source Shows'
         : /^How (?:it|the source) maps\b|^Mapping\b/i.test(heading) ? 'How It Maps'
@@ -331,7 +340,12 @@ function briefSections(brief, id) {
         : section)
     }
   }
-  return { pieces: pieces.join('\n'), construction: construction.join('\n'), background: background.join('\n') }
+  // Fixed anchors for the page's section links, however the brief words its headings
+  const anchor = (list, name) => { if (list.length) list[0] = list[0].replace(/^## (.+)$/m, `## $1 {#${name}}`) }
+  anchor(pieces, 'pieces')
+  anchor(before, 'before-you-sew')
+  anchor(construction, 'construction')
+  return { pieces: pieces.join('\n'), before: linkTerms(before.join('\n'), learnTerms), construction: linkTerms(construction.join('\n'), learnTerms), background: background.join('\n') }
 }
 
 const newRows = () => Object.fromEntries(categories.map((c) => [c.id, []]))
@@ -355,10 +369,15 @@ const traditionTag = (key) => {
 const traditionKeys = (id, about) => {
   const keys = new Set([...(designTraditions[id] ?? []), ...(about.garmentTraditions ?? (about.garmentTradition ? [about.garmentTradition] : []))])
   for (const [source, inherited] of Object.entries(sourceTraditions))
-    if (about.source?.includes(`(${source})`) || about.source?.includes(`; ${source})`))
-      for (const key of inherited) keys.add(key)
+    if (citesSource(about, source)) for (const key of inherited) keys.add(key)
   return [...keys]
 }
+// A spec cites a book by its id, "(id)" or "; id)"; a book in copyright, only by name (methodSources)
+const citesSource = (about, source) =>
+  about.source?.includes(`(${source})`) || about.source?.includes(`; ${source})`) ||
+  methodSources.find((m) => m.test.test(about.source ?? ''))?.anchor === source
+for (const source of Object.keys(sourceTraditions))
+  if (!ids.some((id) => citesSource(specs[id].about, source))) throw new Error(`source-traditions.yaml: no design cites ${source}, so its marker shows nowhere`)
 const traditionTags = (id, about) => traditionKeys(id, about).map(traditionTag).join(' ')
 const supportNote = (project, href) =>
   `<small className="support-note">[${project}](${href}) did the hard part, so please support them and use their design from them first. Feel free to use ours if it offers something you need.</small>`
@@ -428,24 +447,28 @@ fsIds.forEach((id, i) => {
   const thanks = `They deserve more credit and have more to offer, so [check this design out there first](${d.url}).`
   const ours = (d.ours ?? []).map((o) => `[${specs[o].about.name}](/designs/${o})`)
   for (const o of d.ours ?? []) (alsoFs[o] ??= []).push(`[${name}](/designs/${id})`)
-  const fsPic = join(site, 'illustrations', 'freesewing', `${id}.jpg`)
+  // FreeSewing's own line drawing, or ours of the few it hasn't drawn (drawings/freesewing/README.md)
+  const fsPic = join(site, 'drawings', 'freesewing', `${id}.svg`)
   const fsIllustrated = existsSync(fsPic)
+  const fsOurs = ['jaeger', 'lily', 'opal', 'paco', 'sasha', 'tamiko'].includes(id)
   if (fsIllustrated) {
-    mkdirSync(out('static', 'img', 'illustrations', 'freesewing'), { recursive: true })
-    copyFileSync(fsPic, out('static', 'img', 'illustrations', 'freesewing', `${id}.jpg`))
+    mkdirSync(out('static', 'img', 'drawings', 'freesewing'), { recursive: true })
+    copyFileSync(fsPic, out('static', 'img', 'drawings', 'freesewing', `${id}.svg`))
+    copyFileSync(fsPic.replace('.svg', '-front.svg'), out('static', 'img', 'drawings', 'freesewing', `${id}-front.svg`))
   }
-  const fsImg = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/illustrations/freesewing/${id}.jpg')} alt="${name}: illustration of the finished garment"${lazy ? ' loading="lazy"' : ''} />`
+  const fsImg = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/drawings/freesewing/${id}.svg')} alt="${name}: line drawing of the finished garment"${lazy ? ' loading="lazy"' : ''} />`
   rows.inspired[d.category].push({
     name,
     entry: {
       id, name, href: `/designs/${id}`,
-      image: fsIllustrated ? `/img/illustrations/freesewing/${id}.jpg` : null,
+      image: fsIllustrated ? `/img/drawings/freesewing/${id}-front.svg` : null,
+      drawing: fsIllustrated,
       thumbnail: thumbnail(id),
-      imageCredit: fsIllustrated ? 'AI-generated illustration, not drawn from the pattern or by FreeSewing' : null,
+      imageCredit: fsIllustrated ? (fsOurs ? "our line drawing, made from FreeSewing's pattern" : "FreeSewing's line drawing, MIT licence") : null,
       description: d.about, difficulty: d.data.difficulty ?? null, status: 'FreeSewing design',
       source: { text: 'FreeSewing', href: d.url },
       licence: { text: 'MIT', href: '/sources#freesewing' },
-      traditions: [],
+      traditions: (d.traditions ?? []).map((key) => ({ key, ...traditions[key] })),
       sizing: d.sizes === 'babies' ? 'Baby and toddler sizes' : d.sizes === 'all' ? 'Adult, child and baby sizes' : 'Adult and child sizes',
       related: (d.ours ?? []).map((o) => ({ name: specs[o].about.name, href: `/designs/${o}` })),
     },
@@ -465,8 +488,8 @@ import PatternEditor from '@site/src/components/PatternEditor'
 ${fsIllustrated ? `
 <div className="design-figures">
 <figure className="illustration">
-  ${fsImg('illustration-img')}
-  <figcaption>An <a href="/sources#illustrations">AI-generated illustration</a> of the design at its default options, not drawn from the pattern and not FreeSewing's.</figcaption>
+  <a href={useBaseUrl('/img/drawings/freesewing/${id}.svg')}>${fsImg('illustration-img drawing-img')}</a>
+  <figcaption>${fsOurs ? `Front and back, our <a href="/sources#illustrations">line drawing</a> made from FreeSewing's pattern at its default options, size Men 38.` : `FreeSewing's own <a href="/sources#illustrations">line drawing</a> (MIT licence).`} Click to enlarge.</figcaption>
 </figure>
 </div>
 ` : ''}
@@ -478,11 +501,11 @@ FreeSewing's name.
 :::
 
 ${d.about}.${ours.length ? ` We also draft our own: ${ours.join(', ')}.` : ''}
-
+${d.traditions ? `\n${d.traditions.map(traditionTag).join(' ')}\n` : ''}
 ${safetySection(id)}## Make the pattern
 
-Pick a size set or enter your own measurements, change options, then **Export** a tiled PDF
-(A4 or Letter). Your measurements stay in this browser. See [Measure yourself](/measure?for=${id}).
+New here? See [how to use the pattern tool](/how-to-use). Pick a size set or enter your own measurements, change options, then
+choose **Export Pattern** in the first menu for a tiled PDF (A4 or Letter). Your measurements stay in this browser.
 
 <PatternEditor design="${id}"${d.sizes ? ` sizes="${d.sizes}"` : ''}${d.skip ? ` skip="${d.skip.join(' ')}"` : ''} />
 `
@@ -495,7 +518,7 @@ ids.forEach((id, i) => {
   const info = order.find((o) => o.id === id) ?? { garment: about.description, source: about.source }
   const brief = readFileSync(join(designsDir, id, 'BRIEF.md'), 'utf8')
   const sections = briefSections(brief, id)
-  const { pieces, background } = sections
+  const { pieces, before, background } = sections
   const construction = conditionalSteps(sections.construction, id)
   const drapeSrc = join(designsDir, 'drape', id)
   const renders = existsSync(drapeSrc) ? readdirSync(drapeSrc).filter((f) => /\.png$/.test(f)).sort() : []
@@ -516,9 +539,16 @@ ids.forEach((id, i) => {
         '',
       ].join('\n')
     : ''
-  const illustrated = existsSync(join(site, 'illustrations', `${id}.jpg`))
-  if (illustrated) copyFileSync(join(site, 'illustrations', `${id}.jpg`), out('static', 'img', 'illustrations', `${id}.jpg`))
-  const img = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/illustrations/${id}.jpg')} alt="${about.name}: illustration of the finished garment"${lazy ? ' loading="lazy"' : ''} />`
+  // Front and back sit side by side in the drawing, each in half its width: half the width is the front
+  const illustrated = existsSync(join(site, 'drawings', `${id}.svg`))
+  if (illustrated) {
+    const svg = readFileSync(join(site, 'drawings', `${id}.svg`), 'utf8')
+    const front = svg.replace(/viewBox="0 0 ([\d.]+) ([\d.]+)"/, (_, w, h) => `viewBox="0 0 ${w / 2} ${h}"`).replace(/<g id="back"[\s\S]*(?=<\/svg>)/, '').replace(', front and back', ', front')
+    if (front.length >= svg.length) throw new Error(`${id}: its drawing has no separate front and back`)
+    writeFileSync(out('static', 'img', 'drawings', `${id}.svg`), svg)
+    writeFileSync(out('static', 'img', 'drawings', `${id}-front.svg`), front)
+  }
+  const img = (cls, lazy) => `<img className="${cls}" src={useBaseUrl('/img/drawings/${id}.svg')} alt="${about.name}: line drawing of the finished garment, front and back"${lazy ? ' loading="lazy"' : ''} />`
   // The pattern pieces beside it: the design's preview at its preview size (designs/tools/preview.mjs)
   const previewSet = about.preview ?? 'cisMaleAdult38'
   const previewSrc = join(designsDir, id, `preview-${previewSet}.png`)
@@ -526,9 +556,9 @@ ids.forEach((id, i) => {
   if (preview) copyFileSync(previewSrc, out('static', 'img', 'previews', `${id}.png`))
   const figures = [
     illustrated &&
-      `<figure className="illustration">
-  ${img('illustration-img')}
-  <figcaption>An <a href="/sources#illustrations">AI-generated illustration</a> of the design at its default options, not drawn from the pattern.</figcaption>
+      `<figure className="illustration drawing">
+  <a href={useBaseUrl('/img/drawings/${id}.svg')}>${img('illustration-img drawing-img')}</a>
+  <figcaption>Front and back, a <a href="/sources#illustrations">line drawing</a> made from the pattern at its default options, size Men 38.${drawingAhead[id] ? ` ${drawingAhead[id]}` : ''} Click to enlarge.</figcaption>
 </figure>`,
     preview && !mapped.has(id) &&
       `<figure className="illustration">
@@ -556,11 +586,18 @@ ids.forEach((id, i) => {
   )
   const variants = Object.entries(spec.variants ?? {}).map(([key, v]) => {
     const steps = variantSteps(spec, labelData, v.options, `${id} variant ${key}`)
-    const pic = existsSync(join(site, 'illustrations', `${id}.${key}.jpg`))
+    const drawn = existsSync(join(site, 'drawings', `${id}.${key}.svg`))
+    if (drawn) copyFileSync(join(site, 'drawings', `${id}.${key}.svg`), out('static', 'img', 'drawings', `${id}.${key}.svg`))
+    const pic = !drawn && existsSync(join(site, 'illustrations', `${id}.${key}.jpg`))
     if (pic) copyFileSync(join(site, 'illustrations', `${id}.${key}.jpg`), out('static', 'img', 'illustrations', `${id}.${key}.jpg`))
     const pieces = existsSync(join(designsDir, id, `preview-${previewSet}-${key}.png`))
     if (pieces) copyFileSync(join(designsDir, id, `preview-${previewSet}-${key}.png`), out('static', 'img', 'previews', `${id}.${key}.png`))
     const figs = [
+      drawn &&
+        `<figure className="illustration drawing">
+  <a href={useBaseUrl('/img/drawings/${id}.${key}.svg')}><img className="illustration-img drawing-img" src={useBaseUrl('/img/drawings/${id}.${key}.svg')} alt="${about.name}, ${v.name}: line drawing of the finished garment, front and back" loading="lazy" /></a>
+  <figcaption>Front and back, a <a href="/sources#illustrations">line drawing</a> made from the pattern with this variant's options, size Men 38. Click to enlarge.</figcaption>
+</figure>`,
       pic &&
         `<figure className="illustration">
   <img className="illustration-img" src={useBaseUrl('/img/illustrations/${id}.${key}.jpg')} alt="${about.name}, ${v.name}: illustration of the finished garment" loading="lazy" />
@@ -612,9 +649,10 @@ ${variants.join('\n')}
     name: about.name,
     entry: {
       id, name: about.name, href: `/designs/${id}`,
-      image: illustrated ? `/img/illustrations/${id}.jpg` : null,
+      image: illustrated ? `/img/drawings/${id}-front.svg` : null,
+      drawing: illustrated,
       thumbnail: thumbnail(id),
-      imageCredit: illustrated ? 'AI-generated illustration, not drawn from the pattern' : null,
+      imageCredit: illustrated ? 'line drawing made from the pattern' : null,
       description: info.garment, difficulty: about.difficulty ?? null, status: 'Draft · not yet sewn',
       source: original[id]
         ? { text: `Inspired by ${original[id].name}`, href: original[id].url }
@@ -638,6 +676,22 @@ ${variants.join('\n')}
         ? `\n\nOur own design: its ${about.taken} follow [${methodSource.name}](/sources#${methodSource.anchor}), and the rest is drafted from your measurements.`
         : `\n\nOur own interpretation, inspired by [${methodSource.name}](/sources#${methodSource.anchor}).`
       : ''
+  // The page's sections in order, the way a sewer uses them: make the pattern, then cut, then sew.
+  // Only those this design has
+  const safety = safetySection(id)
+  const sectionLinks = `<nav className="design-jump" aria-label="On this design page">
+${[
+    [safety, 'safety-at-baby-sizes', 'Baby safety'],
+    [true, 'make-the-pattern', 'Make the pattern'],
+    [variantsSection, 'variants', 'Variants'],
+    [patternMap, 'pattern-map-title', 'Pattern map'],
+    [pieces, 'pieces', 'Pieces'],
+    [before, 'before-you-sew', 'Before you sew'],
+    [true, 'construction', 'Construction'],
+    [drape, '3d-drape', '3D drape'],
+    [true, 'the-brief', 'Source notes'],
+  ].filter(([has]) => has).map(([, anchor, label]) => `<a href="#${anchor}">${label}</a>`).join('\n')}
+</nav>`
   writeFileSync(
     out('docs', folder, about.category, `${id}.mdx`),
     `---
@@ -652,6 +706,8 @@ import PatternEditor from '@site/src/components/PatternEditor'
 import VariantButton from '@site/src/components/VariantButton'
 
 <div className="design-page">
+${sectionLinks}
+
 <div className="design-hero">
 <div className="design-hero-art">
 ${illustration}
@@ -670,29 +726,24 @@ ${traditionTags(id, about) ? `${traditionTags(id, about)}\n` : ''}
 </div>
 </div>
 
-${patternMap}
+${safety}## Make the pattern
 
-<nav className="design-jump" aria-label="On this design page">
-<a href="#make-the-pattern">Make the pattern</a>
-<a href="#construction">Construction</a>
-<a href="#the-brief">Source notes</a>
-</nav>
-
-${pieces ? `<section className="design-pieces">\n${pieces}\n</section>` : ''}
-
-<section className="design-construction">
-${construction || '## Construction\n\nStep-by-step sewing instructions are being prepared for this draft. Check the source notes below before sewing a test garment.'}
-</section>
-
-${safetySection(id)}## Make the pattern
-
-Pick a size set or enter your own measurements, change options, then **Export** a tiled PDF
-(A4 or Letter). Your measurements stay in this browser. See [Measure yourself](/measure?for=${id}) and
-[Sew & Test](/sew-and-test).
+New here? See [how to use the pattern tool](/how-to-use). Pick a size set or [enter your own
+measurements](/measure?for=${id}), change options, then download an A4 or Letter PDF below the drawing
+([how to print it](/how-to-use#print)). Your measurements stay in this browser. New to sewing? Read
+[Sew & Test](/sew-and-test) first.
 
 <PatternEditor design="${about.id}" />
 
 ${variantsSection}
+${patternMap}
+
+${pieces ? `<section className="design-pieces">\n${pieces}\n</section>` : ''}
+
+${before ? `<section className="design-construction">\n${before}\n</section>\n\n` : ''}<section className="design-construction">
+${construction || '## Construction {#construction}\n\nStep-by-step sewing instructions are being prepared for this draft. Check the source notes below before sewing a test garment.'}
+</section>
+
 ${drape}
 <details className="brief-detail brief-main" id="the-brief">
 <summary>The Brief</summary>
@@ -722,7 +773,7 @@ for (const [folder, sections] of Object.entries(catalog))
     }
 const sectionIds = designGroups.flatMap((group) => group.sections.flatMap((section) => section.ids))
 if (new Set(sectionIds).size !== sectionIds.length) throw new Error('A design appears in more than one catalog section')
-const expectedIds = [...entriesById.values()].filter((entry) => entry.category !== 'blocks').map((entry) => entry.id)
+const expectedIds = [...entriesById.keys()]
 const missing = expectedIds.filter((id) => !sectionIds.includes(id))
 const unknown = sectionIds.filter((id) => !entriesById.has(id))
 if (missing.length || unknown.length) throw new Error(`Catalog placement mismatch: missing ${missing.join(', ') || 'none'}; unknown ${unknown.join(', ') || 'none'}`)
@@ -733,7 +784,6 @@ catalog.sections = Object.fromEntries(designGroups.flatMap((group) => group.sect
 writeFileSync(out('src', 'generated', 'catalog.json'), JSON.stringify(catalog))
 
 const designsPage = (folder, title, slug, position, intro) => {
-  const groups = [...designGroups, { id: 'blocks', label: 'Blocks', image: 'blocks', sections: [] }]
   writeFileSync(
     out('docs', folder, 'index.mdx'),
     `---
@@ -747,17 +797,17 @@ import DesignCatalog from '@site/src/components/DesignCatalog'
 ${intro}
 
 <nav className="design-sections" aria-label="Sections">
-${groups
-  .map((g) => existsSync(join(site, 'illustrations', `${g.image}.jpg`))
-    ? `  <a href="#${g.id}"><img src={useBaseUrl('/img/illustrations/${g.image}.jpg')} alt="" /><span>${escapeHtml(g.label)}</span></a>`
+${designGroups
+  .map((g) => existsSync(join(site, 'drawings', `${g.image}.svg`))
+    ? `  <a href="#${g.id}"><img src={useBaseUrl('/img/drawings/${g.image}-front.svg')} alt="" /><span>${escapeHtml(g.label)}</span></a>`
     : `  <a href="#${g.id}" className="no-image"><span>${escapeHtml(g.label)}</span></a>`)
   .join('\n')}
 </nav>
 
-${groups
+${designGroups
   .map((g) => `## ${g.label} {#${g.id}}
 
-${g.id === 'blocks' ? '<DesignCatalog folder="all" category="blocks" />' : g.sections.map((c) => `### ${c.label} {#${c.id}}
+${g.sections.map((c) => `### ${c.label} {#${c.id}}
 
 <DesignCatalog folder="section" category="${c.id}" />
 `).join('\n')}

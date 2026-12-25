@@ -1,13 +1,25 @@
 // A drafted pattern as plain pieces for the exporters (DXF, Seamly): outlines flattened to
 // polylines in mm, FreeSewing's y-down coordinates. Runs in Node and the browser.
 //
-//   pieces(pattern) -> [{ name, quantity, material, onFold, seam, cut, internal, notches,
+//   pieces(pattern) -> [{ name, quantity, material, cutLines, onFold, seam, cut, internal, notches,
 //                         drills, grain, fold, corners, seamCorners }]
+//   quantity, material: the main cloth's; cutLines: what to cut from every material, as printed
 //   seam, cut: closed polylines [[x, y], ...] (cut is null without seam allowance)
-//   internal: open or closed polylines; notches: [{ x, y, angle }]; drills: [{ x, y, kind }]
+//   internal: polylines, a closed one (a pocket's placement) ending on its first point; notches: [{ x, y, angle }]; drills: [{ x, y, kind }]
 //   grain, fold: two-point lines or null; corners: indexes into cut (or seam) of the
 //   outline's turn points (the ends of its lines and curves), the rest are curve points;
 //   seamCorners: the same for the seam.
+
+/** "cut 2 fabric, on the fold", a line for each material (and for folded and flat cuts of one) */
+function cutLines(materials) {
+  const lines = {}
+  for (const [material, cuts] of Object.entries(materials ?? { fabric: [{ cut: 1 }] }))
+    for (const { cut = 1, onFold } of cuts) {
+      const what = `${material}${onFold ? ', on the fold' : ''}`
+      lines[what] = (lines[what] ?? 0) + cut
+    }
+  return Object.entries(lines).map(([what, n]) => `cut ${n} ${what}`)
+}
 
 const TOL = 0.25 // mm: the most a flattened curve strays from the true curve
 
@@ -197,7 +209,7 @@ export function pieces(pattern) {
       if (name.includes('grainline')) grain = line(path)
       else if (name.includes('cutonfold')) fold = line(path)
       else if (path.hidden || name === 'seam' || name === 'sa' || name.startsWith('__macro')) continue
-      else for (const s of flatten(path)) internal.push(s.pts)
+      else for (const s of flatten(path)) internal.push(s.closed ? [...s.pts, s.pts[0]] : s.pts)
     }
     const c = cutlist[id] ?? {}
     // The cut-on-fold macro draws its line inset from the fold; the cutlist has the fold itself
@@ -217,7 +229,8 @@ export function pieces(pattern) {
       name: id.split('.').at(-1),
       quantity: cuts.reduce((n, x) => n + (x.cut ?? 1), 0),
       material,
-      onFold: Boolean(c.cutOnFold),
+      cutLines: cutLines(c.materials),
+      onFold: Boolean(c.cutOnFold) || cuts.some((x) => x.onFold), // some pieces say so without drawing the line
       seam: seam.pts,
       cut: cut?.pts ?? null,
       corners: (cut ?? seam).corners,

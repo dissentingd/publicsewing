@@ -36,9 +36,20 @@ options:
   # The collar on a stand (p. 5: "1 1/4 deep at back and 1 inch deep at front", on a 14 1/2"
   # neck; the stand-and-fall styles of p. 23, Diagrams 4 and 10-12): a band, and the fall sewn
   # to its top edge
+  neckFinish:
+    dflt: collar
+    list: [collar, band]
+    menu: style
+    title: Collar
+    description: Finish the neck with a turn-down collar on its stand, or with the stand alone as a band (grandad) collar.
   standHeight: { pct: 8.6, min: 5, max: 14, of: neck, menu: style } # 1 1/4 / 14 1/2
   collarWidth: { pct: 15.5, min: 10, max: 25, of: neck, menu: style } # the fall: 2 1/4 / 14 1/2
   collarPoint: { pct: 6, min: 0, max: 15, of: neck, menu: style } # the fall's point past the stand's end
+  # How far the stand and the fall curve, CB to front: ours. The stand leans in to the neck; the fall's
+  # outer edge is longer than its seam, to lie over it. More curve
+  # on the stand takes up the neck's ease at its top edge. 0: nearly straight, as first drafted
+  standCurve: { deg: 6, min: 0, max: 16, menu: style }
+  fallCurve: { deg: 18, min: 0, max: 30, menu: style }
   # Sleeves into a cuff: the sleeve's fullness at the hand pleated in; a slit at the back bound
   # by a continuous placket ("the slit of the sleeve should be faced so as to take buttons")
   cuffEase: { pct: 75 } # x wrist: the sleeve at the hand
@@ -48,18 +59,22 @@ options:
   cuffLap: { pct: 15, min: 8, max: 25, of: wrist, menu: style } # 1 in, buttoned
 
 pieces:
-  # The collar stand: the whole neckline, front edge to front edge, rising a little to the front
+  # The collar stand: the whole neckline, front edge to front edge, curving up a little to the front so
+  # that it leans in to the neck (ours: Vincent gives only its depths)
   collar:
     prefix: barberscoat # named like the inherited pieces
     after: [back, front]
     measurements: [neck]
-    options: [standHeight]
+    options: [standHeight, standCurve, neckFinish]
     ops:
       - collar:
           target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
-          spring: target * 0.06
+          spring: -target * 0.03
+          turn: if(standCurve > 0, -standCurve, null)
           width: neck * standHeight
           point: 0
+          # Alone as a band, its front end is rounded
+          round: if(neckFinish == 'band', neck * standHeight * 0.6, 0)
           key: coat.collarStand
           title: collarStand
           nr: 12
@@ -67,12 +82,14 @@ pieces:
   # The fall, sewn to the stand's top edge from CB to CF (not over the stand's lap)
   collarFall:
     after: [collar]
+    if: neckFinish == 'collar'
     measurements: [neck]
-    options: [collarWidth, collarPoint]
+    options: [collarWidth, collarPoint, fallCurve, neckFinish]
     ops:
       - collar:
           target: coat.collarStand.outer - coat.frontEdge.ext
           spring: target * 0.13
+          turn: if(fallCurve > 0, fallCurve, null)
           width: neck * collarWidth
           point: neck * collarPoint
           nr: 6
@@ -88,6 +105,13 @@ pieces:
 
   # One pocket, on the left front
   breastPocket: { part: pocket, after: front, key: breast, nr: 7, label: breastPocket, cut: 1, if: breastPocket }
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  grandad:
+    name: Grandad shirt
+    description: "The dress shirt with a band collar: the collar stand on its own, a little lower, curving in to the neck and rounded at the front."
+    options: { neckFinish: band, standHeight: 0.07 }
 
 # The service shirt's pattern map, with this design's pieces numbered (SPEC.md, "Pattern map").
 patternMap:

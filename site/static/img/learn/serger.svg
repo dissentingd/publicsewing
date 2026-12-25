@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A serger, fed by several cones of thread, and the edge it makes</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M196,70 H224 L240,180 H180 Z"/><path class="edge" d="M196,70 H224 L240,180 H180 Z"/><path class="fine" d="M191,100 H229 M187,128 H233 M183,156 H237 M210,180 V240"/>
+<path class="cloth" d="M276,70 H304 L320,180 H260 Z"/><path class="edge" d="M276,70 H304 L320,180 H260 Z"/><path class="fine" d="M271,100 H309 M267,128 H313 M263,156 H317 M290,180 V240"/>
+<path class="cloth" d="M356,70 H384 L400,180 H340 Z"/><path class="edge" d="M356,70 H384 L400,180 H340 Z"/><path class="fine" d="M351,100 H389 M347,128 H393 M343,156 H397 M370,180 V240"/>
+<path class="cloth" d="M436,70 H464 L480,180 H420 Z"/><path class="edge" d="M436,70 H464 L480,180 H420 Z"/><path class="fine" d="M431,100 H469 M427,128 H473 M423,156 H477 M450,180 V240"/>
+<g stroke="#111" stroke-width="7.2" stroke-linejoin="round" fill="#fff"><path d="M150,190 H510 V214 H150 Z"/><path d="M130,250 Q130,240 150,240 H520 Q548,240 548,270 V500 H110 V450 H250 V360 H130 Z"/></g><g fill="#fff" stroke="none"><path d="M150,190 H510 V214 H150 Z"/><path d="M130,250 Q130,240 150,240 H520 Q548,240 548,270 V500 H110 V450 H250 V360 H130 Z"/></g>
+<path class="edge" d="M250,360 H548 M330,240 V360"/>
+<path class="seam" d="M170,262 V340 M210,262 V340 M250,262 V340 M290,262 V340"/>
+<rect class="outline" x="548" y="300" width="24" height="84" rx="7" style="fill:#fff"/>
+<path class="outline" d="M196,360 V430"/>
+<path class="edge" d="M176,440 H216"/>
+<circle class="edge" cx="440" cy="430" r="24" style="fill:#fff"/>
+<path class="seam" d="M440,430 V414"/>
+<circle cx="600" cy="592" r="130" fill="#fff"/>
+<clipPath id="c3"><path d="M470,592 a130,130 0 1 0 260,0 a130,130 0 1 0 -260,0 Z"/></clipPath><g clip-path="url(#c3)"><path class="cloth" d="M440,440 H760 V592 H440 Z"/><path class="outline" d="M440,592 H760"/><path class="edge" d="M440,520 H760"/><path class="seam" d="M450,592 L462,520 L478,592 M478,592 L490,520 L506,592 M506,592 L518,520 L534,592 M534,592 L546,520 L562,592 M562,592 L574,520 L590,592 M590,592 L602,520 L618,592 M618,592 L630,520 L646,592 M646,592 L658,520 L674,592 M674,592 L686,520 L702,592 M702,592 L714,520 L730,592 M730,592 L742,520 L758,592 M758,592 L770,520 L786,592"/></g>
+<circle class="outline" cx="600" cy="592" r="130"/>
+<path class="outline" d="M40,560 H440"/>
+</svg>

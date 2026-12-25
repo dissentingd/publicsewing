@@ -22,7 +22,7 @@ export const yokeOptions = {
   skirtLength: { pct: 45, min: 15, max: 98, menu: 'style' }, // waist to hem, x waistToFloor
   opening: { dflt: 'back', list: ['back', 'front'], menu: 'style' },
   openingExt: { pct: 2.5, min: 1.5, max: 5, ...pctBasedOn('chest'), menu: 'style' },
-  placketDepth: { pct: 45, min: 10, max: 80, menu: 'style' }, // from the neck, x hpsToWaistBack
+  placketDepth: { pct: 45, min: 10, max: 80, menu: 'style' }, // from the neck, x hpsToWaistBack; longer if the head needs it
   buttons: { count: 3, min: 1, max: 8, menu: 'style' },
   neckFinish: { dflt: 'binding', list: ['binding', 'band'], menu: 'style' },
   bandHeight: { pct: 9, min: 5, max: 15, ...pctBasedOn('neck'), menu: 'style' },
@@ -35,13 +35,15 @@ export const yokeOptions = {
   sideSlit: { pct: 0, min: 0, max: 60, menu: 'style' }, // up from the hem, x waist-to-hem
   hemCorner: { pct: 0, min: 0, max: 100, menu: 'style' }, // round the side hem corner, x slit
 }
-export const yokeMeasurements = ['seat', 'waist', 'waistToFloor', 'hpsToWaistBack', 'shoulderToWrist']
+export const yokeMeasurements = ['seat', 'waist', 'waistToFloor', 'hpsToWaistBack', 'shoulderToWrist', 'neck', 'head']
 
 /** Where the yoke seam, waist and hem fall (y), and the body's fullness */
 function levels({ points, measurements, options }, c) {
   const waistY = points[`${c}Waist`].y
-  // From the neck point (y = 0) down: the same level on back and front
-  const yokeY = options.yokeAt === 'waist' ? waistY : points.armhole.y * options.yokeDepth
+  // From the neck point (y = 0) down: the same level on back and front, unless a design cuts its
+  // back elsewhere (`backYokeAt`, a design option)
+  const at = (c === 'cb' && 'backYokeAt' in options && options.backYokeAt) || options.yokeAt
+  const yokeY = at === 'waist' ? waistY : points.armhole.y * options.yokeDepth
   const hemY = waistY + measurements.waistToFloor * options.skirtLength
   return { waistY, yokeY, hemY }
 }
@@ -136,7 +138,10 @@ export function draftYokeSide(sh, side) {
     armYoke = arm.intersectsY(yokeY)[0]
     ;[lowerArm, upperArm] = arm.split(armYoke)
   } else {
-    armYoke = new Point(S - measurements.chest * optional('waistShaping'), yokeY)
+    // `waistRoom` (a design option: ease on the wearer's own waist) is the least it may be, for a figure
+    // whose waist is as big as the chest
+    const least = 'waistRoom' in options ? (measurements.waist * (1 + options.waistRoom)) / 4 : 0
+    armYoke = new Point(Math.max(S - measurements.chest * optional('waistShaping'), least), yokeY)
     upperArm = arm
     lowerArm = null
   }
@@ -197,11 +202,20 @@ export function draftYokeSide(sh, side) {
   // With no front (or back) yoke that body runs up to the shoulder and neck, ungathered.
   const whole = side === 'front' ? !options.frontYoke : options.backYoke === false
   const top = armYoke.x
-  const spread = whole ? 0 : top * (options.gathers - 1)
+  // `backGathers` (a design option): the back's own fullness
+  const gathers = side === 'back' && 'backGathers' in options ? options.backGathers : options.gathers
+  const spread = whole ? 0 : top * (gathers - 1)
+  // A smocked front (`smockDepth`, a design option: x neck point to chest line, below the yoke): every
+  // width is spread, the armhole's lower part too, so that smocking draws it all in to its own size
+  const smocked = side === 'front' && !whole && lowerArm && optional('smockDepth') > 0
+  const widen = (p) => new Point(p.x * gathers, p.y)
   const flare = measurements.seat * options.hemFlare
   const sh2 = (p) => p.translate(spread, 0)
-  const hemOut = new Point(S + spread + flare, hemY)
+  const hemOut = new Point((smocked ? S * gathers : S + spread) + flare, hemY)
   const armTop = whole ? points.armhole : lowerArm ? points.armhole : armYoke
+  // A back cut at another level has its own side seams' lengths: the front's is trued to them
+  const backSide = side === 'front' && 'backYokeAt' in options ? store.get('yoke.back') : null
+  if (backSide && lowerArm) hemOut.y = points.armhole.y + Math.sqrt((backSide.yokeSide + backSide.side) ** 2 - flare ** 2)
   // Side slit and a rounded corner at the foot of the side seam
   const slitLen = (hemY - waistY) * options.sideSlit
   const r = Math.min(slitLen * options.hemCorner, (S + spread) * 0.5)
@@ -212,7 +226,11 @@ export function draftYokeSide(sh, side) {
     body = body.line(hemOut.shift(180, r)).curve(hemOut.shift(180, r - k), hemOut.shiftTowards(sh2(armTop), r - k), up)
   } else body = body.line(hemOut)
   if (whole) body = body.line(points.armhole).join(arm).line(points.s3CollarSplit).join(neck)
-  else if (lowerArm) body = body.line(sh2(points.armhole)).join(lowerArm.translate(spread, 0)).line(new Point(0, yokeY))
+  else if (smocked) {
+    body = body.line(widen(points.armhole))
+    for (const op of lowerArm.ops.slice(1)) body = op.type === 'curve' ? body.curve(widen(op.cp1), widen(op.cp2), widen(op.to)) : op.type === 'line' ? body.line(widen(op.to)) : body
+    body = body.line(new Point(0, yokeY))
+  } else if (lowerArm) body = body.line(sh2(points.armhole)).join(lowerArm.translate(spread, 0)).line(new Point(0, yokeY))
   else body = body.line(sh2(armYoke)).line(new Point(0, yokeY))
   if (whole) yoke = null
 
@@ -256,21 +274,32 @@ export function draftYokeSide(sh, side) {
       shoulder: points.s3ArmholeSplit,
       hps: points.s3CollarSplit,
       neckFold: neckAtFold,
+      ...(open ? { openTop: new Point(-ext, neckAtFold.y) } : {}),
     },
     body: {
       hemFold: new Point(0, hemY),
       hemSide: r > 1 ? hemOut.shiftTowards(sh2(armTop), r) : hemOut,
-      sideTop: whole ? points.armhole : sh2(armTop),
+      sideTop: whole ? points.armhole : smocked ? widen(armTop) : sh2(armTop),
       ...(whole
         ? { shoulder: points.s3ArmholeSplit, hps: points.s3CollarSplit, neckFold: neckAtFold }
-        : { yokeSide: lowerArm ? lowerArm.end().translate(spread, 0) : sh2(armYoke), topFold: new Point(0, yokeY) }),
+        : { yokeSide: smocked ? widen(lowerArm.end()) : lowerArm ? lowerArm.end().translate(spread, 0) : sh2(armYoke), topFold: new Point(0, yokeY) }),
     },
   }
 
   if (pleatW > 0) for (const k of ['hemSide', 'sideTop', 'shoulder', 'hps']) if (marks.body[k]) marks.body[k] = marks.body[k].translate(pleatW, 0)
 
   // Placket slit below the yoke (or from the neck, with no yoke) on the opening side
-  const slitEnd = neckAtFold.y + measurements.hpsToWaistBack * options.placketDepth
+  // At least long enough that the neck and both edges of the opening pass the head with 5% to spare:
+  // a small child's head is big for the neck (Brian's neck edge: neck x collarEase; a reshaped one is bigger)
+  const forHead = (measurements.head * 1.055 - measurements.neck * (1 + options.collarEase)) / 2
+  let slitDepth = Math.max(measurements.hpsToWaistBack * options.placketDepth, options.placketDepth > 0 ? forHead : 0)
+  // `headSlit` (a design option, for a pullover with a big neck, opening at the front): a slit only
+  // where the neck as drafted is too small for the head, no shorter than can be sewn. Back drafted first
+  if (open && optional('headSlit')) {
+    const need = (measurements.head * 1.055) / 2 - store.get('yoke.back').neck - neck.length()
+    slitDepth = need > 0 ? Math.max(need, 40) : 0
+  }
+  const slitEnd = neckAtFold.y + slitDepth
   const slitTop = whole ? neckAtFold.y : yokeY
   const slit = open && !full && slitEnd > slitTop + 5 ? slitEnd - slitTop : 0
 
@@ -281,6 +310,7 @@ export function draftYokeSide(sh, side) {
     open,
     ext,
     slit,
+    opening: full ? hemY - neckAtFold.y : open ? Math.max(0, slitEnd - neckAtFold.y, whole ? 0 : yokeY - neckAtFold.y) : 0, // from the neck down
     whole,
     ...(full ? { openFull: { top: whole ? neckAtFold.y : yokeY, bottom: hemY } } : {}),
     ...(pleatW > 0 ? { pleats: { lines: pleatLines, width: pleatW } } : {}),
@@ -288,7 +318,10 @@ export function draftYokeSide(sh, side) {
     sideSlit: slitLen,
     yokeSeam: top,
     bodyTop: top + spread,
-    side: hemOut.dist(sh2(armTop)) - (r > 1 ? r : 0),
+    side: hemOut.dist(smocked ? widen(armTop) : sh2(armTop)) - (r > 1 ? r : 0),
+    // Smocked from the yoke seam down to `to`: `full` wide as cut, drawn in to `finished`, under the arm
+    ...(smocked ? { smock: { to: yokeY + points.armhole.y * options.smockDepth, full: S * gathers, finished: S } } : {}),
+    ...(backSide && lowerArm ? { waistNotch: backSide.yokeSide } : {}),
     yokeSide: kimono ? kimono.under : lowerArm ? 0 : points.armhole.dist(armYoke),
     ...(kimono ? { kimono: { over: kimono.over, hem: kimono.hem } } : {}),
     shoulder: points.s3CollarSplit.dist(points.s3ArmholeSplit),
@@ -344,7 +377,18 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
       title(macro, { at: points.titleAt, nr, title: label, scale: piece === 'yoke' ? 0.4 : 0.8 })
       if (piece === 'body') {
         // Gathering marks along the top, and the placket slit
-        if (!y.whole && y.bodyTop > y.yokeSeam + 1) {
+        if (y.smock) {
+          // Rows of gathering threads for the smocking, from just under the yoke seam to its foot
+          const n = Math.max(2, options.smockRows)
+          const first = y.yokeY + 5
+          for (let i = 0; i < n; i++) {
+            const ry = first + ((y.smock.to - first) * i) / (n - 1)
+            const hit = outline.intersectsY(ry).filter((p) => p.x > 1).sort((a, b) => b.x - a.x)[0]
+            if (!hit) continue
+            const row = new Path().move(new Point(0, ry)).line(hit)
+            paths[i === n - 1 ? 'smockFoot' : `smock${i}`] = i === n - 1 ? row.addClass('mark dashed').addText('smocking ends', 'center text-sm') : row.addClass('help dotted')
+          }
+        } else if (!y.whole && y.bodyTop > y.yokeSeam + 1) {
           points.gatherA = new Point(10, y.yokeY)
           points.gatherB = new Point(y.bodyTop - 10, y.yokeY)
           paths.gathers = new Path().move(points.gatherA).line(points.gatherB).addClass('mark dotted').addText('gathers', 'center text-sm')
@@ -359,6 +403,12 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
         if (pk) {
           const [x0, y0, x1, y1] = [pk.x, pk.y, pk.x + pk.w, pk.y + pk.h]
           paths.pocket = new Path().move(new Point(x0, y0)).line(new Point(x0, y1)).line(new Point(x1, y1)).line(new Point(x1, y0)).addClass('mark dashed').addText('pocket (left side)', 'center text-sm')
+        }
+        // Where the back's waist seam meets this side seam
+        if (y.waistNotch) {
+          const [a, b] = [y.marks.body.sideTop, y.marks.body.hemSide]
+          points.sideWaist = a.shiftTowards(b, y.waistNotch)
+          snippets.sideWaist = new Snippet('notch', points.sideWaist)
         }
         if (y.sideSlit > 1) {
           // Notch the top of the side slit on the side seam
@@ -390,7 +440,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
           .filter((by) => y.whole || by > top + 10)
           .forEach((by, i) => (snippets[`b${i}`] = new Snippet('button', new Point(0, by))))
       }
-      if (piece === 'body' && y.whole && y.open && y.slit) {
+      if (piece === 'body' && y.whole && y.open && y.slit && !('headSlit' in options)) {
         // Buttons down the placket
         const n = options.buttons
         for (let i = 0; i < n; i++) {
@@ -712,6 +762,153 @@ export function sailorCollarPart({ name, after, nr, size, enabled = () => true }
       macro('cutonfold', { from: points.cbOut, to: points.cbNeck, grainline: true })
       store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: true })
       title(macro, { at: new Point(cb.x + width * 0.25, cb.y + depth * 0.4), nr, title: 'sailorCollar', scale: 0.5 })
+      return part
+    },
+  }
+}
+
+/** Carry `path` on from p (heading a degrees) to q (heading c) in one smooth part of a ring */
+function ringArc(path, p, a, q, c) {
+  const turn = (((c - a) % 360) + 360) % 360
+  const k = ((4 / 3) * Math.tan((turn * Math.PI) / 720) * p.dist(q)) / (2 * Math.sin((turn * Math.PI) / 360))
+  return path.curve(p.shift(a, k), q.shift(c + 180, k), q)
+}
+
+/**
+ * A flat (Peter Pan) collar on a yoke garment's round neck: its neck edge is the garment's own, the back
+ * and the front laid together at the neck point, so that it lies flat on the shoulders. The front is
+ * turned `lap` degrees over the back there, which shortens the outer edge a little: the collar then rolls
+ * just enough to hide its seam. The neck edge keeps its length. `size(sh)` gives { width, lap, round }: the
+ * width all along, and the radius rounding its corners. It meets edge to edge at CF; over a back opening at CB
+ * too, in two halves (cut 4), otherwise it's on the fold there (cut 2). Store: `yoke.flatCollar`.
+ */
+export function flatCollarPart({ name, after, nr, size, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: (sh) => {
+      const { paths, Path, Point, points, snippets, Snippet, store, sa, macro, options, part } = sh
+      if (!enabled(options)) return part.hide()
+      const { width, lap, round } = size(sh)
+      const [b, f] = [store.get('yoke.back'), store.get('yoke.front')]
+      const [hb, hf] = [b.neckPath.start(), f.neckPath.start()]
+      // The front laid on the other side of the shoulder line, its shoulder along the back's, then turned
+      const ab = hb.angle(b.shoulderTip)
+      const af = hf.angle(f.shoulderTip)
+      const T = (q) => (q.dist(hf) < 1e-6 ? hb.clone() : hb.shift(ab - (hf.angle(q) - af) - lap, hf.dist(q)))
+      const front = new Path()
+      for (const op of f.neckPath.ops) {
+        if (op.type === 'move') front.move(T(op.to))
+        else if (op.type === 'line') front.line(T(op.to))
+        else if (op.type === 'curve') front.curve(T(op.cp1), T(op.cp2), T(op.to))
+      }
+      const neck = b.neckPath.clone().reverse().join(front) // CB -> neck point -> CF
+      const L = neck.length()
+      // The neck edge's direction at each end and at the neck point, and the outer edge `width` out
+      const dir = (d) => (neck.shiftAlong(Math.max(d - 1, 0.01)) ?? neck.start()).angle(neck.shiftAlong(Math.min(d + 1, L - 0.01)) ?? neck.end())
+      const ends = [180 - 180, dir(b.neckPath.length()), dir(L)]
+      points.cbNeck = neck.start()
+      points.shoulderNeck = hb.clone()
+      points.cfNeck = neck.end()
+      points.cbOuter = points.cbNeck.shift(ends[0] - 90, width)
+      points.shoulderOuter = hb.shift(ends[1] - 90, width)
+      points.cfOuter = points.cfNeck.shift(ends[2] - 90, width)
+      const arc = ringArc
+      const outer = arc(arc(new Path().move(points.cbOuter), points.cbOuter, ends[0], points.shoulderOuter, ends[1]), points.shoulderOuter, ends[1], points.cfOuter, ends[2])
+      const open = options.opening === 'back'
+      const r = Math.min(round, width * 0.85)
+      const O = outer.length()
+      const cf = outer.shiftAlong(O - r)
+      let edge = outer.split(cf)[0]
+      points.cfRound = points.cfOuter.shiftTowards(points.cfNeck, r)
+      edge = edge.curve(cf.shiftFractionTowards(points.cfOuter, 0.55), points.cfRound.shiftFractionTowards(points.cfOuter, 0.55), points.cfRound).line(points.cfNeck)
+      if (open) {
+        // The back corners are rounded too, a little less
+        const s = r * 0.6
+        const cb = outer.shiftAlong(s)
+        points.cbRound = points.cbOuter.shiftTowards(points.cbNeck, s)
+        edge = new Path()
+          .move(points.cbNeck)
+          .line(points.cbRound)
+          .curve(points.cbRound.shiftFractionTowards(points.cbOuter, 0.55), cb.shiftFractionTowards(points.cbOuter, 0.55), cb)
+          .join(edge.split(cb)[1])
+      }
+      paths.neck = neck.clone().hide()
+      const outline = edge.clone().join(neck.clone().reverse())
+      paths.seam = outline.clone().close().addClass('fabric')
+      if (sa) {
+        const off = outline.offset(sa)
+        paths.sa = (open ? off.close() : new Path().move(points.cbOuter).line(off.start()).join(off).line(points.cbNeck)).addClass('fabric sa')
+      }
+      snippets.shoulder = new Snippet('notch', hb.clone())
+      store.set('yoke.flatCollar', { neck: L, target: b.neck + f.neck, outer: outer.length(), halves: open })
+      if (open) {
+        macro('grainline', { from: points.cbRound.shift(0, 12), to: points.cbNeck.shift(0, 12) })
+        store.cutlist.setCut([{ cut: 4, from: 'fabric' }, { cut: 2, from: 'interfacing' }])
+      } else {
+        macro('cutonfold', { from: points.cbOuter, to: points.cbNeck, grainline: true })
+        store.cutlist.setCut([{ cut: 2, from: 'fabric', onFold: true }, { cut: 1, from: 'interfacing', onFold: true }])
+      }
+      title(macro, { at: points.shoulderNeck.shiftFractionTowards(points.shoulderOuter, 0.5), nr, title: 'flatCollar', scale: 0.25 })
+      return part
+    },
+  }
+}
+
+/**
+ * A half collar: a flat collar on the front only, from the shoulder seam to CF, in two halves that meet there
+ * (cut 4). Its neck edge is the front's own neckline and its shoulder edge lies along the front's shoulder,
+ * `width` out from the neck point, caught in the shoulder seam. `size(sh)` gives { width, round }: the
+ * width at CF too, and the radius rounding its corner there. Store: `yoke.halfCollar`.
+ */
+export function halfCollarPart({ name, after, nr, size, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: (sh) => {
+      const { paths, Path, points, store, sa, macro, options, part } = sh
+      if (!enabled(options)) return part.hide()
+      const { width, round } = size(sh)
+      const f = store.get('yoke.front')
+      const neck = mapPath(f.neckPath, Path) // neck point -> CF
+      points.neckPoint = neck.start()
+      points.cfNeck = neck.end()
+      // Along the shoulder, short of its end
+      const w = Math.min(width, f.shoulder * 0.9)
+      points.shoulderOuter = points.neckPoint.shiftTowards(f.shoulderTip, w)
+      points.cfOuter = points.cfNeck.shift(-90, width)
+      const r = Math.min(round, width * 0.85)
+      // From CF, where the outer edge runs level, round to the shoulder, square to it
+      const up = points.neckPoint.angle(points.shoulderOuter) + 90
+      // A square neck's corner: round it at the collar's full width, or the collar would pinch there
+      const bend = f.neckPath.ops.length === 3 && f.neckPath.ops.every((op) => op.type !== 'curve') ? f.neckPath.ops[1].to : null
+      const turnsIn = bend && Math.abs(points.neckPoint.angle(bend) - bend.angle(points.cfNeck)) > 45
+      let outer = new Path().move(points.cfOuter)
+      if (turnsIn) {
+        points.cornerOuter = bend.shift(-45, width)
+        outer = ringArc(ringArc(outer, points.cfOuter, 0, points.cornerOuter, 45), points.cornerOuter, 45, points.shoulderOuter, up)
+      } else outer = ringArc(outer, points.cfOuter, 0, points.shoulderOuter, up)
+      const corner = outer.shiftAlong(r)
+      points.cfRound = points.cfOuter.shiftTowards(points.cfNeck, r)
+      const edge = new Path()
+        .move(points.cfNeck)
+        .line(points.cfRound)
+        .curve(points.cfRound.shiftFractionTowards(points.cfOuter, 0.55), corner.shiftFractionTowards(points.cfOuter, 0.55), corner)
+        .join(outer.split(corner)[1])
+        .line(points.neckPoint)
+      paths.neck = neck.clone().hide()
+      const outline = edge.join(neck)
+      paths.seam = outline.clone().close().addClass('fabric')
+      if (sa) paths.sa = outline.offset(sa).close().addClass('fabric sa')
+      // Its narrowest, neck edge to outer edge (away from the rounded corner), for the checks
+      const at = (path, k) => path.shiftAlong(Math.min(Math.max(path.length() * k, 0.01), path.length() - 0.01))
+      const out = Array.from({ length: 41 }, (_, i) => at(outer, i / 40)).filter(Boolean)
+      const least = Math.min(...Array.from({ length: 21 }, (_, i) => at(neck, i / 20)).filter(Boolean).map((q) => Math.min(...out.map((o) => o.dist(q)))))
+      store.set('yoke.halfCollar', { neck: neck.length(), target: f.neck, shoulder: w, least: least / width })
+      macro('grainline', { from: points.cfRound.shift(0, 12), to: points.cfNeck.shift(0, 12).shift(-90, 5) })
+      store.cutlist.setCut([{ cut: 4, from: 'fabric' }, { cut: 2, from: 'interfacing' }])
+      points.titleAt = points.cfNeck.shiftFractionTowards(points.shoulderOuter, 0.4).shift(-90, width * 0.35)
+      title(macro, { at: points.titleAt, nr, title: 'halfCollar', scale: 0.25 })
       return part
     },
   }

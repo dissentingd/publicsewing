@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Blocks: plain fitted pieces for a bodice, a sleeve and a skirt</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<g transform="translate(-6,60)"><path class="cloth" d="M196,180 C160,180 132,156 120,104 L50,130 C66,190 62,260 24,300 L44,560 H196 Z"/><path class="outline" d="M196,180 C160,180 132,156 120,104 L50,130 C66,190 62,260 24,300 L44,560 H196 Z"/><path class="edge" d="M96,560 L112,390 L128,560"/></g>
+<g transform="translate(222,96) scale(.94)"><path class="cloth" d="M0,150 C50,130 60,10 130,10 C200,10 210,130 260,150 L226,560 H34 Z"/><path class="outline" d="M0,150 C50,130 60,10 130,10 C200,10 210,130 260,150 L226,560 H34 Z"/><path class="fine" d="M130,30 V540"/></g>
+<g transform="translate(506,150)"><path class="cloth" d="M20,20 C80,0 160,0 220,14 V500 H0 C-6,300 0,120 20,20 Z"/><path class="outline" d="M20,20 C80,0 160,0 220,14 V500 H0 C-6,300 0,120 20,20 Z"/><path class="edge" d="M90,8 L104,120 L118,4"/></g>
+<text x="112" y="720" style="font-size:28px">bodice</text>
+<text x="344" y="720" style="font-size:28px">sleeve</text>
+<text x="614" y="720" style="font-size:28px">skirt</text>
+</svg>

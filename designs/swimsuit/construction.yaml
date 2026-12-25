@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: swimsuit
+steps:
+  - { order: 1, action: join gusset to front and back with its lining, pieces: [3], seams: [K, G], stitches: [SS] }
+  - { order: 2, action: baste front lining, pieces: [1], whenAny: [frontLining] }
+  - { order: 3, action: sew sides and shoulders, pieces: [2], seams: [B, A], stitches: [SS] }
+  - { order: 4, action: join and quarter elastics, pieces: [4, 5, 6] }
+  - { order: 5, action: sew elastics to legs neck and armholes, seams: [L, N, C], stitches: [EL] }

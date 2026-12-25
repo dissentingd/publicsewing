@@ -1,5 +1,5 @@
 # Mantle: Simons' "Mantel Overcoat" (Designing Overcoat Patterns, 1916, pp. 36-37), a loose
-# overcoat to below the knee with wide raglan sleeves set deep under the arm, on the balmacaan
+# overcoat to below the knee whose back and whole sleeves are cut in one, on the balmacaan
 # (Brian, through the overcoat, peacoat and mackinaw): drafted two sizes up, a convertible
 # collar that opens into lapels, three buttons, large flapped patch pockets, no vent. See BRIEF.md.
 extends: ../balmacaan/spec.yaml
@@ -8,7 +8,7 @@ about:
   id: mantle
   name: Mantle
   category: coats
-  description: "A loose overcoat to below the knee with wide raglan sleeves cut deep under the arm, flapped patch pockets"
+  description: "A loose overcoat to below the knee with wide raglan sleeves cut in one with the back, flapped patch pockets"
   difficulty: 4
   tags: [coats]
   techniques: [patch-pocket, collar, facing, button]
@@ -34,7 +34,9 @@ options:
   pocketFlaps: { bool: true }
   pocketShape: { dflt: rounded }
   handPockets: { bool: false }
-  backSleeveInOne: { bool: true, menu: style, description: "Cut the back and back sleeve together as one piece." }
+  backSleeveInOne: { bool: true, menu: style, description: "Cut the back and the whole sleeve together as one piece, sewn to a front without a sleeve." }
+  sleeveTopWidth: { pct: 142, min: 110, max: 170, menu: fit, description: "How wide the one-piece sleeve is where it leaves the body, from the length of the front's slanting edge." } # O to 2 is 20 1/2", x Q to 3 (14 1/2")
+  sleeveWristWidth: { pct: 71, min: 45, max: 100, menu: fit, description: "How wide the one-piece sleeve is at the wrist, from its width at the top." } # 6 to 7 is 14 1/2", x O to 2
   vent: { bool: false } # the back's CB is straight, no vent drawn
 
 pieces:
@@ -66,8 +68,22 @@ pieces:
     front: front
     after: [back, front]
     nr: 13
-    options: [sleeveLengthBonus, backSleeveInOne, raglanPieces, sleeveStyle, collarStyle]
+    width: sleeveTopWidth
+    cuff: sleeveWristWidth
+    hollow: 0.1 # 11 to 12 is 1 1/2", x R to 2 (14 1/2")
+    bonus: sleeveLengthBonus
+    options: [sleeveLengthBonus, sleeveTopWidth, sleeveWristWidth, backSleeveInOne, raglanPieces, sleeveStyle, collarStyle]
     if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster' and backSleeveInOne and raglanPieces == 'two'"
+
+  # Only with the split back: the one-piece back carries the whole sleeve
+  frontSleeve:
+    prefix: mackinaw
+    part: raglanSleeve
+    after: [back, front]
+    which: front
+    nr: 12
+    options: [sleeveLengthBonus, backSleeveInOne]
+    if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster' and raglanPieces == 'two' and not backSleeveInOne"
 
   backSleeve:
     prefix: mackinaw
@@ -89,14 +105,14 @@ patternMap:
   merge: true
   codes:
     A:
-      name: over-arm sleeve seam
+      name: sleeve seam (over-arm with the split back)
       stitch: SS
       at:
         - { part: frontSleeve, between: [raglanNeck, overarmBottom], optional: true }
         - { part: backSleeve, between: [raglanNeck, overarmBottom], optional: true }
         - { part: backSleeveInOne, path: overarm, along: 0.5, optional: true }
     C:
-      name: raglan body-to-sleeve join
+      name: front edge to the back's top edge
       stitch: SS
       at:
         - { part: front, path: raglan, along: 0.5, optional: true }
@@ -119,12 +135,12 @@ patternMap:
         - { part: backSleeveInOne, path: backCollar, along: 0.5, optional: true }
         - { part: collar, path: neck, along: 0.5, optional: true }
     F:
-      name: raglan underarm seam
+      name: sleeve underarm (one-piece back - sew to A)
       stitch: SS
       at:
         - { part: frontSleeve, between: [bicepsLeft, wristLeft], optional: true }
         - { part: backSleeve, between: [bicepsRight, wristRight], optional: true }
-        - { part: backSleeveInOne, between: [bicepsLeft, wristLeft], optional: true }
+        - { part: backSleeveInOne, path: underarm, along: 0.5, optional: true }
     H:
       name: coat and raglan sleeve hems
       stitch: TS
@@ -135,7 +151,7 @@ patternMap:
         - { part: frontSleeve, path: hemBase, along: 0.5, optional: true }
         - { part: backSleeve, path: hemBase, along: 0.5, optional: true }
     SH:
-      name: joined back sleeve hem
+      name: one-piece sleeve hem
       stitch: TS
       at: [{ part: backSleeveInOne, path: wristHem, along: 0.5, optional: true }]
     P6: null

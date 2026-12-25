@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: track-jacket
+steps:
+  - { order: 1, action: make pockets, pieces: [8, 9], placements: [P], stitches: [ZS], whenAny: [pockets] }
+  - { order: 2, action: join shoulders, pieces: [1, 2], seams: [A], stitches: [SS] }
+  - { order: 3, action: set sleeves and close sides, pieces: [3], seams: [C, B], stitches: [SS] }
+  - { order: 4, action: attach hem band and cuffs, or hem, pieces: [6, 5], seams: [R, H], stitches: [SS, TN] }
+  - { order: 5, action: attach collar's outer layer, pieces: [4], seams: [N], stitches: [SS] }
+  - { order: 6, action: sew in zip and facings, pieces: [7], seams: [Z], stitches: [ZS] }
+  - { order: 7, action: close collar over zip and finish neck }
