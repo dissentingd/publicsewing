@@ -15,6 +15,7 @@ about:
 block: bent
 
 options:
+  fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
   # Fit: chest as a sack coat; the waist taken in at the two body seams
   chestEase: { pct: 16, min: 6, max: 30, of: chest, menu: fit }
   waistEase: { pct: 16, min: 4, max: 40, of: waist, menu: fit }

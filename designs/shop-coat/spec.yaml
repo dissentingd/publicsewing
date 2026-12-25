@@ -16,6 +16,7 @@ about:
 block: brian
 
 options:
+  fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
   collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   # Fit: "drafted two sizes larger than the regular sack coat", to go over clothes
   chestEase: { pct: 24, min: 12, max: 40, of: chest, menu: fit }

@@ -21,7 +21,6 @@ options:
   fallCurve: { deg: 0, menu: false } # the suit jacket's collar curve hasn't been tried on this body
   collarEnd: { pct: 0, menu: false }
   # The figure settings are tried on the suit jacket first
-  fitMeasured: { bool: false, menu: false }
   fitStance: { pct: 0, menu: false }
   fitBack: { pct: 0, menu: false }
   fitChest: { pct: 0, menu: false }

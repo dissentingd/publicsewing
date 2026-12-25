@@ -15,6 +15,7 @@ about:
 block: brian
 
 options:
+  fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
   # Fit: a straight silhouette
   chestEase: { pct: 22, min: 12, max: 40, of: chest, menu: fit }
   bicepsEase: { pct: 30, min: 15, max: 60, of: biceps, menu: fit }
