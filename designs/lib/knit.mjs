@@ -76,6 +76,42 @@ export function draftNeckAllowance({ points, paths, store, sa, options, Path }, 
 }
 
 /**
+ * A Bibi pullover's neck, made to pass over the `head`: when the neckline, back and front, would have to
+ * stretch by more than `stretch` (0-1), the front is deepened at the centre until it doesn't, never
+ * past half way from there to the underarm. For a round front on the fold, before `neckAllowance`
+ */
+export function draftNeckOverHead(sh, { head, stretch }) {
+  const { points, paths, macro, store, Path, Point } = sh
+  const back = store.get('neckSizeBack')
+  const [N, old] = [points.neck, points.cfNeck.y]
+  const at = (y) => {
+    const k = (y - N.y) / (old - N.y)
+    const map = (p) => new Point(p.x, N.y + (p.y - N.y) * k)
+    const out = new Path()
+    for (const op of paths.frontNeck.ops) {
+      if (op.type === 'move') out.move(map(op.to))
+      else if (op.type === 'line') out.line(map(op.to))
+      else if (op.type === 'curve') out.curve(map(op.cp1), map(op.cp2), map(op.to))
+    }
+    return out
+  }
+  const need = head / (1 + stretch) / 2 - back
+  if (paths.frontNeck.length() >= need) return
+  let [lo, hi] = [old, old + (points.armhole.y - old) * 0.5]
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2
+    if (at(mid).length() < need) lo = mid
+    else hi = mid
+  }
+  points.cfNeck = new Point(points.cfNeck.x, hi)
+  paths.frontNeck = at(hi).addClass('fabric')
+  if (paths.centerLine) paths.centerLine = new Path().move(points.cfNeck).line(points.cfHem).addClass('fabric')
+  macro('rmcutonfold')
+  macro('cutonfold', { from: points.cfNeck, to: points.cfHem, grainline: true })
+  store.set('neckSizeFront', paths.frontNeck.length())
+}
+
+/**
  * An open front (a cardigan's), on Bibi's front cut on the fold at x = 0: a straight V neck from the
  * neck point down to centre front `depth` below it, centre front a cut edge, cut 2. Rebuilds the
  * seam allowance round the whole piece (Bibi leaves the neck and the fold without), and stores

@@ -1,0 +1,101 @@
+# Jersey pyjamas: an easy knit top with a rib neckband and cuffs, and pull-on trousers cut in one piece
+# a leg, with no outer seam. Children's first, for any size; a short summer pair as a variant. After
+# Aldrich's jersey nightwear, the top on FreeSewing's Bibi. See BRIEF.md for children's nightwear rules.
+about:
+  id: jersey-pyjamas
+  name: Jersey pyjamas
+  category: sleepwear
+  description: "An easy jersey top with a rib neck and cuffs, and pull-on trousers with no outer seam"
+  difficulty: 2
+  tags: [sleepwear, children, knits]
+  techniques: [knit, set-in-sleeve, neckband, ribbing, elastic, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009)
+  taken: easy top, rib neck and cuffs, and one-piece trouser leg # the design page: "its ... follow" the book
+  preview: usdaBoyC6
+
+block: bibi
+
+options:
+  # The top: easy, straight-sided
+  chestEase: { pct: 14, min: 4, max: 25, of: chest, menu: fit } # ours
+  fitWaist: { bool: false, menu: false }
+  hipsEase: { pct: 12, min: 4, max: 40, of: hips, menu: fit, title: Hips ease } # ours
+  bicepsEase: { pct: 20, min: 8, max: 50, of: biceps, menu: fit } # ours
+  lengthBonus: { pct: 4, min: -10, max: 25, menu: style } # ours
+  sleeveLength: { pct: 100, min: 15, max: 110, menu: style.sleeves }
+  useCuffRibbing: { bool: true, menu: style }
+  useWaistRibbing: { bool: false, menu: false }
+  necklineWidth: { pct: 28, min: 20, max: 45, menu: style, title: Neckline width, description: "How far the neckline is set out along the shoulder. A child's head needs it wide." } # ours
+  necklineDepth: { pct: 28, min: 25, max: 50, menu: style, title: Neckline depth, description: "How far the front neckline drops toward the bust line." } # ours
+  neckStretch: { pct: 28, min: 10, max: 45, menu: fit, title: Neckline stretch, description: "How far the neckline may stretch to pass over the head. Less, for a firm knit, makes the front neck deeper where it's needed." } # ours
+  bandHeight: { pct: 5, min: 3, max: 9, of: neck, menu: style } # ours, finished
+  bandStretch: { pct: 12, min: 0, max: 25, menu: fit, title: Neckband stretch, description: "How much shorter the rib neckband is cut than the neckline." } # ours
+  # The trousers
+  seatEase: { pct: 14, min: 6, max: 35, of: seat, menu: fit } # ours; the top's hem too
+  waistEase: { pct: 12, min: 0, max: 40, of: waist, menu: fit, title: Trouser waist ease, description: "Width of the trousers' waist before the elastic, as a share of the waist. It is kept wide enough to stretch over the seat." } # ours
+  kneeEase: { pct: 30, min: 12, max: 60, of: knee, menu: fit } # ours
+  leggingAnkleEase: { pct: 38, min: 15, max: 90, of: ankle, menu: fit } # ours
+  leggingFrontExtension: { pct: 4, min: 2, max: 10, menu: false }
+  leggingBackExtension: { pct: 9, min: 5, max: 18, menu: false }
+  legLength: { pct: 98, min: 38, max: 104, menu: style } # ours
+  leggingCasingDepth: { pct: 11, min: 7, max: 16, menu: style } # ours
+  hemDepth: { pct: 2.2, min: 1, max: 5, menu: style } # ours
+
+pieces:
+  back:
+    from: bibi.back
+    hide: tree
+    options: &top [chestEase, fitWaist, hipsEase, seatEase, bicepsEase, lengthBonus, necklineWidth, necklineDepth, useWaistRibbing]
+    ops:
+      - brand: { nr: 2, title: back }
+      - neckAllowance: { which: back } # a band is sewn on, not Bibi's binding
+  front:
+    from: bibi.front
+    hide: tree
+    after: back
+    options: [chestEase, fitWaist, hipsEase, seatEase, bicepsEase, lengthBonus, necklineWidth, necklineDepth, useWaistRibbing, neckStretch]
+    measurements: [head]
+    ops:
+      - brand: { nr: 1, title: front }
+      - neckOverHead: { head: head, stretch: neckStretch } # deeper only where the head needs it
+      - neckAllowance: { which: front }
+  sleeve:
+    from: bibi.sleeve
+    hide: tree
+    options: [sleeveLength, useCuffRibbing, bicepsEase]
+    ops:
+      - brand: { nr: 3, title: sleeve }
+  cuff:
+    from: bibi.cuff
+    hide: tree
+    if: useCuffRibbing
+    options: [useCuffRibbing]
+    ops:
+      - brand: { nr: 5, title: cuff }
+  hemBand: { from: bibi.waistband, hide: tree, if: false }
+  neckBinding: { from: bibi.neckBinding, hide: tree, if: false } # drafted for its height, not cut
+  neckBand:
+    part: rib
+    after: [back, front]
+    options: [bandHeight, bandStretch]
+    measurements: [neck]
+    edge: 2 * (block.neckSizeBack + block.neckSizeFront)
+    stretch: bandStretch
+    height: neck * bandHeight
+    round: true
+    nr: 4
+    label: neckBand
+  leg:
+    part: knitLeg
+    whole: true
+    material: fabric
+    nr: 6
+    options: [seatEase, waistEase, kneeEase, leggingAnkleEase, leggingFrontExtension, leggingBackExtension, legLength, leggingCasingDepth, hemDepth]
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  short:
+    name: Summer pyjamas
+    description: "Short sleeves and short legs, both plainly hemmed, for warm nights."
+    options: { sleeveLength: 0.24, useCuffRibbing: false, legLength: 0.46 }
