@@ -61,25 +61,6 @@ waist, waist-to-seat depth and length. Sarah's darts and side seams are replaced
 
 Each gore's edges are notched at the seat line.
 
-## Before you sew
-Our own advice for this skirt at its default options: five [gores](https://publicsewing.org/learn#gore), with a zip at the back.
-
-1. **Pick the cloth.** A [woven](https://publicsewing.org/learn#woven) with some body and a soft fall, such as wool suiting, linen or light
-   denim. Stiff cloth stands away from the body; very thin cloth shows the seams.
-2. **Gather the rest.** A zip that reaches from the waist to the [notch](https://publicsewing.org/learn#notch) on the last gore, [interfacing](https://publicsewing.org/learn#interfacing) for the
-   waistband, matching thread, and a hook or button for the waistband's overlap.
-3. **Wash and dry the cloth** the way you'll wash the skirt, then press it. Steam wool instead.
-4. **Print and check.** Print at 100% and [measure the test square](https://publicsewing.org/sew-and-test#print) before cutting.
-5. **Lay out and cut.** Keep each [grainline](https://publicsewing.org/learn#grainline) parallel to the [selvedge](https://publicsewing.org/learn#selvedge). If the cloth has a [nap](https://publicsewing.org/learn#nap) or a one-way
-   print, lay every gore with its hem the same way, which takes more cloth. Cut the front panel **1**
-   [on the fold](https://publicsewing.org/learn#cut-on-fold), a mirrored pair of each gore **2** and **3**, and one waistband **9**. More gores in the pattern tool
-   mean more pairs. [Seam](https://publicsewing.org/learn#seam-allowance) and [hem](https://publicsewing.org/learn#hem) allowances are included.
-6. **Cut the interfacing** from the waistband piece, so the waist doesn't stretch.
-7. **Mark the cloth.** Copy the notches at the seat line and the zip. Label each gore on the wrong side
-   with [chalk](https://publicsewing.org/learn#tailor-s-chalk) or tape, top and number: they look alike once the paper is off.
-8. **Try a scrap.** Sew and press one seam cut at the gore's slant. If it ripples, use a longer stitch
-   and don't pull the cloth.
-
 ## Construction order
 Letters are the seam codes on the pattern map; numbers are printed on the pieces (the front panel **1**, then the gores from **2**, as many as the `gores` option drafts, and the waistband **9**). **SS** straight seam pressed open.
 

@@ -518,6 +518,12 @@ that list; remove an entry once its brief is complete.
 Before you commit, re-read the brief against the page images, or for an in-copyright source against
 the design you built. Delete any claim you can't back.
 
+**Then add the design to `before-you-sew.yaml`,** the advice on its page about cloth, supplies, cutting
+and marking. Give its garment family and only what's particular to it: `my-coat: { family: lined-coat }`
+may be enough. Advice that suits a whole family goes in the family, and every design below it gets the
+change. Don't write piece numbers, what goes on the fold or what's interfaced: those come from the
+pattern. `test/before-you-sew.test.mjs` fails without an entry.
+
 ## Step 10: Finish and commit
 
 1. **Preview:** in `designs/`, run the command below and commit the
