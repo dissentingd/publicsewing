@@ -1,21 +1,21 @@
 // A single, outseam-free leg for four-way stretch knit leggings. The front and back occupy
 // opposite sides of the grainline; the two cut copies join at the inseams and crotch curves. A leg that
 // ends above the knee is cut off on the lines from the fork to it, both inseams the same length; the
-// knee points are then the hem's. `whole`: the piece is the whole knee and ankle round, as a leg cut once
-// a side must be; without it (the leggings, to be reviewed) it's half of each. `material`: what it's cut from.
+// knee points are then the hem's. Cut once a side, the piece goes the whole way round the knee and ankle. One that
+// ends between them is cut off on the taper. `heelStretch`: how far the ankle may stretch over the heel
+// (0-1); it's drawn wider where that isn't enough. `material`: what it's cut from.
 import { title } from './coat.mjs'
 
-export const knitLegPart = ({ name, nr, options, whole = false, material = 'four-way stretch knit' }) => ({
+export const knitLegPart = ({ name, nr, options, heelStretch = 0.7, material = 'four-way stretch knit' }) => ({
   name,
   options,
-  measurements: ['waist', 'seat', 'knee', 'ankle', 'waistToSeat', 'waistToUpperLeg', 'waistToKnee', 'waistToFloor', ...(whole ? ['heel'] : [])],
+  measurements: ['waist', 'seat', 'knee', 'ankle', 'waistToSeat', 'waistToUpperLeg', 'waistToKnee', 'waistToFloor', 'heel'],
   draft: ({ points: p, paths, Path, Point, measurements: m, options: o, store, sa, macro, part }) => {
     const P = (x, y) => new Point(x, y)
     const seat = m.seat * (1 + o.seatEase)
-    const [front, back] = whole ? [0.48, 0.52] : [0.24, 0.26]
+    const [front, back] = [0.48, 0.52]
     const knee = m.knee * (1 + o.kneeEase)
-    // (a whole one is never too narrow to stretch over the heel)
-    const ankle = Math.max(m.ankle * (1 + o.leggingAnkleEase), whole ? m.heel / 1.35 : 0)
+    const ankle = Math.max(m.ankle * (1 + o.leggingAnkleEase), m.heel / (1 + heelStretch))
     // The elastic edge must stretch over the seat to pull on. Limit the required extension to
     // 50% even when the fabric itself stretches further.
     const waist = Math.max(m.waist * (1 + o.waistEase), seat / 1.5)
@@ -31,9 +31,14 @@ export const knitLegPart = ({ name, nr, options, whole = false, material = 'four
     const fDx = fKneeX - fForkX
     const bDx = bForkX - bKneeX
     const frontRise = kneeY - crotchY
-    const legToKnee = Math.hypot(fDx, frontRise)
-    const backForkY = kneeY - Math.sqrt(Math.max(100, legToKnee ** 2 - bDx ** 2))
+    // The leg reaches the ankle's width at the ankle, not at a cropped hem above it
+    const ankleY = casing + m.waistToFloor * 0.95
+    const hem = hemY < ankleY ? ankle + ((knee - ankle) * (ankleY - hemY)) / (ankleY - kneeY) : ankle
     const short = hemY < kneeY + 60
+    // The back fork sits where the whole back inseam, fork to hem, is as long as the front's
+    const lower = (share) => (short ? 0 : Math.hypot((knee - hem) * share, hemY - kneeY))
+    const legToKnee = Math.hypot(fDx, frontRise) + lower(front) - lower(back)
+    const backForkY = kneeY - Math.sqrt(Math.max(100, legToKnee ** 2 - bDx ** 2))
     if (backForkY <= hipY + 10 || hemY <= crotchY + 30) throw new Error('legging leg proportions do not fit this size')
     p.frontTop = P(-waist * 0.24, 0)
     p.backTop = P(waist * 0.26, 0)
@@ -45,8 +50,8 @@ export const knitLegPart = ({ name, nr, options, whole = false, material = 'four
     p.backFork = P(bForkX, backForkY)
     p.frontKnee = P(fKneeX, kneeY)
     p.backKnee = P(bKneeX, kneeY)
-    p.frontHem = P(-ankle * front, hemY)
-    p.backHem = P(ankle * back, hemY)
+    p.frontHem = P(-hem * front, hemY)
+    p.backHem = P(hem * back, hemY)
     if (short) {
       const t = Math.min(1, (hemY - crotchY) / frontRise)
       p.frontHem = p.frontFork.shiftFractionTowards(p.frontKnee, t)
@@ -76,7 +81,7 @@ export const knitLegPart = ({ name, nr, options, whole = false, material = 'four
     macro('grainline', { from: P(0, p.frontHem.y - 35), to: P(0, casing + 35) })
     store.cutlist.setCut({ cut: 2, from: material })
     store.set('knitLeg', {
-      seat: seat, knee, ankle, waist,
+      seat, knee, ankle, hem: p.backHem.x - p.frontHem.x, waist,
       frontInseam: p.frontFork.dist(p.frontKnee) + p.frontKnee.dist(p.frontHem),
       backInseam: p.backFork.dist(p.backKnee) + p.backKnee.dist(p.backHem),
       casing, hemDepth,

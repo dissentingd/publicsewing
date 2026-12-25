@@ -88,7 +88,7 @@ pieces:
     label: neckBand
   leg:
     part: knitLeg
-    whole: true
+    heelStretch: 0.35 # a jersey's
     material: fabric
     nr: 6
     options: [seatEase, waistEase, kneeEase, leggingAnkleEase, leggingFrontExtension, leggingBackExtension, legLength, leggingCasingDepth, hemDepth]

@@ -22,15 +22,17 @@ Cole's leggings join the front and back four-way stretch pant foundations at the
 | Elastic casing | 10% of waist to upper leg | `leggingCasingDepth` |
 | Turned hem | 3% of waist to floor | `hemDepth` |
 
-The numbers are our starting fit, not values prescribed by Cole. The waist edge is widened as needed so it needs at most 50% stretch to pass over the seat. The knee and ankle controls keep their circumferences independent of the seat.
+The numbers are our starting fit, not values prescribed by Cole. The waist edge is widened as needed so it needs at most 50% stretch to pass over the seat. The knee and ankle controls keep their circumferences independent of the seat. The hem is also widened where it would have to stretch more than 70% to pass over the heel (ours).
 
 ## Variants
 
-`capri` crops the leg below the knee. `roomier` and `close` change circumference ease for a firmer or more elastic knit. Use a four-way stretch fabric with good recovery and verify the fit and pull-on opening with a swatch and muslin.
+`capri` crops the leg below the knee, where the hem is as wide as the leg's taper there, not as narrow as the ankle. `roomier` and `close` change circumference ease for a firmer or more elastic knit. Use a four-way stretch fabric with good recovery that stretches at least 70% across, and verify the fit and pull-on opening with a swatch and muslin.
 
 ## Changes and limitations
 
-The draft uses a measured front and back joined into one leg piece rather than tracing Cole's slopers. Its crotch curves and negative-ease percentages are ours. Equal inseams are calculated at the knee and checked to within 1 mm across the measurement sets. A fabric's stretch category and recovery cannot be inferred from body measurements. The flat draft has not been fit in cloth; the crotch, knees, and waist need muslin review before relying on it for active use.
+**Corrected 2026-12-25:** earlier versions drew the leg at half the knee and ankle circumference, so they couldn't be worn. Don't use a pattern made before then; draft it again.
+
+The draft uses a measured front and back joined into one leg piece rather than tracing Cole's slopers. Its crotch curves and negative-ease percentages are ours. The inseams are made equal from crotch to hem, and checked to within 1 mm across the measurement sets. The tests measure the drawn leg against the wearer's seat, thigh, knee, ankle and heel. A fabric's stretch category and recovery cannot be inferred from body measurements. The flat draft has not been fit in cloth; the crotch, knees, and waist need muslin review before relying on it for active use.
 
 ## Pieces
 
