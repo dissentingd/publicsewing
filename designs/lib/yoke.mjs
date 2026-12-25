@@ -526,6 +526,19 @@ export function neckBandPart({ name, after, nr }) {
   }
 }
 
+/**
+ * The grain line of a one-piece sleeve: straight down the arm from its `cap` to its `hem` (y, or a path), between the
+ * middle (`from`) and the underarm edge (`side`): left, clear of the title and of a wrist opening. The library sleeve's own is lost
+ * with the paths a design draws again
+ */
+export function sleeveGrain({ macro, Point, cap, from, side, hem }) {
+  const x = from.x + (side.x - from.x) * 0.3
+  const top = Math.min(...cap.intersectsX(x).map((p) => p.y))
+  const foot = typeof hem === 'number' ? hem : hem.intersectsX(x)[0].y
+  const at = (share) => new Point(x, top + (foot - top) * share)
+  macro('grainline', { from: at(0.92), to: at(0.12) })
+}
+
 /** Sleeve: FreeSewing's fitted sleeve, long or short, its hem gathered into a band */
 export function yokeSleevePart({ name, after, nr }) {
   return {
@@ -604,6 +617,7 @@ export function yokeSleevePart({ name, after, nr }) {
         ...(slit ? { slit } : {}),
       })
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
+      sleeveGrain({ macro, Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: points.wristRight.y })
       return part
     },
   }
@@ -651,11 +665,12 @@ function shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet
     ...(bell ? { width: shape.width } : { start }),
   })
   store.cutlist.setCut({ cut: bell ? 2 : 4, from: 'fabric' })
-  // The grain runs down the middle of the arm; a cap sleeve's title is small, to fit inside it
-  const foot = shape.hem.intersectsX(tip.x)[0].y
-  const grain = (share) => new Point(tip.x, tip.y + (foot - tip.y) * share)
-  macro('grainline', { from: grain(0.92), to: grain(0.08) })
-  if (!bell) {
+  if (bell) sleeveGrain({ macro, Point, cap: shape.cap, from: tip, side: points.bicepsLeft, hem: shape.hem })
+  else {
+    // A cap sleeve is too small for that: its grain line down the middle, and a small title beside it
+    const foot = shape.hem.intersectsX(tip.x)[0].y
+    const grain = (share) => new Point(tip.x, tip.y + (foot - tip.y) * share)
+    macro('grainline', { from: grain(0.92), to: grain(0.08) })
     macro('rmtitle')
     points.titleAt = new Point(tip.x + 8, tip.y + (foot - tip.y) * 0.4)
     title(macro, { at: points.titleAt, nr, title: 'sleeve', scale: 0.25 })
