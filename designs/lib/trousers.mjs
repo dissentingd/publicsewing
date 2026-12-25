@@ -170,7 +170,7 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  * - `shortInseam`: shorts (Simons 1945, Diagrams 21, 35, 41): the leg cut off straight across this
  *   far below the crotch (measured up from the floor by the wearer's inseam, so back and front match);
  *   `matchInseam` (the back): its cut moved so its inseam is this long, the front's; `cutFlare`: the inseam flaring this far out at the hem from about half
- *   way down (his 1 1/2 in, R to S). Not with breeches or a straight outseam; no turn-up.
+ *   way down (his 1 1/2 in, R to S). Not with breeches or a straight outseam. With `turnUp` the cuff runs on below the cut.
  * - `straightOutseam`: the outseam a straight line from the hem corner out past the seat to the
  *   waist (Simons' one-piece overall), so back and front can be cut in one (`legInOnePart`); the
  *   pieces' paths go to `trousers.paths.<which>`, the waist Titan's own as `fit` in its store.
@@ -239,7 +239,8 @@ export function draftTrouserLeg(sh, args) {
     points.kneeOutCpU = points.kneeOut.shift(90, (points.knee.y - ty) / 3)
   }
   let hem = new Path().move(points.hemIn).curve(points.hemCp1, points.hemCp2, points.hemOut)
-  if (turnUp > 0) {
+  // The cuff below the hem corners; drawn again when a shorts leg moves them up
+  const turnUpHem = () => {
     const w = turnUp / 8
     const at = (p, sign, k, out) => new Point(p.x + (out ? sign * w : 0), p.y + k * turnUp)
     const sIn = Math.sign(points.hemIn.x - points.hemOut.x)
@@ -249,11 +250,13 @@ export function draftTrouserLeg(sh, args) {
     points.underOut = at(points.hemOut, -sIn, 2, false)
     points.rawIn = at(points.hemIn, sIn, 2.5, true)
     points.rawOut = at(points.hemOut, -sIn, 2.5, true)
-    hem = new Path().move(points.hemIn).line(points.cuffIn).line(points.underIn).line(points.rawIn).line(points.rawOut).line(points.underOut).line(points.cuffOut).line(points.hemOut)
+    const cuff = new Path().move(points.hemIn).line(points.cuffIn).line(points.underIn).line(points.rawIn).line(points.rawOut).line(points.underOut).line(points.cuffOut).line(points.hemOut)
     paths.hemLine = new Path().move(points.hemIn).line(points.hemOut).addClass('mark dotted').addText('turn up', 'center text-sm')
     paths.cuffFold = new Path().move(points.cuffIn).line(points.cuffOut).addClass('help dashed')
     paths.underFold = new Path().move(points.underIn).line(points.underOut).addClass('help dashed')
+    return cuff
   }
+  if (turnUp > 0) hem = turnUpHem()
   const hemAllowance = turnUp > 0 ? 1 : hemSa
 
   // Seams: outseam from the waist down (always through the seat line), inseam from the fork
@@ -341,7 +344,7 @@ export function draftTrouserLeg(sh, args) {
     points.hemIn = c.hemIn
     inseam = c.path
     points.hemOut = outseam.end()
-    hem = new Path().move(points.hemIn).line(points.hemOut)
+    hem = turnUp > 0 ? turnUpHem() : new Path().move(points.hemIn).line(points.hemOut)
   }
   let waist = new Path().move(points.wOut).line(points.dartOut).line(points.dartTip).line(points.dartIn).line(wIn)
 

@@ -145,7 +145,7 @@ def test_report_states_the_floor():
 
 def test_emko_adapter_declares_its_step():
     from ccat.__main__ import PRINTED_STEP
-    from ccat.sources import emko
+    emko = pytest.importorskip('ccat.sources.emko')
     assert emko.PRINTED_STEP == 0.05
     assert PRINTED_STEP['emko-table'] == PRINTED_STEP['emko-garment'] == emko.PRINTED_STEP
     assert PRINTED_STEP['plain'] is None

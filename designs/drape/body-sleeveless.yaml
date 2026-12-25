@@ -1,0 +1,16 @@
+# Drape a sleeveless one-piece body (the shift dress, sleeves none): front and back each one piece,
+# shoulder to hem, on the fold; placement as yoke-sleeveless.yaml's bodies. The back's placket is
+# left closed; the neck binding is left off.
+body: f_smpl_average_A40
+pieces:
+  backBody: {origin: [backBody.neckFold, backBody.hps], map: [[-1, 0], [0, -1]], ccw: false, translation: [0, 141, -15]}
+  frontBody: {origin: [frontBody.neckFold, frontBody.hps], map: [[-1, 0], [0, -1]], ccw: true, translation: [0, 141, 19]}
+seams:
+  centre_back: {a: [{piece: backBody, along: [backBody.neckFold, backBody.hemFold]}], mirror: true}
+  centre_front: {a: [{piece: frontBody, along: [frontBody.neckFold, frontBody.hemFold]}], mirror: true}
+  shoulder:
+    a: [{piece: backBody, along: [backBody.hps, backBody.shoulder]}]
+    b: [{piece: frontBody, along: [frontBody.hps, frontBody.shoulder]}]
+  side:
+    a: [{piece: backBody, along: [backBody.sideTop, backBody.hemSide]}]
+    b: [{piece: frontBody, along: [frontBody.sideTop, frontBody.hemSide]}]

@@ -35,7 +35,7 @@ export default function DesignCatalog({ folder, category }) {
     </div>
     <section className="design-catalog-preview" aria-live="polite" aria-label={`${selected.name} preview`}>
       <div className="design-catalog-hero">
-        {selected.image ? <img src={localUrl(selected.image)} alt={`${selected.name} illustration`} loading="lazy" />
+        {selected.image ? <img className={selected.drawing ? 'is-drawing' : undefined} src={localUrl(selected.image)} alt={selected.drawing ? `${selected.name}: line drawing of the front` : `${selected.name} illustration`} loading="lazy" />
           : <div className="design-catalog-no-image">{selected.name}</div>}
         <div className="design-catalog-hero-copy">
           <span className="design-catalog-kicker">{selected.status}</span>

@@ -5,10 +5,13 @@
 # any size, adults included. See BRIEF.md.
 extends: ../templates/yoke.yaml
 
-# The one-piece body has no yoke seam or placket; the V passes over the head.
+# The one-piece body has no yoke seam. Where the V is too small for the head (most children's sizes)
+# a short slit runs down from its point.
 patternMap:
   merge: true
-  codes: { Y: null, Z: null }
+  codes:
+    Y: null
+    Z: { name: front slit and its binding, stitch: TS, kind: closure, at: [{ part: frontBody, path: slit, along: 0.5, optional: true }] }
 
 about:
   id: middy-blouse
@@ -34,8 +37,9 @@ options:
   collarDepth: { pct: 23, min: 15, max: 30, of: chest, menu: style } # 5 3/4 in at CB on a 24 breast
   collarSpan: { pct: 95, min: 70, max: 110, menu: style } # x the back's shoulder point: across the back, from CB
   shield: { bool: true, menu: style }
-  # No opening: the V goes over the head
-  opening: { dflt: back, list: [back], menu: false }
+  # No placket: the V goes over the head, with a short slit below it where it needs one
+  opening: { dflt: front, list: [front], menu: false }
+  headSlit: { bool: true, menu: false }
   placketDepth: { pct: 0, min: 0, max: 10, menu: false }
   neckFinish: { dflt: binding, list: [binding], menu: false }
   sleeves: { dflt: long, list: [long, short], menu: style }
@@ -51,7 +55,8 @@ pieces:
     nr: 9
     depth: chest * collarDepth
     width: yoke.back.shoulderTip.x * collarSpan
-  # The shield (6 1/2 x 8 1/2 in on size 6): fills the V, buttoned inside at its top corners
+  # The shield (6 1/2 x 8 1/2 in on size 6): fills the V, buttoned inside at its top corners. Over a
+  # slit it runs on down behind it
   shieldPiece:
     part: polygon
     after: [backBase, frontBase]
@@ -60,7 +65,8 @@ pieces:
     if: shield
     let:
       w: yoke.front.marks.body.hps.x * 2 + chest * 0.04
-      h: (yoke.front.neckY - yoke.front.marks.body.hps.y) * 0.7
+      v: yoke.front.neckY - yoke.front.marks.body.hps.y
+      h: if(yoke.front.slit > 0, v + yoke.front.slit + chest * 0.04, v * 0.7)
     points: [[0, 0], [w, 0], [w, h], [0, h]]
     buttonholes: [[15, 15], [w - 15, 15]]
 

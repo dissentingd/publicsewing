@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Hand needles: a long darner, a sharp and a short between</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M169,114 Q169,90 180,90 Q191,90 191,114 C191,210 187,550 180,640 C173,550 169,210 169,114 Z"/><path class="outline" d="M169,114 Q169,90 180,90 Q191,90 191,114 C191,210 187,550 180,640 C173,550 169,210 169,114 Z"/><ellipse class="edge" cx="180" cy="134" rx="4" ry="26" transform="rotate(0 180 134)" style="fill:#444"/>
+<path class="cloth" d="M373,224 Q373,200 384,200 Q395,200 395,224 C395,320 391,550 384,640 C377,550 373,320 373,224 Z"/><path class="outline" d="M373,224 Q373,200 384,200 Q395,200 395,224 C395,320 391,550 384,640 C377,550 373,320 373,224 Z"/><ellipse class="edge" cx="384" cy="244" rx="4" ry="26" transform="rotate(0 384 244)" style="fill:#444"/>
+<path class="cloth" d="M577,354 Q577,330 588,330 Q599,330 599,354 C599,450 595,550 588,640 C581,550 577,450 577,354 Z"/><path class="outline" d="M577,354 Q577,330 588,330 Q599,330 599,354 C599,450 595,550 588,640 C581,550 577,450 577,354 Z"/><ellipse class="edge" cx="588" cy="374" rx="4" ry="26" transform="rotate(0 588 374)" style="fill:#444"/>
+<text x="180" y="700">Darner</text>
+<text x="384" y="700">Sharp</text>
+<text x="588" y="700">Between</text>
+</svg>

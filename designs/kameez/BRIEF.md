@@ -35,7 +35,9 @@ comparable proportions.
 - **The hem** is straight.
 - **The front opening** is our own.
 - **Neckline variations** are the shift dress's options: scoop, square, boat and V.
-- **No tradition marker** yet: which to show is the maintainer's choice.
+- **Tradition marker:** Punjab patternmaking, with the flags of India and Pakistan (2026-11-16).
+- **Opening (2026-12-23).** At the smallest children's sizes the front opening is made longer than
+  `placketDepth` so the neck passes the head with 5% to spare. Larger sizes are unchanged.
 
 ## Pieces
 Front and back (each on the fold), sleeves, neck placket.

@@ -12,7 +12,7 @@ about:
   techniques: [yoke, collar, cuff, placket, button, tucks]
   version: 0.1.0
   source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010); Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
-  taken: tucked bib and double cuffs # the design page: "its ... follow" the book
+  taken: tucked bib, double cuffs and optional wing collar # the design page: "its ... follow" the book
   preview: cisMaleAdult38
 
 options:
@@ -20,6 +20,13 @@ options:
   cuffFit: { pct: 20, min: 15, max: 35, of: wrist, menu: fit }
   cuffDepth: { pct: 28, min: 20, max: 40, of: wrist, menu: style }
   cuffLap: { pct: 14, min: 8, max: 20, of: wrist, menu: style }
+  # The wing collar: Aldrich's one-piece method (the band and wings in one), at an evening shirt's
+  # size; the proportions are ours
+  neckFinish:
+    list: [collar, band, wing]
+    description: "Finish the neck with a turn-down collar on its stand, a band collar, or a wing collar for a bow tie."
+  wingHeight: { pct: 11, min: 7, max: 15, of: neck, menu: style, title: Wing collar height, description: "Height of the wing collar at the centre back, as a share of the neck." }
+  wingTip: { pct: 19, min: 15, max: 30, of: neck, menu: style, title: Wing length, description: "Height of the wing's tip above the neckline before it's folded out, as a share of the neck." }
   formalBib: { bool: true, menu: style, title: Tucked bib, description: "Add a separate pair of applied shirt-front panels with four pintucks each." }
   dressBibWidth: { pct: 20, min: 16, max: 24, of: chest, menu: style, title: Bib width, description: "Finished width of each front bib panel as a share of the chest, measured from centre front." }
   dressBibLength: { pct: 73, min: 55, max: 85, of: hpsToWaistFront, menu: style, title: Bib length, description: "Length of the applied bib panel as a share of the high point shoulder to front waist." }
@@ -27,6 +34,39 @@ options:
   tuckSpacing: { pct: 2, min: 1.4, max: 2.8, of: chest, menu: style, title: Tuck spacing, description: "Distance between successive tuck folds as a share of the chest." }
 
 pieces:
+  # As the dress shirt's stand, and none under a wing collar
+  collar:
+    prefix: barberscoat # named like the inherited pieces
+    after: [back, front]
+    if: neckFinish != 'wing'
+    measurements: [neck]
+    options: [standHeight, standCurve, neckFinish]
+    ops:
+      - collar:
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
+          spring: -target * 0.03
+          turn: if(standCurve > 0, -standCurve, null)
+          width: neck * standHeight
+          point: 0
+          round: if(neckFinish == 'band', neck * standHeight * 0.6, 0)
+          key: coat.collarStand
+          title: collarStand
+          nr: 12
+  wingCollar:
+    after: [back, front]
+    if: neckFinish == 'wing'
+    measurements: [neck]
+    options: [neckFinish, wingHeight, wingTip]
+    ops:
+      - wingCollar:
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
+          ext: coat.frontEdge.ext
+          rise: target * 0.026
+          width: neck * wingHeight
+          front: neck * wingHeight * 0.8
+          wing: neck * wingTip
+          point: neck * 0.02
+          nr: 16
   cuff:
     part: polygon
     after: sleeve
@@ -80,7 +120,7 @@ pieces:
 
 patternMap:
   merge: true
-  pieces: { bib: 15 }
+  pieces: { bib: 15, wingCollar: 16 }
   codes:
     P7: null
     Y:
@@ -110,3 +150,7 @@ variants:
     name: Wider tucks
     description: A bib with deeper, more widely spaced tucks.
     options: { tuckDepth: 0.006, tuckSpacing: 0.025 }
+  wing-collar:
+    name: Wing collar
+    description: "An evening shirt for a bow tie: a stiff standing collar with turned-out wings in place of the turn-down collar, with the tucked bib and double cuffs."
+    options: { neckFinish: wing }

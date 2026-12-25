@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { KimonoDress } from '../kimono-dress/src/index.mjs'
-import { testYoke } from './yoke-checks.mjs'
+import { testYoke, checkBodiceWaist } from './yoke-checks.mjs'
 import { near } from './coat-checks.mjs'
 
 // The sleeve is cut in one: front and back's overarm and underarm seams sew together (the yoke
 // checks compare the underarm, as the bodice's side seam), and the sleeve's hem goes round the arm
 const sleeve = (pattern) => {
+  checkBodiceWaist(pattern, 'kimono-dress')
   const store = pattern.setStores[0]
   const [b, f] = [store.get('yoke.back'), store.get('yoke.front')]
   near(b.kimono.over, f.kimono.over, 0.5, 'overarm seam')

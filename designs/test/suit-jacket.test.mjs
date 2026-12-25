@@ -5,6 +5,11 @@ import { sets, checkClean, near } from './coat-checks.mjs'
 
 const variants = {
   default: {},
+  slightCollar: { fallCurve: 0 },
+  mostCurve: { fallCurve: 30 },
+  simple: { sleeveCut: 'simple' },
+  // wide arm and cuff, a long vent, a straight sleeve and the most cap ease
+  tailoredWide: { sleeveVentLength: 0.8, sleeveBend: 0, tailoredCapEase: 0.1, bicepsEase: 0.4, cuffEase: 1 },
   plain: { vent: false, pocketFlaps: false, hemCurve: 0, buttons: 1, lining: false, sleeveVent: false },
 }
 

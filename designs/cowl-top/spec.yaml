@@ -5,10 +5,10 @@ about:
   id: cowl-top
   name: Cowl-neck top
   category: tops
-  description: Sleeveless woven top with a soft bias-cut cowl collar at a measured round neckline
+  description: Sleeveless woven top with a soft bias-cut cowl collar at a measured round neckline, closed by a zip down centre back
   difficulty: 3
   tags: [tops, drape]
-  techniques: [bias-cut, darts, cowl, binding]
+  techniques: [bias-cut, darts, zip, cowl, binding]
   version: 0.1.0
   source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
   taken: bias cowl folds # the design page: "its ... follow" the book
@@ -57,8 +57,9 @@ patternMap:
     D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, hipSide] }, { part: back, between: [armhole, hipSide] }] }
-    J: { name: cowl centre-back join, stitch: SS, at: [{ part: cowl, between: [c1, c2] }, { part: cowl, between: [c3, c0] }] }
+    J: { name: cowl's centre-back ends, stitch: HS, at: [{ part: cowl, between: [c1, c2] }, { part: cowl, between: [c3, c0] }] }
     N: { name: cowl to neckline, stitch: SS, at: [{ part: cowl, between: [c0, c1] }, { part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
     K: { name: cowl upper edge, stitch: HS, at: [{ part: cowl, between: [c2, c3] }] }
     R: { name: armhole binding, stitch: BD, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }] }
+    Z: { name: centre back seam and zip, stitch: SS, at: [{ part: back, between: [neckCb, hipCenter] }] }
     H: { name: hem, stitch: HS, at: [{ part: front, between: [hipCenter, hipSide] }, { part: back, between: [hipCenter, hipSide] }] }

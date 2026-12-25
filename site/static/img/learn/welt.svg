@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A welt: the narrow strip across a coat's pocket, and a close-up of it with the pocket opening behind its top edge</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .fold{fill:#444;stroke:none}
+  path{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="768" height="768" fill="#fff"/>
+<g transform="translate(48,72)"><path class="cloth" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/>
+  <path class="edge" d="M75,342 H225 V368 H75 Z"/><path class="outline" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/></g>
+<path class="seam" d="M273,414 L494,260 M273,440 L494,594"/>
+<circle cx="556" cy="427" r="178" fill="#fff"/>
+<path class="fold" d="M434,397 C494,424 618,424 678,397 L678,392 L434,392 Z"/>
+<path class="seam" d="M434,392 H678"/>
+<path class="cloth" d="M434,397 C494,424 618,424 678,397 V467 H434 Z"/><path class="edge" d="M434,397 C494,424 618,424 678,397 V467 H434 Z"/>
+<path class="stitch" d="M445,409 V461 M667,409 V461"/>
+<circle class="outline" cx="556" cy="427" r="178"/>
+</svg>

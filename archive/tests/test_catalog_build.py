@@ -6,7 +6,7 @@ import pytest
 
 from ccat import recipe as R
 from ccat.checks import run_checks
-from ccat.sources import emko
+emko = pytest.importorskip('ccat.sources.emko')  # noqa: E402  not published: the book is in copyright
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('cb', ROOT / 'scripts' / 'catalog_build.py')

@@ -39,7 +39,7 @@ elements:
   body-three-piece:
     { name: Three-piece body (back, side body, forepart), group: body, status: covered, lib: [body3Back, body3Front, sideBody], seen: [suit-jacket, eton-jacket, scout-coat] }
   body-princess:
-    { name: Princess-seamed fitted body, group: body, status: covered, lib: [jacketBase, jacketLayout, jacketPanel, princessDress], seen: [tailored-jacket, fitted-jacket, princess-coat, princess-dress] }
+    { name: Princess-seamed fitted body, group: body, status: covered, lib: [jacketBase, jacketLayout, sidePanelLayout, jacketPanel, princessDress], seen: [tailored-jacket, fitted-jacket, princess-coat, princess-dress, collarless-jacket] }
   body-box-darted:
     { name: Box body with a pivoted bust dart, group: body, status: covered, lib: [boxLayout], seen: [womens-box-coat, field-jacket] }
   body-yoke:
@@ -95,7 +95,7 @@ elements:
   cuff-rib:
     { name: Knit rib cuff, group: cuff, status: covered, lib: [rib], seen: [turtleneck], note: "The rib piece type (lib/rib.mjs), or Bibi's own cuffs (useCuffRibbing)", freesewing: [sven, hugo, huey, jett] }
   cuff-tab:
-    { name: Strap and button at the wrist, group: cuff, status: partial, lib: [polygon], note: "A strap can be a polygon; no placement on the sleeve" }
+    { name: Strap and button at the wrist, group: cuff, status: covered, lib: [sleeve.strap, polygon], seen: [trench-coat], note: "Placed on one-piece sleeves (`strap`)" }
 
   # --- Necklines ---
   neck-round:
@@ -133,9 +133,9 @@ elements:
   collar-convertible:
     { name: Convertible (camp) collar, group: collar, status: covered, lib: [collar], seen: [service-shirt] }
   collar-turndown:
-    { name: Turn-down collar, one piece, group: collar, status: covered, lib: [collar, neckBand], seen: [work-shirt, button-middy] }
+    { name: Turn-down collar, one piece, group: collar, status: covered, lib: [collar, neckBand, hiddenStand], seen: [work-shirt, button-middy, winter-coat] }
   collar-flat:
-    { name: Flat (Peter Pan) collar, group: collar, status: covered, lib: [neckBand], seen: [shift-dress] }
+    { name: Flat (Peter Pan) collar, group: collar, status: covered, lib: [flatCollar, halfCollar], seen: [childs-dress, shift-dress] }
   collar-sailor:
     { name: Sailor collar, group: collar, status: covered, lib: [sailorCollar], seen: [middy-blouse] }
   collar-notched:
@@ -145,7 +145,7 @@ elements:
   collar-shawl:
     { name: Shawl collar, group: collar, status: covered, lib: [shawl, jacketLayout.shawl], seen: [mackinaw, fitted-jacket] }
   collar-storm:
-    { name: Storm (funnel) collar, closed to the neck, group: collar, status: covered, lib: [jacketLayout.closed, collar], seen: [womens-peacoat, three-piece-long-coat] }
+    { name: Storm (funnel) collar, closed to the neck, group: collar, status: covered, lib: [jacketLayout.closed, collar], seen: [womens-peacoat, three-piece-long-coat, winter-coat] }
   collar-tie:
     { name: Tie or bow collar, group: collar, status: gap }
   collar-ruffle:
@@ -231,7 +231,7 @@ elements:
   tucks:
     { name: Tucks or front pleats on a shirt or jacket, group: shaping, status: covered, lib: [polygon], seen: [formal-shirt], note: "Applied shirt-front bib includes four tuck allowances and fold/stitch guides per side" }
   shirring:
-    { name: Shirring or smocking, group: shaping, status: gap }
+    { name: Shirring or smocking, group: shaping, status: covered, lib: [yokeSide], seen: [smocked-dress], note: "Smocked front on yoke garments (`smockDepth`): spread and marked with rows; the stitches are the sewer's" }
 
   # --- Skirts ---
   skirt-gored:
@@ -249,7 +249,7 @@ elements:
   skirt-divided:
     { name: Divided skirt, group: skirt, status: covered, lib: [culotte], seen: [culottes, riding-skirt] }
   skirt-pencil:
-    { name: Straight pencil skirt with a vent, group: skirt, status: partial, lib: [skirtLayout], note: "No back vent on skirts", freesewing: [penelope] }
+    { name: Straight pencil skirt with a vent, group: skirt, status: partial, lib: [skirtLayout], note: "No back vent on skirts", freesewing: [penelope], queue: "M26" }
   skirt-tiered:
     { name: Tiered skirt, group: skirt, status: covered, lib: [polygon], seen: [tiered-skirt] }
 
@@ -289,7 +289,7 @@ elements:
   waistband-cut-on:
     { name: Waistband cut in one with the trousers, group: waist, status: covered, lib: [trouserLeg.bandRise], seen: [slacks] }
   bib:
-    { name: Bib and straps, group: waist, status: covered, lib: [polygon], seen: [bib-overall, pinafore] }
+    { name: Bib and straps, group: waist, status: covered, lib: [polygon], seen: [bib-overall, pinafore, dungaree-dress] }
   waistband-jacket:
     { name: Hem band on a jacket, group: waist, status: covered, lib: [coatHem, rib], seen: [harrington-jacket], note: "Rib band sized from a Brian body's stored hem edge; a woven band is not modelled", freesewing: [sven, hugo, jett, devon] }
 
@@ -335,7 +335,7 @@ elements:
   underwear-knit:
     { name: Knit underwear (briefs, pouch, elastic edges), group: knit, status: gap, freesewing: [bruce, uma, umbra] }
   swimwear-knit:
-    { name: Swim and sports knit (lining, elastic edges, cups), group: knit, status: gap, freesewing: [bee, sabrina], queue: "M18" }
+    { name: "Swim and sports knit (lining, elastic edges, gusset)", group: knit, status: covered, lib: [bodysuitPanel, bodysuitGusset], seen: [swimsuit, bodysuit], freesewing: [bee, sabrina], note: "No cups or bust shaping" }
 
   # --- Special construction ---
   corsetry:

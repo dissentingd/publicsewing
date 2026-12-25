@@ -1,4 +1,4 @@
-# Quilted jacket: ЕМКО СЭВ т.3's men's insulated jacket (§5, Table 5.3, Figs. 27–28), on the
+# Quilted jacket: inspired by ЕМКО СЭВ т.3's men's insulated jacket, on the
 # windbreaker's body (FreeSewing's Brian): a hooded jacket buttoned to the throat, a front yoke
 # seam sloping up to the armhole, slanted welt pockets, cut again in quilted lining. See
 # BRIEF.md for where each default is read.
@@ -13,17 +13,17 @@ about:
   tags: [jackets, coats]
   techniques: [hood, button, welt-pocket, yoke, facing, lining]
   version: 0.1.0
-  source: ЕМКО СЭВ т.3 (1988), §5 insulated jacket, Table 5.3, Figs. 27–28 (emko)
+  source: ЕМКО СЭВ т.3 (1988), men's insulated jacket
 
 options:
-  # Fit: about 29% over the chest, room for the quilting
+  # Fit: room for the quilting
   chestEase: { pct: 27 }
   bicepsEase: { pct: 34 }
   # Style
   yokeDepth: { pct: 55 }
   frontYokeDepth: { pct: 72 } # at the front edge
   frontYokeArm: { pct: 36 } # at the armhole: the seam slopes up toward the shoulder
-  buttonExtension: { pct: 2.6, min: 1.5, max: 5, of: chest, menu: style } # half the 5.0 placket
+  buttonExtension: { pct: 2.6, min: 1.5, max: 5, of: chest, menu: style } # each side of CF
   buttons: { count: 7, min: 4, max: 10, menu: style }
   quilted: { bool: true, menu: construction }
   facingWidth: { pct: 8 }

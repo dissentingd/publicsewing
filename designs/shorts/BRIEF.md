@@ -42,6 +42,20 @@ shorts, pyjama shorts, a minishort); whether any is drafted from measurements wa
 | Ladies' | 9 in leg (30% of a 30 in inseam), cut-on band, 1½ in × 5 in front vee, 1 in back vee | the `banded` variant: `shortsInseam` 30%, `continuousBand`, `frontDart` 44%, `frontDartLength` 49%, `backDart` 30% |
 | Boys' | 5 in leg, a 1½ in pleat | sizes: the USDA children's sets; no pleat (see below) |
 
+## Variants
+| Variant | Where it comes from | Options |
+|---|---|---|
+| `banded`: Cut-on band | Simons' ladies' shorts, above | see the table above |
+| `cargo`: Cargo shorts | The field trousers' flapped bellows pocket, whose sizes are the British Army CS95 trouser's as digitised by Open+Pattern (CC BY 4.0). The length is ours, about 13 in on a man's 31 in inseam, with no flare | `cargoPockets`, `cargoWidth` 19%, `cargoDepth` 24% and `bellows` 4% of the seat; `shortsInseam` 42%, `shortsFlare` 0 |
+| `bermuda`: Bermuda shorts | Each front has a small dart, inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (Blackwell, 2006), the maintainer's own copy; in copyright, only the method and proportions are used. Length and turn-up depth (about 1½ in) are ours; the turn-up is the suit trousers' | `turnUps`, `turnUpDepth` 3.7% of waist to floor, `shortsInseam` 37%, `shortsFlare` 0, `frontDart` 15%, `frontDartLength` 30% |
+
+The cargo pocket is marked on the front, centred on the crease, as on the field trousers. On a short leg its
+depth stops 3% of the seat above the hem, and its width stops inside the leg.
+
+**Threadloop (2026-12-24):** free cargo and Bermuda shorts exist (Mood's Sedona, Unfettered's cargo and
+Bermuda shorts, Tiana's Closet's elastic-waist Bermudas). Whether any is drafted from measurements wasn't
+checked.
+
 ## Changes and what isn't modelled
 - **One length rule:** the leg is a share of the wearer's inseam, not Simons' ¼ in per inch of inseam.
   At his size they agree; on a child the shorts come out a little longer than his age-6 draft's 5 in.
@@ -55,12 +69,12 @@ shorts, pyjama shorts, a minishort); whether any is drafted from measurements wa
 
 ## Pieces
 Front and back legs, waistband (unless cut on), fly shield and facing, belt loops, side pocket bags,
-back welt and bag.
+back welt and bag. With `cargoPockets`: two cargo pockets, and four flap pieces (two flaps and their facings).
 
 ## Construction
 Proposed making-up order; Simons gives no making-up sequence:
 
-1. Sew the M front and back darts, extending them to the top if the waistband is cut on. Make any selected BP back welt and SP side pockets and close their bags.
+1. Sew the M front and back darts, extending them to the top if the waistband is cut on. Make any selected BP back welt and SP side pockets and close their bags. For cargo pockets, hem each pocket's top, fold in its bellows, topstitch it at CP on the front, and sew the made-up flap above it.
 2. Sew the O outseams and I inseams. Attach the fly facing and shield at Z, install the closure, and sew the X crotch seam to centre back.
 3. For a separate W waistband, attach it with the belt loops and finish its ends over the fly. For a cut-on band, sew the side and seat seams through the band and face its upper edge.
-4. Turn and secure a plain H hem on each short leg.
+4. Turn and secure a plain H hem on each short leg. For turn-ups, hem the raw edge, fold the leg up on the marked lines and catch the cuff at the seams.

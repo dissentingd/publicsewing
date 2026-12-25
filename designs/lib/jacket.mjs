@@ -18,6 +18,7 @@ import { title } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
 import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
+import { storeArmhole } from './two-part-sleeve.mjs'
 
 const near = (a, b) => Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6
 
@@ -123,8 +124,34 @@ export function draftJacketBase(sh, { side, backSeamAt = 0.5, backWaistWidth = 0
 }
 
 /**
+ * On a very full figure Breanna's waist comes out smaller than the body (it can close its waist darts
+ * but not open past them). When the four panels are less than 92% of `girth`, the waist with its ease,
+ * let their princess edges out there equally: the further short, the more, up to 97%. Ordinary figures
+ * come to 93% or more and are left as they are.
+ */
+function letOutWaist(bk, fr, girth = 0) {
+  const width = (r) => r.lower.c.x - r.centerWaist.x + r.waist.x - r.lower.s.x
+  const waist = width(bk) + width(fr)
+  const share = girth ? waist / (girth / 2) : 1
+  if (share >= 0.92) return { bk, fr }
+  const by = ((Math.min(0.97, 1.84 - share) - share) * girth) / 2 / 4
+  // Each dart leg swings about the dart's tip, both as long as they were on average, so the two edges
+  // still sew together
+  const out = (r) => {
+    const { c, s, tip } = r.lower
+    const leg = (tip.dist(c) + tip.dist(s)) / 2
+    const swing = (p, dx) => {
+      const x = p.x + dx
+      return p.clone().shift(0, dx).shift(-90, tip.y + Math.sqrt(Math.max(0, leg ** 2 - (x - tip.x) ** 2)) - p.y)
+    }
+    return { ...r, lower: { c: swing(c, by), s: swing(s, -by), tip }, letOut: true }
+  }
+  return { bk: out(bk), fr: out(fr) }
+}
+
+/**
  * Cut both sides into panels (on the front base, after both bases). Lengths in mm:
- * { seat: seat girth with ease, hipDepth: waist to seat line, length: waist to hem,
+ * { waistGirth: waist girth with ease (letOutWaist above), seat: seat girth with ease, hipDepth: waist to seat line, length: waist to hem,
  *   lap, breakBelow (bust line to the break), rollOut, lapelWidth, gorgeAt (0-1 along the
  *   front neck from the neck point), peak (bool), facing, rows (double-breasted: the two rows
  *   of buttons this far either side of CF), closed (bool: no lapel, buttoned to the neck),
@@ -155,8 +182,7 @@ export function draftJacketBase(sh, { side, backSeamAt = 0.5, backWaistWidth = 0
  */
 export function draftJacketLayout(sh, a) {
   const { Path, Point, store } = sh
-  const bk = store.get('jacket.raw.back')
-  const fr = store.get('jacket.raw.front')
+  const { bk, fr } = letOutWaist(store.get('jacket.raw.back'), store.get('jacket.raw.front'), a.waistGirth)
 
   // Waist widths of the four panels, and each seam edge's flare at the seat line
   const waistW =
@@ -277,7 +303,8 @@ export function draftJacketLayout(sh, a) {
     const hemS = hemAt(r.waist, 1)
     // The seam passes through the waist dart's tip, heading for the middle of the dart
     let M = r.lower.tip
-    let tan = dir(r.upper.c, r.lower.c.shiftFractionTowards(r.lower.s, 0.5))
+    // (let out, the dart's legs cross: straight down between them, so both edges curve alike)
+    let tan = dir(r.letOut ? M : r.upper.c, r.lower.c.shiftFractionTowards(r.lower.s, 0.5))
     let seam
     // Into the armhole: from Z on the armhole, through M on the chest line, to the waist dart
     let Z
@@ -709,6 +736,14 @@ export function draftJacketLayout(sh, a) {
     store.set('jacket.kimono', { back: kb, front: kf, share, toWrist: [outer.back.r.hps.dist(outer.back.r.upper.c) + kb.over, outer.front.r.hps.dist(outer.front.r.upper.c) + kf.over] })
   }
 
+  // The marks that match the sleeve to the armhole, on whichever panel each falls
+  if (!a.kimono) {
+    const atBack = storeArmhole(store, 'back', bk.scye)
+    const onBack = ba && atBack.y < panels.back.marks.seamTop.y
+    panels[onBack ? 'back' : 'sideBack'].notches = { armholeBack: [atBack, 'bnotch'] }
+    panels.sideFront.notches = { armholeFront: [storeArmhole(store, 'front', fr.scye), 'notch'] }
+    if (panels.underArm) panels.underArm.notches = { underarm: [bk.armhole, 'notch'] }
+  }
   store.set('jacket.panels', panels)
   store.set('jacket.seams', seams)
   store.set('jacket.front', lap)
@@ -906,6 +941,8 @@ export function draftBoxLayout(sh, a) {
   seams.shoulderBack = bk.hps.dist(bk.shoulder)
   seams.shoulderFront = hps.dist(shoulder)
   seams.dart = [Qs.dist(tip), Q.dist(tip)]
+  panels.back.notches = { armholeBack: [storeArmhole(store, 'back', scyeB), 'bnotch'] }
+  panels.front.notches = { armholeFront: [storeArmhole(store, 'front', scyeF), 'notch'] }
   store.set('jacket.panels', panels)
   store.set('jacket.seams', seams)
   store.set('jacket.pockets', pockets)
@@ -985,34 +1022,39 @@ export function draftBoxSkirtLayout(sh, a) {
   const frontCut = split('front', backY + a.frontDrop, sideLength)
   if (a.dartIntake > 0) {
     const B = frontCut.curve.shiftAlong(frontCut.curve.length() * a.dartAt)
-    const tip = new Point(B.x, B.y + a.dartDepth)
     const hemEdge = front.marks.hemEdge
     const hemSide = front.marks.hemSide
-    const H = hemEdge.shiftFractionTowards(hemSide, (B.x - hemEdge.x) / (hemSide.x - hemEdge.x))
-    if (tip.y >= H.y) throw new Error('jacket: skirt dart reaches the hem')
-    const theta = (2 * Math.asin(Math.min(0.99, a.dartIntake / (2 * a.dartDepth))) * 180) / Math.PI
-    const angle = B.rotate(theta, tip).x > B.x ? theta : -theta
-    const rotate = (p) => p.rotate(angle, tip)
-    const [leftHem, rightHem] = frontCut.lower.split(H)
+    // The dart is cloth added to the join: everything behind B moves toward the side by the intake,
+    // and the side seam, its length kept, runs back in to the hem. Turning the side part about the
+    // dart's point instead would lay it over the front part below the point, which can't be cut.
+    const over = (p) => new Point(p.x + a.dartIntake, p.y)
+    const B2 = over(B)
+    const tip = new Point(B.x + a.dartIntake / 2, B.y + a.dartDepth)
+    const topSide = over(frontCut.side)
+    const newHem = topSide.shiftTowards(hemSide, frontCut.side.dist(hemSide))
+    const hemAt = hemEdge.y + ((newHem.y - hemEdge.y) * (tip.x - hemEdge.x)) / (newHem.x - hemEdge.x)
+    if (tip.y >= hemAt) throw new Error('jacket: skirt dart reaches the hem')
+    const [edge] = frontCut.lower.split(hemEdge)
     const [leftJoin, rightJoin] = frontCut.curve.split(B)
-    panels.frontSkirt.outline = leftHem.clone()
-      .line(rotate(H))
-      .join(mapPath(rightHem, Path, rotate))
-      .join(mapPath(rightJoin.clone().reverse(), Path, rotate))
+    panels.frontSkirt.outline = edge.clone()
+      .line(newHem)
+      .line(topSide)
+      .join(mapPath(rightJoin.clone().reverse(), Path, over))
       .line(tip.clone()).line(B.clone())
       .join(leftJoin.clone().reverse())
     panels.frontSkirt.marks = {
       ...panels.frontSkirt.marks,
-      topSide: rotate(frontCut.side),
-      hemSide: rotate(hemSide),
+      topSide,
+      hemSide: newHem,
       dartLeft: B,
-      dartRight: rotate(B),
+      dartRight: B2,
       dartTip: tip,
     }
     const seams = store.get('jacket.seams')
     seams.frontSkirtJoin = [frontCut.curve.length(), leftJoin.length() + rightJoin.length()]
-    seams.frontSkirtDart = [B.dist(tip), rotate(B).dist(tip)]
-    seams.frontSkirtDartIntake = B.dist(rotate(B))
+    seams.frontSkirtDart = [B.dist(tip), B2.dist(tip)]
+    seams.frontSkirtDartIntake = B.dist(B2)
+    seams.frontSkirtSide = [frontCut.side.dist(hemSide), topSide.dist(newHem)]
   }
   panels.frontSkirt.pockets = panels.front.pockets
   delete panels.front.pockets
@@ -1072,7 +1114,7 @@ function closeOver(path, scye, shoulder, end) {
 
 
 /** Copy of a path (a stored one, or one moved rigidly), every point mapped through f */
-function mapPath(path, Path, f = (p) => p.clone()) {
+export function mapPath(path, Path, f = (p) => p.clone()) {
   let out = new Path()
   for (const op of path.ops) {
     if (op.type === 'move') out = out.move(f(op.to))
@@ -1137,6 +1179,7 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
       const outline = mapPath(p.outline, Path)
       // The panel's corners and seam ends, by name (for notches and the drape export)
       for (const [k, q] of Object.entries(p.marks ?? {})) points[k] = q.clone()
+      for (const [k, [at, type]] of Object.entries(p.notches ?? {})) snippets[k] = new Snippet(type, at.clone())
       paths.seam = outline.clone().close().addClass('fabric')
       const bb = paths.seam.bbox()
       // Cut from `material`; when `lining(options)`, again from lining
@@ -1152,10 +1195,12 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
       } else {
         if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
         const x = (bb.topLeft.x + bb.bottomRight.x) / 2
-        macro('grainline', { from: new Point(x, bb.bottomRight.y - 40), to: new Point(x, bb.topLeft.y + 60) })
+        // (`grain`: [bottom, top], for a panel too narrow or slanted for its box's middle)
+        const [from, to] = p.grain ?? [new Point(x, bb.bottomRight.y - 40), new Point(x, bb.topLeft.y + 60)]
+        macro('grainline', { from: from.clone(), to: to.clone() })
         store.cutlist.setCut(cuts({ cut }))
       }
-      points.titleAt = new Point((bb.topLeft.x + bb.bottomRight.x) / 2, bb.topLeft.y + (bb.bottomRight.y - bb.topLeft.y) * 0.45)
+      points.titleAt = p.titleAt?.clone() ?? new Point((bb.topLeft.x + bb.bottomRight.x) / 2, bb.topLeft.y + (bb.bottomRight.y - bb.topLeft.y) * 0.45)
       title(macro, { at: points.titleAt, nr, title: label, scale: 0.5 })
       if (buttons) {
         // Buttons from the break to below the waist: on CF, or (with holeX) a buttonhole near

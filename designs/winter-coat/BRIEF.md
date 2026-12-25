@@ -1,45 +1,34 @@
 # Winter coat
 
-**Source:** ЕМКО СЭВ, vol. 3, *Base constructions of men's clothing* (Moscow, 1988), corpus
-`emko` (a private copy, not in the repository). §3, the men's winter coat: the model on p. 41,
-model construction Table 3.3 with Figs. 14–15 (base construction Table 3.2). Still in
-copyright: only its proportions and construction are used here, as design references, in our
-own words. Lengths below are the book's centimetres, for its 176-100-88 figure. The archived
-pipeline's reading: `archive/recipes/emko/coat_winter_imk.yaml` and
-`archive/pilot/emko/FINDINGS.md`.
+**Source:** inspired by ЕМКО СЭВ, vol. 3, *Base constructions of men's clothing* (Moscow, 1988):
+its men's winter coat. A private copy, not in the repository. In copyright: only its methods and
+proportions are used. This text and the pattern are our own.
 
-**Block:** FreeSewing's Brian, through the windbreaker (`designs/windbreaker`, ЕМКО §4), whose
+**Block:** FreeSewing's Brian, through the windbreaker (`designs/windbreaker`), whose
 yoked back and front it shares, with a button front, turn-down collar and lining.
 
 **Status:** draft. Not sewn.
 
-## What the source shows
-A straight-silhouette winter overcoat:
-- **Back:** a shallow yoke (12.0 down CB from the neck) taking the back shoulder dart into its
-  seam at the armhole; the back below it with a centre seam.
-- **Front:** a deep yoke, its seam from the front edge (about 20 below the front neck) to the
-  armhole 1.8 above the underarm, taking the chest dart; no side panel. The stomach is taken by
-  swinging the lower front about the waist, which leaves a small dart in the pocket line.
-- **Side seam:** moved 2.5 toward the back.
-- **Pockets:** a welt on each hip, about 7 below the waist, running from the front of the hip
-  back almost to the side seam and rising slightly as it goes.
-- **Collar:** turn-down.
-- **Sleeves:** two pieces, seams at the front and back of the arm.
-- **Ease:** half the chest is 64.6 across: 29% over the chest.
-- **Length:** 110.35 from the nape, 61.45 below the waist.
+## What we took
+A straight winter overcoat with a shallow back yoke, a deep front yoke, a near-level welt on each hip and a
+turn-down collar. Our defaults are guided by its proportions; the draft is ours.
+
+The hidden stand is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only.
 
 ## How it maps onto the block
-| Feature | ЕМКО (176-100-88) | Here (option default) |
-|---|---|---|
-| Ease | 29% over the chest; straight | `chestEase` 27%, `seatEase` 16%; `hemFlare` 3% of seat at each side seam, room to walk |
-| Length | 61.45 below the waist | `lengthBelowWaist` 230% of waist-to-seat |
-| Back yoke | 12.0 of the 30.0 from the nape to the underarm | `yokeDepth` 40% |
-| Front yoke | About 20 below the front neck at the edge; 1.8 above the underarm at the armhole | `frontYokeDepth` 86% and `frontYokeArm` 92% of CF neck to the chest line |
-| Closure | (single-breasted) | `buttonExtension` 3.2% of chest; `buttons` 4 on CF, from below the collar to just below the pockets |
-| Pockets | A near-level welt at the hip, its front end about 21 behind the front edge, running back to the side seam | `handPockets` on: front end `handPocketTop` 35% of waist-to-seat below the waist and `handPocketAt` 50% of the front's chest width behind CF, running back `handPocketLength` 43% of that width (kept off the side seam), rising `handPocketLean` 5% |
-| Collar | Turn-down | A turn-down collar, `collarWidth` 27% of neck, front edge to front edge |
-| Lining | (not tabulated) | `lining` on: the yokes, body pieces and sleeves cut again in lining |
-| Hood | none | `hood` off; the windbreaker's hood can be turned on in place of the collar |
+| Feature | Here (option default) |
+|---|---|
+| Ease | `chestEase` 27%, `seatEase` 16%; `hemFlare` 3% of seat at each side seam, room to walk |
+| Length | `lengthBelowWaist` 230% of waist-to-seat |
+| Back yoke | `yokeDepth` 40% |
+| Front yoke | `frontYokeDepth` 86% and `frontYokeArm` 92% of CF neck to the chest line |
+| Closure | `buttonExtension` 3.2% of chest; `buttons` 4 on CF, from below the collar to just below the pockets |
+| Pockets | `handPockets` on: front end `handPocketTop` 35% of waist-to-seat below the waist and `handPocketAt` 50% of the front's chest width behind CF, running back `handPocketLength` 43% of that width (kept off the side seam), rising `handPocketLean` 5% |
+| Collar | A turn-down collar, `collarWidth` 27% of neck, front edge to front edge |
+| Lining | `lining` on: the yokes, body pieces and sleeves cut again in lining |
+| Hidden stand | `hiddenStand` off; on, the turn-down collar is cut in two on a curve under its fold: a stand `hiddenStandHeight` 36% of the collar's width high at CB, tapering to nothing over three quarters of the way to the front, turning `standCurve` 8° in to the neck, and a fall turning `fallCurve` 20° the other way. Ours. A setting, not a variant: worn, it looks the same |
+| Funnel | `funnel` off; in the `funnel` variant it takes the turn-down collar's place: `funnelHeight` 24% of the neck, widening by `funnelFlare` 4°, front edge to front edge, two buttons on CF; the neckline eased to 22%. Ours |
+| Hood | `hood` off; the windbreaker's hood can be turned on in place of the collar |
 
 ## Construction order
 The joining order below is a proposed method for this unsewn draft.
@@ -47,7 +36,7 @@ The joining order below is a proposed method for this unsewn draft.
 2. X and Y: join the back and front yokes to the lower panels and topstitch their seams.
 3. A and B: close shoulder and side seams.
 4. R and K: if the hood is selected, join its crown and make its casing before attaching it.
-5. D and E: attach the under collar to the neckline, the upper collar to the facings, then sew the facings to the front edges and turn. With the hood variant, attach the hood at the neck instead.
+5. D and E: attach the under collar to the neckline, the upper collar to the facings, then sew the facings to the front edges and turn. With the hood variant, attach the hood at the neck instead. With a hidden stand, first sew each stand to its fall, clipping the fall's curve, from CB to the notches; press the seams open and treat the two as one collar. The funnel goes on as the collar does, its ends in line with the front edges; work its two buttonholes with the coat's.
 6. F and C: make the sleeves and set them into the armholes.
 7. With the lining on, make it to match the shell and join it to the facings and back neck, allowing an ease fold at the hem.
 8. H and BH: turn and secure coat and sleeve hems; work front buttonholes and sew on buttons.

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { HalterDress } from '../halter-dress/src/index.mjs'
-import { along } from './bodice-checks.mjs'
+import { along, checkWaist, drawnWaist } from './bodice-checks.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
 
 for (const [variant, options] of Object.entries({
@@ -13,6 +13,8 @@ for (const [variant, options] of Object.entries({
     test(`halter dress ${variant}: ${set}`, () => {
       const pattern = new HalterDress({ measurements, options, sa: 10 }).draft()
       const store = checkClean(pattern)
+      checkWaist(pattern, 'halter-dress.back', 'halter-dress.front')
+      for (const k of ['back', 'front']) near(drawnWaist(pattern.parts[0][`halter-dress.${k}`]), store.get(`bodice.waist.${k}`).seam, 0.5, `${k} bodice waist as drawn`)
       const b = pattern.parts[0]['halter-dress.back']
       const f = pattern.parts[0]['halter-dress.front']
       const tie = pattern.parts[0]['halter-dress.neckTies']

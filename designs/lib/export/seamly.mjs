@@ -211,8 +211,11 @@ export function toSeamly(pattern, { name = 'pattern', size = '', notes = [], sa 
       if (path.hidden || pname === 'seam' || pname === 'sa' || pname.startsWith('__macro')) continue
       const s = segments(path)
       if (s.verts.length < 2) continue
+      const line = nodes(s, () => ({}), false)
+      // An internal path is an open line: a closed one goes back to its first point
+      if (s.closed) line.out.push(`<node${attrs({ type: 'NodePoint', idObject: line.ids[0].m })}/>`)
       const pid = next()
-      model.push(`<path${attrs({ id: pid, type: 2, name: pname, lineColor: 'black', lineType: /dashed|help/.test(path.attributes.get('class') ?? '') ? 'dashLine' : 'solidLine' })}><nodes>${nodes(s, () => ({}), false).out.join('')}</nodes></path>`)
+      model.push(`<path${attrs({ id: pid, type: 2, name: pname, lineColor: 'black', lineType: /dashed|help/.test(path.attributes.get('class') ?? '') ? 'dashLine' : 'solidLine' })}><nodes>${line.out.join('')}</nodes></path>`)
       internals.push(pid)
     }
 

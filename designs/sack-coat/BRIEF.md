@@ -87,6 +87,17 @@ design with other options.
 |---|---|---|
 | `double`: Double-breasted | Diagram VI, pp. 9–11 (PDF 13–15). "21 to Z is ½ of button stand, 2½ inches": a 2½ in lap; peaked lapels rolling to 10, at the waist; two rows of two buttons, the second about 4¾ in below the waist; a breast welt; the corner 11-12 square | `doubleBreasted`, `doubleExtension` 6.9% of the chest, `lapelStyle: peak`, `buttons` 2, `breakAt` 95%, `buttonBottom` 47%, `hemCurve` 0, `breastPockets` |
 | `english`: Two-button English | Diagram VIII, pp. 13–15 (PDF 17–19). The lapel 5 in long from the chest line to 9 (of 7 in to the waist); two buttons, the second about 3½ in below the waist; 3¾ in past half the breast, ¼ in less than Diagram III; the waist taken in ⅞ in a half by the Vees at 13 and 14; a breast welt; the flap's back end about 1½ in lower than its front | `buttons` 2, `breakAt` 70%, `buttonBottom` 33%, `chestEase` 14%, `waistEase` 16%, `breastPockets`, `pocketSlant` −20% |
+| `blazer`: Blazer | Not Simons: three patch pockets on his three-button coat. Pocket sizes inspired by Winifred Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear*, 4th ed. (Wiley-Blackwell, 2009), the maintainer's own copy; in copyright, only the proportions are used | `patchPockets`, `breastPockets`, `patchDepth` 20.5%, `breastPatch` 12% of the chest, `lowerPocketBelow` 37%, `pocketFromCF` 8% |
+
+**The school blazer is this variant at a child's size**, not a design of its own: three buttons, a notched
+lapel, three patch pockets with rounded corners and two-piece sleeves, for boys and girls. The girls' extra
+front dart isn't modelled; the side panel does its shaping. The lower patches stay inside the front, clear
+of the side panel's seam, so they come out 13–16% of the chest wide; their
+depth is held to 1.3 times their width. `pocketFromCF` is ours. The breast patch is marked on both fronts
+(the front is cut 2); cut and sew it on the left only.
+
+**Threadloop (2026-12-24):** "blazer" finds 18 free patterns or more, mostly women's (Mood, La Maison Victor);
+whether any is drafted from measurements wasn't checked.
 
 Not carried over: Diagram VI's front darts (13, 14) and Diagram VIII's Vees, whose suppression the side
 panel takes; VIII's very narrow shoulder, its high waist (16¾ in waist length) and its sleeve head
@@ -98,11 +109,13 @@ As the suit jacket: back (CB seam), side panel, front, facing, collar, top and u
 lower pockets' flaps and bags, and the lining (back-neck facing, front and back linings, inside
 pocket; `lining` and `insidePockets`, on by default).
 
+With `patchPockets`: two lower patches and one breast patch in place of the flaps, welts and bags.
+
 ## Construction
 Proposed making-up order; Simons gives no making-up sequence:
 
-1. If lower pockets are selected, make their welts, flaps and bags at the P mouths while the fronts are flat.
-2. If a breast pocket is selected, make its welt and bag at P8 before closing the coat body.
+1. If lower pockets are selected, make their welts, flaps and bags at the P mouths while the fronts are flat. For a blazer, hem the patch pockets' tops, turn their edges and topstitch them at PP instead.
+2. If a breast welt pocket is selected, make its welt and bag at P8 before closing the coat body.
 3. Sew the centre back and C back-body seams, then join the B front-body seams and A shoulders. Keep the back hem continuous, without a vent.
 4. Sew the collar at E to the neckline and gorge. Attach the F facings, turn the lapels and front edges, and press.
 5. Join each top and under sleeve along the G front and H back seams without a sleeve vent, then set the sleeves at D into the armholes.

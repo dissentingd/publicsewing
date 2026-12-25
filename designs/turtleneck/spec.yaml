@@ -31,12 +31,14 @@ pieces:
     options: [necklineWidth, necklineDepth]
     ops:
       - brand: { nr: 2, title: back }
+      - neckAllowance: { which: back } # Bibi's own neck edge is bound, so has none
     hide: tree
   front:
     from: bibi.front
     options: [necklineWidth, necklineDepth]
     ops:
       - brand: { nr: 1, title: front }
+      - neckAllowance: { which: front }
     hide: tree
   sleeve:
     from: bibi.sleeve

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Wadding: a thick soft layer between the cloth and the lining</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M150,560 L60,640 H640 L728,560 Z"/><path class="outline" d="M150,560 L60,640 H640 L728,560 Z"/>
+<path class="cloth" d="M96,470 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 C690,500 690,540 640,556 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 C70,540 70,500 96,470 Z"/><path class="outline" d="M96,470 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 q21,-32 42,0 C690,500 690,540 640,556 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 q-21,26 -42,0 C70,540 70,500 96,470 Z"/>
+<path class="fine" d="M116,486 q10,-12 20,0 q-8,12 -16,4 M140,502 q10,-12 20,0 q-8,12 -16,4 M164,518 q10,-12 20,0 q-8,12 -16,4 M188,486 q10,-12 20,0 q-8,12 -16,4 M212,502 q10,-12 20,0 q-8,12 -16,4 M236,518 q10,-12 20,0 q-8,12 -16,4 M260,486 q10,-12 20,0 q-8,12 -16,4 M284,502 q10,-12 20,0 q-8,12 -16,4 M308,518 q10,-12 20,0 q-8,12 -16,4 M332,486 q10,-12 20,0 q-8,12 -16,4 M356,502 q10,-12 20,0 q-8,12 -16,4 M380,518 q10,-12 20,0 q-8,12 -16,4 M404,486 q10,-12 20,0 q-8,12 -16,4 M428,502 q10,-12 20,0 q-8,12 -16,4 M452,518 q10,-12 20,0 q-8,12 -16,4 M476,486 q10,-12 20,0 q-8,12 -16,4 M500,502 q10,-12 20,0 q-8,12 -16,4 M524,518 q10,-12 20,0 q-8,12 -16,4 M548,486 q10,-12 20,0 q-8,12 -16,4 M572,502 q10,-12 20,0 q-8,12 -16,4 M596,518 q10,-12 20,0 q-8,12 -16,4 M620,486 q10,-12 20,0 q-8,12 -16,4"/>
+<path class="cloth" d="M150,330 L60,410 H640 L728,330 Z"/><path class="outline" d="M150,330 L60,410 H640 L728,330 Z"/>
+<text x="384" y="290">cloth</text>
+<text x="384" y="700">lining</text>
+</svg>

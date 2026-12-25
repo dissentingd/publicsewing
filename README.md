@@ -37,6 +37,9 @@ a check that the pieces sew together into the garment, not a fit result.
 | `fitted-overcoat` | Close-fitting single-breasted overcoat flaring below the waist, three buttons, slanted pockets, a long back vent | Simons 1916 |
 | `princess-coat` | Long fitted coat with princess seams and a moderate flare, two rows of six buttons to the waist, a convertible collar | Pivnick 1949 |
 | `box-overcoat` | Loose, straight overcoat with a full sweep | Simons 1916 |
+| `track-jacket` | Zipped knit jacket with a rib collar, cuffs and hem band | Aldrich 2015 (method inspired) |
+| `swimsuit` | One-piece swimsuit in lined stretch knit | Aldrich 2015 (method inspired) |
+| `trench-coat` | Belted double-breasted coat with storm flaps, straps and a back pleat | Aldrich 2015 (method inspired) |
 | `ulster` | Long double-breasted overcoat with a deep collar that buttons up | Simons 1916 |
 | `balmacaan` | Loose raglan-sleeved overcoat, buttoned to the throat under a stand collar | Simons 1916 |
 | `mantle` | Loose overcoat with wide raglan sleeves cut deep under the arm, flapped patch pockets | Simons 1916 |
@@ -62,19 +65,24 @@ a check that the pieces sew together into the garment, not a fit result.
 | `bloomers` | Bloomers gathered into knee bands | Walker 1909 |
 | `pyjama-jacket` | Loose sleeping jacket buttoned to the throat under a stand collar | Vincent 1890 |
 | `pyjama-trousers` | Full sleeping trousers to the ankle, gathered at the waist | Vincent 1890 |
+| `bodysuit` | Close jersey bodysuit with sleeves and a snapped crotch; leotard variant | Aldrich 2015 (method inspired) |
 | `boxer-shorts` | Loose woven boxers with an elastic casing, curved hem and optional front patch pockets; no fly | Aldrich 2006 (inspired by) |
 | `leggings` | Four-way stretch leggings with a one-piece leg and folded elastic waist | Cole 2016 (method inspired) |
 | `sleepsuit` | Cuffed infant sleepsuit with gusset and snap openings | Aldrich 2009 (method inspired) |
+| `dungaree-dress` | Bib-and-brace dress with a flared skirt and buttoned sides | Aldrich 2009 (method inspired) |
 | `dungarees` | Work dungarees with integral raised back, bib and fly | Aldrich 2006 (method inspired) |
 | `coverall` | Waist-seamed work coverall with yoked body and two-piece trousers | Aldrich 2006 (method inspired) |
 | `cowl-top` | Bella shell with a separate bias-cut inset cowl | Joseph-Armstrong 2010 (method inspired) |
 | `duffle-coat` | Hooded straight coat with patch pockets and toggle tabs | Aldrich 2009 (method inspired) |
+| `smocked-dress` | Child's dress smocked across the front below a high yoke | Aldrich 2009 (method inspired) |
 | `strapless-dress` | Lined strapless princess dress with boning guides and back zip | Joseph-Armstrong 2010 (method inspired) |
 | `halter-dress` | Darted halter dress with low back, neck ties and raised skirt join | Cole 2016 (method inspired) |
 | `slip` | Bias-cut slip with narrow straps, measured fabric stretch adjustment and a longer slip-dress variant | Joseph-Armstrong 2010 (method inspired) |
 | `drawers` | Easy-fitting drawers to just below the knee, each leg in one piece with no side seam, buttoned at the waist | Vincent 1890 |
+| `shirt-dress` | Dress with a shirt's yoke, collar and cuffs, buttoned down a gathered skirt | Aldrich 2015 (method inspired) |
 | `shirtwaist-dress` | Buttoned work dress with a turn-down collar and cuffs | Woman's Institute, *Pattern Drafting* (1915) |
 | `tailored-jacket` | Women's semi-fitted jacket, princess seams, peak lapel | Mitchell 1921 |
+| `collarless-jacket` | Short fitted jacket with a round neck, side panels and one-piece sleeves; peplum variant | Aldrich 2015 (method inspired) |
 | `kimono-jacket` | Semi-fitted jacket with princess seams and sleeves cut in one with the side panels | Mitchell 1921 |
 | `fitted-jacket` | Women's tight-fitted jacket with an under-arm panel and a shawl collar | Mitchell 1921 |
 | `double-dart-jacket` | Tight-fitted jacket shaped by two front seams over the shoulder | Mitchell 1921 |
@@ -171,7 +179,7 @@ has and lists what's next.
 ## Using it
 
 **On the web: [publicsewing.org](https://publicsewing.org).** Each design has a page with the
-pattern tool (your measurements or a size set, options, a tiled PDF to print), its 3D drape and
+pattern tool (your measurements or a size set, options, a tiled A4 or Letter PDF to print), its 3D drape and
 its brief, plus a measuring guide, a muslin checklist with a report form, sewing lessons and a guide to
 copying a garment and submitting it. The site is in
 [`site/`](site/README.md).
@@ -249,9 +257,8 @@ outside `corpus/`.
 
 ЕМКО СЭВ (1988) is still in copyright. Its designs (windbreaker, quilted jacket, winter coat,
 topcoat, jacket, waistcoat, trousers) take only its methods, proportions and construction, which copyright doesn't cover;
-their geometry is FreeSewing's and their briefs are our own words. The archived pipeline
-(`archive/`) also read its formulas and sizing tables: only its numbers and methods are in the
-repository, recomputed by our code. Its text, figures and scans are not.
+their geometry is FreeSewing's and their briefs are our own words. Its text, tables,
+figures and scans aren't in the repository.
 
 ## License
 
