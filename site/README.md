@@ -1,8 +1,8 @@
 # site: publicsewing.org
 
 A Docusaurus site: a page per design with the pattern tool, plus the measuring, sew and test,
-learn, contribute, sources and credits pages. Static, deployed to GitHub Pages by `.github/workflows/site.yml` on push to
-`main`. No accounts, no server, no cookies, no analytics.
+learn, contribute, sources and credits pages. Static, on Cloudflare: its GitHub integration builds `main` and deploys it
+(`../wrangler.jsonc`; headers in `static/_headers`), and gives every pull request a preview site. No accounts, no server, no cookies, no analytics.
 
 ```bash
 npm install          # also applies patches/ (patch-package)

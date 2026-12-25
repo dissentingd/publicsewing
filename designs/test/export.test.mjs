@@ -14,6 +14,7 @@ import { toDxf, notchOnCut } from '../lib/export/dxf.mjs'
 import { toLayeredSvg } from '../lib/export/svg.mjs'
 import { toProjectorPdf } from '../lib/export/pdf.mjs'
 import { parseDxf, summarise } from '../tools/dxf-aama.mjs'
+import { only } from './only.mjs'
 
 /** Distance (mm) from p to a closed polyline */
 const distTo = (pts, p) => {
@@ -34,7 +35,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml')))
 const sizes = ['cisFemaleAdult34', 'cisMaleAdult42', 'stoutMale48', 'usdaGirlC5']
 
-for (const name of designs) {
+for (const name of only(designs)) {
   test(`export ${name}`, async () => {
     const Design = await loadDesign(name)
     for (const size of sizes) {

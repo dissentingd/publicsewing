@@ -9,6 +9,7 @@ import { designFromSpec } from '../lib/spec.mjs'
 import { adviceFor, beforeYouSew, patternFacts } from '../lib/before-you-sew.mjs'
 import { linkTerms, termNames } from '../../site/learn-terms.mjs'
 import { sets } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
 const text = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n')
@@ -41,7 +42,7 @@ test('a family passes its advice down, and a design adds to it or replaces it', 
   assert.throws(() => adviceFor(tree, 'none'), /no design none/)
 })
 
-for (const d of designs) {
+for (const d of only(designs)) {
   test(`${d}: before you sew`, () => {
     const spec = readSpec(new URL(`${d}/spec.yaml`, root))
     const { Design } = designFromSpec(spec)
