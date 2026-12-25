@@ -1,0 +1,11 @@
+// Cloudflare hosts publicsewing.org as static files: its GitHub integration runs the site build, then
+// `npx wrangler deploy` with this file, on every push to main. Headers: site/static/_headers.
+{
+  "name": "publicsewing",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site/build",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
