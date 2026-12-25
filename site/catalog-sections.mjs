@@ -1,6 +1,5 @@
 // Browsing hierarchy for the Designs index. These ids refer to catalog entries, including
 // linked Open+Pattern designs. Assign each entry once; the generator checks this list.
-// Drafting blocks intentionally remain outside this hierarchy.
 const section = (id, label, ids) => ({ id, label, ids: ids.trim().split(/\s+/) })
 
 export const designGroups = [

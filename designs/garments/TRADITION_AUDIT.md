@@ -64,10 +64,52 @@ the TuTa jumpsuit's Italian source. The three generic T-shirt entries remain una
 These markers describe Open+Pattern's source objects; they do not mean PublicSewing drafted
 those linked patterns. The 59 FreeSewing listings still need a separate tradition review.
 
-## Next history pass
+## Second pass: 2026-12-24, all 144 designs
 
-Check other named forms (`mackinaw`, `peacoat`, `ulster`, `prince-albert-jacket`,
-`smoking-jacket`, `middy-blouse`) against garment-history references and their briefs.
+Every built design's marker was checked against its cited source, its brief and, for a named
+garment, a history reference. Names alone don't earn a marker: the garment itself has to belong to
+the tradition.
+
+**Markers that had gone missing**
+- The seven ЕМКО designs lost theirs when their sources stopped citing the corpus id. A book in
+  copyright is now matched by its name, and the site build fails if a book in
+  `source-traditions.yaml` matches no design.
+- `pantry-jacket` (Vincent 1897, British) and `brimmed-hat` (Ben-Yûsuf, New York 1909, American):
+  their books weren't in `source-traditions.yaml`.
+
+**Named garments added**
+
+| Design | Marker | Basis |
+|---|---|---|
+| `ulster` | Irish Ulster coat | Named for the province and sold by [J. G. McGee & Co. of Belfast](https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/ulster); the firm's 1866 date is its own claim. Both flags, since the province is split between Ireland and Northern Ireland. Ours has no cape. |
+| `mackinaw` | Mackinaw coat, Canada | [Parks Canada](https://parks.canada.ca/lhn-nhs/on/stjoseph/info/bulletin/02): forty coats made from blankets at Fort St. Joseph in 1811. Accounts say Métis women were among those who sewed them, but differ on the details. |
+| `duffle-coat` | British Royal Navy duffle coat | [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-1204402). The cloth is named for Duffel, Belgium; a Polish ancestor is suggested but not settled. |
+| `trench-coat` | British Army officers' trench coat | [V&A](https://www.vam.ac.uk/blog/textiles-and-fashion/trench-coats-from-real-mud-to-nostalgia-of-mud) and the [National Army Museum](https://www.nam.ac.uk/node/205). Officers' civilian raincoats came before the war. |
+| `jodhpurs` | Jodhpur riding breeches, Rajasthan | Named for the city; [Sir Pratap Singh is credited](https://en.wikipedia.org/wiki/Jodhpurs) with taking them to England. A better reference is wanted. Our draft follows Simons' American one. |
+| `pyjama-trousers` | South Asian paijama | The word and the trousers came through [British India](https://www.nationalgeographic.com/history/article/origin-pajamas-pjs). The matching jacket is the British sleeping suit's, so `pyjama-jacket` keeps its British marker only. |
+| `henley` | English Henley rowing shirt | [Named for the rowers' shirts of Henley-on-Thames](https://en.wikipedia.org/wiki/Henley_shirt). A better reference is wanted. |
+| `jeans` | American blue jeans | [Smithsonian](https://www.si.edu/object/nmah_371609): Davis and Strauss's riveted trousers, patented in 1873. |
+| FreeSewing's `holmes` | British deerstalker | [V&A](https://collections.vam.ac.uk/item/O98247/deerstalker-ss-wilson). Sources differ between Scotland and England, so it has the UK flag. The other FreeSewing listings still need a review. |
+
+**Changed:** `choli` had the Punjab marker. It's worn [across India and in Nepal](https://en.wikipedia.org/wiki/Choli),
+so it now has an Indian one.
+
+**Considered, no marker added**
+- `kimono-dress`, `kimono-jacket`: the drafting books' name for a sleeve cut in one with the body.
+  Neither is a Japanese garment, and a Japanese flag would say it was.
+- `dolman-cape`: named for the dolman mantle, whose name is [Turkish](https://risdmuseum.org/art-design/collection/dolman-591247),
+  but it's a 1949 American cape.
+- `peacoat`, `womens-peacoat`, `reefer`: the Dutch name and the Royal Navy's and US Navy's claims
+  weren't settled by the references found.
+
+**Open questions**
+- `churidar` and `kalidar-kurta` have the Punjab marker, but some accounts tie both to Awadh
+  (Lucknow). The references found were too thin to change it.
+- Designs from the modern textbooks (Aldrich, Joseph-Armstrong, Cole) have no national marker for
+  the book, though ЕМКО's do.
+- Not yet checked against garment histories: `prince-albert-jacket`, `smoking-jacket`,
+  `middy-blouse`, `sailor-pants`, the scout uniform and `dinner-jacket`.
+
 For every addition, record the tradition's own name, community or region, period where
 known, and what PublicSewing changed. A garment can belong to more than one tradition;
 religious, cultural, social, and fashion-wave labels need icons that represent them well.

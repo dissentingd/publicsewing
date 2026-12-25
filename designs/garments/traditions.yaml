@@ -78,6 +78,46 @@ traditions:
     label: British workwear reference
     country: United Kingdom
     flag: gb
+  irish-ulster:
+    label: Irish Ulster coat tradition
+    country: Ireland and Northern Ireland
+    flags: [ie, gb] # the province of Ulster is split between the two
+  canadian-mackinaw:
+    label: Mackinaw coat (Fort St. Joseph, Upper Canada, 1811)
+    country: Canada
+    flag: ca
+  british-duffle:
+    label: British Royal Navy duffle coat tradition
+    country: United Kingdom
+    flag: gb
+  british-trench:
+    label: British Army officers' trench coat tradition
+    country: United Kingdom
+    flag: gb
+  english-henley:
+    label: English Henley rowing shirt tradition
+    country: England
+    flag: england
+  british-deerstalker:
+    label: British deerstalker tradition
+    country: United Kingdom
+    flag: gb
+  american-jeans:
+    label: American blue jeans tradition
+    country: United States
+    flag: us
+  jodhpur-breeches:
+    label: Jodhpur riding breeches (Rajasthan)
+    country: India
+    flag: in
+  south-asian-paijama:
+    label: South Asian paijama, adopted as British nightwear
+    country: India and Pakistan
+    flags: [in, pk] # adopted from British India, now both countries
+  indian-choli:
+    label: Indian choli tradition
+    country: India
+    flag: in
   punjab-patternmaking:
     label: Punjab patternmaking tradition
     country: India and Pakistan
