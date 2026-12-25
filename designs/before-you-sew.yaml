@@ -962,12 +962,15 @@ designs:
     family: skirt
     noun: riding apron
     cloth: "A firm, heavy woven wool that hangs well from the saddle and doesn't flap."
-    closures: [two buttons for the leg strap, a hook or button for the waist]
-    interface: []
-    trial: "**Make a muslin.** The two halves are different shapes. Try it on sitting astride, and place the strap's button there."
-    cut: "Keep every grainline parallel to the selvedge. The two drapes aren't a pair: lay each with its label facing up."
-    mark: "Copy the notches, darts and the numbered points where the strap and tab go."
-    scrap: "Turn a curved hem on a scrap and press it."
+    needle: a needle for heavy cloth
+    closures: [three buttons for the side opening, one for the waistband, two for the leg strap and its tab]
+    tools: [a press cloth]
+    wash: "**Shrink the wool first.** Steam it all over with the iron held just above it and let it dry flat, or ask a dry cleaner to do it."
+    interface: [waistband, openingFacing]
+    trial: "**Make a muslin.** The two halves are different shapes. Try it on sitting astride, and find the places for the leg strap's buttons: they're set at a fitting."
+    cut: "Keep every grainline parallel to the selvedge. The front and back aprons aren't a pair: lay each with its label facing up."
+    mark: "Copy the notches, the knee dart, the side opening and its buttons, and the points where the strap and tab are sewn on. Use thread or chalk on wool, not a pen."
+    scrap: "Turn a curved hem on a scrap and press it, then work a buttonhole through every layer it will have."
 
   # ===== Loose dresses and smocks =====
   shift-dress:
