@@ -1,0 +1,1101 @@
+# "Before you sew", the advice on each design's page (lib/before-you-sew.mjs builds it).
+#
+# families: a tree. Each family starts `from` another and changes what it needs to; every design below
+#   it gets the change. designs: each names its `family` and gives only what's particular to it.
+# A key replaces what's inherited; `key+` adds to the end of it.
+#
+#   noun        what the text calls the garment
+#   cloth, wash, trial, cut, mark, scrap    the steps' words. `interfacing`, `gather`: a sentence after
+#               the list the pattern gives
+#   stiffener, lining, pocketing, rib       bought only if the pattern cuts something from it
+#   thread, needle, closures, tools         the rest of the shopping list
+#   interface   pieces worth interfacing beyond those the pattern labels
+#   {buttons}   the drafted front's buttons, in words; {noun} and other keys fill in too
+#
+# Written for beginners: plain words, and every sewing term has an entry on the Learn page
+# (test/before-you-sew.test.mjs). Which pieces go on the fold, are interfaced or are lined is never
+# written here: it comes from the pattern.
+
+families:
+  base:
+    noun: garment
+    thread: matching thread
+    needle: a new needle
+    stiffener: iron-on interfacing
+    lining: lining fabric
+    pocketing: firm thin cotton for the pocket bags
+    flaplining: a little lining fabric for the pocket flaps
+    rib: rib knit
+    print: "**Print and check.** Print at 100% and [measure the test square](/sew-and-test#print) before cutting."
+
+  # ===== Woven cloth =====
+  woven:
+    from: base
+    cut: "Keep every grainline parallel to the selvedge."
+    mark: "Copy the notches and any darts before you take the paper off."
+  washable:
+    from: woven
+    wash: "**Wash and dry the cloth** the way you'll wash the {noun}, then press it. Cotton and linen can shrink, and it's better to lose that before cutting."
+
+  # ----- Work coats and cotton jackets
+  work-coat:
+    from: washable
+    noun: coat
+    cloth: "A firm woven cotton such as denim, canvas or heavy twill. Very thick cloth is hard to fold inside the seams."
+    needle: a denim needle
+    closures: ["{buttons}"]
+    interface: [facing]
+    mark: "Copy the notches, centre front, the pocket marks and the button and buttonhole marks before you take the paper off."
+    scrap: "Sew one seam and one buttonhole through the layers you'll use, and iron interfacing onto a scrap to check its feel."
+  shell-jacket:
+    from: washable
+    noun: jacket
+    cloth: "A light, closely woven cotton or nylon that blocks the wind."
+    wash: "**Wash and dry cotton** the way you'll wash the {noun}, then press it. Nylon and coated cloth don't shrink: follow the maker's care label."
+    needle: a fine sharp needle
+    interface: [facing]
+    mark: "Copy the notches, centre front and the pocket openings. On coated cloth, use chalk or tape, not pins: pinholes stay."
+    scrap: "Sew two layers and pull. If the seam puckers, use a longer stitch and a finer needle."
+
+  # ----- Wool coats and jackets
+  wool:
+    from: woven
+    stiffener: iron-on or sew-in interfacing
+    needle: a needle for heavy cloth
+    closures: ["{buttons}"]
+    tools: [a press cloth]
+    wash: "**Shrink the wool first.** Steam it all over with the iron held just above it and let it dry flat, or ask a dry cleaner to do it. Pressing can shrink wool that hasn't been steamed."
+    cut: "Keep every grainline parallel to the selvedge. If the wool has a nap, lay every piece the same way up."
+    mark: "Copy the notches, centre front, the pocket openings and the button positions. Use thread or chalk on wool, not a pen."
+  wool-coat:
+    from: wool
+    noun: coat
+    cloth: "A medium-weight woven wool coating that presses well. Avoid very thick or loosely woven wool for a first try: the collar and lapels fold it several times."
+    trial: "**Make a muslin.** Try the {noun} in cheap cloth, over what you'll wear under it. Coat wool is expensive, and the fit is hard to change later."
+    interface: [front, frontYoke, frontMiddle, facing]
+    interfacing: "Use a light one on the fronts, so they still hang softly."
+    scrap: "Iron interfacing onto a scrap, then work a buttonhole through every layer it will have."
+  lined-coat:
+    from: wool-coat
+    cloth+: "Choose a smooth, strong fabric for the lining."
+    scrap: "Make one whole pocket in spare wool and lining before you cut into the fronts."
+  jacket:
+    from: wool
+    noun: jacket
+    needle: a sharp needle
+    cloth: "A woven wool suiting that presses well and keeps a crease. Avoid thin, slippery or stretchy cloth for a first try."
+    closures: ["{buttons}"]
+    tools: [a press cloth, a tailor's ham]
+    trial: "**Make a muslin.** This is a fitted {noun}, so try it in cheap cloth first and check the shoulders, chest and sleeve length before you cut the wool."
+    interface: [front, facing]
+    interfacing: "Use a light one on the fronts, so they still curve."
+    scrap: "Make one whole pocket in spare cloth and lining before you cut into the fronts, and work one buttonhole."
+  womens-jacket:
+    from: jacket
+    interface: [front, middleFront, facing]
+    trial: "**Make a muslin.** Long seams shape this {noun}, and each one can be let out or taken in. Fit them in cheap cloth, then copy the changes onto the paper."
+    mark: "Copy the notches, centre front, waistline, pocket openings and button positions. The panels look alike, so label each with its number. Use thread or chalk on wool, not a pen."
+  waistcoat:
+    from: jacket
+    noun: waistcoat
+    cloth: "A woven wool suiting for the fronts, and a smooth lining fabric for the back. The back is cut twice, outside and inside."
+    trial: "**Make a muslin.** Check that the fronts lie flat over the chest and the points cover the waistband."
+    interface: [front, facing]
+  house-coat:
+    from: wool-coat
+    noun: gown
+    trial: ""
+
+  # ----- Shirts, nightwear and underwear
+  shirt:
+    from: washable
+    noun: shirt
+    cloth: "A light, closely woven cotton such as poplin, oxford or chambray. Avoid slippery cloth for a first shirt."
+    stiffener: light iron-on interfacing
+    needle: a fine sharp needle
+    closures: ["{buttons} for the front", two for the cuffs]
+    interface: [facing, cuff]
+    mark: "Copy the notches, centre front, the pocket mark and the buttonholes."
+    scrap: "Iron interfacing onto a scrap, sew a collar point, trim it and turn it. Then work one buttonhole."
+  nightwear:
+    from: washable
+    noun: garment
+    cloth: "A soft woven cotton such as lawn, poplin or flannel. For a child, check your country's safety rules for nightwear: some brushed cloths burn easily."
+    stiffener: light iron-on interfacing
+    needle: a fine sharp needle
+    mark: "Copy the notches, centre front and the buttonholes."
+    scrap: "Sew one seam and neaten it the way you'll finish the inside. It sits against the skin, so check that it's smooth."
+  pull-on:
+    from: nightwear
+    noun: pair of trousers
+    closures: ["elastic or a cord for the waist"]
+    gather: "Cut the elastic after you've tried it round your waist: it should hold without pinching."
+    mark: "Copy the notches and the fold line for the casing. Label the fronts and backs: they look alike."
+    scrap: "Fold and stitch a short casing and pull your elastic or cord through it."
+
+  # ----- Trousers
+  trousers:
+    from: wool
+    noun: pair of trousers
+    stiffener: iron-on interfacing
+    cloth: "A woven wool suiting, or a firm wool blend that holds a crease."
+    needle: a sharp needle
+    closures: [a zip for the fly, a button or hook for the waistband]
+    tools: [a press cloth]
+    interface: [waistband, flyFacing]
+    trial: "**Make a muslin.** Check the seat and the rise: sit, bend and walk. Those are the hardest places to change later."
+    mark: "Copy the notches, darts, pocket openings and the end of the fly. Use thread or chalk on wool, not a pen."
+    scrap: "Make one whole back pocket in spare cloth before you cut into the trousers."
+  work-trousers:
+    from: washable
+    noun: pair of trousers
+    cloth: "A strong woven cotton such as twill, drill or denim."
+    needle: a denim needle
+    closures: [a zip for the fly, a button for the waistband]
+    interface: [waistband, flyFacing]
+    trial: "**Make a muslin.** Check the seat and the rise: sit, crouch and walk. Those are the hardest places to change later."
+    mark: "Copy the notches, the pocket openings and the end of the fly."
+    scrap: "Sew a flat-felled seam, then sew across it as you will at the crotch, where the layers pile up."
+  overalls:
+    from: work-trousers
+    noun: pair of overalls
+    cloth: "Denim, canvas or heavy cotton twill."
+    closures: [buttons for the sides and bib]
+    interface: [sideFacing, sideStand]
+    trial: "**Make a muslin.** Crouch and reach up in it, to check the length from shoulder to crotch. Set the strap buttons after that."
+    mark: "Copy the notches, the pocket marks, the side openings and the buttonholes."
+    scrap: "Work a buttonhole through every layer it will have at a strap."
+
+  # ----- Skirts
+  skirt:
+    from: washable
+    noun: skirt
+    cloth: "A woven with some body and a soft fall, such as wool suiting, linen or light denim. Stiff cloth stands away from the body; very thin cloth shows the seams."
+    needle: a sharp needle
+    closures: [a zip for the back, a hook or button for the waistband]
+    wash: "**Wash and dry the cloth** the way you'll wash the {noun}, then press it. Steam wool instead: hold the iron just above it, then let it dry flat."
+    cut: "Keep every grainline parallel to the selvedge. If the cloth has a nap or a one-way print, lay every piece with its hem the same way, which takes more cloth."
+    interface: [waistband]
+    interfacing: "It stops the waist stretching."
+    mark: "Copy the notches at the seat line and the end of the zip."
+    scrap: "Sew a zip into a seam on a scrap, then press it."
+
+  # ----- Dresses and fitted tops
+  easy-dress:
+    from: washable
+    noun: dress
+    cloth: "A light or medium woven cotton or linen that falls softly."
+    stiffener: light iron-on interfacing
+    needle: a sharp needle
+    mark: "Copy the notches, the neck opening and the buttonholes."
+    scrap: "Sew a placket into a slit in a scrap: it's the hardest part of this {noun}."
+  gathered-dress:
+    from: easy-dress
+    cloth: "A light woven cotton such as lawn, gingham or chambray. Thick cloth doesn't gather well."
+    mark: "Copy the notches and the buttonholes, and quarter the edges you'll gather and the ones they join."
+    scrap: "Gather a strip and sew it to a flat one, keeping the gathers even."
+  fitted-dress:
+    from: washable
+    noun: dress
+    cloth: "A woven with some body that doesn't stretch, such as cotton sateen, linen or light wool."
+    needle: a sharp needle
+    closures: [a zip for the back]
+    tools: [bias tape or lining for the neck and armholes]
+    wash: "**Wash and dry the cloth** the way you'll wash the {noun}, then press it. Steam wool instead: hold the iron just above it, then let it dry flat."
+    trial: "**Make a muslin.** This {noun} fits closely, so check the bust, the waist, and that you can sit down."
+    mark: "Copy the notches, every dart, the waistline and the end of the zip."
+    scrap: "Sew a dart to a sharp point, and a zip into a seam."
+  fitted-top:
+    from: fitted-dress
+    noun: top
+    cloth: "A light woven that doesn't stretch, such as cotton lawn, linen or crêpe."
+    trial: "**Make a muslin.** This {noun} fits closely, so check that the bust darts point at the fullest part and stop short of it."
+    mark: "Copy the notches, every dart and the end of the zip."
+
+  # ===== Knitted cloth =====
+  knit:
+    from: base
+    noun: top
+    cloth: "Cotton jersey, or another knit that springs back when you pull it."
+    thread: polyester thread
+    needle: a ballpoint or stretch needle
+    wash: "**Wash and dry the cloth** the way you'll wash the {noun}. Cotton jersey can shrink a lot, mostly in length, and rib does too."
+    cut: "Let the knit lie flat without pulling it, with nothing hanging off the table. Its stretch runs across the body, and every grainline runs along the length of the cloth."
+    mark: "Copy the notches with a pen or chalk: snips can start a hole in a knit."
+    scrap: "Sew a seam with a narrow zigzag, or on a serger, then stretch it. If the thread snaps, use a wider or shorter stitch. Test a hem with a twin needle or a zigzag."
+  stretch:
+    from: knit
+    needle: a stretch needle
+    wash: "**Wash and dry the cloth** the way you'll wash the {noun}, cool and without softener, which weakens spandex."
+    cut: "Lay the cloth flat and let it rest before you cut. Put the greatest stretch around the body, unless a label says otherwise."
+    trial: "**Sew a quick trial** with long stitches in a cheap knit that stretches as much as yours. A woven muslin won't tell you anything here."
+    scrap: "Sew elastic to a scrap with a zigzag, stretch it hard and let it go. If the thread snaps, use a wider stitch."
+
+designs:
+  # ===== Work coats and cotton jackets =====
+  chore-coat:
+    family: work-coat
+    cloth: "A firm woven cotton such as denim or canvas suits the flat-felled seams. Very thick cloth is hard to fold inside them."
+    scrap: "Sew one flat-felled seam and one buttonhole through the layers you'll use, and iron interfacing onto a scrap to check its feel."
+  boys-work-coat:
+    family: work-coat
+    cloth: "A sturdy woven cotton that isn't stiff: light denim or twill. A child needs to bend in it, and the flat-felled seams add bulk."
+    scrap: "Sew one flat-felled seam and one buttonhole through the layers you'll use."
+  shop-coat:
+    family: work-coat
+    cloth: "A medium-weight woven cotton or cotton blend that can take hot washes. It hangs below the knee, so heavy canvas would be tiring to wear."
+  barbers-coat:
+    family: work-coat
+    cloth: "A smooth, medium-weight white cotton twill. Hair brushes off a smooth surface, and white can be bleached."
+  painters-jacket:
+    family: work-coat
+    cloth: "Unbleached cotton canvas or heavy twill, close enough that paint doesn't soak through."
+    closures: ["{buttons} for the front", two for the cuffs]
+  bar-vest:
+    family: work-coat
+    noun: jacket
+    cloth: "A crisp, medium-weight white cotton twill that will hold the pointed fronts."
+    scrap: "Sew and turn one sharp point in two layers, trimming the corner, and work a buttonhole."
+  hunting-coat:
+    family: work-coat
+    cloth: "Cotton canvas or a close, water-resistant twill. The pleated back and the pockets fold it several times, so avoid the heaviest."
+    closures: ["{buttons} for the front", more for the four pocket flaps and the belt]
+    scrap: "Fold and press one pocket's box pleat, then sew through its thickest corner to see that your machine can."
+  military-tunic:
+    family: work-coat
+    noun: jacket
+    cloth: "A firm cotton twill or drill, or a hard-wearing wool."
+    trial: "**Make a muslin.** The body and the two-piece sleeves fit closely, so try them in cheap cloth first."
+    scrap: "Make one whole welt pocket in spare cloth before you cut into the fronts."
+  scout-coat:
+    family: work-coat
+    noun: jacket
+    cloth: "A firm khaki cotton twill, or a hard-wearing wool."
+    closures: ["{buttons} for the front", four small ones for the pocket flaps]
+  field-jacket:
+    family: work-coat
+    noun: jacket
+    cloth: "A firm cotton twill or canvas with some body, to keep the shape of the pockets."
+    closures: ["{buttons} for the front", four small ones for the pocket flaps]
+    gather: "The front buttons close under a flap, so flat ones work best."
+  mackinaw:
+    family: wool-coat
+    cloth: "A thick, soft wool such as melton or blanket cloth, plain or checked. It isn't lined, so pick one that doesn't scratch or fray."
+    closures: ["{buttons} for the front", four smaller ones for the pocket flaps, others for the belt]
+    needle: a denim needle
+    cut+: "Match checks at the front edges, side seams and pockets."
+    scrap: "Sew a corner where a pocket, flap and belt meet, to see how many layers your machine can take."
+  windbreaker:
+    family: shell-jacket
+    closures: [a separating zip the length of the front, elastic for the cuffs and hem, a cord for the hood]
+    gather: "Buy the zip after you've drafted your size, and measure the front edge."
+  harrington-jacket:
+    family: shell-jacket
+    cloth: "A light, close cotton twill or poplin."
+    closures: [a separating zip the length of the front]
+    gather: "Buy the zip after you've drafted your size, and measure the front edge. Choose a firm rib that springs back."
+    scrap: "Stretch a piece of rib onto a scrap of the cloth and sew it. It should pull the cloth in evenly, without tucks."
+  quilted-jacket:
+    family: shell-jacket
+    cloth: "A light, closely woven cotton or nylon outside, so the filling doesn't work through. Buy the lining ready-quilted, or quilt it yourself."
+    closures: ["{buttons}", elastic for the cuffs and hem]
+    tools: [thin wadding if you quilt the lining yourself]
+    trial: "**Make a muslin.** Try it over a jumper with the quilted lining pinned inside. The padding takes up room."
+    cut+: "Quilt the lining before you cut it: quilting draws it in."
+    scrap: "Sew through the cloth, wadding and lining together. If the layers creep, baste them first."
+  anorak:
+    family: shell-jacket
+    cloth: "A light, closely woven cotton or nylon that blocks the wind and folds small."
+    closures: ["{buttons} for the neck", one for the chest pocket, a cord for the hood]
+    interface: [placket]
+  raincoat:
+    family: shell-jacket
+    noun: coat
+    cloth: "A light, closely woven cloth sold as water-repellent or coated. It hangs very full, so keep it light."
+    closures: ["{buttons}"]
+    tools: [seam sealing tape if you want it fully rainproof]
+    scrap: "Sew a seam and seal it if you're sealing yours, then hold it under a tap."
+  trench-coat:
+    family: lined-coat
+    cloth: "A close cotton gabardine or twill, treated to shed water. Choose a smooth, strong fabric for the lining."
+    closures: ["{buttons} for the front (two rows)", smaller ones for the straps and storm flap, a belt buckle]
+    needle: a sharp needle
+    trial: "**Make a muslin.** Try the coat in cheap cloth, belted, over what you'll wear under it."
+    cut: "Keep every grainline parallel to the selvedge."
+    scrap: "Make one whole pocket in spare cloth and lining before you cut into the fronts."
+    wash: "**Test how the cloth takes water and heat.** Wash plain cotton and press it before cutting. Treated cloth may lose its finish, so follow the maker's care label."
+    mark: "Copy the notches, centre front, the pocket openings, both rows of buttons and the places for the straps and flaps. There are many small pieces, so label each with its number."
+
+  # ===== Wool coats =====
+  topcoat: { family: lined-coat }
+  overcoat:
+    family: lined-coat
+    cloth: "A medium or heavy woven wool coating with a soft surface. Choose a smooth, strong fabric for the lining."
+  box-overcoat:
+    family: lined-coat
+    cloth: "A medium-weight wool coating with a soft fall: the hem is wide, and stiff cloth would stand out. Choose a smooth, strong fabric for the lining."
+  fitted-overcoat:
+    family: lined-coat
+    trial: "**Make a muslin.** This coat fits closely and flares below the waist, so check the waist sits at yours, over the jacket you'll wear."
+  peacoat:
+    family: lined-coat
+    cloth: "Heavy, dense wool such as melton, usually navy. It keeps out wind and barely frays. Choose a smooth, strong fabric for the lining."
+    closures: ["{buttons} (two rows)"]
+    interfacing: "Skip it on the fronts if your wool is thick and firm."
+  womens-peacoat:
+    family: lined-coat
+    cloth: "Dense wool such as melton that's still soft enough for the long shaped seams. Choose a smooth, strong fabric for the lining."
+    closures: ["{buttons} (two rows)"]
+    trial: "**Make a muslin.** Long seams shape the front and back. Fit them in cheap cloth, over a jumper, before you cut the wool."
+  ulster:
+    family: lined-coat
+    cloth: "A heavy woven wool or tweed: this is a cold-weather coat. Choose a smooth, strong fabric for the lining."
+    closures: ["{buttons} (two rows)"]
+    interfacing: "The collar buttons up to the throat, so give it a firm one, and use a light one on the fronts."
+  reefer:
+    family: wool-coat
+    cloth: "Dense wool such as melton. It isn't lined, so pick one that's smooth inside and doesn't fray."
+    closures: ["{buttons} (two rows)"]
+    scrap: "Make one whole welt pocket in spare wool before you cut into the fronts. There are four."
+  balmacaan:
+    family: wool-coat
+    cloth: "Tweed or a soft medium-weight wool coating. It isn't lined, so pick one that doesn't scratch, and plan to bind the seams."
+    trial: "**Make a muslin.** The sleeves run up to the neck, so the shoulder is shaped by a seam. Check that it lies smoothly over yours."
+    scrap: "Bind a raw edge with bias tape, and make one whole welt pocket in spare wool."
+  mantle:
+    family: wool-coat
+    cloth: "A soft, wide wool coating that falls well. The back and both sleeves are one piece, so check your cloth is wide enough before you buy."
+    closures: ["{buttons} for the front", two for the pocket flaps]
+    cut+: "Lay out the back first: it's much the largest piece."
+    scrap: "Bind a raw edge with bias tape: the coat isn't lined, and its seams show inside."
+  surtout:
+    family: lined-coat
+    closures: ["{buttons} (two rows)"]
+    trial: "**Make a muslin.** The coat is seamed at the waist, so check that the seam sits at yours before you cut the wool."
+  winter-coat:
+    family: lined-coat
+    cloth: "A thick woven wool coating. Choose a smooth, strong fabric for the lining, and add a warm layer between if your winters need it."
+    trial: "**Make a muslin.** Try it over a thick jumper: winter layers take up room."
+  duffle-coat:
+    family: wool-coat
+    cloth: "A thick, felted wool that barely frays. The coat isn't lined, so pick one that's comfortable against your clothes."
+    closures: [three toggles]
+    needle: a denim needle
+    mark: "Copy the notches, centre front, the pocket marks and the places for the toggles and loops. Use thread or chalk on wool, not a pen."
+    scrap: "Sew a toggle tab to two layers of wool, right through every layer, and pull it hard."
+  cape:
+    family: wool-coat
+    noun: cape
+    cloth: "A soft woven wool with a good fall. Stiff cloth stands out from the shoulders."
+    trial: ""
+    interface: []
+    interfacing: ""
+    cut+: "The pieces are wide curves, so check your cloth is wide enough before you buy."
+    mark: "Copy the notches, centre front and the button positions. Use thread or chalk on wool, not a pen."
+    scrap: "Turn up a curved hem on a scrap: ease in the extra fullness with steam, not pleats."
+  cape-overcoat:
+    family: wool-coat
+    noun: cape
+    cloth: "A medium-weight woven wool coating with a good fall. It hangs long, so a very heavy one drags on the neck."
+    trial: ""
+    interface: []
+    interfacing: "The high collar stands up, so give it a firm one."
+    cut+: "The pieces are wide curves, so check your cloth is wide enough before you buy."
+    mark: "Copy the notches, centre front and the button positions. Use thread or chalk on wool, not a pen."
+    scrap: "Turn up a curved hem on a scrap: ease in the extra fullness with steam, not pleats."
+  dolman-cape:
+    family: wool-coat
+    noun: cape
+    cloth: "A soft medium-weight wool that can be shaped with steam: it fits smoothly over the shoulders."
+    trial: "**Make a muslin.** The darts have to sit at the tip of your shoulders, so check them in cheap cloth first."
+    interface: []
+    interfacing: ""
+    mark: "Copy the notches, darts, centre front and the button positions. Use thread or chalk on wool, not a pen."
+    scrap: "Sew one curved dart and press it over a tailor's ham or a rolled towel."
+  inverness-coat:
+    family: wool-coat
+    cloth: "Tweed or a medium-weight wool coating with a good fall, for the cape. The coat isn't lined, so plan to bind the seams."
+    cut+: "Cut the cape first: it's the widest piece."
+    scrap: "Bind a raw edge with bias tape, and turn up a curved hem like the cape's."
+  womens-box-coat:
+    family: wool-coat
+    cloth: "A medium-weight wool coating with enough body to hang straight. It isn't lined, so plan to bind the seams."
+    scrap: "Make one whole flap pocket in spare wool and lining before you cut into the fronts."
+  girls-coat:
+    family: wool-coat
+    cloth: "A soft, medium-weight wool coating that isn't scratchy at the neck. It isn't lined, so plan to bind the seams."
+    trial: "**Make a muslin.** Leave room to grow, and check that the child can lift both arms."
+    scrap: "Make one whole flap pocket in spare wool and lining before you cut into the fronts."
+  skirt-coat:
+    family: wool-coat
+    cloth: "A medium-weight wool coating with a soft fall, for the flared skirt. It isn't lined, so plan to bind the seams."
+    trial: "**Make a muslin.** The bodice joins a flared skirt, so check that the join sits level and the hip darts end above your hips."
+    mark: "Copy the notches, hip darts, centre front and the button positions. Use thread or chalk on wool, not a pen."
+    scrap: "Sew one hip dart and press it over a tailor's ham or a rolled towel."
+  princess-coat:
+    family: lined-coat
+    closures: ["{buttons} (two rows)"]
+    trial: "**Make a muslin.** Long seams shape this coat from shoulder to hem. Fit them in cheap cloth, then copy the changes onto the paper."
+    mark: "Copy the notches, centre front, waistline, pocket openings and both rows of buttons. The panels look alike, so label each with its number. Use thread or chalk on wool, not a pen."
+  three-piece-long-coat:
+    family: lined-coat
+    trial: "**Make a muslin.** Long seams shape this coat. Fit them in cheap cloth, then copy the changes onto the paper."
+    mark: "Copy the notches, centre front, waistline and button positions. The panels look alike, so label each with its number. Use thread or chalk on wool, not a pen."
+    scrap: "Work one buttonhole through the wool, interfacing and facing."
+  riding-frock-coat:
+    family: lined-coat
+    cloth: "A firm, smooth wool that can take wear in the saddle. Choose a strong fabric for the lining."
+    trial: "**Make a muslin.** The body fits closely and joins a long skirt at the waist. Check the waist seam sits at yours, then sit down in it."
+    scrap: "Work one buttonhole through the wool, interfacing and facing."
+  riding-habit-coat:
+    family: lined-coat
+    cloth: "A firm, smooth wool that can take wear in the saddle. Choose a strong fabric for the lining."
+    trial: "**Make a muslin.** Six panels on each side shape this coat, so small errors add up. Fit it in cheap cloth, and sit down in it."
+    mark: "Copy the notches, centre front, waistline and button positions. The panels look alike, so label each with its number. Use thread or chalk on wool, not a pen."
+    scrap: "Work one buttonhole through the wool, interfacing and facing."
+
+  # ===== Tailored jackets =====
+  suit-jacket:
+    family: jacket
+    closures: ["{buttons} for the front", small ones for the sleeves]
+  boys-suit-jacket:
+    family: jacket
+    cloth: "A woven wool suiting, or a blend that can be washed. Avoid thin, slippery or stretchy cloth for a first try."
+    trial: "**Make a muslin.** Try it in cheap cloth first, and leave enough hem in the sleeves to let down later."
+  sack-coat:
+    family: jacket
+    cloth: "A woven wool suiting or tweed with some body: the jacket hangs straight and needs weight."
+    trial: "**Make a muslin.** It fits easily through the body, so check the shoulders and the sleeve length above all."
+  dinner-jacket:
+    family: jacket
+    cloth: "A smooth black or midnight-blue wool, with satin or grosgrain for the lapel facings if you like. Avoid thin, slippery cloth for a first try."
+    cut+: "If you use satin, cut the facings from it."
+    scrap: "Make one whole jetted pocket in spare cloth and lining before you cut into the fronts. The jets show, so practise until they're even."
+  eton-jacket:
+    family: jacket
+    cloth: "A smooth, firm wool, traditionally black or navy."
+    trial: "**Make a muslin.** It ends just below the waist, so check that length on the wearer before you cut the wool."
+    mark: "Copy the notches, centre front, the fold of the lapel and the button position. Use thread or chalk on wool, not a pen."
+    scrap: "Iron interfacing onto a scrap and fold it like the wide lapel. It should roll, not crease."
+  pantry-jacket:
+    family: jacket
+    cloth: "A firm washable cotton twill, or a light wool. For cotton, line it with a light cotton too."
+    closures: ["{buttons}"]
+    gather: "If you'll wash it often, choose buttons that can be taken off."
+    wash: "**Wash and dry cotton** and its lining before cutting, the way you'll wash the jacket. Steam wool instead."
+    mark: "Copy the notches, centre front, the pocket openings and the button positions. Use thread or chalk."
+  frock-coat:
+    family: jacket
+    noun: coat
+    cloth: "A smooth, firm wool, traditionally black or grey, with enough weight for the long skirt."
+    trial: "**Make a muslin.** The coat is seamed at the waist, so check that the seam sits at yours and the skirt hangs without swinging forward."
+    mark: "Copy the notches, centre front, waistline and button positions. Use thread or chalk on wool, not a pen."
+    scrap: "Work one buttonhole through the wool, interfacing and facing."
+  tailcoat:
+    family: jacket
+    noun: coat
+    cloth: "A smooth, firm black wool, with satin or grosgrain for the lapel facings if you like."
+    trial: "**Make a muslin.** The fronts end at the waist and the coat never buttons shut, so the fit does all the work. Check it over the waistcoat you'll wear."
+    mark: "Copy the notches, centre front, waistline and button positions. Use thread or chalk on wool, not a pen."
+    scrap: "Work one buttonhole through the wool, interfacing and facing."
+  norfolk-jacket:
+    family: jacket
+    trial: "**Make a muslin.** Check the shoulders, and that the belt sits at your waist with the pleats lying flat above it."
+    cloth: "Tweed or a firm woven wool that holds a pleat. The jacket isn't lined, so plan to bind the seams."
+    closures: ["{buttons} for the front", two for the pocket flaps, one for the belt]
+    interface: [frontYoke, frontMiddle, frontLower, facing]
+    cut+: "Match checks across the yokes, pleats and pockets."
+    mark: "Copy the notches, centre front, every pleat line, the pocket marks and the button positions. Use thread or chalk on wool, not a pen."
+    scrap: "Fold, press and stitch one pleat in a scrap to see that it stays sharp."
+  smoking-jacket:
+    family: jacket
+    cloth: "Velvet or a soft woven wool, with satin for the collar and cuffs if you like. Velvet marks easily, so it isn't a first project."
+    closures: ["{buttons} (or three frogs: looped cord fastenings)"]
+    tools: [a press cloth, cord for the edges if you like]
+    interfacing: "Use a sew-in one under velvet: the iron would crush it."
+    trial: "**Make a muslin.** It should wrap well over and sit easily: check the overlap when you sit down."
+    scrap: "Press a scrap before you press the jacket. Steam velvet from the back, face down on a towel."
+  tailored-jacket: { family: womens-jacket }
+  fitted-jacket: { family: womens-jacket }
+  double-dart-jacket:
+    family: womens-jacket
+    scrap: "Sew one long curved seam, clip it where it curves in, and press it over a tailor's ham."
+  prince-albert-jacket:
+    family: womens-jacket
+    trial: "**Make a muslin.** It fits closely and is seamed at the waist. Check that the seam sits at yours, and that the skirt's pleats hang shut at the back."
+    mark: "Copy the notches, centre front, waistline, pleat lines and button positions. The panels look alike, so label each with its number. Use thread or chalk on wool, not a pen."
+    scrap: "Work one buttonhole through the wool, interfacing and facing."
+  kimono-jacket:
+    family: womens-jacket
+    cloth: "A soft woven wool or crêpe. The sleeves are cut in one with the side panels, and stiff cloth would bunch under the arms."
+    gather: "The jacket isn't lined, so buy bias tape if you want to bind the seams."
+    trial: "**Make a muslin.** There is no armhole seam to adjust, so lift both arms in it and check that the underarm doesn't pull."
+    scrap: "Sew an inward curve like the underarm's, clip it, and pull it. Sew it again over twill tape if it gives."
+  collarless-jacket:
+    family: womens-jacket
+    cloth: "A woven wool with some texture, such as bouclé or tweed, or a smooth suiting. Loose weaves fray, so handle the cut pieces as little as you can."
+    interfacing: "The neck has no collar to hide behind, so interface the facings well: they keep it flat."
+    scrap: "Make one whole welt pocket in spare cloth and lining before you cut into the fronts."
+
+  # ===== Waistcoats =====
+  waistcoat: { family: waistcoat }
+  db-waistcoat:
+    family: waistcoat
+    closures: ["{buttons} (two rows)"]
+    trial: "**Make a muslin.** Check that the fronts cross without gaping and the deep points cover the waistband."
+
+  # ===== Shirts and loose tops =====
+  dress-shirt: { family: shirt }
+  formal-shirt:
+    family: shirt
+    cloth: "A fine, smooth white cotton. The tucked bib shows every wobble, so pick one that takes a sharp crease."
+    closures: ["{buttons} for the front", a pair of cufflinks]
+    mark+: "Mark every tuck line on the bib."
+    scrap: "Press and stitch three or four tucks side by side. If they aren't even, press each fold before you sew the next."
+  service-shirt:
+    family: shirt
+    cloth: "A firm cotton shirting, light twill or chambray."
+    closures: ["{buttons} for the front", small ones for the pocket flaps and shoulder straps]
+    interface: [facing, breastFlap]
+  work-shirt:
+    family: shirt
+    cloth: "A hard-wearing cotton such as chambray, flannel or light denim."
+    closures: ["{buttons} for the front", two for the wristbands]
+    interface: [placket]
+    scrap: "Sew a placket into a slit in a scrap: it's the hardest part of this shirt."
+  middy-blouse:
+    family: shirt
+    noun: blouse
+    cloth: "A medium-weight white cotton with enough body for the wide sailor collar."
+    closures: [two buttons for the shield]
+    tools: [narrow braid for the collar if you like]
+    mark: "Copy the notches, centre front, centre back and the depth of the V."
+    scrap: "Sew and turn one square corner like the collar's, trimming it first."
+  button-middy:
+    family: shirt
+    noun: blouse
+    cloth: "A medium-weight cotton or linen, washable and not stiff: its fullness is pleated into the belt."
+    closures: ["{buttons} for the front", two for the cuffs, one for the belt]
+  kalidar-kurta:
+    family: shirt
+    noun: kurta
+    cloth: "A light cotton, cotton-silk or fine wool that falls softly. The side panels flare it, and stiff cloth would stick out."
+    closures: [three small buttons]
+    interface: [placket]
+    mark: "Copy the notches and the placket's slit. The panels are straight-sided and look alike, so label each with its number."
+    scrap: "Sew a gusset into a corner: mark the seam line, and stop exactly at the point."
+
+  # ----- Nightwear and underwear
+  pyjama-jacket:
+    family: nightwear
+    noun: jacket
+    closures: ["{buttons}"]
+    interface: [facing]
+    mark: "Copy the notches, centre front, the pocket mark and the buttonholes."
+  pyjama-trousers: { family: pull-on }
+  boxer-shorts:
+    family: pull-on
+    noun: pair of boxer shorts
+    cloth: "A light, smooth woven cotton such as shirting or poplin."
+    scrap: "Turn a narrow hem round a curve on a scrap: these have a shallow curved hem."
+  bloomers:
+    family: pull-on
+    noun: pair of bloomers
+    closures: [elastic for the waist, two buttons for the leg bands]
+    interface: [band]
+    mark: "Copy the notches, the leg openings and the fold line for the elastic."
+    scrap: "Gather a strip and sew it to a flat one: the legs are gathered into their bands."
+  drawers:
+    family: nightwear
+    noun: pair of drawers
+    cloth: "A soft, close cotton such as lawn or fine calico."
+    closures: [buttons for the fly and waist]
+    interface: [waistband]
+    cut+: "Each leg is one big piece with no side seam, so lay those out first."
+    mark: "Copy the notches, the fly opening and the outseam line, which you press but don't sew."
+  nightgown:
+    family: nightwear
+    noun: nightgown
+    closures: ["{buttons}"]
+    interface: [placket]
+    scrap: "Gather a strip and sew it to a flat one: the body is gathered onto the yoke."
+  nightshirt:
+    family: nightwear
+    noun: nightshirt
+    closures: ["{buttons}"]
+    interface: [placket]
+    scrap: "Sew a placket into a slit in a scrap: it's the hardest part of this nightshirt."
+  dressing-gown:
+    family: house-coat
+    cloth: "Wool flannel, brushed cotton or towelling. It isn't lined, so pick one that's soft against the skin."
+    wash: "**Wash and dry cotton** the way you'll wash the gown. Steam wool instead: hold the iron just above it, then let it dry flat."
+    closures: ["{buttons} (or none, if the girdle is enough)"]
+    interface: [facing]
+    interfacing: ""
+    mark: "Copy the notches, centre front and the pocket marks."
+    scrap: "Bind or neaten a raw edge: the gown isn't lined, and its seams show inside."
+  slip:
+    family: fitted-top
+    noun: slip
+    cloth: "A soft, light woven with a good drape, such as silk crêpe de Chine, satin or fine cotton lawn."
+    needle: a fine sharp needle
+    closures: []
+    tools: [fine pins]
+    wash: "**Wash the cloth** the way you'll wash the slip, by hand if it's silk, and press it on the wrong side."
+    trial: "**Make a muslin** in a cheap cloth that drapes the same way. A bias cut hangs differently from a straight one, so plain calico won't show you."
+    cut: "Lay both pieces on the bias, with their grainlines pointing the same way along the cloth. Work on a large flat surface and don't let the cloth hang off it."
+    mark: "Copy the notches and strap positions with thread or a few fine pins."
+    scrap: "Sew a bias seam with a short, narrow zigzag, then pull it. It should give with the cloth."
+
+  # ===== Fitted tops =====
+  shell-top: { family: fitted-top }
+  cowl-top:
+    family: fitted-top
+    cloth: "A soft woven that drapes, such as crêpe, viscose or silk. In crisp cloth, the cowl stands up instead of falling in folds."
+    cut: "Keep the front and back grainlines parallel to the selvedge, and lay the cowl on the bias."
+    scrap: "Hang a scrap from one corner to see how the cloth falls on the bias."
+  choli:
+    family: fitted-top
+    noun: choli
+    cloth: "A closely woven cotton or silk that doesn't stretch."
+    closures: [small buttons for the back]
+    tools: [bias tape or lining for the neck]
+    gather: "Decide how many buttons when you've fitted the back opening."
+    trial: "**Make a muslin.** It fits closely, so check the bust darts, and that you can lift your arms and breathe in deeply."
+    cut+: "There's no facing piece for the back opening: cut one to follow each centre back edge."
+    mark: "Copy the notches, every dart and centre back."
+    scrap: "Sew a dart to a sharp point and work one small buttonhole."
+
+  # ===== Knits =====
+  t-shirt:
+    family: knit
+    noun: T-shirt
+    cloth: "Light cotton jersey, or another knit that springs back. Fold a scrap and pull it across the width: 10 cm should reach at least 12.5 cm without a struggle, or the neck won't go over the head."
+    gather: "The rib has to stretch further than the jersey: 10 cm should reach 15 cm."
+    mark: "Copy the notches on the sleeve caps and armholes, and mark the front with a pin: once cut, it's easy to mix up with the back."
+  t-shirt-dress:
+    family: knit
+    noun: dress
+    cloth: "Medium-weight jersey, heavier than you'd use for a T-shirt, so it hangs without clinging. It should spring back when you pull it."
+    mark: "Copy the notches, and mark the front with a pin: once cut, it's easy to mix up with the back."
+  henley:
+    family: knit
+    noun: top
+    cloth: "Medium-weight cotton jersey that springs back."
+    closures: [three small buttons]
+    interface: [placket]
+    stiffener: light iron-on interfacing
+    mark: "Copy the notches, centre front and the placket box. Mark the box exactly: you cut into the front there."
+    scrap: "Sew the whole placket on a scrap first. It's the hardest part, and you can't undo the cut."
+  turtleneck:
+    family: knit
+    noun: top
+    cloth: "A soft, stretchy knit such as fine merino or cotton jersey. The collar has to go over your head, so test its rib by pulling it over first."
+  cardigan:
+    family: knit
+    noun: cardigan
+    cloth: "A stable knit such as thick jersey or sweatshirt cloth, that springs back and doesn't curl much when cut."
+    closures: ["{buttons}"]
+    interface: [frontBand]
+    stiffener: light iron-on interfacing
+    mark: "Copy the notches, the points of the V and the button and buttonhole marks."
+    scrap: "Work a buttonhole through two layers of interfaced knit. If it ripples, use a longer stitch."
+  undershirt:
+    family: knit
+    noun: undershirt
+    cloth: "Fine cotton jersey or rib that's soft on the skin and springs back."
+    mark: "Copy the notches, and mark the front with a pin: once cut, it's easy to mix up with the back."
+  track-jacket:
+    family: knit
+    noun: jacket
+    cloth: "A stable knit such as sweatshirt cloth or thick jersey, that holds the weight of a zip."
+    closures: [a separating zip the length of the front]
+    tools: [twill tape for the shoulders]
+    gather: "Buy the zip after you've drafted your size, and measure the front edge."
+    interface: [pocketWelt]
+    stiffener: light iron-on interfacing
+    mark: "Copy the notches, centre front and the pocket openings."
+    scrap: "Sew a short zip to a scrap of the knit. If the knit waves, steady it with interfacing or tape first."
+  joggers:
+    family: knit
+    noun: pair of joggers
+    cloth: "Sweatshirt cloth or another thick knit that springs back, so the knees don't bag."
+    closures: [wide elastic for the waist]
+    mark: "Copy the notches, the pocket openings and the fold line for the elastic. Label the fronts and backs: they look alike."
+    scrap: "Stretch a piece of rib onto a scrap of the cloth and sew it. It should pull the cloth in evenly, without tucks."
+  leggings:
+    family: stretch
+    noun: pair of leggings
+    cloth: "A knit with spandex that stretches both ways and springs back. Pull it over your fist: if you can see skin through it, pick a thicker one."
+    closures: [elastic for the waist]
+    mark: "Mark the hip, knee, waist fold and hem fold on both legs."
+  swimsuit:
+    family: stretch
+    noun: swimsuit
+    cloth: "Swimwear knit that stretches both ways, with a thin swimwear lining. Ordinary jersey sags when it's wet."
+    lining: swimwear lining
+    tools: [swimwear elastic]
+    gather: "Ordinary elastic rots in chlorine, so check the label says it's for swimming."
+    mark: "Copy the notches, and quarter each opening and its elastic."
+  bodysuit:
+    family: stretch
+    noun: bodysuit
+    cloth: "Jersey with some spandex that stretches both ways and springs back."
+    closures: [snaps for the crotch]
+    lining: a little cotton jersey to line the gusset
+    tools: [narrow elastic, twill tape for the shoulders]
+    mark: "Copy the notches, the snap positions, and quarter each opening and its elastic."
+    scrap: "Set one snap through the layers it will have and pull it hard."
+  sleepsuit:
+    family: stretch
+    noun: sleepsuit
+    cloth: "Soft cotton jersey that springs back. For sleeping, check your country's safety rules for children's nightwear: some cloths aren't allowed."
+    rib: stretch rib for the cuffs
+    closures: [snaps made for baby clothes]
+    interface: [frontFacing, legFacing]
+    stiffener: light iron-on interfacing
+    wash: "**Wash and dry the cloth** at the temperature you'll wash the sleepsuit, before cutting. Rinse out any finish."
+    mark: "Copy the notches and every snap position, so the two edges match."
+    scrap: "Set a snap through the interfaced layers and pull it as hard as you can. A loose snap could choke a baby."
+
+  # ===== Tailored trousers =====
+  suit-trousers: { family: trousers }
+  slacks:
+    family: trousers
+    cloth: "A woven wool, linen or blend with some weight, so the wide legs hang straight."
+    mark+: "Mark both pleats on each front."
+  peg-pants:
+    family: trousers
+    cloth: "A soft woven wool or blend that drapes: stiff cloth would puff out at the hips."
+    mark+: "Mark every pleat on each front."
+  womens-trousers:
+    family: trousers
+    closures: [a zip for the side, a button or hook for the waistband]
+    interface: [sideWaistband]
+    mark: "Copy the notches, darts and the end of the zip. Mark the left side, where the zip goes."
+    scrap: "Sew a zip into a seam on a scrap, then press it."
+  knee-pants:
+    family: trousers
+    cloth: "A firm woven wool, corduroy or cotton twill that stands up to knees."
+  boys-knickers:
+    family: trousers
+    cloth: "A firm woven wool, corduroy or cotton twill that isn't too thick to gather into the knee straps."
+    closures: [a zip for the fly, a button for the waistband, two buckles or buttons for the knee straps]
+    trial: "**Make a muslin.** Check it sitting and crouching: the knee straps should close below the knee without pinching."
+    scrap: "Gather a strip into a folded band. If it's too bulky, choose a thinner cloth."
+  cycling-breeches:
+    family: trousers
+    noun: pair of breeches
+    cloth: "A hard-wearing woven wool or cotton twill that's smooth inside the leg."
+    closures: [a zip for the fly, a button for the waistband, two buttons for the knee bands]
+    trial: "**Make a muslin.** Try it on a bicycle if you can, with both knees bent. Place the band buttons then: the pattern doesn't mark them."
+    scrap: "Gather a strip into a folded band. If it's too bulky, choose a thinner cloth."
+  golf-pants:
+    family: trousers
+    cloth: "Tweed, or a firm woven wool or cotton twill."
+    closures: [a zip for the fly, a button for the waistband, six buttons for the leg openings]
+    trial: "**Make a muslin.** Crouch in it: the legs close below the knee and shouldn't pinch."
+    mark+: "Mark the buttonholes on both leg openings."
+  breeches:
+    family: trousers
+    noun: pair of breeches
+    cloth: "A strong woven wool or cotton twill. For riding, a woven with a little stretch is easier at the knee."
+    closures: [a zip for the fly, a button for the waistband, fourteen small buttons for the leg openings]
+    trial: "**Make a muslin.** These are close from the knee down, so check that you can bend your legs fully and sit astride a chair."
+    mark+: "Mark the buttonholes on both leg openings."
+    scrap: "Work a row of small buttonholes on a scrap: there are seven on each leg."
+  jodhpurs:
+    family: trousers
+    noun: pair of jodhpurs
+    cloth: "A strong woven wool or cotton twill. For riding, a woven with a little stretch is easier at the knee."
+    trial: "**Make a muslin.** These are close from the knee to the ankle, so check that your foot goes through and you can sit astride a chair."
+  scout-pants:
+    family: trousers
+    cloth: "A firm khaki cotton twill, or a hard-wearing wool."
+    mark+: "Mark the tuck at each back knee and the pleat at each back hem."
+
+  # ===== Work trousers and overalls =====
+  work-pants: { family: work-trousers }
+  jeans:
+    family: work-trousers
+    cloth: "Denim, medium weight for a first pair. It should barely stretch."
+    thread: "matching thread, thick topstitching thread"
+    closures: [a metal zip for the fly, a jeans button, six or more rivets]
+    wash: "**Wash and dry the denim twice.** It shrinks more than most cloth, and dark denim loses dye."
+    trial: "**Make a muslin** in a firm cloth. Jeans fit closely, so check the seat and the back yoke before you cut the denim."
+    mark: "Copy the notches, the pocket positions and the end of the fly. Use chalk that will brush out."
+    scrap: "Topstitch through six layers of denim, as at a belt loop. A longer stitch and a denim needle help."
+  overall-pants:
+    family: work-trousers
+    cut+: "Each leg is one big piece with no side seam, so check your cloth is wide enough before you buy."
+  sailor-pants:
+    family: work-trousers
+    cloth: "A firm cotton twill or a navy wool with enough weight for the bell bottoms to swing."
+    closures: [buttons for the drop front and waistband]
+    interface: [waistband, frontBand]
+    cut+: "Each leg is one big piece with no side seam, so check your cloth is wide enough before you buy."
+    mark: "Copy the notches, the opening of the drop front, and the button and buttonhole positions."
+    scrap: "Work a buttonhole through every layer it will have at the front band."
+  shorts:
+    family: work-trousers
+    noun: pair of shorts
+    cloth: "A cotton twill, linen or light wool that holds a crease."
+    needle: a sharp needle
+  field-trousers:
+    family: work-trousers
+    cloth: "A strong, close cotton or poly-cotton twill or ripstop."
+    closures: [a zip for the fly, a button for the waistband, buttons for the cargo and seat pockets]
+    mark: "Copy the notches, pleats, the end of the fly and every pocket mark. There are many small pieces, so label each with its number."
+    scrap: "Fold and stitch one corner of a cargo pocket, to see how the sides fold in."
+  bib-overall:
+    family: overalls
+  dungarees:
+    family: overalls
+    closures: [a zip for the fly, buttons for the sides and bib]
+  coverall:
+    family: overalls
+    noun: coverall
+    closures: ["{buttons} for the front", a zip for the fly, small buttons for the pockets and cuffs]
+    interface: [facing]
+    trial: "**Make a muslin.** Body and legs are joined, so check the length: sit, crouch and reach up. If it pulls, the body is too short."
+    mark: "Copy the notches, centre front, the pocket marks and the buttonholes. There are many pieces, so label each with its number."
+  jumpsuit:
+    family: overalls
+    noun: jumpsuit
+    cloth: "A medium-weight cotton, linen or light canvas with a soft fall."
+    needle: a sharp needle
+    closures: ["{buttons} for the front", one for the band]
+    interface: [facing, band]
+    trial: "**Make a muslin.** Body and legs are one piece, so check the length: sit, crouch and reach up. If it pulls, the body is too short."
+    cut+: "The body is one very large piece, so check your cloth is wide enough before you buy, and lay it out first."
+    mark: "Copy the notches, the slashes for the gussets, the pocket marks and the buttonholes. Don't cut the slashes until you sew them."
+    scrap: "Sew a gusset into a slash on a scrap: it's the hardest part of this suit."
+  salwar:
+    family: pull-on
+    noun: salwar
+    cloth: "A light, soft cotton, silk or viscose. There's a lot of cloth in it, so heavy stuff would be bulky at the waist."
+    closures: ["a long cord or elastic for the waist"]
+    mark: "Copy the notches and the fold line for the casing. The side panels slope one way, so label them as you cut."
+    scrap: "Gather a wide strip into a narrow one, to see how thick the waist will be."
+  churidar:
+    family: pull-on
+    noun: churidar
+    cloth: "A light woven cotton with some give on the bias, which is where these legs get their stretch."
+    closures: ["a cord or elastic for the waist"]
+    trial: "**Make a muslin,** cut on the bias like the real one. Check that your heel goes through the ankle."
+    cut: "Lay the legs on the bias, at 45 degrees to the selvedge, following the grainline on the pattern. Check your cloth is wide enough before you buy."
+    mark: "Copy the notches and the fold line for the casing. Handle the cut edges gently: they stretch."
+    scrap: "Sew a bias seam with a short stitch, stretching it very slightly, then pull it. The thread shouldn't snap."
+
+  # ===== Skirts =====
+  gored-skirt:
+    family: skirt
+    mark: "Copy the notches at the seat line and the zip. Label each gore on the wrong side with chalk or tape, top and number: they look alike once the paper is off."
+    scrap: "Sew and press one seam cut at the gore's slant. If it ripples, use a longer stitch and don't pull the cloth."
+  four-gore-skirt:
+    family: skirt
+    mark: "Copy the notches at the seat line and the zip. Label each panel on the wrong side with chalk or tape, top and number: they look alike once the paper is off."
+  two-piece-skirt: { family: skirt }
+  yoke-skirt:
+    family: skirt
+    closures: [a zip for the side, a hook or button for the waistband]
+    interface: [waistband, frontYoke, backYoke]
+    trial: "**Make a muslin** of the yoke alone. It should lie smooth over the hips, with no darts to adjust."
+    mark: "Copy the notches and the end of the zip. Label each gore on the wrong side, top and number: they look alike once the paper is off."
+  circular-skirt:
+    family: skirt
+    cloth: "A soft woven that drapes, such as crêpe, light wool or viscose. The hem is very wide, so it takes a lot of cloth: check the width before you buy."
+    mark: "Copy the notches and the end of the zip."
+    scrap: "Turn a narrow hem on a curved edge. A wide hem won't lie flat on this skirt."
+  tunic-skirt:
+    family: skirt
+    noun: overskirt
+    cloth: "A soft woven that drapes and looks good over the skirt beneath it."
+    closures: [a short zip for the back]
+    gather: "The waist is finished with a facing: cut one from a spare piece, shaped like the top edge."
+    mark: "Copy the notches, the dart in each half and the end of the zip."
+    scrap: "Turn a narrow hem on a curved edge without stretching it."
+  pleated-skirt:
+    family: skirt
+    cloth: "A woven that holds a sharp crease, such as wool suiting or a wool blend. Test it: press a fold, let it cool and see if it stays."
+    tools: [a press cloth]
+    mark: "Copy the notches, the seat line and every fold line. Use a different colour of thread for the folds and the lines they meet."
+    scrap: "Press and stitch one pleat, to find the heat and steam your cloth needs."
+  riding-skirt:
+    family: skirt
+    noun: divided skirt
+    cloth: "A firm woven wool, cotton twill or denim with enough weight to hang well and stand wear."
+    trial: "**Make a muslin.** Sit astride a chair in it, to check the depth of the crotch."
+    mark: "Copy the notches at the seat line, the crotch and the zip. Label each panel, top and number."
+  culottes:
+    family: skirt
+    noun: pair of culottes
+    cloth: "A woven with a soft fall, such as crêpe, linen or light wool, so the legs hang together like a skirt."
+    trial: "**Make a muslin.** Sit down in it, to check the depth of the crotch."
+    mark: "Copy the notches, the crotch and the end of the zip. Label the fronts and backs."
+  gathered-skirt:
+    family: skirt
+    cloth: "A light or medium cotton, or a soft wool. Thick cloth makes a bulky waist."
+    closures: [a button or hook for the waistband]
+    interface: [waistband]
+    mark: "Copy the notches and the placket opening, and quarter the waist edge and the waistband."
+    scrap: "Gather a strip to half its width and sew it into a band. If the band bulges, choose a thinner cloth."
+  tiered-skirt:
+    family: skirt
+    cloth: "A light, soft cotton, viscose or voile. Four gathered tiers add up to a lot of cloth."
+    closures: [a button or hook for the waistband]
+    cut+: "The lower tiers are long strips: join lengths if your cloth isn't wide enough."
+    mark: "Copy the notches and the placket opening, and quarter both edges of every tier. Label the tiers as you cut."
+    scrap: "Gather a strip and sew it to a flat one, keeping the gathers even."
+  kilt:
+    family: skirt
+    noun: kilt
+    cloth: "Kilt-weight woven wool, usually tartan. It has to hold deep pleats, so a light cloth won't do."
+    closures: [buckles for the straps]
+    tools: [a press cloth, plenty of basting thread]
+    wash: "**Shrink the wool first.** Steam it all over with the iron held just above it and let it dry flat, or ask a dry cleaner to do it."
+    interface: [waistband]
+    cut+: "Decide first whether the pleats show the tartan's pattern or its stripe, then line up both pleated lengths to match."
+    mark: "Mark every pleat's fold and the line it meets. Check that the pleats add up to your hips before you sew any."
+    scrap: "Press and baste two pleats, to see how the tartan falls and what heat the wool needs."
+  apron-riding-skirt:
+    family: skirt
+    noun: riding apron
+    cloth: "A firm, heavy woven wool that hangs well from the saddle and doesn't flap."
+    needle: a needle for heavy cloth
+    closures: [three buttons for the side opening, one for the waistband, two for the leg strap and its tab]
+    tools: [a press cloth]
+    wash: "**Shrink the wool first.** Steam it all over with the iron held just above it and let it dry flat, or ask a dry cleaner to do it."
+    interface: [waistband, openingFacing]
+    trial: "**Make a muslin.** The two halves are different shapes. Try it on sitting astride, and find the places for the leg strap's buttons: they're set at a fitting."
+    cut: "Keep every grainline parallel to the selvedge. The front and back aprons aren't a pair: lay each with its label facing up."
+    mark: "Copy the notches, the knee dart, the side opening and its buttons, and the points where the strap and tab are sewn on. Use thread or chalk on wool, not a pen."
+    scrap: "Turn a curved hem on a scrap and press it, then work a buttonhole through every layer it will have."
+
+  # ===== Loose dresses and smocks =====
+  shift-dress:
+    family: easy-dress
+    closures: ["{buttons}"]
+    interface: [placket]
+  kameez:
+    family: easy-dress
+    noun: kameez
+    cloth: "A light woven cotton, linen, silk or viscose that falls softly."
+    closures: ["{buttons}"]
+    interface: [placket]
+    mark: "Copy the notches, the neck opening and the top of each side slit."
+    scrap: "Sew a slit's top on a scrap, so it won't tear."
+  frock:
+    family: gathered-dress
+    closures: ["{buttons} for the back"]
+  pinafore:
+    family: gathered-dress
+    noun: pinafore
+    cloth: "A firm washable cotton that will stand boiling and hard wear."
+    closures: ["{buttons} for the back"]
+    interface: [placket]
+  childrens-smock:
+    family: gathered-dress
+    noun: smock
+    cloth: "A firm washable cotton that stands paint, play and hot washes."
+    closures: ["{buttons} for the back"]
+    interface: [placket]
+  childs-dress:
+    family: gathered-dress
+    closures: ["{buttons} for the back"]
+    interface: [openingFacing]
+    mark: "Copy the notches, the pleats on the front, and every button and buttonhole."
+    scrap: "Press and stitch one pleat, then work a small buttonhole."
+  smocked-dress:
+    family: gathered-dress
+    cloth: "A light, smooth cotton such as lawn or gingham. Gingham's checks give you ready-made lines for smocking."
+    thread: "matching thread, embroidery thread for the smocking"
+    closures: ["{buttons} for the back"]
+    interface: [openingFacing]
+    mark: "Copy the notches and buttonholes, and mark the rows of dots for the smocking exactly: the stitches follow them."
+    scrap: "Smock a few rows on a scrap. Pull the threads up to the width the pattern gives before you start stitching."
+  kimono-dress:
+    family: gathered-dress
+    cloth: "A light woven cotton, linen or crêpe. The sleeves are cut in one with the bodice, and stiff cloth would bunch under the arms."
+    closures: ["{buttons} for the front"]
+    scrap: "Sew an inward curve like the underarm's and clip it, then pull it. Sew it twice if it gives."
+  shirtwaist-dress:
+    family: gathered-dress
+    cloth: "A washable cotton such as poplin, chambray or gingham."
+    closures: ["{buttons} for the front", two for the cuffs]
+    interface: [cuff]
+  shirt-dress:
+    family: gathered-dress
+    cloth: "A light cotton shirting, chambray or linen that gathers softly."
+    gather: "A longer skirt has more buttons, so count the marks on your own pattern."
+    closures: ["{buttons} for the front", two for the cuffs]
+    interface: [facing, skirtFacing]
+    trial: "**Make a muslin** of the bodice, and check that the waist seam sits at your waist."
+    mark: "Copy the notches, centre front, the pocket mark and every buttonhole, and quarter the skirt's top edge."
+  dungaree-dress:
+    family: easy-dress
+    cloth: "Denim, corduroy or cotton twill, light enough for a child to move in."
+    needle: a denim needle
+    closures: [buttons for both sides, two buttons or dungaree clips for the bib]
+    interface: [sideFacing]
+    trial: ""
+    mark: "Copy the notches, the pocket marks and the side openings."
+    scrap: "Work a buttonhole through every layer it will have at the bib."
+
+  # ===== Fitted dresses =====
+  fitted-dress: { family: fitted-dress }
+  princess-dress:
+    family: fitted-dress
+    trial: "**Make a muslin.** Long seams shape this dress, and each one can be let out or taken in. Fit them in cheap cloth, then copy the changes onto the paper."
+    mark: "Copy the notches, the waistline and the end of the zip. The panels look alike, so label each with its number."
+    scrap: "Sew one long curved seam, clip it where it curves in, and press it over a tailor's ham or a rolled towel."
+  strapless-dress:
+    family: fitted-dress
+    cloth: "A firm woven with body, such as satin, faille or heavy cotton, and a smooth lining."
+    closures: [a zip for the back]
+    tools: [boning (thin strips that hold the bodice up), tape to make channels for it, twill tape for the top edge, ribbon for a waist stay (a snug belt sewn inside)]
+    trial: "**Make a muslin** with the boning in it. Nothing holds this dress up but its fit, so sit, bend and lift your arms."
+    mark: "Copy the notches, the waistline, the end of the zip and every boning line. The panels look alike, so label each with its number."
+    scrap: "Sew a short piece of boning into a channel. Cap or round its ends so they can't poke through."
+  halter-dress:
+    family: fitted-dress
+    trial: "**Make a muslin.** The ties hold up the front and the back is low, so check that the bodice lies flat when you lean forward."
+    mark: "Copy the notches, every dart and the end of the zip."
+  wrap-dress:
+    family: fitted-dress
+    cloth: "A soft woven that drapes, such as crêpe, viscose or light wool."
+    closures: []
+    tools: [bias tape or lining for the neck]
+    trial: "**Make a muslin.** Check that the fronts cross far enough to stay shut when you sit and walk."
+    mark: "Copy the notches, every dart, and the place in the side seam where the tie goes through."
+    scrap: "Turn a narrow hem on a slanted edge without stretching it: the fronts cross on the bias."
+  fitted-kameez:
+    family: fitted-dress
+    noun: kameez
+    cloth: "A light woven cotton, silk or linen that doesn't stretch."
+    closures: [a long zip for the side]
+    tools: [bias tape or lining for the neck]
+    trial: "**Make a muslin.** Check that it goes on over your shoulders and bust with the side zip open, and that you can sit."
+    mark: "Copy the notches, every dart, the end of the zip and the top of each side slit."
+
+  # ===== Aprons and hats =====
+  aprons:
+    family: washable
+    noun: apron
+    cloth: "A firm washable cotton: drill or canvas for the workshop, a lighter one for the kitchen."
+    needle: a denim needle
+    gather: "Some of the eight styles close with a button, a hook or elastic: check the construction steps for yours."
+    mark: "Copy the pocket marks and where the ties go."
+    scrap: "Turn a hem corner on a scrap, folding it so no raw edge shows."
+  brimmed-hat:
+    family: washable
+    noun: hat
+    cloth: "Cotton canvas, denim or corduroy with some body. Soft cloth lets the brim flop."
+    wash: "**Wash and dry the cloth** if you'll wash the hat, then press it."
+    needle: a denim needle
+    tools: [bias tape for the seam inside]
+    interface: [brim, tip, band]
+    interfacing: "Use a firm one on the brim, or leave it out for a soft hat."
+    trial: "**Measure your head** where the hat will sit, and try the paper band around it before you cut the cloth."
+    mark: "Copy the notches, and quarter the tip, the band and the brim. Mark the front."
+    scrap: "Sew a straight strip to a tight curve, clipping the strip's edge so it spreads."

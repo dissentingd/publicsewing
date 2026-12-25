@@ -23,6 +23,9 @@ for (const d of readdirSync(root)) {
         const want = cutText(pattern.setStores[0].cutlist?.[name]?.materials)
         assert.ok(want.length, `${variant}: ${name} has a title but no cut set`)
         assert.deepEqual(label, want, `${variant}: ${name}`)
+        const cuts = Object.entries(pattern.setStores[0].cutlist[name].materials).flatMap(([m, l]) => l.map((c) => `${m} ${c.onFold}`))
+        assert.equal(new Set(cuts).size, cuts.length, `${variant}: ${name} lists a cut twice`)
+        assert.ok(!(cuts.length > 1 && cuts.some((c) => c.startsWith('ribbing'))), `${variant}: ${name} is cut from rib and from cloth`)
       }
       for (const p of pieces(pattern)) {
         const cuts = Object.entries(pattern.setStores[0].cutlist?.[p.id]?.materials ?? {})
