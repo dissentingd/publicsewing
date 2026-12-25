@@ -816,7 +816,7 @@ options:
   neckFinish:
     title: Neck finish
     description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar }
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only) }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.
@@ -859,6 +859,42 @@ options:
   collarStretch:
     title: Collar stretch
     description: How much shorter than the neck opening a knit collar is cut, so it hugs the neck when sewn on stretched.
+  flatCollarWidth:
+    title: Flat collar width
+    description: Width of the flat collar all the way round, as a share of the neck.
+  flatCollarLap:
+    title: Flat collar roll
+    description: >
+      How far the front of the flat collar is lapped over the back at the shoulder when it's drafted. More
+      makes the collar roll up a little at the neck; 0 lies quite flat.
+  halfCollarWidth:
+    title: Half collar width
+    description: Width of the front-only collar, as a share of the neck.
+  hiddenStand:
+    title: Hidden stand
+    description: >
+      Cut the turn-down collar in two just under its fold. The join doesn't show when it's worn; the collar
+      sits closer to the neck and its edge lies lower.
+  hiddenStandHeight:
+    title: Hidden stand height
+    description: Height of the hidden stand at the centre back, as a share of the collar's width.
+  funnel:
+    title: Funnel collar
+    description: A tall collar standing up to the chin, buttoned closed, in place of the turn-down collar.
+  funnelHeight:
+    title: Funnel height
+    description: Height of the funnel collar, as a share of the neck.
+  funnelFlare:
+    title: Funnel flare
+    description: How much the funnel widens toward its top edge. 0 stands straight.
+  standCurve:
+    title: Stand curve
+    description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
+  fallCurve:
+    title: Collar curve
+    description: >
+      How much the turned-down collar curves. More makes its outer edge longer, so it lies lower and covers
+      its seam more easily. 0 is a slight curve.
   collarSpring:
     title: Collar spring
     description: >
@@ -880,6 +916,11 @@ options:
   rollOut:
     title: Lapel roll line
     description: How far in front of the neck point the lapel's fold line starts.
+  shawlLean:
+    title: Shawl collar lean
+    description: >
+      How far the back of a shawl collar turns from the roll line toward the shoulder. More lean makes
+      its outer edge longer, so the collar lies lower and flatter.
   gorgeAt:
     title: Gorge position
     description: Where the collar meets the lapel, along the front neck from the neck point.
@@ -1471,6 +1512,9 @@ parts:
   front: Front
   facing: Facing
   collar: Collar
+  flatCollar: Flat collar
+  halfCollar: Half collar
+  hiddenStand: Hidden stand
   sleeve: Sleeve
   topsleeve: Top sleeve
   undersleeve: Under sleeve

@@ -30,7 +30,10 @@ options:
   openFull: { bool: true, menu: style }
   buttons: { count: 10, min: 3, max: 14, menu: style }
   # Figures 38-39: the flat collar
-  neckFinish: { dflt: collar, list: [binding, band, collar], menu: style }
+  neckFinish: { dflt: collar, list: [binding, band, collar, flat], menu: style }
+  # A true flat collar (`flat`), ours: traced from the neck, with rounded ends
+  flatCollarWidth: { pct: 17, min: 10, max: 32, of: neck, menu: style }
+  flatCollarLap: { deg: 10, min: 0, max: 20, menu: advanced }
   # Figures 35-37: "The pieces of the sleeve pattern spread to the desired width, and top curve
   # rounded off"; "the lower edge is gathered in and finished with a binding"
   sleeves: { dflt: short, list: [long, short, none], menu: style }
@@ -58,6 +61,16 @@ pieces:
     options: [openFull]
     length: yoke.openFull.length
     width: yoke.openFull.ext * 3
+  flatCollar:
+    part: flatCollar
+    after: [backBase, frontBase]
+    nr: 11
+    if: neckFinish == 'flat'
+    options: [neckFinish, flatCollarWidth, flatCollarLap]
+    measurements: [neck]
+    width: neck * flatCollarWidth
+    lap: flatCollarLap
+    round: neck * flatCollarWidth * 0.75
   sashPiece:
     part: strip
     after: [backBase, frontBase]
@@ -75,3 +88,23 @@ variants:
     name: Yoked, buttoned in front
     description: "Pivnick's Pattern 106: a yoke front and back to the chest line, the skirt below gathered into it, buttoned down the front from the neck to the hem, with the same flat collar, puffed sleeves and sash."
     options: { frontYoke: true, backYoke: true, opening: front }
+  flat-collar:
+    name: Peter Pan collar
+    description: "A true flat collar with rounded ends in place of the square turn-down: it's traced from the neckline, so it lies flat on the shoulders. In two halves, meeting at the centre front and at the buttoned back."
+    options: { neckFinish: flat }
+
+# The yoke garments' pattern map, with the flat collar numbered (SPEC.md, "Pattern map").
+patternMap:
+  merge: true
+  pieces: { flatCollar: 11 }
+  codes:
+    D:
+      name: neckline and band
+      stitch: SS
+      at:
+        - { part: frontBody, between: [hps, neckFold], optional: true }
+        - { part: backBody, between: [hps, neckFold], optional: true }
+        - { part: frontYoke, between: [hps, neckFold], optional: true }
+        - { part: backYoke, between: [hps, neckFold], optional: true }
+        - { part: neckBand, path: neck, along: 0.5, optional: true }
+        - { part: flatCollar, path: neck, along: 0.4, optional: true }

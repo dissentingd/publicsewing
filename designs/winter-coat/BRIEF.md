@@ -13,6 +13,8 @@ yoked back and front it shares, with a button front, turn-down collar and lining
 A straight winter overcoat with a shallow back yoke, a deep front yoke, a near-level welt on each hip and a
 turn-down collar. Our defaults are guided by its proportions; the draft is ours.
 
+The hidden stand is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only.
+
 ## How it maps onto the block
 | Feature | Here (option default) |
 |---|---|
@@ -24,6 +26,8 @@ turn-down collar. Our defaults are guided by its proportions; the draft is ours.
 | Pockets | `handPockets` on: front end `handPocketTop` 35% of waist-to-seat below the waist and `handPocketAt` 50% of the front's chest width behind CF, running back `handPocketLength` 43% of that width (kept off the side seam), rising `handPocketLean` 5% |
 | Collar | A turn-down collar, `collarWidth` 27% of neck, front edge to front edge |
 | Lining | `lining` on: the yokes, body pieces and sleeves cut again in lining |
+| Hidden stand | `hiddenStand` off; on, the turn-down collar is cut in two on a curve under its fold: a stand `hiddenStandHeight` 36% of the collar's width high at CB, tapering to nothing over three quarters of the way to the front, turning `standCurve` 8° in to the neck, and a fall turning `fallCurve` 20° the other way. Ours. A setting, not a variant: worn, it looks the same |
+| Funnel | `funnel` off; in the `funnel` variant it takes the turn-down collar's place: `funnelHeight` 24% of the neck, widening by `funnelFlare` 4°, front edge to front edge, two buttons on CF; the neckline eased to 22%. Ours |
 | Hood | `hood` off; the windbreaker's hood can be turned on in place of the collar |
 
 ## Construction order
@@ -32,7 +36,7 @@ The joining order below is a proposed method for this unsewn draft.
 2. X and Y: join the back and front yokes to the lower panels and topstitch their seams.
 3. A and B: close shoulder and side seams.
 4. R and K: if the hood is selected, join its crown and make its casing before attaching it.
-5. D and E: attach the under collar to the neckline, the upper collar to the facings, then sew the facings to the front edges and turn. With the hood variant, attach the hood at the neck instead.
+5. D and E: attach the under collar to the neckline, the upper collar to the facings, then sew the facings to the front edges and turn. With the hood variant, attach the hood at the neck instead. With a hidden stand, first sew each stand to its fall, clipping the fall's curve, from CB to the notches; press the seams open and treat the two as one collar. The funnel goes on as the collar does, its ends in line with the front edges; work its two buttonholes with the coat's.
 6. F and C: make the sleeves and set them into the armholes.
 7. With the lining on, make it to match the shell and join it to the facings and back neck, allowing an ease fold at the hem.
 8. H and BH: turn and secure coat and sleeve hems; work front buttonholes and sew on buttons.

@@ -18,7 +18,7 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 | Length | `lengthBelowWaist` 154% of waist to seat |
 | Buttons | `buttons` 2, from the waist down 45% of waist to seat; `buttonExtension` 2% of chest |
 | Lapel | `lapelWidth` 22% of neck from the crease, the gorge `gorgeAt` 55% along the front neck |
-| Collar | A turn-down collar, `collarWidth` 19% of neck, cut in one |
+| Collar | A turn-down collar, `collarWidth` 19% of neck, cut in one, evenly curved from CB to the gorge (`fallCurve` 20°, ours) |
 | Front corners | `hemCurve` 70%: a radius of 7% of chest |
 | Lower pockets | Level welts 58% of the front's chest width, 45% of waist to seat below the waist; `pocketFlaps` on, the flap 32% of the mouth deep |
 | Breast pocket | `breastPockets` on |
@@ -41,7 +41,8 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 - **Geometry from Bent, not ЕМКО's tables**, so the jacket drafts at any size.
 - **No chest or belly dart.** The three-piece body's two seams take the waist shaping; ЕМКО's
   darts into the pocket mouth aren't modelled (as on the topcoat).
-- **The collar is cut in one**, not on a separate stand.
+- **The collar is cut in one**, not on a separate stand. Its curve (2026-12-24) makes the outer edge longer than the seam, so it lies
+  lower and covers the seam; set from the pattern's geometry, not draped. Its front end is still long beside the lapel's notch edge.
 - **The lining pieces are ours**, as the topcoat's (2026-11-01): a back-neck facing, front, side
   panel, back and sleeve linings, and an inside breast welt (`insidePockets`) in the front
   lining at the chest line. The inside pocket's opening is half the
@@ -58,8 +59,8 @@ From ЕМКО: a semi-fitted, single-breasted jacket with side panels, a notched
 welt, a back vent and two-piece sleeves with a buttoned vent. Our defaults are guided by its proportions; the
 draft is ours.
 
-The tailored sleeve is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed.
-(Blackwell, 2006), the maintainer's own copy; in copyright and not in the repository. From it come the idea
-of an under sleeve that follows the armhole with the ease kept over the crown, and roughly how far the
+The collar's curve and the tailored sleeve are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed.
+(Blackwell, 2006), the maintainer's own copy; in copyright and not in the repository. From it come the ideas
+of turning the back of a collar so that it lies over its seam, and of an under sleeve that follows the armhole with the ease kept over the crown, and roughly how far the
 inner seam sits from the fold and how much it hollows at the elbow. The curves, the way each length is
 solved and the other proportions are our own.

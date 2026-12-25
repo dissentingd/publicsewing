@@ -762,6 +762,16 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 > waist, pockets, gathers, prints or trim, a person.
 
 
+### shift-dress.half-collar: Shift dress, half collar
+> A women's **simple shift dress** in plain navy cotton or linen, **to the knee**, hanging **straight from the shoulders**
+> with **no waist seam and no waist shaping**, widening a little toward the hem. **A flat white collar on the front only**:
+> two halves with **rounded ends that just meet at the centre front**, each running up along the neckline and **ending at the
+> shoulder seam**, lying completely flat. The back of the neck, just visible inside, is plain, with **no collar behind the
+> neck**. **Short set-in sleeves** with a narrow band. Shown flat, front view.
+>
+> Leave out: a collar round the back of the neck, a collar that stands up, pointed collar ends, a front opening or buttons,
+> bust darts, a seam across the chest, a belt, pockets, gathers, a person.
+
 ### shift-dress.scoop: Shift dress, scoop neck
 > A women's **simple shift dress** in plain cotton or linen (navy, rust or sage), **to the knee**,
 > hanging **straight from the shoulders** with **no waist seam and no waist shaping**, widening a
@@ -905,6 +915,17 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 > Leave out: an eighth button, buttons or a strap on the collar, a covered placket, ribbed or banded cuffs,
 > a hem band, a hood, a turn-down collar, visible quilting stitches on the outside, a zip, patch or chest
 > pockets, fur trim, snaps, logos, a person.
+
+### winter-coat.funnel: Winter coat, funnel neck
+> **A tall plain funnel collar standing straight up to the chin, closed by exactly two buttons, one above the other, in
+> line with the coat's own buttons.** **Exactly four buttons** down the coat below it, from just under the neck to the hips.
+> **The two pockets are near-level welts, almost horizontal**, one on each hip. A **knee-length** men's winter overcoat in
+> heavy plain wool (charcoal, navy or brown). **Straight, unfitted** body, flaring very slightly to the hem.
+> Single-breasted, no lapels. A **deep front yoke**: its seam runs across each side of the chest just above the armpit;
+> and a **shallow back yoke**, both seams topstitched. Plain set-in sleeves, hemmed. Lined.
+>
+> Leave out: a turned-down or folded collar, a ribbed or knitted collar, a scarf, a strap or zip at the neck, a hood, lapels,
+> vertical or steeply slanted pockets, a belt, double-breasted fronts, patch or flap pockets, fur trim, a person.
 
 ### winter-coat.hood: Winter coat, hooded
 > **Exactly four buttons**, from just below the neck to the hips, with none below the hips. **The two pockets
@@ -1672,6 +1693,16 @@ wide ones get cropped. No mannequin, hand, head or handwriting showing. A second
 > waist tied at the back. Plain background, clean technical editorial illustration.
 >
 > Leave out: a waist seam, smocking, ruffles, lace, long sleeves, a person.
+
+### childs-dress.flat-collar: Child's dress, Peter Pan collar
+> A **little girl's dress** of the late 1940s in pale yellow cotton lawn, shown flat, front view. **A simple
+> A-line dress in one piece from shoulder to hem, no waist seam**, to just above the knee. **Three narrow pressed
+> pleats each side of the centre front**, from the neck down. **A white Peter Pan collar lying completely flat on the
+> shoulders, its two rounded ends just meeting at the centre front.** **Short puffed sleeves** gathered into narrow
+> bands. A **sash** of the same fabric tied round the waist. Plain background, clean technical editorial illustration.
+>
+> Leave out: a collar that stands up at the neck, square or pointed collar ends, a front opening, buttons at the front,
+> a waist seam, smocking, ruffles, lace, long sleeves, a person.
 
 ### shift-dress: Shift dress
 > **No bust darts and no lines across the chest: the front is one plain panel.**

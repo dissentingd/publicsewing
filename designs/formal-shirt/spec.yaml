@@ -40,11 +40,12 @@ pieces:
     after: [back, front]
     if: neckFinish != 'wing'
     measurements: [neck]
-    options: [standHeight, neckFinish]
+    options: [standHeight, standCurve, neckFinish]
     ops:
       - collar:
           target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
           spring: -target * 0.03
+          turn: if(standCurve > 0, -standCurve, null)
           width: neck * standHeight
           point: 0
           round: if(neckFinish == 'band', neck * standHeight * 0.6, 0)
