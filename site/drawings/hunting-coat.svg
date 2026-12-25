@@ -81,6 +81,7 @@
 <path class="edge" d="M-42.00,491.00 L300.00,491.00"/>
 <path class="stitch" d="M-42.00,455.00 L300.00,455.00"/>
 <path class="stitch" d="M-42.00,485.00 L300.00,485.00"/>
+<circle class="button" data-belt-button="1" cx="0.00" cy="470.00" r="11"/><circle class="hole" cx="3.30" cy="473.30" r="1.32"/><circle class="hole" cx="3.30" cy="466.70" r="1.32"/><circle class="hole" cx="-3.30" cy="473.30" r="1.32"/><circle class="hole" cx="-3.30" cy="466.70" r="1.32"/>
 <path id="front-edge" class="edge" d="M-42.00,68.13 L-42.00,1015.40"/>
 <path class="edge" d="M-42.00,68.13 L-21.04,68.13"/>
 <circle class="button" data-button="1" cx="0.00" cy="101.73" r="11"/><circle class="hole" cx="3.30" cy="105.03" r="1.32"/><circle class="hole" cx="3.30" cy="98.43" r="1.32"/><circle class="hole" cx="-3.30" cy="105.03" r="1.32"/><circle class="hole" cx="-3.30" cy="98.43" r="1.32"/>

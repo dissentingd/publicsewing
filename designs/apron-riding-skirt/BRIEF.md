@@ -38,7 +38,7 @@ Cut one of each: front apron (Part I), back apron (Part II), leg strap, short bu
 
 Proposed making-up order for this unsewn draft:
 
-1. On the front apron (1), close the K knee dart: bring the side piece's inner edge to the slanted edge beside the front waist. The inner edge is the longer, so ease it over the knee. Sew any D darts in the back apron (2).
+1. On the front apron (1), close the K knee dart: bring the side piece's inner edge to the slanted edge beside the front waist. The two edges are the same length. Sew any D darts in the back apron (2).
 2. Join the aprons at the S short side seam and the L long side seam, leaving L open above its notches. Match both from the waist down.
 3. At the O opening, fold the stand (6) along its middle and sew it to the back apron's edge, so that it extends under the front. Sew the facing (7) to the front apron's edge and turn it in. Stitch across both at the foot of the opening.
 4. Interface the waistband (5). Sew it to the W waist from the front edge of the opening round to the back edge and on over the stand, matching its notches to the knee dart and the short side seam. Fold it over and finish it inside.

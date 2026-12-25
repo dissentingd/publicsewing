@@ -34,6 +34,28 @@ pieces:
       h: waistToFloor * apronLength * if(apronType == 'plasterer', 1, 1.1)
       bh: waistToFloor * bibHeight
       nw: waist * bibWidth
+      # Pocket places: the plasterer's two (sx, sw), the painter's one in the middle (tw)
+      sr: if(apronType == 'plasterer', w * 0.455, null)
+      sx: if(apronType == 'plasterer', sr - waist * apronWidth * 0.18, null)
+      lx: if(apronType == 'plasterer', -sx, null)
+      lr: if(apronType == 'plasterer', -sr, null)
+      sh: h * 0.055 + waistToFloor * apronLength * 0.22
+      tw: if(apronType == 'painter', waist * apronWidth * 0.25, null)
+      tl: if(apronType == 'painter', -tw, null)
+      th: h * 0.075 + waistToFloor * apronLength * 0.25
+    lines:
+      - [[sx, h * 0.055], [sx, sh]]
+      - [[sx, sh], [sr, sh]]
+      - [[sr, sh], [sr, h * 0.055]]
+      - [[sr, h * 0.055], [sx, h * 0.055]]
+      - [[lx, h * 0.055], [lx, sh]]
+      - [[lx, sh], [lr, sh]]
+      - [[lr, sh], [lr, h * 0.055]]
+      - [[lr, h * 0.055], [lx, h * 0.055]]
+      - [[tl, h * 0.075], [tl, th]]
+      - [[tl, th], [tw, th]]
+      - [[tw, th], [tw, h * 0.075]]
+      - [[tw, h * 0.075], [tl, h * 0.075]]
     points:
       - [-nw / 2, -bh]
       - [nw / 2, -bh]
@@ -59,6 +81,11 @@ pieces:
     let:
       w: waist * apronWidth * if(apronType == 'hairdresser', 1.04, 0.92)
       h: waistToFloor * apronLength * if(apronType == 'grocer', 1.33, if(apronType == 'butcherSquare', 1.2, 1.27))
+      hook: if(apronType == 'grocer', w / 2 - 12, null)
+      eye: if(apronType == 'grocer', -hook, null)
+    eyelets: # the grocer's hook at one top corner, its eye at the other
+      - [eye, 12]
+      - [hook, 12]
     points:
       - [-w / 2, 0]
       - [w / 2, 0]

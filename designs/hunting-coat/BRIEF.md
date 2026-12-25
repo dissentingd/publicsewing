@@ -57,7 +57,7 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 2. Use **TS** to sew the pockets **8**, **10** and their flaps **9**, **11** to the fronts **1** at marks **P8** and **P10**.
 3. Back: fold the inverted pleat **K** in the middle panel **4** (outer lines to the centre) and baste it top and bottom. Sew the yoke **2** to the middle panel at **Y**, then the middle panel to the lower back **5** at **W**, and topstitch both with **TS**.
 4. Join the fronts **1** to the back yoke **2** at the shoulders **A**, and to the middle **4** and lower back **5** at the side seams **B**, with **SS**.
-5. Make the belts **12** and **13** and use **TS** to sew the belt round the body at the marks **BT** on the fronts **1**, covering the back's waist seam.
+5. Make the belts **12** and **13** and use **TS** to sew the belt round the body at the marks **BT** on the fronts **1**, covering the back's waist seam. Its front ends close with their own button and buttonhole, marked on the front belt **13**.
 6. Join the collar **6** along its outer edge **G**, turn it and set it to the neckline **D** of the fronts **1** and yoke **2**; sew the facings **7** to the front edges **E**, all with **SS**.
 7. Close each sleeve **3** at the underarm **F** and set it into the armhole **C** of the front **1**, yoke **2** and middle back **4** with **SS**.
 8. Turn up the hems of the fronts **1**, lower back **5** and sleeves **3** and topstitch them along **H** with **TS**.

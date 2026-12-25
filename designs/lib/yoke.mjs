@@ -43,7 +43,9 @@ function levels({ points, measurements, options }, c) {
   // From the neck point (y = 0) down: the same level on back and front, unless a design cuts its
   // back elsewhere (`backYokeAt`, a design option)
   const at = (c === 'cb' && 'backYokeAt' in options && options.backYokeAt) || options.yokeAt
-  const yokeY = at === 'waist' ? waistY : points.armhole.y * options.yokeDepth
+  // (deep enough to leave a strip under the front neck, which comes to 16% of the neck measurement below the
+  // neck point: on a child a shallow yoke would end above it)
+  const yokeY = at === 'waist' ? waistY : Math.max(points.armhole.y * options.yokeDepth, measurements.neck * 0.215)
   const hemY = waistY + measurements.waistToFloor * options.skirtLength
   return { waistY, yokeY, hemY }
 }
@@ -432,6 +434,29 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
         const t1 = y.hemY - (y.hemY - y.neckY) * 0.15
         return Array.from({ length: n }, (_, i) => (n > 1 ? t0 + ((t1 - t0) * i) / (n - 1) : t0))
       }
+      // An opening that runs on well below the yoke, in a placket: the buttons spread down all of it,
+      // clear of the yoke seam
+      const long = y.open && y.slit > 40 && !y.whole && !y.openFull
+      const longButtons = () => {
+        const n = options.buttons
+        const [t0, t1] = [y.neckY + 15, y.slitTop + y.slit - 25]
+        return Array.from({ length: n }, (_, i) => (n > 1 ? t0 + ((t1 - t0) * i) / (n - 1) : t0)).map((by) =>
+          Math.abs(by - y.yokeY) < 12 ? y.yokeY + (by < y.yokeY ? -12 : 12) : by
+        )
+      }
+      if (long && (piece === 'body' || piece === 'yoke')) {
+        longButtons()
+          .filter((by) => (piece === 'yoke') === by < y.yokeY)
+          .forEach((by, i) => (snippets[`b${i}`] = new Snippet('button', new Point(0, by))))
+      }
+      // Notches along the yoke seam, x from the centre (`yoke.<side>SeamMarks`): a pocket sewn into it
+      for (const x of Object.values(store.get(`yoke.${side}SeamMarks`, null) ?? {})) snippets[`seam${Math.round(x)}`] = new Snippet('notch', new Point(x, y.yokeY))
+      // Where a sash or band goes round (`yoke.<side>Band`: { y })
+      const band = piece === 'body' ? store.get(`yoke.${side}Band`, null) : null
+      if (band) {
+        const hit = outline.intersectsY(band.y).sort((a, b) => b.x - a.x)[0]
+        if (hit) paths.band = new Path().move(new Point(0, band.y)).line(hit).addClass('mark dashed').addText('sash', 'center text-sm')
+      }
       if (piece === 'body' && y.openFull) {
         // The centre line (the button stand runs past it) and the buttons on it below the yoke
         const { top, bottom } = y.openFull
@@ -452,7 +477,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
         fullButtons()
           .filter((by) => by < y.yokeY - 10)
           .forEach((by, i) => (snippets[`b${i}`] = new Snippet('button', new Point(0, by))))
-      } else if (piece === 'yoke' && y.open) {
+      } else if (piece === 'yoke' && y.open && !long) {
         // Buttons down the opening, on the centre line
         const n = options.buttons
         const bottom = y.yokeY - 15

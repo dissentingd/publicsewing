@@ -86,6 +86,7 @@ pieces:
           hemSag: 0
           fly: waist * flyWidth
           flyLength: waistToSeat * 1.05
+          stand: chest * buttonExtension # laps as far as the body's front above it
           pocketTop: if(sidePockets, waistToSeat * 0.1, 0)
           pocketLength: if(sidePockets, waistToSeat * 0.6, 0)
           pocketWidth: seat * 0.08

@@ -38,7 +38,9 @@ pieces:
     points: [[d, 0], [d + base, 0], [top, h], [0, h]]
     allowance: [1, 1, 2, 1]
     grain: [[d + 20, 10], [d + h - 10, h - 20]]
-    notches: [[d + base / 4, 0], [d + 3 * base / 4, 0]]
+    # The ends meet at centre back: buttons on one, thread loops at the other's notches
+    buttons: [[d + base + d * 0.25 - 6, h * 0.25], [d + base + d * 0.75 - 6, h * 0.75]]
+    notches: [[d + base / 4, 0], [d + 3 * base / 4, 0], [d * 0.75, h * 0.25], [d * 0.25, h * 0.75]]
 
 variants:
   deeper:

@@ -121,7 +121,7 @@ patternMap:
     Y:
       name: front yoke join
       stitch: TS
-      at: [{ part: front, between: [edgeYoke, armYoke] }]
+      at: [{ part: front, between: [cfYoke, armYoke] }]
     K:
       name: hood casing
       stitch: CS

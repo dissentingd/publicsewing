@@ -33,6 +33,8 @@ shawl collar, facings, lining and two-piece sleeve. Added for this jacket: a sec
 | Length, lap | As drawn, 1¼ in lap | The fitted jacket's: `lengthBelowWaist` 42%, `buttonExtension` 3.2% |
 
 ## Changes and what isn't modelled
+- **The second seam moves in on a narrow chest.** Where the armhole would cut across it, it starts nearer the
+  princess seam and runs straight down below the waist.
 - **The second seam doesn't open at the shoulder** (Mitchell's 1¼ in at 57–58): its top is a
   point, so the front shoulder still matches the back's.
 - **The shoulder width is Breanna's**, not 5½ in.

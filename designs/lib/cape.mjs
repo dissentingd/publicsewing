@@ -349,11 +349,12 @@ export function capePart({ name, after, which, nr, buttons = () => ({ count: 0 }
         store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
       }
       if (which !== 'back') {
-        paths.lapFold = new Path().move(new Point(-c.lap, c.cf.y)).line(new Point(-c.lap, c.yCf)).addClass('mark dotted').addText('fold', 'center text-sm')
-        paths.cf = new Path().move(new Point(0, c.cf.y)).line(new Point(0, c.yCf)).addClass('help dashed')
+        const cfX = which === 'front' ? c.cf.x : 0
+        paths.lapFold = new Path().move(new Point(cfX - c.lap, c.cf.y)).line(new Point(cfX - c.lap, c.yCf)).addClass('mark dotted').addText('fold', 'center text-sm')
+        paths.cf = new Path().move(new Point(cfX, c.cf.y)).line(new Point(cfX, c.yCf)).addClass('help dashed')
         const { count = 0, spacing = 0 } = buttons(sh)
         for (let i = 0; i < count; i++) {
-          points[`button${i}`] = new Point(0, c.cf.y + spacing * (i + 0.5))
+          points[`button${i}`] = new Point(cfX, c.cf.y + spacing * (i + 0.5))
           snippets[`button${i}`] = new Snippet('button', points[`button${i}`])
         }
       }

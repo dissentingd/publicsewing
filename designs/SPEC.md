@@ -31,6 +31,7 @@ A piece is either drafted by operations or made by a piece type.
 | `options` | The spec options it uses (a list), or `all`. |
 | `let` | Named values for its operations, worked out in order (`ext: chest * buttonExtension`). |
 | `ops` | Operations, run in order: `- <operation>: { arguments }`. Any operation takes `if:`. |
+| `addOps` | On its own (with `options` if needed) in a spec that extends another: the parent's piece, with these operations run after its own. |
 
 **Piece types** (`part: <type>`, with their own keys): `facing`, `backNeckFacing`, `sleeve`,
 `hat` (measurement-only `hat` block; `kind: brim`, `tip` or `band`, in that order; `lib/hat.mjs` sizes an oval opening to `head`, cut as two mirrored brim halves, one oval tip and two crown band halves; `hat.brim`, `hat.tip`, `hat.band` store the joining seam lengths),
@@ -119,6 +120,7 @@ type's `if:` is an expression over options; when it is false the piece is left o
 | `neckAllowance` | Seam allowance at the neck of a Bibi `back` or `front` (`which`) on the fold, for a collar sewn to it; Bibi's neck edge is bound, so has none. | `lib/knit.mjs` |
 | `stormFlap` | Mark a trench coat's storm flap on its back or front (`which`), after `coatBack` / `coatFront`: `depth` (x shoulder to chest line), `drop` mm, the front's `inner` edge (x the neck point's distance from CF). Cut by the `stormFlapPiece` piece type (`which`). Store: `coat.stormFlap.<which>`. | `lib/storm-flap.mjs` |
 | `markLine` | Draw a marked line (a belt's place). | |
+| `snippetRow` | `count` marks of one `type` (notch, button, buttonhole, eyelet), evenly spaced `from` one point `to` another (half a step in, or with `ends: true` from end to end) |
 | `cutlist` | Change the piece's cutting: `cut`, `from` (e.g. `lining`), `onFold`. | |
 | `hidePiece` | Leave the piece out (with `if:`); its later operations don't run. | |
 

@@ -186,6 +186,13 @@ export const operations = {
     },
     literal: ['id', 'class'],
   },
+  // `count` marks (`type` notch, button, buttonhole...) evenly from [x, y] to [x, y], half a step in at each end, or (`ends`) right from one to the other
+  snippetRow: {
+    run: ({ Point, snippets, Snippet }, { id, type, count, from, to, ends = false }) => {
+      for (let i = 0; i < count; i++) snippets[`${id}${i}`] = new Snippet(type, new Point(...from).shiftFractionTowards(new Point(...to), ends && count > 1 ? i / (count - 1) : (i + 0.5) / count))
+    },
+    literal: ['id', 'type'],
+  },
   // A flat-cut one-piece suit's body (lib/flat.mjs): no block, sizes from measurements, into `suit.*`
   suitBody: {
     run: draftSuitBody,
@@ -396,6 +403,7 @@ const factories = {
       material: p.material ?? 'fabric',
       enabled: enabledBy(p.if),
       size: (sh) => evalMap({ length: p.length, width: p.width }, lookupIn(sh, ctx.block, {}), {}),
+      fastening: p.fastening,
       ...(p.options ? { options: ctx.options(p) } : {}),
     }),
   // A gored skirt's gore (`index` 0: the front panel), from skirtLayout; `zip` marks the CB zip's end
@@ -556,7 +564,7 @@ const factories = {
       enabled: enabledBy(p.if),
       shape: (sh) =>
         evalMap(
-          { ...p.let, points: p.points, allowance: p.allowance, fold: p.fold, notches: p.notches, buttons: p.buttons, buttonholes: p.buttonholes, lines: p.lines, grain: p.grain },
+          { ...p.let, points: p.points, allowance: p.allowance, fold: p.fold, notches: p.notches, buttons: p.buttons, buttonholes: p.buttonholes, eyelets: p.eyelets, lines: p.lines, grain: p.grain },
           lookupIn(sh, ctx.block, {}),
           {},
         ),

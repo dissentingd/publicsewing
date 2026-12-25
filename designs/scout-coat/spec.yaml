@@ -62,7 +62,7 @@ pieces:
           key: coat.pockets
           value:
             breast:
-              x: chest * 0.055 # 1 3/4 in behind CF: clear of the lap
+              x: max(chest * 0.055, ext + chest * 0.02) # 1 3/4 in behind CF, or what clears the lap
               # Bent's forepart is narrower than Simons' (a quarter of the chest, not a third)
               w: min(chest * topPocketWidth, seamHem.x * 0.78 - x)
               y: underarm.y - chest * 0.01 + w * 0.3

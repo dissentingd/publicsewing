@@ -202,7 +202,7 @@ patternMap:
     Y:
       name: front yoke seam
       stitch: TS
-      at: [{ part: frontYoke, between: [edgeYoke, armYoke] }, { part: front, between: [edgeYoke, armYoke] }]
+      at: [{ part: frontYoke, between: [cfYoke, armYoke] }, { part: front, between: [cfYoke, armYoke] }]
     K:
       name: hood casing fold
       stitch: CS

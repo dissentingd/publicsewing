@@ -57,6 +57,7 @@ pieces:
     after: front
     hide: tree
     options: all
+    measurements: [waistToSeat]
     ops:
       - trouserLeg:
           which: back
@@ -69,6 +70,7 @@ pieces:
           height: waistToFloor * dungareeBackHeight
           topWidth: waist * dungareeBackTop
           sideRise: waistToFloor * dungareeSideRise
+      - markLine: { id: seatPocket, from: [wIn.x * 0.8 + wOut.x * 0.2, (wIn.y + wOut.y) / 2 + waistToSeat * 0.28], to: [wIn.x * 0.8 + wOut.x * 0.2 + seat * 0.15, (wIn.y + wOut.y) / 2 + waistToSeat * 0.28], class: mark dashed, if: seatPockets }
   backRise: { part: strip, after: back, nr: 11, length: 1, width: 1, if: "false" }
   flyShield: { part: strip, after: front, nr: 4, fold: true, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
   flyFacing: { part: strip, after: front, nr: 5, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
@@ -83,9 +85,11 @@ pieces:
       w: trousers.front.waist - waist * bibInset
       h: waistToFloor * bibHeight
       t: waist * bibWidth / 2
+      pw: if(bibPocket, waist * 0.075, null)
     points: [[0, 0], [w, 0], [t, -h], [0, -h]]
     allowance: [1, 1, 1, 0]
     buttonholes: [[t - 20, -h + 25]]
+    lines: [[[0, -h * 0.8], [pw, -h * 0.8]], [[pw, -h * 0.8], [pw, -h * 0.8 + waist * 0.18]], [[pw, -h * 0.8 + waist * 0.18], [0, -h * 0.8 + waist * 0.18]]]
   strap:
     part: polygon
     after: [back, front]

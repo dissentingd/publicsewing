@@ -32,6 +32,7 @@ for (const [variant, options] of Object.entries({ default: {}, plain: { apronSwe
       assert.ok(hips > measurements.hips * 1.05, `hips ${hips.toFixed(0)} on a body of ${measurements.hips}`)
       // Both side seams match, front and back, and the hem still runs down from their feet
       near(line('partI', 10, 11, 12), line('partII', 0, 14, 13), 0.5, 'long side seam')
+      near(line('partI', 2, 3, 4, 5, 6, 7), line('partI', 8, 7), 0.5, 'knee dart edges')
       near(line('partI', 1, 0), line('partII', 2, 3, 4), 0.5, 'short side seam')
       const corner = parts['apron-riding-skirt.partI'].points
       assert.ok(corner.c12.y < corner.c13.y && corner.c12.x > corner.c13.x + 20, 'hem runs on from the long side seam')

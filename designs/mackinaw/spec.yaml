@@ -130,6 +130,7 @@ pieces:
           top: topButton
           bottom: cfWaist.y + waistToSeat * buttonBottom
           rows: [-ext * buttonRow, ext * buttonRow]
+          belt: { if: belt, y: beltY, w: beltW, clear: 22 }
       - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: belt }
       - markLine: { id: beltTop, from: [-ext, beltY], to: [sideHem.x, beltY], class: mark dashed, if: belt }
       - markLine: { id: beltBottom, from: [-ext, beltY + beltW], to: [sideHem.x, beltY + beltW], class: mark dashed, if: belt }
@@ -141,7 +142,7 @@ pieces:
           key: coat.pockets
           value:
             breast:
-              x: q * 0.2
+              x: max(q * 0.2, ext + chest * 0.02) # clear of the other front's edge
               y: underarm.y + q * 0.06
               h: q * 0.42 * 1.15
               w: min(q * 0.42, armholeHollow.x - q * 0.05 - x)
@@ -149,7 +150,7 @@ pieces:
               topHem: w * 0.15
               flap: { if: pocketFlaps, h: w * 0.32, gap: w * 0.07 }
             lower:
-              x: q * 0.3
+              x: max(q * 0.3, ext + chest * 0.02)
               _top: if(belt, beltY + beltW, cfWaist.y) + waistToSeat * 0.3
               h: min(q * 0.7 * 1.1, cfHem.y - q * 0.08 - _top)
               w: min(q * 0.7, sideHem.x - q * 0.06 - x)

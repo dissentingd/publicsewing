@@ -42,3 +42,43 @@ export function joinOutline({ paths, Path }) {
   paths.seam = seam.close().addClass('fabric')
   for (const { name } of chain) paths[name].hide()
 }
+
+/**
+ * `path` offset by `d`, its inside corners trimmed: each op is offset on its own, and two that cross
+ * are cut where they do (Path.offset leaves a loop there). `closed` trims the last against the first.
+ */
+export function trimmedOffset(path, d, closed = false) {
+  const parts = path.divide().filter((p) => p.length() > 0.01)
+  const segs = parts.map((p) => p.offset(d))
+  const isLine = (p) => p.ops.length === 2 && p.ops[1].type === 'line'
+  const trim = (i, j) => {
+    const hit = segs[i].intersects(segs[j])[0]
+    if (!hit) {
+      // An inside corner with a line too short to reach the other's offset: carry the line on to meet it
+      const [out, on] = [parts[i].end(), parts[j].end()]
+      const e = segs[i].end()
+      if ((e.x - out.x) * (on.x - out.x) + (e.y - out.y) * (on.y - out.y) <= 0) return
+      for (const [n, m] of [[j, i], [i, j]]) {
+        if (!isLine(parts[n])) continue
+        const [p, q] = [segs[n].start(), segs[n].end()]
+        const far = Math.abs(d) * 1.5
+        const meets = segs[m].intersects(path.clone().move(p.shiftTowards(q, -far)).line(q.shiftTowards(p, -far)).divide().at(-1))[0]
+        if (!meets) continue
+        // Past the line's other end, nothing of it is left
+        const [near, end] = n === j ? [p, q] : [q, p]
+        const used = near.dist(meets) >= near.dist(end)
+        segs[n].ops[n === j ? 0 : 1].to = meets.clone()
+        if (used) segs[n].ops[n === j ? 1 : 0].to = meets.clone()
+        segs[m] = segs[m].split(meets)[n === j ? 0 : 1] ?? segs[m]
+        return
+      }
+      return
+    }
+    const a = segs[i].split(hit)[0]
+    const b = segs[j].split(hit)[1]
+    if (a && b) [segs[i], segs[j]] = [a, b]
+  }
+  for (let i = 0; i + 1 < segs.length; i++) trim(i, i + 1)
+  if (closed && segs.length > 2) trim(segs.length - 1, 0)
+  return segs.reduce((o, s) => (o.end().dist(s.start()) < 0.01 ? o.join(s) : o.line(s.start()).join(s)))
+}
