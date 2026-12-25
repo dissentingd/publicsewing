@@ -24,9 +24,6 @@ options:
   fallCurve: { deg: 0, menu: false } # the suit jacket's collar curve hasn't been tried on this body
   collarEnd: { pct: 0, menu: false }
   # The figure settings are tried on the suit jacket first
-  fitStance: { pct: 0, menu: false }
-  fitBack: { pct: 0, menu: false }
-  fitChest: { pct: 0, menu: false }
   sleeveLengthBonus: { pct: 3 } # the military tunic's, not the suit jacket's 0
   # Fit. Simons' widths include his seams' make-up: less 1/2" a half for the CB and side seams
   # (ours), the coat's net ease is
