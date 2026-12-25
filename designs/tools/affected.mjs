@@ -28,6 +28,8 @@ export const QUICK = ['babies', 'brief', 'categories', 'construction-records', '
 export const SUBSET = ['before-you-sew', 'button-marks', 'collar-opening', 'cut-labels', 'declared-measurements', 'export', 'fold', 'grade', 'knit-neck', 'lining', 'pattern-map', 'put-on', 'put-on-yoke', 'self-crossing', 'tiled-pdf', 'variants']
 // Run when their subject changes: a block, a listing, one design's map
 export const SPECIAL = { 'bella-block': ['blocks/bella.mjs'], 'bibi-block': ['blocks/bibi.mjs'], 'noble-block': ['blocks/noble.mjs'], rib: ['lib/rib.mjs'], 'freesewing-designs': ['freesewing.yaml'], 'infant-safety': ['freesewing.yaml', 'safety/'], 'chore-coat-pattern-map': [] }
+// Long, over things that aren't our designs: every machine takes a part, through share()
+export const SHARED = ['freesewing-designs']
 export const testFiles = () => readdirSync(join(root, 'test')).filter((f) => f.endsWith('.test.mjs')).map((f) => f.slice(0, -9))
 
 const once = (f) => { const seen = new Map(); return (k) => { if (!seen.has(k)) seen.set(k, f(k)); return seen.get(k) } }
@@ -156,13 +158,16 @@ export async function plan(changes) {
       const starts = lines.reduce((a, l) => [...a, a.at(-1) + l.length + 1], [0])
       const users = new Set()
       let outside = false // a change to the file's own level: constants, tables, imports
-      for (const h of hunks) for (let i = 0; i < Math.max(h.count, 1); i++) {
+      // Lines taken out leave none behind, so look at the ones on either side
+      for (const h of hunks) for (let i = 0; i < (h.count || 2); i++) {
         const n = Math.min(Math.max(h.line + i, 1), lines.length) - 1
-        const text = lines[n] ?? ''
-        if (h.count && !h.removed && /^\s*(\/\/.*|\/?\*.*)?$/.test(text)) continue
-        const inside = around(traced[f], starts[n] + text.search(/\S|$/), now.length)
-        if (inside.some((fn) => fn.load)) outside = true
-        else if (inside.length) for (const d of inside[0].designs) users.add(d)
+        const text = lines[n].trimEnd()
+        if (/^\s*(\/\/.*|\/?\*.*)?$/.test(text) && !h.removed) continue
+        // Either end of the line: `export function x() {` starts outside the function it opens
+        const ends = [text.search(/\S|$/), Math.max(text.length - 1, 0)].map((at) => around(traced[f], starts[n] + at, now.length))
+        const inside = ends.filter((e) => e.length)
+        if (inside.flat().some((fn) => fn.load)) outside = true
+        else if (inside.length) for (const e of inside) for (const d of e[0].designs) users.add(d)
         // Lines only added at the file's own level (an operation, an import) change no design that exists
         else if (h.removed) outside = true
       }
@@ -206,10 +211,10 @@ export function shards(p, n) {
   return Array.from({ length: n }, (_, i) => {
     const mine = p.designs.filter((_, k) => k % n === i)
     const rest = designs.filter((_, k) => k % n === i)
-    const once = p.files.filter((_, k) => k % n === i).map(path)
+    const once = [...p.files.filter((t) => !SHARED.includes(t)).filter((_, k) => k % n === i), ...p.files.filter((t) => SHARED.includes(t))].map(path)
     const subset = p.all ? [] : SUBSET.filter((t) => !p.everyDesign.includes(t))
     const runs = []
-    if (mine.length || once.length) runs.push({ designs: mine, files: [...mine.filter((d) => existsSync(join(root, path(d)))).map(path), ...(mine.length ? (p.all ? SUBSET : subset).map(path) : []), ...once] })
+    if (mine.length || once.length) runs.push({ designs: mine, part: `${i + 1}/${n}`, files: [...mine.filter((d) => existsSync(join(root, path(d)))).map(path), ...(mine.length ? (p.all ? SUBSET : subset).map(path) : []), ...once] })
     if (!p.all && p.everyDesign.length) runs.push({ designs: rest, files: p.everyDesign.map(path) })
     return runs.filter((r) => r.files.length)
   }).filter((r) => r.length)
@@ -217,7 +222,7 @@ export function shards(p, n) {
 
 function run(runs) {
   for (const r of runs) {
-    const { status } = spawnSync(process.execPath, ['--test', ...r.files], { cwd: root, stdio: 'inherit', env: { ...process.env, TEST_DESIGNS: r.designs.join(' ') } })
+    const { status } = spawnSync(process.execPath, ['--test', ...r.files], { cwd: root, stdio: 'inherit', env: { ...process.env, TEST_DESIGNS: r.designs.join(' '), TEST_PART: r.part ?? '1/1' } })
     if (status !== 0) process.exitCode = 1
   }
 }
@@ -232,7 +237,7 @@ else {
   console.log(`${p.all ? 'every' : p.designs.length} design${p.designs.length === 1 && !p.all ? '' : 's'} of ${designs.length}${p.everyDesign.length && !p.all ? `; for all designs: ${p.everyDesign.join(', ')}` : ''}`)
   for (const [k, v] of Object.entries(p.why)) console.log(`- ${k}${v.length ? `: ${[...new Set(v)].join(' ')}` : ''}`)
   // About a dozen designs to a machine, so that a wide change waits little longer than a small one
-  const n = Math.min(12, Math.max(1, Math.ceil((p.everyDesign.length ? designs.length : p.designs.length) / 12)))
+  const n = Math.min(12, Math.max(1, Math.ceil((p.everyDesign.length ? designs.length : p.designs.length) / 12), p.files.some((t) => SHARED.includes(t)) ? 4 : 1))
   const runs = shards(p, args.includes('--run') ? 1 : n)
   if (args.includes('--github')) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include: runs.map((r, i) => ({ shard: `${i + 1} of ${runs.length}`, runs: JSON.stringify(r) })) })}\n`)
   if (args.includes('--run')) run(runs.flat())
