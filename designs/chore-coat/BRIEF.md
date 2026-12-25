@@ -70,24 +70,6 @@ The tests include three stout figures, and check that the coat clears the waist.
   suits flat-felled seams.
 - **Neck and shoulders from the Brian block**, not Simons' neck points.
 
-## Before you sew
-Our own advice for this coat at its default options; the source gives none.
-
-1. **Pick the cloth.** A firm [woven](https://publicsewing.org/learn#woven) cotton such as denim or canvas suits the
-   [flat-felled seams](https://publicsewing.org/learn#flat-felled-seam). Very thick cloth is hard to fold inside them.
-2. **Gather the rest.** Iron-on [interfacing](https://publicsewing.org/learn#interfacing) for both [facings](https://publicsewing.org/learn#facing) and one collar
-   layer, matching thread, a denim [needle](https://publicsewing.org/learn#machine-needle) and four buttons. If you change the button count, buy that many.
-3. **Wash and dry the cloth** the way you'll wash the coat, then press it. Cotton can shrink, and
-   it's better to lose that before cutting. Follow the maker's directions for the interfacing.
-4. **Print and check.** Print at 100% and [measure the test square](https://publicsewing.org/sew-and-test#print) before cutting.
-5. **Lay out and cut.** Keep every [grainline](https://publicsewing.org/learn#grainline) parallel to the [selvedge](https://publicsewing.org/learn#selvedge). Place the back **2**
-   and collar **4** [on the fold](https://publicsewing.org/learn#cut-on-fold). Cut the pieces in the table above; the pattern already includes
-   [seam](https://publicsewing.org/learn#seam-allowance) and [hem](https://publicsewing.org/learn#hem) allowances. Leave out any pocket you turned off.
-6. **Mark the cloth.** Copy the [notches](https://publicsewing.org/learn#notch), [centre front](https://publicsewing.org/learn#centre-front-and-back), pocket marks **P6** and **P7**, and the button
-   and buttonhole marks before you take the paper off.
-7. **Try a scrap.** Sew one flat-felled seam and one buttonhole through the layers you'll use, and
-   iron interfacing onto a scrap to check its feel.
-
 ## Construction (our words)
 The letters below identify matching seam lines in the pattern map. Numbers are printed on the pattern pieces. Stitch codes in the map and steps mean: **FF** flat-felled seam (join with a straight stitch, fold one allowance over the other, then topstitch it down); **SS** straight-stitch seam (finish the raw allowances as directed); **TS** visible topstitching close to a folded edge; **BH** machine buttonhole stitch. These are proposed sewing methods for this unsewn draft.
 
