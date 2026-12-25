@@ -5,10 +5,11 @@ import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { loadSpec } from '../lib/load-spec.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const collars = ['convertible', 'military', 'shawl', 'ulster']
 
-for (const d of ['peacoat', 'overcoat', 'box-overcoat', 'ulster']) {
+for (const d of only(['peacoat', 'overcoat', 'box-overcoat', 'ulster'])) {
   const { Design } = loadSpec(fileURLToPath(new URL(`../${d}/spec.yaml`, import.meta.url)))
   const draft = (options) => new Design({ measurements: sets.cisMaleAdult38, sa: 10, options }).draft()
   const drawn = (pattern, piece) => Object.entries(pattern.parts[0]).some(([k, part]) => k.endsWith(`.${piece}`) && !part.hidden)

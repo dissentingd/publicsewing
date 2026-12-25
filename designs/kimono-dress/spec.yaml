@@ -31,6 +31,8 @@ options:
   kimonoDepth: { pct: 9, min: 3, max: 16, of: chest, menu: fit } # the underarm's start below the armhole
   bicepsEase: { pct: 45, min: 25, max: 90, menu: fit } # roomy: no gusset, so the arm has to lift in it
   waistShaping: { pct: 2, min: 0, max: 5, of: chest, menu: fit, description: "How far the bodice's side seams come in at the waist, as a share of the chest." }
+  # Ours, as the shirtwaist dress's: the waist is shaped from the chest alone, too small for a waist as big
+  waistRoom: { pct: 5, min: 2, max: 20, of: waist, menu: fit, title: Least waist ease, description: "The least room at the waist, as a share of the wearer's own. Most figures have more; it lets the side seams out on a full waist." }
   opening: { dflt: front, list: [back, front], menu: style }
   buttons: { count: 5, min: 3, max: 8, menu: style }
   neckFinish: { dflt: collar, list: [binding, band, collar], menu: style }

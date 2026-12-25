@@ -7,11 +7,12 @@ import { existsSync, readdirSync } from 'node:fs'
 import { MEASURED_LIMIT } from '../blocks/fit.mjs'
 import { loadDesign } from '../tools/render.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const settings = [{ fitStance: 0.04 }, { fitStance: -0.04 }, { fitBack: 0.05, fitChest: -0.05 }, { fitBack: -0.05, fitChest: 0.05 }]
 
 const root = new URL('../', import.meta.url)
-for (const id of readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root)))) {
+for (const id of only(readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root))))) {
   const Design = await loadDesign(id)
   const offered = Design.patternConfig.options
   if (!offered.fitMeasured?.bool) continue

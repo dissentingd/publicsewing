@@ -113,8 +113,9 @@ Scratch scripts go in `designs/tools/` named `_name.mjs`, where they can import 
 and git ignores them. ES module imports ignore `NODE_PATH`: load Playwright as `tools/render.mjs` does.
 
 A few traps that catch most setups:
-- `npm test` takes several minutes, longer than many agents' default command timeout. Run it in the
-  background.
+- `npm test`, the full suite, takes many minutes, and you rarely need it: `npm run test:affected` runs
+  only what your changes can affect, and a pull request does the same. The full suite runs nightly on
+  `main`. Run either in the background: both can outlast an agent's default command timeout.
 - On Windows, Python printing non-ASCII fails unless `PYTHONIOENCODING=utf-8` is set; always open files
   with `encoding='utf8'`. Line-ending warnings from git are noise, but do check a commit's `--stat`.
 - In a script that edits files, compute all the new text first and write afterwards. A failed
@@ -402,8 +403,8 @@ Then add the tests:
    `designs/tools/variants.json`. Pulling them apart finds what a default hid: the middy's last button
    sat level with the back's hem, which was clear of the dropped front until `frontDrop: 0`. Place
    marks from what they must clear, so they move with it.
-3. **Run the tests.** Run these while you iterate, then `npm test` once before asking to push. It
-   takes minutes, so run it in the background:
+3. **Run the tests.** Run these while you iterate, then `npm run test:affected` once before asking
+   to push (`node tools/affected.mjs` lists what it will run, and why):
 
    ```bash
    node --test test/<design>.test.mjs test/variants.test.mjs test/labels.test.mjs test/declared-measurements.test.mjs
@@ -518,6 +519,12 @@ that list; remove an entry once its brief is complete.
 Before you commit, re-read the brief against the page images, or for an in-copyright source against
 the design you built. Delete any claim you can't back.
 
+**Then add the design to `before-you-sew.yaml`,** the advice on its page about cloth, supplies, cutting
+and marking. Give its garment family and only what's particular to it: `my-coat: { family: lined-coat }`
+may be enough. Advice that suits a whole family goes in the family, and every design below it gets the
+change. Don't write piece numbers, what goes on the fold or what's interfaced: those come from the
+pattern. `test/before-you-sew.test.mjs` fails without an entry.
+
 ## Step 10: Finish and commit
 
 1. **Preview:** in `designs/`, run the command below and commit the
@@ -556,10 +563,14 @@ the design you built. Delete any claim you can't back.
    be in the same checkout. Check the commit's `--stat` for files rewritten only by line endings.
    Read the test result before committing: don't chain the commit after a test run with `;`.
 6. **Pushing `main` deploys the site.** Don't push unless the person running you asks, each time.
-   Run the full `npm test` first. If the push is rejected, look at what the new commits touch,
+   Run `npm run test:affected` first. If the push is rejected, look at what the new commits touch,
    rebase rather than merge, and rerun the tests for anything they could have affected.
 
 ## Step 11: Open a pull request
+
+The pull request tests what your changes can affect: a design and those built on it, or the designs
+that run the shared code you changed (`tools/affected.mjs`). A new test file that goes over every design
+must do it through `only()` (`test/only.mjs`) and be listed in that tool; `test/affected.test.mjs` says so.
 
 - [ ] The source's rights are checked; the brief cites it by folder id, with pages.
 - [ ] No source text, figure or scan of an in-copyright work is committed.
@@ -569,7 +580,7 @@ the design you built. Delete any claim you can't back.
 - [ ] The base was chosen from the diagram's construction, and any queue note it contradicts is
       corrected.
 - [ ] Every change and clamp is listed in the brief.
-- [ ] `npm test` passes, labels included; snapshots match for any shared `lib/` file you changed.
+- [ ] `npm run test:affected` passes, labels included; snapshots match for any shared `lib/` file you changed.
 - [ ] You looked at the renders at an adult, a child and a stout size, and beside the source's
       diagram.
 - [ ] The page check passes.

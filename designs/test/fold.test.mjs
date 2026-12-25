@@ -9,13 +9,14 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadDesign, measurementSet } from '../tools/render.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
+import { only } from './only.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml')))
 const sizes = ['cisFemaleAdult34', 'cisMaleAdult42', 'stoutMale48', 'usdaGirlC5']
 const SA = 10
 
-for (const name of designs) {
+for (const name of only(designs)) {
   test(`no seam allowance along a fold: ${name}`, async () => {
     const Design = await loadDesign(name)
     for (const size of sizes) {

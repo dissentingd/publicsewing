@@ -8,9 +8,10 @@ import { designFromSpec } from '../lib/spec.mjs'
 import { cutLabel, cutText } from '../lib/cut-label.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
 import { sets } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
-for (const d of readdirSync(root)) {
+for (const d of only(readdirSync(root))) {
   if (!existsSync(new URL(`${d}/spec.yaml`, root))) continue
   test(`${d}: printed cutting lines match the cut list`, () => {
     const spec = readSpec(new URL(`${d}/spec.yaml`, root))
@@ -23,6 +24,9 @@ for (const d of readdirSync(root)) {
         const want = cutText(pattern.setStores[0].cutlist?.[name]?.materials)
         assert.ok(want.length, `${variant}: ${name} has a title but no cut set`)
         assert.deepEqual(label, want, `${variant}: ${name}`)
+        const cuts = Object.entries(pattern.setStores[0].cutlist[name].materials).flatMap(([m, l]) => l.map((c) => `${m} ${c.onFold}`))
+        assert.equal(new Set(cuts).size, cuts.length, `${variant}: ${name} lists a cut twice`)
+        assert.ok(!(cuts.length > 1 && cuts.some((c) => c.startsWith('ribbing'))), `${variant}: ${name} is cut from rib and from cloth`)
       }
       for (const p of pieces(pattern)) {
         const cuts = Object.entries(pattern.setStores[0].cutlist?.[p.id]?.materials ?? {})

@@ -6,6 +6,7 @@ import { ChoreCoat } from '../chore-coat/src/index.mjs'
 import { Jacket } from '../suit-jacket/src/index.mjs'
 import { MEASURED_LIMIT } from '../blocks/fit.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const settings = {
   stooped: { fitStance: 0.04 },
@@ -27,7 +28,8 @@ const read = (Design, measurements, options) => {
   return { b, f, coat, cap, arm: ['back', 'front'].map((s) => store.get(`library.sleeve.${s}ArmholeLength`)) }
 }
 
-for (const [name, Design] of [['chore coat', ChoreCoat], ['suit jacket', Jacket]]) {
+const designs = { 'chore-coat': ['chore coat', ChoreCoat], 'suit-jacket': ['suit jacket', Jacket] }
+for (const [name, Design] of only(Object.keys(designs)).map((d) => designs[d])) {
   // The front's own length, when it's been measured (`fitMeasured`, on)
   test(`${name}: the measured front length`, () => {
     for (const [set, measurements] of Object.entries(sets)) {

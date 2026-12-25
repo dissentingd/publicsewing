@@ -11,6 +11,9 @@ export function brandPart(sh, { nr, title: name }) {
   // Bibi marks its body pieces' fold but never says how many to cut
   const cut = store.get(['cutlist', sh.part.name], {})
   if (cut.cutOnFold && !cut.materials) store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
+  // Its sleeve adds a cut to an inherited one, and its cuff keeps the sleeve's: say each once
+  if (name === 'sleeve') store.cutlist.setCut({ cut: 2, from: 'fabric' })
+  if (name === 'cuff') store.cutlist.setCut({ cut: 2, from: 'ribbing' })
   let at = points.title
   if (!at) {
     const box = Object.values(paths).find((p) => !p.hidden)?.bbox()

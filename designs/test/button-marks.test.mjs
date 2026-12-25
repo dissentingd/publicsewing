@@ -6,11 +6,12 @@ import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadSpec } from '../lib/load-spec.mjs'
 import { sets } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
 const designs = readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root)))
 
-for (const d of designs) {
+for (const d of only(designs)) {
   const { Design } = loadSpec(fileURLToPath(new URL(`${d}/spec.yaml`, root)))
   const preview = Design.designConfig.data?.preview ?? 'cisMaleAdult38'
   test(`${d}: button marks on the drawn pieces`, () => {
