@@ -16,6 +16,7 @@ about:
   source: Simons, Drafting Pants and Overalls (1916), Riding Breeches, Diagram XV (draftingpantsove00simo)
 
 options:
+  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }
   # Simons drafts a 34 waist, 40 seat, 16 knee, 12 1/2 calf, 10 1/2 shank

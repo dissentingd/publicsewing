@@ -16,6 +16,7 @@ about:
   source: Simons, Drafting Pants and Overalls (1916), Work Pants, Diagram IX (draftingpantsove00simo)
 
 options:
+  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }
   # Regular pants (Diag. V) against work pants (IX), 34 waist, 40 seat: forepart 1/2 in wider

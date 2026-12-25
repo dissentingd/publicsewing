@@ -646,6 +646,12 @@ options:
   turnUpDepth:
     title: Turn-up depth
     description: Depth of the cuff when finished, as a share of waist to floor.
+  legStance:
+    title: Leg stance
+    description: >
+      For a wearer who stands with the feet apart or close together. Raise it if the feet are apart and the leg pulls
+      or hangs off its crease; lower it if they're close together. Moves the hem out or in, as a share of waist to
+      floor, with the leg slanted from the crotch; 1% is about a centimetre.
   hemShaping:
     title: Hem shaping
     description: How far the hem curves down at the back crease and up at the front, so it sits level over the shoe, as a share of waist to floor.

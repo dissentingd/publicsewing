@@ -137,6 +137,9 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  *   long, square to the waist. The sewn waist stays Titan's: the dart opens the waist at CB/CF
  *   (`dartFrom: 'centre'`, up to Titan's own shaping there, straightening the crotch seam) and
  *   the rest at the outseam, which then curves out from the seat line to meet it.
+ * - `legStance`: for a wearer who stands with the feet apart (positive) or close together: the hem moved this far
+ *   toward the outseam (or the inseam), and all below the fork slanted evenly with it, the crease and grain too.
+ *   Give both pieces the same.
  * - `matchOutseam`: the other piece's outseam length; the waist corner moves up or down to match.
  * - `hemWidth`: the hem's width as a fraction of the knee's; `hemSag`: the hem curves this far
  *   down (back) or up (front) at the crease; `hemSa`: the hem allowance, in seam allowances.
@@ -200,6 +203,18 @@ export function draftTrouserLeg(sh, args) {
   points.dartIn = wIn.shift(a, (W + d) * dartAt - d / 2)
   points.dartOut = points.dartIn.shift(a, d)
   points.dartTip = wIn.shift(a, (W + d) * dartAt).shift(down, d > 0 ? dartLength : 0)
+
+  // Leg stance: Titan's leg slanted from the fork down, before anything is drawn on it
+  const { legStance = 0 } = args
+  const creaseTop = new Point(points.floor.x, points.fork.y)
+  if (legStance) {
+    const reach = points.floor.y - points.fork.y
+    for (const k of ['knee', 'kneeIn', 'kneeOut', 'kneeInCp1', 'kneeInCp2', 'kneeOutCp1', 'kneeOutCp2', 'seatOutCp1', 'seatOutCp2', 'floor', 'floorIn', 'floorOut']) {
+      const p = points[k]
+      if (p && p.y > points.fork.y) points[k] = p.shift(0, (out * legStance * (p.y - points.fork.y)) / reach)
+    }
+  }
+  const creaseAt = (y) => new Point(creaseTop.x + ((points.floor.x - creaseTop.x) * (y - creaseTop.y)) / (points.floor.y - creaseTop.y), y)
 
   // Hem: narrowed from the knee, curved at the crease
   const halfKnee = Math.abs(points.kneeOut.x - points.knee.x)
@@ -405,7 +420,7 @@ export function draftTrouserLeg(sh, args) {
   }
   // `keepOutline`: the outline's seams for an operation that cuts the leg up after this one (jeans)
   if (args.keepOutline) store.set(`trousers.outline.${which}`, { waist, crotch: crotchCut, inseam, hem, outseam: outseamCut, hemAllowance })
-  paths.crease = new Path().move(cut ? new Point(points.floor.x, cutY) : points.floor).line(new Point(points.floor.x, points.fork.y)).addClass('help dashed')
+  paths.crease = new Path().move(cut ? creaseAt(cutY) : points.floor).line(creaseTop).addClass('help dashed')
   if (!straight && !cut) snippets.knee = new Snippet('notch', points.kneeOut)
   if (!cut) snippets.kneeIn = new Snippet('notch', points.kneeIn)
 
@@ -540,7 +555,7 @@ export function draftTrouserLeg(sh, args) {
   store.set(`trousers.${which}`, info)
   // Shorts: the grainline and title on the cut leg, not down to the floor and knee
   const bottomY = cut ? cutY : points.floor.y
-  macro('grainline', { from: new Point(points.floor.x, bottomY - 30), to: new Point(points.floor.x, points.fork.y) })
+  macro('grainline', { from: creaseAt(bottomY - 30), to: creaseTop })
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
   title(macro, { at: new Point(points.knee.x, cut ? (points.fork.y + cutY) / 2 : (points.fork.y + points.knee.y) / 2), nr: nr ?? (back ? 2 : 1), title: which })
   return part

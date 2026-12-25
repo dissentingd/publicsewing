@@ -19,6 +19,7 @@ about:
   preview: cisFemaleAdult30
 
 options:
+  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   # The contour fit: very little ease at the seat
   seatEase: { pct: 1.5 }
   waistEase: { pct: 4 }

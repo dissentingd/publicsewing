@@ -18,6 +18,7 @@ about:
   preview: cisFemaleAdult34 # Simons drafts waist 28, seat 38
 
 options:
+  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   # Waist 28, seat 38, rise 13 including the band, inseam 28, knee 21, bottom 22 (Diagram 39)
   # Fronts and backs at the seat line come to about 22 in on his 19 in half seat, less his seams:
   # "large enough over the hips so that the garment does not bind"

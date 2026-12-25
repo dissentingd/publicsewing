@@ -17,6 +17,7 @@ about:
   garmentTraditions: [british-army-cs95]
 
 options:
+  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }
   seatEase: { pct: 12, max: 20 } # loose through the seat and thigh
