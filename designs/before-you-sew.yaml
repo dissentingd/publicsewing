@@ -593,6 +593,16 @@ designs:
     interface: [facing]
     mark: "Copy the notches, centre front, the pocket mark and the buttonholes."
   pyjama-trousers: { family: pull-on }
+  jersey-pyjamas:
+    family: knit
+    noun: pair of pyjamas
+    cloth: "Light cotton jersey for an adult. For a child, buy a knit sold for children's nightwear: these are loose, loose cotton burns easily, and many countries have safety rules. Fold a scrap and pull it across the width: 10 cm should reach at least 14 cm, or the trousers won't go over the heels."
+    rib: stretch rib for the neck and cuffs
+    closures: [elastic for the waist]
+    wash: "**Wash and dry the cloth** the way you'll wash the {noun}. Cotton jersey can shrink a lot, mostly in length, and rib does too. If it was sold as flame-resistant, follow its washing label exactly."
+    gather: "Cut the elastic after you've tried it round the waist: it should hold without pinching. Don't add a cord to a child's pair."
+    mark: "Copy the notches with a pen or chalk, and the fold lines at the trousers' waist and hem. Label the front and back edges of each leg: they look alike."
+    scrap: "Stretch a piece of rib onto a scrap of the cloth and sew it. It should pull the cloth in evenly, without tucks."
   boxer-shorts:
     family: pull-on
     noun: pair of boxer shorts
@@ -625,6 +635,15 @@ designs:
     closures: ["{buttons}"]
     interface: [placket]
     scrap: "Sew a placket into a slit in a scrap: it's the hardest part of this nightshirt."
+  bathrobe:
+    family: nightwear
+    noun: robe
+    cloth: "Cotton towelling, waffle weave or flannel. For a child, buy cloth sold for children's nightwear: a loose cotton robe burns easily, and many countries have safety rules that cover robes."
+    needle: a sharp needle, or a denim needle for towelling
+    trial: "**Make a muslin** of the body and one sleeve. Raise your arm: if the underarm pulls, add sleeve ease."
+    cut+: "The sleeves are part of the body, so the front and back are wide: check that they fit across your cloth. Towelling has a nap, so lay every piece the same way up."
+    mark: "Copy the notches, the pocket marks, the belt loops and the point where the neck meets the collar."
+    scrap: "Sew a curved seam like the underarm's, stitch it twice, clip it and turn it. In towelling, neaten the edge too: it sheds."
   dressing-gown:
     family: house-coat
     cloth: "Wool flannel, brushed cotton or towelling. It isn't lined, so pick one that's soft against the skin."
@@ -726,7 +745,7 @@ designs:
   leggings:
     family: stretch
     noun: pair of leggings
-    cloth: "A knit with spandex that stretches both ways and springs back. Pull it over your fist: if you can see skin through it, pick a thicker one."
+    cloth: "A knit with spandex that stretches both ways and springs back. Fold a scrap and pull it across the width: 10 cm should reach at least 17 cm, or the legs won't go over your heels. Then pull it over your fist: if you can see skin through it, pick a thicker one."
     closures: [elastic for the waist]
     mark: "Mark the hip, knee, waist fold and hem fold on both legs."
   swimsuit:
@@ -896,6 +915,13 @@ designs:
     family: skirt
     mark: "Copy the notches at the seat line and the zip. Label each panel on the wrong side with chalk or tape, top and number: they look alike once the paper is off."
   two-piece-skirt: { family: skirt }
+  straight-skirt:
+    family: skirt
+    cloth: "A firm woven that doesn't stretch, such as wool suiting, cotton sateen or light denim. A soft or loose weave bags at the seat."
+    closures: [a zip for the back, a button for the waistband]
+    trial: "**Make a muslin.** This skirt fits closely, so check that the darts end above the fullest part of your seat, then sit down and take a long step in it."
+    mark: "Copy the notches, every dart, the end of the zip and the vent's lines. With godets, label each panel and mark the point where each godet starts."
+    scrap: "Sew a dart to a sharp point, and a zip into a seam."
   yoke-skirt:
     family: skirt
     closures: [a zip for the side, a hook or button for the waistband]
