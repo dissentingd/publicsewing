@@ -890,6 +890,11 @@ options:
   standCurve:
     title: Stand curve
     description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
+  collarEnd:
+    title: Collar end
+    description: >
+      Length of the collar's front end, as a share of the lapel edge beside it. The collar narrows to it from the
+      centre back. 0 keeps it as deep at the front as at the back.
   fallCurve:
     title: Collar curve
     description: >
