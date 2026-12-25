@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A lapel: the part of a coat front that folds back below the collar</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M296,96 C330,78 438,78 472,96 L384,470 Z"/><path class="outline" d="M296,96 C330,78 438,78 472,96 L384,470 Z"/>
+<path class="seam" d="M304,128 C340,112 428,112 464,128"/>
+<path class="cloth" d="M240,124 L90,190 L60,700 H384 V470 L296,96 Z"/><path class="outline" d="M240,124 L90,190 L60,700 H384 V470 L296,96 Z"/>
+<path class="cloth" d="M528,124 L678,190 L708,700 H376 L384,470 L472,96 Z"/><path class="outline" d="M528,124 L678,190 L708,700 H376 L384,470 L472,96 Z"/>
+<g transform=""><path class="hatch" d="M384,470 L320,196 L250,225 L176,256 C220,340 300,420 384,470 Z"/><path class="edge" d="M384,470 L320,196 L250,225 L176,256 C220,340 300,420 384,470 Z"/><path class="cloth" d="M296,96 C262,98 236,112 224,140 L196,186 L250,225 L320,196 Z"/><path class="edge" d="M296,96 C262,98 236,112 224,140 L196,186 L250,225 L320,196 Z"/></g>
+<g transform="translate(768,0) scale(-1,1)"><path class="hatch" d="M384,470 L320,196 L250,225 L176,256 C220,340 300,420 384,470 Z"/><path class="edge" d="M384,470 L320,196 L250,225 L176,256 C220,340 300,420 384,470 Z"/><path class="cloth" d="M296,96 C262,98 236,112 224,140 L196,186 L250,225 L320,196 Z"/><path class="edge" d="M296,96 C262,98 236,112 224,140 L196,186 L250,225 L320,196 Z"/></g>
+<path class="outline" d="M384,470 V700"/>
+<circle class="edge" cx="410" cy="520" r="11" style="fill:#fff"/>
+<circle class="edge" cx="410" cy="610" r="11" style="fill:#fff"/>
+<text x="640" y="420" style="font-size:28px">lapel</text><path class="seam" d="M600,411 L510,340"/>
+</svg>

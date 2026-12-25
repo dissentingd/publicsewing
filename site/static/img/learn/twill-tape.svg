@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Twill tape: a narrow woven tape with a diagonal grain</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<circle class="outline" cx="270" cy="400" r="210" style="fill:#fff"/>
+<circle class="seam" cx="270" cy="400" r="186"/>
+<circle class="seam" cx="270" cy="400" r="162"/>
+<circle class="seam" cx="270" cy="400" r="138"/>
+<circle class="seam" cx="270" cy="400" r="114"/>
+<circle class="seam" cx="270" cy="400" r="90"/>
+<circle class="edge" cx="270" cy="400" r="58" style="fill:#fff"/>
+<path class="cloth" d="M270,610 C340,610 360,540 440,540 H724 V610 Z"/><path class="outline" d="M270,610 C340,610 360,540 440,540 H724 V610 Z"/>
+<clipPath id="c8"><path d="M430,542 H724 V608 H400 Z"/></clipPath><g clip-path="url(#c8)"><path class="fine" d="M-100,760 L100,0 M-82,760 L118,0 M-64,760 L136,0 M-46,760 L154,0 M-28,760 L172,0 M-10,760 L190,0 M8,760 L208,0 M26,760 L226,0 M44,760 L244,0 M62,760 L262,0 M80,760 L280,0 M98,760 L298,0 M116,760 L316,0 M134,760 L334,0 M152,760 L352,0 M170,760 L370,0 M188,760 L388,0 M206,760 L406,0 M224,760 L424,0 M242,760 L442,0 M260,760 L460,0 M278,760 L478,0 M296,760 L496,0 M314,760 L514,0 M332,760 L532,0 M350,760 L550,0 M368,760 L568,0 M386,760 L586,0 M404,760 L604,0 M422,760 L622,0 M440,760 L640,0 M458,760 L658,0 M476,760 L676,0 M494,760 L694,0 M512,760 L712,0 M530,760 L730,0 M548,760 L748,0 M566,760 L766,0 M584,760 L784,0 M602,760 L802,0 M620,760 L820,0 M638,760 L838,0 M656,760 L856,0 M674,760 L874,0 M692,760 L892,0 M710,760 L910,0 M728,760 L928,0 M746,760 L946,0 M764,760 L964,0 M782,760 L982,0 M800,760 L1000,0 M818,760 L1018,0 M836,760 L1036,0 M854,760 L1054,0 M872,760 L1072,0 M890,760 L1090,0 M908,760 L1108,0 M926,760 L1126,0 M944,760 L1144,0 M962,760 L1162,0"/></g>
+<path class="seam" d="M580,540 L534.4,375.3"/>
+<path class="seam" d="M652,540 L561.8,394.8"/>
+<circle cx="616" cy="290" r="118" fill="#fff"/>
+<clipPath id="c10"><path d="M498,290 a118,118 0 1 0 236,0 a118,118 0 1 0 -236,0 Z"/></clipPath><g clip-path="url(#c10)"><clipPath id="c9"><path d="M498,290 a118,118 0 1 0 236,0 a118,118 0 1 0 -236,0 Z"/></clipPath><g clip-path="url(#c9)"><path class="fine" d="M-100,760 L100,0 M-82,760 L118,0 M-64,760 L136,0 M-46,760 L154,0 M-28,760 L172,0 M-10,760 L190,0 M8,760 L208,0 M26,760 L226,0 M44,760 L244,0 M62,760 L262,0 M80,760 L280,0 M98,760 L298,0 M116,760 L316,0 M134,760 L334,0 M152,760 L352,0 M170,760 L370,0 M188,760 L388,0 M206,760 L406,0 M224,760 L424,0 M242,760 L442,0 M260,760 L460,0 M278,760 L478,0 M296,760 L496,0 M314,760 L514,0 M332,760 L532,0 M350,760 L550,0 M368,760 L568,0 M386,760 L586,0 M404,760 L604,0 M422,760 L622,0 M440,760 L640,0 M458,760 L658,0 M476,760 L676,0 M494,760 L694,0 M512,760 L712,0 M530,760 L730,0 M548,760 L748,0 M566,760 L766,0 M584,760 L784,0 M602,760 L802,0 M620,760 L820,0 M638,760 L838,0 M656,760 L856,0 M674,760 L874,0 M692,760 L892,0 M710,760 L910,0 M728,760 L928,0 M746,760 L946,0 M764,760 L964,0 M782,760 L982,0 M800,760 L1000,0 M818,760 L1018,0 M836,760 L1036,0 M854,760 L1054,0 M872,760 L1072,0 M890,760 L1090,0 M908,760 L1108,0 M926,760 L1126,0 M944,760 L1144,0 M962,760 L1162,0 M980,760 L1180,0 M998,760 L1198,0 M1016,760 L1216,0 M1034,760 L1234,0 M1052,760 L1252,0 M1070,760 L1270,0 M1088,760 L1288,0 M1106,760 L1306,0 M1124,760 L1324,0 M1142,760 L1342,0"/></g></g>
+<circle class="outline" cx="616" cy="290" r="118"/>
+</svg>

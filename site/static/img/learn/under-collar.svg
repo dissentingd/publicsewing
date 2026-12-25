@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>The under collar: the layer that faces the neck, hidden beneath the top collar</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="hatch" d="M70,470 C230,410 538,410 698,470 L728,650 C560,590 208,590 40,650 Z"/><path class="outline" d="M70,470 C230,410 538,410 698,470 L728,650 C560,590 208,590 40,650 Z"/>
+<path class="cloth" d="M70,250 C230,190 538,190 698,250 L728,430 C560,370 208,370 40,430 Z"/><path class="outline" d="M70,250 C230,190 538,190 698,250 L728,430 C560,370 208,370 40,430 Z"/>
+<path class="fine" d="M70,250 V470 M698,250 V470 M40,430 V650 M728,430 V650"/>
+<text x="384" y="300">top collar</text>
+<text x="384" y="712">under collar</text>
+<path class="seam" d="M384,682 V560"/>
+</svg>

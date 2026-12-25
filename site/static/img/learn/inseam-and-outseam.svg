@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>The inseam runs down the inside of the leg, the outseam down the outside</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M224,80 H544 L600,700 H424 L384,330 L344,700 H168 Z"/><path class="outline" d="M224,80 H544 L600,700 H424 L384,330 L344,700 H168 Z"/>
+<path class="cloth" d="M224,50 H544 V92 H224 Z"/><path class="outline" d="M224,50 H544 V92 H224 Z"/>
+<path class="seam" d="M384,92 V330"/>
+<path d="M384,330 L424,700 M544,92 L600,700" stroke="#111" stroke-width="9" fill="none"/>
+<text x="680" y="440" style="font-size:28px">outseam</text><path class="seam" d="M620,431 L586,500"/>
+<text x="240" y="740" style="font-size:28px">inseam</text>
+<path class="seam" d="M292,728 L412,610"/>
+</svg>

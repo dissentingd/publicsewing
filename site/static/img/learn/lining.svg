@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A lining: a second, smooth layer inside a coat front, covering the seams</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<g transform="translate(660,70) scale(-1.0,1)"><path class="inside" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/><path class="outline" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/><path class="hatch" d="M200,92 C180,74 172,60 166,50 L74,80 C96,140 92,222 34,264 C36,370 30,470 24,560 L120,574 L204,500 Z"/><path class="edge" d="M200,92 C180,74 172,60 166,50 L74,80 C96,140 92,222 34,264 C36,370 30,470 24,560 L120,574 L204,500 Z"/><path class="cloth" d="M120,574 L204,500 C170,480 130,484 104,500 C122,520 126,548 120,574 Z"/><path class="edge" d="M120,574 L204,500 C170,480 130,484 104,500 C122,520 126,548 120,574 Z"/></g>
+<text x="180" y="260" style="font-size:30px">coat</text>
+<path class="seam" d="M224,250 H372"/>
+<text x="170" y="480" style="font-size:30px">lining</text>
+<path class="seam" d="M222,470 H470"/>
+</svg>
