@@ -50,6 +50,8 @@ Proposed making-up order for this unsewn, unlined draft:
 ## Changes and what isn't modelled
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **The sweep starts lower.** Simons' seams run straight from the armhole, so the coat widens all the way down. The coat family flares from the seat line, so this one is straighter to the hips and then widens to about the same hem.
 - **The two sides' flare is equal,** not 5½ and 2½ in, and the panels don't cross on the pattern. The hem's total width is what's kept.
 - **The back is cut on the fold,** without Simons' slight CB slant.

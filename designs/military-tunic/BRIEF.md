@@ -40,6 +40,8 @@ Harry Simons, *Drafting Cotton Garments and Mackinaws* (1918), corpus `draftingc
 ## Changes and open points
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Welt pockets.** The diagram shows only slanted lines at the pocket positions. We read them
   as welt (slash) pockets. Patch pockets with flaps (like the hunting coat's) would be the
   other reading.

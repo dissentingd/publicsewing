@@ -35,6 +35,8 @@ sleeve. Added for this coat: a body cut off above the seat line, buttons in two 
 ## Changes and what isn't modelled
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Bent's body, not Simons' draft.** So the "narrow shoulder" is Bent's, and the side body's seams are the library's.
 - **The skirt's top:** its length fits the three panels' bottoms, hollowed and rising by the front's fall. Simons rules it from 26 to 21.
 - **The front's fall** is on the forepart only, the back and side body level, not a straight line 7-18 across all three.

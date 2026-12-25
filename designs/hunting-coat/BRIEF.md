@@ -44,6 +44,8 @@ The geometry is the work coat's, so this design shares its body and collar rules
 ## Changes and open points
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **The shape 20–26 on the back hip is the collar** laid on the draft. The grocers' gown
   (Diagram XIII) draws its collar the same way with the same numbering (20–26), and the text
   says the collar is like the work coat's. Read off the figure, it's about 1¾" spring and 4"

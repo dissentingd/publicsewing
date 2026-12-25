@@ -128,7 +128,7 @@ A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each 
 front its own measured length, only by defining them: its front takes them, and with `fitMeasured` the optional measurement
 `hpsToWaistFront`. `blocks/fit.mjs` then adjusts the drafted block before any operation runs, and stores the new armhole lengths for
 the sleeve; a raglan sleeve moves its over-arm line until its two sides match. Without them, or at 0, the block is untouched. The men's
-coats and jackets all take `fitMeasured`; the suit jacket and chore coat offer the rest.
+coats and jackets all offer the four; the dressing gown and pyjama jacket, which extend them, turn them off.
 
 ## Expressions
 

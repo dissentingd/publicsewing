@@ -32,6 +32,8 @@ The front extension and placement echo the source's approximate dimensions at a 
 
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 
 The source uses a top and under sleeve; this draft has a one-piece set-in sleeve. Its hood is shaped from head and neckline measurements and has no drawstring. The tab and loop pieces are fabric supports for separately sourced toggles and cord loops; their marked points require placement and secure attachment in a fitting. This pattern has not been sewn. Check hood visibility, reaching room, coat length and closure strength in cloth. Keep small detachable hardware away from children who might mouth it.
 

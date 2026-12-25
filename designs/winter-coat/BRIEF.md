@@ -44,6 +44,8 @@ The joining order below is a proposed method for this unsewn draft.
 ## Changes and what isn't modelled
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Geometry from Brian.** Only ЕМКО's proportions are kept.
 - **The back is cut on the fold**, without ЕМКО's centre seam; a vent isn't drafted.
 - **No side-seam shift, no belly dart, no pocket-line dart.** Brian's side seam stays where it is;

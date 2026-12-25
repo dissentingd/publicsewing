@@ -43,6 +43,8 @@ The button pairs are spaced from the waist, so that the belt always lies midway 
 
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **One-piece sleeves.** The source's have a second seam at the back. Raglan sleeves, usual on many trench coats, aren't offered: our raglan doesn't go with a lapel.
 - **One front flap,** cut for the side that laps over. Cut a second pair for a flap on each side.
 - **The collar's fall** is a plain strip collar and may need more curve at its outer edge to sit over a thick stand in heavy cloth.

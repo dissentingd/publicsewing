@@ -35,6 +35,8 @@ Named for that wider use: a long work overcoat (shop coat, lab coat, duster).
 ## Changes
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **The pencil pocket stands upright**; the source tilts it a little. **Pocket tops level.**
 - **Back on the fold**: the source has a CB seam ("for a whole back, take off ¼ inch").
 - **No back vent.** The flare gives the walking room.
