@@ -57,9 +57,12 @@ function imports(file, seen = new Set()) {
   return seen
 }
 
-const loaded = new Set()
+const libFiles = readdirSync(join(root, 'lib'), { recursive: true }).map((x) => `lib/${String(x).replaceAll('\\', '/')}`).filter((x) => x.endsWith('.mjs'))
+let traced
 /** What each design's drafting runs: { 'lib/x.mjs': { source, functions: [{ start, end, designs }] } } */
-export async function trace(files) {
+export const trace = () => (traced ??= runTrace(libFiles))
+async function runTrace(files) {
+  const loaded = new Set()
   const session = new Session()
   session.connect()
   await session.post('Profiler.enable')
@@ -69,7 +72,7 @@ export async function trace(files) {
   const { sets } = await import('../test/coat-checks.mjs')
   const urls = Object.fromEntries(files.map((f) => [pathToFileURL(join(root, f)).href, f]))
   const out = Object.fromEntries(files.map((f) => [f, new Map()]))
-  // What runs as the files load belongs to them all (a second trace finds them loaded: see `loaded`)
+  // What runs as the files load belongs to them all
   const { result: loading } = await session.post('Profiler.takePreciseCoverage')
   for (const s of loading) if (s.url.startsWith(pathToFileURL(root).href)) for (const fn of s.functions) if (fn.ranges[0].count) loaded.add(`${s.url} ${fn.ranges[0].startOffset}-${fn.ranges[0].endOffset}`)
   for (const d of designs) {
@@ -150,7 +153,7 @@ export async function plan(changes) {
   if (code.length && !all) {
     const live = code.filter(({ f }) => existsSync(join(root, f)))
     if (live.length < code.length) everything('a lib/ file was removed')
-    const traced = all ? {} : await trace(live.map(({ f }) => f))
+    const traced = all ? {} : await trace()
     for (const { f, hunks } of live) {
       if (all) break
       const now = readFileSync(join(root, f), 'utf8')
@@ -175,9 +178,8 @@ export async function plan(changes) {
       if (outside) {
         // Whoever runs this file, or runs one that imports it, may read what changed
         if (f === 'lib/spec.mjs') { everything('lib/spec.mjs, outside its functions'); break }
-        const importers = readdirSync(join(root, 'lib'), { recursive: true }).map((x) => `lib/${String(x).replaceAll('\\', '/')}`).filter((x) => x.endsWith('.mjs') && x !== f && x !== 'lib/spec.mjs' && imports(x).has(f))
-        const more = importers.length ? await trace(importers) : {}
-        for (const fns of Object.values(more)) for (const fn of fns) for (const d of fn.designs) ran.add(d)
+        const importers = libFiles.filter((x) => x !== f && x !== 'lib/spec.mjs' && imports(x).has(f))
+        for (const x of importers) for (const fn of traced[x]) for (const d of fn.designs) ran.add(d)
         for (const d of ran) users.add(d)
       }
       if (users.size) add([...users], `designs that run what changed in ${f}`)
