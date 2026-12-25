@@ -29,6 +29,16 @@ export function checkYoke(pattern) {
   return store
 }
 
+/** A bodice to the waist, as drawn, goes round the wearer's waist (half widths from the centre, without the lap) */
+export function checkBodiceWaist(pattern, prefix) {
+  const parts = pattern.parts[0]
+  const body = pattern.settings[0].measurements.waist
+  const y = pattern.setStores[0].get('yoke.back').waistY - 1
+  const half = (k) => Math.max(...parts[`${prefix}.${k}`].paths.seam.intersectsY(y).map((p) => p.x))
+  const waist = 2 * (half('frontBodice') + half('backBodice'))
+  assert.ok(waist > body * 1.03, `finished waist ${waist.toFixed(0)} on a body of ${body}`)
+}
+
 export function testYoke(label, Design, variants = { default: {} }, extra) {
   for (const [v, options] of Object.entries(variants)) {
     for (const [name, measurements] of Object.entries(sets)) {
