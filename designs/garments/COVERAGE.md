@@ -183,7 +183,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◇ Pareu _(Record island, fabric dimensions and wrapping method)_
 - **Whole body (one piece)**
   - **Dresses**
-    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless]
+    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar]
     - ● Shirtwaist dress [shirtwaist-dress]
     - ● Kimono-sleeve dress [kimono-dress]
     - ● Child's frock [frock]
@@ -396,8 +396,8 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Stand (band (`collar-stand`) | covered | `collar`, `neckBand` | barbers-coat, nightgown |  |
 | Shirt collar on a stand (`collar-shirt`) | covered | `collar` | dress-shirt |  |
 | Convertible (camp) collar (`collar-convertible`) | covered | `collar` | service-shirt |  |
-| Turn-down collar (`collar-turndown`) | covered | `collar`, `neckBand` | work-shirt, button-middy |  |
-| Flat (Peter Pan) collar (`collar-flat`) | covered | `flatCollar` | childs-dress |  |
+| Turn-down collar (`collar-turndown`) | covered | `collar`, `neckBand`, `hiddenStand` | work-shirt, button-middy, winter-coat |  |
+| Flat (Peter Pan) collar (`collar-flat`) | covered | `flatCollar`, `halfCollar` | childs-dress, shift-dress |  |
 | Sailor collar (`collar-sailor`) | covered | `sailorCollar` | middy-blouse |  |
 | Notched lapel and collar (`collar-notched`) | covered | `lapel`, `jacketLayout`, `collar` | suit-jacket, tailored-jacket |  |
 | Peak lapel (`collar-peak`) | covered | `lapel`, `jacketLayout` | womens-box-coat, tailored-jacket |  |

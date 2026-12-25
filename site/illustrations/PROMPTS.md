@@ -762,6 +762,16 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 > waist, pockets, gathers, prints or trim, a person.
 
 
+### shift-dress.half-collar: Shift dress, half collar
+> A women's **simple shift dress** in plain navy cotton or linen, **to the knee**, hanging **straight from the shoulders**
+> with **no waist seam and no waist shaping**, widening a little toward the hem. **A flat white collar on the front only**:
+> two halves with **rounded ends that just meet at the centre front**, each running up along the neckline and **ending at the
+> shoulder seam**, lying completely flat. The back of the neck, just visible inside, is plain, with **no collar behind the
+> neck**. **Short set-in sleeves** with a narrow band. Shown flat, front view.
+>
+> Leave out: a collar round the back of the neck, a collar that stands up, pointed collar ends, a front opening or buttons,
+> bust darts, a seam across the chest, a belt, pockets, gathers, a person.
+
 ### shift-dress.scoop: Shift dress, scoop neck
 > A women's **simple shift dress** in plain cotton or linen (navy, rust or sage), **to the knee**,
 > hanging **straight from the shoulders** with **no waist seam and no waist shaping**, widening a

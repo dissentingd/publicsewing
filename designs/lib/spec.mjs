@@ -16,6 +16,7 @@ import {
   draftCoatHem,
   draftCollar,
   draftWingCollar,
+  draftHiddenStand,
   draftShawl,
   draftNotchLapel,
   draftBackVent,
@@ -56,6 +57,7 @@ import {
   neckBandPart,
   sailorCollarPart,
   flatCollarPart,
+  halfCollarPart,
 } from './yoke.mjs'
 import { brian } from '../blocks/brian.mjs'
 import { bent } from '../blocks/bent.mjs'
@@ -110,6 +112,8 @@ export const operations = {
   collar: { run: draftCollar, literal: ['key', 'title'] },
   // A one-piece standing collar with turned-out wings (a formal shirt's)
   wingCollar: { run: draftWingCollar, literal: ['title'] },
+  // A turn-down collar divided under its fold: `piece` stand or fall
+  hiddenStand: { run: draftHiddenStand, literal: ['title', 'piece'] },
   markPocket: { run: (sh, { id, pocket }) => markPocket(sh, id, pocket), literal: ['id'] },
   store: { run: ({ store }, { key, value }) => store.set(key, value), literal: ['key'] },
   // A block's piece as it is, with our title in place of its own and no logo (Bibi's pieces)
@@ -345,6 +349,9 @@ const factories = {
   // A flat (Peter Pan) collar traced from the joined neck: `width`, `round` expressions in mm, `lap` degrees
   flatCollar: (p, ctx) =>
     flatCollarPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ width: p.width, lap: p.lap, round: p.round }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),
+  // A half collar, on the front only, shoulder seam to CF: `width`, `round` expressions in mm
+  halfCollar: (p, ctx) =>
+    halfCollarPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ width: p.width, round: p.round }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),
   // A sailor collar on a yoke garment's V neck: `depth` below the CB neck, `width` out from CB
   sailorCollar: (p, ctx) =>
     sailorCollarPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ depth: p.depth, width: p.width }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),

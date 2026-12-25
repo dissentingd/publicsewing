@@ -133,9 +133,9 @@ elements:
   collar-convertible:
     { name: Convertible (camp) collar, group: collar, status: covered, lib: [collar], seen: [service-shirt] }
   collar-turndown:
-    { name: Turn-down collar, one piece, group: collar, status: covered, lib: [collar, neckBand], seen: [work-shirt, button-middy] }
+    { name: Turn-down collar, one piece, group: collar, status: covered, lib: [collar, neckBand, hiddenStand], seen: [work-shirt, button-middy, winter-coat] }
   collar-flat:
-    { name: Flat (Peter Pan) collar, group: collar, status: covered, lib: [flatCollar], seen: [childs-dress] }
+    { name: Flat (Peter Pan) collar, group: collar, status: covered, lib: [flatCollar, halfCollar], seen: [childs-dress, shift-dress] }
   collar-sailor:
     { name: Sailor collar, group: collar, status: covered, lib: [sailorCollar], seen: [middy-blouse] }
   collar-notched:

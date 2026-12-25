@@ -972,6 +972,91 @@ export function draftCollar(sh, { target, spring = 0, turn = null, buttons = nul
 }
 
 /**
+ * A turn-down collar with a hidden stand: the collar divided on a curve just under its fold, `height` above the
+ * neck seam at CB and meeting that seam `reach` (0-1) of the way to the front, so that the join never shows. The
+ * two then curve apart, as one piece can't: the stand turns `standTurn` degrees in to the neck, the fall
+ * `fallTurn` the other way, over the same stretch. `piece`: `stand` or `fall`, both on the fold at CB, with a
+ * notch where the stand ends. The rest as `draftCollar`. Store: `coat.collar` (the whole neck edge, from
+ * the fall) and `coat.hiddenStand` { stand, fall }, the join's length on each.
+ */
+export function draftHiddenStand(sh, { piece, target, width, height, reach, standTurn, fallTurn, point, nr, title: label }) {
+  const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
+  const S = target * reach
+  const rad = Math.PI / 180
+  const divide = (s) => (s < S ? height * (1 - (s / S) ** 2) : 0) // the join, down from the neck seam
+  // Bend the flat collar: heading `k` radians a mm up to S, straight on after it; lengths kept on the line `v0`
+  const bend = (k, v0) => (s, v) => {
+    const a = k * Math.min(s, S)
+    const x = Math.abs(k) < 1e-9 ? Math.min(s, S) : Math.sin(a) / k
+    const y = Math.abs(k) < 1e-9 ? 0 : -(1 - Math.cos(a)) / k
+    const on = Math.max(0, s - S)
+    return new Point(x + on * Math.cos(a) + (v - v0) * Math.sin(a), y - on * Math.sin(a) + (v - v0) * Math.cos(a))
+  }
+  // A smooth path through f(s), from a to b, as cubics that keep its direction at each join
+  const trace = (path, f, a, b, n = 4) => {
+    const h = (b - a) / n
+    const e = 0.01 * Math.sign(h)
+    for (let i = 0; i < n; i++) {
+      const [s, t] = [a + i * h, a + (i + 1) * h]
+      const [p, q] = [f(s), f(t)]
+      const [p1, q1] = [f(s + e), f(t - e)]
+      const m = h / 3 / e
+      path.curve(new Point(p.x + (p1.x - p.x) * m, p.y + (p1.y - p.y) * m), new Point(q.x + (q1.x - q.x) * m, q.y + (q1.y - q.y) * m), q)
+    }
+    return path
+  }
+  const stand = bend((-standTurn * rad) / S, 0)
+  const joinOf = (f) => trace(new Path().move(f(0, divide(0))), (s) => f(s, divide(s)), 0, S)
+  const join = joinOf(stand).length()
+  // The fall's own bend, about the line that makes its join as long as the stand's
+  let [lo, hi] = [-width, width]
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2
+    if (joinOf(bend((fallTurn * rad) / S, m)).length() > join) lo = m
+    else hi = m
+  }
+  const fall = bend((fallTurn * rad) / S, (lo + hi) / 2)
+  let outline
+  let foldAt
+  if (piece === 'stand') {
+    points.cbNeck = stand(0, 0)
+    points.cbJoin = stand(0, height)
+    points.standEnd = stand(S, 0)
+    paths.neck = trace(new Path().move(points.cbNeck), (s) => stand(s, 0), 0, S).hide()
+    outline = joinOf(stand).join(paths.neck.reverse())
+    foldAt = [points.cbJoin, points.cbNeck]
+    snippets.standEnd = new Snippet('notch', points.standEnd)
+  } else {
+    points.cbJoin = fall(0, height)
+    points.cbOuter = fall(0, width)
+    points.standEnd = fall(S, 0)
+    points.frontNeck = fall(target, 0)
+    points.outerEnd = fall(target, width)
+    points.tip = points.outerEnd.shift(fallTurn, point)
+    const outer = trace(new Path().move(points.cbOuter), (s) => fall(s, width), 0, S).line(points.tip)
+    paths.neck = joinOf(fall).line(points.frontNeck).hide()
+    outline = outer.clone().line(points.frontNeck).join(paths.neck.reverse())
+    foldAt = [points.cbOuter, points.cbJoin]
+    snippets.standEnd = new Snippet('notch', points.standEnd)
+    store.set('coat.collar', { neck: S + points.standEnd.dist(points.frontNeck), target })
+    store.set('coat.hiddenStand', { stand: join, fall: joinOf(fall).length(), outer: outer.length() - point })
+  }
+  paths.seam = outline.clone().close().addClass('fabric')
+  if (sa) {
+    const off = outline.offset(sa)
+    paths.sa = new Path().move(foldAt[0]).line(off.start()).join(off).line(foldAt[1]).addClass('fabric sa')
+  }
+  macro('cutonfold', { from: foldAt[0], to: foldAt[1], grainline: true })
+  store.cutlist.setCut([
+    { cut: 2, from: 'fabric', onFold: true },
+    { cut: 1, from: 'interfacing', onFold: true },
+  ])
+  const mid = piece === 'stand' ? stand(S * 0.3, divide(S * 0.3) * 0.5) : fall(target * 0.45, height + (width - height) * 0.35)
+  title(macro, { at: mid, nr, title: label, scale: piece === 'stand' ? 0.25 : 0.5 })
+  return part
+}
+
+/**
  * A wing collar, on the fold at CB: a standing band in one with the wings that turn out at the
  * front. Its neck edge (`target` long, `rise` higher at the front than at CB) runs to the front
  * edge; the band is `width` high at CB and `front` high at CF, where the wing starts, with a

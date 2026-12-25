@@ -767,6 +767,13 @@ export function sailorCollarPart({ name, after, nr, size, enabled = () => true }
   }
 }
 
+/** Carry `path` on from p (heading a degrees) to q (heading c) in one smooth part of a ring */
+function ringArc(path, p, a, q, c) {
+  const turn = (((c - a) % 360) + 360) % 360
+  const k = ((4 / 3) * Math.tan((turn * Math.PI) / 720) * p.dist(q)) / (2 * Math.sin((turn * Math.PI) / 360))
+  return path.curve(p.shift(a, k), q.shift(c + 180, k), q)
+}
+
 /**
  * A flat (Peter Pan) collar on a yoke garment's round neck: its neck edge is the garment's own, the back
  * and the front laid together at the neck point, so that it lies flat on the shoulders. The front is
@@ -806,12 +813,7 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
       points.cbOuter = points.cbNeck.shift(ends[0] - 90, width)
       points.shoulderOuter = hb.shift(ends[1] - 90, width)
       points.cfOuter = points.cfNeck.shift(ends[2] - 90, width)
-      const arc = (path, p, a, q, c) => {
-        // A smooth quarter or so of a ring from p (heading a) to q (heading c)
-        const turn = (((c - a) % 360) + 360) % 360
-        const k = ((4 / 3) * Math.tan((turn * Math.PI) / 720) * p.dist(q)) / (2 * Math.sin((turn * Math.PI) / 360))
-        return path.curve(p.shift(a, k), q.shift(c + 180, k), q)
-      }
+      const arc = ringArc
       const outer = arc(arc(new Path().move(points.cbOuter), points.cbOuter, ends[0], points.shoulderOuter, ends[1]), points.shoulderOuter, ends[1], points.cfOuter, ends[2])
       const open = options.opening === 'back'
       const r = Math.min(round, width * 0.85)
@@ -848,6 +850,65 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
         store.cutlist.setCut([{ cut: 2, from: 'fabric', onFold: true }, { cut: 1, from: 'interfacing', onFold: true }])
       }
       title(macro, { at: points.shoulderNeck.shiftFractionTowards(points.shoulderOuter, 0.5), nr, title: 'flatCollar', scale: 0.25 })
+      return part
+    },
+  }
+}
+
+/**
+ * A half collar: a flat collar on the front only, from the shoulder seam to CF, in two halves that meet there
+ * (cut 4). Its neck edge is the front's own neckline and its shoulder edge lies along the front's shoulder,
+ * `width` out from the neck point, caught in the shoulder seam. `size(sh)` gives { width, round }: the
+ * width at CF too, and the radius rounding its corner there. Store: `yoke.halfCollar`.
+ */
+export function halfCollarPart({ name, after, nr, size, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: (sh) => {
+      const { paths, Path, points, store, sa, macro, options, part } = sh
+      if (!enabled(options)) return part.hide()
+      const { width, round } = size(sh)
+      const f = store.get('yoke.front')
+      const neck = mapPath(f.neckPath, Path) // neck point -> CF
+      points.neckPoint = neck.start()
+      points.cfNeck = neck.end()
+      // Along the shoulder, short of its end
+      const w = Math.min(width, f.shoulder * 0.9)
+      points.shoulderOuter = points.neckPoint.shiftTowards(f.shoulderTip, w)
+      points.cfOuter = points.cfNeck.shift(-90, width)
+      const r = Math.min(round, width * 0.85)
+      // From CF, where the outer edge runs level, round to the shoulder, square to it
+      const up = points.neckPoint.angle(points.shoulderOuter) + 90
+      // A square neck's corner: round it at the collar's full width, or the collar would pinch there
+      const bend = f.neckPath.ops.length === 3 && f.neckPath.ops.every((op) => op.type !== 'curve') ? f.neckPath.ops[1].to : null
+      const turnsIn = bend && Math.abs(points.neckPoint.angle(bend) - bend.angle(points.cfNeck)) > 45
+      let outer = new Path().move(points.cfOuter)
+      if (turnsIn) {
+        points.cornerOuter = bend.shift(-45, width)
+        outer = ringArc(ringArc(outer, points.cfOuter, 0, points.cornerOuter, 45), points.cornerOuter, 45, points.shoulderOuter, up)
+      } else outer = ringArc(outer, points.cfOuter, 0, points.shoulderOuter, up)
+      const corner = outer.shiftAlong(r)
+      points.cfRound = points.cfOuter.shiftTowards(points.cfNeck, r)
+      const edge = new Path()
+        .move(points.cfNeck)
+        .line(points.cfRound)
+        .curve(points.cfRound.shiftFractionTowards(points.cfOuter, 0.55), corner.shiftFractionTowards(points.cfOuter, 0.55), corner)
+        .join(outer.split(corner)[1])
+        .line(points.neckPoint)
+      paths.neck = neck.clone().hide()
+      const outline = edge.join(neck)
+      paths.seam = outline.clone().close().addClass('fabric')
+      if (sa) paths.sa = outline.offset(sa).close().addClass('fabric sa')
+      // Its narrowest, neck edge to outer edge (away from the rounded corner), for the checks
+      const at = (path, k) => path.shiftAlong(Math.min(Math.max(path.length() * k, 0.01), path.length() - 0.01))
+      const out = Array.from({ length: 41 }, (_, i) => at(outer, i / 40)).filter(Boolean)
+      const least = Math.min(...Array.from({ length: 21 }, (_, i) => at(neck, i / 20)).filter(Boolean).map((q) => Math.min(...out.map((o) => o.dist(q)))))
+      store.set('yoke.halfCollar', { neck: neck.length(), target: f.neck, shoulder: w, least: least / width })
+      macro('grainline', { from: points.cfRound.shift(0, 12), to: points.cfNeck.shift(0, 12).shift(-90, 5) })
+      store.cutlist.setCut([{ cut: 4, from: 'fabric' }, { cut: 2, from: 'interfacing' }])
+      points.titleAt = points.cfNeck.shiftFractionTowards(points.shoulderOuter, 0.4).shift(-90, width * 0.35)
+      title(macro, { at: points.titleAt, nr, title: 'halfCollar', scale: 0.25 })
       return part
     },
   }

@@ -816,7 +816,7 @@ options:
   neckFinish:
     title: Neck finish
     description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar }
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only) }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.
@@ -867,6 +867,17 @@ options:
     description: >
       How far the front of the flat collar is lapped over the back at the shoulder when it's drafted. More
       makes the collar roll up a little at the neck; 0 lies quite flat.
+  halfCollarWidth:
+    title: Half collar width
+    description: Width of the front-only collar, as a share of the neck.
+  hiddenStand:
+    title: Hidden stand
+    description: >
+      Cut the turn-down collar in two just under its fold. The join doesn't show when it's worn; the collar
+      sits closer to the neck and its edge lies lower.
+  hiddenStandHeight:
+    title: Hidden stand height
+    description: Height of the hidden stand at the centre back, as a share of the collar's width.
   funnel:
     title: Funnel collar
     description: A tall collar standing up to the chin, buttoned closed, in place of the turn-down collar.
@@ -1502,6 +1513,8 @@ parts:
   facing: Facing
   collar: Collar
   flatCollar: Flat collar
+  halfCollar: Half collar
+  hiddenStand: Hidden stand
   sleeve: Sleeve
   topsleeve: Top sleeve
   undersleeve: Under sleeve
