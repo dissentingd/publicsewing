@@ -1,4 +1,4 @@
-// Every coat that offers the settings: the seams that join front to back still match, with each of its collars and
+// Every coat, waistcoat and cape that offers the settings: the seams that join front to back still match, with each of its collars and
 // sleeves. A few sizes, the measured front shorter, longer and at the limit, and each setting at its limits; each
 // design's own tests cover the rest
 import { test } from 'node:test'
@@ -17,6 +17,7 @@ for (const id of readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.y
   if (!offered.fitMeasured?.bool) continue
   const styles = [{}]
   if (offered.collarStyle?.list.includes('shawl')) styles.push({ collarStyle: 'shawl' })
+  if (offered.capePieces?.list) styles.push({ capePieces: 'one' })
   if (offered.sleeveStyle?.list.includes('raglan')) styles.push({ sleeveStyle: 'raglan', collarStyle: 'military', buttonTop: -4 })
   test(`${id}: the figure settings keep the seams`, () => {
     assert.ok(Design.patternConfig.optionalMeasurements.includes('hpsToWaistFront'), 'the front measurement is asked for')
@@ -28,6 +29,21 @@ for (const id of readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.y
         const measurements = share ? { ...sets[set], hpsToWaistFront: sets[set].hpsToWaistBack * share } : sets[set]
         const store = checkClean(new Design({ measurements, sa: 10, options: { ...style, ...figure } }).draft())
         const at = `${set} ${JSON.stringify({ ...style, ...figure, share })}`
+        const cape = store.get('cape.seams', null)
+        if (cape) {
+          // No body: the shoulders sew together, and the length goes on the hem at CF or CB
+          near(cape.shoulder[0], cape.shoulder[1], 0.5, `${at}: shoulder seams`)
+          near(cape.side[0], cape.side[1], 1, `${at}: side seams`)
+          const plain = checkClean(new Design({ measurements, sa: 10, options: { ...style, fitMeasured: false } }).draft()).get('cape.seams')
+          const scale = measurements.hpsToWaistBack
+          const { fitStance = 0, fitBack = 0, fitChest = 0 } = figure ?? {}
+          const measured = measurements.hpsToWaistFront - scale
+          near(cape.hemCf - plain.hemCf, measured + scale * (fitChest + Math.max(0, -fitStance)), 2, `${at}: front length`)
+          near(cape.hemCb - plain.hemCb, scale * (fitBack + Math.max(0, fitStance)), 2, `${at}: back length`)
+          const c = store.get('coat.collar')
+          near(c.neck, c.target, 1, `${at}: collar`)
+          continue
+        }
         near(store.get('coat.front').shoulder, store.get('coat.back').shoulder, 0.5, `${at}: shoulder seams`)
         const [f, b] = ['front', 'back'].map((s) => store.get(`raglan.sleeve.${s}`, null))
         if (f && b) near(f.overarm, b.overarm, store.get(['fit', 'moved'], false) ? 0.5 : f.overarm * 0.01, `${at}: over-arm seam`)

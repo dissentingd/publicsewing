@@ -38,6 +38,7 @@ function adjust(sh, side) {
   const open = Math.max(0, stance)
   if (Math.abs(longer) < 0.01 && open < 0.01) return
 
+  store.set(['fit', 'added', side], { longer, open }) // a cape, which has no body, takes it at the hem (lib/cape.mjs)
   store.set(['fit', 'moved'], true) // a raglan sleeve trues its over-arm seam to it (lib/raglan.mjs)
   const B = points.armholePitch.clone() // on the armhole, level with the cut
   const neck = points[side === 'back' ? 'cbNeck' : 'cfNeck'].clone()
