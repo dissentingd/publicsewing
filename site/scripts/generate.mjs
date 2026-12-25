@@ -32,6 +32,7 @@ import { readSpec } from '../../designs/lib/load-spec.mjs'
 import { categories } from '../../designs/lib/categories.mjs'
 import { designGroups } from '../catalog-sections.mjs'
 import { linkTerms, termNames } from '../learn-terms.mjs'
+import { adviceFor, beforeYouSew, patternFacts } from '../../designs/lib/before-you-sew.mjs'
 import { designFromSpec } from '../../designs/lib/spec.mjs'
 import { mappedDesigns, validateConstruction } from '../../designs/tools/validate-construction.mjs'
 import { sets, stoutSets } from '../../designs/test/coat-checks.mjs'
@@ -318,11 +319,19 @@ function conditionalSteps(construction, id) {
 }
 
 const learnTerms = termNames(readFileSync(out('docs', 'learn.mdx'), 'utf8'))
+// "Before you sew" comes from designs/before-you-sew.yaml and the drafted pattern, not the brief
+const beforeData = parse(readFileSync(join(designsDir, 'before-you-sew.yaml'), 'utf8'))
+function beforeSection(id) {
+  const { Design } = designFromSpec(specs[id])
+  const pattern = new Design({ measurements: sets[specs[id].about.preview ?? 'cisMaleAdult38'], sa: 10, complete: true }).draft()
+  const text = beforeYouSew(adviceFor(beforeData, id), patternFacts(Design, pattern, labelData.parts), { buttonOption: Boolean(specs[id].options?.buttons) })
+  return linkTerms(`## Before you sew {#before-you-sew}\n\n${text}`, learnTerms)
+}
+
 function briefSections(brief, id) {
   const converted = mdx(brief, id)
   const sections = converted.split(/(?=^## )/m)
   const pieces = []
-  const before = []
   const construction = []
   const background = []
   for (const section of sections) {
@@ -330,7 +339,6 @@ function briefSections(brief, id) {
     if (/^Pieces.*construction/i.test(heading)) construction.push(section)
     else if (/^Pieces\b/i.test(heading)) pieces.push(section)
     else if (/^Construction\b/i.test(heading)) construction.push(section)
-    else if (/^Before you sew\b/i.test(heading)) before.push(section)
     else {
       const label = /^What (?:the source|the sources|Mitchell)\b/i.test(heading) ? 'What Source Shows'
         : /^How (?:it|the source) maps\b|^Mapping\b/i.test(heading) ? 'How It Maps'
@@ -343,9 +351,8 @@ function briefSections(brief, id) {
   // Fixed anchors for the page's section links, however the brief words its headings
   const anchor = (list, name) => { if (list.length) list[0] = list[0].replace(/^## (.+)$/m, `## $1 {#${name}}`) }
   anchor(pieces, 'pieces')
-  anchor(before, 'before-you-sew')
   anchor(construction, 'construction')
-  return { pieces: pieces.join('\n'), before: linkTerms(before.join('\n'), learnTerms), construction: linkTerms(construction.join('\n'), learnTerms), background: background.join('\n') }
+  return { pieces: pieces.join('\n'), construction: linkTerms(construction.join('\n'), learnTerms), background: background.join('\n') }
 }
 
 const newRows = () => Object.fromEntries(categories.map((c) => [c.id, []]))
@@ -518,7 +525,8 @@ ids.forEach((id, i) => {
   const info = order.find((o) => o.id === id) ?? { garment: about.description, source: about.source }
   const brief = readFileSync(join(designsDir, id, 'BRIEF.md'), 'utf8')
   const sections = briefSections(brief, id)
-  const { pieces, before, background } = sections
+  const { pieces, background } = sections
+  const before = beforeSection(id)
   const construction = conditionalSteps(sections.construction, id)
   const drapeSrc = join(designsDir, 'drape', id)
   const renders = existsSync(drapeSrc) ? readdirSync(drapeSrc).filter((f) => /\.png$/.test(f)).sort() : []

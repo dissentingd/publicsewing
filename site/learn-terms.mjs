@@ -26,7 +26,7 @@ export const phrases = {
   'princess-seam': 'princess(?: seams?| panels?)?',
   'raglan-sleeve': 'raglan(?: sleeves?| seams?)?',
   'ease-pleat': 'ease (?:pleat|fold)',
-  quarter: '(?:matching|into|in) quarters|quarter to quarter|quarter the',
+  quarter: '(?:matching|into|in) quarters|quarter to quarter|quarter(?= (?:the|each|both|every))',
   'set-in': '[Ss]et (?:the |each |in the )?(?:\\w+ )?sleeves?|set them into the armholes?',
   'bag-out': 'bag (?:it )?out|bag to the coat',
   wadding: 'wadding|batting',
