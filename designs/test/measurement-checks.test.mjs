@@ -29,6 +29,9 @@ test('everything in the wrong units', () => {
 test('lengths out of order', () => {
   assert.match(measurementProblems({ ...men42, waistToKnee: men42.waistToFloor + 10 }).join(' '), /Waist to knee should be shorter than waist to floor/)
 })
+test('a front length badly out from the back', () => {
+  assert.match(measurementProblems({ ...men42, hpsToWaistFront: men42.hpsToWaistBack * 1.5 }).join(' '), /HPS to waist front looks large beside HPS to waist back/i)
+})
 test('a measurement left out is not a problem', () => assert.deepEqual(measurementProblems({ chest: 1000 }), []))
 test('HPS reads as HPS', () => {
   assert.match(measurementProblems({ ...men42, hpsToWaistBack: 100 }).join(' '), /HPS to waist back looks small beside chest/)

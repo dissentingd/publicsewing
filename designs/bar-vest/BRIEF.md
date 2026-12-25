@@ -33,6 +33,10 @@ A bartender's white jacket: short, waisted, with pointed fronts.
 | Pockets | rounded patches at the breast line (27) and the waist (36) | 42% × 42% and 50% × 40% of the front chest width |
 
 ## Changes
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Sleeveless by default**, as the name says. The armholes are bound (bias) when there are
   no sleeves; the option adds the work-coat sleeve.
 - **Back on the fold**: the source shapes a CB seam ¾" in at the waist. All the waist

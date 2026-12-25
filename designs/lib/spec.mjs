@@ -60,6 +60,7 @@ import {
   halfCollarPart,
 } from './yoke.mjs'
 import { brian } from '../blocks/brian.mjs'
+import { FIT_OPTIONS } from '../blocks/fit.mjs'
 import { bent } from '../blocks/bent.mjs'
 import { titan } from '../blocks/titan.mjs'
 import { breanna } from '../blocks/breanna.mjs'
@@ -733,7 +734,14 @@ export function designFromSpec(spec) {
       for (const m of operations[name].measurements ?? []) if (!measurements.includes(m)) measurements.push(m)
     }
     options = { ...options, ...ctx.options(p) }
+    // The men's blocks read the figure settings themselves (blocks/fit.mjs): a design that defines them gets
+    // them on its front, with the front measurement they can use
+    const fits = /^(brian|bent)\.front$/.test(p.from ?? '') ? FIT_OPTIONS.filter((k) => k in allOptions) : []
+    for (const k of fits) options[k] ??= allOptions[k]
     if (measurements.length) part.measurements = measurements
+    // Used when the wearer has entered them; the design drafts without
+    const optional = [...(p.optionalMeasurements ?? []), ...(spec.options?.fitMeasured?.bool ? fits.filter((k) => k === 'fitMeasured').map(() => 'hpsToWaistFront') : [])]
+    if (optional.length) part.optionalMeasurements = [...new Set(optional)]
     if (Object.keys(options).length) part.options = options
     part.draft = (sh) => {
       // `if:` an option expression; when false the piece isn't cut (as a block part hides itself:

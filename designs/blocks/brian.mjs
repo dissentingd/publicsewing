@@ -4,9 +4,10 @@
 // cfWaist, armholeHollow, armholePitch, ...). The coat operations (lib/coat.mjs) add cfHem,
 // cbHem, cfSeat, sideWaist, seat and hem.
 import { back, front } from '@freesewing/brian'
+import { fitted } from './fit.mjs'
 
 export const brian = {
-  parts: { back, front },
+  parts: fitted({ back, front }),
   landmarks: {
     underarm: 'armhole', // side seam meets the armhole
     neckPoint: 's3CollarSplit', // shoulder seam meets the neckline (Brian's hps, moved by s3Collar)
