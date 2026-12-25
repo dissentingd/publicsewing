@@ -56,7 +56,7 @@ options:
   # The cap and bell sleeves are ours, not Pivnick's
   capSleeveLength: { pct: 14, min: 9, max: 24, of: shoulderToWrist, menu: style } # at the shoulder
   capSleeveStart: { pct: 35, min: 20, max: 50, menu: style } # x the shorter armhole half, up from the underarm
-  bellLength: { pct: 62, min: 30, max: 105, of: shoulderToWrist, menu: style } # from the top of the cap: just below the elbow
+  bellLength: { pct: 62, min: 30, max: 105, of: shoulderToWrist, menu: style } # from the top of the cap: to about the elbow
   bellFlare: { pct: 80, min: 20, max: 160, menu: style } # x the sleeve's width, added at the hem
   sideSlit: { pct: 0, min: 0, max: 30, menu: style }
   hemCorner: { pct: 0, min: 0, max: 100, menu: style }
@@ -92,7 +92,7 @@ variants:
     options: { sleeves: cap }
   bell-sleeves:
     name: Bell sleeves
-    description: "Sleeves smooth over the shoulder that flare evenly to a wide, loose hem just below the elbow, with no band."
+    description: "Sleeves smooth over the shoulder that flare evenly to a wide, loose hem at about the elbow, with no band."
     options: { sleeves: bell }
   scoop:
     name: Scoop neck

@@ -51,7 +51,7 @@ Added 2026-12-25, ours, not Pivnick's; both start from the fitted sleeve and hav
 |---|---|---|
 | Cap: length at the shoulder | 14% of shoulder to wrist (about 8 cm on a women's 36) | `capSleeveLength` (9 to 24%) |
 | Cap: where it starts | 35% of the shorter armhole half, up from the underarm, notched on front and back | `capSleeveStart` (20 to 50%) |
-| Bell: length | 62% of shoulder to wrist, just below the elbow | `bellLength` (30 to 105%) |
+| Bell: length | 62% of shoulder to wrist, to about the elbow | `bellLength` (30 to 105%) |
 | Bell: flare | the hem 80% wider than the sleeve at the underarm | `bellFlare` (20 to 160%) |
 
 - **Cap:** the top of the fitted cap, tapering to a point at each end. It's cut double and seamed along its curved hem. The armhole
@@ -62,7 +62,13 @@ Added 2026-12-25, ours, not Pivnick's; both start from the fitted sleeve and hav
 ### What we took
 Both sleeves are inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the
 maintainer's own copy, in copyright: the ideas of spreading a sleeve from its cap and of a cap sleeve cut from the
-top of a fitted one. The proportions, the cap sleeve's start and double layer, and the drafting are ours. Neither has been sewn or draped.
+top of a fitted one. The proportions, the cap sleeve's start and double layer, and the drafting are ours. Neither has been sewn.
+
+### Draped (2026-12-25)
+One 3D drape of each on a women's 36, in linen. Both sleeves sew into the armhole and hang without pulling. The cap covers the
+point of the shoulder and leaves the underarm bare; its edge stands a little away from the arm. The bell flares smoothly
+from the shoulder and, in linen, stands out more than it folds: use a softer cloth, or less `bellFlare`, for a quieter
+sleeve. With the arms lowered both press at the underarm, as this dress does with its plain sleeves.
 
 ## Changes and what isn't modelled
 - **No waist darts**: the shift is the foundation without its optional darts.
