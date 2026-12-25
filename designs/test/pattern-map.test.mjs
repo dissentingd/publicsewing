@@ -7,12 +7,13 @@ import { strict as assert } from 'node:assert'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { loadDesign, measurementSet } from '../tools/render.mjs'
 import { mapFor, resolve } from '../lib/pattern-map.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
 const variants = JSON.parse(readFileSync(new URL('tools/variants.json', root), 'utf8'))
 const designs = readdirSync(root).filter((d) => existsSync(new URL(`${d}/src/index.mjs`, root)))
 
-for (const d of designs) {
+for (const d of only(designs)) {
   const Design = await loadDesign(d)
   const map = mapFor(Design)
   if (!map) continue

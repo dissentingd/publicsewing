@@ -10,6 +10,7 @@ import { sets, checkClean } from './coat-checks.mjs'
 import { checkKnitClean } from './knit-checks.mjs'
 import { checkNobleClean } from './bodice-checks.mjs'
 import { babies } from '../sizes/babies.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
 const designs = readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root)))
@@ -26,7 +27,7 @@ function drawn(Design, measurements, options) {
   return JSON.stringify(out)
 }
 
-for (const d of designs) {
+for (const d of only(designs)) {
   const file = new URL(`${d}/spec.yaml`, root)
   const spec = readSpec(file)
   for (const [key, v] of Object.entries(spec.variants ?? {})) {

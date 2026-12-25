@@ -59,7 +59,8 @@ Work in `designs/`, with one commit per garment. Stage files by name.
     your notes on what cost time.
 
 `$S` is any scratch directory outside the repo, not `designs/tools/_*` or another folder inside
-it. Run the full `npm test` (several minutes, in the background) only before a push.
+it. Run `npm run test:affected` (in the background) before a push: it tests what your changes can
+affect, as the pull request will. The full `npm test` runs nightly, so you rarely need it.
 
 ## Pattern maps (piece numbers, seam codes, stitch key)
 The chore coat has one (the boys' work coat inherits it); [PATTERN_MAP_ROLLOUT.md](PATTERN_MAP_ROLLOUT.md) is the plan and
