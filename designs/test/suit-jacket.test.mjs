@@ -5,7 +5,9 @@ import { sets, checkClean, near } from './coat-checks.mjs'
 
 const variants = {
   default: {},
-  slightCollar: { fallCurve: 0 },
+  slightCollar: { fallCurve: 0, collarEnd: 0 },
+  shortEnd: { collarEnd: 0.6 },
+  longEnd: { collarEnd: 2, fallCurve: 0 },
   mostCurve: { fallCurve: 30 },
   simple: { sleeveCut: 'simple' },
   // wide arm and cuff, a long vent, a straight sleeve and the most cap ease
@@ -27,6 +29,13 @@ for (const [v, options] of Object.entries(variants)) {
       near(get('coat.front').shoulder, get('coat.back').shoulder, 0.5, 'shoulder seams')
       near(get('coat.collar').neck, get('coat.collar').target, 1, 'collar vs neckline')
       assert.ok(get('coat.lapel').breakY > front0(pattern).cfNeck.y, 'lapel breaks below the neck')
+      // The collar's front end: in proportion to the lapel's notch edge, and the collar no deeper on the way
+      const o = pattern.settings[0].options
+      const c = pattern.parts[0]['jacket.collar'].points
+      const end = c.frontNeck.dist(c.tip)
+      if (o.collarEnd > 0) near(end, Math.min(get('coat.lapel').notch * o.collarEnd, end), 0.5, 'collar end')
+      if (o.collarEnd === 1.2) assert.ok(end < 1.25 * get('coat.lapel').notch, `collar end ${end.toFixed(1)} beside a notch edge ${get('coat.lapel').notch.toFixed(1)}`)
+      assert.ok(end < c.cbNeck.dist(c.cbOuter) * 1.2, 'the end no longer than the back is deep')
       const cap = get('library.topsleeve.sleevecapLength') ?? get('library.twoPartSleeve.sleevecapLength')
       const target = get('library.twoPartSleeve.sleevecapTarget')
       assert.ok(cap > 0 && target > 0, 'sleeve cap fitted')
