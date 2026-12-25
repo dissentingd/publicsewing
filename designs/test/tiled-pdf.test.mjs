@@ -9,6 +9,7 @@ import { loadDesign, measurementSet } from '../tools/render.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
 import { toTiledPdf, papers } from '../lib/export/pdf.mjs'
 import { mapData } from '../lib/pattern-map.mjs'
+import { only } from './only.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml')))
@@ -16,7 +17,7 @@ const MM = 25.4 / 72
 const EDGE = 12
 const length = (pts) => pts.reduce((sum, p, i) => sum + Math.hypot(p[0] - pts[(i + 1) % pts.length][0], p[1] - pts[(i + 1) % pts.length][1]), 0)
 
-for (const name of designs) {
+for (const name of only(designs)) {
   test(`tiled PDF ${name}`, async () => {
     const Design = await loadDesign(name)
     for (const [size, paper] of [['cisFemaleAdult34', 'a4'], ['stoutMale48', 'letter'], ['usdaGirlC5', 'letter']]) {

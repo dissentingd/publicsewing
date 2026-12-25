@@ -1,0 +1,60 @@
+# Every test, on main: nightly when main has changed since the last night, and by hand from the Actions
+# tab. Pull requests run only what they can affect (test.yml), so this is what catches a missed link.
+name: full suite
+
+on:
+  schedule:
+    - cron: '17 7 * * *' # 07:17 UTC, about 2 am US Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: designs
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      changed: ${{ steps.changed.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: changed
+        run: |
+          if [ "$EVENT" = schedule ] && [ -z "$(git log -1 --since='25 hours ago' --format=%h)" ]
+          then echo "changed=no" >> "$GITHUB_OUTPUT"; echo "Nothing new on main." >> "$GITHUB_STEP_SUMMARY"
+          else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+        env:
+          EVENT: ${{ github.event_name }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: designs/package-lock.json
+      - run: npm ci
+      - id: plan
+        run: node tools/affected.mjs --all --github
+
+  run:
+    needs: plan
+    if: needs.plan.outputs.changed == 'yes'
+    name: tests (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: designs/package-lock.json
+      - run: npm ci
+      - run: node tools/affected.mjs --share
+        env:
+          SHARE: ${{ matrix.runs }}

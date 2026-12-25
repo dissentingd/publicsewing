@@ -38,6 +38,7 @@ options:
   ventLength: { pct: 110 } # x waistToSeat, up from the hem
   ventWidth: { pct: 4 }
   facingWidth: { pct: 9 }
+  collarEnd: { pct: 120, min: 0, max: 200, menu: style } # x the lapel's notch edge, ours; 0: as deep as the back
   # The sleeve's cut: FreeSewing's, or our own drawn from the armhole (lib/two-part-sleeve.mjs)
   sleeveLengthBonus: { pct: 0 } # to the wrist
   sleeveCut: { dflt: tailored, list: [simple, tailored], menu: style }
@@ -88,7 +89,7 @@ pieces:
   collar:
     after: [back, front]
     measurements: [neck]
-    options: [collarWidth, fallCurve]
+    options: [collarWidth, fallCurve, collarEnd]
     ops:
       - collar:
           target: coat.back.neck + coat.lapel.neck
@@ -96,6 +97,7 @@ pieces:
           turn: if(fallCurve > 0, fallCurve, null)
           width: neck * collarWidth
           point: neck * 0.08
+          end: if(collarEnd > 0, coat.lapel.notch * collarEnd, null)
           nr: 6
 
   # Two-piece sleeves with a buttoned vent, cut again from lining

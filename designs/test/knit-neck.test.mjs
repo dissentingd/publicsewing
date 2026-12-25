@@ -6,12 +6,13 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync } from 'node:fs'
 import { readSpec, loadSpec } from '../lib/load-spec.mjs'
 import { sets } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
 const designs = readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root)))
 const sa = 10
 
-for (const d of designs) {
+for (const d of only(designs)) {
   const file = new URL(`${d}/spec.yaml`, root)
   const spec = readSpec(file)
   if (spec.block !== 'bibi' || spec.pieces.neckBinding?.if !== false) continue
