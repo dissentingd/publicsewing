@@ -18,7 +18,7 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 | Length | `lengthBelowWaist` 154% of waist to seat |
 | Buttons | `buttons` 2, from the waist down 45% of waist to seat; `buttonExtension` 2% of chest |
 | Lapel | `lapelWidth` 22% of neck from the crease, the gorge `gorgeAt` 55% along the front neck |
-| Collar | A turn-down collar, `collarWidth` 19% of neck, cut in one, evenly curved from CB to the gorge (`fallCurve` 20°, ours) |
+| Collar | A turn-down collar, `collarWidth` 19% of neck, cut in one, evenly curved from CB to the gorge (`fallCurve` 20°, ours), narrowing to a front end `collarEnd` 120% of the lapel's notch edge long (ours) |
 | Front corners | `hemCurve` 70%: a radius of 7% of chest |
 | Lower pockets | Level welts 58% of the front's chest width, 45% of waist to seat below the waist; `pocketFlaps` on, the flap 32% of the mouth deep |
 | Breast pocket | `breastPockets` on |
@@ -26,6 +26,21 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 | Sleeve | `sleeveCut` tailored (ours, below) or simple (Bent's); `sleeveVent` on: the back seam's last `sleeveVentLength` 47% of the wrist extended `sleeveVentWidth` 18% of the wrist on both sleeves, its top cut at 45°; `sleeveButtons` 2 on the top sleeve |
 | Sleeve length | `sleeveLengthBonus` 0: the middle of the tailored hem at the wrist (ours; 3% past it until 2026-12-24) |
 | Lining | The topcoat's: `lining` on (back-neck facing, front, side panel, back and sleeve linings), `insidePockets` on |
+
+## Fitting the figure
+**The front's own length** (`fitMeasured`, on; 2026-12-25). The block drafts the front to the wearer's back length. When the front length,
+neck point to waist (`hpsToWaistFront`), has been measured too, the difference is taken up level across the front above the middle of the
+armhole: about 1 cm shorter on FreeSewing's men's sets, ½ cm longer on the women's, none on the children's (their sets copy the back's). It's
+capped at 6% of the back length: a full bust needs a dart, which this has none of. The measurement is optional.
+
+Three settings for figures the measurements don't describe, ours (2026-12-25, `blocks/fit.mjs`), all 0 by default. Each is a
+share of the back length to the waist and changes the pattern only above the middle of the armhole:
+- `fitStance`: up for a stoop, which opens the back at CB, tapering to nothing at the armhole; down for a very upright stance,
+  which opens the front the same way.
+- `fitBack`, `fitChest`: the back or the front longer or shorter, level across, where the measurements don't settle it.
+
+The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
+adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 
 ## Construction order
 1. If lower pockets are selected, make their P flaps, jets and bags while the fronts are flat.
@@ -42,7 +57,9 @@ from `lib/two-part-sleeve.mjs`: a tailored cut of our own, or Bent's.
 - **No chest or belly dart.** The three-piece body's two seams take the waist shaping; ЕМКО's
   darts into the pocket mouth aren't modelled (as on the topcoat).
 - **The collar is cut in one**, not on a separate stand. Its curve (2026-12-24) makes the outer edge longer than the seam, so it lies
-  lower and covers the seam; set from the pattern's geometry, not draped. Its front end is still long beside the lapel's notch edge.
+  lower and covers the seam; set from the pattern's geometry, not draped.
+  It narrows evenly to the front (2026-12-25): as deep there as at the back, its end was about two and a half times the lapel's
+  notch edge.
 - **The lining pieces are ours**, as the topcoat's (2026-11-01): a back-neck facing, front, side
   panel, back and sleeve linings, and an inside breast welt (`insidePockets`) in the front
   lining at the chest line. The inside pocket's opening is half the

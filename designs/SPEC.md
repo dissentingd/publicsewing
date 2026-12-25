@@ -78,7 +78,7 @@ type's `if:` is an expression over options; when it is false the piece is left o
 |---|---|---|
 | `coatBack` / `coatFront` | Coat body on Brian: hem, seat, side seam, waist shaping, stout figures; the front's button stand, front corner, dropped hem, V neck (`neckY`). Both take `hemSa` (the hem's allowance in seam allowances: default 3, a turned hem; 1 for a hem sewn to a belt), `armholeCut: { drop, shoulder }` (a sleeveless armhole: lowered, the shoulder shortened by that share) and `dart: { x, top, bottom, width, letOut }` (a waist dart, open at the hem if `bottom` is below it; the side seam let out by `letOut` at most to straight); the front takes `chamfer: true` (the corner `r` cut off straight) and `fold: true` (a pullover: no front opening, CF on the fold). | `lib/coat.mjs` |
 | `pulloverNeck` | A knit pullover's neck on Brian, opened until the neck edge, stretched by `stretch`, passes the `head`. Before `coatBack` / `coatFront`, with `which: back` or `front` and the same arguments on both. | `lib/coat.mjs` |
-| `collar` | A turn-down or stand collar, cut on the fold. `key` (literal) stores it under another key than `coat.collar`, with its outer edge's length as `outer` (a shirt's stand, `coat.collarStand`, its fall sewn to that edge); `title` (literal) names the piece. A negative `spring` curves a band up to the front, and `round` rounds its front corner (the dress shirt's `grandad`). `turn` (degrees), in place of `spring`, draws an even arc with square ends: positive for a fall, negative for a stand (the shirts); with it, `buttons: { count, ext }` closes a tall collar (the winter coat's `funnel`). | `lib/coat.mjs` |
+| `collar` | A turn-down or stand collar, cut on the fold. `key` (literal) stores it under another key than `coat.collar`, with its outer edge's length as `outer` (a shirt's stand, `coat.collarStand`, its fall sewn to that edge); `title` (literal) names the piece. A negative `spring` curves a band up to the front, and `round` rounds its front corner (the dress shirt's `grandad`). `turn` (degrees), in place of `spring`, draws an even arc with square ends: positive for a fall, negative for a stand (the shirts); with it, `buttons: { count, ext }` closes a tall collar (the winter coat's `funnel`). `end` (mm) narrows the collar in one sweep from CB to a front end this long (the suit jacket's, sized from `coat.lapel.notch`). | `lib/coat.mjs` |
 | `hiddenStand` | A turn-down collar divided on a curve under its fold: `piece` `stand` or `fall` (one operation in each piece), `height` at CB, `reach` (0-1) along the neck to where the stand ends, `standTurn` and `fallTurn` in degrees; otherwise as `collar`. Stores `coat.collar` and `coat.hiddenStand`. | `lib/coat.mjs` |
 | `wingCollar` | A one-piece wing collar on the fold: `target` (the neckline to the front edge), `ext` (the lap past CF), `rise`, `width` at CB, `front` (the band at CF), `wing` (the tip's height), `point` past CF. Stores `coat.collar`. | `lib/coat.mjs` |
 | `shawl` | A shawl collar cut in one with the front. | `lib/coat.mjs` |
@@ -123,6 +123,14 @@ type's `if:` is an expression over options; when it is false the piece is left o
 | `snippetRow` | `count` marks of one `type` (notch, button, buttonhole, eyelet), evenly spaced `from` one point `to` another (half a step in, or with `ends: true` from end to end) |
 | `cutlist` | Change the piece's cutting: `cut`, `from` (e.g. `lining`), `onFold`. | |
 | `hidePiece` | Leave the piece out (with `if:`); its later operations don't run. | |
+
+## Figure settings
+
+A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the
+front its own measured length, only by defining them: its front takes them, and with `fitMeasured` the optional measurement
+`hpsToWaistFront`. `blocks/fit.mjs` then adjusts the drafted block before any operation runs, and stores the new armhole lengths for
+the sleeve; a raglan sleeve moves its over-arm line until its two sides match. Without them, or at 0, the block is untouched. The men's
+coats, jackets, waistcoats and capes all offer the four (a cape takes them at its hem); the dressing gown and pyjama jacket, which extend them, turn them off.
 
 ## Expressions
 

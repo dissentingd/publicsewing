@@ -6,6 +6,7 @@ import { loadSpec } from '../lib/load-spec.mjs'
 import { sets, near } from './coat-checks.mjs'
 import { babies } from '../sizes/babies.mjs'
 import { crossings } from './outline-checks.mjs'
+import { only } from './only.mjs'
 
 const sizes = ['cisFemaleAdult34', 'cisMaleAdult38', 'stoutMale48', 'usdaGirlC5']
 const draft = (design, measurements, options = {}) => {
@@ -15,7 +16,7 @@ const draft = (design, measurements, options = {}) => {
   return { store: pattern.setStores[0], part }
 }
 const each = (label, designs, check) => {
-  for (const d of designs) test(`${d}: ${label}`, () => sizes.forEach((s) => check(draft(d, sets[s]), s, sets[s])))
+  for (const d of only(designs)) test(`${d}: ${label}`, () => sizes.forEach((s) => check(draft(d, sets[s]), s, sets[s])))
 }
 const snippets = (part, type) => Object.values(part.snippets).filter((s) => s.def === type)
 
@@ -68,9 +69,9 @@ each('the lowest toggle is above the pockets', ['duffle-coat'], ({ store }, s, m
   assert.ok(store.get('coat.buttons').bottom + m.chest * 0.0175 < store.get('coat.pockets').lower.y, s)
 })
 
-test('sleepsuit: snaps inside a lap, on every open edge', () => {
+for (const d of only(['sleepsuit'])) test(`${d}: snaps inside a lap, on every open edge`, () => {
   for (const [s, m] of Object.entries(babies)) {
-    const { part } = draft('sleepsuit', m)
+    const { part } = draft(d, m)
     for (const name of ['front', 'back']) {
       const p = part(name)
       assert.ok(p.points.legStandTop.x < p.points.fork.x - 4, s)

@@ -41,6 +41,10 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 7. Work the buttonholes **BH** on the front **1** and sew on the buttons.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Geometry from Brian, not ЕМКО's tables**, so the waistcoat drafts at any size.
 - **Darts let out at the side seam.** Brian's coat body shapes the waist at the side seams only;
   here the side seams are let out by half the two darts' total (no more than they were taken in,

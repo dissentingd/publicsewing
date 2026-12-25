@@ -7,11 +7,12 @@ import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadSpec, readSpec } from '../lib/load-spec.mjs'
 import { sets } from './coat-checks.mjs'
+import { only } from './only.mjs'
 
 const root = new URL('../', import.meta.url)
 const clearance = 0.01 // x chest
 
-for (const d of readdirSync(root).filter((n) => existsSync(new URL(`${n}/spec.yaml`, root)))) {
+for (const d of only(readdirSync(root).filter((n) => existsSync(new URL(`${n}/spec.yaml`, root))))) {
   test(`${d}: pockets clear of the lap`, () => {
     const file = fileURLToPath(new URL(`${d}/spec.yaml`, root))
     const { Design } = loadSpec(file)

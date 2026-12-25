@@ -453,9 +453,9 @@ export function draftShawl(sh, { stand, width, lapel, lean = 0 }) {
   const along = (p, k) => new Point(p.x + u.x * k, p.y + u.y * k)
   const across = (p, k) => new Point(p.x + perp.x * k, p.y + perp.y * k)
 
-  // Back neck length (Brian's back neck curve, recomputed here on the front)
+  // Back neck length: the back's own, or before it's drafted, Brian's back neck curve recomputed on the front
   const cp = utils.beamIntersectsY(points.neck, points._tmp4, points.cbNeck.y)
-  const backNeck = new Path().move(points.hps).curve_(cp, points.cbNeck).length()
+  const backNeck = store.get('coat.back', null)?.neck ?? new Path().move(points.hps).curve_(cp, points.cbNeck).length()
   // Up the back neck: the roll line's direction, turned away from the front edge by `lean`
   const t = (lean * Math.PI) / 180
   const ub = { x: u.x * Math.cos(t) - perp.x * Math.sin(t), y: u.y * Math.cos(t) - perp.y * Math.sin(t) }
@@ -525,7 +525,7 @@ export function draftNotchLapel(sh, { breakY, rollOut, gorgeAt, width, peak = fa
   snippets.gorge = new Snippet('notch', points.gorge)
   store.set('coat.frontEdge', { ...store.get('coat.frontEdge'), vNeck: true })
   store.set('coat.front', { ...store.get('coat.front'), neckline: paths.neckline.length(), edge: B.dist(points.cornerTop) })
-  store.set('coat.lapel', { neck: toGorge.length(), breakY: B.y })
+  store.set('coat.lapel', { neck: toGorge.length(), breakY: B.y, notch: points.gorge.dist(N) })
 }
 
 /**
@@ -895,8 +895,12 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
  * the outer edge parallel to it and the front end square. Positive, the outer edge is longer (a fall);
  * negative, shorter (a stand, leaning in to the neck). With `turn`, `buttons` { count, ext } closes a tall
  * collar up its front: that many, evenly spaced, on the CF line `ext` back from the front edge.
+ *
+ * `end` (mm): the front end's length, neck edge to tip, at the angle it would have had. The collar narrows to
+ * it in one even sweep from CB. Beside a lapel the stand runs out at the front, so an end as deep as the
+ * back would dwarf the lapel.
  */
-export function draftCollar(sh, { target, spring = 0, turn = null, buttons = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
+export function draftCollar(sh, { target, spring = 0, turn = null, buttons = null, end = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
   const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
   const atFront = fold === 'front'
   // Square to a fold at the front, or the cut piece would come to a shallow V there
@@ -949,6 +953,16 @@ export function draftCollar(sh, { target, spring = 0, turn = null, buttons = nul
   }
 
   // Counter-clockwise on the page (outer edge first), so the allowance offsets outward
+  if (end && end < points.frontNeck.dist(points.tip)) {
+    points.tip = points.frontNeck.shiftTowards(points.tip, end)
+    // An even arc, square to CB
+    const rise = points.cbOuter.angle(points.tip)
+    const lift = rise > 180 ? rise - 360 : rise
+    const chord = points.cbOuter.dist(points.tip)
+    const reach = Math.abs(lift) < 0.1 ? chord / 3 : ((4 / 3) * Math.tan((lift * Math.PI) / 360) * chord) / (2 * Math.sin((lift * Math.PI) / 180))
+    points.cbOuterCp = points.cbOuter.shift(0, reach)
+    points.tipCp = points.tip.shift(180 + 2 * lift, reach)
+  }
   const outer = new Path().move(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip)
   // `round`: the front end's outer corner rounded by this radius (a band collar)
   const r = Math.min(round, points.tip.dist(points.frontNeck) * 0.9)

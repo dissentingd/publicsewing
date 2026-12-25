@@ -1,19 +1,48 @@
+# On a pull request: the tests its changes can affect (designs/tools/affected.mjs), shared out over as
+# many machines as they need. `designs` is the check `main` requires. The full suite: full-suite.yml
 name: test
 
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: designs
+
 jobs:
-  designs:
+  plan:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: designs
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      # The merge of the pull request into main, and main itself as its first parent
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: designs/package-lock.json
+      - run: npm ci
+      - id: plan
+        run: node tools/affected.mjs HEAD^1 --github | tee -a "$GITHUB_STEP_SUMMARY"
+
+  run:
+    needs: plan
+    name: tests (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -22,4 +51,19 @@ jobs:
           cache: npm
           cache-dependency-path: designs/package-lock.json
       - run: npm ci
-      - run: npm test
+      - run: node tools/affected.mjs --share
+        env:
+          SHARE: ${{ matrix.runs }}
+
+  designs:
+    needs: [plan, run]
+    if: always()
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - run: test "$PLAN" = success && test "$RUN" = success
+        env:
+          PLAN: ${{ needs.plan.result }}
+          RUN: ${{ needs.run.result }}

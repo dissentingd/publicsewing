@@ -1,0 +1,90 @@
+// Fitting adjustments for the men's coat blocks (Brian and Bent), for figures their measurements don't
+// describe: how the wearer stands, and a back or chest long or short above the armhole's middle. Made on
+// the drafted block, so every coat operation, facing, lining and sleeve follows. A design offers them by
+// defining the options; without them, or at 0, the block is untouched.
+//
+// - `fitStance` (x hpsToWaistBack): forward (stooped) if positive: the back opens at the centre, level with
+//   the armhole pitch, tapering to nothing at the armhole. Backward (very upright) if negative: the front does.
+// - `fitBack`, `fitChest` (x hpsToWaistBack): the back or the front made longer or shorter across that line.
+// - `fitMeasured` (true): the front given the wearer's own front length. The blocks draft it to the back's; the
+//   difference between the two measurements is taken up across the same line, before `fitChest`. The front
+//   measurement is optional: without it the front keeps the back's length.
+//
+// The centre stays straight and the shoulder and neckline keep their lengths. The armhole changes where it
+// must, and its new length is stored for the sleeve.
+
+export const FIT_OPTIONS = ['fitMeasured', 'fitStance', 'fitBack', 'fitChest']
+
+const value = (options, name) => (name in options ? options[name] : 0)
+
+/** The most the two measured lengths may move the front, x hpsToWaistBack: past this it's a slip, or a bust a dart should take */
+export const MEASURED_LIMIT = 0.06
+
+/** How much longer (mm) the wearer's front is than the back, from the neck point to the waist */
+function measuredFront(options, measurements) {
+  if (!value(options, 'fitMeasured') || !('hpsToWaistFront' in measurements) || !(measurements.hpsToWaistFront > 0)) return 0
+  const most = measurements.hpsToWaistBack * MEASURED_LIMIT
+  return Math.max(-most, Math.min(most, measurements.hpsToWaistFront - measurements.hpsToWaistBack))
+}
+
+/** Where the back's own points are kept while the front, which FreeSewing drafts from the back, is drawn */
+const KEPT = ['fit', 'back']
+
+function adjust(sh, side) {
+  const { points, paths, Path, options, measurements, store } = sh
+  const scale = measurements.hpsToWaistBack
+  const longer = side === 'back' ? scale * value(options, 'fitBack') : scale * value(options, 'fitChest') + measuredFront(options, measurements)
+  const stance = scale * value(options, 'fitStance') * (side === 'back' ? 1 : -1)
+  const open = Math.max(0, stance)
+  if (Math.abs(longer) < 0.01 && open < 0.01) return
+
+  store.set(['fit', 'added', side], { longer, open }) // a cape, which has no body, takes it at the hem (lib/cape.mjs)
+  store.set(['fit', 'moved'], true) // a raglan sleeve trues its over-arm seam to it (lib/raglan.mjs)
+  const B = points.armholePitch.clone() // on the armhole, level with the cut
+  const neck = points[side === 'back' ? 'cbNeck' : 'cfNeck'].clone()
+  // The part above the cut turned about B so that it opens by `open` at the centre, then slid level to
+  // bring the neck back to the centre line
+  const t = Math.atan2(open, B.x)
+  const turn = (p) => ({ x: B.x + (p.x - B.x) * Math.cos(t) - (p.y - B.y) * Math.sin(t), y: B.y + (p.x - B.x) * Math.sin(t) + (p.y - B.y) * Math.cos(t) })
+  const slide = neck.x - turn(neck).x
+  const centre = turn(neck).y - longer
+  const move = (p) => {
+    if (p.y >= B.y - 0.01) return p.clone()
+    const q = p.clone()
+    const r = turn(p)
+    // The armhole stays upright at B, and the neckline square to the centre
+    q.x = Math.abs(p.x - B.x) < 0.01 ? p.x : r.x + slide
+    q.y = Math.abs(p.y - neck.y) < 0.01 ? centre : r.y - longer
+    return q
+  }
+  if (side === 'back') store.set(KEPT, Object.fromEntries(Object.entries(points).map(([id, p]) => [id, p.clone()])))
+  for (const id in points) points[id] = move(points[id])
+  for (const id in paths) {
+    for (const op of paths[id].ops) for (const k of ['to', 'cp1', 'cp2']) if (op[k]) op[k] = move(op[k])
+  }
+
+  // The armhole the sleeve must fit
+  const half = paths[`${side}Armhole`]
+  const upper = half.length()
+  const lower = new Path()
+    .move(points.armhole)
+    .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
+    .curve(points.armholeHollowCp2, points.armholePitchCp1, points.armholePitch)
+    .length()
+  for (const type of ['sleeve', 'twoPartSleeve', 'topsleeve', 'undersleeve']) store.set(`library.${type}.${side}ArmholeLength`, lower + upper)
+}
+
+/** A block's back and front with the adjustments made after they're drafted */
+export const fitted = ({ back, front }) => {
+  const wrap = (part, side) => ({
+    ...part,
+    draft: (sh) => {
+      const kept = side === 'front' ? sh.store.get(KEPT, null) : null
+      if (kept) for (const id in kept) sh.points[id] = kept[id].clone()
+      const out = part.draft(sh)
+      adjust(sh, side)
+      return out
+    },
+  })
+  return { back: wrap(back, 'back'), front: wrap(front, 'front') }
+}

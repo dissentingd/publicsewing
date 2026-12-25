@@ -50,6 +50,10 @@ Proposed making-up order for this unsewn draft:
 6. If the button option is used, work the BH front buttonhole and sew on its button; the draft also allows no button.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **The back is cut on the fold,** not with Simons' centre seam, as on the boys' suit jacket with no vent: `lib/body3.mjs` keeps the CB straight
   and takes the waist in at its other seams. The ¾ in at the waist goes there.
 - **The hem is nearly level,** without Simons' shallow curve down to the front and back. The front only drops `frontDrop`.

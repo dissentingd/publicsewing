@@ -52,7 +52,12 @@ options:
   neckDrop: { pct: 0, min: 0, max: 80, menu: style } # x neck point to chest line, at CF
   collarWidth: { pct: 25, min: 15, max: 35, of: neck, menu: style } # a flat collar, when chosen
   collarSpring: { pct: 15, min: 0, max: 25, menu: style }
-  sleeves: { dflt: short, list: [long, short, none], menu: style }
+  sleeves: { dflt: short, list: [long, short, cap, bell, none], menu: style }
+  # The cap and bell sleeves are ours, not Pivnick's
+  capSleeveLength: { pct: 14, min: 9, max: 24, of: shoulderToWrist, menu: style } # at the shoulder
+  capSleeveStart: { pct: 35, min: 20, max: 50, menu: style } # x the shorter armhole half, up from the underarm
+  bellLength: { pct: 62, min: 30, max: 105, of: shoulderToWrist, menu: style } # from the top of the cap: to about the elbow
+  bellFlare: { pct: 80, min: 20, max: 160, menu: style } # x the sleeve's width, added at the hem
   sideSlit: { pct: 0, min: 0, max: 30, menu: style }
   hemCorner: { pct: 0, min: 0, max: 100, menu: style }
 
@@ -81,6 +86,14 @@ variants:
     name: Half collar
     description: "A flat, round-ended collar on the front only: its two halves meet at the centre front and end in the shoulder seams, and the back neck stays plain."
     options: { neckFinish: half }
+  cap-sleeves:
+    name: Cap sleeves
+    description: "Small sleeves that cover the point of the shoulder and end partway down the armhole, leaving the underarm bare."
+    options: { sleeves: cap }
+  bell-sleeves:
+    name: Bell sleeves
+    description: "Sleeves smooth over the shoulder that flare evenly to a wide, loose hem at about the elbow, with no band."
+    options: { sleeves: bell }
   scoop:
     name: Scoop neck
     description: "A wider, deeper round neck, finished with the same bias binding."

@@ -22,6 +22,7 @@ options:
   sleeveCut: { dflt: simple, list: [simple], menu: false }
   tailoredCapEase: { menu: false }
   fallCurve: { deg: 0, menu: false } # the suit jacket's collar curve hasn't been tried on this body
+  collarEnd: { pct: 0, menu: false }
   sleeveLengthBonus: { pct: 3 } # the military tunic's, not the suit jacket's 0
   # Fit. Simons' widths include his seams' make-up: less 1/2" a half for the CB and side seams
   # (ours), the coat's net ease is
