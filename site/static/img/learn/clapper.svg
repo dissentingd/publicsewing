@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>A clapper held down on a steamed seam</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M40,600 L150,500 H728 L640,600 Z"/><path class="outline" d="M40,600 L150,500 H728 L640,600 Z"/>
+<path class="seam" d="M100,556 H680 M120,540 H690 M84,570 H664"/>
+<path class="cloth" d="M150,430 Q150,380 210,380 H610 Q660,380 660,430 V500 Q660,548 610,548 H210 Q150,548 150,500 Z"/><path class="outline" d="M150,430 Q150,380 210,380 H610 Q660,380 660,430 V500 Q660,548 610,548 H210 Q150,548 150,500 Z"/>
+<path class="seam" d="M156,470 H654"/>
+<path class="fine" d="M190,408 C300,396 420,420 620,404 M200,440 C330,430 470,452 630,436 M190,516 C330,500 470,528 620,510"/>
+<path class="edge" d="M300,210 L300,340 M292.7,323.6 L300,340 L307.3,323.6"/>
+<path class="edge" d="M510,210 L510,340 M502.7,323.6 L510,340 L517.3,323.6"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Jets: two thin folded strips along the edges of a pocket's opening</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<g transform="translate(48,72)"><path class="cloth" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/><path class="outline" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/><path class="edge" d="M75,348 H225 V362 H75 Z M75,355 H225"/><path class="outline" d="M296,104 C268,104 224,78 206,26 L64,66 C84,130 84,214 22,256 C24,370 16,500 8,604 C100,618 200,622 296,616 Z"/></g>
+<path class="seam" d="M273,420 L494,260 M273,434 L494,594"/>
+<circle cx="556" cy="427" r="178" fill="#fff"/>
+<clipPath id="c12"><path d="M378,427 a178,178 0 1 0 356,0 a178,178 0 1 0 -356,0 Z"/></clipPath><g clip-path="url(#c12)"><path class="cloth" d="M434,396 H678 V424 H434 Z"/><path class="edge" d="M434,396 H678 V424 H434 Z"/><path class="cloth" d="M434,430 H678 V458 H434 Z"/><path class="edge" d="M434,430 H678 V458 H434 Z"/><path class="fold" d="M434,424 H678 V430 H434 Z"/><path class="stitch" d="M426,390 V464 M686,390 V464"/></g>
+<circle class="outline" cx="556" cy="427" r="178"/>
+</svg>

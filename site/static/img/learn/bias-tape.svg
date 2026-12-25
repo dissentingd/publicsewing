@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Bias tape bending smoothly to bind a curved edge</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="cloth" d="M60,120 H380 C380,340 480,470 708,480 V680 H60 Z"/><path class="outline" d="M60,120 H380 C380,340 480,470 708,480 V680 H60 Z"/>
+<path class="hatch" d="M352,120 H404 C404,320 500,446 708,456 V506 C466,498 352,350 352,120 Z"/><path class="edge" d="M352,120 H404 C404,320 500,446 708,456 V506 C466,498 352,350 352,120 Z"/>
+<path class="stitch" d="M364,120 C364,344 474,484 708,494"/>
+<path class="cloth" d="M404,120 C404,90 404,70 420,50 H372 C352,70 352,96 352,120 Z"/><path class="outline" d="M404,120 C404,90 404,70 420,50 H372 C352,70 352,96 352,120 Z"/>
+<circle cx="600" cy="220" r="122" fill="#fff"/>
+<clipPath id="c5"><path d="M478,220 a122,122 0 1 0 244,0 a122,122 0 1 0 -244,0 Z"/></clipPath><g clip-path="url(#c5)"><path class="cloth" d="M400,100 H760 V340 H400 Z"/><path d="M480,204 H590 M480,236 H590" fill="none" stroke="#111" stroke-width="3"/><path d="M560,184 H656 C690,184 690,256 656,256 H560 M560,184 V196 H600 M560,256 V244 H600" fill="none" stroke="#111" stroke-width="6"/></g>
+<circle class="outline" cx="600" cy="220" r="122"/>
+</svg>

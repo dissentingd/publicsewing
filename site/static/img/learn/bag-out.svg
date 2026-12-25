@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><title>Bagging out: sew two layers round the edge, leave a gap, and turn them through it</title><style>
+  .cloth{fill:#fff;stroke:none} .inside{fill:#e4e4e2;stroke:none} .fold{fill:#444;stroke:none}
+  .hatch{fill:url(#h);stroke:none}
+  .outline{fill:none;stroke:#111;stroke-width:3.6} .edge{fill:none;stroke:#111;stroke-width:2.8}
+  .seam{fill:none;stroke:#111;stroke-width:2} .fine{fill:none;stroke:#333;stroke-width:1.5}
+  .stitch{fill:none;stroke:#333;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:butt}
+  .bold{fill:none;stroke:#111;stroke-width:3.4;stroke-dasharray:15 9;stroke-linecap:butt}
+  .ink{fill:#111;stroke:none}
+  text{font:500 30px "Trebuchet MS",Arial,sans-serif;fill:#111;text-anchor:middle}
+  path,line,ellipse,circle,rect{stroke-linejoin:round;stroke-linecap:round}</style>
+<defs><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#fff"/><path d="M0,0 V11" stroke="#555" stroke-width="3"/></pattern></defs>
+<rect width="768" height="768" fill="#fff"/>
+<path class="inside" d="M40,190 H330 V560 H40 Z"/><path class="outline" d="M40,190 H330 V560 H40 Z"/>
+<path class="bold" d="M130,528 H72 V222 H298 V528 H240"/>
+<text x="185" y="610" style="font-size:28px">gap</text>
+<path class="seam" d="M185,580 V540"/>
+<path class="edge" d="M346,376 L420,376 M403.6,383.3 L420,376 L403.6,368.7"/>
+<path class="cloth" d="M448,206 H716 Q726,206 726,216 V534 Q726,544 716,544 H448 Q438,544 438,534 V216 Q438,206 448,206 Z"/><path class="outline" d="M448,206 H716 Q726,206 726,216 V534 Q726,544 716,544 H448 Q438,544 438,534 V216 Q438,206 448,206 Z"/>
+<path class="stitch" d="M536,532 H628"/>
+<text x="185" y="150" style="font-size:28px">inside out</text>
+<text x="582" y="150" style="font-size:28px">turned</text>
+</svg>
