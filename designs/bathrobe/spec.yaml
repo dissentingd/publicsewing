@@ -1,0 +1,115 @@
+# Bathrobe: wrapped and tied, its wide sleeves cut in one with the body, so there are no armholes to
+# set; a roll collar in one with the front, two patch pockets and a belt through loops. After Aldrich's
+# bathrobes, drafted from the measurements with no block, for any size. See BRIEF.md.
+about:
+  id: bathrobe
+  name: Bathrobe
+  category: sleepwear
+  description: "A wrapped robe with sleeves cut in one with the body, a roll collar, patch pockets and a tie belt"
+  difficulty: 2
+  tags: [sleepwear, children]
+  techniques: [kimono-sleeve, collar, facing, patch-pocket, belt, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: one-piece body and sleeves, roll collar and pockets # the design page: "its ... follow" the book
+  preview: cisMaleAdult40
+
+block: flat
+
+options:
+  chestEase: { pct: 24, min: 12, max: 45, of: chest, menu: fit, title: Body ease, description: "Room round the body, as a share of the chest. The waist and seat get at least half as much." } # ours
+  bicepsEase: { pct: 45, min: 25, max: 90, of: biceps, menu: fit, title: Sleeve ease, description: "Room round the upper arm. The sleeve has no gusset, so the arm needs it to lift." } # ours
+  underarmDrop: { pct: 6, min: 2, max: 14, of: chest, menu: fit, title: Underarm depth, description: "How far the underarm sits below the armpit, as a share of the chest." } # ours
+  sleeveAngle: { deg: 24, min: 12, max: 38, menu: fit, title: Sleeve slope, description: "How far the sleeve slopes down from level, in degrees. Less makes the arm easier to raise and leaves more folds under it." } # guided by the source
+  sleeveLength: { pct: 94, min: 40, max: 110, menu: style, title: Sleeve length, description: "Length from the shoulder point, as a share of shoulder to wrist." } # ours
+  sleeveWidth: { pct: 84, min: 60, max: 115, menu: style, title: Sleeve end width, description: "Width of the sleeve at its end, as a share of its width at the upper arm." } # guided by the source
+  robeLength: { pct: 58, min: 22, max: 92, of: waistToFloor, menu: style, title: Length below the waist, description: "How far the robe hangs below the waist, as a share of waist to floor." } # ours: below the knee
+  hemFlare: { pct: 2.5, min: 0, max: 8, menu: style } # x seat; guided by the source
+  overlap: { pct: 9, min: 5, max: 14, of: chest, menu: style, title: Overlap, description: "How far each front runs past the centre, as a share of the chest. The fronts lap by twice this." } # ours: held only by the belt
+  collarWidth: { pct: 26, min: 16, max: 36, of: neck, menu: style } # ours, stand and fall together at centre back
+  lapelWidth: { pct: 15, min: 6, max: 24, of: neck, menu: style } # ours
+  collarStart: { pct: 24, min: 5, max: 55, menu: style, title: Collar start, description: "Where the collar begins to roll, above the waist, as a share of the waist's depth from the neck point." } # guided by the source
+  collarLean: { deg: 16, min: 0, max: 30, menu: advanced, title: Collar lean, description: "How far the collar leans back over the shoulder. More lets its outer edge spread and lie lower on the neck." } # ours
+  pockets: { bool: true, menu: style }
+  facingWidth: { pct: 13, min: 9, max: 20, of: chest, menu: construction } # ours
+  beltLength: { pct: 205, min: 160, max: 280, of: waist, menu: style, title: Belt length, description: "Length of the belt, as a share of the waist. It goes round once and ties." } # ours
+  beltWidth: { pct: 4.5, min: 2.5, max: 7, of: chest, menu: style } # ours, finished
+
+pieces:
+  back:
+    part: robeBack
+    nr: 1
+    label: back
+    options: &opts [chestEase, bicepsEase, underarmDrop, sleeveAngle, sleeveLength, sleeveWidth, robeLength, hemFlare, overlap, collarWidth, lapelWidth, collarStart, collarLean, pockets, facingWidth]
+    measurements: &body [chest, waist, seat, neck, biceps, shoulderToShoulder, shoulderSlope, shoulderToWrist, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToSeat, waistToFloor]
+    let: &robe
+      neckW: neck * 0.2
+      backNeck: neck * 0.06
+      tipX: shoulderToShoulder / 2
+      slope: shoulderSlope
+      lift: chest * 0.012 # room for the shoulder to move in one with the sleeve
+      angle: sleeveAngle
+      sleeve: shoulderToWrist * sleeveLength
+      arm: biceps * (1 + bicepsEase) / 2
+      cuff: arm * sleeveWidth
+      half: max(chest * (1 + chestEase), waist * (1 + chestEase / 2), seat * (1 + chestEase / 2)) / 4
+      armpit: hpsToWaistBack - waistToArmpit + chest * underarmDrop
+      round: chest * 0.09
+      waistY: hpsToWaistBack
+      length: waistToFloor * robeLength
+      flare: seat * hemFlare
+      # The front only
+      lap: chest * overlap
+      breakY: hpsToWaistBack * (1 - collarStart)
+      stand: neck * 0.05
+      lean: collarLean
+      collar: neck * collarWidth
+      lapel: neck * lapelWidth
+      # A fuller front needs more length to hang level
+      frontDrop: chest * 0.012 + min(chest * 0.05, max(0, hpsToWaistFront - hpsToWaistBack))
+      facing: chest * facingWidth
+      pocket: { if: pockets, x: half * 0.3, y: waistY + waistToSeat * 0.28, w: half * 0.56, h: half * 0.62 }
+  front: { part: robeFront, after: back, nr: 2, label: front, options: *opts, measurements: *body, let: *robe }
+  facing: { part: robeFront, facing: true, after: front, nr: 3, label: facing, options: *opts, measurements: *body, let: *robe }
+  pocketPiece:
+    part: polygon
+    after: front
+    nr: 4
+    label: patchPocket
+    cut: 2
+    if: pockets
+    options: [chestEase, pockets]
+    measurements: [chest, waist, seat]
+    let: { q: "max(chest * (1 + chestEase), waist * (1 + chestEase / 2), seat * (1 + chestEase / 2)) / 4", w: q * 0.56, h: q * 0.62 }
+    points: [[0, 0], [0, h], [w, h], [w, 0]]
+    allowance: [1, 1, 1, 3] # the top turns down
+  belt:
+    part: polygon
+    after: front
+    nr: 5
+    label: belt
+    options: [beltLength, beltWidth]
+    measurements: [waist, chest]
+    let: { w: chest * beltWidth, l: waist * beltLength }
+    points: [[0, 0], [0, 2 * w], [l, 2 * w], [l, 0]]
+    lines: [[[0, w], [l, w]]]
+    grain: [[l * 0.4, w * 1.5], [l * 0.6, w * 1.5]]
+  beltLoop:
+    part: polygon
+    after: front
+    nr: 6
+    label: beltLoop
+    cut: 2
+    options: [beltWidth]
+    measurements: [chest]
+    let: { w: 12, l: chest * beltWidth * 1.35 + 24 }
+    points: [[0, 0], [0, 2 * w], [l, 2 * w], [l, 0]]
+    lines: [[[0, w], [l, w]]]
+    grain: [[l * 0.35, w * 1.5], [l * 0.75, w * 1.5]]
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  short:
+    name: Short robe
+    description: "To the top of the thigh, with sleeves to just below the elbow: a light robe for summer or the pool."
+    options: { robeLength: 0.32, sleeveLength: 0.6 }

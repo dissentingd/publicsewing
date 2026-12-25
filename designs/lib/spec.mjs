@@ -84,6 +84,7 @@ import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftApronWaist } from './apron-skirt.mjs'
 import { straightSkirtPart, godetPart } from './straight-skirt.mjs'
+import { robeBackPart, robeFrontPart } from './robe.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
 import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
@@ -243,6 +244,9 @@ const factories = {
   bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitSleeve: (p, ctx) => bodysuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A wrapped robe's back and front, sleeves and collar in one with them, and its facing (lib/robe.mjs); sizes in `let`
+  robeBack: (p, ctx) => robeBackPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  robeFront: (p, ctx) => robeFrontPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, facing: p.facing ?? false, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A straight skirt's front or back (`which`), whole or as a `panel` (centre, side), and the godets for a
   // panelled one (lib/straight-skirt.mjs); sizes in `let`
   straightSkirt: (p, ctx) => straightSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
