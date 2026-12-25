@@ -42,7 +42,8 @@ Values not marked as ours were set with the source as a guide.
 - **The facing is one long piece.** The source's is in two.
 - **No underarm gusset.** Aldrich's children's bathrobe has one. Ours relies on a wide sleeve; if it pulls when the arm is raised, lower `sleeveAngle`.
 - **The centre back has a seam,** since body and sleeve together are wider than most cloth folded in half. In very wide cloth, place it on the fold without its allowance.
-- **Small children:** a long loose belt is a hazard. Stitch it to the centre back or leave it off, and use fabric suited to children's nightwear. The infant sizes aren't offered here.
+- **Small children:** a long loose belt is a hazard. Stitch it to the centre back or leave it off.
+- **Children's robes and fire:** a loose cotton robe catches fire easily. In the United States, children's sleepwear in sizes 0 to 14, robes included, must pass flammability tests (16 CFR parts 1615 and 1616; [the CPSC's guidance](https://www.cpsc.gov/FAQ/Childrens-Sleepwear)), which untreated cotton typically fails. Use fabric sold as suitable for children's sleepwear, and check the rules where you live. The robe isn't offered at baby sizes.
 - **No lining, piping or shaped cuffs.**
 
 ## Pieces
