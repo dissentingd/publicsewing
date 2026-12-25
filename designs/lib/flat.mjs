@@ -323,7 +323,7 @@ export const suitPiecePart = ({ name, after, piece, nr, label, enabled = () => t
  * - `points`: [[x, y], ...] the seam line, in order;
  * - `allowance`: per edge (from points[i] to points[i + 1]), in seam allowances (default 1);
  * - `fold`: the index of the edge cut on the fold (no allowance, a fold line);
- * - `notches`, `buttons`, `buttonholes`: [[x, y], ...]; `lines`: [[[x, y], [x, y]], ...] marks
+ * - `notches`, `buttons`, `buttonholes`: [[x, y], ...], a buttonhole's third number turning it (90: across the page); `lines`: [[[x, y], [x, y]], ...] marks
  *   (a pocket's place, a fold).
  * - `grain`: [[x, y], [x, y]], the grainline's ends, for a piece not cut on the straight (a bias-cut
  *   churidar); by default it runs up the middle.
@@ -347,8 +347,13 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
     // A notch with a null coordinate (an `if` that fails; a spec list drops the null) is left out
     notches.forEach((p, i) => p.length === 2 && p.every(Number.isFinite) && (snippets[`notch${i}`] = new Snippet('notch', new Point(...p))))
     buttons.forEach((p, i) => (snippets[`button${i}`] = new Snippet('button', new Point(...p))))
-    buttonholes.forEach((p, i) => (snippets[`buttonhole${i}`] = new Snippet('buttonhole', new Point(...p))))
-    lines.forEach(([a, b], i) => (paths[`mark${i}`] = new Path().move(new Point(...a)).line(new Point(...b)).addClass('mark dashed')))
+    buttonholes.forEach((p, i) => {
+      snippets[`buttonhole${i}`] = new Snippet('buttonhole', new Point(p[0], p[1]))
+      if (p[2]) snippets[`buttonhole${i}`].attr('data-rotate', p[2])
+    })
+    // (a line with a null coordinate is left out, as a notch is)
+    const drawn = (p) => p.length === 2 && p.every(Number.isFinite)
+    lines.forEach(([a, b], i) => drawn(a) && drawn(b) && (paths[`mark${i}`] = new Path().move(new Point(...a)).line(new Point(...b)).addClass('mark dashed')))
     const xs = pts.map((p) => p[0])
     const ys = pts.map((p) => p[1])
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]

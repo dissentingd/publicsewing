@@ -35,7 +35,7 @@ measurements; this one drafts from the wearer's.
 | Sleeve | In one with the bodice, no gusset | `kimonoLength` 35% of shoulder to wrist past the shoulder point; `kimonoAngle` 25° below level, about the shoulder's own slope (Figures 16, 18); the hem half the biceps with `bicepsEase` 45% on each of front and back |
 | Overarm | A smooth curve from mid-shoulder | The same: a curve from the middle of the shoulder onto the sleeve's line |
 | Underarm | Curved out from the side seam | A rounded corner from `kimonoDepth` 9% of the chest below the armhole |
-| Ease | Fitted in cloth | `chestEase` 14%; `waistShaping` 2% of the chest at each side |
+| Ease | Fitted in cloth | `chestEase` 14%; `waistShaping` 2% of the chest at each side; `waistRoom` at least 5% of the wearer's waist (ours), for a waist as big as the chest |
 | Neck | CF slit, facings, collar | A front opening buttoned to the waist seam, `buttons` 5; `neckFinish` collar, `collarWidth` 22% of the neck |
 | Skirt | Slight gathers | `gathers` 125%, `hemFlare` 8% of the seat, `skirtLength` 62% of waist to floor |
 
