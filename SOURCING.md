@@ -476,3 +476,5 @@ Aldrich's dressmaker jackets informed designs/collarless-jacket (2026-12-24): a 
 Aldrich's straight skirts informed designs/straight-skirt (2026-12-25): one front and two back darts, shaped sides, and panel lines with godets, drafted from the measurements. The vent is ours. The held scan stays private.
 
 Aldrich's menswear bathrobe informed designs/bathrobe (2026-12-25): sleeves in one with the body, a roll collar and patch pockets. Her children's version, with a gusset, was read and not built. The held scans stay private.
+
+Aldrich's children's jersey nightwear informed designs/jersey-pyjamas (2026-12-25): an easy top with rib neck and cuffs and a one-piece trouser leg. The held scan stays private.

@@ -99,3 +99,21 @@ variants:
     name: Summer pyjamas
     description: "Short sleeves and short legs, both plainly hemmed, for warm nights."
     options: { sleeveLength: 0.24, useCuffRibbing: false, legLength: 0.46 }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, neckBand: 4, cuff: 5, leg: 6 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    ES: { name: elastic casing, key: fold the waist extension over elastic and stitch }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: front, path: shoulder, along: 0.5 }, { part: back, path: shoulder, along: 0.5 }] }
+    N: { name: neckband to neckline, stitch: SS, at: [{ part: front, path: frontNeck, along: 0.5 }, { part: back, path: backNeck, along: 0.5 }, { part: neckBand, path: seam, along: 0.15 }] }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.3 }, { part: back, path: armhole, along: 0.3 }, { part: sleeve, path: sleevecap, along: 0.5 }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }, { part: sleeve, between: [bicepsLeft, wristLeft] }] }
+    R: { name: rib cuffs, stitch: SS, at: [{ part: cuff, path: seam, along: 0.3, optional: true }] }
+    I: { name: inseam, stitch: SS, at: [{ part: leg, between: [frontFork, frontKnee] }, { part: leg, between: [backFork, backKnee] }] }
+    X: { name: crotch seam, stitch: SS, at: [{ part: leg, between: [frontWaist, frontFork] }, { part: leg, between: [backFork, backWaist] }] }
+    E: { name: waist casing, stitch: ES, at: [{ part: leg, between: [frontTop, backTop] }] }
+    H: { name: top and trouser hems, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }, { part: leg, between: [frontHem, backHem] }] }

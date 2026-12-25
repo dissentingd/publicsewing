@@ -78,7 +78,7 @@ export function draftNeckAllowance({ points, paths, store, sa, options, Path }, 
 /**
  * A Bibi pullover's neck, made to pass over the `head`: when the neckline, back and front, would have to
  * stretch by more than `stretch` (0-1), the front is deepened at the centre until it doesn't, never
- * past half way from there to the underarm. For a round front on the fold, before `neckAllowance`
+ * past 0.7 of the way from there to the underarm. For a round front on the fold, before `neckAllowance`
  */
 export function draftNeckOverHead(sh, { head, stretch }) {
   const { points, paths, macro, store, Path, Point } = sh
@@ -97,7 +97,7 @@ export function draftNeckOverHead(sh, { head, stretch }) {
   }
   const need = head / (1 + stretch) / 2 - back
   if (paths.frontNeck.length() >= need) return
-  let [lo, hi] = [old, old + (points.armhole.y - old) * 0.5]
+  let [lo, hi] = [old, old + (points.armhole.y - old) * 0.7]
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2
     if (at(mid).length() < need) lo = mid

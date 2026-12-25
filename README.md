@@ -65,6 +65,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `pinafore` | Sleeveless gathered pinafore | Walker 1909 |
 | `bloomers` | Bloomers gathered into knee bands | Walker 1909 |
 | `pyjama-jacket` | Loose sleeping jacket buttoned to the throat under a stand collar | Vincent 1890 |
+| `jersey-pyjamas` | Knit pyjamas: a top with a rib neck and cuffs, and pull-on trousers with no outer seam; short summer variant | Aldrich 2009 (method inspired) |
 | `pyjama-trousers` | Full sleeping trousers to the ankle, gathered at the waist | Vincent 1890 |
 | `bodysuit` | Close jersey bodysuit with sleeves and a snapped crotch; leotard variant | Aldrich 2015 (method inspired) |
 | `boxer-shorts` | Loose woven boxers with an elastic casing, curved hem and optional front patch pockets; no fly | Aldrich 2006 (inspired by) |

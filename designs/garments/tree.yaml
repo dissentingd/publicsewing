@@ -262,6 +262,7 @@ nodes:
   nightgown-t: { name: Nightgown, parent: nightwear, traits: [body-yoke, gathers, closure-placket, collar-stand], designs: [nightgown] }
   pyjama-jacket-t: { name: Pyjama jacket, parent: nightwear, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch], designs: [pyjama-jacket] }
   pyjama-trousers-t: { name: Pyjama trousers, parent: nightwear, traits: [leg-gathered, waist-elastic], designs: [pyjama-trousers] }
+  jersey-pyjamas-t: { name: Knit pyjamas, parent: nightwear, traits: [body-knit, neck-round, sleeve-set-in, cuff-rib, waist-elastic], knit: true, designs: [jersey-pyjamas], variants: [jersey-pyjamas.short] }
   underwear: { name: Underwear, parent: sleep }
   drawers-t: { name: Drawers, parent: underwear, traits: [leg-in-one, closure-fly, waistband], designs: [drawers] }
   bloomers-t: { name: Bloomers, parent: underwear, traits: [leg-gathered, waist-elastic], designs: [bloomers] }

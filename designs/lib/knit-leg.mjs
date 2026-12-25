@@ -8,13 +8,14 @@ import { title } from './coat.mjs'
 export const knitLegPart = ({ name, nr, options, whole = false, material = 'four-way stretch knit' }) => ({
   name,
   options,
-  measurements: ['waist', 'seat', 'knee', 'ankle', 'waistToSeat', 'waistToUpperLeg', 'waistToKnee', 'waistToFloor'],
+  measurements: ['waist', 'seat', 'knee', 'ankle', 'waistToSeat', 'waistToUpperLeg', 'waistToKnee', 'waistToFloor', ...(whole ? ['heel'] : [])],
   draft: ({ points: p, paths, Path, Point, measurements: m, options: o, store, sa, macro, part }) => {
     const P = (x, y) => new Point(x, y)
     const seat = m.seat * (1 + o.seatEase)
     const [front, back] = whole ? [0.48, 0.52] : [0.24, 0.26]
     const knee = m.knee * (1 + o.kneeEase)
-    const ankle = m.ankle * (1 + o.leggingAnkleEase)
+    // (a whole one is never too narrow to stretch over the heel)
+    const ankle = Math.max(m.ankle * (1 + o.leggingAnkleEase), whole ? m.heel / 1.35 : 0)
     // The elastic edge must stretch over the seat to pull on. Limit the required extension to
     // 50% even when the fabric itself stretches further.
     const waist = Math.max(m.waist * (1 + o.waistEase), seat / 1.5)
