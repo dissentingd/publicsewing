@@ -49,6 +49,10 @@ Proposed making-up order for this unsewn draft:
 7. Work BH buttonholes in the outer row of the overlapping front. Sew buttons to its inner row and to the underlap beneath the holes.
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **The waistcoat's darts stay,** a back dart and a small front one, where Simons takes the waist in by the side seam's lens. The waist comes out similar.
 - **The hem is straight** from the point to the side, not Simons' curve.
 - **The row of buttons is mirrored,** as Simons draws only one.

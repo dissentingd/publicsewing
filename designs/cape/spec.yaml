@@ -17,9 +17,9 @@ block: brian
 
 options:
   fitMeasured: { bool: true, menu: fit } # the front's own length, when it's been measured: here, at the hem
-  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
-  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
-  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit, title: "Stance", description: "For a figure that stoops or stands very upright. Raise it if the cape's back rides up, lower it if the front does. As a share of the back length to the waist; 1% is about half a centimetre." }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit, title: "Back length", description: "Makes the cape longer or shorter at the centre back, fading to nothing at the side seam. Raise it if the hem rises behind." }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit, title: "Front length", description: "Makes the cape longer or shorter at the centre front, fading to nothing at the side seam. Raise it if the hem rises in front." }
   collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   capePieces: { dflt: two, list: [two, one], menu: style }
   # "5 from 2 is the length of the cape": about 29 in as drawn on p. 59, of about 58 in from the nape to the floor
