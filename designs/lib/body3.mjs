@@ -5,6 +5,7 @@
 // Built on Bent (Brian with a two-piece sleeve). Reads the options waistEase, seatEase,
 // backShare (the back seam's share of the waist suppression) and lengthBelowWaist.
 // Store: `blouse.back`, `blouse.front`, `blouse.sideBody`, `blouse.welts`, `blouse.insideWelts`.
+import { openingSlope, pocketGrain, stripGrain } from './grain.mjs'
 import { hidePresets } from '@freesewing/core'
 import { cleanup, armhole, title, placeButtons, draftNotchLapel, frontLiningPart, backLiningPart, BRAND } from './coat.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
@@ -590,6 +591,9 @@ export function weltPart({ name, after, key, nr, store: storeKey = 'blouse.welts
         { cut: 2, from: 'fabric' },
         { cut: 2, from: 'interfacing' },
       ])
+      // A welt that shows lies as the garment does; a narrow one along its opening, to hold it firm
+      if (w.welt < 10) stripGrain({ macro, Point }, { length: L, width: 2 * w.welt })
+      else pocketGrain({ macro, Point }, { length: L, depth: 2 * w.welt, slope: openingSlope(w) })
       title(macro, { at: new Point(L * 0.3, w.welt * 0.3), nr, title: `${key}Welt`, scale: 0.25 })
       return part
     },
@@ -617,6 +621,7 @@ export function weltBagPart({ name, after, key, nr, store: storeKey = 'blouse.we
         .addClass('fabric')
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.cutlist.setCut({ cut: 4, from: 'lining' })
+      pocketGrain({ macro, Point }, { length: W, depth: w.bag, slope: openingSlope(w) })
       title(macro, { at: new Point(W * 0.3, w.bag * 0.3), nr, title: `${key}PocketBag`, scale: 0.3 })
       return part
     },

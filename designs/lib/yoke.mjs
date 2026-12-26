@@ -6,6 +6,7 @@
 // A design is a spec extending templates/yoke.yaml: Brian's back and front drafted by
 // draftYokeSide (the `yokeSide` operation) with these options (yokeOptions), whose defaults the
 // design sets. Everything the parts must agree on goes through the store under `yoke.*`.
+import { stripGrain } from './grain.mjs'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
@@ -516,6 +517,7 @@ export function placketPart({ name, after, nr }) {
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.cutlist.setCut({ cut: 1, from: 'fabric' })
       store.set('yoke.placket', { length: L })
+      stripGrain({ macro, Point }, { length: L, width: W })
       title(macro, { at: new Point(L * 0.3, W * 0.25), nr, title: 'placket', scale: 0.25 })
       return part
     },
@@ -729,6 +731,7 @@ export function sleeveBandPart({ name, after, nr }) {
       at('overarm', lap ? lap + s.band * 0.75 : s.band / 2)
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
+      stripGrain({ macro, Point }, { length: L, width: W })
       title(macro, { at: new Point(L * 0.3, W * 0.3), nr, title: 'sleeveBand', scale: 0.25 })
       return part
     },
@@ -756,6 +759,7 @@ export function sleevePlacketPart({ name, after, nr, width = 0.2, storeKey = 'yo
       paths.fold = new Path().move(new Point(0, W / 2)).line(new Point(L, W / 2)).addClass('help dashed')
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
+      stripGrain({ macro, Point }, { length: L, width: W })
       title(macro, { at: new Point(L * 0.3, W * 0.2), nr, title: 'sleevePlacket', scale: 0.2 })
       return part
     },

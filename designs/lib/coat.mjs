@@ -1,6 +1,7 @@
 // Shared drafting for the PublicSewing coats built on FreeSewing's Brian block (chore coat,
 // mackinaw, hunting coat). Parts call these from their own draft functions; everything they
 // need to agree on goes through the store under `coat.*`.
+import { stripGrain } from './grain.mjs'
 import { hidePresets } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { lapelLines } from './lapel.mjs'
@@ -635,6 +636,7 @@ export function cuffPart({ name, after, nr, size, enabled = () => true }) {
         { cut: 2, from: 'fabric' },
         { cut: 2, from: 'interfacing' },
       ])
+      stripGrain(sh, { length: L, width: W })
       title(macro, { at: new Point(L * 0.35, depth * 1.2), nr, title: 'cuff', scale: 0.3 })
       return part
     },
