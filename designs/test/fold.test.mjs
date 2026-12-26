@@ -16,15 +16,31 @@ const designs = readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.y
 const sizes = ['cisFemaleAdult34', 'cisMaleAdult42', 'stoutMale48', 'usdaGirlC5']
 const SA = 10
 
+const mid = (q, r) => [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]
+/** How far a point is from a closed outline, mm */
+const toLine = (t, line) =>
+  Math.min(
+    ...line.map((q, k) => {
+      const r = line[(k + 1) % line.length]
+      const [dx, dy] = [r[0] - q[0], r[1] - q[1]]
+      const s = Math.max(0, Math.min(1, ((t[0] - q[0]) * dx + (t[1] - q[1]) * dy) / (dx * dx + dy * dy || 1)))
+      return Math.hypot(t[0] - q[0] - dx * s, t[1] - q[1] - dy * s)
+    }),
+  )
+
 for (const name of only(designs)) {
   test(`no seam allowance along a fold: ${name}`, async () => {
     const Design = await loadDesign(name)
     for (const size of sizes) {
       const ps = pieces(new Design({ measurements: measurementSet(size), sa: SA }).draft())
       for (const p of ps) {
-        if (!p.onFold || !p.fold || !p.cut) continue
+        if (!p.onFold || !p.cut) continue
+        // The fold is one of the piece's own edges: the cut line runs along that edge, with no allowance
+        const edges = p.seam.map((q, k) => [q, p.seam[(k + 1) % p.seam.length]]).filter(([q, r]) => Math.hypot(q[0] - r[0], q[1] - r[1]) > 15)
+        assert.ok(edges.some(([q, r]) => [q, mid(q, r), r].every((t) => toLine(t, p.cut) < 1)), `${size} ${p.name}: cut on the fold, but with allowance on every side`)
+        if (!p.fold) continue
         const [a, b] = p.fold
-        if (Math.abs(a[0] - b[0]) > 0.01) continue // a fold that isn't vertical: not checked
+        if (Math.abs(a[0] - b[0]) > 0.01) continue // the rest is for an upright fold
         const x = a[0]
         // The piece lies on one side of the fold; no stretch of the cut line may run along it
         // more than 2 mm beyond (a sloped hem or neckline's allowance meets it at a point)
