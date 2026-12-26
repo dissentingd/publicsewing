@@ -41,8 +41,8 @@ little from the knee to a hem curved at the creases. Our defaults are guided by 
 ## Fitting the figure
 **Leg stance** (`legStance`, 0 by default; 2026-12-25), for a wearer who stands with the feet apart or close together, so the leg doesn't
 hang on its crease. The hem moves out or in on both pieces, and everything below the crotch slants evenly with it, crease and grain
-included. The knee and hem keep their widths, and nothing above the crotch changes but the waist corner, which moves a millimetre or
-two to keep the outseams equal. Sew a muslin to judge it. The amounts are ours; the adjustment is inspired by
+included. The knee keeps its width and the seams their lengths, so the hem tilts a little, and nothing above the crotch changes.
+Sew a muslin to judge it. The amounts are ours; the adjustment is inspired by
 Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only. Not on the trousers built on these yet.
 
 ## Construction order

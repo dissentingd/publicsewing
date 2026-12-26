@@ -40,13 +40,12 @@ for (const [name, measurements] of Object.entries(sets)) {
       for (const legStance of [-0.03, 0.03]) {
         const d = draft({ legStance, turnUps })
         const [b, f] = ['back', 'front'].map((k) => d.store.get(`trousers.${k}`))
-        near(f.outseam, b.outseam, 1, 'outseam')
-        near(f.inseam, b.inseam, 3, 'inseam')
+        for (const [k, was] of [[b, plain.store.get('trousers.back')], [f, plain.store.get('trousers.front')]])
+          for (const seam of ['outseam', 'inseam', 'crotch', 'waist']) near(k[seam], was[seam], 0.05, `${seam} keeps its length`)
         for (const [k, out] of [['back', 1], ['front', -1]]) {
           for (const p of ['hemIn', 'hemOut']) near(d[k][p].x - plain[k][p].x, out * legStance * measurements.waistToFloor, 0.01, `${k} ${p}`)
           near(d[k].kneeIn.dist(d[k].kneeOut), plain[k].kneeIn.dist(plain[k].kneeOut), 0.01, `${k} knee width`)
-          for (const p of ['fork', 'wIn', 'seatOut', 'dartTip']) near(d[k][p].dist(plain[k][p]), 0, 0.01, `${k} ${p} stays`)
-          near(d[k].wOut.dist(plain[k].wOut), 0, 3, `${k} waist corner`)
+          for (const p of ['fork', 'wIn', 'wOut', 'seatOut', 'dartTip']) near(d[k][p].dist(plain[k][p]), 0, 0.01, `${k} ${p} stays`)
         }
       }
     }
