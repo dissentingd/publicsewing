@@ -310,7 +310,8 @@ export function draftHalterBodice(sh, { which, strapWidth = 30, backTopDrop = 0 
  * With `seat` (mm, the whole hip round with its ease) the side seam is shaped as a long tunic's:
  * in at the waist, out to a quarter of `seat` at `hipDepth` below it, then straight (plus `flare`)
  * to the hem; `dartLength` (mm below the waist) sets where the waist dart closes, `slit` (mm up from
- * the hem) and `zip` (mm down from the waist) notch the side seam. Back and front are drafted in
+ * the hem) and `zip` (mm down from the waist) notch the side seam. `fold`: a back in one piece, folded
+ * down its centre. Back and front are drafted in
  * either order: the second matches its side seam's length below the hip to the first's. */
 export function draftBodiceHip(sh, args) {
   if (args.seat > 0) return draftBodiceTunic(sh, args)
@@ -362,8 +363,8 @@ export function draftBodiceHip(sh, args) {
 
 const baseHasPoint = (path, point) => path.divide().some((segment) => segment.end().sitsRoughlyOn(point))
 
-function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLength, slit = 0, zip = 0 }) {
-  const { points, paths, Path, Point, sa, store, Snippet, snippets } = sh
+function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLength, slit = 0, zip = 0, fold = false }) {
+  const { points, paths, Path, Point, sa, store, Snippet, snippets, macro } = sh
   const front = which === 'front'
   const other = front ? 'back' : 'front'
   const center = front ? points.cfHem : points.waistCenter
@@ -395,6 +396,11 @@ function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLe
   }
   const outline = new Path().move(hemCenter).line(hemSide).line(hipSide).line(side).join(upper).line(hemCenter).close().attr('class', 'fabric')
   paths.seam = outline
+  if (fold) {
+    // Bella's back is cut in two; here its centre, one straight line from the neck to the hem, is the fold
+    macro('rmgrainline')
+    macro('cutonfold', { from: points.neckCb, to: hemCenter, grainline: true })
+  }
   allowanceOffFold(sh, outline)
   // Notches on the side seam: the slit's top, the zip's end (a waist to hem path either way)
   const down = new Path().move(side).line(hipSide).line(hemSide)
