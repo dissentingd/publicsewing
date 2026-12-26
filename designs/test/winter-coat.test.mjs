@@ -28,6 +28,25 @@ function yokes(pattern) {
     assert.ok(hidden.outer > store.get('coat.collar').neck, 'the outer edge is longer than the neck seam')
   }
   assert.ok(fp.armYoke.y < fp.armhole.y && fp.edgeYoke.y < fp.armhole.y, 'front yoke above the underarm')
+  // A zip under a flap: the fronts meet at CF, and the flap's buttonholes come over the other front's buttons
+  const base = pattern.parts[0]['wintercoat.frontBase'].points
+  const flap = pattern.parts[0]['wintercoat.zipFlap']
+  const zipped = Boolean(o.zipFlap && !o.funnel)
+  assert.equal(!flap.hidden, zipped, 'zip flap')
+  assert.equal(Math.abs(base.edgeNeck.x) < 0.01, zipped, 'a zip front meets at CF, a button front laps')
+  if (zipped) {
+    const f = store.get('coat.zipFlap')
+    const b = store.get('coat.buttons')
+    assert.ok(f.length > store.get('coat.zip').length - 20 && f.length < store.get('coat.zip').length, 'the flap covers the zip, clear of the neck seam and hem')
+    assert.equal(Object.values(flap.snippets).filter((s) => s.def === 'buttonhole').length, b.count, 'a buttonhole for each button')
+    for (let i = 0; i < b.count; i++) {
+      const [hole, button] = [flap.points[`button0_${i}`], base[`button0_${i}`]]
+      near(hole.y, button.y, 0.01, 'buttonhole level with its button')
+      // Each as far from its own front's CF line, on the other side of it
+      near(hole.x + button.x, 2 * (button.x - b.rows[0]), 0.01, 'buttonhole over its button')
+      assert.ok(b.rows[0] > 15 && b.rows[0] < f.width - 10, 'button past the zip, inside the flap')
+    }
+  }
   const welts = store.get('coat.welts', null)
   if (welts) assert.ok(Math.min(welts.hand.y0, welts.hand.y1) > fp.edgeYoke.y, 'pocket below the yoke')
 }
@@ -39,5 +58,9 @@ testCoat('winter coat', WinterCoat, 'wintercoat.frontBase', {
   hiddenStandMost: { hiddenStand: true, hiddenStandHeight: 0.42, standCurve: 16, fallCurve: 30 },
   funnel: { funnel: true, collarEase: 0.22 },
   tallFunnel: { funnel: true, funnelHeight: 0.32, funnelFlare: 12 },
+  zipFlap: { zipFlap: true },
+  zipHood: { zipFlap: true, hood: true, zipFlapWidth: 0.08, buttons: 7, lining: false },
+  zipStand: { zipFlap: true, hiddenStand: true, zipFlapWidth: 0.04 },
+  zipFunnel: { zipFlap: true, funnel: true, collarEase: 0.22 },
   hooded: { hood: true, lining: false, handPockets: false, buttons: 6, lengthBelowWaist: 1.6 },
 }, yokes)

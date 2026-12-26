@@ -1010,9 +1010,33 @@ options:
   buttonExtension:
     title: Button stand
     description: How far the front extends past the centre front for the buttons.
+  shirtBand:
+    title: Front band
+    description: >
+      Sews a separate band down the buttonhole edge of the shirt, as on a classic shirt front, in place of a plain
+      faced edge. The button side keeps its facing.
+  shirtBandWidth:
+    title: Front band width
+    description: >
+      Finished width of the front band, as a share of the chest. The buttonholes run down its middle, so it also sets how
+      far the fronts overlap.
+  zipFlap:
+    title: Zip under a flap
+    description: >
+      Closes the front with a zip, covered by a buttoned flap, in place of the overlapping button front. It isn't used
+      with the funnel neck, which buttons across.
+  zipFlapWidth:
+    title: Zip flap width
+    description: How far the flap reaches past the zip, as a share of the chest.
+  zipGuard:
+    title: Zip guard
+    description: Adds a folded strip behind the zip, to keep out the wind and keep the zip off the clothes underneath.
+  zipGuardWidth:
+    title: Zip guard width
+    description: Finished width of the zip guard, as a share of the chest.
   zipExtension:
     title: Zip cover
-    description: How far each front reaches past the centre front, covering half the zip's teeth.
+    description: How far each front reaches past the centre front. At 0 the fronts meet over the zip; more adds width.
   buttonInset:
     title: Button position
     description: Buttons' distance from the front edge, as a share of the lap. 100% puts them on the centre front.
@@ -1470,7 +1494,7 @@ options:
     description: Cut width of the waistband and sash, folded in half, as a share of the chest.
   flyFront:
     title: Fly front
-    description: Hide the buttons' holes in a strip sewn behind the right front.
+    description: Hides the buttons. Their buttonholes are in a strip sewn behind the front that laps over.
   flyLap:
     title: Fly strip width
     description: Width of the fly strip, as a share of the button lap.
