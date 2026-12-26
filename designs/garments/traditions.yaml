@@ -110,6 +110,10 @@ traditions:
     label: Jodhpur riding breeches (Rajasthan)
     country: India
     flag: in
+  egyptian-kaftan:
+    label: Egyptian kaftan and yelek (Near Eastern robes)
+    country: Egypt
+    flag: eg # where the two drawn garments are placed; kaftans belong to many other countries too
   south-asian-paijama:
     label: South Asian paijama, adopted as British nightwear
     country: India and Pakistan

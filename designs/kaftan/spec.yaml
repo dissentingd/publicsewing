@@ -1,0 +1,282 @@
+# Kaftan: a long open-fronted robe with a sash, cut flat with no block, two ways (`kaftanCut`).
+# flowing: the sleeve in one with the body, a straight line from the wrist to the hem; the idea is
+#   Joseph-Armstrong's modern caftan (2010), method only. The default.
+# panels: straight panels, straight sleeves, underarm gussets, side gores and front wedges, measured from
+#   Max Tilke's 1:10 plates of worn garments (Oriental Costumes, 1922): the Egyptian kaftan (plate 21) and
+#   the women's yelek (plate 24), which are the variants. See BRIEF.md.
+block: brian
+
+about:
+  id: kaftan
+  name: Kaftan
+  category: dresses
+  description: "A long, loose robe open down the front and tied with a sash, its wide sleeves cut in one with the body; or cut from straight panels, as older Egyptian kaftans were"
+  difficulty: 2
+  tags: [dresses, robes]
+  techniques: [hem, sash, gusset]
+  version: 0.1.0
+  source: "Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010); Max Tilke, Oriental Costumes, Their Designs and Colors (Brentano, 1922), plates 21 and 24 (orientalcostumes00tilk)"
+  taken: one-piece kaftan cut # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  kaftanCut: { dflt: flowing, list: [flowing, panels], menu: style }
+  kaftanLength: { pct: 88, min: 35, max: 98, of: waistToFloor, menu: style } # plate 21 about 86%, plate 24 about 92%
+  sleeveLength: { pct: 95, min: 60, max: 120, of: shoulderToWrist, menu: style, title: Sleeve length, description: "From the shoulder point to the sleeve's hem, as a share of shoulder to wrist." }
+  sleeveOpening: { pct: 90, min: 75, max: 160, of: wrist, menu: style } # half the sleeve's hem; plates about 76 and 87%
+  neckWidth: { pct: 8, min: 5, max: 12, of: chest, menu: style, title: Neck width, description: "Half the neck's width, as a share of the chest." } # plate 21 6.1%, plate 24 about 6%
+  neckDepth: { pct: 33, min: 8, max: 45, of: chest, menu: style, title: Neck depth, description: "How far down the front the neck opens, from the shoulder line, as a share of the chest." } # 33% is about bust level
+  backNeckDepth: { pct: 2.5, min: 0, max: 12, of: chest, menu: style, title: Back neck depth, description: "How far the back neck runs down at centre back, as a share of the chest." }
+  kaftanFlare: { pct: 6, min: 2, max: 25, of: chest, menu: style } # flowing: past the hips; panels: each gore's hem (plate 21 11%)
+  # The flowing cut only
+  overarmSlope: { pct: 21, min: 5, max: 25, menu: advanced } # fall over run: flatter than the shoulder, so it drapes
+  hemRound: { pct: 28, min: 4, max: 40, of: chest, menu: style } # the rounded front corners
+  frontLap: { pct: 6.5, min: 2, max: 15, of: neck, menu: fit } # about 2.5 cm past CF
+  # The panel cut only (the plates' garments were about 96 and 86 cm round; ours adds ease)
+  panelWidth: { pct: 28, min: 26, max: 36, of: chest, menu: fit, title: Panel width, description: "Half the width of the straight body panel, as a share of the chest: a quarter of the way round the body. Straight-panel cut only." }
+  armholeDepth: { pct: 21, min: 18, max: 28, of: chest, menu: fit, title: Armhole depth, description: "How far the sleeve runs down the panel's side from the shoulder, and so half the sleeve's width at the top, as a share of the chest. Straight-panel cut only." }
+  gussetSize: { pct: 11, min: 6, max: 14, of: chest, menu: fit }
+  frontWedge: { pct: 33, min: 4, max: 38, of: chest, menu: style }
+  wedgeFrom: { dflt: neck, list: [neck, waist], menu: style }
+  sideSlitShare: { pct: 0, min: 0, max: 100, menu: style }
+  sleeveSlitShare: { pct: 0, min: 0, max: 50, menu: style }
+  loopButtons: { count: 0, min: 0, max: 8, menu: style }
+
+pieces:
+  layout:
+    from: brian.back
+    hide: { self: true, from: true, inherited: true }
+    options: all
+
+  # ---- The flowing cut: sleeve and body in one, a seam along the top of the arm
+  flowFront:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'flowing'
+    nr: 1
+    label: front
+    cut: 2
+    measurements: &flowMeasures [chest, seat, neck, wrist, hpsToWaistBack, waistToFloor, shoulderToWrist, shoulderToShoulder]
+    let:
+      len: hpsToWaistBack + waistToFloor * kaftanLength
+      e: chest * neckWidth
+      d: chest * neckDepth
+      x: neck * frontLap
+      # the overarm seam: from the neck point, straight, falling overarmSlope for each 1 across
+      n: sqrt(1 + overarmSlope * overarmSlope)
+      r: shoulderToShoulder / 2 + shoulderToWrist * sleeveLength - e
+      wx: e + r / n
+      wy: r * overarmSlope / n
+      o: wrist * sleeveOpening
+      vx: wx - o * overarmSlope / n
+      vy: wy + o / n
+      h: max(seat, chest) * 0.27 + chest * kaftanFlare # a quarter of the hips with 8% ease, and the flare
+      q: chest * hemRound
+    # 0 the V, 1 the overarm, 2 the sleeve's hem, 3 the side, 4 the hem, 5-10 the round corner, 11 the front edge
+    points: [[-x, d], [e, 0], [wx, wy], [vx, vy], [h, len], [q - x, len], [q * 0.7412 - x, len - q * 0.0341], [q * 0.5 - x, len - q * 0.134], [q * 0.2929 - x, len - q * 0.2929], [q * 0.134 - x, len - q * 0.5], [q * 0.0341 - x, len - q * 0.7412], [-x, len - q]]
+    allowance: [1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    lines: [[[0, d + 20], [0, len - q]]] # centre front
+  flowBack:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'flowing'
+    nr: 2
+    label: back
+    cut: 1
+    measurements: *flowMeasures
+    let:
+      len: hpsToWaistBack + waistToFloor * kaftanLength
+      e: chest * neckWidth
+      n: sqrt(1 + overarmSlope * overarmSlope)
+      r: shoulderToShoulder / 2 + shoulderToWrist * sleeveLength - e
+      wx: e + r / n
+      wy: r * overarmSlope / n
+      o: wrist * sleeveOpening
+      vx: wx - o * overarmSlope / n
+      vy: wy + o / n
+      h: max(seat, chest) * 0.27 + chest * kaftanFlare # a quarter of the hips with 8% ease, and the flare
+      b: max(chest * backNeckDepth, 1)
+    # 0-5 the neck, 6 the overarm, 7 the sleeve's hem, 8 the side, 9 the hem, 10 the fold
+    points: [[0, b], [e * 0.25, b * sqrt(0.9375)], [e * 0.5, b * sqrt(0.75)], [e * 0.7, b * sqrt(0.51)], [e * 0.85, b * sqrt(0.2775)], [e * 0.95, b * sqrt(0.0975)], [e, 0], [wx, wy], [vx, vy], [h, len], [0, len]]
+    allowance: [1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 0]
+    fold: 10
+
+  # ---- The panel cut
+  panelFront:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'panels'
+    nr: 3
+    label: frontPanel
+    cut: 2
+    measurements: &panelMeasures [chest, seat, wrist, waist, hpsToWaistBack, waistToFloor, shoulderToWrist, shoulderToShoulder]
+    let:
+      len: hpsToWaistBack + waistToFloor * kaftanLength
+      w: max(chest * panelWidth, seat * 0.26) # never too narrow for the hips
+      e: chest * neckWidth
+      a: chest * armholeDepth
+      gb: chest * gussetSize
+      # the side gores start at the waist, always below the gusset
+      gt: max(hpsToWaistBack, a + gb + 20)
+      d: min(chest * neckDepth, gt - 20)
+      count: loopButtons
+      gap: (gt - d) / max(count, 1)
+    # the neck a quarter ellipse, in steps; 6 the shoulder, 7 the side, 8 the hem, 9 the front edge
+    points: [[0, d], [e * 0.25, d * sqrt(0.9375)], [e * 0.5, d * sqrt(0.75)], [e * 0.7, d * sqrt(0.51)], [e * 0.85, d * sqrt(0.2775)], [e * 0.95, d * sqrt(0.0975)], [e, 0], [w, 0], [w, len], [0, len]]
+    allowance: [1, 1, 1, 1, 1, 1, 1, 1, 2, 1]
+    notches: [[w, a], [w, a + gb], [w, gt], ["if(wedgeFrom == 'waist', 0, null)", gt]]
+    buttons:
+      - ["if(count > 0, 8, null)", "d + gap * 0.5"]
+      - ["if(count > 1, 8, null)", "d + gap * 1.5"]
+      - ["if(count > 2, 8, null)", "d + gap * 2.5"]
+      - ["if(count > 3, 8, null)", "d + gap * 3.5"]
+      - ["if(count > 4, 8, null)", "d + gap * 4.5"]
+      - ["if(count > 5, 8, null)", "d + gap * 5.5"]
+      - ["if(count > 6, 8, null)", "d + gap * 6.5"]
+      - ["if(count > 7, 8, null)", "d + gap * 7.5"]
+  panelBack:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'panels'
+    nr: 4
+    label: back
+    cut: 1
+    measurements: *panelMeasures
+    let:
+      len: hpsToWaistBack + waistToFloor * kaftanLength
+      w: max(chest * panelWidth, seat * 0.26) # never too narrow for the hips
+      e: chest * neckWidth
+      a: chest * armholeDepth
+      gb: chest * gussetSize
+      gt: max(hpsToWaistBack, a + gb + 20)
+      b: max(chest * backNeckDepth, 1)
+    points: [[0, b], [e * 0.25, b * sqrt(0.9375)], [e * 0.5, b * sqrt(0.75)], [e * 0.7, b * sqrt(0.51)], [e * 0.85, b * sqrt(0.2775)], [e * 0.95, b * sqrt(0.0975)], [e, 0], [w, 0], [w, len], [0, len]]
+    allowance: [1, 1, 1, 1, 1, 1, 1, 1, 2, 0]
+    fold: 9
+    notches: [[w, a], [w, a + gb], [w, gt]]
+  panelSleeve:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'panels'
+    nr: 5
+    label: sleeve
+    cut: 2
+    measurements: *panelMeasures
+    let:
+      w: max(chest * panelWidth, seat * 0.26) # never too narrow for the hips
+      a: chest * armholeDepth
+      gb: chest * gussetSize
+      gs: gb * 0.75 # the gusset's side on the sleeve: 8 cm to the body's 11 on plate 21
+      t: min(wrist * sleeveOpening, a)
+      l: max(shoulderToShoulder / 2 + shoulderToWrist * sleeveLength - w, gs * 2)
+      u: sqrt(l * l + (a - t) * (a - t)) # the underarm edge
+      s: (u - gs) * sleeveSlitShare # of the seam below the gusset
+    # 0 the fold (the top of the arm), 1 the hem, 2 the underarm, 3 the top, sewn to the panels
+    points: [[0, 0], [l, 0], [l, t], [0, a]]
+    allowance: [0, 2, 1, 1]
+    fold: 0
+    notches: [[l * gs / u, a - (a - t) * gs / u], ["if(s > 0, l * (u - s) / u, null)", "a - (a - t) * (u - s) / u"]]
+  sideGore:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'panels'
+    nr: 6
+    label: sideGore
+    cut: 4
+    measurements: *panelMeasures
+    let:
+      len: hpsToWaistBack + waistToFloor * kaftanLength
+      a: chest * armholeDepth
+      gb: chest * gussetSize
+      gt: max(hpsToWaistBack, a + gb + 20)
+      k: len - gt
+      f: min(chest * kaftanFlare, k * 0.6)
+      z: 10 # a blunt top: a point can't be sewn
+      sl: k * sideSlitShare
+      fy: sqrt(k * k - (f - z) * (f - z)) # the slanted edge as long as the straight one
+    # 0 the top, 1 the slanted edge (the side seam), 2-3 the hem, 4 the straight edge, sewn to a panel
+    points: [[0, 0], [z, 0], [f, fy], [f / 2, (fy + k) / 2 + (k - fy) * 0.25], [0, k]]
+    allowance: [1, 1, 2, 2, 1]
+    notches: [["if(sl > 0, z + (f - z) * (k - sl) / k, null)", "fy * (k - sl) / k"]]
+  gusset:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'panels'
+    nr: 7
+    label: armGusset
+    cut: 2
+    measurements: *panelMeasures
+    let:
+      gb: chest * gussetSize
+      gs: gb * 0.75
+      hh: gb * gb + gs * gs
+    # a kite: 0 and 1 to the sleeve, front and back, 2 and 3 to the back and front panels
+    points: [[0, 0], [gs, 0], [2 * gs * gb * gb / hh, 2 * gb * gs * gs / hh], [0, gb]]
+    grain: [[gs * 0.15, gb * 0.55], [gs * 0.95, gb * 0.35]]
+    lines: [[[0, gb], [gs, 0]]] # its fold, under the arm
+  frontWedge:
+    part: polygon
+    after: layout
+    if: kaftanCut == 'panels'
+    nr: 8
+    label: frontWedge
+    cut: 2
+    measurements: *panelMeasures
+    let:
+      len: hpsToWaistBack + waistToFloor * kaftanLength
+      a: chest * armholeDepth
+      gb: chest * gussetSize
+      gt: max(hpsToWaistBack, a + gb + 20)
+      d: min(chest * neckDepth, gt - 20)
+      wt: if(wedgeFrom == 'neck', d, gt) # where the front wedge starts
+      k: len - wt
+      z: 15
+      f: min(chest * frontWedge, k * 0.6)
+      fy: sqrt(k * k - (f - z) * (f - z))
+    # 0 the top, 1 the front edge, 2-3 the hem, 4 the straight edge, sewn to the front panel
+    points: [[0, 0], [z, 0], [f, fy], [f / 2, (fy + k) / 2 + (k - fy) * 0.25], [0, k]]
+    allowance: [1, 1, 2, 2, 1]
+
+  sash:
+    part: polygon
+    after: layout
+    nr: 9
+    label: sash
+    cut: 2
+    lengthwise: true
+    measurements: [waist, chest]
+    let:
+      l: waist * 1.2 # half of it: round once, tied, with hanging ends
+      v: chest * 0.16 # cut double: about 7 cm wide on a women's 36
+    points: [[0, 0], [l, 0], [l, v], [0, v]]
+    lines: [[[0, v / 2], [l, v / 2]]] # the fold
+
+variants:
+  egyptian:
+    name: Egyptian kaftan
+    description: "Cut from straight panels after a kaftan drawn flat in 1922: a close round neck, long straight sleeves, underarm gussets, flared sides, and front wedges that wrap deeply across the body under a cloth sash. For anyone."
+    options: { kaftanCut: panels, neckDepth: 0.11, neckWidth: 0.075, kaftanFlare: 0.11, sleeveLength: 1.0, sleeveOpening: 0.8 }
+  yelek:
+    name: Women's yelek
+    description: "The closer Egyptian and Near Eastern women's kaftan: a low open neck, small buttons and loops from the breast to the waist, sides open from the waist down, and long sleeves slit at the wrist. Worn over a shirt and trousers."
+    options: { kaftanCut: panels, neckDepth: 0.32, neckWidth: 0.065, kaftanFlare: 0.07, kaftanLength: 0.92, sleeveLength: 1.08, sleeveOpening: 0.85, frontWedge: 0.065, wedgeFrom: waist, sideSlitShare: 1.0, sleeveSlitShare: 0.45, loopButtons: 8 }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. Corners are numbered as
+# in each piece's comment (c0 the first point).
+patternMap:
+  pieces: { flowFront: 1, flowBack: 2, panelFront: 3, panelBack: 4, panelSleeve: 5, sideGore: 6, gusset: 7, frontWedge: 8, sash: 9 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish the raw edges, or fell them" }
+    BD: { name: facing or binding, key: face or bind the edge }
+    HS: { name: hem, key: turn and stitch the hem }
+  codes:
+    A: { name: shoulder and overarm, stitch: SS, at: [{ part: flowFront, between: [c1, c2], optional: true }, { part: flowBack, between: [c6, c7], optional: true }, { part: panelFront, between: [c6, c7], optional: true }, { part: panelBack, between: [c6, c7], optional: true }] }
+    B: { name: side and sleeve underarm, stitch: SS, at: [{ part: flowFront, between: [c3, c4], optional: true }, { part: flowBack, between: [c8, c9], optional: true }] }
+    SL: { name: sleeve top to panels, stitch: SS, at: [{ part: panelSleeve, between: [c3, c0], optional: true }] }
+    W: { name: front wedge to front panel, stitch: SS, at: [{ part: panelFront, between: [c9, c0], optional: true }, { part: frontWedge, between: [c4, c0], optional: true }] }
+    K: { name: side gore to panel, stitch: SS, at: [{ part: panelFront, between: [c7, c8], optional: true }, { part: panelBack, between: [c7, c8], optional: true }, { part: sideGore, between: [c4, c0], optional: true }] }
+    G: { name: gusset, stitch: SS, at: [{ part: gusset, between: [c0, c1], optional: true }] }
+    U: { name: sleeve underarm and side, stitch: SS, at: [{ part: panelSleeve, between: [c2, c3], optional: true }, { part: sideGore, between: [c1, c2], optional: true }] }
+    E: { name: neck and front edges, stitch: BD, at: [{ part: flowFront, between: [c11, c0], optional: true }, { part: flowBack, between: [c2, c3], optional: true }, { part: panelFront, between: [c2, c3], optional: true }, { part: panelBack, between: [c2, c3], optional: true }, { part: frontWedge, between: [c1, c2], optional: true }] }
+    H: { name: hems, stitch: HS, at: [{ part: flowFront, between: [c4, c5], optional: true }, { part: flowBack, between: [c9, c10], optional: true }, { part: panelFront, between: [c8, c9], optional: true }, { part: panelBack, between: [c8, c9], optional: true }, { part: panelSleeve, between: [c1, c2], optional: true }, { part: sideGore, between: [c2, c3], optional: true }, { part: frontWedge, between: [c2, c3], optional: true }] }
+    S: { name: sash, stitch: SS, at: [{ part: sash, between: [c0, c1] }] }

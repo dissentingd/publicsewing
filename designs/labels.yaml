@@ -1544,8 +1544,51 @@ options:
   insidePockets:
     title: Inside pocket
     description: A welt pocket in the front lining at the chest line.
+  kaftanCut:
+    title: Cut
+    description: "Flowing: the sleeve in one with the body, wide under the arm. Panels: straight strips with sewn-on sleeves, gussets and gores, as in older Egyptian kaftans."
+    choices: { flowing: "Flowing, sleeve in one", panels: Straight panels }
+  kaftanLength:
+    title: Kaftan length
+    description: "Its length below the waist, as a share of waist to floor. About 90% reaches the ankle."
+  sleeveOpening:
+    title: Sleeve width at the hem
+    description: "Half the way round the sleeve's hem, as a share of the wrist."
+  kaftanFlare:
+    title: Side flare
+    description: "How far each side runs out at the hem, front and back, as a share of the chest."
+  overarmSlope:
+    title: Sleeve fall
+    description: "How steeply the seam along the top of the arm falls. Less leaves more cloth to drape under the arm. Flowing cut only."
+  hemRound:
+    title: Rounded corners
+    description: "How far the front corners are rounded at the hem, as a share of the chest. Flowing cut only."
+  frontLap:
+    title: Front lap
+    description: "How far each front runs past the centre front, as a share of the neck. Flowing cut only."
+  gussetSize:
+    title: Underarm gusset
+    description: "Length of the gusset's longer sides, as a share of the chest. Straight-panel cut only."
+  frontWedge:
+    title: Front wedge
+    description: "Width of each front's wedge at the hem, as a share of the chest. More wraps the fronts further over each other. Straight-panel cut only."
+  wedgeFrom:
+    title: Wedge starts at
+    description: "Where the front wedge starts. From the neck, the fronts wrap; from the waist, they meet at the centre above it. Straight-panel cut only."
+    choices: { neck: Neck, waist: Waist }
+  sideSlitShare:
+    title: Side slits
+    description: "How much of the side seam below the waist is left open, from the hem. Straight-panel cut only."
+  sleeveSlitShare:
+    title: Sleeve slits
+    description: "How much of the sleeve's underarm seam is left open, from the hem. Straight-panel cut only."
+  loopButtons:
+    title: Buttons and loops
+    description: "Small buttons from the neck to the waist, with loops on the other front (0 for none). Straight-panel cut only."
 
 parts:
+  sideGore: Side gore
+  frontWedge: Front wedge
   patchPocket: Patch pocket
   skirtBack: Skirt back
   skirtFront: Skirt front

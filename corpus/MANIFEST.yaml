@@ -2450,6 +2450,24 @@ sources:
         sha256: 94bfb928f4aec5e73a6cd515421303d4311493ebe85d18de51da16c2327363c9
         copies:
         - cloudbox
+  orientalcostumes00tilk:
+    origin: https://archive.org/details/orientalcostumes00tilk
+    title: Oriental costumes, their designs and colors
+    date: '1922'
+    creator: Tilke, Max
+    publisher: New York, Brentano
+    rights: 'published 1922: public domain in the US (before 1931)'
+    cited_by:
+    - SOURCE_NOTES.md
+    - SOURCING.md
+    - designs/kaftan/BRIEF.md
+    - designs/kaftan/spec.yaml
+    files:
+      orientalcostumes00tilk.pdf:
+        bytes: 13106345
+        sha256: 4922ac7664a092caf5eef277c7dc40b1f381ccf4533e88a688e6fc9586ff3360
+        copies:
+        - laptop
   patterdraftingpicken:
     origin: https://archive.org/details/patterdraftingpicken
     title: Pattern Drafting
