@@ -42,7 +42,7 @@ work dress (WARDROBE_GAPS.md, "Shirtwaist / work dress").
 | Cuff | 2½" deep, length the hand measure + 1" (pp. 39–40) | `sleeveBand` 40% of wrist (2½" on a 6–6½" wrist), `sleeveBandEase` 45% round the hand, plus `cuffLap` 15% of the wrist (1") past the opening, buttoned |
 | Sleeve opening | A slit I–J, half the hand + ½" long, at the cuff (p. 41) | `sleeveSlit` 70% of the wrist (about 4½"), in the middle of the sleeve's back half, bound by a continuous placket twice its length |
 | Cap | Sleeve "a trifle full", 2½–2¾" more than the armhole (pp. 41–42) | FreeSewing's fitted sleeve (`libraryFitSleeve`), eased to the armhole |
-| Collar | On the fold at CB; 3½" deep at CB; its neck edge 1" higher at the front end over half the neck (6½"); square ends (p. 39) | `collarWidth` 27% of neck (3½/13), `collarSpring` 15% (1/6½) |
+| Collar | On the fold at CB; 3½" deep at CB; its neck edge 1" higher at the front end over half the neck (6½"); square ends (p. 39) | `collarWidth` 27% of neck (3½/13), the source's spring (1/6½) replaced by `fallCurve` 20 degrees (see "Collar curve") |
 | Skirt | (none in the source) | `skirtLength` 70% of waist-to-floor (below the knee), `gathers` 150%, `hemFlare` 6% |
 | Closure | (a foundation draft has none) | front opening, `buttons` 6, stand `openingExt` 2.5% of chest |
 
@@ -61,3 +61,9 @@ work dress (WARDROBE_GAPS.md, "Shirtwaist / work dress").
   options `blouse`, `waistShaping` and `sleeveSlit`, used by this design only).
 - **WARDROBE_GAPS.md expected this source to cover a tailored jacket and a shift dress.** It
   doesn't: the held scan is this one lesson.
+
+## Collar curve (2026-12-26)
+Ours. The collar's outer edge was no longer than its neck edge, so it stood up instead of falling over its seam. It now
+turns `fallCurve` 20 degrees from CB to the front; 0 gives the source's slight curve. Checked by its lengths only: not
+draped or sewn. Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in
+copyright, the maintainer's own copy: the method only.

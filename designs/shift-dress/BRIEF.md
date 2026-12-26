@@ -33,8 +33,14 @@ the shoulder to the hem, no waist seam.
 | Ease | Fitted in cloth | `chestEase` 12% |
 | Length | To measure | `skirtLength` 45% of waist to floor below the waist (to the knee) |
 | Opening | Not given | A placket down the CB from the neck, `placketDepth` 40%, `buttons` 2 |
-| Neck | Not given | `neckFinish` binding (or a band, or a flat collar) |
+| Neck | Not given | `neckFinish` binding (or a band, a flat or half collar, or a turn-down collar) |
 | Sleeves | "The regular instructions" | The yoke sleeve, `sleeves` short (or long, cap, bell, or none) |
+
+## Variant: `collar`
+`neckFinish: flat` (2026-12-26): a flat collar traced from the neckline, so it lies on the shoulders; `flatCollarWidth` 21% of the
+neck, its corners barely rounded. Before, this variant's strip collar was called flat but would have stood about half its
+depth. The strip is still there as `neckFinish: collar`, a turn-down collar, and curves more (`fallCurve` 20 degrees). Not draped or sewn.
+Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the method only.
 
 ## Variant: `half-collar`
 `neckFinish: half` (2026-12-25): a flat collar on the front only, ours. Its neck edge is the front's own neckline and

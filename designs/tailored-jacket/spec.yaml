@@ -45,8 +45,13 @@ options:
   lapelWidth: { pct: 26, min: 12, max: 35, of: neck, menu: style } # about 3 1/2", as p. 39 draws it
   gorgeAt: { pct: 55, min: 30, max: 80, menu: style } # along the front neck from the neck point
   collarWidth: { pct: 20, min: 12, max: 30, of: neck, menu: style } # 2 3/4" from the neck point up
-  collarSpring: { pct: 14, min: 0, max: 25, menu: style }
+  collarSpring: { pct: 14, menu: false } # the slight curve, when fallCurve is 0
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # ours, CB to the gorge; 0: the first draft's slight curve
+  collarEnd: { pct: 120, min: 0, max: 200, menu: style } # x the lapel's notch edge, ours; 0: as deep as the back
   collarPoint: { pct: 5, min: 0, max: 12, of: neck, menu: style }
+  # The sleeve's cut: FreeSewing's, or our own drawn from the armhole (lib/two-part-sleeve.mjs)
+  sleeveCut: { dflt: simple, list: [simple, tailored], menu: style }
+  tailoredCapEase: { pct: 6, min: 3, max: 10, menu: fit } # x the armhole, when tailored
   # Pockets, as p. 39 draws them (read at bust 39): a breast welt across the front seam, and
   # on the side front a flap pocket with a smaller one above it, both sloping to the side
   breastPocket: { bool: true, menu: style }
@@ -146,18 +151,20 @@ pieces:
   collar:
     after: [backBase, frontBase]
     measurements: [neck]
-    options: [collarWidth, collarSpring, collarPoint]
+    options: [collarWidth, collarSpring, collarPoint, fallCurve, collarEnd, lapelStyle]
     ops:
       - collar:
           target: coat.jacketNeck.back + coat.jacketNeck.front
           spring: target * collarSpring
+          turn: if(fallCurve > 0 and lapelStyle != 'storm', fallCurve, null)
           width: neck * collarWidth
           point: neck * collarPoint
+          end: if(collarEnd > 0 and lapelStyle != 'storm', coat.jacketNeck.notch * collarEnd, null)
           nr: 6
 
   # Two-piece sleeve: FreeSewing's two-part sleeve, fitted to the jacket's armhole
-  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], lining: lining }
-  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], lining: lining }
+  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase], lining: lining }
+  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase], lining: lining }
 
   # Back-neck facing and lining (the side panels and sleeves are cut in lining too, above)
   backNeckFacing: { part: jacketPanel, after: [backBase, frontBase], panel: backNeckFacing, nr: 9, label: backNeckFacing }

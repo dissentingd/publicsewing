@@ -30,6 +30,8 @@ options:
   # P: "Pocket 3 inches below waist line", one each side, no ticket pocket
   pocketBelow: { pct: 30 } # x waistToSeat: 3" of FreeSewing's 10"
   ticketPocket: { bool: false }
+  sleeveCut: { dflt: simple, list: [simple], menu: false } # the tailored sleeve is offered on women's jackets
+  tailoredCapEase: { menu: false }
 
 # The same pattern with other options, shown on its page after the pattern tool
 variants:

@@ -54,6 +54,10 @@ options:
   rollOut: { pct: 3.7, min: 0, max: 10, of: neck, menu: style } # crease 1/2" in front of the neck point
   # Shawl collar cut in one with the front (p. 45): about 3 in wide at CB, the lapel 3 1/2 in
   collarWidth: { pct: 22, min: 12, max: 35, of: neck, menu: style } # 3 in at CB
+  shawlLean: { deg: 18, min: 0, max: 25, menu: style } # ours: a deep collar's edge has to reach round the neck
+  # The sleeve's cut: FreeSewing's, or our own drawn from the armhole (lib/two-part-sleeve.mjs)
+  sleeveCut: { dflt: simple, list: [simple, tailored], menu: style }
+  tailoredCapEase: { pct: 6, min: 3, max: 10, menu: fit } # x the armhole, when tailored
   lapelWidth: { pct: 26, min: 12, max: 35, of: neck, menu: style } # 3 1/2 in
   # Pockets, as p. 39 draws them (read at bust 39): a breast welt across the front seam, and
   # on the side front a flap pocket with a smaller one above it, both sloping to the side
@@ -110,7 +114,7 @@ pieces:
           rollOut: neck * rollOut
           lapelWidth: neck * lapelWidth
           gorgeAt: 0.55
-          shawl: { width: neck * collarWidth, lapel: lapelWidth } # lapelWidth: the argument above, in mm
+          shawl: { width: neck * collarWidth, lapel: lapelWidth, lean: shawlLean } # lapelWidth: the argument above, in mm
           underarm:
             back: underarmBack
             front: underarmFront
@@ -164,8 +168,8 @@ pieces:
   facing: { part: jacketPanel, after: [backBase, frontBase], panel: facing, nr: 5, label: facing, cut: 2 }
 
   # Two-piece sleeve: FreeSewing's two-part sleeve, fitted to the jacket's armhole
-  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], lining: lining }
-  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], lining: lining }
+  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase], lining: lining }
+  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase], lining: lining }
 
   # Back-neck facing and lining (the side panels and sleeves are cut in lining too, above)
   backNeckFacing: { part: jacketPanel, after: [backBase, frontBase], panel: backNeckFacing, nr: 9, label: backNeckFacing }

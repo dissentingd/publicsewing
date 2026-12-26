@@ -12,7 +12,7 @@
 //
 // Draft: jacketBase on a hidden Breanna back and front (in that order), jacketLayout (or
 // boxLayout) on the front base, then jacketPanelPart for each piece. Store: `jacket.*`;
-// the collar's neckline as `coat.jacketNeck` { back, front }; the sleeve's armhole for
+// the collar's neckline as `coat.jacketNeck` { back, front, notch: the lapel's edge from the gorge to its notch }; the sleeve's armhole for
 // FreeSewing's two-part sleeve under `library.*`.
 import { title } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
@@ -401,20 +401,25 @@ export function draftJacketLayout(sh, a) {
     let { B, R, N, P, lapelEdge } = lapel
     // The front's top edge, neck point to break: the neck, notch and lapel; or a shawl collar
     // cut in one with the front, its neck edge running on up the crease line from the neck
-    // point for the back neck's length, `shawl.width` wide at CB, `shawl.lapel` at the lapel
+    // point for the back neck's length, `shawl.width` wide at CB, `shawl.lapel` at the lapel. `shawl.lean`
+    // (degrees) turns that back part away from the front edge, about the neck point: its outer edge is then
+    // longer than its neck edge, and falls over the seam (as draftShawl's `lean`, lib/coat.mjs)
     let topEdge = () => new Path().move(r.hps.clone()).join(neckToG.clone()).line(N.clone()).line(P.clone()).join(lapelEdge.clone())
     if (a.shawl) {
       const u = dir(B, R)
       const v = u.y < 0 ? { x: u.y, y: -u.x } : { x: -u.y, y: u.x } // toward x < 0, off the body
       const go = (p, d, k) => new Point(p.x + d.x * k, p.y + d.y * k)
-      const Cn = go(r.hps, u, bk.neck.length())
-      const Co = go(Cn, v, a.shawl.width)
+      const t = ((a.shawl.lean ?? 0) * Math.PI) / 180
+      const ub = { x: u.x * Math.cos(t) - v.x * Math.sin(t), y: u.y * Math.cos(t) - v.y * Math.sin(t) }
+      const vb = { x: v.x * Math.cos(t) + u.x * Math.sin(t), y: v.y * Math.cos(t) + u.y * Math.sin(t) }
+      const Cn = go(r.hps, ub, bk.neck.length())
+      const Co = go(Cn, vb, a.shawl.width)
       const Lp = go(go(B, u, 0.45 * B.dist(R)), v, a.shawl.lapel)
       const k1 = B.dist(Lp) * 0.35
       const k2 = Lp.dist(Co) * 0.35
       ;[N, P] = [Cn, Lp]
       topEdge = () =>
-        new Path().move(r.hps.clone()).line(Cn.clone()).line(Co.clone()).curve(go(Co, u, -k2), go(Lp, u, k2), Lp.clone()).curve(go(Lp, u, -k1), B.shift(90, k1), B.clone())
+        new Path().move(r.hps.clone()).line(Cn.clone()).line(Co.clone()).curve(go(Co, ub, -k2), go(Lp, u, k2), Lp.clone()).curve(go(Lp, u, -k1), B.shift(90, k1), B.clone())
       store.set('coat.collar', { neck: r.hps.dist(Cn), target: bk.neck.length(), shawl: true })
       lap.shawl = { Cn, Co }
     }
@@ -789,7 +794,7 @@ export function draftJacketLayout(sh, a) {
   store.set('jacket.seams', seams)
   store.set('jacket.front', lap)
   store.set('jacket.flare', e)
-  store.set('coat.jacketNeck', { back: bk.neck.length(), front: a.closed ? fr.neck.length() + lap.neckExt : lap.neckToG.length() })
+  store.set('coat.jacketNeck', { back: bk.neck.length(), front: a.closed ? fr.neck.length() + lap.neckExt : lap.neckToG.length(), notch: a.closed || a.shawl ? 0 : lap.G.dist(lap.N) })
   // FreeSewing's two-part sleeve reads the armhole it must fit from these
   const armhole = { back: bk.scye.length(), front: fr.scye.length() }
   store.set('jacket.armhole', armhole)
@@ -1006,7 +1011,7 @@ export function draftBoxLayout(sh, a) {
     closed,
   })
   store.set('jacket.flare', e)
-  store.set('coat.jacketNeck', { back: bk.neck.length(), front: neckF.length() + (closed ? Q.dist(B) : 0) })
+  store.set('coat.jacketNeck', { back: bk.neck.length(), front: neckF.length() + (closed ? Q.dist(B) : 0), notch: closed ? 0 : Q.dist(N) })
   const armhole = { back: scyeB.length(), front: scyeF.length() }
   store.set('jacket.armhole', armhole)
   for (const prefix of a.sleeveStore ?? []) {

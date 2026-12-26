@@ -39,6 +39,11 @@ testYoke(
     halfSquare: { neckFinish: 'half', neckline: 'square', neckWiden: 0.1, neckDrop: 0.4 },
     halfV: { neckFinish: 'half', neckline: 'v', neckWiden: 0.04, neckDrop: 0.6, halfCollarWidth: 0.3 },
     withCollar: { neckFinish: 'collar', opening: 'front' },
+    flat: { neckFinish: 'flat', opening: 'front' },
+    flatBack: { neckFinish: 'flat', opening: 'back', flatCollarWidth: 0.32 },
+    flatScoop: { neckFinish: 'flat', opening: 'front', neckWiden: 0.08, neckDrop: 0.45 },
+    flatSquare: { neckFinish: 'flat', opening: 'front', neckline: 'square', neckWiden: 0.1, neckDrop: 0.4 },
+    flatV: { neckFinish: 'flat', opening: 'front', neckline: 'v', neckWiden: 0.04, neckDrop: 0.6 },
     sleeveless: { sleeves: 'none' },
     cap: { sleeves: 'cap' },
     capShort: { sleeves: 'cap', capSleeveLength: 0.09, capSleeveStart: 0.2 },
@@ -56,6 +61,13 @@ testYoke(
     // No yokes: back and front are each one piece, neck to hem
     const store = pattern.setStores[0]
     shapedSleeve(pattern, store)
+    const flat = store.get('yoke.flatCollar', null)
+    assert.equal(Boolean(flat), pattern.settings[0].options.neckFinish === 'flat', 'flat collar when chosen')
+    if (flat) {
+      assert.ok(Math.abs(flat.neck - flat.target) < 0.5, 'flat collar vs neckline')
+      assert.ok(flat.outer > flat.neck * 1.1, 'its outer edge goes round the shoulders')
+      assert.ok(flat.least > 0.7, `never pinched: ${flat.least.toFixed(2)} of its width`)
+    }
     const half = store.get('yoke.halfCollar', null)
     assert.equal(Boolean(half), pattern.settings[0].options.neckFinish === 'half', 'half collar when chosen')
     if (half) {

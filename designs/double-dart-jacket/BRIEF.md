@@ -52,3 +52,6 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 3. E: join the facings (5) and their shawl collar at centre back, sew them to the front edges and outer collar, turn and press.
 4. F, G and C: sew each top sleeve (7) and under sleeve (8) together, then set the sleeves into the armholes, including the under-arm panels at their lower edges.
 5. H and BH: assemble the lining (10, 11) and attach it to the facings, finish the jacket and sleeve hems, then work the front buttonholes and sew on the buttons. This draft has no pockets.
+
+## Collar and sleeve (2026-12-26)
+The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md).

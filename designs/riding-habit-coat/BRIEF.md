@@ -64,3 +64,6 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 2. A, D and E: sew the shoulders, then the collar and facings (5), then the lining (10, 11).
 3. F, G and C: make the two-piece sleeves from the top (7) and under (8) sleeves and set them.
 4. H and BH: try the length in the saddle, or seated astride, then hem; work the buttonholes on the right front and sew the buttons on the left.
+
+## Collar and sleeve (2026-12-26)
+The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md).

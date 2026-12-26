@@ -526,7 +526,8 @@ export function placketPart({ name, after, nr }) {
 
 /**
  * Neck band (a low stand) when neckFinish is 'band'; a turn-down collar, square-ended, when it
- * is 'collar' (the design then defines collarWidth, x neck, and collarSpring, x the neckline).
+ * is 'collar' (the design then defines collarWidth, x neck, and collarSpring, x the neckline; or
+ * fallCurve, degrees the neck edge turns, CB to the front, in place of the spring).
  */
 export function neckBandPart({ name, after, nr }) {
   return {
@@ -546,7 +547,8 @@ export function neckBandPart({ name, after, nr }) {
       const fold = options.opening === 'back' ? 'front' : 'cb'
       const shoulder = b.neck + b.ext / 2
       if (options.neckFinish === 'collar') {
-        return draftCollar(sh, { target, spring: target * options.collarSpring, width: measurements.neck * options.collarWidth, point: 0, nr, fold, shoulder })
+        const turn = 'fallCurve' in options && options.fallCurve > 0 ? options.fallCurve : null
+        return draftCollar(sh, { target, spring: target * options.collarSpring, turn, width: measurements.neck * options.collarWidth, point: 0, nr, fold, shoulder })
       }
       return draftCollar(sh, { target, spring: target * 0.05, width: measurements.neck * options.bandHeight, point: 0, nr, fold, shoulder })
     },
@@ -907,7 +909,19 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
       points.shoulderOuter = hb.shift(ends[1] - 90, width)
       points.cfOuter = points.cfNeck.shift(ends[2] - 90, width)
       const arc = ringArc
-      const outer = arc(arc(new Path().move(points.cbOuter), points.cbOuter, ends[0], points.shoulderOuter, ends[1]), points.shoulderOuter, ends[1], points.cfOuter, ends[2])
+      // A square neck's corner: the outer edge passes it at the collar's full width, or it would pinch there
+      const corner = f.neckPath.ops.length === 3 && f.neckPath.ops.every((op) => op.type !== 'curve') ? T(f.neckPath.ops[1].to) : null
+      const sharp = corner && Math.abs(((hb.angle(corner) - corner.angle(points.cfNeck) + 540) % 360) - 180) > 45
+      let outer = new Path().move(points.cbOuter)
+      if (sharp) {
+        // Halfway between the neck edge's directions before and after it
+        const before = hb.angle(corner)
+        const mid = before + ((((corner.angle(points.cfNeck) - before + 540) % 360) - 180) / 2)
+        ends[1] = before
+        points.shoulderOuter = hb.shift(before - 90, width)
+        points.cornerOuter = corner.shift(mid - 90, width)
+        outer = arc(arc(arc(outer, points.cbOuter, ends[0], points.shoulderOuter, before), points.shoulderOuter, before, points.cornerOuter, mid), points.cornerOuter, mid, points.cfOuter, ends[2])
+      } else outer = arc(arc(outer, points.cbOuter, ends[0], points.shoulderOuter, ends[1]), points.shoulderOuter, ends[1], points.cfOuter, ends[2])
       const open = options.opening === 'back'
       const r = Math.min(round, width * 0.85)
       const O = outer.length()
@@ -934,7 +948,11 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
         paths.sa = (open ? off.close() : new Path().move(points.cbOuter).line(off.start()).join(off).line(points.cbNeck)).addClass('fabric sa')
       }
       snippets.shoulder = new Snippet('notch', hb.clone())
-      store.set('yoke.flatCollar', { neck: L, target: b.neck + f.neck, outer: outer.length(), halves: open })
+      // Its narrowest, neck edge to outer edge, for the checks
+      const at = (path, k) => path.shiftAlong(Math.min(Math.max(path.length() * k, 0.01), path.length() - 0.01))
+      const out = Array.from({ length: 61 }, (_, i) => at(outer, i / 60)).filter(Boolean)
+      const least = Math.min(...Array.from({ length: 41 }, (_, i) => at(neck, i / 40)).filter(Boolean).map((q) => Math.min(...out.map((o) => o.dist(q)))))
+      store.set('yoke.flatCollar', { neck: L, target: b.neck + f.neck, outer: outer.length(), halves: open, least: least / width })
       if (open) {
         macro('grainline', { from: points.cbRound.shift(0, 12), to: points.cbNeck.shift(0, 12) })
         store.cutlist.setCut([{ cut: 4, from: 'fabric' }, { cut: 2, from: 'interfacing' }])
