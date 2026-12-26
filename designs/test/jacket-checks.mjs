@@ -19,6 +19,7 @@ function finishedWaist(store) {
 
 export function checkJacket(pattern) {
   const store = checkClean(pattern)
+  const o = pattern.settings[0].options
   const s = store.get('jacket.seams')
   // Princess jackets: each seam pair; box bodies: the neck dart's legs
   if (s.backPrincess) near(s.backPrincess[0], s.backPrincess[1], 0.5, 'back princess seam')
@@ -47,12 +48,28 @@ export function checkJacket(pattern) {
     const a = store.get('jacket.armhole')
     const cap = store.get('jacket.sleeve', null)?.cap ?? store.get('library.twoPartSleeve.sleevecapLength')
     const arm = a.back + a.front
-    assert.ok(cap >= arm - 1 && cap <= arm * (store.get('jacket.sleeve', null) ? 1.061 : 1.05), `sleeve cap ${cap.toFixed(1)} vs armhole ${arm.toFixed(1)}`)
+    assert.ok(cap >= arm - 1 && cap <= arm * (store.get('jacket.sleeve', null) ? 1.061 : o.sleeveCut === 'tailored' ? 1.01 + o.tailoredCapEase : 1.05), `sleeve cap ${cap.toFixed(1)} vs armhole ${arm.toFixed(1)}`)
   }
   const f = store.get('jacket.front')
   if (!f.collarless) {
     const collar = store.get('coat.collar')
     near(collar.neck, collar.target, 1, 'collar vs neckline')
+    // The outer edge is longer than the neck edge, so the collar can lie over its seam
+    const piece = Object.entries(pattern.parts[0]).find(([k, p]) => k.endsWith('.collar') && !p.hidden)?.[1]
+    if (piece && !f.closed) {
+      const c = piece.points
+      const { Path } = piece.shorthand()
+      const outer = new Path().move(c.cbOuter).curve(c.cbOuterCp, c.tipCp, c.tip).length()
+      if (o.fallCurve === 20) assert.ok(outer > collar.neck * 1.04, `collar's outer edge ${outer.toFixed(1)} vs its neck edge ${collar.neck.toFixed(1)}`)
+      const { notch } = store.get('coat.jacketNeck')
+      if (o.collarEnd === 1.2) near(c.frontNeck.dist(c.tip), notch * 1.2, 0.5, "collar's end beside the lapel's notch edge")
+    }
+    if (f.shawl && o.shawlLean) {
+      // Leaning, the back of the shawl turns off the crease, away from the front edge
+      const up = f.B.angle(f.R)
+      const off = Math.abs(((f.shawl.Cn.angle(f.shawl.Co) - up + 540) % 360) - 180)
+      near(off, 90 - o.shawlLean, 0.5, 'shawl collar leans')
+    }
   }
   // The lapel reaches past the crease, and the flare never narrows the seat
   // (a front closed to the neck has no lapel: its top edge runs level from CF to the edge)

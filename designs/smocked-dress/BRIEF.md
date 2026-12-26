@@ -26,7 +26,7 @@ It isn't a variant of the [child's dress](../childs-dress/BRIEF.md): that has pl
 | Back skirt | its top 220% of the bodice (ours) | `backGathers` |
 | Length | 45% of waist to floor below the waist (ours) | `skirtLength` |
 | Sleeves | long, 25% fuller at the head, gathered into a band (ours) | `sleeves`, `sleevePuff`, `sleeveBandEase` |
-| Collar | flat, 21% of the neck wide (ours) | `neckFinish`, `collarWidth`, `collarSpring` |
+| Collar | flat, 21% of the neck wide (ours) | `neckFinish`, `flatCollarWidth`, `flatCollarLap` |
 | Ties | two, 95% of the waist long and 7% wide | `ties`, `tieLength`, `tieWidth` |
 
 Values not marked as ours were set with the source as a guide.
@@ -45,11 +45,11 @@ Values not marked as ours were set with the source as a guide.
 - **Smocking stretches.** The smocked front should measure the yoke seam at the top and the back bodice's width under the arms when it's blocked.
 - **Fabric width:** at three times its size, the front of an adult's dress is wider than most cloth. Join widths, matching the seams to the smocking's pleats, or lower Front fullness.
 - **The sleeves end in bands.** The source's are plain at the hem.
-- **One-piece collar:** ours is a flat strip collar on the fold at the front, open at the back. The source's is in two halves, shaped from the neckline.
+- **The collar** (2026-12-26) is in two halves shaped from the neckline, as the source's is; its width and corners are ours. The first draft's strip, which would have stood up, is now the turn-down choice.
 
 ## Pieces
 
-Front yoke (on the fold, cut twice, one as lining), smocked front (on the fold), back bodice (cut 2), back skirt (on the fold), two back opening facings, two sleeves and bands, collar (cut 2 on the fold), and two ties.
+Front yoke (on the fold, cut twice, one as lining), smocked front (on the fold), back bodice (cut 2), back skirt (on the fold), two back opening facings, two sleeves and bands, collar (cut 4: two halves, each with its under collar), and two ties.
 
 ## Construction
 
@@ -58,7 +58,7 @@ Proposed making-up order for this unsewn draft. Letters are the seam and placeme
 1. Work the gathering threads along the marked rows of the front (1), across the armhole curves too, and draw them up. Smock from the first row down to M. Take out the gathering threads and steam the front to size.
 2. Lay the smocked front between the yoke (3) and its lining, and sew the Y yoke seam.
 3. Finish the Z edges of the back bodice (4) with the facings (9). Lap the edges at the centre, and gather the back skirt (2) to the bodice at the waist, with the same Y stitching.
-4. Join the A shoulders. Make the collar and attach it at D, its ends meeting at the back opening.
+4. Join the A shoulders. Sew each collar half (11) to its under collar round the outer edge, turn and press; attach both at D, meeting at the centre front and at the back opening.
 5. Gather the sleeve heads and set the sleeves at C. Sew the F underarm and B side seams in one, the waist seam at the front's notch, with the ties (10) caught in there.
 6. Gather each W sleeve hem into its band.
 7. Turn up the H hem. Work the buttonholes down the back bodice and sew on the buttons.

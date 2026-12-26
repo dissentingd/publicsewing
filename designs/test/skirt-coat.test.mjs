@@ -7,6 +7,7 @@ import { test } from 'node:test'
 
 testJacket('skirt coat', SkirtCoat, {
   default: {},
+  tailoredSleeve: { sleeveCut: 'tailored' },
   plain: { hipDartIntake: 0, cbFlare: 0, buttonInset: 1 },
   short: { lengthBelowWaist: 0.4, skirtDrop: 0.04, frontSkirtDrop: 0.02 },
 }, (pattern) => {

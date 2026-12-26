@@ -47,3 +47,6 @@ pattern map; Sheifer gives no sewing order, so this one is ours.
 7. Set each sleeve (7, 8) into its armhole C on the front (1) and back (2), matching the shoulder and pitch marks; press toward the sleeve.
 8. Sew the collar (4) to the neckline D of the fronts (1) and back (2), then the facing (3) to the front edges E of the upper front and front skirt (13). Turn and press.
 9. Turn and stitch the hems H of the skirts (13, 14) and sleeves (7, 8). Work the buttonholes BH at the marks on the upper fronts (1), above the skirt join, and sew on the buttons.
+
+## Collar and sleeve (2026-12-26)
+The collar's curve and front end and the optional tailored sleeve (`sleeveCut`) are the womens-box-coat's: see [its brief](../womens-box-coat/BRIEF.md).

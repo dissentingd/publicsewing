@@ -33,6 +33,8 @@ options:
   placketDepth: { pct: 45 }
   buttons: { count: 1, min: 1, max: 6, menu: style }
   neckFinish: { dflt: binding, list: [binding, band, collar], menu: style } # the jewel neck
+  flatCollarWidth: { menu: false }
+  flatCollarLap: { menu: false }
   sleeves: { dflt: short, list: [long, short, none], menu: style }
   shortSleeve: { pct: 46, min: 15, max: 70, menu: style }
   sleeveFinish: { dflt: hem, list: [band, hem], menu: style }
