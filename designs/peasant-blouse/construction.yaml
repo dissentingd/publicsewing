@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: peasant-blouse
+steps:
+  - { order: 1, action: make eyelets for a drawstring, pieces: [1] }
+  - { order: 2, action: join sleeves to front and back, pieces: [1, 2, 3], seams: [A, R], stitches: [SS] }
+  - { order: 3, action: sew casing round neck, pieces: [4], seams: [N], stitches: [TS] }
+  - { order: 4, action: close sleeve underarms and sides, seams: [B], stitches: [SS] }
+  - { order: 5, action: turn sleeve hems as casings, seams: [W], stitches: [TS] }
+  - { order: 6, action: thread elastic or drawstring and close casings, pieces: [5, 6, 7] }
+  - { order: 7, action: hem blouse, seams: [H], stitches: [HS] }

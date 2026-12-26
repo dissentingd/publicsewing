@@ -833,8 +833,8 @@ options:
     choices: { stand: Stand collar, open: Open }
   neckFinish:
     title: Neck finish
-    description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only) }
+    description: "How the neck is finished: a binding, a band, a collar, or gathered onto elastic or a drawstring."
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only), elastic: Elastic, drawstring: Drawstring }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.

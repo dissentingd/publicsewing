@@ -452,3 +452,5 @@ A hooded duffle coat with patch pockets and three cut toggle-tab pairs is drafte
 A strapless princess dress with lined panels and boning guides is drafted (`designs/strapless-dress`, draft, not sewn). Its upper-edge contour and support still need a cloth fitting.
 
 A halter dress with a darted front, low back, neck ties and raised skirt join is drafted (`designs/halter-dress`, draft, not sewn). It adapts a knit source to woven Bella geometry and needs a cloth fitting.
+
+A peasant blouse with gathered raglan sleeves is drafted (`designs/peasant-blouse`, 2026-12-26, draft, not sewn), on elastic or a drawstring.
