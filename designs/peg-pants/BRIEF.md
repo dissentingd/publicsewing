@@ -33,6 +33,8 @@ the seat line. This gives you the extra length on the outside seam that is requi
 | Back | Regular | The trousers' back dart |
 
 ## Changes and what isn't modelled
+- **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
+  from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **Turn-ups** (off; `turnUps`, and the variant): Simons, *Drafting Pants and Overalls* (1916), `draftingpantsove00simo`,
   Diagrams F and G, p. 26. Below the hem line 2 in for the cuff, 2 in folded under and 1 in of hem, 5 in in all, the sides
   going out ¼ in at the cuff's fold and at the raw edge. `turnUpDepth` 5% of waist to floor, 2 in on about 41 in (our

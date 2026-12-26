@@ -39,6 +39,8 @@ measurementsâ€¦ especially adapted for the better grade goods."
 | Pockets | Bib 5Ã—6, back 6Ã—7, side 3Â½Ã—6Â½ | `bibPocket` 15Ã—18% of the waist, `seatPockets` 15Ã—17.5% of the seat, `hipPockets` 14Ã—16% of the seat |
 
 ## Changes and what isn't modelled
+- **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
+  from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **The bib and raised back are separate pieces**, seamed at the waist, not cut in one with the
   legs; each is cut twice, one a facing.
 - **The lower side pocket is a full hip patch pocket**, 5Â½ in wide rather than 3Â½.
