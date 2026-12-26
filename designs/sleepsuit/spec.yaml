@@ -29,7 +29,7 @@ options:
   babyCuffHeight: { pct: 20, min: 12, max: 30, menu: style } # finished cuff height x ankle
   babyWristCuffStretch: { pct: 15, min: 5, max: 20, menu: fit } # wrist rib reduction from sleeve edge
   babyWristCuffHeight: { pct: 20, min: 12, max: 30, menu: style } # finished wrist rib height x wrist
-  babyPlacketWidth: { pct: 15, min: 10, max: 25, menu: style } # finished front facing width x ankle
+  babyPlacketWidth: { pct: 18, min: 10, max: 25, menu: style } # finished front facing width x ankle
 
 pieces:
   front:

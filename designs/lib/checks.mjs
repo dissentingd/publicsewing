@@ -15,6 +15,7 @@ const proportions = [
   ['knee', 'seat', 0.2, 0.7],
   ['hpsToWaistBack', 'chest', 0.25, 0.8],
   ['waistToFloor', 'chest', 0.6, 2],
+  ['hpsToWaistFront', 'hpsToWaistBack', 0.85, 1.35],
 ]
 // Each of these has to be shorter than the next
 const shorterThan = [
@@ -42,13 +43,13 @@ export function measurementProblems(m) {
   if (m.shoulderSlope !== undefined && (m.shoulderSlope < slopeRange[0] || m.shoulderSlope > slopeRange[1]))
     out.push(`Shoulder slope is ${m.shoulderSlope}°: about 13° is typical.`)
   for (const [a, b, low, high] of proportions) {
-    if (!(m[a] > 0 && m[b] > 0)) continue
+    if (!(a in m && b in m && m[a] > 0 && m[b] > 0)) continue
     const r = m[a] / m[b]
     if (r < low) out.push(`${words(a)} looks small beside ${words(b).toLowerCase()}.`)
     if (r > high) out.push(`${words(a)} looks large beside ${words(b).toLowerCase()}.`)
   }
   for (const [a, b] of shorterThan) {
-    if (m[a] > 0 && m[b] > 0 && m[a] >= m[b]) out.push(`${words(a)} should be shorter than ${words(b).toLowerCase()}.`)
+    if (a in m && b in m && m[a] > 0 && m[b] > 0 && m[a] >= m[b]) out.push(`${words(a)} should be shorter than ${words(b).toLowerCase()}.`)
   }
   return out
 }

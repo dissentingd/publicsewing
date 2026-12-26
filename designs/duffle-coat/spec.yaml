@@ -48,7 +48,7 @@ pieces:
       - buttons:
           count: buttons
           top: underarm.y + chest * 0.03
-          bottom: cfWaist.y + waistToSeat * 0.45
+          bottom: cfWaist.y + waistToSeat * 0.2 # clear above the lower pockets
           rows: [chest * toggleInset - ext]
       - store:
           key: coat.pockets

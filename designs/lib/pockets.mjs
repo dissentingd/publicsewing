@@ -123,7 +123,7 @@ export function beltPart({ name, after, piece, nr, enabled = () => true }) {
     name,
     after,
     draft: (sh) => {
-      const { paths, Path, Point, store, sa, macro, options, part } = sh
+      const { paths, Path, Point, store, sa, macro, snippets, Snippet, options, part } = sh
       if (!enabled(options)) return part.hide()
       const b = store.get('coat.belt')
       const L =
@@ -147,6 +147,13 @@ export function beltPart({ name, after, piece, nr, enabled = () => true }) {
         if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
         store.cutlist.setCut({ cut: 4, from: 'fabric' })
       }
+      // The belt's own fastening, over the coat's rows: a button on each, a buttonhole on the outer
+      const rows = piece === 'front' ? store.get('coat.beltRows', null) : null
+      rows?.forEach((x, i) => {
+        const at = new Point(L - store.get('coat.frontEdge').ext + x * -1, b.w / 2)
+        snippets[`beltButton${i}`] = new Snippet('button', at)
+        if (x === Math.min(...rows)) snippets.beltButtonhole = new Snippet('buttonhole', at.clone()).attr('data-rotate', 90)
+      })
       macro('grainline', { from: new Point(L * 0.1, b.w / 2), to: new Point(L * 0.9, b.w / 2) })
       title(macro, { at: new Point(L * 0.35, b.w * 0.3), nr, title: `${piece}Belt`, scale: 0.25 })
       return part

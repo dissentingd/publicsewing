@@ -632,7 +632,7 @@ designs:
     closures: ["{buttons} (or none, if the girdle is enough)"]
     interface: [facing]
     interfacing: ""
-    mark: "Copy the notches, centre front and the pocket marks."
+    mark: "Copy the notches, centre front, the pocket marks and the places for the girdle's loops."
     scrap: "Bind or neaten a raw edge: the gown isn't lined, and its seams show inside."
   slip:
     family: fitted-top
@@ -660,7 +660,7 @@ designs:
     cloth: "A closely woven cotton or silk that doesn't stretch."
     closures: [small buttons for the back]
     tools: [bias tape or lining for the neck]
-    gather: "Decide how many buttons when you've fitted the back opening."
+    gather: "The buttons and their loops are marked down the back. Check their spacing when you've fitted it."
     trial: "**Make a muslin.** It fits closely, so check the bust darts, and that you can lift your arms and breathe in deeply."
     cut+: "There's no facing piece for the back opening: cut one to follow each centre back edge."
     mark: "Copy the notches, every dart and centre back."

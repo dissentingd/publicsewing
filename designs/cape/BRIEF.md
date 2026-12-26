@@ -37,6 +37,9 @@ Her dolman cape is fitted on a French lining foundation we don't have, and isn't
 | Lap | About 2 in, measured off p. 59 | `buttonExtension` 5.3% of the chest |
 
 ## Changes and what isn't modelled
+- **The front's own length and figure settings** (`fitMeasured`, on; `fitStance`, `fitBack`, `fitChest`, 0 by default; 2026-12-25), ours. A
+  cape has no body to lengthen, so what they add or take goes on the hem: all of it at CF or CB, tapering to nothing at the side seam. A
+  stance also raises the neck on its side. As on the suit jacket, whose brief explains and credits them.
 - **No box coat is drafted.** Brian's neck and shoulder stand in for it, so the cape draws from any figure, men's and children's too.
 - **The one thing the book leaves free:** laying the back on one line and the front on another, tips ¼ in apart, doesn't fix both.
   Here the tips sit apart on the diagonal, square to the line 2-3.

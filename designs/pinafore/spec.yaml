@@ -32,6 +32,8 @@ options:
   sashWidth: { pct: 9.5, min: 5, max: 20, of: chest, menu: style } # cut width, folded in half (2/21)
 
 pieces:
+  # The band's place, over the front's gathers
+  frontBase: { addOps: [{ store: { key: yoke.frontBand, value: { y: yoke.front.waistY }, if: sash } }] }
   waistband: { part: strip, after: [backBase, frontBase], nr: 9, label: waistband, cut: 1, fold: true, length: chest * sashBand, width: chest * sashWidth, if: sash }
   sash: { part: strip, after: [backBase, frontBase], nr: 10, label: sash, cut: 2, fold: true, length: chest * sashLength, width: chest * sashWidth, if: sash }
 

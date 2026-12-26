@@ -16,6 +16,10 @@ about:
   source: "Vincent, The Cutter's Practical Guide ... Shirts and Other Undergarments (1890), Dressing Gowns p. 27, Bath Robe pp. 30-31 (vincentmakingshirts18xx)"
 
 options:
+  fitMeasured: { bool: false, menu: false } # loose nightwear: the front keeps the back's length
+  fitStance: { pct: 0, menu: false }
+  fitBack: { pct: 0, menu: false }
+  fitChest: { pct: 0, menu: false }
   # "9 to 21 half chest plus 2 1/2 to 3 inches": 5 1/2 in round of a 38 in breast
   chestEase: { pct: 14.5 }
   # "0 to 46 full length": 46 in from the nape, 17 in to the waist, 29 in below it
@@ -46,10 +50,14 @@ options:
   beltWidth: { menu: false }
   sleeveStyle: { dflt: setIn, list: [setIn], menu: false }
   # "A girdle is generally worn round the waist"; "loops are put on the sideseam for the girdle to go through"
-  girdleLength: { pct: 180, min: 130, max: 260, of: waist, menu: style } # ours: round the waist and tied, with ends
+  girdle: { bool: true, menu: false }
+  girdleLength: { pct: 230, min: 160, max: 320, of: waist, menu: style } # ours: round the waist and tied, with ends
   girdleWidth: { pct: 3, min: 1.5, max: 6, of: chest, menu: style } # ours, finished
 
 pieces:
+  # Where the girdle's loops are caught in the side seams
+  front: { options: [girdle], addOps: [{ snippetRow: { if: girdle, id: girdleLoop, type: notch, count: 1, from: [sideWaist.x, sideWaist.y], to: [sideWaist.x, sideWaist.y] } }] }
+  back: { options: [girdle], addOps: [{ snippetRow: { if: girdle, id: girdleLoop, type: notch, count: 1, from: [sideWaist.x, sideWaist.y], to: [sideWaist.x, sideWaist.y] } }] }
   girdle:
     part: strip
     after: front

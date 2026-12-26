@@ -82,6 +82,7 @@ pieces:
           top: if(lapels, yokeY + ext * 0.7, cfNeck.y + ext * 0.8)
           bottom: cfWaist.y + waistToSeat * buttonBottom
           rows: [0]
+          belt: { if: belt, y: beltY, w: beltW }
       # Below the belt, the flap at its lower edge; p. 34: "6 inches down from point T", 1 1/2 in below the waist
       - store:
           key: coat.pockets
@@ -219,8 +220,8 @@ patternMap:
       name: yoke seams
       stitch: TS
       at:
-        - { part: frontYoke, between: [edgeYoke, armYoke] }
-        - { part: frontMiddle, between: [edgeYoke, armYoke] }
+        - { part: frontYoke, between: [cfYoke, armYoke] }
+        - { part: frontMiddle, between: [cfYoke, armYoke] }
         - { part: backYoke, between: [cbYoke, armYoke] }
         - { part: backMiddle, between: [cbYoke, armYoke] }
     W:
