@@ -12,9 +12,10 @@ const localDoc = (entry) => entry.href.startsWith('/designs/')
 const section = (id, label, className, items) => items.length
   ? { type: 'category', label, items, collapsible: true, collapsed: true, className, customProps: { href: `/designs#${id}` } }
   : { type: 'link', label, href: `/designs#${id}`, className }
+const designs = (id) => catalog.sections[id].map(localDoc).filter(Boolean)
 const designItems = designGroups.map((group) => section(group.id, group.label, 'sidebar-section',
-  group.sections.map(({ id, label }) => section(id, label, 'sidebar-subsection',
-    catalog.sections[id].map(localDoc).filter(Boolean)))))
+  // A group that is its own only section (Accessories) holds its designs directly
+  group.sections.length === 1 ? designs(group.sections[0].id) : group.sections.map(({ id, label }) => section(id, label, 'sidebar-subsection', designs(id)))))
 
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 export default {

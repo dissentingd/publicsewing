@@ -1,5 +1,6 @@
 // Dresses on FreeSewing's Bella bodice block (blocks/bella.mjs): reshape its neckline, record its
 // waist seam, and the skirt joined to it at the waist (BUILD_QUEUE K4, 2026-11-11).
+import { sleeveGrain } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
 import { polygonPart } from './flat.mjs'
 
@@ -416,12 +417,16 @@ function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLe
  * Stores `bodice.sleeve` { cap, underarm: [back, front], hem }
  */
 export function draftBodiceSleeve(sh, { length = 0, hem = 2.5 }) {
-  const { points, paths, Path, Point, sa, store } = sh
+  const { points, paths, Path, Point, sa, store, macro } = sh
   if (length > 0) {
     const y = Math.min(points.wristLeft.y, Math.max(points.sleeveTip.y + length, points.bicepsLeft.y + 30))
     const at = (a, b) => new Point(a.x + ((b.x - a.x) * (y - a.y)) / (b.y - a.y), y)
     points.wristLeft = at(points.bicepsLeft, points.wristLeft)
     points.wristRight = at(points.bicepsRight, points.wristRight)
+    // The block's grain line runs on to the wrist: draw it again on what is left
+    sleeveGrain({ macro, Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: y })
+    // For the title, which a design's `brand` puts on after this (the long sleeve's place is off the piece)
+    points.title = new Point(points.sleeveTip.x, points.sleeveTip.y + (y - points.sleeveTip.y) * 0.4)
   }
   const cap = paths.sleevecap
   const hemBase = new Path().move(points.wristLeft).line(points.wristRight)
