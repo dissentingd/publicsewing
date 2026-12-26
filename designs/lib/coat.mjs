@@ -1150,6 +1150,20 @@ export function draftWingCollar(sh, { target, ext, rise = 0, width, front, wing,
 }
 
 /**
+ * The grain line of a one-piece sleeve: straight down the arm from its `cap` to its `hem` (y, or a path), between the
+ * middle (`from`) and the underarm edge (`side`): left, clear of the title, and
+ * ending above a wrist opening (its top is then the `hem`). The library sleeve's own is lost
+ * with the paths a design draws again
+ */
+export function sleeveGrain({ macro, Point, cap, from, side, hem }) {
+  const x = from.x + (side.x - from.x) * 0.3
+  const top = Math.min(...cap.intersectsX(x).map((p) => p.y))
+  const foot = typeof hem === 'number' ? hem : hem.intersectsX(x)[0].y
+  const at = (share) => new Point(x, top + (foot - top) * share)
+  macro('grainline', { from: at(0.92), to: at(0.12) })
+}
+
+/**
  * One-piece sleeve: FreeSewing's sleeve fitted to the armhole, straight to a hem. `slit(sh)`:
  * a cuffed sleeve's opening, this long up from the hem in the middle of the back half (0:
  * none, a turned hem); with one the hem takes a plain seam allowance, for the cuff. `strap(sh)`:
@@ -1219,6 +1233,7 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
           store.get('library.sleeve.frontArmholeLength') + store.get('library.sleeve.backArmholeLength'),
         underarm: [points.wristLeft.dist(points.bicepsLeft), points.wristRight.dist(points.bicepsRight)],
       })
+      sleeveGrain({ macro, Point: sh.Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: (cut > 0 ? points.slitTop : points.wristLeft).y })
       return part
     },
   }

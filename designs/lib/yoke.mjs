@@ -8,7 +8,7 @@
 // design sets. Everything the parts must agree on goes through the store under `yoke.*`.
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
-import { cleanup, armhole, title, BRAND, draftCollar } from './coat.mjs'
+import { cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
 import { bellSleeve, capSleeve, capSleeveStart } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
@@ -551,19 +551,6 @@ export function neckBandPart({ name, after, nr }) {
   }
 }
 
-/**
- * The grain line of a one-piece sleeve: straight down the arm from its `cap` to its `hem` (y, or a path), between the
- * middle (`from`) and the underarm edge (`side`): left, clear of the title and of a wrist opening. The library sleeve's own is lost
- * with the paths a design draws again
- */
-export function sleeveGrain({ macro, Point, cap, from, side, hem }) {
-  const x = from.x + (side.x - from.x) * 0.3
-  const top = Math.min(...cap.intersectsX(x).map((p) => p.y))
-  const foot = typeof hem === 'number' ? hem : hem.intersectsX(x)[0].y
-  const at = (share) => new Point(x, top + (foot - top) * share)
-  macro('grainline', { from: at(0.92), to: at(0.12) })
-}
-
 /** Sleeve: FreeSewing's fitted sleeve, long or short, its hem gathered into a band */
 export function yokeSleevePart({ name, after, nr }) {
   return {
@@ -642,7 +629,7 @@ export function yokeSleevePart({ name, after, nr }) {
         ...(slit ? { slit } : {}),
       })
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
-      sleeveGrain({ macro, Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: points.wristRight.y })
+      sleeveGrain({ macro, Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: (slit > 0 ? points.slitTop : points.wristLeft).y })
       return part
     },
   }

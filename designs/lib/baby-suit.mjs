@@ -106,6 +106,7 @@ export const babySuitSleevePart = ({ name, nr, options, after }) => ({
     paths.fold = new Path().move(p.apex).line(p.cuffFold).addClass('help dashed')
     store.set('babySuit.sleeve', { cap: cap(rise).length(), target, cuff: 2 * lowerW })
     store.cutlist.setCut({ cut: 2, from: 'stretch jersey', onFold: true })
+    macro('grainline', { from: q(lowerW * 0.2, length - 10), to: q(lowerW * 0.2, 15) })
     title(macro, { at: q(upperW * 0.45, length * 0.5), nr, title: 'sleeve', scale: 0.5 })
     return part
   },
