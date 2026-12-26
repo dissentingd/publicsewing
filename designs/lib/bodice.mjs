@@ -425,6 +425,8 @@ export function draftBodiceSleeve(sh, { length = 0, hem = 2.5 }) {
     points.wristRight = at(points.bicepsRight, points.wristRight)
     // The block's grain line runs on to the wrist: draw it again on what is left
     sleeveGrain({ macro, Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: y })
+    // For the title, which a design's `brand` puts on after this (the long sleeve's place is off the piece)
+    points.title = new Point(points.sleeveTip.x, points.sleeveTip.y + (y - points.sleeveTip.y) * 0.4)
   }
   const cap = paths.sleevecap
   const hemBase = new Path().move(points.wristLeft).line(points.wristRight)

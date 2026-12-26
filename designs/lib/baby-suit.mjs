@@ -102,11 +102,16 @@ export const babySuitSleevePart = ({ name, nr, options, after }) => ({
     p.apex = q(0, 0); p.underarm = q(upperW, rise)
     p.cuffOuter = q(lowerW, length); p.cuffFold = q(0, length)
     paths.seam = new Path().move(p.apex).join(cap(rise)).line(p.cuffOuter).line(p.cuffFold).close().addClass('fabric')
-    if (sa) paths.sa = paths.seam.offset(-sa).addClass('fabric sa')
-    paths.fold = new Path().move(p.apex).line(p.cuffFold).addClass('help dashed')
+    if (sa) {
+      // None along the fold: the cap meets it at a slant, so its allowance is cut off there
+      const off = new Path().move(p.cuffFold).line(p.cuffOuter).line(p.underarm).join(cap(rise).reverse()).offset(sa)
+      const atFold = off.intersectsX(0).filter((q) => q.y < 0).sort((a, b) => a.y - b.y)[0]
+      const round = atFold ? off.split(atFold)[0] : off
+      paths.sa = new Path().move(p.cuffFold).line(round.start()).join(round).line(p.apex).addClass('fabric sa')
+    }
     store.set('babySuit.sleeve', { cap: cap(rise).length(), target, cuff: 2 * lowerW })
     store.cutlist.setCut({ cut: 2, from: 'stretch jersey', onFold: true })
-    macro('grainline', { from: q(lowerW * 0.2, length - 10), to: q(lowerW * 0.2, 15) })
+    macro('cutonfold', { from: p.apex, to: p.cuffFold, grainline: true })
     title(macro, { at: q(upperW * 0.45, length * 0.5), nr, title: 'sleeve', scale: 0.5 })
     return part
   },

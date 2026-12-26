@@ -63,8 +63,8 @@ pieces:
     options: [sleeves, shortSleeve]
     measurements: [shoulderToWrist]
     ops:
-      - brand: { nr: 3, title: sleeve }
       - bodiceSleeve: { length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+      - brand: { nr: 3, title: sleeve }
 
 variants:
   kurti:

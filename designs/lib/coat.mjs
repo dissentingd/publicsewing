@@ -1205,7 +1205,8 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         .line(points.wristLeft)
         .hide()
       paths.seam = paths.hemBase.join(paths.saBase).close().addClass('fabric')
-      if (sa) paths.sa = allowance(paths, Path, sa).line(paths.hemBase.offset(sa * (cut > 0 ? 1 : 3)).start()).addClass('fabric sa')
+      const hemSa = cut > 0 ? 1 : 3
+      if (sa) paths.sa = allowance(paths, Path, sa, null, hemSa).line(paths.hemBase.offset(sa * hemSa).start()).addClass('fabric sa')
       // Cut again from lining (a lined coat's sleeves)
       if (lining && lining(o)) store.cutlist.addCut({ cut: 2, from: 'lining' })
       if (cut > 0) {
