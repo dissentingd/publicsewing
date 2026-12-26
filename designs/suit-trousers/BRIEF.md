@@ -38,6 +38,14 @@ little from the knee to a hem curved at the creases. Our defaults are guided by 
 - **Waistband** in two halves joined at CB (so it can be let out), the left half running past CF
   over the fly shield; **belt loops** (`beltLoops`, 7) cut from one strip.
 
+## Fitting the figure
+**Leg stance** (`legStance`, 0 by default; 2026-12-25), for a wearer who stands with the feet apart or close together, so the leg doesn't
+hang on its crease. The hem moves out or in on both pieces, and everything below the crotch slants evenly with it, crease and grain
+included. The knee keeps its width and the seams their lengths, so the hem tilts a little, and nothing above the crotch changes.
+Sew a muslin to judge it. The amounts are ours; the adjustment is inspired by
+Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only. The other
+long trousers have it too, but for the overall and sailor pants, whose outseam is one straight line.
+
 ## Construction order
 Letters are the seam and placement codes on the pattern map; numbers are printed on the pieces. **SS** straight seam pressed open, **TS** topstitch, **HS** hem stitch.
 

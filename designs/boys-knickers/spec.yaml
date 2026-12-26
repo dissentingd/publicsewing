@@ -18,6 +18,7 @@ about:
   preview: usdaBoyC6 # the size of the pattern-pieces preview on its page (tools/preview.mjs)
 
 options:
+  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }
   # Size 6: waist 24, seat 26, rise 6, knee 11 1/2, below knee 10; the drop 4 in (D to E), the

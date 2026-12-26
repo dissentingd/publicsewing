@@ -44,6 +44,7 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          legStance: waistToFloor * legStance
           dart: d * frontDart
           dartAt: 0.4
           dartLength: 0

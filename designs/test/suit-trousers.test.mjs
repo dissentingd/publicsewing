@@ -28,6 +28,30 @@ for (const [v, options] of Object.entries(variants)) {
   }
 }
 
+// Leg stance: both hems move the same way by the same amount, the leg keeps its widths, and nothing above the fork moves
+for (const [name, measurements] of Object.entries(sets)) {
+  test(`trousers' leg stance: ${name}`, () => {
+    const draft = (options) => {
+      const pattern = new Trousers({ measurements, sa: 10, options }).draft()
+      return { store: checkClean(pattern), ...Object.fromEntries(['back', 'front'].map((k) => [k, pattern.parts[0][`trousers.${k}`].points])) }
+    }
+    for (const turnUps of [false, true]) {
+      const plain = draft({ turnUps })
+      for (const legStance of [-0.03, 0.03]) {
+        const d = draft({ legStance, turnUps })
+        const [b, f] = ['back', 'front'].map((k) => d.store.get(`trousers.${k}`))
+        for (const [k, was] of [[b, plain.store.get('trousers.back')], [f, plain.store.get('trousers.front')]])
+          for (const seam of ['outseam', 'inseam', 'crotch', 'waist']) near(k[seam], was[seam], 0.05, `${seam} keeps its length`)
+        for (const [k, out] of [['back', 1], ['front', -1]]) {
+          for (const p of ['hemIn', 'hemOut']) near(d[k][p].x - plain[k][p].x, out * legStance * measurements.waistToFloor, 0.01, `${k} ${p}`)
+          near(d[k].kneeIn.dist(d[k].kneeOut), plain[k].kneeIn.dist(plain[k].kneeOut), 0.01, `${k} knee width`)
+          for (const p of ['fork', 'wIn', 'wOut', 'seatOut', 'dartTip']) near(d[k][p].dist(plain[k][p]), 0, 0.01, `${k} ${p} stays`)
+        }
+      }
+    }
+  })
+}
+
 // Cuff bottoms (Simons 1916, Diagrams F and G): the leg runs on 2 1/2 x the depth below the hem line,
 // and its sides go out at the cuff's fold and the raw edge only, so the cuff folds up to fit
 for (const name of ['cisMaleAdult38', 'usdaBoyC5', 'stoutMale48']) {

@@ -61,6 +61,8 @@ measurements wasn't checked.
 | Wide leg | Not in Simons or Pivnick: its fullness is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), the maintainer's own copy, in copyright, methods and proportions only | the `wide-leg` variant: `kneeEase` 146% (max raised to 160%), `hemWidth` 133% (max raised to 145%), `lengthBonus` 0 |
 
 ## Changes and what isn't modelled
+- **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
+  from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **The sewn waist is Titan's**, with the suit trousers' waist ease. Simons' front and back waists add
   up to more than half the waist (8 + 10 − 1 on a 14 in half), the rest presumably his seams and an
   easing into the band; here the plain front takes its shaping at the side seam and crotch.

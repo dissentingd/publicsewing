@@ -54,3 +54,7 @@ Proposed making-up order for this unsewn draft:
 2. Sew the O outseams and I inseams, then attach the fly facing and shield at Z. Fit the selected closure and sew the X crotch seam to centre back.
 3. Attach the belt loops and W waistband, finishing its ends over the fly.
 4. Turn and secure the H leg hems. A button fly and felled or double-stitched seams suit the khaki work-pants version described by Simons.
+
+## Changes from the source
+- **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
+  from the crotch with it. As on the suit trousers, whose brief explains and credits it.
