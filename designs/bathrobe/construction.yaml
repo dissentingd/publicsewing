@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: bathrobe
+steps:
+  - { order: 1, action: make and place the pockets, pieces: [4, 2], placements: [P], stitches: [TS], whenAny: [pockets] }
+  - { order: 2, action: centre back and collar joins, pieces: [1, 3], seams: [CB, J], stitches: [SS] }
+  - { order: 3, action: shoulders and collar to the back neck, seams: [A, N], stitches: [SS] }
+  - { order: 4, action: sides with their loops, pieces: [6], seams: [B], placements: [L], stitches: [SS, TS] }
+  - { order: 5, action: facing, seams: [E], stitches: [SS, TS] }
+  - { order: 6, action: hems, seams: [H], stitches: [HS] }
+  - { order: 7, action: belt, pieces: [5] }

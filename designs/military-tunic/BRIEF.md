@@ -38,6 +38,8 @@ Harry Simons, *Drafting Cotton Garments and Mackinaws* (1918), corpus `draftingc
 | Pockets | slanted openings at the breast and 11" below the breast line | welt pockets: breast opening 36% of the front chest width, lower 50%, both rising toward the side |
 
 ## Changes and open points
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a

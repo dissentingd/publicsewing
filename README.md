@@ -58,12 +58,14 @@ a check that the pieces sew together into the garment, not a fit result.
 | `bar-vest` | Short white jacket | Simons 1918 |
 | `nightshirt` | Yoked nightshirt | Walker 1909 |
 | `dressing-gown` | Long, easy-fitting gown with a roll collar, a wide overlap, patch pockets and a girdle | Vincent 1890 |
+| `bathrobe` | Wrapped robe with sleeves in one with the body, a roll collar and a tie belt | Aldrich 2006 (method inspired) |
 | `nightgown` | Yoked, gathered nightgown | Walker 1909 |
 | `childrens-smock` | Yoked smock / child's overall | Walker 1909 |
 | `frock` | Bodice-and-skirt dress | Walker 1909 |
 | `pinafore` | Sleeveless gathered pinafore | Walker 1909 |
 | `bloomers` | Bloomers gathered into knee bands | Walker 1909 |
 | `pyjama-jacket` | Loose sleeping jacket buttoned to the throat under a stand collar | Vincent 1890 |
+| `jersey-pyjamas` | Knit pyjamas: a top with a rib neck and cuffs, and pull-on trousers with no outer seam; short summer variant | Aldrich 2009 (method inspired) |
 | `pyjama-trousers` | Full sleeping trousers to the ankle, gathered at the waist | Vincent 1890 |
 | `bodysuit` | Close jersey bodysuit with sleeves and a snapped crotch; leotard variant | Aldrich 2015 (method inspired) |
 | `boxer-shorts` | Loose woven boxers with an elastic casing, curved hem and optional front patch pockets; no fly | Aldrich 2006 (inspired by) |
@@ -134,6 +136,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `overall-pants` | Full work overall trousers with no side seam, each leg cut in one piece | Simons 1916 |
 | `sailor-pants` | Bell-bottomed trousers with no side seam, each leg cut in one piece, with a buttoned drop front | Simons 1922 |
 | `two-piece-skirt` | Plain skirt fitted at hips and waist, shaped in its side seams | Mitchell 1921 |
+| `straight-skirt` | Darted straight skirt with a back zip and vent; panelled variant with godets | Aldrich 2015 (method inspired) |
 | `middy-blouse` | Loose pullover with a deep V neck, square sailor collar and shield | Simons 1922 |
 | `button-middy` | Loose blouse buttoned to the neck under a deep pointed collar, its fullness taken into a snug belt | Simons 1922 |
 | `shift-dress` | Simple unfitted dress, front and back each in one piece, a little flared | Pivnick 1949 |

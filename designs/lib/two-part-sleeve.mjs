@@ -225,8 +225,12 @@ function tailoredEdges({ points: p, Point, Path, measurements: m, options: o, st
   }
 }
 
-/** Store the lengths that sew together, and find the marks on the sleeve's edges */
-function marks({ points: p, store }, e, arm) {
+/**
+ * Store the lengths that sew together, and find the marks on the sleeve's edges. `sleeveAngle` (degrees, an option
+ * a design may define) sets the sleeve in turned round the armhole, for an arm that hangs forward (positive) or
+ * back: the sleeve is cut the same, and all four cap marks move round it by that share of the armhole.
+ */
+function marks({ points: p, store, options }, e, arm) {
   const inner = e.tsInner.length()
   const elbow = Math.min(e.tsInner.split(p.tsElbowLeft)[0].length(), inner - 1)
   p.tsInnerMark = along(e.tsInner, elbow)
@@ -243,14 +247,18 @@ function marks({ points: p, store }, e, arm) {
     const ease = b + f + u - Lb - Lf
     const eB = p.backPitchPointCp ? ease * 0.45 : ease / 2
     const eF = ease - eB
-    const toBack = Lb * (1 - ARMHOLE_MARKS.back) + eB
-    const toFront = Lf * (1 - ARMHOLE_MARKS.front) + eF
-    const toUnderarm = u - (Lf - (f - eF)) // from the back seam
-    seams.marks = { toBack, toFront, toUnderarm, b, f, u, ease }
+    // Swung forward, the crown sits behind the shoulder seam: over the top the marks move to the front, and at
+    // the underarm to the back
+    const turn = 'sleeveAngle' in options ? ((Lb + Lf) * options.sleeveAngle) / 360 : 0
+    const toBack = Lb * (1 - ARMHOLE_MARKS.back) + eB - turn
+    const toFront = Lf * (1 - ARMHOLE_MARKS.front) + eF + turn
+    const toUnderarm = u - (Lf - (f - eF)) - turn // from the back seam
+    seams.marks = { toBack, toFront, toUnderarm, b, f, u, ease, turn }
     if (toBack < b && toFront < f && toUnderarm > 0 && toUnderarm < u) {
       p.capBackMark = along(e.capBack, b - toBack)
       p.capFrontMark = along(e.capFront, toFront)
       p.capUnderarmMark = along(e.capUnder, toUnderarm)
+      p.capShoulderMark = Math.abs(turn) < 0.1 ? p.top.clone() : turn > 0 ? along(e.capFront, turn) : along(e.capBack, b + turn)
     }
   }
   store.set(['sleeve', 'seams'], seams)
@@ -288,7 +296,7 @@ const withMarks = (lib, s) => ({
     put('innerSeam', p[`${s}InnerMark`])
     put('outerSeam', p[`${s}OuterMark`], 'bnotch')
     if (s === 'ts') {
-      put('crown', p.capBackMark && p.top)
+      put('crown', p.capShoulderMark) // where the shoulder seam goes
       put('capBack', p.capBackMark, 'bnotch')
       put('capFront', p.capFrontMark)
     } else put('capUnderarm', p.capUnderarmMark)

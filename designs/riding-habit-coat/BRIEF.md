@@ -46,6 +46,8 @@ Reference size `cisFemaleAdult36`.
 **Variant:** `fuller` (Fuller riding skirt): `seatEase` 20%, `ridingHemFlare` 15%. Ours.
 
 ## Changes and what isn't modelled
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
 - **The parent's construction stands in for Weiler's point draft:** its seam shaping and shawl collar
   are ours. The plate's roll line suggests a lapel, but its shape isn't given.
 - **One lap width** all the way down, not 2 in above the waist and 1½ in below.

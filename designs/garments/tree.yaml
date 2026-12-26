@@ -193,7 +193,7 @@ nodes:
   dirndl: { name: Gathered (dirndl) skirt, parent: skirts, traits: [skirt-gathered, waistband], designs: [gathered-skirt] }
   tunic-overskirt: { name: Tunic (overskirt), parent: skirts, traits: [skirt-radial-tunic, darts], designs: [tunic-skirt] }
   divided: { name: Divided skirt and culottes, parent: skirts, traits: [skirt-divided, waistband, closure-zip-back], designs: [culottes, riding-skirt, apron-riding-skirt] }
-  pencil: { name: Pencil skirt, parent: skirts, traits: [skirt-pencil, darts, waist-faced, closure-zip-back], freesewing: [penelope], note: "Queue M26 for our own" }
+  pencil: { name: Pencil skirt, parent: skirts, traits: [skirt-pencil, darts, waistband, closure-zip-back, vent-back], designs: [straight-skirt], variants: [straight-skirt.godet], freesewing: [penelope] }
   yoke-skirt: { name: Yoke skirt, parent: skirts, traits: [skirt-gored, yoke-skirt-hip, waistband], designs: [yoke-skirt] }
   tiered: { name: Tiered skirt, parent: skirts, traits: [skirt-tiered, gathers, waistband], designs: [tiered-skirt] }
   knit-skirt: { name: Knit skirt, parent: skirts, traits: [skirt-pencil, waist-elastic], knit: true, note: "No knit lower-body element yet. Queue M31, after M26" }
@@ -243,7 +243,7 @@ nodes:
   dungarees: { name: Dungarees, parent: one-pieces, traits: [leg-tailored, bib, pocket-patch, closure-side-opening], designs: [dungarees], variants: [dungarees.simple], note: "Queue M13; independent raised-back construction" }
   robes: { name: Robes and gowns, parent: whole }
   dressing-gown-t: { name: Dressing gown, parent: robes, traits: [body-boxy, collar-shawl, closure-wrap, belt, pocket-patch], designs: [dressing-gown] }
-  kimono-robe: { name: Kimono robe, parent: robes, traits: [body-flat, sleeve-kimono, closure-wrap, belt], note: "Queue M24, as a bathrobe" }
+  bathrobe-t: { name: Bathrobe with sleeves cut in one, parent: robes, traits: [body-flat, sleeve-kimono, collar-shawl, closure-wrap, belt, pocket-patch], designs: [bathrobe], variants: [bathrobe.short] }
   kaftan: { name: Kaftan, parent: robes, traits: [body-flat, neck-split, hem-side-slits], note: "Queue M42, one open down the front" }
 
   # Kimono sleeves and robe silhouettes elsewhere in the tree are distinct from these garments.
@@ -262,6 +262,7 @@ nodes:
   nightgown-t: { name: Nightgown, parent: nightwear, traits: [body-yoke, gathers, closure-placket, collar-stand], designs: [nightgown] }
   pyjama-jacket-t: { name: Pyjama jacket, parent: nightwear, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch], designs: [pyjama-jacket] }
   pyjama-trousers-t: { name: Pyjama trousers, parent: nightwear, traits: [leg-gathered, waist-elastic], designs: [pyjama-trousers] }
+  jersey-pyjamas-t: { name: Knit pyjamas, parent: nightwear, traits: [body-knit, neck-round, sleeve-set-in, cuff-rib, waist-elastic], knit: true, designs: [jersey-pyjamas], variants: [jersey-pyjamas.short] }
   underwear: { name: Underwear, parent: sleep }
   drawers-t: { name: Drawers, parent: underwear, traits: [leg-in-one, closure-fly, waistband], designs: [drawers] }
   bloomers-t: { name: Bloomers, parent: underwear, traits: [leg-gathered, waist-elastic], designs: [bloomers] }

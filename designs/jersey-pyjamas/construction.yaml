@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: jersey-pyjamas
+steps:
+  - { order: 1, action: shoulders and neckband, pieces: [1, 2, 4], seams: [A, N], stitches: [SS] }
+  - { order: 2, action: sleeves and sides, pieces: [3], seams: [C, B], stitches: [SS] }
+  - { order: 3, action: rib cuffs, pieces: [5], seams: [R], stitches: [SS], whenAny: [useCuffRibbing] }
+  - { order: 4, action: top hem }
+  - { order: 5, action: trouser inseams and crotch, pieces: [6], seams: [I, X], stitches: [SS] }
+  - { order: 6, action: waist casing and elastic, seams: [E], stitches: [ES] }
+  - { order: 7, action: trouser hems, seams: [H], stitches: [TN] }

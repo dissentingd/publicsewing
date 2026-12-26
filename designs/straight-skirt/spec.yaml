@@ -1,0 +1,200 @@
+# Straight skirt: fitted from waist to hip and straight below, with a dart each side in front and two
+# behind, a zip and a vent in the centre-back seam and a waistband. As a variant, panelled, with godets
+# at the foot of the seams. After Aldrich's straight skirts, drafted from the measurements with no
+# block, for any size; the vent is ours. See BRIEF.md.
+about:
+  id: straight-skirt
+  name: Straight skirt
+  category: skirts
+  description: "A fitted straight skirt to just below the knee, with waist darts, a centre-back zip and vent, and a waistband"
+  difficulty: 2
+  tags: [bottoms]
+  techniques: [dart, zip, vent, waistband, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: darts, side shaping, panel lines and godets # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: flat
+
+options:
+  waistEase: { pct: 2, min: 0, max: 8, of: waist, menu: fit, title: Waist ease, description: "Room at the finished waist, as a share of the wearer's own." } # ours
+  seatEase: { pct: 4, min: 1, max: 15, of: seat, menu: fit, title: Seat ease, description: "Room over the seat, as a share of the wearer's own. Sitting down needs some." } # ours
+  sideShaping: { pct: 50, min: 25, max: 80, menu: fit, title: Side shaping, description: "How much of the waist's shaping is in the side seams; the darts take the rest." } # ours
+  frontDart: { pct: 48, min: 35, max: 75, menu: fit, title: Front dart length, description: "Length of the front darts, as a share of waist to seat." } # guided by the source
+  backDart: { pct: 66, min: 45, max: 85, menu: fit, title: Back dart length, description: "Length of the back darts nearer the centre, as a share of waist to seat; the outer ones are a little shorter." } # guided by the source
+  skirtLength: { pct: 58, min: 30, max: 95, of: waistToFloor, menu: style } # ours: just below the knee
+  hemFlare: { pct: 0, min: -3, max: 6, menu: style, title: Hem shape, description: "How far each side seam runs out (or, below 0%, in) at the hem, as a share of the seat. 0% is straight." } # x seat; guided by the source
+  vent: { bool: true, menu: style, title: Back vent, description: "A lapped vent at the foot of the centre-back seam, for walking. Left out with godets, and on a skirt too short for one." } # ours
+  ventLength: { pct: 34, min: 20, max: 50, menu: style, title: Vent length, description: "Height of the vent, as a share of the skirt's length." } # ours
+  ventWidth: { pct: 5, min: 3, max: 8, of: seat, menu: style } # ours
+  godets: { bool: false, menu: style, title: Godets, description: "Panel seams run down from the darts, with a flared godet set into the foot of each seam and the side seams. Replaces the vent." }
+  godetLength: { pct: 36, min: 15, max: 55, menu: style, title: Godet length, description: "How far the godets reach up from the hem, as a share of the skirt's length." } # ours
+  godetWidth: { pct: 21, min: 8, max: 40, of: seat, menu: style, title: Godet width, description: "Width of each godet at the hem, as a share of the seat." } # ours
+  zipLength: { pct: 88, min: 60, max: 120, menu: construction } # x waist to seat, ours
+  waistbandHeight: { pct: 3, min: 2, max: 6, of: waistToFloor, menu: style } # ours, finished
+
+pieces:
+  front:
+    part: straightSkirt
+    which: front
+    nr: 1
+    label: front
+    if: not godets
+    options: &opts [waistEase, seatEase, sideShaping, frontDart, backDart, skirtLength, hemFlare, vent, ventLength, ventWidth, godets, godetLength, godetWidth, zipLength]
+    measurements: &body [waist, seat, waistToSeat, waistToFloor]
+    let: &front
+      waist: waist * (1 + waistEase)
+      seat: seat * (1 + seatEase)
+      hipDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      sideShare: sideShaping
+      darts: [{ at: 0.5, depth: frontDart }]
+      most: hipDepth * 0.11 # a wider single dart pokes; the rest goes to the side
+      flare: seat * hemFlare
+      rise: 0.35
+      godet: if(godets, length * godetLength, 0)
+      hemSa: if(godets, 1.5, 3)
+  back:
+    part: straightSkirt
+    which: back
+    after: front
+    nr: 2
+    label: back
+    if: not godets
+    options: *opts
+    measurements: *body
+    let: &back
+      waist: waist * (1 + waistEase)
+      seat: seat * (1 + seatEase)
+      hipDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      sideShare: sideShaping
+      darts: [{ at: 0.36, depth: backDart }, { at: 0.68, depth: backDart * 0.9 }]
+      most: hipDepth * 0.2 # more than the front's, over two darts
+      match: if(godets, skirt.straight.frontSide.right, skirt.straight.front.right) # the front's side seam
+      flare: seat * hemFlare
+      rise: 0.35
+      godet: if(godets, length * godetLength, 0)
+      hemSa: if(godets, 1.5, 3)
+      zip: waistToSeat * zipLength
+      vent: { if: vent and not godets, length: length * ventLength, width: seat * ventWidth }
+  frontPanel: { part: straightSkirt, which: front, panel: centre, nr: 3, label: frontPanel, if: godets, options: *opts, measurements: *body, let: *front }
+  sideFront: { part: straightSkirt, which: front, panel: side, after: frontPanel, nr: 4, label: sideFront, if: godets, options: *opts, measurements: *body, let: *front }
+  backPanel: { part: straightSkirt, which: back, panel: centre, after: sideFront, nr: 5, label: backPanel, if: godets, options: *opts, measurements: *body, let: *back }
+  sideBack: { part: straightSkirt, which: back, panel: side, after: backPanel, nr: 6, label: sideBack, if: godets, options: *opts, measurements: *body, let: *back }
+  godet:
+    part: godet
+    nr: 7
+    label: godet
+    cut: 6
+    if: godets
+    options: [godets, godetLength, godetWidth, skirtLength]
+    measurements: [seat, waistToFloor]
+    let: { length: waistToFloor * skirtLength * godetLength, width: seat * godetWidth, hemSa: 1.5 }
+  waistband:
+    part: polygon
+    after: [front, back, sideFront, sideBack]
+    nr: 8
+    label: waistband
+    options: [waistbandHeight, godets]
+    measurements: [waistToFloor]
+    let:
+      h: waistToFloor * waistbandHeight
+      f: skirt.band.front
+      b: skirt.band.back
+      l: 2 * (f + b) + h # and an underlap its own height
+    points: [[0, 0], [0, 2 * h], [l, 2 * h], [l, 0]]
+    notches: [[b, 2 * h], [b + f, 2 * h], [b + 2 * f, 2 * h], [2 * (b + f), 2 * h]] # side, CF, side, CB
+    buttons: [[2 * (b + f) + h / 2, 1.5 * h]]
+    buttonholes: [[h / 2, 1.5 * h, 90]]
+    lines: [[[0, h], [l, h]]]
+    grain: [[l * 0.55, h * 0.6], [l * 0.85, h * 0.6]]
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  godet:
+    name: Panelled with godets
+    description: "Longer, with panel seams in place of the inner darts and a flared godet at the foot of every seam but the centre back."
+    options: { godets: true, skirtLength: 0.74 }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { front: 1, back: 2, frontPanel: 3, sideFront: 4, backPanel: 5, sideBack: 6, godet: 7, waistband: 8 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam, pressed open" }
+    HS: { name: hem stitch, key: turn the hem and stitch it by hand or blind-hem }
+    BH: { name: buttonhole, key: reinforced machine buttonhole }
+  codes:
+    D:
+      name: waist darts
+      stitch: SS
+      kind: dart
+      at:
+        - { part: front, path: dart0, along: 0.4, optional: true }
+        - { part: back, path: dart0, along: 0.4, optional: true }
+        - { part: back, path: dart1, along: 0.4, optional: true }
+        - { part: sideBack, path: dart0, along: 0.4, optional: true }
+    PF:
+      name: front panel seam, to the godet notch
+      stitch: SS
+      at: [{ part: frontPanel, between: [hipPanel, godetRight], optional: true }, { part: sideFront, between: [hipPanel, godetLeft], optional: true }]
+    PB:
+      name: back panel seam, to the godet notch
+      stitch: SS
+      at: [{ part: backPanel, between: [hipPanel, godetRight], optional: true }, { part: sideBack, between: [hipPanel, godetLeft], optional: true }]
+    CB:
+      name: centre-back seam, below the zip and above any vent
+      stitch: SS
+      at: [{ part: back, point: zipEnd, optional: true }, { part: backPanel, between: [zipEnd, hemLeft], optional: true }]
+    V:
+      name: vent
+      stitch: SS
+      kind: placement
+      at: [{ part: back, between: [ventTop, ventOut], optional: true }]
+    S:
+      name: side seam
+      stitch: SS
+      at:
+        - { part: front, between: [hipSide, hemRight], optional: true }
+        - { part: back, between: [hipSide, hemRight], optional: true }
+        - { part: sideFront, between: [hipSide, godetRight], optional: true }
+        - { part: sideBack, between: [hipSide, godetRight], optional: true }
+    G:
+      name: godets, into the foot of the seams
+      stitch: SS
+      at:
+        - { part: godet, between: [top, hemLeft], optional: true }
+        - { part: godet, between: [top, hemRight], optional: true }
+        - { part: frontPanel, between: [godetRight, hemRight], optional: true }
+        - { part: sideFront, between: [godetLeft, hemLeft], optional: true }
+        - { part: sideFront, between: [godetRight, hemRight], optional: true }
+        - { part: sideBack, between: [godetLeft, hemLeft], optional: true }
+        - { part: sideBack, between: [godetRight, hemRight], optional: true }
+        - { part: backPanel, between: [godetRight, hemRight], optional: true }
+    W:
+      name: waist to waistband
+      stitch: SS
+      at:
+        - { part: front, between: [waistLeft, waistRight], optional: true }
+        - { part: back, between: [waistLeft, waistRight], optional: true }
+        - { part: frontPanel, between: [waistLeft, waistRight], optional: true }
+        - { part: sideFront, between: [waistLeft, waistRight], optional: true }
+        - { part: sideBack, between: [waistLeft, waistRight], optional: true }
+        - { part: backPanel, between: [waistLeft, waistRight], optional: true }
+        - { part: waistband, between: [c1, c2] }
+    H:
+      name: hem
+      stitch: HS
+      at:
+        - { part: front, between: [hemLeft, hemRight], optional: true }
+        - { part: back, between: [hemLeft, hemRight], optional: true }
+        - { part: frontPanel, between: [hemLeft, hemRight], optional: true }
+        - { part: sideFront, between: [hemLeft, hemRight], optional: true }
+        - { part: sideBack, between: [hemLeft, hemRight], optional: true }
+        - { part: backPanel, between: [hemLeft, hemRight], optional: true }
+    BH:
+      name: waistband button and buttonhole
+      stitch: BH
+      kind: closure
+      at: [{ part: waistband, snippet: buttonhole0 }]

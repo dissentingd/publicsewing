@@ -39,7 +39,7 @@ export const designGroups = [
       part('draped-trousers', 'Loose & wrap', `churidar salwar waralee`),
       part('breeches', 'Knee-length', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs knee-pants`)),
     list('shorts-leggings', 'Shorts & leggings', `ashley lily lumina lumira percy shale shorts`, 'shorts active-bottoms'),
-    list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
+    list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy straight-skirt tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
   ] },
   { id: 'dresses-one-pieces', label: 'Dresses & one-pieces', image: 'shirtwaist-dress', was: ['one-piece'], sections: [
     section('dresses', 'Dresses',
@@ -50,7 +50,7 @@ export const designGroups = [
     list('baby-one-pieces', 'Baby', `onyx otis sleepsuit`),
   ] },
   { id: 'underwear-sleep-swim', label: 'Underwear, sleep & swim', image: 'nightshirt', was: ['close-to-body'], sections: [
-    list('underwear-sleepwear', 'Underwear & sleepwear', `bloomers boxer-shorts bruce cathrin drawers dressing-gown nightgown nightshirt pyjama-jacket pyjama-trousers slip uma umbra undershirt`, 'underwear sleepwear'),
+    list('underwear-sleepwear', 'Underwear & sleepwear', `bathrobe bloomers boxer-shorts bruce cathrin drawers dressing-gown jersey-pyjamas nightgown nightshirt pyjama-jacket pyjama-trousers slip uma umbra undershirt`, 'underwear sleepwear'),
     list('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin swimsuit`),
   ] },
   // One short list: the group is its own only section
