@@ -8,6 +8,7 @@ testJacket(
   PrincessCoat,
   {
     default: {},
+    tailoredSleeve: { sleeveCut: 'tailored' },
     fuller: { hemFlare: 0.18 },
     notch: { lapelStyle: 'notch', buttons: 4 },
     plain: { pockets: false, lining: false, halfBelt: false, doubleBreasted: false, buttonExtension: 0.04, hemFlare: 0, lengthBelowWaist: 0.4 },

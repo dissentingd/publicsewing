@@ -31,6 +31,8 @@ options:
   buttons: { count: 10, min: 3, max: 14, menu: style }
   # Figures 38-39: the flat collar
   neckFinish: { dflt: collar, list: [binding, band, collar, flat], menu: style }
+  fallCurve: { deg: 0, menu: false } # the shift dress's collar curve hasn't been tried on this collar
+  collarSpring: { menu: style }
   # A true flat collar (`flat`), ours: traced from the neck, with rounded ends
   flatCollarWidth: { pct: 17, min: 10, max: 32, of: neck, menu: style }
   flatCollarLap: { deg: 10, min: 0, max: 20, menu: advanced }

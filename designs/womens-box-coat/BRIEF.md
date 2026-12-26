@@ -41,11 +41,11 @@ hips).
 | Length | 42½" from the nape | `lengthBelowWaist` 70% of waist-to-floor (27½" of ~40" below the waist) |
 | Lap | 3" | `buttonExtension` 7.7% of chest (3/39) |
 | Crease | 3½" below the bust line, through ½" in front of the neck point | `breakBelowBust` 16% of HPS-to-waist-front, `rollOut` 3.7% of neck |
-| Lapel and collar | "to any size or style" | notched lapel, `lapelWidth` 24% of neck; collar `collarWidth` 22% of neck, `collarSpring` 14%, `collarPoint` 5% |
+| Lapel and collar | "to any size or style" | notched lapel, `lapelWidth` 24% of neck; collar `collarWidth` 22% of neck, `fallCurve` 20 degrees from CB to the gorge and `collarEnd` 120% of the lapel's notch edge (both ours, see "Collar and sleeve"), `collarPoint` 5% |
 | CB | From the neck through ½" behind 5 (hip line), on down | A CB seam straight from the neck, out by `cbFlare` 1.25% of seat (½/40) at the seat line; 0 cuts the back on the fold |
 | Buttons | Three, ¾" in from the lapped edge | `buttons` 3; buttonholes `buttonInset` 25% of the lap (¾/3) in from the edge, each button as far behind CF as its hole is in front, so it sits under the lap. 100% puts both on CF |
 | Pockets | Two flaps, one above the other (read off the diagram at bust 39) | `pockets` on: set-in flap pockets with a jet. Hip pocket mouth `pocketBelow` 55% of waist-to-seat below the waist, `pocketFromCF` 8% of chest behind CF, `pocketWidth` 16.7% of chest, `flapDepth` 40% of its width. `ticketPocket` on: `ticketAbove` 32% of waist-to-seat higher, `ticketWidth` 60% of the hip pocket, `ticketFlapDepth` 50% of its width. Bags `bagDepth` 110% of each width. Each mouth is shortened if it would come within 2% of chest of the side seam, each bag if it would reach the hem |
-| Sleeve | Two-piece | FreeSewing's two-part sleeve, fitted to the armhole |
+| Sleeve | Two-piece | FreeSewing's two-part sleeve, fitted to the armhole; or our tailored cut (`sleeveCut`) |
 | Facing | (not drafted) | Front facing, lapel included, `facingWidth` 10% of chest |
 
 Inches above are read off p. 19 at its scale (the 3" lap measures 3"), to about ⅛".
@@ -82,3 +82,14 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
   widens about 1" a side at the hem on a 42" coat. The hem leaves the CB square and curves on
   to the side seam, so the backs meet level at CB (a straight hem made a point there in the
   drape, `drape/README.md`).
+
+## Collar and sleeve (2026-12-26)
+Not from the source. The first collar's outer edge was no longer than its neck edge, so it stood up instead of falling
+over its seam. It now curves, and narrows to a front end that suits the lapel. `fallCurve` and `collarEnd` at 0 give the
+first draft. Checked by its lengths only: not draped or sewn.
+
+`sleeveCut: tailored` offers the suit jacket's tailored sleeve: more length over the crown to shrink in, less cloth under
+the arm. It suits wool. Simple stays the default; the tailored cut hasn't been draped or sewn on this jacket.
+
+The collar's curve is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), and the
+tailored sleeve by her *Metric Pattern Cutting for Menswear* (2006); both in copyright, the maintainer's own copies: the methods only.

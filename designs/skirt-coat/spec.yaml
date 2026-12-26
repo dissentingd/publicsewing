@@ -25,6 +25,8 @@ options:
   hipDartAt: { pct: 55, menu: false }
   buttons: { count: 3 }
   pockets: { bool: false }
+  sleeveCut: { dflt: simple, list: [simple, tailored], menu: style }
+  tailoredCapEase: { menu: fit }
 
 pieces:
   frontBase:

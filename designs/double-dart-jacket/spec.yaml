@@ -51,7 +51,7 @@ pieces:
           rollOut: neck * rollOut
           lapelWidth: neck * lapelWidth
           gorgeAt: 0.55
-          shawl: { width: neck * collarWidth, lapel: lapelWidth } # lapelWidth: the argument above, in mm
+          shawl: { width: neck * collarWidth, lapel: lapelWidth, lean: shawlLean } # lapelWidth: the argument above, in mm
           underarm:
             back: underarmBack
             front: underarmFront

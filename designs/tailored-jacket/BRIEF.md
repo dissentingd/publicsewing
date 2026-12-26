@@ -48,9 +48,9 @@ shoulder and the waist, so the princess seams follow the darts.
 | Lap | 1¼" | `buttonExtension` 3.2% of chest (1¼/39) |
 | Crease | From 3" below the bust line, through ½" in front of the neck point | `breakBelowBust` 14% of HPS-to-waist-front (3/22), `rollOut` 3.7% of neck (½/13½) |
 | Lapel | Peak | `lapelStyle` peak (or notch), `lapelWidth` 26% of neck (about 3½", as p. 39 draws it), `gorgeAt` 55% along the front neck from the neck point |
-| Collar | Stand 1¼", 2¾" from the neck point up | `collarWidth` 20% of neck (2¾/13½), `collarSpring` 14%, `collarPoint` 5% of neck |
+| Collar | Stand 1¼", 2¾" from the neck point up | `collarWidth` 20% of neck (2¾/13½), `fallCurve` 20 degrees from CB to the gorge and `collarEnd` 120% of the lapel's notch edge (both ours, see "Collar and sleeve"), `collarPoint` 5% of neck |
 | Buttons | (not printed) | `buttons` 3, from the break to below the waist; `frontSeamClear` keeps the front seam at least 2.8% of chest from CF at the waist so every mark stays on the panel |
-| Sleeve | Two-piece | FreeSewing's two-part sleeve, fitted to the jacket's armhole |
+| Sleeve | Two-piece | FreeSewing's two-part sleeve, fitted to the jacket's armhole; or our tailored cut (`sleeveCut`) |
 | Facing | (not drafted) | Front facing, lapel included, `facingWidth` 8% of chest; back-neck facing `backFacingDepth` 9% of chest down the CB, meeting the front facing on the shoulder |
 | Breast pocket | A welt across the front seam | `breastPocket` on: a welt pocket, `weltFromCF` 6.2% of chest behind CF, `weltBelow` 4% of HPS-to-waist-front below the bust line, `weltLength` 9.2% of chest, `weltRise` 16°, `weltDepth` 22% of its length; cut across the princess seam where it reaches it, the rest of its length on the side front; shortened to clear the underarm |
 | Hip pockets | Two flaps on the side front, sloping to the side | `pockets` on: set-in flap pockets with a jet. Hip pocket mouth `pocketBelow` 37% of waist-to-seat below the waist, `pocketFromSeam` 1% of chest behind the princess seam, `pocketWidth` 81% of the side front's width there, `pocketAngle` 11°, `flapDepth` 38% of the mouth. `ticketPocket` on: `ticketAbove` 16% of waist-to-seat higher, `ticketWidth` 58% of `pocketWidth`, `ticketFlapDepth` 46%. Bags `bagDepth` 120% of each mouth |
@@ -93,3 +93,14 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
   variant's third button then fell 4.4 mm outside the front panel. The `frontSeamClear`
   floor moves the lower princess seam toward the side where needed; this is our fit
   adaptation, not a measurement from Mitchell.
+
+## Collar and sleeve (2026-12-26)
+Not from the source. The first collar's outer edge was no longer than its neck edge, so it stood up instead of falling
+over its seam. It now curves, and narrows to a front end that suits the lapel. `fallCurve` and `collarEnd` at 0 give the
+first draft. Checked by its lengths only: not draped or sewn.
+
+`sleeveCut: tailored` offers the suit jacket's tailored sleeve: more length over the crown to shrink in, less cloth under
+the arm. It suits wool. Simple stays the default; the tailored cut hasn't been draped or sewn on this jacket.
+
+The collar's curve is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), and the
+tailored sleeve by her *Metric Pattern Cutting for Menswear* (2006); both in copyright, the maintainer's own copies: the methods only.

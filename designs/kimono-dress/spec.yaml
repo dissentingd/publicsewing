@@ -37,7 +37,8 @@ options:
   buttons: { count: 5, min: 3, max: 8, menu: style }
   neckFinish: { dflt: collar, list: [binding, band, collar], menu: style }
   collarWidth: { pct: 22, min: 12, max: 32, of: neck, menu: style }
-  collarSpring: { pct: 15, min: 0, max: 25, menu: style }
+  collarSpring: { pct: 15, menu: false } # the slight curve, when fallCurve is 0
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # ours, CB to the front; 0: the slight curve
   skirtLength: { pct: 62, min: 30, max: 98, menu: style } # x waist to floor: below the knee
   gathers: { pct: 125, min: 100, max: 200, menu: style } # "slight gathers at the waistline"
   hemFlare: { pct: 8, min: 0, max: 25, menu: style }

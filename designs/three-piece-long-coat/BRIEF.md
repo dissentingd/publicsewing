@@ -64,3 +64,7 @@ sleeves, front and back lining.
 5. Join the A shoulders; attach the collar at D and the E front facings.
 6. Sew each two-piece sleeve's F front and G back seams, set it at C into the armhole, then line the coat.
 7. Finish the H coat and sleeve hems; work the BH buttonholes and attach buttons. Check the long seams and hem balance in a muslin first.
+
+## Collar and sleeve (2026-12-26)
+With lapels, the collar takes the tailored jacket's curve and front end; closed to the neck it's drafted as before. The
+tailored sleeve (`sleeveCut`) is optional: see [the tailored jacket's brief](../tailored-jacket/BRIEF.md).

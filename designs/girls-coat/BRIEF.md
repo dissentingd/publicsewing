@@ -61,3 +61,6 @@ Proposed making-up order for this unsewn draft:
 5. Attach the collar at D to the neckline and the E front and back-neck facings to the front edges and lapels; turn and press.
 6. Close the F front and G back sleeve seams, then set the sleeves at C, easing their caps.
 7. Make the body and sleeve linings, attach them to the facings and finish the vent and H hems with lining ease. Work the BH front buttonholes and attach buttons.
+
+## Collar (2026-12-26)
+The collar's curve and front end are the women's box coat's: see [its brief](../womens-box-coat/BRIEF.md). The sleeve is the simple one only.

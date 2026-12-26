@@ -8,6 +8,7 @@ testJacket(
   PrinceAlbertJacket,
   {
     default: {},
+    tailoredSleeve: { sleeveCut: 'tailored' },
     notch: { lapelStyle: 'notch' },
     flared: { skirtSpread: 0.04 },
     plain: { lining: false, lengthBelowWaist: 0.3, cbSuppression: 0, underarmSuppression: 0 },

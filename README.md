@@ -73,6 +73,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `dungarees` | Work dungarees with integral raised back, bib and fly | Aldrich 2006 (method inspired) |
 | `coverall` | Waist-seamed work coverall with yoked body and two-piece trousers | Aldrich 2006 (method inspired) |
 | `cowl-top` | Bella shell with a separate bias-cut inset cowl | Joseph-Armstrong 2010 (method inspired) |
+| `peasant-blouse` | Loose pull-on blouse with raglan sleeves, gathered at the neck and sleeve hems on elastic or a drawstring | Joseph-Armstrong 2010 (method inspired) |
 | `duffle-coat` | Hooded straight coat with patch pockets and toggle tabs | Aldrich 2009 (method inspired) |
 | `smocked-dress` | Child's dress smocked across the front below a high yoke | Aldrich 2009 (method inspired) |
 | `strapless-dress` | Lined strapless princess dress with boning guides and back zip | Joseph-Armstrong 2010 (method inspired) |

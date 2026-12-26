@@ -52,3 +52,5 @@ The following order is a proposed method for this unsewn draft.
 6. F, G and C: join each top and under sleeve at both seams, then set it into the armhole.
 7. H: turn the jacket and sleeve hems and attach the front buttons.
 
+## Collar and sleeve (2026-12-26)
+The collar's curve and front end and the optional tailored sleeve (`sleeveCut`) are the womens-box-coat's: see [its brief](../womens-box-coat/BRIEF.md).

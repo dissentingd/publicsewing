@@ -28,7 +28,8 @@ options:
   sleeveBandEase: { pct: 45, min: 5, max: 70, menu: style } # cuff passes the hand
   neckFinish: { dflt: collar, list: [binding, band, collar], menu: style }
   collarWidth: { pct: 27, min: 15, max: 35, of: neck, menu: style } # 3 1/2" at CB on a 13" neck
-  collarSpring: { pct: 15, min: 0, max: 25, menu: style } # 1" over half the neck
+  collarSpring: { pct: 15, menu: false } # the slight curve, when fallCurve is 0
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # ours, CB to the front; 0: the slight curve
   # The waist "blouses over the belt": 1" added to the front length at CF (1/36 of the bust),
   # tapering to the side; the under-arm line in 1" at the waist each side (pp. 28, 34-35)
   blouse: { pct: 2.8, min: 0, max: 6, of: chest, menu: style, title: Blousing, description: "Extra length at the bodice's centre front, tapering to the side, so it blouses over the waist seam." }
