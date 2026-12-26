@@ -42,6 +42,8 @@ design reference, scaled by the seat (M on FreeSewing's `cisMaleAdult38`, seat 1
 | Waistband | 4 cm, adjusters | The trousers' waistband (`waistbandHeight`), loops |
 
 ## Changes and what isn't modelled
+- **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
+  from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **One back piece**, not the source's three (the articulated seat); the back dart does the shaping.
 - **On-seam side pockets**, not slant pockets.
 - **No waist adjusters** (elastic and buttonhole stands inside the waistband).

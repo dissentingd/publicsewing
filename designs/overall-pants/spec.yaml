@@ -17,6 +17,7 @@ about:
   source: Simons, Drafting Pants and Overalls (1916), One-piece Overall, Diagram XIII (draftingpantsove00simo)
 
 options:
+  legStance: { pct: 0, menu: false } # the outseam is one straight line: the leg can't slant without it
   # 34 waist, 40 seat, drafted two sizes larger (36, 42); knee 20, bottom 18 1/2, rise 10 1/2
   seatEase: { pct: 15, max: 20 } # the work pants' 10%, plus 2 in
   waistEase: { pct: 15, max: 20 } # the work pants' 9%, plus 2 in

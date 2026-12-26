@@ -18,6 +18,7 @@ about:
   preview: cisMaleAdult38 # Simons drafts waist 34, seat 40
 
 options:
+  legStance: { pct: 0, min: -3, max: 3, of: waistToFloor, menu: fit } # the hem moved out (feet apart) or in, the leg slanted from the crotch
   # Waist 34, seat 40, rise 11 including a 2 in band, inseam 31, knee 15, calf 14 1/2, bottom 15
   # (Diagram 18), on cisMaleAdult38 (seat 40.2, knee 16.1, ankle 9.25, knee to floor 20.5)
   # Knee: forepart 1/2 knee (7 1/2), the back 5/8 in wider each side (8 3/4): 16 1/4 on 16.1
@@ -64,6 +65,7 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          legStance: waistToFloor * legStance
           dart: d * frontDart
           dartAt: 0.55
           dartLength: waistToSeat * frontDartLength
@@ -96,6 +98,7 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          legStance: waistToFloor * legStance
           matchOutseam: trousers.front.outseam
           dart: d * backDart
           dartAt: 0.4
