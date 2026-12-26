@@ -45,8 +45,8 @@ adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswe
 **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26), for arms that hang forward (up) or back (down) of where the sleeve does. The
 sleeve is cut the same but set in turned round the armhole, so its four cap marks move round it together, by that angle's share of
 the armhole: about 1.5 mm a degree. The sleeve's seams then no longer sit where they did against the body's. Pin the sleeve at the
-shoulder first and see how it hangs. From the same book: turning the sleeve until it hangs right, then marking it again. Not on the
-other jackets built on this one.
+shoulder first and see how it hangs. From the same book: turning the sleeve until it hangs right, then marking it again. Every design
+with a two-piece sleeve has it.
 
 ## Construction order
 1. If lower pockets are selected, make their P flaps, jets and bags while the fronts are flat.

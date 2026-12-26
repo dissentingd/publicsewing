@@ -32,6 +32,7 @@ options:
   ticketPocket: { bool: false }
   bicepsEase: { menu: false }
   sleeveCut: { dflt: simple, list: [simple], menu: false }
+  sleeveAngle: { deg: 0, menu: false } # no set-in sleeve
   tailoredCapEase: { menu: false }
 
 pieces:

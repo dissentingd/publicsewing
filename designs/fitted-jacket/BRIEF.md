@@ -51,6 +51,8 @@ of the side seam, a shaped CB seam, and a shawl collar cut in one with the front
 8. Finish the H jacket and sleeve hems with lining ease; work the BH front buttonholes and attach buttons.
 
 ## Changes and what isn't modelled
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
 - **No neck dart in the shawl.** Mitchell's ½ in neck dart behind the neck point shapes the
   shawl round the neck; here the shawl's neck edge is a straight line up the crease, as on the
   mackinaw's shawl.

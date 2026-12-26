@@ -17,6 +17,7 @@ about:
 block: breanna
 
 options:
+  sleeveAngle: { deg: 0, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks
   # Fit: "a loose hanging effect" (Breanna's own ease options, opened up)
   chestEase: { pct: 18, min: 8, max: 30, of: chest, menu: fit }
   seatEase: { pct: 12, min: 4, max: 30, of: seat, menu: fit }
@@ -140,8 +141,8 @@ pieces:
           end: if(collarEnd > 0, coat.jacketNeck.notch * collarEnd, null)
           nr: 4
 
-  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase] }
-  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase] }
+  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase, sleeveAngle] }
+  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase, sleeveAngle] }
 
   # Set-in flap pockets: flap, jet and bag each
   hipFlap: { part: setInPocket, after: [backBase, frontBase], key: hip, piece: flap, nr: 7, label: hipFlap, if: pockets }

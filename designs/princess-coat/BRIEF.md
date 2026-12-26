@@ -55,6 +55,8 @@ jet and bag for each pocket; half belt; lining for the front and back (the side 
 8. Make the body and sleeve linings with a centre-back ease pleat and attach them to the facings. Finish the H coat and sleeve hems with lining ease; work BH buttonholes in the outer front row and sew buttons opposite.
 
 ## Changes and what isn't modelled
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front seam moves the other way.** Pivnick shifts the princess line slightly toward CF from the book's own foundation. Breanna's waist
   dart sits much closer to CF, and on men's sets reaches it, so ours moves toward the side, with the dart's width unchanged, until it's
   clear of the button row. It ends close to where Fig. 5 puts it.

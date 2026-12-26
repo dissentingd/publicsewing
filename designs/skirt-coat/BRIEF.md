@@ -27,6 +27,9 @@ The original box coat is divided into upper front/back and lower front/back piec
 
 ## Changes and what is not modelled
 
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
+
 The plate lays several existing gores together to draw one skirt. This draft uses separate front and back skirts sewn at the side for the inherited box body. The dart takes out a small wedge at the join, with equal-length legs, and the cloth added for it leaves some fullness over the hip below its point; its depth is a plate estimate. The source's overlapping gore layout is represented by the curved join and dart, not reproduced as a one-piece skirt. The inherited lapel is a design choice from the built base; Sheifer gives no new lapel for this skirt treatment.
 
 ## Pieces
