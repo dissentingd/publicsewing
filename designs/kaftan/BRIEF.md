@@ -14,7 +14,7 @@ two variants follow one drawn garment each; they are interpretations, not reprod
 
 **Block:** none. Cut flat from `polygon` pieces, as the kalidar kurta is, on a hidden Brian part that only carries the measurements.
 
-**Status:** draft. Not sewn or draped.
+**Status:** draft. Not sewn. The modern and Egyptian cuts are draped; see below.
 
 **Threadloop (2026-12-26):** "kaftan" finds 9 free patterns and "caftan" 4, among them By Hand London's Kaftan-Style Cover Up, Mood's Cassandra and
 Initiative Handarbeit's Caftan Dress. Whether any is drafted from measurements wasn't checked.
@@ -44,7 +44,7 @@ In cm, scaled from the 1:10 drawings, to within about half a centimetre. The wea
 ## How it maps onto the pieces
 | Feature | Modern | Egyptian | Yelek |
 |---|---|---|---|
-| Length below the waist, `kaftanLength`, of waist to floor | 88% | 88% | 92% |
+| Length below the waist, `kaftanLength`, of waist to floor | 88% | 84% | 86% |
 | Sleeve, `sleeveLength`, of shoulder to wrist | 95% | 100% | 108% |
 | Half the sleeve's hem, `sleeveOpening`, of the wrist | 90% | 80% | 85% |
 | Neck, `neckWidth` and `neckDepth`, of the chest | 8% and 33% | 7.5% and 11% | 6.5% and 32% |
@@ -52,11 +52,22 @@ In cm, scaled from the 1:10 drawings, to within about half a centimetre. The wea
 | Fall along the arm, `overarmSlope` | 21% | level | level |
 | Rounded front corners, `hemRound`, of the chest | 28% | no | no |
 | Lap past the centre, `frontLap`, of the neck | 6.5% | the wedges | no |
+| Sash slots, `sashSlotAt`, from the centre front, of the waist | 24% | no | no |
 | Body panel, `panelWidth`, a quarter round, of the chest | no | 28% | 28% |
 | Armhole and gusset, `armholeDepth` and `gussetSize`, of the chest | no | 21% and 11% | 21% and 11% |
 | Front wedge, `frontWedge`, of the chest | no | 33%, from the neck | 6.5%, from the waist |
 | Side slits, `sideSlitShare`; sleeve slits, `sleeveSlitShare` | no | none | the whole gore; 45% of the seam |
 | Buttons, `loopButtons` | none | none | 8 |
+
+## Draped (2026-12-26)
+The modern and Egyptian cuts in 3D on a women's 36, in light cotton, with the arms out. A tied sash can't be simulated, so the fronts were
+pinned at the waist instead: at the centre, and for the Egyptian kaftan also where its wedges lap.
+- **Modern:** it hangs evenly, with a clean V and wide, soft wings. Checking how its sash would work showed that one tied round everything would pin the
+  arms, which is why it has slots.
+- **Egyptian:** the wedges lie flat across each other from the chest to the hem. A small V opens between the round neck and the lap. At its first length
+  (88%) the wedges hung to within about 1 cm of the floor and the back to 3 cm, so this variant is now 84% and the yelek 86%, shorter than their plates' share.
+- **Not settled:** the arms-down drapes failed, so how either looks with the arms lowered is unknown. The shoulder seams gaped by 1 to 2 cm in the
+  simulation; check the shoulders on the first muslin. The yelek wasn't draped.
 
 ## Changes and what isn't modelled
 - **More room.** The plates' panels go about once round a 96 cm or 86 cm chest with no ease. Ours adds 12%, and never less than 4% over the seat.
@@ -66,6 +77,9 @@ In cm, scaled from the 1:10 drawings, to within about half a centimetre. The wea
   straight ones, so the hem dips a little between.
 - **The yelek's back gores are ours,** the same as its front ones. The plate shows the back only through the open front.
 - **The plates' wrists** end in a turned-back corner (21) and a small cuff (24). Neither is drawn.
+- **Slots for the sash, in the modern cut, are ours.** Its sleeve and side are one wide wing. A sash tied round all of it would leave only about 12 cm
+  of cloth between the sleeve's hem and the waist on a women's 36, and hold the arms down. So the sash goes in at a slot in one front, round the
+  back inside, and out at the other; the back and the wings hang free.
 - **No lining.** Tilke notes a ramie lining in both. Cut one from the same pieces if you want it.
 - **No facing or binding piece.** The neck and front edges are straight or gently curved: use bias tape.
 - **The modern cut needs wide cloth.** On a women's 36 each front is about 80 cm wide and the back 155 cm: use wide cloth, or join the back at the centre.
@@ -93,13 +107,14 @@ Both:
 ## Construction
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
-1. A: sew the fronts to the back at the shoulders: (1) to (2) along the whole arm in the modern cut, (3) to (4) in the panel cut.
-2. W: panel cut: sew a wedge (8) to each front panel's centre edge, its straight edge to the panel. For the yelek it starts at the notch at the waist.
-3. SL: panel cut: open the body flat and sew each sleeve (5) to the panels' sides, its fold at the shoulder seam, down to the first notches.
-4. K: panel cut: join a gore (6) to every panel side below the lowest notch, straight edge to panel, matching the hems.
-5. G: panel cut: set a gusset (7) into each underarm. Its two shorter sides go to the sleeve's edges, front and back, and its two longer sides to the panels, down to the second notches.
-6. B or U: sew the sides. In the modern cut, sew each side from the sleeve's hem to the kaftan's hem in one. In the panel cut, sew each sleeve's underarm from its hem to the gusset, then the panels' sides and the gores to the hem. For the yelek, stop at the notches: the gores stay apart and the sleeves stay open at the wrist.
-7. E: bind or face the neck and the front edges, and any slits.
-8. H: hem the kaftan and the sleeves.
-9. S: join the halves of the sash (9), fold it lengthways right sides together, sew it round leaving a gap, turn it and close the gap.
-10. For the yelek, sew the buttons to one front at the marks and thread or cord loops to the other front's edge.
+1. L: modern cut: face or bind a slot for the sash in each front (1), or work it as a large buttonhole.
+2. A: sew the fronts to the back at the shoulders: (1) to (2) along the whole arm in the modern cut, (3) to (4) in the panel cut.
+3. W: panel cut: sew a wedge (8) to each front panel's centre edge, its straight edge to the panel. For the yelek it starts at the notch at the waist.
+4. SL: panel cut: open the body flat and sew each sleeve (5) to the panels' sides, its fold at the shoulder seam, down to the first notches.
+5. K: panel cut: join a gore (6) to every panel side below the lowest notch, straight edge to panel, matching the hems.
+6. G: panel cut: set a gusset (7) into each underarm. Its two shorter sides go to the sleeve's edges, front and back, and its two longer sides to the panels, down to the second notches.
+7. B or U: sew the sides. In the modern cut, sew each side from the sleeve's hem to the kaftan's hem in one. In the panel cut, sew each sleeve's underarm from its hem to the gusset, then the panels' sides and the gores to the hem. For the yelek, stop at the notches: the gores stay apart and the sleeves stay open at the wrist.
+8. E: bind or face the neck and the front edges, and any slits.
+9. H: hang the kaftan for a day, since its slanted edges drop, then level the hem. Hem it and the sleeves.
+10. S: join the halves of the sash (9), fold it lengthways right sides together, sew it round leaving a gap, turn it and close the gap. In the modern cut, thread it through the slots, round the back inside.
+11. For the yelek, sew the buttons to one front at the marks and thread or cord loops to the other front's edge.

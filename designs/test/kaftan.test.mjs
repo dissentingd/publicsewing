@@ -32,6 +32,11 @@ for (const [v, options] of Object.entries(settings)) {
         for (const y of [Math.max(wrist.y, m.chest * 0.25), m.hpsToWaistBack, m.hpsToWaistBack + m.waistToSeat]) if (y < length) assert.ok(4 * half(y) >= hips * 1.06, `round ${(4 * half(y)).toFixed(0)} at ${y.toFixed(0)} on ${hips}`)
         assert.ok(hem.x > 0 && wrist.x > hem.x, 'the side slopes in from the wrist to the hem')
         assert.ok(2 * front.edges[2] >= m.wrist * 1.45, 'the hand goes through')
+        // The sash's slots: on the front, inside the side by a hand, and long enough for the sash folded double
+        const slot = pattern.parts[0]['kaftan.flowFront'].paths.mark1
+        assert.ok(slot.start().x < half(m.hpsToWaistBack) - 60, 'the slot is inside the side')
+        assert.ok(slot.length() > get('sash').edges[1] / 2 + 5, 'the sash goes through its slot')
+        assert.ok(slot.end().y < length - 60, 'the slot is above the hem')
         return
       }
 

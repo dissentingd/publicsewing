@@ -1566,6 +1566,9 @@ options:
   frontLap:
     title: Front lap
     description: "How far each front runs past the centre front, as a share of the neck. Flowing cut only."
+  sashSlotAt:
+    title: Sash slots
+    description: "How far each sash slot is from the centre front, as a share of the waist. The sash goes in at one and out at the other, round the back inside. Flowing cut only."
   gussetSize:
     title: Underarm gusset
     description: "Length of the gusset's longer sides, as a share of the chest. Straight-panel cut only."

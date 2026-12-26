@@ -32,6 +32,7 @@ options:
   overarmSlope: { pct: 21, min: 5, max: 25, menu: advanced } # fall over run: flatter than the shoulder, so it drapes
   hemRound: { pct: 28, min: 4, max: 40, of: chest, menu: style } # the rounded front corners
   frontLap: { pct: 6.5, min: 2, max: 15, of: neck, menu: fit } # about 2.5 cm past CF
+  sashSlotAt: { pct: 24, min: 16, max: 32, of: waist, menu: style } # ours: a sash tied round the whole kaftan would hold the arms down
   # The panel cut only (the plates' garments were about 96 and 86 cm round; ours adds ease)
   panelWidth: { pct: 28, min: 26, max: 36, of: chest, menu: fit, title: Panel width, description: "Half the width of the straight body panel, as a share of the chest: a quarter of the way round the body. Straight-panel cut only." }
   armholeDepth: { pct: 21, min: 18, max: 28, of: chest, menu: fit, title: Armhole depth, description: "How far the sleeve runs down the panel's side from the shoulder, and so half the sleeve's width at the top, as a share of the chest. Straight-panel cut only." }
@@ -56,7 +57,7 @@ pieces:
     nr: 1
     label: front
     cut: 2
-    measurements: &flowMeasures [chest, seat, neck, wrist, hpsToWaistBack, waistToFloor, shoulderToWrist, shoulderToShoulder]
+    measurements: &flowMeasures [chest, seat, waist, neck, wrist, hpsToWaistBack, waistToFloor, shoulderToWrist, shoulderToShoulder]
     let:
       len: hpsToWaistBack + waistToFloor * kaftanLength
       e: chest * neckWidth
@@ -75,7 +76,8 @@ pieces:
     # 0 the V, 1 the overarm, 2 the sleeve's hem, 3 the side, 4 the hem, 5-10 the round corner, 11 the front edge
     points: [[-x, d], [e, 0], [wx, wy], [vx, vy], [h, len], [q - x, len], [q * 0.7412 - x, len - q * 0.0341], [q * 0.5 - x, len - q * 0.134], [q * 0.2929 - x, len - q * 0.2929], [q * 0.134 - x, len - q * 0.5], [q * 0.0341 - x, len - q * 0.7412], [-x, len - q]]
     allowance: [1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1]
-    lines: [[[0, d + 20], [0, len - q]]] # centre front
+    # centre front, and the slot for the sash: 1 cm longer than the sash is wide
+    lines: [[[0, d + 20], [0, len - q]], [[waist * sashSlotAt, hpsToWaistBack - chest * 0.04 - 5], [waist * sashSlotAt, hpsToWaistBack + chest * 0.04 + 5]]]
   flowBack:
     part: polygon
     after: layout
@@ -255,11 +257,11 @@ variants:
   egyptian:
     name: Egyptian kaftan
     description: "Cut from straight panels after a kaftan drawn flat in 1922: a close round neck, long straight sleeves, underarm gussets, flared sides, and front wedges that wrap deeply across the body under a cloth sash. For anyone."
-    options: { kaftanCut: panels, neckDepth: 0.11, neckWidth: 0.075, kaftanFlare: 0.11, sleeveLength: 1.0, sleeveOpening: 0.8 }
+    options: { kaftanCut: panels, kaftanLength: 0.84, neckDepth: 0.11, neckWidth: 0.075, kaftanFlare: 0.11, sleeveLength: 1.0, sleeveOpening: 0.8 }
   yelek:
     name: Women's yelek
     description: "The closer Egyptian and Near Eastern women's kaftan: a low open neck, small buttons and loops from the breast to the waist, sides open from the waist down, and long sleeves slit at the wrist. Worn over a shirt and trousers."
-    options: { kaftanCut: panels, neckDepth: 0.32, neckWidth: 0.065, kaftanFlare: 0.07, kaftanLength: 0.92, sleeveLength: 1.08, sleeveOpening: 0.85, frontWedge: 0.065, wedgeFrom: waist, sideSlitShare: 1.0, sleeveSlitShare: 0.45, loopButtons: 8 }
+    options: { kaftanCut: panels, neckDepth: 0.32, neckWidth: 0.065, kaftanFlare: 0.07, kaftanLength: 0.86, sleeveLength: 1.08, sleeveOpening: 0.85, frontWedge: 0.065, wedgeFrom: waist, sideSlitShare: 1.0, sleeveSlitShare: 0.45, loopButtons: 8 }
 
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. Corners are numbered as
 # in each piece's comment (c0 the first point).
@@ -270,6 +272,7 @@ patternMap:
     BD: { name: facing or binding, key: face or bind the edge }
     HS: { name: hem, key: turn and stitch the hem }
   codes:
+    L: { name: slots for the sash, stitch: BD, kind: placement, at: [{ part: flowFront, path: mark1, along: 0.5, optional: true }] }
     A: { name: shoulder and overarm, stitch: SS, at: [{ part: flowFront, between: [c1, c2], optional: true }, { part: flowBack, between: [c6, c7], optional: true }, { part: panelFront, between: [c6, c7], optional: true }, { part: panelBack, between: [c6, c7], optional: true }] }
     B: { name: side and sleeve underarm, stitch: SS, at: [{ part: flowFront, between: [c3, c4], optional: true }, { part: flowBack, between: [c8, c9], optional: true }] }
     SL: { name: sleeve top to panels, stitch: SS, at: [{ part: panelSleeve, between: [c3, c0], optional: true }] }
