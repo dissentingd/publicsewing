@@ -16,6 +16,10 @@ about:
 
 options:
   neckShape: { dflt: round, menu: false }
+  # The shell top's figure settings, not tried with the cowl sewn on
+  fitStance: { menu: false }
+  fitBack: { menu: false }
+  fitChest: { menu: false }
   neckWiden: { pct: 8, min: 4, max: 15, of: neck, menu: style }
   neckDepth: { pct: 16, min: 10, max: 28, of: hpsToWaistFront, menu: style }
   cowlHeight: { pct: 55, min: 30, max: 90, of: neck, menu: style } # independent drape depth

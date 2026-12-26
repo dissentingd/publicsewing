@@ -33,6 +33,12 @@ The close fitting, short blouse worn with a saree, a short sleeve, and an openin
 - The source does not determine the exact ease, neck shape, sleeve length, or hem depth here. Check all of these in a muslin, particularly the shoulder and bust fit.
 - The sleeveless and square neck variants are our choices.
 
+## Fitting the figure
+
+`fitStance`, `fitBack` and `fitChest` (2026-12-26) are the fitted dress's settings for a rounded back, an upright stance, and a long
+or short upper back or chest: see [its brief](../fitted-dress/BRIEF.md). All 0 by default; not draped or sewn. The method is inspired
+by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear* (2015), in copyright: the idea only.
+
 ## Variants
 
 - **Square neck:** a wider square opening.

@@ -54,6 +54,12 @@ proportions of a fitted kameez.
   gave this edge 1 cm of allowance and no fold mark, which cut the back about 2 cm too wide.)
 - **Facings** for the neck, neck slit and slits aren't separate pieces: bind or face them.
 
+## Fitting the figure
+
+`fitStance`, `fitBack` and `fitChest` (2026-12-26) are the fitted dress's settings for a rounded back, an upright stance, and a long
+or short upper back or chest: see [its brief](../fitted-dress/BRIEF.md). All 0 by default; not draped or sewn. The method is inspired
+by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear* (2015), in copyright: the idea only.
+
 ## Variants
 - **Kurti:** to mid-thigh (`skirtLength` 32%), shorter slits (30%).
 - **Long sleeves:** Bella's sleeve to the wrist, hemmed.

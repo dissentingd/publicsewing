@@ -22,7 +22,7 @@ const settings = {
 
 const root = new URL('../', import.meta.url)
 const spec = (d) => readSpec(new URL(`${d}/spec.yaml`, root))
-const offers = (d) => existsSync(new URL(`${d}/spec.yaml`, root)) && spec(d).block === 'bella' && spec(d).options?.fitStance?.max > 0
+const offers = (d) => existsSync(new URL(`${d}/spec.yaml`, root)) && spec(d).block === 'bella' && spec(d).options?.fitStance?.menu
 
 for (const id of only(readdirSync(root).filter(offers))) {
   const Design = await loadDesign(id)
@@ -58,7 +58,7 @@ for (const id of only(readdirSync(root).filter(offers))) {
           const [now, was] = [d, plain].map((r) => r.store.get(`bodice.${which}`, null))
           if (!now) continue
           near(now.shoulder, was.shoulder, 0.5, at(`${which} shoulder`))
-          near(now.neck, was.neck, 6, at(`${which} neck`))
+          near(now.neck, was.neck, was.neck * 0.05, at(`${which} neck`)) // bound or faced, not sewn to a piece of a set length
         }
       }
     })

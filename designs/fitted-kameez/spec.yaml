@@ -33,6 +33,10 @@ options:
   zipLength: { pct: 100, min: 0, max: 150, of: waistToSeat, menu: style, description: 'How far the zip in the left side seam runs below the waist, as a share of waist to seat. It starts just below the armhole.' }
   sleeves: { dflt: short, list: [long, short, none], menu: style }
   shortSleeve: { pct: 46, min: 15, max: 70, menu: style }
+  # For figures the measurements don't describe (blocks/fit.mjs), as the fitted dress; 0 leaves the block as drafted
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
 
 pieces:
   back:

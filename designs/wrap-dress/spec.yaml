@@ -24,6 +24,10 @@ options:
   hemFlare: { pct: 8, min: 0, max: 20, of: seat, menu: style }
   tieLength: { pct: 120, min: 75, max: 200, of: waist, menu: style }
   tieWidth: { pct: 20, min: 14, max: 35, of: waistToSeat, menu: style, description: 'Cut width of each tie as a share of waist to seat, before folding it in half along its length.' }
+  # For figures the measurements don't describe (blocks/fit.mjs), as the fitted dress; 0 leaves the block as drafted
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
 
 pieces:
   back:
