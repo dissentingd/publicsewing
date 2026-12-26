@@ -29,6 +29,7 @@ draft is ours.
 | Pockets | `handPockets` on: top `handPocketTop` 10% of waist-to-seat above the waist (kept below the yoke), `handPocketAt` 50% of the front's chest width behind CF, `handPocketLength` 55% of it long, leaning `handPocketLean` 30% toward the side per unit down, the welt `handPocketWelt` 12% of the mouth |
 | Sleeve | FreeSewing's one-piece sleeve fitted to the armhole; `cuffEase` 110% of the wrist, drawn in by elastic |
 | Facing | `facingWidth` 5% of chest, behind the zip |
+| Zip guard | `zipGuard` off (2026-12-26); a strip the front's length, folded to `zipGuardWidth` 4% of the chest (about 4 cm on a man's 38), behind the zip on one front. The width is ours; the idea is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only |
 
 ## Construction order
 Letters are the seam and placement codes on the pattern map; numbers are printed on the pieces. **SS** straight seam, **TS** topstitch, **CS** a casing turned up for elastic or a drawstring.
@@ -37,7 +38,7 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 2. Sew the front yokes **2** to the lower fronts **1** at **Y**, and the back yoke **4** to the back **5** at **X**. Topstitch the yoke seams with **TS**.
 3. Sew the shoulders **A** of the front and back yokes **2**, **4**, then the side seams **B** of the fronts **1** and back **5**.
 4. Hood **7**: sew the crown seam **R**; with a drawstring, work two eyelets near the front ends of the face edge, then fold the casing back along **K** and stitch it with **CS**. Sew the hood to the neckline **D** of the yokes **2** and **4**, its notch to the shoulder seam.
-5. Sew the zip between the fronts **1** and **2** and the facings **6** along **Z** and the front edges **E**, the facings turned to the inside, catching the hood's **7** front ends.
+5. Sew the zip between the fronts **1** and **2** and the facings **6** along **Z** and the front edges **E**, the facings turned to the inside, catching the hood's **7** front ends. With a zip guard **11**, fold it lengthwise, right side in, sew its ends, turn it, and catch its raw edges in the seam between the zip and the facing on one front only, so that it lies behind the zip.
 6. Sleeves **3**: sew the underarm seam **F**, then set each into the armhole **C** of the yokes **2**, **4**, front **1** and back **5**.
 7. Turn up the hem of the fronts **1** and back **5** and the sleeve cuffs **3** as casings **H** (**CS**), with elastic in the cuffs and the sides of the hem.
 

@@ -12,6 +12,10 @@ function yokes(pattern) {
   near(front.below + front.above, store.get('library.sleeve.frontArmholeLength'), 0.5, 'front armhole')
   const fp = pattern.parts[0]['windbreaker.front'].points
   near(pattern.parts[0]['windbreaker.frontBase'].points.edgeNeck.x, 0, 0.01, 'the fronts meet at CF, over the zip')
+  const guard = pattern.parts[0]['windbreaker.zipGuard']
+  assert.equal(!guard.hidden, pattern.settings[0].options.zipGuard, 'zip guard')
+  if (!guard.hidden) near(store.get('trousers.strips.zipGuard').length, store.get('coat.zip').length, 0.5, 'the guard is as long as the zip')
+  near(store.get('coat.zip').length, pattern.parts[0]['windbreaker.frontBase'].paths.edge.length(), 0.5, 'the zip runs the whole front edge')
   assert.ok(fp.armYoke.y < fp.armhole.y && fp.edgeYoke.y < fp.armhole.y, 'front yoke above the underarm')
 }
 
@@ -19,5 +23,6 @@ testCoat('windbreaker', Windbreaker, 'windbreaker.frontBase', {
   default: {},
   noHood: { hood: false },
   collar: { hood: false, handPockets: false },
+  guard: { zipGuard: true },
   sloped: { frontYokeDepth: 0.72, frontYokeArm: 0.36, hoodDrawstring: false, lengthBelowWaist: 1.6 },
 }, yokes)

@@ -16,6 +16,8 @@ about:
   source: ЕМКО СЭВ т.3 (1988), men's winter coat
 
 options:
+  zipGuard: { bool: false, menu: false } # buttoned, not zipped
+  zipGuardWidth: { menu: false }
   collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   # Fit: worn over a jacket
   chestEase: { pct: 27 }
@@ -168,7 +170,7 @@ variants:
 # The windbreaker's pattern map, with the collar numbered (SPEC.md, "Pattern map").
 patternMap:
   merge: true
-  pieces: { collar: 8, hiddenStand: 16 }
+  pieces: { zipGuard: null, collar: 8, hiddenStand: 16 }
   stitches:
     BH: { name: buttonhole, key: work buttonholes through the finished front }
     HS: { name: hem stitch, key: turn and secure the coat and sleeve hems }

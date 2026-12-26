@@ -1020,6 +1020,12 @@ options:
     description: >
       Finished width of the front band, as a share of the chest. The buttonholes run down its middle, so it also sets how
       far the fronts overlap.
+  zipGuard:
+    title: Zip guard
+    description: Adds a folded strip behind the zip, to keep out the wind and keep the zip off the clothes underneath.
+  zipGuardWidth:
+    title: Zip guard width
+    description: Finished width of the zip guard, as a share of the chest.
   zipExtension:
     title: Zip cover
     description: How far each front reaches past the centre front. At 0 the fronts meet over the zip; more adds width.

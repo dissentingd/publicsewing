@@ -595,20 +595,24 @@ export function placeButtons({ points, Point, snippets, Snippet, store }, { coun
 }
 
 /**
- * A zip up the front edge, from `top` (default the neckline) to `bottom` (default the hem):
- * marked on the front, its length stored as `coat.zip` for the cut list.
+ * A zip up the front edge, from `top` (default the neckline) to `bottom` (default the edge's foot): marked on the
+ * front, along the edge itself unless `inset` from it, its length stored as `coat.zip` for the cut list.
  */
 export function placeZip({ points, paths, Path, Point, snippets, Snippet, store }, { top, bottom, inset = 0 }) {
   const { ext } = store.get('coat.frontEdge')
   const x = -ext + inset
   top ??= points.edgeNeck.y
-  bottom ??= points.cfHem.y
-  points.zipTop = new Point(x, top)
-  points.zipBottom = new Point(x, bottom)
-  paths.zip = new Path().move(points.zipTop).line(points.zipBottom).addClass('mark dashed')
+  bottom ??= points.cornerTop.y
+  // A stout figure's edge bows out over the stomach and drops to the hem: the zip goes with it
+  let run = inset ? new Path().move(new Point(x, top)).line(new Point(x, bottom)) : paths.edge.clone()
+  if (!inset && top > run.start().y + 0.1) run = run.split(run.intersectsY(top)[0])[1]
+  if (!inset && bottom < run.end().y - 0.1) run = run.split(run.intersectsY(bottom)[0])[0]
+  points.zipTop = run.start().clone()
+  points.zipBottom = run.end().clone()
+  paths.zip = run.unhide().addClass('mark dashed')
   snippets.zipTop = new Snippet('notch', points.zipTop)
   snippets.zipBottom = new Snippet('notch', points.zipBottom)
-  store.set('coat.zip', { top, bottom, length: bottom - top })
+  store.set('coat.zip', { top, bottom, length: run.length() })
 }
 
 /**
