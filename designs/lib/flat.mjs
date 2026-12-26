@@ -323,7 +323,7 @@ export const suitPiecePart = ({ name, after, piece, nr, label, enabled = () => t
  * A straight-edged piece from its corners: `shape(sh)` gives
  * - `points`: [[x, y], ...] the seam line, in order;
  * - `allowance`: per edge (from points[i] to points[i + 1]), in seam allowances (default 1);
- * - `fold`: the index of the edge cut on the fold (no allowance, a fold line);
+ * - `fold`: the index of the edge cut on the fold (no allowance, marked "cut on fold");
  * - `notches`, `buttons`, `buttonholes`, `eyelets`: [[x, y], ...], a buttonhole's third number turning it (90: across the page); `lines`: [[[x, y], [x, y]], ...] marks
  *   (a pocket's place, a fold).
  * - `grain`: [[x, y], [x, y]], the grainline's ends, for a piece not cut on the straight (a bias-cut
@@ -345,6 +345,13 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
     if (fold >= 0) {
       const [a, b] = [pts[fold], pts[(fold + 1) % n]]
       paths.fold = new Path().move(new Point(...a)).line(new Point(...b)).addClass('help dashed')
+      // The mark's bracket is drawn to the left of the way it runs: that side is the piece's (twice its
+      // area's sign says which way its corners go round). Its words read upward, or from the left
+      const area = pts.reduce((s, p, i) => s + p[0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * p[1], 0)
+      const [from, to] = area < 0 ? [a, b] : [b, a]
+      const reverse = Math.abs(to[1] - from[1]) > Math.abs(to[0] - from[0]) ? to[1] > from[1] : to[0] < from[0]
+      // (its grain is drawn below: some are cut on the bias)
+      macro('cutonfold', { from: new Point(...from), to: new Point(...to), grainline: false, reverse })
     }
     // A notch with a null coordinate (an `if` that fails; a spec list drops the null) is left out
     notches.forEach((p, i) => p.length === 2 && p.every(Number.isFinite) && (snippets[`notch${i}`] = new Snippet('notch', new Point(...p))))
