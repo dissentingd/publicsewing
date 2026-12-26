@@ -42,6 +42,7 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          legStance: waistToFloor * legStance
           dart: 0
           hemWidth: hemWidth
           hemSag: 0
@@ -61,6 +62,7 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          legStance: waistToFloor * legStance
           matchOutseam: trousers.front.outseam
           dart: 0
           hemWidth: hemWidth

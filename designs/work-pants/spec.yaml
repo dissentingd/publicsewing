@@ -16,7 +16,6 @@ about:
   source: Simons, Drafting Pants and Overalls (1916), Work Pants, Diagram IX (draftingpantsove00simo)
 
 options:
-  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }
   # Regular pants (Diag. V) against work pants (IX), 34 waist, 40 seat: forepart 1/2 in wider
@@ -44,6 +43,7 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          legStance: waistToFloor * legStance
           dart: 0
           hemWidth: hemWidth
           hemSag: waistToFloor * hemShaping
@@ -65,6 +65,7 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          legStance: waistToFloor * legStance
           matchOutseam: trousers.front.outseam
           dart: d * backDart
           dartAt: 0.4

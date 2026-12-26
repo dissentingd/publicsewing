@@ -17,7 +17,6 @@ about:
   garmentTraditions: [british-army-cs95]
 
 options:
-  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }
   seatEase: { pct: 12, max: 20 } # loose through the seat and thigh
@@ -55,6 +54,7 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          legStance: waistToFloor * legStance
           dart: d * frontDart
           dartAt: 0.4
           dartLength: 0
@@ -85,6 +85,7 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          legStance: waistToFloor * legStance
           matchOutseam: trousers.front.outseam
           dart: d * backDart
           dartAt: 0.4

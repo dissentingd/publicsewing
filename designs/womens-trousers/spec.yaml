@@ -18,7 +18,6 @@ about:
   preview: cisFemaleAdult34 # Simons drafts waist 28, seat 38
 
 options:
-  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   # Waist 28, seat 38, rise 13 including the band, inseam 28, knee 21, bottom 22 (Diagram 39)
   # Fronts and backs at the seat line come to about 22 in on his 19 in half seat, less his seams:
   # "large enough over the hips so that the garment does not bind"
@@ -59,6 +58,7 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          legStance: waistToFloor * legStance
           dart: d * frontDart
           dartAt: if(pleats > 0, 0.4, 0.55)
           dartLength: if(pleats > 0, 0, waistToSeat * frontDartLength)
@@ -86,6 +86,7 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          legStance: waistToFloor * legStance
           matchOutseam: trousers.front.outseam
           dart: d * backDart
           dartAt: 0.4
