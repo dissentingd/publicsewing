@@ -107,6 +107,7 @@ pieces:
   # 18 to 21: the waist plus the two stands, doubled along its length, buttoned at CF
   belt:
     part: polygon
+    lengthwise: true
     after: front
     nr: 11
     measurements: [waist]

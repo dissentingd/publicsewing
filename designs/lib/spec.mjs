@@ -93,6 +93,7 @@ import { markStormFlap, stormFlapPart } from './storm-flap.mjs'
 import { dungareeSkirtPart, dungareeBibPart } from './dungaree-dress.mjs'
 import { prepareMap } from './pattern-map.mjs'
 import { cutLabelPlugin } from './cut-label.mjs'
+import { grainPlugin } from './grain.mjs'
 
 const blocks = { brian, bent, titan, breanna, sarah, bella, bibi, noble, hat, flat: { parts: {}, landmarks: {} } }
 /** FreeSewing library parts a piece can use as is (`part: library`) */
@@ -562,6 +563,7 @@ const factories = {
       label: p.label,
       cut: p.cut ?? 1,
       material: p.material ?? 'fabric',
+      lengthwise: p.lengthwise ?? false,
       enabled: enabledBy(p.if),
       shape: (sh) =>
         evalMap(
@@ -798,5 +800,5 @@ export function designFromSpec(spec) {
   // A pattern map rides in the design's data, so the exporters find it in the browser too
   const patternMap = prepareMap(spec)
   const data = patternMap ? { ...spec.about, patternMap } : spec.about
-  return { Design: new Design({ data, parts: Object.values(parts), plugins: [cutLabelPlugin] }), parts, about: spec.about }
+  return { Design: new Design({ data, parts: Object.values(parts), plugins: [cutLabelPlugin, grainPlugin] }), parts, about: spec.about }
 }

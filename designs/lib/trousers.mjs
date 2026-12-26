@@ -1,6 +1,7 @@
 // Trousers on FreeSewing's Titan block. Full legs gathered into bands below the knee, with an
 // elastic waist (Walker 1909, knickerbockers and drawers; store `knickers.*`), and tailored
 // legs with a waist dart, a tapered hem, a fly and pockets (ЕМКО trousers; store `trousers.*`).
+import { stripGrain } from './grain.mjs'
 import { trimmedOffset } from './outline.mjs'
 import { cleanup, title } from './coat.mjs'
 
@@ -127,6 +128,7 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
     if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
     store.set('knickers.band', { length: L - 30 })
     store.cutlist.setCut({ cut: 2, from: 'fabric' })
+    stripGrain(sh, { length: L, width: W })
     title(macro, { at: new Point(L * 0.3, W * 0.25), nr, title: 'legBand', scale: 0.3 })
     return part
   },
@@ -724,6 +726,7 @@ export const stripPart = ({ name, after, nr, label, cut = 1, fold = false, mater
     }
     store.set(`trousers.strips.${name.split(".").pop()}`, { length: L, width })
     store.cutlist.setCut({ cut, from: material })
+    stripGrain(sh, { length: L, width: W })
     title(macro, { at: new Point(L * 0.3, W * 0.25), nr, title: label, scale: Math.min(0.4, W / 200) })
     return part
   },

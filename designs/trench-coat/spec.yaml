@@ -195,6 +195,7 @@ pieces:
   # Shoulder straps: into the armhole seam, buttoned near the neck; two layers each
   shoulderStrap:
     part: polygon
+    lengthwise: true
     after: front
     nr: 25
     label: shoulderStrap
@@ -210,6 +211,7 @@ pieces:
   # Sleeve straps: one end in the underarm seam, round the sleeve and lapping past it
   sleeveStrap:
     part: polygon
+    lengthwise: true
     after: sleeve
     nr: 26
     label: sleeveStrap
@@ -222,6 +224,7 @@ pieces:
     buttonholes: [[w * 0.15, w / 2]]
   throatTabPiece:
     part: polygon
+    lengthwise: true
     after: collar
     nr: 27
     label: throatTab

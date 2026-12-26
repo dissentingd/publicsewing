@@ -88,6 +88,7 @@ pieces:
     dartDepth: 0.7
   tie:
     part: polygon
+    lengthwise: true
     nr: 5
     label: tie
     options: [tieLength, tieWidth]
