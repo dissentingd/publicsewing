@@ -31,14 +31,22 @@ countries; this is a plain modern one, not a copy of any of them.
 | Gathers | At the folds, `frontGather` 8% and `backGather` 5% of the chest on each half; down each sleeve, `sleeveGather` 40% of the upper arm |
 | Sleeve | One piece, neck to hem; the shoulder dart isn't sewn but gathered in. `gatheredSleeveLength` 104% of shoulder to wrist, `gatheredSleeveFlare` 6% of the upper arm a side |
 | Neck finish | `neckFinish`: elastic, or a drawstring out through two eyelets at the front |
-| Drawn-up neck | `neckHold` 88% of the neck as it would lie without gathers |
+| Drawn-up neck | `neckHold` 75% of the neck as it would lie without gathers |
 | Length | `lengthBelowWaist` 80% of waist to seat |
 
-On a women's 36 the neck is 126 cm round as cut and draws up to 54 cm.
+On a women's 36 the neck is 126 cm round as cut and draws up to 46 cm.
 
 ## Variants
 - **Short puffed sleeves:** to just above the elbow, with fuller sleeves (`sleeveGather` 60%).
 - **Drawstring neck:** a folded fabric cord in place of the neck elastic.
+
+## Draped (2026-12-26)
+Several 3D drapes on a women's 36, in light cotton, with a firm band the length of the relaxed elastic standing in for it. The
+gathers fall in soft, even folds at the front and back. With the neck held to 88% it moved 3 cm to one side and dropped
+there when the arms came down; at 75% it sits level just outside the base of the neck, so that is now the default. The wrist
+gathers and the elastic's stretch were not simulated.
+Not settled: with the arms down the drapes showed high pressure on the sleeves, probably from how the arms were lowered. Check the
+sleeves on the first muslin.
 
 ## Changes and what isn't modelled
 - **It always goes over the head.** There's no opening, so if the gathers chosen would leave the neck under 1.1 times the head,
