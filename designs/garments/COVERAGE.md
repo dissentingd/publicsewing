@@ -17,14 +17,14 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Tie or bow collar (`collar-tie`) | gap | 1 |  |  | Tie-neck blouse |
 | Bias-cut tie with interlining (`flat-bias-tie`) | gap | 1 |  | trayvon, benjamin | Ascot and cravat |
 | Straight pencil skirt with a vent (`skirt-pencil`) | partial | 1 | M26 | penelope | Knit skirt |
-| Drawstring waist (`waist-drawstring`) | partial | 1 |  |  | Peasant blouse |
-| Lacing (`closure-lacing`) | gap | 0 |  | cathrin |  |
+| Drawstring waist (`waist-drawstring`) | partial | 1 | M41 |  | Peasant blouse |
+| Lacing (`closure-lacing`) | gap | 0 | M46 | cathrin |  |
 | Ruffled collar or jabot (`collar-ruffle`) | gap | 0 |  |  |  |
 | Turned-back or gauntlet cuff (`cuff-turnback`) | partial | 0 |  |  |  |
 | Hat crown (`headwear-panels`) | gap | 0 |  | florent, holmes |  |
 | Keyhole neck (`neck-keyhole`) | gap | 0 |  |  |  |
-| Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap | 0 |  |  |  |
-| Raised or turtle neck (`neck-raised`) | partial | 0 |  |  |  |
+| Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap | 0 | M45 |  |  |
+| Raised or turtle neck (`neck-raised`) | partial | 0 | M50 |  |  |
 | Sweetheart neck (`neck-sweetheart`) | gap | 0 |  |  |  |
 | Quilted or padded layers (`quilting`) | partial | 0 |  |  |  |
 | Knit underwear (briefs (`underwear-knit`) | gap | 0 |  | bruce, uma, umbra |  |
@@ -52,7 +52,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Middy (sailor) blouse [middy-blouse]
     - ● Button-on middy [button-middy]
     - ◐ Shirtwaist blouse _(The shirtwaist dress's bodice)_
-    - ◔ Peasant blouse — waist-drawstring
+    - ◔ Peasant blouse — waist-drawstring _(Queue M41)_
     - ○ Tie-neck blouse — collar-tie
     - ◆ Wrap blouse {FreeSewing: tina} _(Queue M38)_
     - ● Shell top [shell-top, shell-top.square]
@@ -201,7 +201,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● T-shirt dress [t-shirt-dress, t-shirt-dress.straight, t-shirt-dress.sleeveless] _(Queue M7)_
     - ● Halter dress [halter-dress, halter-dress.plain] _(Woven adaptation of a knit source; unsewn)_
     - ● Strapless dress [strapless-dress, strapless-dress.plain] _(Lined continuous panels with boning guides; unsewn)_
-    - ◐ Blouson dress
+    - ◐ Blouson dress _(Queue M44)_
     - ● Slip dress [slip, slip.dress] {FreeSewing: sophie}
   - **Pinafores and jumpers**
     - ● Pinafore [pinafore]
@@ -219,7 +219,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
   - **Robes and gowns**
     - ● Dressing gown [dressing-gown]
     - ◐ Kimono robe _(Queue M24, as a bathrobe)_
-    - ◔ Kaftan — neck-split
+    - ◔ Kaftan — neck-split _(Queue M42, one open down the front)_
     - ◇ Kimono (traditional construction)
     - ◇ Yukata
     - ◇ Juban
@@ -280,7 +280,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◇ Bra / brassiere _(The held books draft bra tops, not an underwired bra (queue M8))_
     - ◆ Boxer briefs {FreeSewing: bruce}
     - ◆ Briefs {FreeSewing: uma, umbra}
-    - ◆ Corset {FreeSewing: cathrin}
+    - ◆ Corset {FreeSewing: cathrin} _(Queue M46, a bustier and a waist cincher)_
   - **Swim and activewear**
     - ● Leggings [leggings, leggings.capri, leggings.roomier, leggings.close] {FreeSewing: lily, lumina, lumira}
     - ◆ Swim trunks {FreeSewing: shin}

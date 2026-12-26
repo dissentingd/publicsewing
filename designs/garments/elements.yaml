@@ -117,13 +117,13 @@ elements:
   neck-halter:
     { name: Halter neck, group: neckline, status: covered, lib: [halterBodice], seen: [halter-dress], queue: "M17" }
   neck-off-shoulder:
-    { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: gap }
+    { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: gap, queue: "M45" }
   neck-surplice:
     { name: Surplice (crossed wrap) neck, group: neckline, status: covered, lib: [wrapFront], seen: [wrap-dress], freesewing: [tina] }
   neck-cowl:
     { name: Cowl neck, group: neckline, status: covered, lib: [polygon], seen: [cowl-top], note: "A separate bias-cut inset; a one-piece cowl with transferred dart excess remains unmodelled", freesewing: [diana], queue: "M14" }
   neck-raised:
-    { name: Raised or turtle neck, cut on, group: neckline, status: partial, lib: [rib], seen: [turtleneck], note: "As a separate folded rib collar (turtleneck); cut on, as Pivnick 1949 ch. XVI, p. 235, isn't modelled" }
+    { name: Raised or turtle neck, cut on, group: neckline, status: partial, lib: [rib], seen: [turtleneck], note: "As a separate folded rib collar (turtleneck); cut on, as Pivnick 1949 ch. XVI, p. 235, isn't modelled", queue: "M50" }
 
   # --- Collars ---
   collar-stand:
@@ -175,7 +175,7 @@ elements:
   closure-frogs:
     { name: Frogs or toggles, group: closure, status: covered, lib: [polygon, buttons], seen: [smoking-jacket, duffle-coat], note: "Duffle coat cuts fabric tabs and loops and marks three toggle placements; hardware attached when sewn", queue: "M15" }
   closure-lacing:
-    { name: Lacing, group: closure, status: gap, freesewing: [cathrin] }
+    { name: Lacing, group: closure, status: gap, freesewing: [cathrin], queue: "M46" }
   closure-snaps:
     { name: Snaps or press studs, group: closure, status: partial, lib: [buttons], note: "Marked as buttons" }
 
@@ -281,7 +281,7 @@ elements:
   waist-elastic:
     { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg, knitLeg], seen: [pyjama-trousers, boxer-shorts, leggings] }
   waist-drawstring:
-    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg, polygon], seen: [salwar], note: "The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted" }
+    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg, polygon], seen: [salwar], note: "The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted", queue: "M41" }
   waist-faced:
     { name: Faced waist (no band), group: waist, status: covered, lib: [goreFacing], seen: [two-piece-skirt] }
   waist-high:

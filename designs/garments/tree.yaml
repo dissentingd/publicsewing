@@ -44,7 +44,7 @@ nodes:
   middy: { name: Middy (sailor) blouse, parent: blouses, traits: [body-yoke, neck-v, collar-sailor, cuff-band], designs: [middy-blouse] }
   middy-button: { name: Button-on middy, parent: blouses, traits: [body-boxy, closure-buttons, collar-turndown, cuff-barrel, belt], designs: [button-middy] }
   shirtwaist-blouse: { name: Shirtwaist blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-turndown, sleeve-gathered, cuff-barrel], note: "The shirtwaist dress's bodice" }
-  peasant-blouse: { name: Peasant blouse, parent: blouses, traits: [body-yoke, neck-round, gathers, sleeve-gathered, waist-drawstring] }
+  peasant-blouse: { name: Peasant blouse, parent: blouses, traits: [body-yoke, neck-round, gathers, sleeve-gathered, waist-drawstring], note: "Queue M41" }
   bow-blouse: { name: Tie-neck blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-tie, sleeve-gathered, cuff-barrel] }
   wrap-blouse: { name: Wrap blouse, parent: blouses, traits: [body-darted-bodice, neck-surplice, closure-wrap, sleeve-set-in], freesewing: [tina], note: "Queue M38" }
   shell-top: { name: Shell top, parent: blouses, traits: [body-darted-bodice, neck-round, sleeveless], designs: [shell-top], variants: [shell-top.square] }
@@ -228,7 +228,7 @@ nodes:
   t-shirt-dress: { name: T-shirt dress, parent: dresses, traits: [body-knit, neck-round, sleeve-set-in], knit: true, designs: [t-shirt-dress], variants: [t-shirt-dress.straight, t-shirt-dress.sleeveless], note: "Queue M7" }
   halter-dress: { name: Halter dress, parent: dresses, traits: [body-darted-bodice, neck-halter, waist-seam, closure-zip-back], designs: [halter-dress], variants: [halter-dress.plain], note: "Woven adaptation of a knit source; unsewn" }
   strapless-dress: { name: Strapless dress, parent: dresses, traits: [body-princess, corsetry, closure-zip-back], designs: [strapless-dress], variants: [strapless-dress.plain], note: "Lined continuous panels with boning guides; unsewn" }
-  blouson-dress: { name: Blouson dress, parent: dresses, traits: [body-darted-bodice, waist-seam, waist-elastic, gathers] }
+  blouson-dress: { name: Blouson dress, parent: dresses, traits: [body-darted-bodice, waist-seam, waist-elastic, gathers], note: "Queue M44" }
   pinafores: { name: Pinafores and jumpers, parent: whole }
   pinafore-t: { name: Pinafore, parent: pinafores, traits: [body-yoke, sleeveless, skirt-gathered, closure-buttons], designs: [pinafore] }
   jumper-dress: { name: Jumper (pinafore dress), parent: pinafores, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gored], variants: [fitted-dress.jumper], note: "Ours has an A-line skirt, not gores" }
@@ -244,7 +244,7 @@ nodes:
   robes: { name: Robes and gowns, parent: whole }
   dressing-gown-t: { name: Dressing gown, parent: robes, traits: [body-boxy, collar-shawl, closure-wrap, belt, pocket-patch], designs: [dressing-gown] }
   kimono-robe: { name: Kimono robe, parent: robes, traits: [body-flat, sleeve-kimono, closure-wrap, belt], note: "Queue M24, as a bathrobe" }
-  kaftan: { name: Kaftan, parent: robes, traits: [body-flat, neck-split, hem-side-slits] }
+  kaftan: { name: Kaftan, parent: robes, traits: [body-flat, neck-split, hem-side-slits], note: "Queue M42, one open down the front" }
 
   # Kimono sleeves and robe silhouettes elsewhere in the tree are distinct from these garments.
   kimono-traditional: { name: Kimono (traditional construction), parent: robes, research: true }
@@ -300,7 +300,7 @@ nodes:
   baby-one-piece: { name: Baby one-piece, parent: one-pieces, traits: [body-knit, leg-knit, closure-snaps], knit: true, freesewing: [onyx], note: "Listed at baby sizes; safety reviewed (designs/safety)" }
   boxer-briefs: { name: Boxer briefs, parent: underwear, traits: [underwear-knit], knit: true, freesewing: [bruce] }
   briefs: { name: Briefs, parent: underwear, traits: [underwear-knit], knit: true, freesewing: [uma, umbra] }
-  corset: { name: Corset, parent: underwear, traits: [corsetry, closure-lacing], freesewing: [cathrin] }
+  corset: { name: Corset, parent: underwear, traits: [corsetry, closure-lacing], freesewing: [cathrin], note: "Queue M46, a bustier and a waist cincher" }
   active: { name: Swim and activewear, parent: sleep }
   leggings: { name: Leggings, parent: active, traits: [leg-knit, waist-elastic], knit: true, designs: [leggings], variants: [leggings.capri, leggings.roomier, leggings.close], freesewing: [lily, lumina, lumira] }
   swim-trunks: { name: Swim trunks, parent: active, traits: [leg-gathered, leg-shorts, waist-drawstring], freesewing: [shin] }
