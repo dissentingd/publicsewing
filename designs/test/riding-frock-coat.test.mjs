@@ -5,6 +5,7 @@ import { testJacket } from './jacket-checks.mjs'
 
 testJacket('Riding frock coat', RidingFrockCoat, {
   default: {},
+  tailoredSleeve: { sleeveCut: 'tailored' },
   fuller: { skirtSpread: 0.11 },
   plain: { lining: false, skirtSpread: 0, seatEase: 0.1, cbSuppression: 0, underarmSuppression: 0 },
 }, (pattern) => {

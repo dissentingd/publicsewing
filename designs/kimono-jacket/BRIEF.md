@@ -59,3 +59,6 @@ Front, back (fold), side back and side front with their sleeves (cut 2 each), fa
 ## Checks
 `test/kimono-jacket.test.mjs`: every size, with peak and notched lapels, a short wide sleeve, and steeper angles. The jacket checks,
 and in place of a sleeve cap the underarm seams (within 1 mm) and the neck to the wrist on both sides.
+
+## Collar (2026-12-26)
+The collar's curve and front end are the tailored jacket's: see [its brief](../tailored-jacket/BRIEF.md).

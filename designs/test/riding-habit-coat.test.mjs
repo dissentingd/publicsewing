@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 
 testJacket('riding habit coat', RidingHabitCoat, {
   default: {},
+  tailoredSleeve: { sleeveCut: 'tailored' },
   plain: { lining: false, ridingHemFlare: 0.06, ridingBackFlare: 0.015 },
   fuller: { seatEase: 0.2, ridingHemFlare: 0.15 },
 })
