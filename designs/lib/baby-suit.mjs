@@ -1,6 +1,7 @@
 // Cuffed infant sleepsuit on a measured flat jersey body. Front and back are separate half
 // bodies; both are cut twice. A rib-faced front/inner-leg opening provides changing access.
 import { title } from './coat.mjs'
+import { trimmedOffset } from './outline.mjs'
 
 const P = (Point, x, y) => new Point(x, y)
 const common = (m, o) => {
@@ -44,28 +45,34 @@ export const babySuitBodyPart = ({ name, side, nr, options }) => ({
     const sidePath = new Path().move(p.underarm).line(p.waist).curve_(p.hip, p.sideCrotch)
     const crotch = new Path().move(p.fork)
       .curve(q(g.innerX * 0.65, g.crotchY + 5), q(g.innerX * 0.3, g.crotchY), p.centerCrotch)
-    paths.seam = new Path().move(p.neckCenter).join(neck).line(p.shoulder).join(armhole)
-      .join(sidePath).line(p.outerHem).line(p.innerHem).line(p.fork).join(crotch)
-      .close().addClass('fabric')
-    if (sa) paths.sa = paths.seam.offset(-sa).addClass('fabric sa')
+    const openingEnd = p.innerHem.shiftTowards(p.fork, m.ankle * o.openingAboveHem)
+    // Each open edge runs half the snap facing's width past its snap line, so the two sides lap
+    // by the whole of it, with the snaps down the middle
+    const stand = (m.ankle * o.babyPlacketWidth) / 2
+    const past = (pt) => pt.shift(180, stand)
+    p.legStandTop = past(p.fork)
+    p.legStandEnd = past(openingEnd)
+    paths.seam = new Path().move(front ? past(p.neckCenter) : p.neckCenter).line(p.neckCenter).join(neck).line(p.shoulder).join(armhole)
+      .join(sidePath).line(p.outerHem).line(p.innerHem).line(openingEnd).line(p.legStandEnd).line(p.legStandTop).line(p.fork).join(crotch)
+      .line(front ? past(p.centerCrotch) : p.centerCrotch).close().addClass('fabric')
+    if (sa) paths.sa = trimmedOffset(paths.seam, -sa, true).close().addClass('fabric sa')
     paths.armhole = armhole.addClass('help dashed')
     paths.waistMark = new Path().move(q(0, g.waistY)).line(p.waist).addClass('help dashed')
-    const openingEnd = p.innerHem.shiftTowards(p.fork, m.ankle * o.openingAboveHem)
     if (front) {
-      paths.snapOpening = new Path().move(p.neckCenter).line(p.centerCrotch).join(crotch.clone().reverse()).line(openingEnd).addClass('mark dashed')
-      const L = p.neckCenter.dist(p.centerCrotch) + crotch.length()
+      paths.snapOpening = new Path().move(p.neckCenter).line(p.centerCrotch).addClass('mark dashed')
+      paths.legOpening = new Path().move(p.fork).line(openingEnd).addClass('mark dashed')
+      const L = p.neckCenter.dist(p.centerCrotch)
       const count = Math.max(4, Math.ceil(L / 65))
       for (let i = 1; i < count; i++) {
         const y = p.neckCenter.y + (g.crotchY - p.neckCenter.y) * i / count
         snippets[`snap${i}`] = new Snippet('button', q(0, y))
       }
-      snippets.snapCrotch = new Snippet('button', p.fork)
       store.set('babySuit.frontOpening', L)
       store.set('babySuit.legOpening', p.fork.dist(openingEnd))
     } else {
       paths.snapOpening = new Path().move(p.fork).line(openingEnd).addClass('mark dashed')
     }
-    for (let i = 1; i <= 2; i++) snippets[`snapLeg${i}`] = new Snippet('button', p.fork.shiftFractionTowards(openingEnd, i / 3))
+    for (let i = 0; i < 3; i++) snippets[`snapLeg${i}`] = new Snippet('button', p.fork.shiftFractionTowards(openingEnd, (i + 0.5) / 3))
     store.set(`babySuit.${side}`, { armhole: armhole.length(), side: sidePath.length() + p.sideCrotch.dist(p.outerHem), inseam: p.innerHem.dist(p.fork), hem: g.hemW, bodyW: g.bodyW, neck: neck.length(), crotch: crotch.length(), head: m.head })
     store.cutlist.setCut({ cut: 2, from: 'stretch jersey' })
     macro('grainline', { from: q(g.bodyW * 0.4, g.hemY - 30), to: q(g.bodyW * 0.4, g.underY + 10) })

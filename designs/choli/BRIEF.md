@@ -23,12 +23,13 @@ The close fitting, short blouse worn with a saree, a short sleeve, and an openin
 | Neck | Round; `neckWiden` 5% of neck, `neckDepth` 22% of front neck to waist |
 | Back neck | `backNeckDepth` 12% of back neck to waist |
 | Sleeves | Short, `shortSleeve` 32% of shoulder to wrist |
-| Opening | Centre back, with sewn on facing and buttons |
+| Opening | Centre back, edge to edge, faced; buttons and loops (`buttons`) |
 
 ## Changes and what isn't modelled
 
 - This uses Bella's continuous darted front rather than the source's separate shaped choli front and support band. It does not provide foundation garment support.
-- The back is cut twice for a centre back opening. Button placement and facing are fitted and cut during construction; they are not separate pattern pieces.
+- The back is cut twice for a centre back opening. The backs meet edge to edge, with buttons marked on the pattern and a loop opposite each. The facing is cut during construction; it isn't a separate pattern piece.
+- The waist darts run off the hem: the blouse ends above where they would close.
 - The source does not determine the exact ease, neck shape, sleeve length, or hem depth here. Check all of these in a muslin, particularly the shoulder and bust fit.
 - The sleeveless and square neck variants are our choices.
 
@@ -47,7 +48,7 @@ The close fitting, short blouse worn with a saree, a short sleeve, and an openin
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. D: sew the front (1) bust darts and the front and back (2) waist darts.
-2. O: fit the two back edges, cut a facing to follow each centre back edge, and mark paired button positions; sew and turn the facings.
+2. O: fit the two back edges, cut a facing to follow each centre back edge, and pin a loop at each marked button position on one of them; sew and turn the facings.
 3. A and N: sew the shoulder seams and finish the neckline with a facing or binding.
 4. C and B: sew in the sleeves (3), then close the side and sleeve seams; for the sleeveless variant, finish the armholes instead.
-5. H: work the buttonholes and sew on the buttons, then hem the blouse and sleeves.
+5. H: sew the buttons to the other back at the marks, then hem the blouse and sleeves.

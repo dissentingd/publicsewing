@@ -50,10 +50,10 @@ pieces:
     points:
       - [skirt.apron.shortX, skirt.apron.shortY] # 22, on 21-22 as far as the back's 30-32 is long
       - [skirt.apron.wingX, skirt.apron.wingY] # 21
-      - [-11.625 * hx, -4.5 * sy] # 20
-      - [-13.5 * hx, 0]
-      - [-15.25 * hx, 5.5 * sy] # curve 20-17
-      - [-14.7 * hx, 9 * sy]
+      - [skirt.apron.kneeX, skirt.apron.kneeY] # 20, down its edge until the knee dart's two edges match
+      - [-13.75 * hx, 0.5 * sy]
+      - [-13.8 * hx, 4 * sy] # curve 20-17, just inside the line up from 12
+      - [-13.2 * hx, 8.5 * sy]
       - [-12.875 * hx, 11.5 * sy] # 17
       - [-14.375 * hx, 15.5 * sy] # 12
       - [-3 * hx, 1 * sy] # 11

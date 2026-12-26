@@ -44,6 +44,9 @@ an arm opening, but the text does not explain it, so it is not copied.
 
 ## Changes and limits
 
+- **The front's own length and figure settings** (`fitMeasured`, on; `fitStance`, `fitBack`, `fitChest`, 0 by default; 2026-12-25), ours. A
+  cape has no body to lengthen, so what they add or take goes on the hem: all of it at CF or CB, tapering to nothing at the side seam. A
+  stance also raises the neck on its side. As on the suit jacket, whose brief explains and credits them.
 - Simons' point-by-point draft is replaced by the parent cape's circular
   layout. Its neck and shoulders come from Brian, and its pivot, seam line
   and flare remain Mitchell-derived parent values. The shape is close to the

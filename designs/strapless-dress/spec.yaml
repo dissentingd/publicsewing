@@ -52,6 +52,7 @@ pieces:
       - brand: { nr: 3, title: frontInside }
   frontOutside:
     from: noble.frontOutside
+    after: [backOutside] # its side seam ends where the back's does
     hide: tree
     options: [dressLength, princessFlare, sideFlare, bustTopRise]
     measurements: [waistToFloor, seat, chest]

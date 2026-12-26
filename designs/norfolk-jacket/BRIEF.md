@@ -44,6 +44,10 @@ several back pleats (`pleats`, `spacing`), and a vent on the lower back (`vent`)
 | Chest ease | Not stated | `chestEase` 17%, as the boys' suit jacket |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Any size:** Simons drafts for boys. The proportions apply to any figure; men's sizes are ours to check.
 - **The lapel sits on the yoke.** Simons' yoke seam crosses the lapel; here the lapel breaks just above the
   seam, so no seam shows on it.
@@ -53,8 +57,8 @@ several back pleats (`pleats`, `spacing`), and a vent on the lower back (`vent`)
 - **Pleat spacing closes up** on figures where the last pleat would reach the armhole.
 - **Pocket:** a flap is all Diagram 7 draws. It's put on a plain patch pocket (our choice). Its level is set from the
   belt, not 6 in from T, which falls about 1½ in below the waist at size 6.
-- **Belt:** level, not sloping parallel with a slanted pocket, and without the belt's buttons; the belt is cut
-  as the hunting coat's. A button can fall under the belt: move it to the belt when sewing.
+- **Belt:** level, not sloping parallel with a slanted pocket, cut as the hunting coat's. The
+  front button nearest the belt is moved to its middle, and sewn on the belt.
 - **Breast pockets:** none, as the diagram. The front pleats run through that place.
 - **Waist seam:** nothing shaped; the belt covers it.
 
@@ -70,7 +74,7 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 3. Sew the vent's lap **V** on the back lower **8** at the waist, under the belt's place. Sew the patch pockets **10** and flaps **11** to the front lower **9** at **P10**.
 4. Sew the shoulders **A** of the yokes **1** and **4**, the side seams **B** through the middles **2**, **5** and lowers **9**, **8**, then close each sleeve **3** at **F** and set it into the armhole **C**.
 5. Sew the facing **7** to the front edge **E**, and the collar **6**, made up along **G**, to the neckline **D** of the yokes **1** and **4**, turning the lapel at the break.
-6. Make the belt pieces **12** and **13**, faced, centre them on the waist seams and stitch them at the back and sides, buttoned at the front.
+6. Make the belt pieces **12** and **13**, faced, centre them on the waist seams and stitch them at the back and sides, buttoned at the front at the marks on the front belt **13**.
 7. Hem the lowers **9**, **8** and sleeves **3** along **H**; work the buttonholes **BH** on the front middle **2** and lower and sew on the buttons.
 
 ## Checks

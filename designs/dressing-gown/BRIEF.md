@@ -51,7 +51,7 @@ Front, back (fold), sleeve, facing, patch pocket, girdle, girdle loop (cut 2). T
 1. If lower pockets are selected, finish and attach the P8 patch pockets to the fronts.
 2. Sew the A shoulders and G collar outer edge at CB, then attach the collar at D to the back neck.
 3. Sew the E facing around the fronts and collar, turn and topstitch it.
-4. Close the F sleeve underarms, set sleeves at C and sew the B sides, catching the girdle loops at the waist.
+4. Close the F sleeve underarms, set sleeves at C and sew the B sides, catching the girdle loops at the waist notches.
 5. Finish the H gown and sleeve hems and BH front fastenings; sew and turn the separate tie girdle.
 
 ## Checks

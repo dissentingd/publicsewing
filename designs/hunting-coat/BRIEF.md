@@ -42,6 +42,10 @@ The geometry is the work coat's, so this design shares its body and collar rules
 | Pockets | rounded bottoms, box plait down the middle, flap with button; breast pockets at the chest line, lower below the belt | breast 42% × 48%, lower 70% × 74% of the front chest width; `pocketPleat` 6% of the pocket width |
 
 ## Changes and open points
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **The shape 20–26 on the back hip is the collar** laid on the draft. The grocers' gown
   (Diagram XIII) draws its collar the same way with the same numbering (20–26), and the text
   says the collar is like the work coat's. Read off the figure, it's about 1¾" spring and 4"
@@ -57,7 +61,7 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 2. Use **TS** to sew the pockets **8**, **10** and their flaps **9**, **11** to the fronts **1** at marks **P8** and **P10**.
 3. Back: fold the inverted pleat **K** in the middle panel **4** (outer lines to the centre) and baste it top and bottom. Sew the yoke **2** to the middle panel at **Y**, then the middle panel to the lower back **5** at **W**, and topstitch both with **TS**.
 4. Join the fronts **1** to the back yoke **2** at the shoulders **A**, and to the middle **4** and lower back **5** at the side seams **B**, with **SS**.
-5. Make the belts **12** and **13** and use **TS** to sew the belt round the body at the marks **BT** on the fronts **1**, covering the back's waist seam.
+5. Make the belts **12** and **13** and use **TS** to sew the belt round the body at the marks **BT** on the fronts **1**, covering the back's waist seam. Its front ends close with their own button and buttonhole, marked on the front belt **13**.
 6. Join the collar **6** along its outer edge **G**, turn it and set it to the neckline **D** of the fronts **1** and yoke **2**; sew the facings **7** to the front edges **E**, all with **SS**.
 7. Close each sleeve **3** at the underarm **F** and set it into the armhole **C** of the front **1**, yoke **2** and middle back **4** with **SS**.
 8. Turn up the hems of the fronts **1**, lower back **5** and sleeves **3** and topstitch them along **H** with **TS**.

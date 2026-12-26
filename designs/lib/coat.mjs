@@ -453,9 +453,9 @@ export function draftShawl(sh, { stand, width, lapel, lean = 0 }) {
   const along = (p, k) => new Point(p.x + u.x * k, p.y + u.y * k)
   const across = (p, k) => new Point(p.x + perp.x * k, p.y + perp.y * k)
 
-  // Back neck length (Brian's back neck curve, recomputed here on the front)
+  // Back neck length: the back's own, or before it's drafted, Brian's back neck curve recomputed on the front
   const cp = utils.beamIntersectsY(points.neck, points._tmp4, points.cbNeck.y)
-  const backNeck = new Path().move(points.hps).curve_(cp, points.cbNeck).length()
+  const backNeck = store.get('coat.back', null)?.neck ?? new Path().move(points.hps).curve_(cp, points.cbNeck).length()
   // Up the back neck: the roll line's direction, turned away from the front edge by `lean`
   const t = (lean * Math.PI) / 180
   const ub = { x: u.x * Math.cos(t) - perp.x * Math.sin(t), y: u.y * Math.cos(t) - perp.y * Math.sin(t) }
@@ -563,9 +563,20 @@ export function draftBackVent(sh, { length, width, pleat = false }) {
 }
 
 /** Buttons in one or two rows (x offsets from CF), evenly spaced from `top` to `bottom` */
-export function placeButtons({ points, Point, snippets, Snippet, store }, { count, top, bottom, rows, buttonholes = false }) {
+export function placeButtons({ points, Point, snippets, Snippet, store }, { count, top, bottom, rows, buttonholes = false, belt = null }) {
+  let ys = Array.from({ length: count }, (_, i) => (count > 1 ? top + ((bottom - top) * i) / (count - 1) : top))
+  if (belt) {
+    // None half under the sewn-on belt: the nearest goes to the belt's middle, any other clear of it
+    const mid = belt.y + belt.w / 2
+    const reach = belt.w / 2 + (belt.clear ?? 14)
+    const under = ys.filter((y) => Math.abs(y - mid) < reach)
+    const nearest = under.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0]
+    // (`clear`, mm: all of them that far off it, for a belt with no fastening of its own)
+    ys = ys.map((y) => (Math.abs(y - mid) >= reach ? y : y === nearest && !belt.clear ? mid : mid + (y < mid || belt.clear ? -1 : 1) * reach))
+    if (!belt.clear) store.set('coat.beltRows', rows)
+  }
   for (let i = 0; i < count; i++) {
-    const y = count > 1 ? top + ((bottom - top) * i) / (count - 1) : top
+    const y = ys[i]
     rows.forEach((x, k) => {
       const id = `button${k}_${i}`
       points[id] = new Point(x - frontShift(store, y), y)

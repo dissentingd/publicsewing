@@ -15,6 +15,10 @@ about:
 block: brian
 
 options:
+  fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # Fit: shaped to the waist at the side seams (breast 36, waist 32)
   chestEase: { pct: 14, min: 6, max: 30, of: chest, menu: fit }
   waistShaping: { bool: true, menu: fit }

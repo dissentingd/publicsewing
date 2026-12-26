@@ -47,7 +47,7 @@
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. Check the paper head opening and fit a trial band (3) around the wearer; adjust the oval options if needed.
-2. J and T: join the two band halves at their short ends, then sew the oval tip (2) to their shorter edge, matching front, back and sides.
+2. J and T: join the two band halves at their short ends, then sew the oval tip (2) to their shorter edge: the joins at the tip's side notches, each half's middle notch at the front or back.
 3. R: apply interfacing first if using it, then join the brim (1) halves at the front and back radial seams and press those seams open.
-4. B: sew the band to the inner brim opening, matching quarters, and finish the inside opening with a soft binding or a traced lining.
+4. B: sew the band to the inner brim opening, the joins at the brim's side notches and the middle notches at its front and back seams, and finish the inside opening with a soft binding or a traced lining.
 5. O: bind or turn the outer brim edge, and topstitch it if the chosen fabric needs support.
