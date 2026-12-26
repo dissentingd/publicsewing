@@ -78,6 +78,7 @@ pieces:
     casing: 0
   toggleTab:
     part: polygon
+    lengthwise: true
     after: front
     nr: 10
     cut: 6
@@ -87,6 +88,7 @@ pieces:
     allowance: [1, 1, 1, 1, 1]
   toggleLoop:
     part: polygon
+    lengthwise: true
     after: front
     nr: 11
     cut: 3

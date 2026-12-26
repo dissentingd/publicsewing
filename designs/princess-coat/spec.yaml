@@ -122,6 +122,7 @@ pieces:
   # Folded in two along its length; sewn on over the back at the waist
   halfBelt:
     part: polygon
+    lengthwise: true
     after: frontBase
     nr: 20
     label: halfBelt
