@@ -1,14 +1,15 @@
-// Fitting adjustments for the men's coat blocks (Brian and Bent), for figures their measurements don't
-// describe: how the wearer stands, and a back or chest long or short above the armhole's middle. Made on
-// the drafted block, so every coat operation, facing, lining and sleeve follows. A design offers them by
-// defining the options; without them, or at 0, the block is untouched.
+// Fitting adjustments for the men's coat blocks (Brian and Bent) and the darted bodice (Bella), for figures
+// their measurements don't describe: how the wearer stands, and a back or chest long or short above the
+// armhole's middle. Made on the drafted block, so every operation, facing, lining and sleeve follows. A design
+// offers them by defining the options; without them, or at 0, the block is untouched.
 //
 // - `fitStance` (x hpsToWaistBack): forward (stooped) if positive: the back opens at the centre, level with
 //   the armhole pitch, tapering to nothing at the armhole. Backward (very upright) if negative: the front does.
 // - `fitBack`, `fitChest` (x hpsToWaistBack): the back or the front made longer or shorter across that line.
 // - `fitMeasured` (true): the front given the wearer's own front length. The blocks draft it to the back's; the
 //   difference between the two measurements is taken up across the same line, before `fitChest`. The front
-//   measurement is optional: without it the front keeps the back's length.
+//   measurement is optional: without it the front keeps the back's length. Not for Bella, whose front is
+//   always drafted to its own length.
 //
 // The centre stays straight and the shoulder and neckline keep their lengths. The armhole changes where it
 // must, and its new length is stored for the sleeve.
@@ -30,6 +31,26 @@ function measuredFront(options, measurements) {
 /** Where the back's own points are kept while the front, which FreeSewing drafts from the back, is drawn */
 const KEPT = ['fit', 'back']
 
+/**
+ * How the part above the cut moves: turned about `B`, on the armhole, so that it opens by `open` at the
+ * centre, then slid level to bring `neck` back to the centre line, and raised by `longer`
+ */
+function mover(B, neck, { open, longer }) {
+  const t = Math.atan2(open, B.x)
+  const turn = (p) => ({ x: B.x + (p.x - B.x) * Math.cos(t) - (p.y - B.y) * Math.sin(t), y: B.y + (p.x - B.x) * Math.sin(t) + (p.y - B.y) * Math.cos(t) })
+  const slide = neck.x - turn(neck).x
+  const centre = turn(neck).y - longer
+  return (p) => {
+    if (p.y >= B.y - 0.01) return p.clone()
+    const q = p.clone()
+    const r = turn(p)
+    // The armhole stays upright at B, and the neckline square to the centre
+    q.x = Math.abs(p.x - B.x) < 0.01 ? p.x : r.x + slide
+    q.y = Math.abs(p.y - neck.y) < 0.01 ? centre : r.y - longer
+    return q
+  }
+}
+
 function adjust(sh, side) {
   const { points, paths, Path, options, measurements, store } = sh
   const scale = measurements.hpsToWaistBack
@@ -42,21 +63,7 @@ function adjust(sh, side) {
   store.set(['fit', 'moved'], true) // a raglan sleeve trues its over-arm seam to it (lib/raglan.mjs)
   const B = points.armholePitch.clone() // on the armhole, level with the cut
   const neck = points[side === 'back' ? 'cbNeck' : 'cfNeck'].clone()
-  // The part above the cut turned about B so that it opens by `open` at the centre, then slid level to
-  // bring the neck back to the centre line
-  const t = Math.atan2(open, B.x)
-  const turn = (p) => ({ x: B.x + (p.x - B.x) * Math.cos(t) - (p.y - B.y) * Math.sin(t), y: B.y + (p.x - B.x) * Math.sin(t) + (p.y - B.y) * Math.cos(t) })
-  const slide = neck.x - turn(neck).x
-  const centre = turn(neck).y - longer
-  const move = (p) => {
-    if (p.y >= B.y - 0.01) return p.clone()
-    const q = p.clone()
-    const r = turn(p)
-    // The armhole stays upright at B, and the neckline square to the centre
-    q.x = Math.abs(p.x - B.x) < 0.01 ? p.x : r.x + slide
-    q.y = Math.abs(p.y - neck.y) < 0.01 ? centre : r.y - longer
-    return q
-  }
+  const move = mover(B, neck, { open, longer })
   if (side === 'back') store.set(KEPT, Object.fromEntries(Object.entries(points).map(([id, p]) => [id, p.clone()])))
   for (const id in points) points[id] = move(points[id])
   for (const id in paths) {
@@ -83,6 +90,60 @@ export const fitted = ({ back, front }) => {
       if (kept) for (const id in kept) sh.points[id] = kept[id].clone()
       const out = part.draft(sh)
       adjust(sh, side)
+      return out
+    },
+  })
+  return { back: wrap(back, 'back'), front: wrap(front, 'front') }
+}
+
+/**
+ * Bella's back or front adjusted: only the neck, the shoulder and the armhole above its middle move, so the
+ * darts, the side seams and the waist, which the front takes from the back, stay as drafted. (Call after the
+ * block's own draft.)
+ */
+function adjustBella(sh, side) {
+  const { points, paths, Point, options, measurements, store, macro, sa } = sh
+  const back = side === 'back'
+  const scale = measurements.hpsToWaistBack
+  const longer = scale * value(options, back ? 'fitBack' : 'fitChest')
+  const open = Math.max(0, scale * value(options, 'fitStance') * (back ? 1 : -1))
+  if (Math.abs(longer) < 0.01 && open < 0.01) return
+  store.set(['fit', 'added', side], { longer, open })
+
+  const B = points.armholePitch.clone()
+  const move = mover(B, points[back ? 'cbNeck' : 'cfNeck'].clone(), { open, longer })
+  const old = points.armholePitchCp2.clone()
+  // The armhole runs through its middle at a slant: the handle above it stays in line with the one below
+  const handle = B.shift(points.armholePitchCp1.angle(B), move(old).dist(B))
+  const at = (p) => (p.sitsOn(old) ? handle.clone() : move(p))
+  for (const id in points) points[id] = at(points[id])
+  for (const id of ['seam', 'saBase', 'armhole', 'armholeToPitch']) {
+    for (const op of paths[id].ops) for (const k of ['to', 'cp1', 'cp2']) if (op[k]) op[k] = at(op[k])
+  }
+  if (sa) {
+    const off = paths.saBase.offset(sa)
+    paths.sa = (back ? off : off.clone().line(points.cfNeck).move(points.cfHem).line(off.start())).attr('class', 'fabric sa', true)
+  }
+  if (back) {
+    macro('rmgrainline')
+    const x = points.hps.x / 2
+    macro('grainline', { from: new Point(x, points.shoulder.y), to: new Point(x, points.waistSide.y) })
+  } else {
+    macro('rmcutonfold')
+    macro('cutonfold', { from: points.cfNeck, to: points.cfHem, grainline: true, reverse: true })
+  }
+
+  // The armhole the sleeve must fit
+  store.set(`library.sleeve.${side}ArmholeLength`, paths.armhole.length())
+}
+
+/** Bella's back and front with the figure adjustments made after they're drafted */
+export const fittedBella = ({ back, front }) => {
+  const wrap = (part, side) => ({
+    ...part,
+    draft: (sh) => {
+      const out = part.draft(sh)
+      adjustBella(sh, side)
       return out
     },
   })

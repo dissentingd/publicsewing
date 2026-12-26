@@ -131,6 +131,9 @@ type's `if:` is an expression over options; when it is false the piece is left o
 
 ## Figure settings
 
+A design on Bella can offer `fitStance`, `fitBack` and `fitChest` too (not `fitMeasured`: Bella's front is always its own length).
+The darts, side seams and waist stay as drafted. `test/fit-bodice.test.mjs` finds and checks each design that does.
+
 A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the
 front its own measured length, only by defining them: its front takes them, and with `fitMeasured` the optional measurement
 `hpsToWaistFront`. `blocks/fit.mjs` then adjusts the drafted block before any operation runs, and stores the new armhole lengths for

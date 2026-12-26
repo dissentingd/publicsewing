@@ -916,7 +916,7 @@ options:
   fitStance:
     title: Stance
     description: >
-      For a figure that stoops or stands very upright. Raise it if the coat's back rides up and its hem swings out
+      For a figure that stoops or stands very upright. Raise it if the garment's back rides up and its hem swings out
       behind (a rounded upper back); lower it if the front does (a chest held up and back). As a share of the back length to
       the waist; 1% is about half a centimetre.
   fitBack:
