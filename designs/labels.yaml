@@ -1477,6 +1477,18 @@ options:
   doubleExtension:
     title: Double-breasted lap
     description: How far the front laps past the centre front when double-breasted, as a share of the chest.
+  sleeveShape:
+    title: Sleeve shape
+    description: >
+      Straight tapers evenly from the upper arm to the wrist. Bent follows the arm's own bend, with a small dart at
+      the elbow, so a close sleeve hangs without dragging.
+    choices: { straight: Straight, elbow: Bent at the elbow }
+  elbowBend:
+    title: Elbow bend
+    description: With a bent sleeve, how far the forearm turns toward the front. More bend makes a wider elbow dart.
+  elbowDart:
+    title: Elbow dart length
+    description: With a bent sleeve, how far the elbow dart reaches in, as a share of the sleeve's width there.
   sleeveCut:
     title: Sleeve cut
     description: >

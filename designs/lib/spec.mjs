@@ -76,7 +76,7 @@ import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAll
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
-import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, draftHalterBodice, dressSkirtPart } from './bodice.mjs'
+import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftElbowSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, draftHalterBodice, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
@@ -140,6 +140,8 @@ export const operations = {
   dressWaist: { run: draftDressWaist, literal: ['which'] },
   bodiceHip: { run: draftBodiceHip, literal: ['which'] },
   bodiceSleeve: { run: draftBodiceSleeve },
+  // Bella's long sleeve bent at the elbow, with a dart at the back edge (`bend`, `dart`, `elbowAt`)
+  elbowSleeve: { run: draftElbowSleeve },
   bodiceSlit: { run: draftBodiceSlit },
   wrapFront: { run: draftWrapFront },
   princessDress: { run: draftPrincessDress, literal: ['panel'] },
