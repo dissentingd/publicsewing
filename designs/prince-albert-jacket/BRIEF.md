@@ -64,6 +64,8 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 7. H and BH: line the body and skirt (10, 11, 22), hem, and work the buttonholes and buttons.
 
 ## Changes and what isn't modelled
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
 - **The ¼ in at 28 and 29 is left out.** Back and side back share one point on the chest line and
   one on the armhole, so the two sides of the seam can be matched to the same length. Mitchell's
   armhole is reshaped between that ¼ in and 32; ours keeps the armhole, and the sleeve that fits it.

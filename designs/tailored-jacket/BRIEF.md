@@ -68,6 +68,8 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 7. Turn up the hems **H** of the jacket (**1**, **2**, **3**, **4**) and sleeves **7**, **8** with **HS**; hem the lining to the jacket's hem allowance, leaving an ease fold. Work the buttonholes **BH** on the right front and sew the buttons on the left.
 
 ## Changes and what isn't modelled
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
 - **CB on the fold.** Mitchell's CB is a seam, shaped 1" at the waist. The waist shaping here
   comes from the princess and side seams; the CB is straight.
 - **Princess seams** are smooth curves from the shoulder through the bust (half way between

@@ -33,6 +33,7 @@ options:
   fallCurve: { deg: 0, menu: false } # it closes at the neck, with the source's spring
   collarEnd: { pct: 0, menu: false }
   sleeveCut: { dflt: simple, list: [simple], menu: false }
+  sleeveAngle: { deg: 0, menu: false } # no set-in sleeve
   tailoredCapEase: { menu: false }
   capeLength: { pct: 57, min: 35, max: 75, menu: style } # plate: to upper hip, measured against the coat length
   capeGap: { pct: 0.6, min: 0, max: 2, of: chest, menu: style } # shoulder spread, ours

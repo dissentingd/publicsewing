@@ -60,7 +60,7 @@ back; the front takes `pocket:`, an inside breast pocket's opening length, its w
 `sleevePlacket` (a sleeve opening's continuous placket: `width` x the wrist, `store:` the
 sleeve's store key, `yoke.sleeve` unless given), `fly` (a jacket's fly-front button strip from
 `jacketLayout` or `boxLayout`: `width` x the lap), `library` also takes `vent: { if, length,
-width, buttons }` (a buttoned vent on the two-part sleeve's back seam; the sleeve, `lib/two-part-sleeve.mjs`, is FreeSewing's with its inner seams trued and marks to match the armhole, or with the options `sleeveCut: tailored` and `tailoredCapEase` one drawn from the armhole), `raglanSleeve` takes
+width, buttons }` (a buttoned vent on the two-part sleeve's back seam; the sleeve, `lib/two-part-sleeve.mjs`, is FreeSewing's with its inner seams trued and marks to match the armhole, or with the options `sleeveCut: tailored` and `tailoredCapEase` one drawn from the armhole; with `sleeveAngle`, in degrees, set in turned forward or back: its cap marks move round it, its outline doesn't), `raglanSleeve` takes
 `which: one` (both halves in one piece, a dart for the shoulder seams),
 `frontPanel` (a front cut by `frontYokeCut`: `panel: yoke` or `lower`, or cut at the waist too, `middle` (with `pleat`, `pleats`, `spacing`, `pleatAt`) and `skirt`, `from` the hidden
 whole front; `keep:` marks the lower panel keeps, e.g. `[handPocket]`; `lining:` an expression,

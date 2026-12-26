@@ -29,6 +29,8 @@ two-piece sleeve. Added for this jacket: patch pockets on the box layout (`boxLa
 | Pockets | Not drawn | Four flapped patch pockets: `breastPockets` (13% of the chest wide, the top 36% of HPS-to-waist above the waist) and `lowerPockets` (17% wide, the top 15% of waist-to-seat below the waist), each `patchDepth` 115% of its width deep, `patchFromCF` 3.5% of the chest behind CF, flaps `flapRatio` 38% of the width; `pocketShape` square |
 
 ## Changes and what isn't modelled
+- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+  marks move. As on the suit jacket, whose brief explains and credits it.
 - **Straight, not semi-fitted.** Merz takes in the waist with a dart under the arm and a back
   dart; the box body here has no waist shaping, as field jackets usually don't.
 - **The fly's size is ours** (2026-11-01): Merz names the fly but doesn't draw it. A straight
