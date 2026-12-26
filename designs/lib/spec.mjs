@@ -72,7 +72,7 @@ import { joinOutline } from './outline.mjs'
 import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
-import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAllowance, zipFacingPart } from './knit.mjs'
+import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAllowance, draftNeckOverHead, zipFacingPart } from './knit.mjs'
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
@@ -85,6 +85,8 @@ import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout
 import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftApronWaist } from './apron-skirt.mjs'
+import { straightSkirtPart, godetPart } from './straight-skirt.mjs'
+import { robeBackPart, robeFrontPart } from './robe.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
 import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
@@ -129,6 +131,7 @@ export const operations = {
   // A track jacket's zip front, on Bibi's front: `gap` in from centre front each side, a facing `facing` wide
   zipFront: { run: draftZipFront },
   // Allowance at the neck of a Bibi piece on the fold, for a collar sewn to it (Bibi's edge is bound)
+  neckOverHead: { run: draftNeckOverHead },
   neckAllowance: { run: draftNeckAllowance, literal: ['which'] },
   // Bella bodices (lib/bodice.mjs): reshape the neckline (`which`, `widen`, `style`, `depth`), and
   // record the waist seam for the skirt (`bodice.waist.<which>`)
@@ -252,11 +255,18 @@ const factories = {
   babySuitWristCuff: (p, ctx) => babySuitWristCuffPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitFrontFacing: (p, ctx) => babySuitFrontFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitLegFacing: (p, ctx) => babySuitLegFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
-  knitLeg: (p, ctx) => knitLegPart({ name: p.name, nr: p.nr, options: ctx.options(p) }),
+  knitLeg: (p, ctx) => knitLegPart({ name: p.name, nr: p.nr, options: ctx.options(p), heelStretch: p.heelStretch, material: p.material }),
   // A close one-piece in stretch knit (lib/bodysuit.mjs): its front or back (`which`), gusset and sleeve; sizes in `let`
   bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitSleeve: (p, ctx) => bodysuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A wrapped robe's back and front, sleeves and collar in one with them, and its facing (lib/robe.mjs); sizes in `let`
+  robeBack: (p, ctx) => robeBackPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  robeFront: (p, ctx) => robeFrontPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, facing: p.facing ?? false, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A straight skirt's front or back (`which`), whole or as a `panel` (centre, side), and the godets for a
+  // panelled one (lib/straight-skirt.mjs); sizes in `let`
+  straightSkirt: (p, ctx) => straightSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  godet: (p, ctx) => godetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A dungaree dress's skirt quarter and bib (`which: front` or `back`), on the fold; their sizes in `let`
   dungareeSkirt: (p, ctx) => dungareeSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   dungareeBib: (p, ctx) => dungareeBibPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
