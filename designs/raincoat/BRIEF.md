@@ -42,7 +42,7 @@ Proposed making-up order for this unsewn, unlined draft:
 2. If breast pockets are selected, prepare them and stitch them at P6 with their flaps.
 3. If lower patch pockets are selected, prepare them and stitch them at P8 with their flaps.
 4. Sew the centre-back seam and finish the vent, then join the A shoulders and B side seams. Finish exposed allowances for the chosen cloth; tape or fell them if a rainproof finish is required. Simons does not specify that finish.
-5. Join the G collar outer edge and leaf to the stand, then sew it at D around the neckline to the front edges. Attach the E front facings and finish the collar and front edges.
+5. Join the G collar outer edge and leaf to the stand, then sew it at D around the neckline to the front edges. Attach the E front facings and finish the collar and front edges. With a fly front, stitch its strip at FL as below.
 6. Sew each F sleeve underarm seam, set the sleeves at C into the armholes, and finish the exposed armhole allowances.
 7. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 8. Turn and secure the H coat and sleeve hems. Work a single row of BH front buttonholes and sew the buttons to the underlap.
