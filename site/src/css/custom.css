@@ -273,7 +273,7 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
  * always on a touch screen, which has no hover */
 .design-sections {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
@@ -319,7 +319,7 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
 }
 @media (max-width: 600px) {
   .design-sections {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (hover: none) {
@@ -469,6 +469,7 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
 .design-catalog-dots { flex: none; color: var(--ifm-color-primary); font-size: 0.72rem; letter-spacing: 0.05em; white-space: nowrap; }
 .design-catalog-dots span { color: var(--ifm-color-emphasis-300); }
 .design-catalog-row-kind { flex: none; color: var(--ifm-color-emphasis-700); font-size: 0.7rem; }
+.old-link { display: block; scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem); }
 .sidebar-section > .menu__list-item-collapsible { font-weight: 750; }
 .sidebar-subsection > .menu__list-item-collapsible, .sidebar-subsection > .menu__link { font-size: 0.9rem; font-weight: 650; }
 .sidebar-design-link { font-size: 0.86rem; font-weight: 400; }
