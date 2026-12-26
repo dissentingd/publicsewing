@@ -102,6 +102,7 @@ pieces:
   # Shoulder straps: shoulder length, pointed at the neck end, buttoned there; cut 4 (2 pairs)
   shoulderStrap:
     part: polygon
+    lengthwise: true
     after: front
     nr: 10
     cut: 4

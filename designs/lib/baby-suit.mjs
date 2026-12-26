@@ -1,5 +1,6 @@
 // Cuffed infant sleepsuit on a measured flat jersey body. Front and back are separate half
 // bodies; both are cut twice. A rib-faced front/inner-leg opening provides changing access.
+import { stripGrain } from './grain.mjs'
 import { title } from './coat.mjs'
 import { trimmedOffset } from './outline.mjs'
 
@@ -128,6 +129,7 @@ export const babySuitGussetPart = ({ name, nr, options, after }) => ({
     if (sa) paths.sa = paths.seam.offset(-sa).addClass('fabric sa')
     store.cutlist.setCut({ cut: 1, from: 'stretch jersey' })
     store.set('babySuit.gusset', { edge: Math.hypot(width, height) })
+    macro('grainline', { from: q(0, 2 * height - 15), to: q(0, 15) })
     title(macro, { at: q(0, height), nr, title: 'gusset', scale: 0.4 })
     return part
   },
@@ -157,6 +159,9 @@ const band = (name, nr, after, options, kind) => ({
     paths.fold = new Path().move(q(0, width / 2)).line(q(length, width / 2)).addClass('help dashed')
     store.cutlist.setCut({ cut: kind === 'legFacing' ? 4 : 2, from: kind.endsWith('Facing') ? 'stretch jersey' : 'stretch rib' })
     store.set(`babySuit.${kind}`, { length, width })
+    // A facing lies along its length; a rib cuff across it, so it stretches round the wrist or ankle
+    if (kind.endsWith('Facing')) stripGrain({ macro, Point }, { length, width })
+    else macro('grainline', { from: q(length * 0.2, width * 0.9), to: q(length * 0.2, width * 0.1) })
     title(macro, { at: q(length / 2, width / 2), nr, title: kind, scale: 0.35 })
     return part
   },
