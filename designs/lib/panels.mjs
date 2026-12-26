@@ -258,6 +258,9 @@ export function frontPanelPart({ name, from, panel, nr, label, keep = [], args =
       cleanup(sh, ['edge', 'hemBase', 'neckline', 'armhole', ...(panel === 'yoke' ? [] : keep)])
       const { paths, Path, Point, points, snippets, Snippet, sa, macro, store } = sh
       for (const p of ['edge', 'hemBase', 'neckline', 'armhole']) paths[p].hide()
+      // A zip's line, from the yoke seam down
+      const seam = paths.zip?.intersectsY(points.edgeYoke.y)[0]
+      if (seam) paths.zip = paths.zip.split(seam)[1].addClass('mark dashed')
       // Each button placed on the whole front goes on the panel it falls in, either side of the seam
       const seamY = frontSeamY(points)
       for (const b of buttons) {

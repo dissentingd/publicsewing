@@ -40,7 +40,7 @@
   "childrens-smock": { "default": {}, "variant": { "opening": "front", "sleeves": "short", "neckFinish": "band", "yokeDepth": 0.3, "gathers": 2 } },
   "windbreaker": {"default": {}, "zip-guard": {"zipGuard": true}, "noHood": {"hood": false}, "collar": {"hood": false, "handPockets": false}, "sloped": {"frontYokeDepth": 0.72, "frontYokeArm": 0.36, "hoodDrawstring": false, "lengthBelowWaist": 1.6}},
   "quilted-jacket": {"default": {}, "noHood": {"hood": false}, "plain": {"hood": false, "quilted": false, "handPockets": false, "buttons": 5}},
-  "winter-coat": {"default": {}, "hidden-stand": {"hiddenStand": true}, "funnel": {"funnel": true, "collarEase": 0.22}, "hood": {"hood": true}, "hooded": {"hood": true, "lining": false, "handPockets": false, "buttons": 6, "lengthBelowWaist": 1.6}},
+  "winter-coat": {"default": {}, "zip-flap": {"zipFlap": true}, "hidden-stand": {"hiddenStand": true}, "funnel": {"funnel": true, "collarEase": 0.22}, "hood": {"hood": true}, "hooded": {"hood": true, "lining": false, "handPockets": false, "buttons": 6, "lengthBelowWaist": 1.6}},
   "topcoat": {"default": {}, "plain": {"vent": false, "lowerPockets": false, "breastPockets": true, "buttons": 3, "lengthBelowWaist": 1.6, "lining": false}},
   "suit-trousers": {"default": {}, "feetApart": {"legStance": 0.02}, "feetTogether": {"legStance": -0.02, "turnUps": true}, "turnUps": {"turnUps": true}, "plain": {"sidePockets": false, "backPocket": false, "beltLoops": 0, "frontDart": 0}},
   "waistcoat": {"default": {}, "stooped": {"fitStance": 0.03, "fitChest": -0.03}, "upright": {"fitStance": -0.03, "fitBack": -0.03}, "plain": {"breastPocket": false, "lowerPockets": false, "backDart": 0, "frontDart": 0, "liningBack": false, "cutaway": 0}},

@@ -1020,6 +1020,14 @@ options:
     description: >
       Finished width of the front band, as a share of the chest. The buttonholes run down its middle, so it also sets how
       far the fronts overlap.
+  zipFlap:
+    title: Zip under a flap
+    description: >
+      Closes the front with a zip, covered by a buttoned flap, in place of the overlapping button front. It isn't used
+      with the funnel neck, which buttons across.
+  zipFlapWidth:
+    title: Zip flap width
+    description: How far the flap reaches past the zip, as a share of the chest.
   zipGuard:
     title: Zip guard
     description: Adds a folded strip behind the zip, to keep out the wind and keep the zip off the clothes underneath.

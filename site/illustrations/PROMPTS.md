@@ -930,6 +930,17 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 > Leave out: a turned-down or folded collar, a ribbed or knitted collar, a scarf, a strap or zip at the neck, a hood, lapels,
 > vertical or steeply slanted pockets, a belt, double-breasted fronts, patch or flap pockets, fur trim, a person.
 
+### winter-coat.zip-flap: Winter coat, zip under a flap
+> **A plain flap about two inches wide runs down the centre front from just under the collar to the hem, its free edge
+> fastened by exactly four buttons**, from just below the collar to the hips; **the zip beneath it is hidden**. A
+> **knee-length** men's winter overcoat in heavy plain wool (charcoal, navy or brown). **Straight, unfitted** body, flaring
+> very slightly to the hem. No lapels. A **turn-down collar** with short points. **One near-level welt pocket, almost
+> horizontal, on each hip.** A **deep front yoke**: its seam runs across each side of the chest just above the armpit; and a
+> **shallow back yoke**, both seams topstitched. Plain set-in sleeves, hemmed. Lined.
+>
+> Leave out: a visible zip, a fifth button, a wide double-breasted overlap, a hood, lapels, a belt, patch or flap pockets,
+> fur trim, a person.
+
 ### winter-coat.hood: Winter coat, hooded
 > **Exactly four buttons**, from just below the neck to the hips, with none below the hips. **The two pockets
 > are near-level welts, almost horizontal**: one on each hip, running back from the front toward the side

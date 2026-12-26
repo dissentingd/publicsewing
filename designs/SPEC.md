@@ -33,7 +33,10 @@ A piece is either drafted by operations or made by a piece type.
 | `ops` | Operations, run in order: `- <operation>: { arguments }`. Any operation takes `if:`. |
 | `addOps` | On its own (with `options` if needed) in a spec that extends another: the parent's piece, with these operations run after its own. |
 
-**Piece types** (`part: <type>`, with their own keys): `facing`, `backNeckFacing`, `sleeve`,
+**Piece types** (`part: <type>`, with their own keys): `facing` (`cut` an expression: 1 where the other front has a band),
+`shirtBand` (a shirt's band down the buttonhole front, twice the button stand wide, CF down its middle; store `coat.shirtBand`),
+`coatFly` (the hidden button strip of a Brian coat's fly, after `flyFront`), `zipFlap` (a buttoned flap over a zip, `width`, sewn into the
+front edge, after `zip` and `buttons`; store `coat.zipFlap`), `backNeckFacing`, `sleeve`,
 `hat` (measurement-only `hat` block; `kind: brim`, `tip` or `band`, in that order; `lib/hat.mjs` sizes an oval opening to `head`, cut as two mirrored brim halves, one oval tip and two crown band halves; `hat.brim`, `hat.tip`, `hat.band` store the joining seam lengths),
 `raglanSleeve`, `pocket`, `flap`, `belt`, `backPanel`, `sideBody`, `library`, `welt`,
 `weltBag`, `yokePiece`, `yokeSleeve`, `sleeveBand`, `placket`, `neckBand`, `legBand`,
@@ -85,7 +88,8 @@ type's `if:` is an expression over options; when it is false the piece is left o
 | `lapel` | A notched lapel and gorge on a round-necked front (`breakY`, `rollOut`, `gorgeAt`, `width`); the facing then runs to the shoulder. | `lib/coat.mjs`, `lib/lapel.mjs` |
 | `backVent` | A back vent and CB seam (`length`, `width`); the back is then cut in pairs. | `lib/coat.mjs` |
 | `buttons` | Buttons in rows, evenly from `top` to `bottom`. | `lib/coat.mjs` |
-| `zip` | A zip up the front edge, from `top` (the neckline) to `bottom` (the hem); coat checks take it in place of buttons. | `lib/coat.mjs` |
+| `zip` | A zip up the front edge, from `top` (the neckline) to `bottom` (the edge's foot), following the edge where it bows out for a stout figure; the fronts should meet at CF (`ext: 0`). Coat checks take it in place of buttons. Store: `coat.zip`. | `lib/coat.mjs` |
+| `flyFront` | A fly on a single-breasted Brian front, after `buttons`: its stitching `width` in from the edge, and notches at the strip's ends. Store: `coat.fly`. | `lib/coat.mjs` |
 | `raglan` | Cut the back or front along a raglan line. | `lib/raglan.mjs` |
 | `backYokeCut` | Mark a coat back's yoke line, to cut it into `backPanel`s (`yoke`, `middle` with `pleat`, `pleatAt`, `pleats`, `spacing`; `lower`, with `vent` a CB seam open to the hem; or `body`: yoke line to hem in one, with `gather` mm of cloth added at the fold to gather into the yoke). | `lib/panels.mjs` |
 | `frontYokeCut` | Mark a coat front's yoke seam, from the front edge `depth` down to the armhole at `armDepth` (shares of CF neck to the chest line), to cut it into `frontPanel`s. | `lib/panels.mjs` |

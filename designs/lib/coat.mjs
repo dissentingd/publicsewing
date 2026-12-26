@@ -612,7 +612,61 @@ export function placeZip({ points, paths, Path, Point, snippets, Snippet, store 
   paths.zip = run.unhide().addClass('mark dashed')
   snippets.zipTop = new Snippet('notch', points.zipTop)
   snippets.zipBottom = new Snippet('notch', points.zipBottom)
-  store.set('coat.zip', { top, bottom, length: run.length() })
+  store.set('coat.zip', { top, bottom, length: run.length(), edge: run })
+}
+
+/**
+ * A buttoned flap over a zip (after `placeZip` and `placeButtons`): sewn into the front edge of the front that laps
+ * over, it reaches `width(sh)` past the zip and buttons to the other front, where the button marks are, `width` less
+ * its edge margin behind CF. Shaped to the edge, cut 2 (the flap and its facing); it stops short of the neck seam and
+ * the hem. Store: `coat.zipFlap` { width, length }.
+ */
+export function zipFlapPart({ name, after, nr, width, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: (sh) => {
+      const { paths, Path, Point, store, sa, macro, snippets, options, part } = sh
+      if (!enabled(options)) return part.hide()
+      const w = width(sh)
+      const { edge } = store.get('coat.zip')
+      const own = (path) => {
+        const p = new Path()
+        const q = (o) => new Point(o.x, o.y)
+        for (const op of path.ops) {
+          if (op.type === 'move') p.move(q(op.to))
+          else if (op.type === 'line') p.line(q(op.to))
+          else if (op.type === 'curve') p.curve(q(op.cp1), q(op.cp2), q(op.to))
+        }
+        return p
+      }
+      const L = edge.length()
+      let run = own(edge)
+      run = run.split(run.shiftAlong(6))[1]
+      run = run.split(run.shiftAlong(L - 6 - 10))[0]
+      paths.edge = run
+      paths.outer = run.translate(-w, 0)
+      paths.seam = paths.outer.clone().line(run.end()).join(run.reverse()).close().unhide().addClass('fabric')
+      paths.edge.hide()
+      paths.outer.hide()
+      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+      // The buttonholes meet the other front's buttons: as far past CF as those are behind it
+      const b = store.get('coat.buttons')
+      placeButtons(sh, { ...b, rows: b.rows.map((x) => -x), buttonholes: true })
+      store.set('coat.buttons', b)
+      for (const id in snippets) if (/^button\d/.test(id)) delete snippets[id]
+      store.set('coat.zipFlap', { width: w, length: run.length() })
+      const [t, e] = [run.start(), run.end()]
+      macro('grainline', { from: new Point(e.x - w * 0.3, e.y - 40), to: new Point(t.x - w * 0.3, t.y + 40) })
+      store.cutlist.setCut([
+        { cut: 2, from: 'fabric' },
+        { cut: 1, from: 'interfacing' },
+      ])
+      const mid = run.shiftFractionAlong(0.35)
+      title(macro, { at: new Point(mid.x - w * 0.85, mid.y), nr, title: 'zipFlap', scale: 0.25, rotation: 90 })
+      return part
+    },
+  }
 }
 
 /**

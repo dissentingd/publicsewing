@@ -13,7 +13,8 @@ yoked back and front it shares, with a button front, turn-down collar and lining
 A straight winter overcoat with a shallow back yoke, a deep front yoke, a near-level welt on each hip and a
 turn-down collar. Our defaults are guided by its proportions; the draft is ours.
 
-The hidden stand is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only.
+The hidden stand is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only. So is the zip covered by a buttoned front;
+there the front itself is cut on to cover the zip, here a separate flap does it, so that both fronts are cut alike.
 
 ## How it maps onto the block
 | Feature | Here (option default) |
@@ -23,6 +24,7 @@ The hidden stand is inspired by Winifred Aldrich, *Metric Pattern Cutting for Me
 | Back yoke | `yokeDepth` 40% |
 | Front yoke | `frontYokeDepth` 86% and `frontYokeArm` 92% of CF neck to the chest line |
 | Closure | `buttonExtension` 3.2% of chest; `buttons` 4 on CF, from below the collar to just below the pockets |
+| Zip under a flap | `zipFlap` off; in the `zip-flap` variant the fronts meet at CF over a zip, and a flap `zipFlapWidth` 5.5% of the chest wide (at least 3 cm), sewn into the edge of the front that laps over, buttons to the other. Not with the funnel, which buttons across. Ours |
 | Pockets | `handPockets` on: front end `handPocketTop` 35% of waist-to-seat below the waist and `handPocketAt` 50% of the front's chest width behind CF, running back `handPocketLength` 43% of that width (kept off the side seam), rising `handPocketLean` 5% |
 | Collar | A turn-down collar, `collarWidth` 27% of neck, front edge to front edge |
 | Lining | `lining` on: the yokes, body pieces and sleeves cut again in lining |
@@ -40,6 +42,9 @@ The joining order below is a proposed method for this unsewn draft.
 6. F and C: make the sleeves and set them into the armholes.
 7. With the lining on, make it to match the shell and join it to the facings and back neck, allowing an ease fold at the hem.
 8. H and BH: turn and secure coat and sleeve hems; work front buttonholes and sew on buttons.
+
+**With a zip under a flap**, before step 5: sew the two flap pieces together round the outer edge and ends, turn, and work its buttonholes. In step 5, sew one side of the zip to each front edge at Z, face down, its top just under the collar seam; lay the flap over the zip
+on the front that laps over (the wearer's left for men, right for women), raw edges together, before the facings go on. In step 8, sew the buttons at their marks on the other front only.
 
 ## Changes and what isn't modelled
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the

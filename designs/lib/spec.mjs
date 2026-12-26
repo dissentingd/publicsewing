@@ -23,6 +23,7 @@ import {
   placeButtons,
   placeZip,
   placeFly,
+  zipFlapPart,
   coatFlyPart,
   facingPart,
   shirtBandPart,
@@ -273,6 +274,8 @@ const factories = {
     facingPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr, ...(p.cut === undefined ? {} : { cut: (sh) => evaluate(p.cut, lookupIn(sh, ctx.block, {})) }) }),
   // A Brian coat's fly, after `flyFront` on its front
   coatFly: (p, ctx) => coatFlyPart({ name: p.name, after: ctx.after(p), nr: p.nr, enabled: enabledBy(p.if) }),
+  // A buttoned flap over a zip, `width` wide, after `zip` and `buttons` on the front
+  zipFlap: (p, ctx) => zipFlapPart({ name: p.name, after: ctx.after(p), nr: p.nr, enabled: enabledBy(p.if), width: (sh) => evaluate(p.width, lookupIn(sh, ctx.block, {})) }),
   // A shirt's front band, on the buttonhole front
   shirtBand: (p, ctx) => shirtBandPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr, enabled: enabledBy(p.if) }),
   backNeckFacing: (p, ctx) =>
