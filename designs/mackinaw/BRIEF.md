@@ -92,7 +92,7 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 5. Join the collar **4** along its outer edge **G**, turn it and set it to the neckline **D** of fronts **1** and back **2**, then sew the facings **5** to the front edges **E** with **SS**. Turn the lapels back above the top button when open.
 6. Close each sleeve **3** at the underarm **F** and set it into the armhole **C** of the fronts **1** and back **2** with **SS**.
 7. Turn up the hems of fronts **1**, back **2** and sleeves **3** and topstitch them along **H** with **TS**.
-8. Work the **BH** buttonholes on the overlapping front **1** (right for men's wear, left for women's) on the outer row; sew buttons at every station, one inside button on the inner row to anchor the underlap.
+8. Work the **BH** buttonholes on the overlapping front **1** (the wearer's left for men's wear, right for women's) on the outer row; sew buttons at every station, one inside button on the inner row to anchor the underlap.
 
 ## Checks the tests run
 `test/mackinaw.test.mjs` runs five option sets (default; shawl collar; raglan sleeves with
