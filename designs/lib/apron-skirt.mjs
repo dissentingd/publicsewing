@@ -18,8 +18,11 @@ const EACH = (ROOM.front + ROOM.left + ROOM.right + ROOM.wing) / 4
  * finished waist from 8 to the knee dart and to the short side seam) }; and, for an opening `opening` inches
  * down the long side seam from 38 with the hem's coordinates times `sweep`: opening (its length along the
  * seam, mm), openX, openY (its end on Part I) and backX, backY (on Part II) }. The front's edges are cut to the back's
- * length at both side seams, along their own lines: shortX, shortY (point 22) and hemX, hemY (point 10).
+ * length at both side seams (kneeX, kneeY: point 20, cut down to match the knee dart's edges), along their own lines: shortX, shortY (point 22) and hemX, hemY (point 10).
  */
+// The knee dart (his points): the wing's inner edge from 20 down to 12, and the front's from 11 to 12
+const KNEE = { inner: [[-11.625, -4.5], [-13.75, 0.5], [-13.8, 4], [-13.2, 8.5], [-12.875, 11.5], [-14.375, 15.5]], front: [[-3, 1], [-14.375, 15.5]] }
+
 export function draftApronWaist({ store, part }, { waist, x, y, sweep = 1, opening = 10.5 }) {
   const len = (...pts) => pts.slice(1).reduce((sum, p, i) => sum + Math.hypot((p[0] - pts[i][0]) * x, (p[1] - pts[i][1]) * y), 0)
   const [w0, w1] = WAIST.wing
@@ -62,9 +65,17 @@ export function draftApronWaist({ store, part }, { waist, x, y, sweep = 1, openi
   const toEnd = short / Math.hypot(...from21)
   const long = mm(back, bend) + mm(bend, [-14.25 * sweep * x, 36.5 * y])
   const toHem = (long - mm([6.375 * x + found.front, 0], hip)) / Math.hypot(out * x, y)
+  // The wing's inner edge is longer than the edge it's sewn to, by 2 in at his measures: too much to ease. The wing is
+  // cut that much shorter at its waist, its waist and short side seam moved down the edge as they are
+  const inner = len(...KNEE.inner)
+  const spare = inner - len(...KNEE.front)
+  const first = len(KNEE.inner[0], KNEE.inner[1])
+  if (spare > first * 0.98) throw new Error(`apron skirt: the knee dart's edges differ by ${spare.toFixed(0)}`)
+  const k = Math.max(0, spare / first)
+  const [dropX, dropY] = [k * (KNEE.inner[1][0] - KNEE.inner[0][0]) * x, k * (KNEE.inner[1][1] - KNEE.inner[0][1]) * y]
   store.set('skirt.apron', {
-    ...found, toKnee, toShort, opening: length,
-    shortX: found.wingX + from21[0] * toEnd, shortY: found.wingY + from21[1] * toEnd,
+    ...found, kneeX: KNEE.inner[0][0] * x + dropX, kneeY: KNEE.inner[0][1] * y + dropY, wingX: found.wingX + dropX, wingY: found.wingY + dropY, toKnee, toShort, opening: length,
+    shortX: found.wingX + dropX + from21[0] * toEnd, shortY: found.wingY + dropY + from21[1] * toEnd,
     hemX: hip[0] + out * x * toHem, hemY: hip[1] + y * toHem,
     openX: hip[0] + out * x * past, openY: hip[1] + y * past, backX: (-8 - opening * lean) * x, backY: (0.625 + opening) * y,
   })

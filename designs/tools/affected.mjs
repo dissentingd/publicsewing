@@ -25,7 +25,7 @@ export const designs = [...known]
 // Read text and settings, or little else: run on every change
 export const QUICK = ['babies', 'brief', 'categories', 'construction-records', 'credit', 'garments', 'labels', 'learn-links', 'measurement-checks', 'muslin-report', 'sizes', 'standalone-construction', 'affected']
 // Go over designs through only(): run for the affected ones
-export const SUBSET = ['before-you-sew', 'button-marks', 'collar-opening', 'cut-labels', 'declared-measurements', 'export', 'fit-options', 'fit-seams', 'fold', 'grade', 'knit-neck', 'lining', 'pattern-map', 'put-on', 'put-on-yoke', 'self-crossing', 'tiled-pdf', 'variants']
+export const SUBSET = ['before-you-sew', 'button-marks', 'collar-opening', 'cut-labels', 'declared-measurements', 'export', 'fastenings', 'fit-options', 'fit-seams', 'fold', 'grade', 'knit-neck', 'lining', 'pattern-map', 'pocket-clearance', 'put-on', 'put-on-yoke', 'self-crossing', 'tiled-pdf', 'variants']
 // Run when their subject changes: a block, a listing, one design's map
 export const SPECIAL = { 'bella-block': ['blocks/bella.mjs'], 'bibi-block': ['blocks/bibi.mjs'], 'noble-block': ['blocks/noble.mjs'], rib: ['lib/rib.mjs'], 'freesewing-designs': ['freesewing.yaml'], 'infant-safety': ['freesewing.yaml', 'safety/'], 'chore-coat-pattern-map': [] }
 // Long, over things that aren't our designs: every machine takes a part, through share()

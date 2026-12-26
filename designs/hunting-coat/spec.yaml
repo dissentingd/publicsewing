@@ -75,6 +75,7 @@ pieces:
           top: cfNeck.y + ext * 0.8
           bottom: cfWaist.y + waistToSeat * 0.75
           rows: [0]
+          belt: { if: belt, y: beltY, w: beltW }
       - markLine: { id: beltTop, from: [-ext, beltY], to: [sideHem.x, beltY], class: mark dashed, if: belt }
       - markLine: { id: beltBottom, from: [-ext, beltY + beltW], to: [sideHem.x, beltY + beltW], class: mark dashed, if: belt }
       # Box-pleated, flapped patch pockets with rounded bottoms (Diagram XII): breast pockets

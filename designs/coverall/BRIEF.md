@@ -19,7 +19,7 @@ The source joins a flat jacket body to flat two-piece trousers at the waist, add
 | Body fit | 18% chest ease, 15% waist and seat ease | `chestEase`, `waistEase`, `seatEase` |
 | Extra body length | 28% of waist to seat below the waist | `lengthBelowWaist` |
 | Trouser fit | 31% knee ease and 6% crotch drop | `kneeEase`, `crotchDrop` |
-| Front stand | 2% of chest | `buttonExtension` |
+| Front stand | 2% of chest, on the body and on the trouser front down to the end of the fly | `buttonExtension` |
 | Cuff | 20% of wrist depth, 30% fit allowance | `cuffDepth`, `cuffFit` |
 
 These are graded starting proportions. The body lower edge is eased into the trouser waist by about 1–15% over the checked child, adult and stout sets; distribute this at the waist join.

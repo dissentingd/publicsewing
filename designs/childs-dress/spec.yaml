@@ -50,6 +50,9 @@ options:
   gathers: { pct: 140, min: 100, max: 200, menu: style } # "widened for gathers by drawing it as wide as may be desired"
 
 pieces:
+  # The sash's place, at the waist
+  frontBase: { addOps: [{ store: { key: yoke.frontBand, value: { y: yoke.front.waistY }, if: sash } }] }
+  backBase: { addOps: [{ store: { key: yoke.backBand, value: { y: yoke.back.waistY }, if: sash } }] }
   sleeve: { part: yokeSleeve, after: [backBase, frontBase], nr: 5, options: [sleevePuff] }
   # The opening's facing: a straight strip down the extension, neck to hem
   openingFacing:

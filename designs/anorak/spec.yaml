@@ -50,6 +50,8 @@ pieces:
     ops:
       - yokeSide: { side: front }
       - store: { key: yoke.frontPocket, value: { x: 0, y: cfWaist.y + waistToFloor * skirtLength - chest * 0.245 - chest * 0.05, w: chest * 0.223, h: chest * 0.245 }, if: kangarooPocket }
+      # The chest flap's ends, on the yoke seam
+      - store: { key: yoke.frontSeamMarks, value: { flap: chest * 0.13 }, if: chestPocket }
   hood:
     part: hood
     after: [backBase, frontBase]

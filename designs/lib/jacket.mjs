@@ -276,13 +276,24 @@ export function draftJacketLayout(sh, a) {
   const underarmCut = (r, d, sup) => {
     const lo = r.lower.s.x + 0.3 * (r.waist.x - r.lower.s.x)
     const x = Math.max(r.armhole.x - d * (r.armhole.x - r.scye.bbox().topLeft.x), lo)
-    const S = r.scye.intersectsX(x).sort((p, q) => q.y - p.y)[0]
+    let S = r.scye.intersectsX(x).sort((p, q) => q.y - p.y)[0]
+    // An armhole with almost no hollow (a narrow chest) would put the seam on the side seam: it then
+    // starts at the underarm and runs in toward the waist by `wide`, to leave the under-arm panel some width
+    const wide = 0.25 * (r.waist.x - r.lower.s.x) * (d > 0.5 ? 1 : 0)
+    const steep = wide > 0 && r.armhole.x - x < 0.6 * wide
+    if (steep) S = r.scye.shiftAlong(4)
+    const xw = steep ? r.armhole.x - wide : x
     if (!S) throw new Error(`jacket: the under-arm seam (${(r.armhole.x - x).toFixed(0)} mm in) misses the armhole`)
     const [toS, fromS] = r.scye.split(S)
-    const t = (x - r.lower.s.x) / (r.waist.x - r.lower.s.x)
+    const t = (xw - r.lower.s.x) / (r.waist.x - r.lower.s.x)
     const y = r.lower.s.y + t * (r.waist.y - r.lower.s.y)
-    const Wc = new Point(x - sup / 2, y)
-    const Wu = new Point(x + sup / 2, y)
+    let Wc = new Point(xw - sup / 2, y)
+    let Wu = new Point(xw + sup / 2, y)
+    if (steep) {
+      // On a slant, its two edges are made the same length
+      const long = (S.dist(Wc) + S.dist(Wu)) / 2
+      ;[Wc, Wu] = [Wc, Wu].map((w) => S.shiftFractionTowards(w, long / S.dist(w)))
+    }
     return { S, toS, fromS, Wc, Wu, hemC: hemAt(Wc, 1) }
   }
   const under = {}
@@ -367,9 +378,11 @@ export function draftJacketLayout(sh, a) {
   {
     let r = fr
     const cfx = r.centerWaist.x
-    if (a.frontSeamMin) {
+    // (at least a little behind CF, or a narrow front's centre panel has no width there)
+    const seamMin = Math.max(a.frontSeamMin ?? 0, 0.06 * (r.waist.x - cfx))
+    if (r.lower.c.x - cfx < seamMin) {
       const room = 0.5 * (r.waist.x - r.lower.s.x)
-      const by = Math.min(Math.max(0, a.frontSeamMin - (r.lower.c.x - cfx)), room)
+      const by = Math.min(Math.max(0, seamMin - (r.lower.c.x - cfx)), room)
       const rise = (r.waist.y - r.lower.s.y) / (r.waist.x - r.lower.s.x) // along the waist
       const move = (q, k = 1) => new Point(q.x + by * k, q.y + by * k * rise)
       r = { ...r, lower: { c: move(r.lower.c), s: move(r.lower.s), tip: move(r.lower.tip) } }
@@ -468,17 +481,42 @@ export function draftJacketLayout(sh, a) {
       // princess and under-arm seams, opened `sec.suppression` there square to the seam, then
       // both edges flaring to the hem. Splits the side front into a middle front and a side front.
       if (sec) {
-        const Q = r.upper.s.shiftFractionTowards(r.shoulder, sec.at)
-        const Wm = r.lower.s.shiftFractionTowards(u.Wc, 0.5)
+        // Moved in along the shoulder, then at the waist, where the armhole would cut across it: the side
+        // front stays at least `least` wide beside the armhole's hollow, and the middle front as wide
+        // beside the princess seam if it was. Failing that, the seam that leaves most on both sides
+        const least = 0.045 * (r.waist.x - cfx)
+        const along = (path) => Array.from({ length: 41 }, (_, i) => path.shiftFractionAlong(i / 40))
+        const [hollow, bust] = [along(r.scye), along(seam.side)]
+        const place = (at, share) => {
+          const [q, w] = [r.upper.s.shiftFractionTowards(r.shoulder, at), r.lower.s.shiftFractionTowards(u.Wc, share)]
+          const room = (points, side) =>
+            Math.min(...points.filter((p) => p.y > q.y + 1 && p.y < w.y).map((p) => side * (p.x - (q.x + ((w.x + (side * sec.suppression) / 2 - q.x) * (p.y - q.y)) / (w.y - q.y)))))
+          return { q, w, arm: room(hollow, 1), bust: room(bust.slice(8), -1) }
+        }
+        const drawn = place(sec.at, 0.5)
+        let best = drawn
+        if (drawn.arm < least) {
+          const beside = Math.min(least, drawn.bust)
+          const score = (c) => Math.min(c.arm, least) + Math.min(c.bust, beside)
+          for (let share = 0.5; share > 0.2; share -= 0.02)
+            for (let at = sec.at; at > 0.05; at -= 0.01) {
+              const c = place(at, share)
+              if (Math.min(c.arm, c.bust) > 0 === Math.min(best.arm, best.bust) > 0 ? score(c) > score(best) + 0.01 : Math.min(c.arm, c.bust) > 0) best = c
+            }
+        }
+        const [Q, Wm] = [best.q, best.w]
+        // Below the waist it goes straight on, or, where it was moved, straight down
         const d = dir(Q, Wm)
+        const below = best === drawn ? d : { x: 0, y: 1 }
         const n = { x: -d.y, y: d.x }
         const nn = n.x > 0 ? n : { x: -n.x, y: -n.y } // toward the side (+x)
         const go = (p, v, k) => new Point(p.x + v.x * k, p.y + v.y * k)
         const Wa = go(Wm, nn, -sec.suppression / 2)
         const Wb = go(Wm, nn, sec.suppression / 2)
-        const Lh = a.length / d.y
-        const hemA = go(go(Wa, d, Lh), nn, slope * Lh)
-        const hemB = go(go(Wb, d, Lh), nn, -slope * Lh)
+        const Lh = a.length / below.y
+        const across = { x: below.y, y: -below.x }
+        const hemA = go(go(Wa, below, Lh), across, slope * Lh)
+        const hemB = go(go(Wb, below, Lh), across, -slope * Lh)
         panels.middleFront = {
           outline: seam.side.clone().line(hemSc).line(hemA).line(Wa).line(Q).line(r.upper.s.clone()),
           fold: false,
@@ -575,7 +613,7 @@ export function draftJacketLayout(sh, a) {
         const bodice = edgeW.dist(r.lower.c) + r.lower.s.dist(u.Wc) + Wf.dist(ub.Wu) + ub.Wc.dist(bk.lower.s)
         seams.waist = [bodice, main.waist.length()]
         seams.pleat = [ub.pleat.w.dist(ub.pleat.h), go3(s3.w, ws.pleatWaist).dist(go3(s3.h, ws.pleatHem))]
-        lap.buttonBottom = r.centerWaist.y - a.lap * 0.4
+        lap.buttonBottom = r.centerWaist.y - Math.max(a.lap * 0.4, a.hipDepth * 0.14) // room for the button above the waist seam
         lap.cfEnd = edgeW.y
         lap.skirtLining = { smooth, skirt, s3, edgeW, edgeH, hemF, r }
       }
@@ -600,6 +638,9 @@ export function draftJacketLayout(sh, a) {
     const pockets = layoutPockets(a.pockets, {
       baseY: r.centerWaist.y,
       startAt: along(r.lower.s, hemSc),
+      // The seam sewn, the pocket lies behind the front panel's edge
+      toCF: (y) => along(r.lower.c, hemCs)(y) - cfx,
+      lap: a.lap,
       sideAt: along(...sideEdge),
       hemY: hemC.y,
     })
@@ -910,16 +951,16 @@ export function draftBoxLayout(sh, a) {
 
   // ---- set-in flap pockets, from CF ----
   const sideAt = (y) => armF.x + ((hemF.x - armF.x) * (y - armF.y)) / (hemF.y - armF.y)
-  const pockets = layoutPockets(a.pockets, { baseY: fr.centerWaist.y, startAt: () => cfx, sideAt, hemY: hemC.y })
+  const pockets = layoutPockets(a.pockets, { baseY: fr.centerWaist.y, startAt: () => cfx, lap: a.lap, sideAt, hemY: hemC.y })
   panels.front.pockets = pockets
 
   // ---- patch pockets, from CF and the waist ----
   if (a.patch) {
     const patch = {}
     for (const [id, q] of Object.entries(a.patch)) {
-      const x = cfx + q.x
       const y = fr.centerWaist.y + q.y
       const clear = q.clear ?? 10
+      const x = cfx + Math.max(q.x, a.lap + clear) // clear of the other front's edge
       const h = Math.min(q.h, hemC.y - clear - y)
       // The side seam below the armhole, the armhole above it
       const edgeAt = (yy) => (yy >= armF.y ? sideAt(yy) : Math.min(...scyeF.intersectsY(yy).map((pt) => pt.x), armF.x))
@@ -1072,17 +1113,20 @@ export function draftBoxSkirtLayout(sh, a) {
  * startAt(y), the panel edge it's measured from), w (mouth; or share, of the panel's width
  * there), angle (degrees, dropping toward
  * the side; 0 if not given), flap, bag, clear }. The mouth is shortened to stay `clear` of
- * sideAt(y) (the side seam's x at y) below the flap, the bag to stay `clear` above the hem.
- * Returns { <id>: { x, y (front end), w, angle, ex, ey (back end), flap, bag, side } }.
+ * sideAt(y) (the side seam's x at y) below the flap, the bag to stay `clear` above the hem. The
+ * mouth starts at least `clear` past `lap`, where the other front's edge lies when the jacket is
+ * closed; `toCF(y)` is how far behind CF the panel's edge lies, its seam sewn.
+ * Returns { <id>: { x, y (front end), w, angle, ex, ey (back end), flap, bag, side, cf (x behind CF) } }.
  */
-function layoutPockets(spec, { baseY, startAt, sideAt, hemY }) {
+function layoutPockets(spec, { baseY, startAt, toCF = () => 0, lap = 0, sideAt, hemY }) {
   const out = {}
   for (let [id, p] of Object.entries(spec ?? {})) {
     const clear = p.clear ?? 0
     const angle = p.angle ?? 0
     const [c, s] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)]
     const y = baseY + p.below
-    const x = startAt(y) + p.from
+    const from = Math.max(p.from, lap + clear - toCF(y))
+    const x = startAt(y) + from
     // `share` instead of `w`: the mouth as a share of the panel's width at the mouth
     // and `flapRatio` / `bagRatio` instead of `flap` / `bag`: depths as shares of the mouth
     let w = p.share === undefined ? p.w : p.share * (sideAt(y) - startAt(y))
@@ -1091,7 +1135,7 @@ function layoutPockets(spec, { baseY, startAt, sideAt, hemY }) {
     for (let i = 0; i < 2; i++) w = Math.min(p.w, (sideAt(y + w * s + p.flap) - clear - x) / c)
     const [ex, ey] = [x + w * c, y + w * s]
     const bag = Math.min(p.bag, hemY - clear - Math.max(y, ey))
-    out[id] = { x, y, w, angle, ex, ey, flap: p.flap, bag, side: sideAt(ey + p.flap) }
+    out[id] = { x, y, w, angle, ex, ey, flap: p.flap, bag, side: sideAt(ey + p.flap), cf: toCF(y) + from }
   }
   return out
 }

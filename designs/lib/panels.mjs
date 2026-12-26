@@ -6,6 +6,7 @@
 // each panel with backPanelPart({ from: base, panel: 'yoke' | 'middle' | 'lower' }).
 // The pleat panel stores its spread under `coat.backPleat`, the armhole's two halves (yoke and
 // middle) under `coat.backArmhole`.
+import { trimmedOffset } from './outline.mjs'
 import { cleanup, armhole, sideAt, sidePath, title } from './coat.mjs'
 
 /** Mark the yoke line `depth` (share of CB neck to chest line) down; split the armhole there */
@@ -140,8 +141,13 @@ export function backPanelPart({ name, from, panel, nr, label, args = () => ({}),
  * armhole at `armDepth` (each a share of CF neck to the chest line; `armDepth` defaults to
  * `depth`, a level seam). Cut it into frontPanelParts.
  */
+/** The front yoke seam's height at x */
+const frontSeamY = ({ cfYoke, armYoke }) => (x) => cfYoke.y + (Math.max(0, x - cfYoke.x) * (armYoke.y - cfYoke.y)) / (armYoke.x - cfYoke.x)
+/** Along the front yoke seam from CF to the front edge, or the other way, if there's a corner at CF */
+const viaCf = (path, { cfYoke, edgeYoke }) => (cfYoke.dist(edgeYoke) > 0.5 ? path.line(cfYoke) : path)
+
 export function frontYokeCut(sh, { depth, armDepth = depth }) {
-  const { points, paths, Path, store } = sh
+  const { points, paths, Path, Point, store } = sh
   const span = points.armhole.y - points.cfNeck.y
   paths.armhole = armhole(points, Path, paths.frontArmhole).hide()
   points.edgeYoke = paths.edge.intersectsY(points.cfNeck.y + span * depth)[0]
@@ -153,16 +159,18 @@ export function frontYokeCut(sh, { depth, armDepth = depth }) {
   for (const j of [points.armholeHollow, points.armholePitch]) {
     if (points.armYoke && points.armYoke.dist(j) < 3) points.armYoke = j.clone()
   }
+  // Level across the lap, sloping only from CF: the two fronts' seams then meet when it's buttoned
+  points.cfYoke = points.edgeYoke && points.armYoke && points.edgeYoke.x < -0.5 && Math.abs(points.edgeYoke.y - points.armYoke.y) > 0.01 ? new Point(0, points.edgeYoke.y) : points.edgeYoke?.clone()
   if (!points.edgeYoke || !points.armYoke) throw new Error('frontYokeCut: the yoke seam misses the front edge or the armhole')
   const [below, above] = paths.armhole.split(points.armYoke)
-  store.set('coat.frontYoke', { seam: points.edgeYoke.dist(points.armYoke), below: below.length(), above: above.length() })
+  store.set('coat.frontYoke', { seam: points.edgeYoke.dist(points.cfYoke) + points.cfYoke.dist(points.armYoke), below: below.length(), above: above.length() })
 }
 
 /** Seam allowance round an outline of [path, k] segments, each offset k x sa, joined by lines */
-function outlineSa(Path, segments, sa) {
+function outlineSa(Path, segments, sa, trim = false) {
   let out
   for (const [p, k] of segments) {
-    const o = p.offset(sa * k)
+    const o = trim ? trimmedOffset(p, sa * k) : p.offset(sa * k)
     out = out ? out.line(o.start()).join(o) : o
   }
   return out.close()
@@ -174,7 +182,7 @@ const frontOutlines = {
     const [, above] = paths.armhole.split(points.armYoke)
     const [edge] = paths.edge.split(points.edgeYoke)
     points.titleAt = points.edgeYoke.shiftFractionTowards(points.s3CollarSplit, 0.5)
-    const top = edge.line(points.armYoke).join(above).line(points.s3CollarSplit).join(paths.neckline.reverse())
+    const top = viaCf(edge, points).line(points.armYoke).join(above).line(points.s3CollarSplit).join(paths.neckline.reverse())
     return [[top, 1]]
   },
   // The yoke seam down the front edge, the hem, the side seam, the armhole up to the yoke seam
@@ -185,7 +193,7 @@ const frontOutlines = {
     return [
       [edge, 1],
       [paths.hemBase, 3],
-      [sidePath(points, Path).join(below).line(points.edgeYoke), 1],
+      [viaCf(sidePath(points, Path).join(below), points).line(points.edgeYoke), 1],
     ]
   },
   // Cut at the waist too (a Norfolk's): the yoke seam to the waist seam, with `pleats` pleats, the
@@ -199,7 +207,7 @@ const frontOutlines = {
     const [edge] = down.split(points.edgeAtWaist)
     const n = d > 0 ? pleats : 0
     const total = 2 * d * n
-    const seamY = (x) => edgeYoke.y + ((armYoke.y - edgeYoke.y) * (x - edgeYoke.x)) / (armYoke.x - edgeYoke.x)
+    const seamY = frontSeamY(points)
     const x0 = points.armhole.x * pleatAt
     spacing = fitSpacing(spacing, x0, armYoke.x, n)
     const xs = Array.from({ length: n }, (_, k) => x0 + k * spacing)
@@ -219,7 +227,7 @@ const frontOutlines = {
       top = top.line(new Point(xs[k] + 2 * d * (k + 1), seamY(xs[k]))).line(new Point(xs[k] + 2 * d * k, seamY(xs[k])))
     }
     store.set('coat.frontPleat', { pleat: total, last: n ? xs[n - 1] : 0, width: armYoke.x })
-    return [[top.line(edgeYoke), 1]]
+    return [[viaCf(top, points).line(edgeYoke), 1]]
   },
   // The waist seam down the front edge, the hem, the side seam to the waist
   skirt: ({ points, paths, Path, Point }) => {
@@ -251,8 +259,7 @@ export function frontPanelPart({ name, from, panel, nr, label, keep = [], args =
       const { paths, Path, Point, points, snippets, Snippet, sa, macro, store } = sh
       for (const p of ['edge', 'hemBase', 'neckline', 'armhole']) paths[p].hide()
       // Each button placed on the whole front goes on the panel it falls in, either side of the seam
-      const { edgeYoke, armYoke } = points
-      const seamY = (x) => edgeYoke.y + ((armYoke.y - edgeYoke.y) * (x - edgeYoke.x)) / (armYoke.x - edgeYoke.x)
+      const seamY = frontSeamY(points)
       for (const b of buttons) {
         const y = points[b].y
         const yoke = y < seamY(points[b].x)
@@ -261,7 +268,8 @@ export function frontPanelPart({ name, from, panel, nr, label, keep = [], args =
       }
       const segments = frontOutlines[panel](sh, args(sh))
       paths.seam = segments.map(([p]) => p).reduce((a, b) => a.join(b)).close().unhide().addClass('fabric')
-      if (sa) paths.sa = outlineSa(Path, segments, sa).addClass('fabric sa')
+      // (the yoke seam's corner at CF is an inside one on one of its two sides)
+      if (sa) paths.sa = outlineSa(Path, segments, sa, points.cfYoke.dist(points.edgeYoke) > 0.5).addClass('fabric sa')
       const gx = points.armhole.x * 0.35
       const [y0, y1] = {
         yoke: [points.edgeYoke.y - 20, points.s3CollarSplit.y + 30],

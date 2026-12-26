@@ -34,7 +34,7 @@ function halfBrim(Path, Point, innerX, innerY, front, back, side) {
 export const hatPart = ({ name, after, nr, label, kind, options }) => ({
   name, after, options, measurements: ['head'],
   draft: (sh) => {
-    const { paths, points, Path, Point, macro, store, sa, part, options: o, measurements } = sh
+    const { paths, points, snippets, Snippet, Path, Point, macro, store, sa, part, options: o, measurements } = sh
     const head = measurements.head
     if (!(head > 150)) throw new Error('head measurement must exceed 150 mm')
     const wanted = head * (1 + o.headEase)
@@ -62,6 +62,7 @@ export const hatPart = ({ name, after, nr, label, kind, options }) => ({
         frontIn: P(Point, 0, -ry), sideIn: P(Point, rx, 0), backIn: P(Point, 0, ry),
         frontOut: P(Point, 0, -ry - front), sideOut: P(Point, rx + side, 0), backOut: P(Point, 0, ry + back),
       })
+      snippets.sideIn = new Snippet('notch', points.sideIn) // the band's joins go here
       paths.headline = new Path().move(P(Point, 0, -ry))
         .curve(P(Point, K * rx, -ry), P(Point, rx, -K * ry), P(Point, rx, 0))
         .curve(P(Point, rx, K * ry), P(Point, K * rx, ry), P(Point, 0, ry)).addClass('help dashed')
@@ -73,6 +74,8 @@ export const hatPart = ({ name, after, nr, label, kind, options }) => ({
       const e = ellipse(Path, Point, topRx, topRy)
       paths.seam = e.reverse().addClass('fabric')
       Object.assign(points, { front: P(Point, 0, -topRy), side: P(Point, topRx, 0) }) // for map anchors
+      // The band's joins at the sides, its halves' middles at front and back
+      for (const [k, x, y] of [['front', 0, -topRy], ['back', 0, topRy], ['sideR', topRx, 0], ['sideL', -topRx, 0]]) snippets[k] = new Snippet('notch', P(Point, x, y))
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.set('hat.tip', { circumference: e.length(), rx: topRx, ry: topRy })
       macro('grainline', { from: P(Point, 0, topRy * 0.7), to: P(Point, 0, -topRy * 0.7) })
@@ -91,6 +94,9 @@ export const hatPart = ({ name, after, nr, label, kind, options }) => ({
       if (sa) paths.sa = seam.offset(sa).addClass('fabric sa')
       // Corners for map anchors: the lower (brim) edge and upper (tip) edge, each end
       Object.assign(points, { lowerStart: P(Point, 0, 0), lowerEnd: P(Point, lower, 0), upperEnd: P(Point, lower - dx, -h), upperStart: P(Point, dx, -h) })
+      // Each half's middle, for the front or back: its joined ends fall at the sides
+      snippets.lowerMid = new Snippet('notch', P(Point, lower / 2, 0))
+      snippets.upperMid = new Snippet('notch', P(Point, lower / 2, -h))
       store.set('hat.band', { lower, upper, height: h })
       macro('grainline', { from: P(Point, lower / 2, -h * 0.2), to: P(Point, lower / 2, -h * 0.8) })
       title(macro, { at: P(Point, lower * 0.25, -h * 0.5), nr, title: label, scale: 0.35 })
