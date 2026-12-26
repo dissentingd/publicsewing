@@ -1012,7 +1012,7 @@ options:
     description: How far the front extends past the centre front for the buttons.
   zipExtension:
     title: Zip cover
-    description: How far each front reaches past the centre front, covering half the zip's teeth.
+    description: How far each front reaches past the centre front. At 0 the fronts meet over the zip; more adds width.
   buttonInset:
     title: Button position
     description: Buttons' distance from the front edge, as a share of the lap. 100% puts them on the centre front.

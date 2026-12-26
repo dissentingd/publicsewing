@@ -11,6 +11,7 @@ function yokes(pattern) {
   const front = store.get('coat.frontYoke')
   near(front.below + front.above, store.get('library.sleeve.frontArmholeLength'), 0.5, 'front armhole')
   const fp = pattern.parts[0]['windbreaker.front'].points
+  near(pattern.parts[0]['windbreaker.frontBase'].points.edgeNeck.x, 0, 0.01, 'the fronts meet at CF, over the zip')
   assert.ok(fp.armYoke.y < fp.armhole.y && fp.edgeYoke.y < fp.armhole.y, 'front yoke above the underarm')
 }
 

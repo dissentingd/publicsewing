@@ -22,7 +22,7 @@ draft is ours.
 | Length | `lengthBelowWaist` 110% of waist-to-seat |
 | Back yoke | `yokeDepth` 58% of CB neck to the chest line |
 | Front yoke | `frontYokeDepth` 78% and `frontYokeArm` 85% of CF neck to the chest line; kept inside the armhole |
-| Zip | Each front `zipExtension` 0.6% of chest past CF, covering half the teeth; the zip marked from the neckline to the hem |
+| Zip | The fronts meet at CF, each covering half the teeth (`zipExtension` 0; until 2026-12-26 each ran 0.6% of the chest past CF, which made the jacket that much wider); the zip marked from the neckline to the hem |
 | Hood | `hoodHeight` 75% of the head, `hoodLean` 10°, `hoodDepth` 44.5% of the head, `hoodCorner` 50% of the depth, `hoodNeckDrop` 35% of the neck edge; the neck edge fitted to the neckline, CB to the front edge |
 | Drawstring | `hoodDrawstring` on: a casing 4% of the head turned back on the face edge |
 | Collar | Without the hood: a stand collar `collarWidth` 18% of neck, front edge to front edge |

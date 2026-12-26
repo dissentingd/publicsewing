@@ -16,7 +16,7 @@
 | Length | 65% of waist to seat below waist | `lengthBelowWaist` | Short jacket |
 | Sleeve | one-piece raglan, 25% biceps ease | `bicepsEase`, `sleeveLengthBonus` | Ease of movement |
 | Neck | standing collar 9% of neck wide | `collarWidth` | Closes to the throat |
-| Front | separating zip, 2% chest stand, no drop | `buttonExtension`, `frontDrop` | Straight zip front |
+| Front | separating zip, the fronts meeting at CF over it, no drop | `frontDrop` | Straight zip front |
 | Ribbing | cuffs 18% of wrist high, waistband 4% of chest high, both 15% shorter than their sewn edges | `cuffHeight`, `bandHeight`, `ribStretch` | Draws in wrist and hem |
 
 ## Variants
@@ -29,6 +29,7 @@
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
   back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
+- **The zip front has no lap** (2026-12-26): the fronts once ran 2% of the chest past CF, as a button front does, which made the jacket about 4 cm wider on a man's 38 and its collar longer to match.
 - The rib trim comes from the actual sleeve and body hem lengths, so it grades with the wearer. The bands are deliberately shorter; stretch them evenly between quarter marks while sewing.
 - A classic Harrington often has pockets, a lining and a back yoke. This simplified version has none. It does have a separate front facing, stand collar, separating zip, rib cuffs and waistband.
 - The one-piece raglan sleeve has a shoulder dart where its front and back sections meet; sew it before attaching the sleeve.

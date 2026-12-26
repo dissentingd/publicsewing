@@ -30,7 +30,7 @@ options:
   yokeDepth: { pct: 58, min: 30, max: 85, menu: style } # x CB neck to the chest line
   frontYokeDepth: { pct: 78, min: 40, max: 95, menu: style } # x CF neck to the chest line, at the front edge
   frontYokeArm: { pct: 85, min: 30, max: 95, menu: style } # the same, where the seam meets the armhole
-  zipExtension: { pct: 0.6, min: 0.2, max: 3, of: chest, menu: construction } # each front past CF, over the teeth
+  zipExtension: { pct: 0, min: 0, max: 3, of: chest, menu: construction } # each front past CF; 0: the edges meet over the zip
   hood: { bool: true, menu: style }
   hoodHeight: { pct: 75, min: 60, max: 90, of: head, menu: style } # the face edge
   hoodDepth: { pct: 44.5, min: 35, max: 55, of: head, menu: style } # the crown, front to back
@@ -68,7 +68,7 @@ pieces:
     let:
       q: underarm.x # the front's width at the chest, CF to side seam
     ops:
-      # A zip front: each front reaches just past CF and covers half the teeth; level hem
+      # A zip front: the edges meet at CF, each covering half the teeth; level hem
       - coatFront:
           ext: chest * zipExtension
           r: 0
