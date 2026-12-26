@@ -93,12 +93,10 @@ function onSeam(path, m) {
 
 const drafted = (part) => part && !part.hidden && part.paths.seam && !part.paths.seam.hidden
 
-/** The point `f` of the way along a path, its closing edge included (FreeSewing's
- * shiftFractionAlong returns nothing on a path's `close`, the last edge of a polygon piece) */
+/** The point `f` of the way along a path, its closing edge included (FreeSewing's shiftFractionAlong counts a
+ * path's `close`, the last edge of a polygon piece, in its length but logs an error when the point is on it) */
 function along(path, f) {
-  const p = path.shiftFractionAlong(f)
-  if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) return p
-  if (path.ops.at(-1)?.type !== 'close') return p
+  if (path.ops.at(-1)?.type !== 'close') return path.shiftFractionAlong(f)
   const open = path.clone()
   open.ops.pop()
   open.line(path.start())
