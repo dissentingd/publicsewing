@@ -16,6 +16,8 @@ about:
   preview: cisMaleAdult38
 
 options:
+  shirtBand: { bool: false, menu: false } # tried on the dress shirt first
+  shirtBandWidth: { menu: false }
   breastPocket: { bool: false, menu: false }
   cuffFit: { pct: 20, min: 15, max: 35, of: wrist, menu: fit }
   cuffDepth: { pct: 28, min: 20, max: 40, of: wrist, menu: style }
@@ -120,7 +122,7 @@ pieces:
 
 patternMap:
   merge: true
-  pieces: { bib: 15, wingCollar: 16 }
+  pieces: { shirtBand: null, bib: 15, wingCollar: 16 }
   codes:
     P7: null
     Y:

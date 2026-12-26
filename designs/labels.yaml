@@ -1010,6 +1010,16 @@ options:
   buttonExtension:
     title: Button stand
     description: How far the front extends past the centre front for the buttons.
+  shirtBand:
+    title: Front band
+    description: >
+      Sews a separate band down the buttonhole edge of the shirt, as on a classic shirt front, in place of a plain
+      faced edge. The button side keeps its facing.
+  shirtBandWidth:
+    title: Front band width
+    description: >
+      Finished width of the front band, as a share of the chest. The buttonholes run down its middle, so it also sets how
+      far the fronts overlap.
   zipExtension:
     title: Zip cover
     description: How far each front reaches past the centre front. At 0 the fronts meet over the zip; more adds width.

@@ -23,6 +23,7 @@ import {
   placeButtons,
   placeZip,
   facingPart,
+  shirtBandPart,
   backNeckFacingPart,
   frontLiningPart,
   backLiningPart,
@@ -264,7 +265,10 @@ const factories = {
     name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, kind: p.kind,
     options: ctx.options(p),
   }),
-  facing: (p, ctx) => facingPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr }),
+  facing: (p, ctx) =>
+    facingPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr, ...(p.cut === undefined ? {} : { cut: (sh) => evaluate(p.cut, lookupIn(sh, ctx.block, {})) }) }),
+  // A shirt's front band, on the buttonhole front
+  shirtBand: (p, ctx) => shirtBandPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr, enabled: enabledBy(p.if) }),
   backNeckFacing: (p, ctx) =>
     backNeckFacingPart({
       name: p.name,

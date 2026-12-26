@@ -643,8 +643,77 @@ export function cuffPart({ name, after, nr, size, enabled = () => true }) {
   }
 }
 
-/** A part drawing the front facing: the front's edge strip, neckline to hem */
-export function facingPart({ name, from, nr = 5 }) {
+/**
+ * The strip down the front from its edge to `x`, as the piece's seam and allowance: the neckline above, the hem
+ * below, the inner edge parallel to the front edge (which bows out by `f` for a stout figure). On a part from
+ * the front, cleaned up to its neckline, edge and hem. Returns { neck } (the strip's part of the neckline).
+ */
+function edgeStrip(sh, x, f) {
+  const { points, paths, Path, Point, sa } = sh
+  // Neckline from the front edge to where the strip ends
+  const cut = paths.neckline.intersectsX(x)[0]
+  points.facingNeck = cut || paths.neckline.end()
+  const neck = cut ? paths.neckline.split(cut)[0] : paths.neckline.clone()
+  // Hem: follow the front's hem out to the strip's width
+  const hem = hemToFacing(sh, x, f)
+  let inner = new Path().move(points.facingHem)
+  if (f > 0.5) {
+    const waist = new Point(x - f, Math.max(points.cfWaist.y, points.facingNeck.y + 2))
+    const chest = new Point(x, Math.max(points.armhole.y, points.facingNeck.y + 1))
+    if (waist.y < points.facingHem.y) inner = inner.line(waist)
+    if (chest.y < waist.y && chest.y > points.facingNeck.y) inner = inner.line(chest)
+  }
+  inner = inner.line(points.facingNeck)
+
+  paths.seam = (hem ? paths.edge.clone().join(hem) : paths.edge.clone())
+    .join(inner)
+    .join(neck.reverse())
+    .close()
+    .unhide()
+    .addClass('fabric')
+  if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+  for (const p of ['neckline', 'edge', 'hemBase']) paths[p].hide()
+  return { neck, inner }
+}
+
+/**
+ * A shirt's front band: a strip down the buttonhole front, twice the button stand wide so that CF runs down its
+ * middle. It's sewn to the front's edge from the inside, turned out and stitched down, in place of that side's
+ * facing; cut 1 and interfaced, with the buttonholes. Store: `coat.shirtBand` { width, edge, neck }.
+ */
+export function shirtBandPart({ name, from, nr, enabled = () => true }) {
+  return {
+    name,
+    from,
+    hide: { inherited: true },
+    draft: (sh) => {
+      const { points, paths, Point, store, sa, macro, snippets, options, part } = sh
+      cleanup(sh, ['neckline', 'edge', 'hemBase'])
+      if (!enabled(options)) return part.hide()
+      const { ext, f = 0 } = store.get('coat.frontEdge')
+      const { neck, inner } = edgeStrip(sh, ext, f)
+      paths.stitching = inner.clone().hide()
+      const b = store.get('coat.buttons')
+      placeButtons(sh, { ...b, buttonholes: true })
+      store.set('coat.buttons', b)
+      for (const id in snippets) if (/^button\d/.test(id)) delete snippets[id]
+      store.set('coat.shirtBand', { width: 2 * ext, edge: paths.edge.length(), neck: neck.length() })
+      macro('grainline', { from: new Point(ext * 0.5 - f, points.cornerTop.y - 20), to: new Point(ext * 0.5, points.facingNeck.y + 60) })
+      store.cutlist.setCut([
+        { cut: 1, from: 'fabric' },
+        { cut: 1, from: 'interfacing' },
+      ])
+      title(macro, { at: new Point(-ext * 0.2, points.cfWaist.y), nr, title: 'shirtBand', scale: 0.25, rotation: 90 })
+      return part
+    },
+  }
+}
+
+/**
+ * A part drawing the front facing: the front's edge strip, neckline to hem. `cut(sh)`: how many (a front with a
+ * band is faced on the button side only).
+ */
+export function facingPart({ name, from, nr = 5, cut = () => 2 }) {
   return {
     name,
     from,
@@ -655,42 +724,19 @@ export function facingPart({ name, from, nr = 5 }) {
       cleanup(sh, ['neckline', 'edge', 'hemBase', 'shawl'])
       const { ext, facing } = store.get('coat.frontEdge')
       const x = -ext + facing
+      const pieces = cut(sh)
 
       const { f = 0 } = store.get('coat.frontEdge')
       if (paths.shawl) return shoulderFacing(sh, x, f, nr, paths.shawl)
       const { vNeck, toShoulder } = store.get('coat.frontEdge')
       if (vNeck || toShoulder) return shoulderFacing(sh, x, f, nr, paths.neckline)
-      // Neckline from the front edge to where the facing ends
-      const cut = paths.neckline.intersectsX(x)[0]
-      points.facingNeck = cut || paths.neckline.end()
-      const neck = cut ? paths.neckline.split(cut)[0] : paths.neckline.clone()
-      // Hem: follow the front's hem out to the facing's width
-      const hem = hemToFacing(sh, x, f)
-      // Inner edge: parallel to the front edge (which bows out for a stout figure)
-      let inner = new Path().move(points.facingHem)
-      if (f > 0.5) {
-        const waist = new Point(x - f, Math.max(points.cfWaist.y, points.facingNeck.y + 2))
-        const chest = new Point(x, Math.max(points.armhole.y, points.facingNeck.y + 1))
-        if (waist.y < points.facingHem.y) inner = inner.line(waist)
-        if (chest.y < waist.y && chest.y > points.facingNeck.y) inner = inner.line(chest)
-      }
-      inner = inner.line(points.facingNeck)
-
-      paths.seam = (hem ? paths.edge.clone().join(hem) : paths.edge.clone())
-        .join(inner)
-        .join(neck.reverse())
-        .close()
-        .unhide()
-        .addClass('fabric')
-      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
-      for (const p of ['neckline', 'edge', 'hemBase']) paths[p].hide()
-
+      const { neck } = edgeStrip(sh, x, f)
       store.set('coat.facing', { neck: neck.length(), edge: paths.edge.length() })
       macro('grainline', {
         from: points.facingHem.shift(180, facing / 2).shift(90, 40),
         to: points.facingNeck.shift(180, facing / 2).shift(-90, 40),
       })
-      store.cutlist.setCut({ cut: 2, from: 'fabric' })
+      store.cutlist.setCut({ cut: pieces, from: 'fabric' })
       points.title = new Point(x - facing / 2, points.cfWaist.y)
       title(macro, { at: points.title, nr, title: 'facing', scale: 0.4, rotation: 90 })
       return part
