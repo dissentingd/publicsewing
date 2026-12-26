@@ -44,7 +44,7 @@ nodes:
   middy: { name: Middy (sailor) blouse, parent: blouses, traits: [body-yoke, neck-v, collar-sailor, cuff-band], designs: [middy-blouse] }
   middy-button: { name: Button-on middy, parent: blouses, traits: [body-boxy, closure-buttons, collar-turndown, cuff-barrel, belt], designs: [button-middy] }
   shirtwaist-blouse: { name: Shirtwaist blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-turndown, sleeve-gathered, cuff-barrel], note: "The shirtwaist dress's bodice" }
-  peasant-blouse: { name: Peasant blouse, parent: blouses, traits: [body-yoke, neck-round, gathers, sleeve-gathered, waist-drawstring], note: "Queue M41" }
+  peasant-blouse: { name: Peasant blouse, parent: blouses, traits: [body-boxy, neck-gathered, gathers, sleeve-raglan], designs: [peasant-blouse], variants: [peasant-blouse.short-sleeves, peasant-blouse.drawstring] }
   bow-blouse: { name: Tie-neck blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-tie, sleeve-gathered, cuff-barrel] }
   wrap-blouse: { name: Wrap blouse, parent: blouses, traits: [body-darted-bodice, neck-surplice, closure-wrap, sleeve-set-in], freesewing: [tina], note: "Queue M38" }
   shell-top: { name: Shell top, parent: blouses, traits: [body-darted-bodice, neck-round, sleeveless], designs: [shell-top], variants: [shell-top.square] }

@@ -32,6 +32,7 @@ import {
 } from './coat.mjs'
 import { markPocket, pocketPart, flapPart, beltPart, setInPocketPart } from './pockets.mjs'
 import { applyRaglan, raglanSleevePart, raglanBackSleevePart } from './raglan.mjs'
+import { draftGatheredRaglan, draftScoopedNeck, gatheredSleevePart } from './gathered-raglan.mjs'
 import { backYokeCut, backPanelPart, frontYokeCut, frontPanelPart } from './panels.mjs'
 import { hoodPart } from './hood.mjs'
 import {
@@ -143,6 +144,9 @@ export const operations = {
   halterBodice: { run: draftHalterBodice, literal: ['which'] },
   // Cut the back or front along its raglan line (after coatBack / coatFront)
   raglan: { run: (sh, { which, ...rest }) => applyRaglan(sh, which, rest), literal: ['which'] },
+  // A blouse gathered at the neck (lib/gathered-raglan.mjs): the neck opened, then the raglan line and the gathers
+  scoopedNeck: { run: draftScoopedNeck, literal: ['which'] },
+  gatheredRaglan: { run: draftGatheredRaglan, literal: ['which'] },
   // A shawl collar cut in one with the front (after coatFront with a neckY)
   shawl: { run: draftShawl },
   // A notched lapel and gorge on a round-necked front (after coatFront, no neckY)
@@ -298,6 +302,8 @@ const factories = {
   belt: (p, ctx) => beltPart({ name: p.name, after: ctx.after(p), piece: p.piece, nr: p.nr, enabled: enabledBy(p.if) }),
   raglanSleeve: (p, ctx) =>
     raglanSleevePart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if) }),
+  // The one-piece gathered raglan sleeve, after `gatheredRaglan` on both body pieces: `gather`, `length`, `flare`
+  gatheredSleeve: (p, ctx) => gatheredSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ gather: p.gather, length: p.length, flare: p.flare }, lookupIn(sh, ctx.block, {}), {}) }),
   raglanBackSleeve: (p, ctx) =>
     raglanBackSleevePart({ name: p.name, from: ctx.parts[p.from], front: ctx.parts[p.front], after: ctx.after(p), nr: p.nr, options: ctx.options(p), hemSa: p.hemSa ?? 3, enabled: enabledBy(p.if), args: (sh) => evalMap({ width: p.width, cuff: p.cuff, hollow: p.hollow, bonus: p.bonus }, lookupIn(sh, ctx.block, {}), {}) }),
   // One panel of a back cut across the body; `from` is the hidden whole back
@@ -644,7 +650,7 @@ function lookupIn(sh, block, local) {
       // `in` first: reading a missing name logs a FreeSewing warning
       if (head in measurements && measurements[head] !== undefined) return measurements[head]
       if (head in options && options[head] !== undefined) return options[head]
-    } else if (head === 'coat' || head === 'blouse' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans') return store.get(name)
+    } else if (head === 'coat' || head === 'blouse' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans' || head === 'peasant') return store.get(name)
     // A value the block stores under its own name (Bibi's `neckSizeBack`): `block.<key>`
     else if (head === 'block') return store.get(rest.join('.'))
     else {

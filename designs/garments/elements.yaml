@@ -108,6 +108,8 @@ elements:
     { name: Boat (bateau) neck, group: neckline, status: covered, lib: [yokeSide.neckline, bodiceNeck], seen: [shift-dress, fitted-dress] }
   neck-v:
     { name: V neck, group: neckline, status: covered, lib: [yokeSide.neckline, coatFront.neckY, openFront], seen: [shift-dress, middy-blouse, waistcoat, cardigan] }
+  neck-gathered:
+    { name: Neck gathered on elastic or a drawstring, group: neckline, status: covered, lib: [gatheredRaglan, gatheredSleeve], seen: [peasant-blouse], note: "On a raglan body; a bias casing" }
   neck-keyhole:
     { name: Keyhole neck, group: neckline, status: gap }
   neck-split:
@@ -281,7 +283,7 @@ elements:
   waist-elastic:
     { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg, knitLeg], seen: [pyjama-trousers, boxer-shorts, leggings] }
   waist-drawstring:
-    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg, polygon], seen: [salwar], note: "The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted", queue: "M41" }
+    { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg, polygon], seen: [salwar], note: "The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted" }
   waist-faced:
     { name: Faced waist (no band), group: waist, status: covered, lib: [goreFacing], seen: [two-piece-skirt] }
   waist-high:
