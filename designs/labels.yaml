@@ -1631,6 +1631,8 @@ parts:
   sideBody: Side body
   sideBack: Side back
   sidePanel: Side panel
+  backPanel: Back panel
+  godet: Godet
   frontPeplum: Front peplum
   backPeplum: Back peplum
   sideFront: Side front

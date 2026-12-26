@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: straight-skirt
+steps:
+  - { order: 1, action: waist darts, seams: [D], stitches: [SS] }
+  - { order: 2, action: panel seams to the godet notches, pieces: [3, 4, 5, 6], seams: [PF, PB], stitches: [SS], whenAny: [godets] }
+  - { order: 3, action: centre back with its zip, seams: [CB], stitches: [SS] }
+  - { order: 4, action: vent, placements: [V], stitches: [SS], whenAny: [vent] }
+  - { order: 5, action: side seams, seams: [S], stitches: [SS] }
+  - { order: 6, action: godets, pieces: [7], seams: [G], stitches: [SS], whenAny: [godets] }
+  - { order: 7, action: waistband, pieces: [8], seams: [W], stitches: [SS] }
+  - { order: 8, action: hem and button, seams: [H], placements: [BH], stitches: [HS, BH] }

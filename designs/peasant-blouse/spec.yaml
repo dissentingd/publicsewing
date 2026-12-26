@@ -29,7 +29,7 @@ options:
   frontNeckDepth: { pct: 14, min: 5, max: 26, of: hpsToWaistFront, menu: style, title: Front neck depth, description: "How much lower the front neck is than a close round neck, as a share of the neck point to the front waist." } # ours
   backNeckDepth: { pct: 6, min: 0, max: 20, of: hpsToWaistBack, menu: style } # ours
   neckFinish: { dflt: elastic, list: [elastic, drawstring], menu: style }
-  neckHold: { pct: 88, min: 70, max: 105, menu: fit, title: Neck hold, description: "How closely the elastic or drawstring draws the neck in, against the neck as it would lie without gathers. Less holds it higher and closer." } # ours
+  neckHold: { pct: 75, min: 70, max: 105, menu: fit, title: Neck hold, description: "How closely the elastic or drawstring draws the neck in, against the neck as it would lie without gathers. Less holds it higher and closer." } # ours
   # Gathers
   frontGather: { pct: 8, min: 3, max: 16, of: chest, menu: style, title: Front gathers, description: "Extra width at the centre front fold, on each half, as a share of the chest." } # ours
   backGather: { pct: 5, min: 2, max: 12, of: chest, menu: style, title: Back gathers, description: "Extra width at the centre back fold, on each half, as a share of the chest." } # ours
