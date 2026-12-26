@@ -20,6 +20,7 @@ options:
   tailoredCapEase: { menu: false }
   fallCurve: { deg: 0, menu: false } # the suit jacket's collar curve hasn't been tried on this body
   collarEnd: { pct: 0, menu: false }
+  sleeveAngle: { deg: 0, menu: false } # tried on the suit jacket first
   sleeveLengthBonus: { pct: 3 } # the military tunic's, not the suit jacket's 0
   # Drafted on 21 and 20 for a 38 breast, as the overcoat's "two sizes up", taken in more at the high waist (ours)
   chestEase: { pct: 22 }

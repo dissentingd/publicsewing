@@ -42,13 +42,19 @@ share of the back length to the waist and changes the pattern only above the mid
 The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
 adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 
+**Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26), for arms that hang forward (up) or back (down) of where the sleeve does. The
+sleeve is cut the same but set in turned round the armhole, so its four cap marks move round it together, by that angle's share of
+the armhole: about 1.5 mm a degree. The sleeve's seams then no longer sit where they did against the body's. Pin the sleeve at the
+shoulder first and see how it hangs. From the same book: turning the sleeve until it hangs right, then marking it again. Not on the
+other jackets built on this one.
+
 ## Construction order
 1. If lower pockets are selected, make their P flaps, jets and bags while the fronts are flat.
 2. If a breast pocket is selected, make its P8 welt and bag before closing the coat body.
 3. Close CB and finish the vent, then join the C back-body and B front-body seams.
 4. Sew the A shoulder seams.
 5. Attach the collar at E to the gorges and back neck; sew the F facings and under collar, then turn the lapels and front edges.
-6. Sew the G front and H back sleeve seams and vents, then set the sleeves at D into the armholes, matching the crown to the shoulder seam and the single, double and underarm marks; ease or shrink the fullness between the single and double marks.
+6. Sew the G front and H back sleeve seams and vents, then set the sleeves at D into the armholes, matching the top mark to the shoulder seam and the single, double and underarm marks; ease or shrink the fullness between the single and double marks.
 7. Make and attach the lining cut from the body pieces; finish the J body and sleeve hems.
 8. Work the BH front buttonholes and attach buttons, including the sleeve buttons on the vents.
 

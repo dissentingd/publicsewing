@@ -48,6 +48,7 @@ options:
   sleeveLengthBonus: { pct: 0 } # to the wrist
   sleeveCut: { dflt: tailored, list: [simple, tailored], menu: style }
   tailoredCapEase: { pct: 6, min: 3, max: 10, menu: fit } # x the armhole: about 3.5 cm on 60
+  sleeveAngle: { deg: 0, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks
   # Sleeve vent: a closed vent at the hem of the back seam
   sleeveVent: { bool: true, menu: style }
   sleeveVentLength: { pct: 47, min: 25, max: 80, of: wrist, menu: style } # up from the hem
@@ -111,7 +112,7 @@ pieces:
     part: library
     from: topsleeve
     after: [back, front]
-    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, lining, sleeveVent, sleeveVentLength, sleeveVentWidth, sleeveButtons]
+    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, sleeveAngle, lining, sleeveVent, sleeveVentLength, sleeveVentWidth, sleeveButtons]
     lining: lining
     vent: { if: sleeveVent, length: wrist * sleeveVentLength, width: wrist * sleeveVentWidth, buttons: sleeveButtons }
   undersleeve:
@@ -119,7 +120,7 @@ pieces:
     part: library
     from: undersleeve
     after: [back, front]
-    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, lining, sleeveVent, sleeveVentLength, sleeveVentWidth]
+    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, sleeveAngle, lining, sleeveVent, sleeveVentLength, sleeveVentWidth]
     lining: lining
     vent: { if: sleeveVent, length: wrist * sleeveVentLength, width: wrist * sleeveVentWidth }
 
