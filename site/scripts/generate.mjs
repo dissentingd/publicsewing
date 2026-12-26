@@ -785,11 +785,23 @@ const expectedIds = [...entriesById.keys()]
 const missing = expectedIds.filter((id) => !sectionIds.includes(id))
 const unknown = sectionIds.filter((id) => !entriesById.has(id))
 if (missing.length || unknown.length) throw new Error(`Catalog placement mismatch: missing ${missing.join(', ') || 'none'}; unknown ${unknown.join(', ') || 'none'}`)
-catalog.sections = Object.fromEntries(designGroups.flatMap((group) => group.sections.map((section) => {
-  if (section.ids.length > 10) throw new Error(`${section.id} has ${section.ids.length} designs; split the section`)
-  return [section.id, section.ids.map((id) => entriesById.get(id)).sort((a, b) => a.name.localeCompare(b.name))]
-})))
+// Each section's designs (the sidebar's lists), and each of its parts' (the Designs page's)
+const byName = (ids) => ids.map((id) => entriesById.get(id)).sort((a, b) => a.name.localeCompare(b.name))
+catalog.sections = {}
+for (const section of designGroups.flatMap((group) => group.sections)) {
+  catalog.sections[section.id] = byName(section.ids)
+  for (const part of section.parts) {
+    if (part.ids.length > 20) throw new Error(`${part.id} has ${part.ids.length} designs; split it into parts`)
+    catalog.sections[part.id] = byName(part.ids)
+  }
+}
+// Addresses on the page: every group, section and part once, and those of the sections they replaced
+const addresses = designGroups.flatMap((g) => [g.id, ...g.was, ...g.sections.flatMap((s) => [...(s.id === g.id ? [] : [s.id]), ...s.parts.flatMap((p) => [...(p.id === s.id ? [] : [p.id]), ...p.was])])])
+if (new Set(addresses).size !== addresses.length) throw new Error(`Catalog address used twice: ${addresses.filter((a, i) => addresses.indexOf(a) !== i).join(', ')}`)
 writeFileSync(out('src', 'generated', 'catalog.json'), JSON.stringify(catalog))
+
+// A section's former addresses, so that links to them still land on its designs
+const oldLinks = (was) => was.length ? `${was.map((id) => `<span id="${id}" className="old-link" />`).join('')}\n\n` : ''
 
 const designsPage = (folder, title, slug, position, intro) => {
   writeFileSync(
@@ -813,12 +825,10 @@ ${designGroups
 </nav>
 
 ${designGroups
-  .map((g) => `## ${g.label} {#${g.id}}
+  .map((g) => `${oldLinks(g.was)}## ${g.label} {#${g.id}}
 
-${g.sections.map((c) => `### ${c.label} {#${c.id}}
-
-<DesignCatalog folder="section" category="${c.id}" />
-`).join('\n')}
+${g.sections.map((s) => `${s.id === g.id ? '' : `### ${s.label} {#${s.id}}\n\n`}${s.parts.map((p) => `${oldLinks(p.was)}${p.label ? `#### ${p.label} {#${p.id}}\n\n` : ''}<DesignCatalog folder="section" category="${p.id}" />
+`).join('\n')}`).join('\n')}
 `)
   .join('\n')}`
   )
