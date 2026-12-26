@@ -30,6 +30,9 @@ The numbers are our graded starting points. A muslin must establish the brace le
 
 ## Changes and limitations
 
+- **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
+  from the crotch with it. As on the suit trousers, whose brief explains and credits it.
+
 The raised back replaces the separate back extension in the earlier bib overall. The shoulder braces taper from the back to the bib. Pocket placement and the crotch are recalculated from measurements rather than traced from the source. The front pocket bag is an on-seam bag rather than the plate's shaped side-front piece. The narrow rule pocket is omitted. The drafted bib, back opening and brace positions have not been sewn or fit tested, and the pocket bags need a cloth fit check.
 
 ## Pieces

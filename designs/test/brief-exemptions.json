@@ -58,6 +58,6 @@
   "winter-coat": ["pieces", "threadloop"],
   "womens-box-coat": ["pieces", "threadloop"],
   "womens-peacoat": ["threadloop"],
-  "work-pants": ["changes", "threadloop"],
+  "work-pants": ["threadloop"],
   "work-shirt": ["threadloop"]
 }
