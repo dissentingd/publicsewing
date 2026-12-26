@@ -33,7 +33,7 @@ the wearer's measurements, so it fits men too.
 | Sleeve, vent, lining | Not given | The overcoat's sleeve; no vent, no lining |
 
 ## Pieces
-Front, back on the fold, facing, sleeve, collar stand, collar leaf, and each pocket's welt and bag.
+Front, back on the fold, facing, sleeve, collar stand, collar leaf, and each pocket's welt and bag. With `flyFront`: the fly strip, cut 2 and interfaced.
 
 ## Construction
 Proposed making-up order for this unsewn, unlined draft:
@@ -42,16 +42,21 @@ Proposed making-up order for this unsewn, unlined draft:
 2. If breast pockets are selected, prepare them and stitch them at P6 with their flaps.
 3. If lower patch pockets are selected, prepare them and stitch them at P8 with their flaps.
 4. Sew the centre-back seam and finish the vent, then join the A shoulders and B side seams. Finish exposed allowances for the chosen cloth; tape or fell them if a rainproof finish is required. Simons does not specify that finish.
-5. Join the G collar outer edge and leaf to the stand, then sew it at D around the neckline to the front edges. Attach the E front facings and finish the collar and front edges.
+5. Join the G collar outer edge and leaf to the stand, then sew it at D around the neckline to the front edges. Attach the E front facings and finish the collar and front edges. With a fly front, stitch its strip at FL as below.
 6. Sew each F sleeve underarm seam, set the sleeves at C into the armholes, and finish the exposed armhole allowances.
 7. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 8. Turn and secure the H coat and sleeve hems. Work a single row of BH front buttonholes and sew the buttons to the underlap.
+
+**With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women),
+its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the buttonholes in step 8.
 
 ## Changes and what isn't modelled
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
   back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
+- **Fly front** (`flyFront`, off; the `fly-front` variant; 2026-12-26): the buttons hidden behind the front that laps over, their holes in a strip `flyLap` 135% of the lap wide.
+  Ours; the idea of a separate strip behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 - **The sweep starts lower.** Simons' seams run straight from the armhole, so the coat widens all the way down. The coat family flares from the seat line, so this one is straighter to the hips and then widens to about the same hem.
 - **The two sides' flare is equal,** not 5½ and 2½ in, and the panels don't cross on the pattern. The hem's total width is what's kept.
 - **The back is cut on the fold,** without Simons' slight CB slant.

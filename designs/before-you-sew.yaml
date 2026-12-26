@@ -375,6 +375,7 @@ designs:
   winter-coat:
     family: lined-coat
     cloth: "A thick woven wool coating. Choose a smooth, strong fabric for the lining, and add a warm layer between if your winters need it."
+    closures: ["{buttons}", "a separating zip the length of the front, if you choose the zip under a flap"]
     trial: "**Make a muslin.** Try it over a thick jumper: winter layers take up room."
   duffle-coat:
     family: wool-coat

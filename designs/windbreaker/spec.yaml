@@ -30,7 +30,10 @@ options:
   yokeDepth: { pct: 58, min: 30, max: 85, menu: style } # x CB neck to the chest line
   frontYokeDepth: { pct: 78, min: 40, max: 95, menu: style } # x CF neck to the chest line, at the front edge
   frontYokeArm: { pct: 85, min: 30, max: 95, menu: style } # the same, where the seam meets the armhole
-  zipExtension: { pct: 0.6, min: 0.2, max: 3, of: chest, menu: construction } # each front past CF, over the teeth
+  zipExtension: { pct: 0, min: 0, max: 3, of: chest, menu: construction } # each front past CF; 0: the edges meet over the zip
+  # A strip behind the zip, folded, to keep out the wind: ours, off
+  zipGuard: { bool: false, menu: construction }
+  zipGuardWidth: { pct: 4, min: 2.5, max: 6, of: chest, menu: construction } # finished
   hood: { bool: true, menu: style }
   hoodHeight: { pct: 75, min: 60, max: 90, of: head, menu: style } # the face edge
   hoodDepth: { pct: 44.5, min: 35, max: 55, of: head, menu: style } # the crown, front to back
@@ -68,7 +71,7 @@ pieces:
     let:
       q: underarm.x # the front's width at the chest, CF to side seam
     ops:
-      # A zip front: each front reaches just past CF and covers half the teeth; level hem
+      # A zip front: the edges meet at CF, each covering half the teeth; level hem
       - coatFront:
           ext: chest * zipExtension
           r: 0
@@ -100,6 +103,9 @@ pieces:
     part: facing
     from: frontBase
     nr: 6
+
+  # Folded lengthwise, sewn in with the zip on one front only
+  zipGuard: { part: strip, after: [frontBase], nr: 11, label: zipGuard, fold: true, length: coat.zip.length, width: chest * zipGuardWidth, if: zipGuard, options: [zipGuard, zipGuardWidth], measurements: [chest] }
 
   # A two-piece hood, its neck edge sewn to the whole neckline to the front edges
   hood:
@@ -147,7 +153,7 @@ variants:
 
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
 patternMap:
-  pieces: { front: 1, frontYoke: 2, sleeve: 3, backYoke: 4, back: 5, facing: 6, hood: 7, handWelt: 9, handBag: 10 }
+  pieces: { front: 1, frontYoke: 2, sleeve: 3, backYoke: 4, back: 5, facing: 6, hood: 7, handWelt: 9, handBag: 10, zipGuard: 11 }
   stitches:
     SS: { name: straight seam, key: "straight seam, pressed toward the back or open" }
     TS: { name: topstitch, key: topstitch beside the seam or turned edge }
