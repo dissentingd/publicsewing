@@ -916,9 +916,6 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 > a hem band, a hood, a turn-down collar, visible quilting stitches on the outside, a zip, patch or chest
 > pockets, fur trim, snaps, logos, a person.
 
-### raincoat.fly-front: Raincoat, fly front
-> **No buttons show anywhere on the coat.** The front closes edge over edge, and **one line of topstitching** runs down the overlapping front from the neck to the hips, parallel to the edge, then slants in to it. Buttoned right up to the neck under a small two-part collar: no lapels, a stand with a turned-down leaf above it. A plain, loose **raincoat** in fawn or olive rainproof cotton, to **just below the knee**, close through the shoulders and widening to a **very full hem** that hangs in soft folds from the seams, not gathers. **One slanted welt pocket on each hip**, its top toward the center. Plain set-in sleeves with no straps. Shown flat on an invisible form, front view, for a boy of about twelve.
-
 ### winter-coat.funnel: Winter coat, funnel neck
 > **A tall plain funnel collar standing straight up to the chin, closed by exactly two buttons, one above the other, in
 > line with the coat's own buttons.** **Exactly four buttons** down the coat below it, from just under the neck to the hips.
@@ -929,17 +926,6 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 >
 > Leave out: a turned-down or folded collar, a ribbed or knitted collar, a scarf, a strap or zip at the neck, a hood, lapels,
 > vertical or steeply slanted pockets, a belt, double-breasted fronts, patch or flap pockets, fur trim, a person.
-
-### winter-coat.zip-flap: Winter coat, zip under a flap
-> **A plain flap about two inches wide runs down the centre front from just under the collar to the hem, its free edge
-> fastened by exactly four buttons**, from just below the collar to the hips; **the zip beneath it is hidden**. A
-> **knee-length** men's winter overcoat in heavy plain wool (charcoal, navy or brown). **Straight, unfitted** body, flaring
-> very slightly to the hem. No lapels. A **turn-down collar** with short points. **One near-level welt pocket, almost
-> horizontal, on each hip.** A **deep front yoke**: its seam runs across each side of the chest just above the armpit; and a
-> **shallow back yoke**, both seams topstitched. Plain set-in sleeves, hemmed. Lined.
->
-> Leave out: a visible zip, a fifth button, a wide double-breasted overlap, a hood, lapels, a belt, patch or flap pockets,
-> fur trim, a person.
 
 ### winter-coat.hood: Winter coat, hooded
 > **Exactly four buttons**, from just below the neck to the hips, with none below the hips. **The two pockets
