@@ -1,6 +1,6 @@
 # A fitted dress: Bella's darted bodice, its neckline reshaped, joined at the waist to a gathered,
 # straight or A-line skirt, closed by a zip down centre back. Sundress, sheath and jumper-dress
-# variants, and raised or dropped skirt joins. Our own design, with no book behind it; see BRIEF.md.
+# variants, and raised or dropped skirt joins. Our own design; see BRIEF.md.
 about:
   id: fitted-dress
   name: Fitted dress
@@ -21,6 +21,10 @@ options:
   neckDepth: { pct: 25, min: 12, max: 60, of: hpsToWaistFront, menu: style, description: 'How far the front neck runs below the neck point, as a share of the neck point to the front waist.' } # about 11 cm on a 36 in figure
   backNeckDepth: { pct: 5, min: 0, max: 40, of: hpsToWaistBack, menu: style } # lowered at centre back
   sleeves: { bool: false, menu: style }
+  # The long sleeve straight, as the block drafts it, or bent at the elbow (lib/bodice.mjs, elbowSleeve); the numbers are ours
+  sleeveShape: { dflt: straight, list: [straight, elbow], menu: style }
+  elbowBend: { deg: 6, min: 2, max: 10, menu: fit }
+  elbowDart: { pct: 34, min: 25, max: 42, menu: fit } # x the sleeve's width at the elbow
   skirtStyle: { dflt: aline, list: [gathered, straight, aline], menu: style }
   skirtLength: { pct: 45, min: 25, max: 85, of: waistToFloor, menu: style } # to the knee
   dressJoinShift: { pct: 0, min: -12, max: 70, of: waistToSeat, menu: style, description: 'Move the skirt join from the natural waist: negative raises it below the bust; positive drops it toward the seat.' }
@@ -53,8 +57,10 @@ pieces:
     from: bella.sleeve
     hide: tree
     if: sleeves
-    options: [sleeves]
+    options: [sleeves, sleeveShape, elbowBend, elbowDart]
+    optionalMeasurements: [shoulderToElbow]
     ops:
+      - elbowSleeve: { if: sleeveShape == 'elbow', bend: elbowBend, dart: elbowDart, elbowAt: 0.57 }
       - brand: { nr: 5, title: sleeve }
   skirtFront:
     part: dressSkirt
@@ -120,7 +126,7 @@ patternMap:
     BD: { name: binding, key: bind the edge with a bias strip, or face it with a lining }
   # skirt corners named by lib/bodice.mjs dressSkirtPart: waistCentre, waistSide, hemSide, hemCentre, dartTip, dartLegMid
   codes:
-    D: { name: darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }] }
+    D: { name: darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }, { part: sleeve, point: elbowDartLegMid, optional: true }] }
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
     N: { name: neckline binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, sideHem] }, { part: back, between: [armhole, waistSide] }, { part: skirtFront, between: [waistSide, hemSide] }, { part: skirtBack, between: [waistSide, hemSide] }] }

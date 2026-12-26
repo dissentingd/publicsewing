@@ -451,6 +451,83 @@ export function draftBodiceSleeve(sh, { length = 0, hem = 2.5 }) {
 }
 
 /**
+ * Bella's long sleeve shaped to the arm's bend. The forearm turns `bend` degrees toward the front about
+ * the front edge at the elbow; the wedge this opens at the back edge is a dart there, `dart` (0-1) of the
+ * sleeve's width long, pointing at the elbow. So the back is longer than the front down the middle of
+ * the arm, the two underarm edges still sew together, and the cap and the wrist keep their sizes.
+ * The elbow is at the wearer's `shoulderToElbow`, or without it `elbowAt` x the sleeve's length down.
+ * The hem's allowance is `hem` times the seam's, for turning up.
+ * Stores `bodice.sleeve` { cap, underarm: [back, front], hem, dart: { width, legs, length }, elbowY }
+ */
+export function draftElbowSleeve(sh, { bend, dart, elbowAt, hem = 2.5 }) {
+  const { points, paths, snippets, Snippet, Path, Point, utils, sa, store, macro, measurements } = sh
+  const { bicepsLeft: BL, bicepsRight: BR, sleeveTip } = points
+  const length = points.wristLeft.y - sleeveTip.y
+  // Clear of the underarm and the wrist, whatever the measurements
+  const own = 'shoulderToElbow' in measurements ? measurements.shoulderToElbow : 0
+  const under = points.wristLeft.y - BL.y
+  const y = Math.min(Math.max(sleeveTip.y + (own > 0 ? own : length * elbowAt), BL.y + under * 0.25), BL.y + under * 0.75)
+  const at = (a, b) => new Point(a.x + ((b.x - a.x) * (y - a.y)) / (b.y - a.y), y)
+  const width = at(BL, points.wristLeft).dist(at(BR, points.wristRight))
+  points.elbowFront = at(BR, points.wristRight)
+  points.elbowDartTop = at(BL, points.wristLeft)
+  const turn = (p) => p.rotate(bend, points.elbowFront)
+  points.elbowDartBottom = turn(points.elbowDartTop)
+  for (const k of ['wristLeft', 'wristRight', 'centerWrist']) points[k] = turn(points[k])
+  points.elbowDartMid = points.elbowDartTop.shiftFractionTowards(points.elbowDartBottom, 0.5)
+  points.elbowDartTip = points.elbowDartMid.shiftTowards(points.elbowFront, width * dart)
+  points.elbowDartLegMid = points.elbowDartTop.shiftFractionTowards(points.elbowDartTip, 0.5)
+  // Folded toward the hem, the dart's mouth meets the seam: its edge follows the forearm's, mirrored in the lower leg
+  const leg = points.elbowDartBottom.angle(points.elbowDartTip)
+  const down = points.elbowDartBottom.angle(points.wristLeft)
+  points.elbowDartEdge = utils.beamsIntersect(points.elbowDartTip, points.elbowDartMid, points.elbowDartBottom, points.elbowDartBottom.shift(2 * leg - down, 100))
+
+  // The front edge bends in one smooth curve
+  const reach = Math.min(40, points.elbowFront.dist(BR) * 0.4, points.elbowFront.dist(points.wristRight) * 0.4)
+  const above = points.elbowFront.shiftTowards(BR, reach)
+  const below = points.elbowFront.shiftTowards(points.wristRight, reach)
+  const front = new Path()
+    .move(points.wristRight)
+    .line(below)
+    .curve(below.shiftFractionTowards(points.elbowFront, 2 / 3), above.shiftFractionTowards(points.elbowFront, 2 / 3), above)
+    .line(BR)
+  const cap = paths.sleevecap
+  const back = new Path().move(BL).line(points.elbowDartTop).line(points.elbowDartEdge).line(points.elbowDartBottom).line(points.wristLeft)
+  const hemBase = new Path().move(points.wristLeft).line(points.wristRight)
+  const saBase = front.clone().join(cap).join(back)
+  paths.seam = hemBase.join(saBase).close().attr('class', 'fabric')
+  paths.elbowDart = new Path().move(points.elbowDartTop).line(points.elbowDartTip).line(points.elbowDartBottom).attr('class', 'fabric help')
+  if (sa) {
+    const off = saBase.offset(sa)
+    const h = hemBase.offset(sa * hem)
+    paths.sa = h.line(off.start()).join(off).line(h.start()).attr('class', 'fabric sa')
+  } else delete paths.sa
+  delete snippets.logo
+  // The front edge's notch meets the sewn dart
+  points.elbowNotch = front.shiftAlong(points.elbowFront.dist(points.wristRight))
+  snippets.elbowNotch = new Snippet('notch', points.elbowNotch)
+
+  // The block's dimensions were measured on the straight sleeve
+  for (const id of ['hCuffToArmhole', 'hFull']) macro('rmvd', id)
+  macro('rmhd', 'wCuff')
+  macro('ld', { id: 'wCuff', from: points.wristLeft, to: points.wristRight, d: -(sa || 0) - 30 })
+  macro('ld', { id: 'lForearm', from: points.wristLeft, to: points.elbowDartBottom, d: (sa || 0) + 15 })
+  macro('ld', { id: 'lUpperArm', from: points.elbowDartTop, to: BL, d: (sa || 0) + 15 })
+
+  // The grain runs with the upper arm
+  macro('rmgrainline')
+  sleeveGrain({ macro, Point, cap, from: sleeveTip, side: BL, hem: y })
+  points.title = new Point(sleeveTip.x + width * 0.08, BL.y + (y - BL.y) * 0.4)
+  store.set('bodice.sleeve', {
+    cap: cap.length(),
+    underarm: [BL.dist(points.elbowDartTop) + points.elbowDartBottom.dist(points.wristLeft), front.length()],
+    hem: points.wristLeft.dist(points.wristRight),
+    dart: { width: points.elbowDartTop.dist(points.elbowDartBottom), legs: [points.elbowDartTop.dist(points.elbowDartTip), points.elbowDartBottom.dist(points.elbowDartTip)], length: points.elbowDartMid.dist(points.elbowDartTip) },
+    elbowY: y,
+  })
+}
+
+/**
  * A dress skirt, front or back (`which`), sewn to the bodice's waist (`bodice.waist.<which>`):
  * `style` gathered (a rectangle `gathers` times the waist, never narrower than the seat), straight
  * or aline (the seat's quarter plus `seatEase` at the hip line, `flare` mm more at the hem; the waist taken in to the bodice's by a dart under the bodice's and a little at the side

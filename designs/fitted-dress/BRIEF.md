@@ -1,6 +1,6 @@
 # Fitted dress
 
-**Source:** none. Our own design (2026-11-11) on the Bella block: a dress with a fitted,
+**Source:** none for the dress (the optional bent sleeve is credited below). Our own design (2026-11-11) on the Bella block: a dress with a fitted,
 darted bodice joined at the waist to a skirt, closed by a zip down centre back. The neckline, the
 sleeves and the skirt are options, so the sundress, the sheath and the jumper dress are its
 variants. The raised and dropped joining positions added in 2026-12-01 are our proportions and
@@ -28,6 +28,7 @@ to measure or openly licensed. None was used.
 | Front neck depth | 25% of the neck point to the front waist (about 11 cm on a 36 in figure) | `neckDepth` | Below the block's jewel neck; at most 60%, so always above the waist |
 | Back neck depth | 5% of the neck point to the back waist | `backNeckDepth` | |
 | Sleeves | none | `sleeves` (Bella's long fitted sleeve) | |
+| Sleeve shape | straight | `sleeveShape` (`straight`, `elbow`), `elbowBend` 6 degrees, `elbowDart` 34% of the sleeve's width | Bent, the sleeve follows the arm: see "The bent sleeve" |
 | Skirt | A-line | `skirtStyle` (`gathered`, `straight`, `aline`) | |
 | Skirt length | 45% of waist to floor (to the knee) | `skirtLength` | |
 | Skirt join | Natural waist | `dressJoinShift` (-12% to +70% of waist to seat) | Negative raises the join below the bust; positive extends the bodice toward the seat |
@@ -36,6 +37,23 @@ to measure or openly licensed. None was used.
 | Gathered skirt | 1.8 times the waist, never narrower than the seat plus 10% | `gathers` | |
 | Zip | from the neck to 60% of waist to seat below the natural waist | `zipLength` | A dropped join keeps at least 20% of waist to seat on the skirt |
 | Bodice fit | Bella's | Bella's | Bella's chest and waist ease |
+
+## The bent sleeve
+
+Added 2026-12-26 (`elbowSleeve`, `lib/bodice.mjs`). A close straight sleeve drags across a hanging arm, which bends a
+little forward at the elbow. With `sleeveShape: elbow` the forearm turns `elbowBend` degrees toward the front, about the
+front edge at the elbow. That opens a wedge at the back edge, which is sewn as a dart pointing at the elbow, so there is
+more length down the back of the arm than the front.
+
+- The elbow is at the wearer's shoulder to elbow, if it's measured; otherwise 57% of the way down the sleeve.
+- The cap and the wrist's width are the straight sleeve's, and the two underarm edges are the same length once the dart is
+  sewn. A notch on the front edge meets the dart.
+- The hem runs square to the forearm and has two and a half times the seam allowance, to turn up. The straight sleeve's has one.
+- Not draped or sewn: check on a muslin that the dart points at the elbow with the arm hanging. Straight stays the default.
+
+Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), the maintainer's own copy, not in
+the repository; in copyright. From it comes the idea of swinging the forearm forward and taking the fullness at the back
+edge into an elbow dart. The way ours turns, where the elbow falls and every number are our own.
 
 ## Variants
 
@@ -81,4 +99,4 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 3. B: sew the bodice side seams and the side seams of the skirt front (3) and back (4). Gather a gathered skirt's waist to the bodice's.
 4. W: sew the skirt to the bodice at the selected join, matching side seams and darts where present.
 5. Z: sew the centre back seam below the zip's notch, and put in the zip from the neck to the notch.
-6. C, F and H: bind the armholes of a sleeveless dress, or close the sleeves (5) and set them in; then hem.
+6. C, F and H: bind the armholes of a sleeveless dress, or make the sleeves (5) and set them in: on a bent sleeve sew the elbow dart (D) first and press it toward the hem, then close the underarm F with the front edge's notch at the dart. Then hem.
