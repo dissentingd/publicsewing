@@ -48,8 +48,10 @@ proportions of a fitted kameez.
   back's rises).
 - **The openings** are our own: a fitted kameez needs a way over the head and a way over the bust and
   hips.
-- **The back** is cut on the fold, as the shell top's, though Bella's centre back curves in slightly
-  at the waist.
+- **The back** is cut on the fold in one piece; Bella's is cut in two, with its centre curving in at the waist.
+  Ours runs straight from the neck to the hem, leaning in by about 7 mm on a women's 36, so it lies along a
+  fold. Lay that edge on the fold, not the edge of the paper: the grain follows it. (Until 2026-12-26 the pattern
+  gave this edge 1 cm of allowance and no fold mark, which cut the back about 2 cm too wide.)
 - **Facings** for the neck, neck slit and slits aren't separate pieces: bind or face them.
 
 ## Variants
