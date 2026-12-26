@@ -37,7 +37,7 @@ of the side seam, a shaped CB seam, and a shawl collar cut in one with the front
 | Under-arm back seam | In 1¼ in at the waist | `underarmSuppression` 18% of (half seat − half waist): 1¼ of 6¾ |
 | Small figures | — | The CB and under-arm shaping are scaled down where they would leave the waist with less than about 6% ease (FreeSewing's smallest women's sets have a bigger seat-to-waist drop than Mitchell's figure) |
 | Flare below the waist | Seams cross | Each of the 8 seam edges (no side seam now) out by an equal share of what the seat needs, the CB shaping counted |
-| Shawl collar | Cut in one with the front | The neck edge runs on up the crease from the neck point for the back neck's length; `collarWidth` 22% of the neck at CB (3 in), `lapelWidth` 26% (3½ in), sewn to the back neck, joined at CB |
+| Shawl collar | Cut in one with the front | The neck edge runs on from the neck point for the back neck's length, turned `shawlLean` 18 degrees off the crease (ours); `collarWidth` 22% of the neck at CB (3 in), `lapelWidth` 26% (3½ in), sewn to the back neck, joined at CB |
 | Length, lap, crease, buttons, pockets, sleeve, facing, lining | As the semi-fitted jacket | As the tailored jacket; the facing and the lining run up into the shawl |
 
 ## Construction order
@@ -62,3 +62,14 @@ of the side seam, a shaped CB seam, and a shawl collar cut in one with the front
   26½ on hips 40), and the same shaping on FreeSewing's sets would leave no ease.
 - **Mitchell's double-dart tight-fitted jacket** (pp. 46–47: seven parts, two front seams over
   the shoulder, no collar) is its own design, `double-dart-jacket`, on this one.
+
+## Collar and sleeve (2026-12-26)
+Not from the source. Running straight on up the crease, the shawl's outer edge was no longer than its neck edge, so it
+stood up instead of falling over its seam. `shawlLean` turns the back of it off the crease; 0 gives the first draft.
+Checked by its lengths only: not draped or sewn.
+
+`sleeveCut: tailored` offers the suit jacket's tailored sleeve: more length over the crown to shrink in, less cloth under
+the arm. It suits wool. Simple stays the default; the tailored cut hasn't been draped or sewn on this jacket.
+
+The collar's lean is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), and the
+tailored sleeve by her *Metric Pattern Cutting for Menswear* (2006); both in copyright, the maintainer's own copies: the methods only.

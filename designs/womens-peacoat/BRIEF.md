@@ -66,3 +66,7 @@ Proposed making-up order for this unsewn draft:
 6. Join each sleeve at its F front and G back seams, then set it at C into the armhole, easing the cap.
 7. Make the body and sleeve linings with a back ease pleat. Attach them to the facings and finish the H body and sleeve hems with lining ease.
 8. Work BH buttonholes on the overlapping right front. Sew buttons on its inner row and on the left front beneath the holes, securing the inner row through interfacing where needed.
+
+## Collar and sleeve (2026-12-26)
+With lapels, the collar takes the tailored jacket's curve and front end; closed to the neck it's drafted as before. The
+tailored sleeve (`sleeveCut`) is optional: see [the tailored jacket's brief](../tailored-jacket/BRIEF.md).

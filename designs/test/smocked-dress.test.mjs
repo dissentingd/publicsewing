@@ -7,6 +7,7 @@ const variants = {
   default: {},
   'short-sleeves': { sleeves: 'short', sleevePuff: 0.45 },
   gathered: { smockDepth: 0, gathers: 1.8 },
+  collar: { neckFinish: 'collar' },
   plain: { sleeves: 'none', neckFinish: 'binding', ties: false, hemFlare: 0, smockRows: 3 },
   apart: { gathers: 3.5, backGathers: 3, smockDepth: 1, yokeDepth: 0.35, smockRows: 20, hemFlare: 0.1, skirtLength: 0.9, buttons: 8, chestEase: 0.3 },
   close: { gathers: 1.5, backGathers: 1.2, smockDepth: 0.3, yokeDepth: 0.7, chestEase: 0.08, skirtLength: 0.2, neckFinish: 'band' },
@@ -50,6 +51,12 @@ for (const [v, options] of Object.entries(variants)) {
       }
       const collar = store.get('coat.collar', null)
       if (collar) near(collar.neck, collar.target, 1, 'collar vs neckline')
+      const flat = store.get('yoke.flatCollar', null)
+      assert.equal(Boolean(flat), o.neckFinish === 'flat', 'flat collar when chosen')
+      if (flat) {
+        near(flat.neck, flat.target, 0.5, 'flat collar vs neckline')
+        assert.ok(flat.halves && flat.outer > flat.neck * 1.3, 'in halves over the back opening, its outer edge round the shoulders')
+      }
       // It goes on: over the head with the back open to the waist
       const round = 2 * (b.neck + f.neck + b.opening + f.opening)
       assert.ok(round >= m.head * 1.05, `${round.toFixed(0)} round the open neck, head ${m.head}`)

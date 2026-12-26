@@ -117,7 +117,7 @@ const mapPath = (path, Path, f) => {
  * -> notch), cap (this side's half of the cap, from the biceps to the notch), hps and
  * raglanNeck (the neck point and the raglan line's top, placed on the sleeve) }.
  */
-function placeSection({ points, paths, Path, Point, store }, which, centre = 0) {
+export function placeSection({ points, paths, Path, Point, store }, which, centre = 0) {
   const r = store.get(`raglan.${which}`)
   const front = which === 'front'
   const notch = front ? points.frontNotch : points.backNotch

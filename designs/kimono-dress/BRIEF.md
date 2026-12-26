@@ -65,3 +65,9 @@ the fold), collar.
 `test/kimono-dress.test.mjs`: the yoke checks at every size (shoulder, side and underarm seams,
 collar against neckline), plus the overarm seam, a hem that goes round the arm, and the hem's
 under corner clear of the side seam, on default, long and short back-opening variants.
+
+## Collar curve (2026-12-26)
+Ours. The collar's outer edge was no longer than its neck edge, so it stood up instead of falling over its seam. It now
+turns `fallCurve` 20 degrees from CB to the front; 0 gives the source's slight curve. Checked by its lengths only: not
+draped or sewn. Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in
+copyright, the maintainer's own copy: the method only.

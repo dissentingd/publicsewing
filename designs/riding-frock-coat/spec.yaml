@@ -42,8 +42,11 @@ options:
   lapelStyle: { dflt: notch, list: [peak, notch], menu: style }
   gorgeAt: { pct: 55, min: 30, max: 80, menu: style } # along the front neck from the neck point
   collarWidth: { pct: 20, min: 12, max: 30, of: neck, menu: style }
-  collarSpring: { pct: 14, min: 0, max: 25, menu: style }
+  collarSpring: { pct: 14, menu: false } # the slight curve, when fallCurve is 0
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # ours, CB to the gorge; 0: the first draft's slight curve
+  collarEnd: { pct: 120, min: 0, max: 200, menu: style } # x the lapel's notch edge, ours; 0: as deep as the back
   collarPoint: { pct: 5, min: 0, max: 12, of: neck, menu: style }
+  shawlLean: { menu: false } # no shawl here
   # No pockets drawn on Diagram XIV.
   pockets: { bool: false, menu: false }
   breastPocket: { bool: false, menu: false }
@@ -106,13 +109,15 @@ pieces:
   collar:
     after: [backBase, frontBase]
     measurements: [neck]
-    options: [collarWidth, collarSpring, collarPoint]
+    options: [collarWidth, collarSpring, collarPoint, fallCurve, collarEnd]
     ops:
       - collar:
           target: coat.jacketNeck.back + coat.jacketNeck.front
           spring: target * collarSpring
+          turn: if(fallCurve > 0, fallCurve, null)
           width: neck * collarWidth
           point: neck * collarPoint
+          end: if(collarEnd > 0, coat.jacketNeck.notch * collarEnd, null)
           nr: 6
 
 # The same pattern with other options, shown on its page after the pattern tool

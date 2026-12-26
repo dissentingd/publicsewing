@@ -54,8 +54,13 @@ options:
   lapelStyle: { dflt: notch, list: [notch, peak], menu: style }
   lapelWidth: { pct: 24, min: 12, max: 35, of: neck, menu: style }
   collarWidth: { pct: 22, min: 12, max: 30, of: neck, menu: style }
-  collarSpring: { pct: 14, min: 0, max: 25, menu: style }
+  collarSpring: { pct: 14, menu: false } # the slight curve, when fallCurve is 0
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # ours, CB to the gorge; 0: the first draft's slight curve
+  collarEnd: { pct: 120, min: 0, max: 200, menu: style } # x the lapel's notch edge, ours; 0: as deep as the back
   collarPoint: { pct: 5, min: 0, max: 12, of: neck, menu: style }
+  # The sleeve's cut: FreeSewing's, or our own drawn from the armhole (lib/two-part-sleeve.mjs)
+  sleeveCut: { dflt: simple, list: [simple, tailored], menu: style }
+  tailoredCapEase: { pct: 6, min: 3, max: 10, menu: fit } # x the armhole, when tailored
   # Construction
   facingWidth: { pct: 10, min: 6, max: 16, of: chest, menu: construction }
   # Double-breasted: off (and hidden) here; designs that offer it give it a menu
@@ -124,17 +129,19 @@ pieces:
   collar:
     after: [backBase, frontBase]
     measurements: [neck]
-    options: [collarWidth, collarSpring, collarPoint]
+    options: [collarWidth, collarSpring, collarPoint, fallCurve, collarEnd]
     ops:
       - collar:
           target: coat.jacketNeck.back + coat.jacketNeck.front
           spring: target * collarSpring
+          turn: if(fallCurve > 0, fallCurve, null)
           width: neck * collarWidth
           point: neck * collarPoint
+          end: if(collarEnd > 0, coat.jacketNeck.notch * collarEnd, null)
           nr: 4
 
-  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase] }
-  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase] }
+  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase] }
+  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase] }
 
   # Set-in flap pockets: flap, jet and bag each
   hipFlap: { part: setInPocket, after: [backBase, frontBase], key: hip, piece: flap, nr: 7, label: hipFlap, if: pockets }

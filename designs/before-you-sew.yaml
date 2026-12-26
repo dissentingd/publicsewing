@@ -649,6 +649,14 @@ designs:
 
   # ===== Fitted tops =====
   shell-top: { family: fitted-top }
+  peasant-blouse:
+    family: gathered-dress
+    noun: blouse
+    cloth: "A light, soft cotton, linen or viscose, such as lawn, voile or gauze. Stiff cloth stands out instead of gathering."
+    closures: ["elastic about 1 cm wide for the neck and sleeves, or eyelets and a cord for the neck"]
+    interface: []
+    mark: "Copy the notches: one on the front of each sleeve, two on the back. The two edges look alike."
+    scrap: "Sew a short bias casing on a curve and pull your elastic through it."
   cowl-top:
     family: fitted-top
     cloth: "A soft woven that drapes, such as crêpe, viscose or silk. In crisp cloth, the cowl stands up instead of falling in folds."

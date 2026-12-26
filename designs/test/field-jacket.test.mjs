@@ -19,6 +19,7 @@ const patches = (pattern) => {
 
 testJacket('field jacket', FieldJacket, {
   default: {},
+  tailoredSleeve: { sleeveCut: 'tailored' },
   plain: { breastPockets: false, pocketFlaps: false, pocketShape: 'rounded', buttons: 4, flyFront: false },
   long: { lengthBelowWaist: 0.45, flare: 0.05, pockets: true, lowerPockets: false },
 }, patches)
