@@ -62,6 +62,7 @@ edge into an elbow dart. The way ours turns, where the elbow falls and every num
   has no waist seam; ours keeps it.
 - **Jumper dress:** a deep square neck to wear over a blouse, and a flared A-line skirt (a jumper is
   often gored; ours isn't).
+- **Long sleeves** (`long-sleeves`, 2026-12-26): close sleeves to the wrist, bent at the elbow (see "The bent sleeve").
 - **Empire-waist dress:** the gathered skirt joins the short bodice directly below the bust;
   `dressJoinShift` is -12% of waist to seat. There is no separate midriff.
 - **Drop-waist dress:** the darted bodice extends to a join 65% of waist to seat below the natural

@@ -109,6 +109,10 @@ variants:
     name: Jumper dress
     description: A deep square neck to wear over a blouse, and a flared A-line skirt.
     options: { neckShape: square, neckWiden: 0.1, neckDepth: 0.5, backNeckDepth: 0.17, hemFlare: 0.1, skirtLength: 0.5 }
+  long-sleeves:
+    name: Long sleeves
+    description: "Close sleeves to the wrist that bend with the arm: a small dart at each elbow brings the forearm forward."
+    options: { sleeves: true, sleeveShape: elbow }
   empire:
     name: Empire-waist dress
     description: A gathered skirt joined directly to the bodice below the bust.
