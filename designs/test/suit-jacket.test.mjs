@@ -17,6 +17,41 @@ const variants = {
 
 const front0 = (pattern) => pattern.parts[0]['jacket.front'].points
 
+// The sleeve angle: the sleeve is cut the same, and its four cap marks move round it together, the same way
+for (const [name, measurements] of Object.entries(sets)) {
+  test(`jacket sleeve angle: ${name}`, () => {
+    for (const sleeveCut of ['tailored', 'simple']) {
+      const draft = (sleeveAngle) => {
+        const pattern = new Jacket({ measurements, sa: 10, options: { sleeveAngle, sleeveCut } }).draft()
+        const store = checkClean(pattern)
+        const [ts, us] = ['topsleeve', 'undersleeve'].map((k) => pattern.parts[0][`militaryblouse.${k}`])
+        const at = (part, id) => part.snippets[id].anchor
+        return {
+          marks: store.get(['sleeve', 'seams']).marks,
+          outline: [ts, us].map((x) => x.paths.seam.asPathstring()).join(),
+          top: ['crown', 'capBack', 'capFront'].map((id) => at(ts, id)),
+          under: at(us, 'capUnderarm'),
+        }
+      }
+      const plain = draft(0)
+      const armhole = plain.marks.b + plain.marks.f + plain.marks.u - plain.marks.ease
+      for (const sleeveAngle of [-10, 10]) {
+        const d = draft(sleeveAngle)
+        const turn = (armhole * sleeveAngle) / 360
+        assert.equal(d.outline, plain.outline, 'the sleeve is cut the same')
+        // Forward: toward the front (left) over the top, toward the back at the underarm
+        const moved = (q, was) => {
+          assert.equal(Math.sign(q.x - was.x), -Math.sign(turn), 'over the top')
+          near(q.dist(was), Math.abs(turn), Math.abs(turn) * 0.1, 'as far as the angle')
+        }
+        d.top.forEach((q, i) => moved(q, plain.top[i]))
+        assert.equal(Math.sign(d.under.x - plain.under.x), Math.sign(turn), 'at the underarm')
+        near(d.under.dist(plain.under), Math.abs(turn), Math.abs(turn) * 0.1, 'as far as the angle')
+      }
+    }
+  })
+}
+
 for (const [v, options] of Object.entries(variants)) {
   for (const [name, measurements] of Object.entries(sets)) {
     test(`jacket (${v}): ${name}`, () => {

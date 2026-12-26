@@ -1498,6 +1498,13 @@ options:
   tailoredCapEase:
     title: Tailored sleeve cap ease
     description: Extra length in the tailored sleeve's cap, eased in over the crown, as a share of the armhole.
+  sleeveAngle:
+    title: Sleeve angle
+    description: >
+      Turns the sleeve in the armhole for arms that hang forward or back. Raise it if the arm hangs forward and the sleeve
+      drags across it; lower it if the arm hangs back. Only the marks around the sleeve's top move: sew them to the
+      same places on the garment. In degrees round the armhole; the sleeve swings about half as far, so 10 moves
+      its hem about 5 cm on a man's size.
   sleeveVent:
     title: Sleeve vent
     description: A buttoned vent at the hem of the sleeve's back seam.

@@ -15,6 +15,7 @@ about:
 block: bent
 
 options:
+  sleeveAngle: { deg: 0, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks
   fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
@@ -107,8 +108,8 @@ pieces:
   # Two-piece coat sleeve ("similar to the sack coat sleeve"): FreeSewing's two-part sleeve,
   # fitted to the armhole
   # Cut again from lining when a design lines the body (`lining`, off here)
-  topsleeve: { part: library, from: topsleeve, after: [back, front], options: [sleeveLengthBonus, lining], lining: lining }
-  undersleeve: { part: library, from: undersleeve, after: [back, front], options: [sleeveLengthBonus, lining], lining: lining }
+  topsleeve: { part: library, from: topsleeve, after: [back, front], options: [sleeveLengthBonus, lining, sleeveAngle], lining: lining }
+  undersleeve: { part: library, from: undersleeve, after: [back, front], options: [sleeveLengthBonus, lining, sleeveAngle], lining: lining }
 
   # Welt pockets: a welt (cut on the fold) and two bag pieces per opening
   breastWelt: { part: welt, after: front, key: breast, nr: 8, if: breastPockets }

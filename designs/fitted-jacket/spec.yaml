@@ -18,6 +18,7 @@ about:
 block: breanna
 
 options:
+  sleeveAngle: { deg: 0, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks
   # Fit (Breanna's own options, with a jacket's ease)
   chestEase: { pct: 14, min: 5, max: 25, of: chest, menu: fit }
   # Breanna's waist is drafted looser than the tailored jacket's: the CB and under-arm seams take
@@ -168,8 +169,8 @@ pieces:
   facing: { part: jacketPanel, after: [backBase, frontBase], panel: facing, nr: 5, label: facing, cut: 2 }
 
   # Two-piece sleeve: FreeSewing's two-part sleeve, fitted to the jacket's armhole
-  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase], lining: lining }
-  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase], lining: lining }
+  topsleeve: { part: library, from: topsleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase, sleeveAngle], lining: lining }
+  undersleeve: { part: library, from: undersleeve, after: [backBase, frontBase], options: [sleeveCut, tailoredCapEase, sleeveAngle], lining: lining }
 
   # Back-neck facing and lining (the side panels and sleeves are cut in lining too, above)
   backNeckFacing: { part: jacketPanel, after: [backBase, frontBase], panel: backNeckFacing, nr: 9, label: backNeckFacing }

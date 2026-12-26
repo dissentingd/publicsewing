@@ -111,7 +111,7 @@ pieces:
     part: library
     from: topsleeve
     after: [back, front]
-    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, lining, sleeveVent, sleeveVentLength, sleeveVentWidth, sleeveButtons]
+    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, sleeveAngle, lining, sleeveVent, sleeveVentLength, sleeveVentWidth, sleeveButtons]
     lining: lining
     vent: { if: sleeveVent, length: wrist * sleeveVentLength, width: wrist * sleeveVentWidth, buttons: sleeveButtons }
   undersleeve:
@@ -119,7 +119,7 @@ pieces:
     part: library
     from: undersleeve
     after: [back, front]
-    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, lining, sleeveVent, sleeveVentLength, sleeveVentWidth]
+    options: [sleeveLengthBonus, sleeveCut, tailoredCapEase, sleeveAngle, lining, sleeveVent, sleeveVentLength, sleeveVentWidth]
     lining: lining
     vent: { if: sleeveVent, length: wrist * sleeveVentLength, width: wrist * sleeveVentWidth }
 
