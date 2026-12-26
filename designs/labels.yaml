@@ -1480,7 +1480,7 @@ options:
     description: Cut width of the waistband and sash, folded in half, as a share of the chest.
   flyFront:
     title: Fly front
-    description: Hide the buttons' holes in a strip sewn behind the right front.
+    description: Hides the buttons. Their buttonholes are in a strip sewn behind the front that laps over.
   flyLap:
     title: Fly strip width
     description: Width of the fly strip, as a share of the button lap.

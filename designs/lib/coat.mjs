@@ -612,6 +612,76 @@ export function placeZip({ points, paths, Path, Point, snippets, Snippet, store 
 }
 
 /**
+ * A fly front on a single-breasted coat, after `placeButtons`: the buttons are hidden, their buttonholes in a strip
+ * (`coatFlyPart`) sewn behind the buttonhole front. Marks the strip's stitching on the front, `width` in from the
+ * edge, from half the lap above the top button (never above the neckline) to half the lap below the last, then
+ * slanting down to the edge below the strip; notches on the edge at each end of the strip. Store: `coat.fly` { w, top, bottom }.
+ */
+export function placeFly({ points, paths, Path, Point, snippets, Snippet, store }, { width }) {
+  const { ext } = store.get('coat.frontEdge')
+  const b = store.get('coat.buttons')
+  const top = Math.max(b.top - ext / 2, points.edgeNeck.y + 5)
+  const bottom = Math.min(b.bottom + ext / 2, points.cornerTop.y - 5)
+  const at = (y, x) => new Point(x - frontShift(store, y), y)
+  const inner = -ext + width
+  paths.flyStitch = new Path().move(at(top, inner))
+  for (const y of [points.armhole.y, points.cfWaist.y]) if (y > top && y < bottom) paths.flyStitch.line(at(y, inner))
+  paths.flyStitch = paths.flyStitch.line(at(bottom, inner)).line(at(Math.min(bottom + width * 0.6, points.cornerTop.y), -ext)).addClass('mark dashed')
+  // The strip's front edge is the coat's own between them (bowed out for a stout figure)
+  const edge = paths.edge.split(paths.edge.intersectsY(top)[0] ?? at(top, -ext))[1]
+  const outer = edge.split(edge.intersectsY(bottom)[0] ?? at(bottom, -ext))[0]
+  snippets.flyTop = new Snippet('notch', outer.start())
+  snippets.flyBottom = new Snippet('notch', outer.end())
+  const inside = new Path().move(at(bottom, inner))
+  for (const y of [points.cfWaist.y, points.armhole.y]) if (y > top && y < bottom) inside.line(at(y, inner))
+  inside.line(at(top, inner))
+  store.set('coat.fly', { w: width, top, bottom, outer, inside })
+}
+
+/** A coat's fly (after `placeFly`): the strip with the hidden buttonholes on CF, cut 2 (the fly and its facing) */
+export function coatFlyPart({ name, after, nr, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: (sh) => {
+      const { paths, Path, Point, points, store, sa, macro, snippets, options, part } = sh
+      if (!enabled(options)) return part.hide()
+      const { w, top, bottom, outer, inside } = store.get('coat.fly')
+      const b = store.get('coat.buttons')
+      const local = (path) => {
+        const p = new Path()
+        const q = (o) => new Point(o.x, o.y)
+        for (const op of path.ops) {
+          if (op.type === 'move') p.move(q(op.to))
+          else if (op.type === 'line') p.line(q(op.to))
+          else if (op.type === 'curve') p.curve(q(op.cp1), q(op.cp2), q(op.to))
+        }
+        return p
+      }
+      paths.edge = local(outer)
+      points.topEdge = paths.edge.start()
+      points.bottomEdge = paths.edge.end()
+      const inner = local(inside)
+      paths.seam = paths.edge.clone().line(inner.start()).join(inner).close().unhide().addClass('fabric')
+      paths.edge.hide()
+      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+      placeButtons(sh, { ...b, buttonholes: true })
+      store.set('coat.buttons', b)
+      for (const id in snippets) if (/^button\d/.test(id)) delete snippets[id]
+      for (const id in snippets) if (/^buttonhole/.test(id)) snippets[id].attr('data-rotate', 90)
+      const mid = inner.end().x - w * 0.55
+      macro('grainline', { from: new Point(points.bottomEdge.x + w * 0.45, bottom - 20), to: new Point(mid, top + 20) })
+      store.cutlist.setCut([
+        { cut: 2, from: 'fabric' },
+        { cut: 1, from: 'interfacing' },
+      ])
+      title(macro, { at: new Point(points.topEdge.x + w * 0.2, top + (bottom - top) * 0.3), nr, title: 'fly', scale: 0.3, rotation: 90 })
+      return part
+    },
+  }
+}
+
+/**
  * A shirt's cuff, cut 2 and folded: round the wrist (`size(sh)`: { length, depth, lap }),
  * `length` plus `lap` past the sleeve's opening, buttoned there; the sleeve's hem (store
  * `coat.sleeve.hem`) is pleated into it.

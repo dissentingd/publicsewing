@@ -916,6 +916,9 @@ Written from each design's `spec.yaml` and `BRIEF.md` at its defaults, like the 
 > a hem band, a hood, a turn-down collar, visible quilting stitches on the outside, a zip, patch or chest
 > pockets, fur trim, snaps, logos, a person.
 
+### raincoat.fly-front: Raincoat, fly front
+> **No buttons show anywhere on the coat.** The front closes edge over edge, and **one line of topstitching** runs down the overlapping front from the neck to the hips, parallel to the edge, then slants in to it. Buttoned right up to the neck under a small two-part collar: no lapels, a stand with a turned-down leaf above it. A plain, loose **raincoat** in fawn or olive rainproof cotton, to **just below the knee**, close through the shoulders and widening to a **very full hem** that hangs in soft folds from the seams, not gathers. **One slanted welt pocket on each hip**, its top toward the center. Plain set-in sleeves with no straps. Shown flat on an invisible form, front view, for a boy of about twelve.
+
 ### winter-coat.funnel: Winter coat, funnel neck
 > **A tall plain funnel collar standing straight up to the chin, closed by exactly two buttons, one above the other, in
 > line with the coat's own buttons.** **Exactly four buttons** down the coat below it, from just under the neck to the hips.
