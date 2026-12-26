@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url'
 import { loadDesign, measurementSet } from '../tools/render.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
 import { crossings } from './outline-checks.mjs'
+import { only } from './only.mjs'
 
 const known = {
-  pinafore: ['frontYoke'], // at the smallest children's sizes
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -22,11 +22,11 @@ test('a bow-tie outline is seen to cross itself, a square is not', () => {
   assert.equal(crossings(outline([[0, 0], [10, 0], [10, 10], [0, 10]])).length, 0)
 })
 
-for (const name of readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml')))) {
+for (const name of only(readdirSync(root).filter((d) => existsSync(join(root, d, 'spec.yaml'))))) {
   test(`outlines don't cross: ${name}`, async () => {
     const Design = await loadDesign(name)
     const found = new Set()
-    for (const size of ['cisFemaleAdult34', 'cisMaleAdult42', 'stoutMale48', 'usdaGirlC5']) {
+    for (const size of ['cisFemaleAdult34', 'cisMaleAdult32', 'cisMaleAdult38', 'cisMaleAdult42', 'stoutMale48', 'usdaGirlC5']) {
       const pattern = new Design({ measurements: measurementSet(size), sa: 10 }).draft()
       for (const p of pieces(pattern)) {
         const at = crossings(pattern.parts[0][p.id].paths.seam)

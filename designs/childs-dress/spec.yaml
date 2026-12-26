@@ -31,6 +31,8 @@ options:
   buttons: { count: 10, min: 3, max: 14, menu: style }
   # Figures 38-39: the flat collar
   neckFinish: { dflt: collar, list: [binding, band, collar, flat], menu: style }
+  fallCurve: { deg: 0, menu: false } # the shift dress's collar curve hasn't been tried on this collar
+  collarSpring: { menu: style }
   # A true flat collar (`flat`), ours: traced from the neck, with rounded ends
   flatCollarWidth: { pct: 17, min: 10, max: 32, of: neck, menu: style }
   flatCollarLap: { deg: 10, min: 0, max: 20, menu: advanced }
@@ -50,6 +52,9 @@ options:
   gathers: { pct: 140, min: 100, max: 200, menu: style } # "widened for gathers by drawing it as wide as may be desired"
 
 pieces:
+  # The sash's place, at the waist
+  frontBase: { addOps: [{ store: { key: yoke.frontBand, value: { y: yoke.front.waistY }, if: sash } }] }
+  backBase: { addOps: [{ store: { key: yoke.backBand, value: { y: yoke.back.waistY }, if: sash } }] }
   sleeve: { part: yokeSleeve, after: [backBase, frontBase], nr: 5, options: [sleevePuff] }
   # The opening's facing: a straight strip down the extension, neck to hem
   openingFacing:

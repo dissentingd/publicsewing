@@ -107,8 +107,12 @@ export function draftSidePanelLayout(sh, a) {
     const [below, above] = r.scye.split(Z)
     return { Z, below, above }
   }
-  const bz = cut(bk, a.backSeamAt)
-  const fz = cut(fr, a.frontSeamAt)
+  // The side panel's two sides of the armhole need room between them for their allowances. A narrow chest's
+  // armhole nearly closes over the panel: its seams then leave it lower down, both by the same share
+  let [bz, fz] = [cut(bk, a.backSeamAt), cut(fr, a.frontSeamAt)]
+  const tilt = Math.atan2(-sth, 1 + cth) // of the panel's middle, off straight down
+  const across = () => (T(fz.Z).x - bz.Z.x) * Math.cos(tilt) - (T(fz.Z).y - bz.Z.y) * Math.sin(tilt)
+  for (let k = 0.95; across() < 24 && k > 0.3; k -= 0.05) [bz, fz] = [cut(bk, a.backSeamAt * k), cut(fr, a.frontSeamAt * k)]
 
   // ---- the seams, armhole to waist ----
   // Back: over the shoulder blade to the waist dart

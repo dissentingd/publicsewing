@@ -1,5 +1,6 @@
 // Dresses on FreeSewing's Bella bodice block (blocks/bella.mjs): reshape its neckline, record its
 // waist seam, and the skirt joined to it at the waist (BUILD_QUEUE K4, 2026-11-11).
+import { sleeveGrain } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
 import { polygonPart } from './flat.mjs'
 
@@ -232,7 +233,12 @@ export function draftStraplessPanel(sh, { panel, bustTopRise = 0, backTopDrop = 
   const y = reference + (back ? backTopDrop : -bustTopRise)
   const hits = outline.intersectsY(y).sort((a, b) => a.x - b.x)
   if (hits.length < 2) throw new Error(`${panel} strapless line misses panel`)
-  const left = hits[0], right = hits[hits.length - 1]
+  const left = hits[0]
+  let right = hits[hits.length - 1]
+  // The side seam above the waist: the front's top edge slopes from the princess seam down to
+  // where the back's ends, so the two sew together
+  if (panel === 'backOutside') store.set('strapless.side', points.waistSide.dist(right))
+  if (panel === 'frontOutside') right = points.sideHem.shiftTowards(points.armhole, store.get('strapless.side'))
   const [first, second] = outline.split(left)[0].length() < outline.split(right)[0].length()
     ? [left, right] : [right, left]
   const suffix = outline.split(second)[1]
@@ -253,7 +259,7 @@ export function draftStraplessPanel(sh, { panel, bustTopRise = 0, backTopDrop = 
     const waistMid = new Point((waistHits[0].x + waistHits[waistHits.length - 1].x) / 2, waistY)
     paths.boningChannel = new Path().move(topMid).line(waistMid).attr('class', 'help')
   }
-  store.cutlist.addCut({ cut: 2, from: 'lining' })
+  store.cutlist.addCut(panel === 'frontInside' ? { cut: 1, from: 'lining', onFold: true } : { cut: 2, from: 'lining' })
   store.set(`strapless.${panel}`, { top: left.dist(right), y })
 }
 
@@ -304,11 +310,12 @@ export function draftHalterBodice(sh, { which, strapWidth = 30, backTopDrop = 0 
  * With `seat` (mm, the whole hip round with its ease) the side seam is shaped as a long tunic's:
  * in at the waist, out to a quarter of `seat` at `hipDepth` below it, then straight (plus `flare`)
  * to the hem; `dartLength` (mm below the waist) sets where the waist dart closes, `slit` (mm up from
- * the hem) and `zip` (mm down from the waist) notch the side seam. Back and front are drafted in
+ * the hem) and `zip` (mm down from the waist) notch the side seam. `fold`: a back in one piece, folded
+ * down its centre. Back and front are drafted in
  * either order: the second matches its side seam's length below the hip to the first's. */
 export function draftBodiceHip(sh, args) {
   if (args.seat > 0) return draftBodiceTunic(sh, args)
-  const { which, length, flare = 0, zip = 0 } = args
+  const { which, length, flare = 0, zip = 0, dartTo = 0 } = args
   const { points, paths, Path, Point, Snippet, snippets, store } = sh
   const front = which === 'front'
   const center = front ? points.cfHem : points.waistCenter
@@ -323,11 +330,21 @@ export function draftBodiceHip(sh, args) {
   points.hipSide = hemSide
   const base = paths.seam
   const upper = base.split(side)[1]
-  const lowerTip = hasDart ? new Point((left.x + right.x) / 2, (left.y + right.y) / 2 + length * 0.7) : null
+  // `dartTo` (mm below the waist): where the dart closes, if past the hem, it runs off a short hem open
+  const open = hasDart && dartTo > length
+  const lowerTip = hasDart ? new Point((left.x + right.x) / 2, (left.y + right.y) / 2 + (open ? dartTo : length * 0.7)) : null
   if (lowerTip) {
     points.hipDartTip = lowerTip
     const dart = base.split(left)[1].split(right)[0]
-    paths.waistDart = new Path().move(lowerTip).line(left).join(dart).line(lowerTip).close().addClass('mark dashed')
+    if (open) {
+      const onHem = (leg) => {
+        const at = new Path().move(leg).line(lowerTip).intersects(new Path().move(hemCenter).line(hemSide))[0]
+        if (!at) throw new Error('waist dart misses the hem')
+        return at
+      }
+      ;[points.hemDartLeft, points.hemDartRight] = [onHem(left), onHem(right)]
+      paths.waistDart = new Path().move(points.hemDartLeft).line(left).join(dart).line(points.hemDartRight).addClass('mark dashed')
+    } else paths.waistDart = new Path().move(lowerTip).line(left).join(dart).line(lowerTip).close().addClass('mark dashed')
   }
   // The dart is an internal closed diamond. The outside runs straight through the waist.
   const outline = new Path().move(hemCenter).line(hemSide).line(side).join(upper).line(hemCenter).close().attr('class', 'fabric')
@@ -341,13 +358,13 @@ export function draftBodiceHip(sh, args) {
     points.zipEnd = new Point(top.x + ((hemCenter.x - top.x) * (y - top.y)) / (hemCenter.y - top.y), y)
     snippets.zipEnd = new Snippet('notch', points.zipEnd)
   }
-  store.set(`bodice.hip.${which}`, { side: side.dist(hemSide), hem: hemCenter.dist(hemSide), dart: hasDart ? left.dist(lowerTip) - right.dist(lowerTip) : 0, zip })
+  store.set(`bodice.hip.${which}`, { side: side.dist(hemSide), hem: hemCenter.dist(hemSide), dart: hasDart ? left.dist(lowerTip) - right.dist(lowerTip) : 0, hemDart: open ? points.hemDartLeft.dist(points.hemDartRight) : 0, zip })
 }
 
 const baseHasPoint = (path, point) => path.divide().some((segment) => segment.end().sitsRoughlyOn(point))
 
-function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLength, slit = 0, zip = 0 }) {
-  const { points, paths, Path, Point, sa, store, Snippet, snippets } = sh
+function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLength, slit = 0, zip = 0, fold = false }) {
+  const { points, paths, Path, Point, sa, store, Snippet, snippets, macro } = sh
   const front = which === 'front'
   const other = front ? 'back' : 'front'
   const center = front ? points.cfHem : points.waistCenter
@@ -379,6 +396,11 @@ function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLe
   }
   const outline = new Path().move(hemCenter).line(hemSide).line(hipSide).line(side).join(upper).line(hemCenter).close().attr('class', 'fabric')
   paths.seam = outline
+  if (fold) {
+    // Bella's back is cut in two; here its centre, one straight line from the neck to the hem, is the fold
+    macro('rmgrainline')
+    macro('cutonfold', { from: points.neckCb, to: hemCenter, grainline: true })
+  }
   allowanceOffFold(sh, outline)
   // Notches on the side seam: the slit's top, the zip's end (a waist to hem path either way)
   const down = new Path().move(side).line(hipSide).line(hemSide)
@@ -401,12 +423,16 @@ function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLe
  * Stores `bodice.sleeve` { cap, underarm: [back, front], hem }
  */
 export function draftBodiceSleeve(sh, { length = 0, hem = 2.5 }) {
-  const { points, paths, Path, Point, sa, store } = sh
+  const { points, paths, Path, Point, sa, store, macro } = sh
   if (length > 0) {
     const y = Math.min(points.wristLeft.y, Math.max(points.sleeveTip.y + length, points.bicepsLeft.y + 30))
     const at = (a, b) => new Point(a.x + ((b.x - a.x) * (y - a.y)) / (b.y - a.y), y)
     points.wristLeft = at(points.bicepsLeft, points.wristLeft)
     points.wristRight = at(points.bicepsRight, points.wristRight)
+    // The block's grain line runs on to the wrist: draw it again on what is left
+    sleeveGrain({ macro, Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: y })
+    // For the title, which a design's `brand` puts on after this (the long sleeve's place is off the piece)
+    points.title = new Point(points.sleeveTip.x, points.sleeveTip.y + (y - points.sleeveTip.y) * 0.4)
   }
   const cap = paths.sleevecap
   const hemBase = new Path().move(points.wristLeft).line(points.wristRight)
@@ -457,7 +483,9 @@ export function dressSkirtPart({ name, after, nr, label, which, enabled, shape, 
         const s = Math.min(D / 3, 20)
         const d = D - s
         const hem = top + (style === 'aline' ? flare : 0)
-        const x = Math.min(Math.max(w.dartX, d / 2 + 20), top - s - d / 2 - 20)
+        // Its leg nearer the centre as far along as the bodice dart's, so that the two darts meet once closed
+        const at = w.dart ? w.dartX - w.dart / 2 + d / 2 : w.dartX
+        const x = Math.min(Math.max(at, d / 2 + 20), top - s - d / 2 - 20)
         const tipY = waistToSeat * dartDepth
         pts = [[0, 0]]
         if (d > 1) {

@@ -311,6 +311,7 @@ export const suitPiecePart = ({ name, after, piece, nr, label, enabled = () => t
       snippets.buttonhole = new Snippet('buttonhole', P(ext, hgt * 1.5))
       snippets.button = new Snippet('button', P(l - ext, hgt * 1.5))
       at = P(l * 0.3, hgt * 0.3)
+      grain = [P(l * 0.12, hgt * 1.75), P(l * 0.88, hgt * 1.75)]
       cut = 1
       return done({ length: l - 2 * ext, height: hgt })
     }
@@ -323,20 +324,21 @@ export const suitPiecePart = ({ name, after, piece, nr, label, enabled = () => t
  * - `points`: [[x, y], ...] the seam line, in order;
  * - `allowance`: per edge (from points[i] to points[i + 1]), in seam allowances (default 1);
  * - `fold`: the index of the edge cut on the fold (no allowance, a fold line);
- * - `notches`, `buttons`, `buttonholes`: [[x, y], ...], a buttonhole's third number turning it (90: across the page); `lines`: [[[x, y], [x, y]], ...] marks
+ * - `notches`, `buttons`, `buttonholes`, `eyelets`: [[x, y], ...], a buttonhole's third number turning it (90: across the page); `lines`: [[[x, y], [x, y]], ...] marks
  *   (a pocket's place, a fold).
  * - `grain`: [[x, y], [x, y]], the grainline's ends, for a piece not cut on the straight (a bias-cut
- *   churidar); by default it runs up the middle.
+ *   churidar); by default it runs up the middle, or with `lengthwise` along the piece (a strap, belt or
+ *   tie). Elastic has none.
  * Its edges' lengths go to `polygon.<piece>` (`edges`, `width`, `height`). Its corners are points
  * `c0`... in order and `r1`... from the last, for pattern-map anchors.
  */
-export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabric', enabled = () => true, shape }) => ({
+export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabric', lengthwise = false, enabled = () => true, shape }) => ({
   name,
   after,
   draft: (sh) => {
     const { paths, Path, Point, snippets, Snippet, store, sa, macro, options, part } = sh
     if (!enabled(options)) return part.hide()
-    const { points: pts, allowance = [], fold = -1, notches = [], buttons = [], buttonholes = [], lines = [], grain } = shape(sh)
+    const { points: pts, allowance = [], fold = -1, notches = [], buttons = [], buttonholes = [], eyelets = [], lines = [], grain } = shape(sh)
     const n = pts.length
     const dist = pts.map((_, i) => (i === fold ? 0 : (allowance[i] ?? 1) * sa))
     drawPolygon(sh, pts, sa ? dist : undefined)
@@ -351,6 +353,7 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
       snippets[`buttonhole${i}`] = new Snippet('buttonhole', new Point(p[0], p[1]))
       if (p[2]) snippets[`buttonhole${i}`].attr('data-rotate', p[2])
     })
+    eyelets.forEach((p, i) => p.length === 2 && p.every(Number.isFinite) && (snippets[`eyelet${i}`] = new Snippet('eyelet', new Point(...p))))
     // (a line with a null coordinate is left out, as a notch is)
     const drawn = (p) => p.length === 2 && p.every(Number.isFinite)
     lines.forEach(([a, b], i) => drawn(a) && drawn(b) && (paths[`mark${i}`] = new Path().move(new Point(...a)).line(new Point(...b)).addClass('mark dashed')))
@@ -363,7 +366,11 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
       height: y1 - y0,
     })
     if (grain) macro('grainline', { from: new Point(...grain[0]), to: new Point(...grain[1]) })
-    else macro('grainline', { from: new Point((x0 + x1) / 2, y1 - 15), to: new Point((x0 + x1) / 2, y0 + 15) })
+    else if (lengthwise) macro('grainline', { from: new Point(x0 + (x1 - x0) * 0.12, y0 + (y1 - y0) * 0.78), to: new Point(x0 + (x1 - x0) * 0.88, y0 + (y1 - y0) * 0.78) })
+    else if (material !== 'elastic') {
+      const margin = Math.min(15, (y1 - y0) * 0.15)
+      macro('grainline', { from: new Point((x0 + x1) / 2, y1 - margin), to: new Point((x0 + x1) / 2, y0 + margin) })
+    }
     store.cutlist.setCut({ cut, from: material, onFold: fold >= 0 })
     title(macro, { at: new Point(x0 + (x1 - x0) * 0.15, y0 + (y1 - y0) * 0.3), nr, title: label ?? name.split('.').pop(), scale: Math.min(0.4, (x1 - x0) / 300) })
     return part

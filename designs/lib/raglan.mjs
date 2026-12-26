@@ -112,12 +112,12 @@ const mapPath = (path, Path, f) => {
 
 /**
  * Place `which` side's shoulder section (store `raglan.<which>`) on the sleeve: matched at that
- * side's notch with its shoulder point on the sleeve's centre line, above the cap, outside the
- * sleeve. Returns { s (shoulder point), afterArm (shoulder point -> neck point -> raglan neck
+ * side's notch with its shoulder point on the over-arm line (`centre`, the sleeve's centre line unless
+ * given), above the cap, outside the sleeve. Returns { s (shoulder point), afterArm (shoulder point -> neck point -> raglan neck
  * -> notch), cap (this side's half of the cap, from the biceps to the notch), hps and
  * raglanNeck (the neck point and the raglan line's top, placed on the sleeve) }.
  */
-function placeSection({ points, paths, Path, Point, store }, which) {
+export function placeSection({ points, paths, Path, Point, store }, which, centre = 0) {
   const r = store.get(`raglan.${which}`)
   const front = which === 'front'
   const notch = front ? points.frontNotch : points.backNotch
@@ -128,7 +128,7 @@ function placeSection({ points, paths, Path, Point, store }, which) {
     const vx = mirror ? -v.x : v.x
     const rr = Math.hypot(vx, v.y)
     const phi = Math.atan2(v.y, vx)
-    const c = Math.max(-1, Math.min(1, -notch.x / rr))
+    const c = Math.max(-1, Math.min(1, (centre - notch.x) / rr))
     for (const theta of [Math.acos(c) - phi, -Math.acos(c) - phi]) {
       const f = placement(Point, r.A, notch, theta, mirror)
       const s = f(r.shoulder)
@@ -138,6 +138,7 @@ function placeSection({ points, paths, Path, Point, store }, which) {
       if (!best || top < best.top) best = { f, section, top, s, theta, mirror }
     }
   }
+  if (!best) return null // no such placement
   const unplace = (q) => {
     const dx = q.x - notch.x
     const dy = q.y - notch.y
@@ -146,6 +147,42 @@ function placeSection({ points, paths, Path, Point, store }, which) {
     return new Point(r.A.x + (best.mirror ? -x : x), r.A.y + y)
   }
   return { s: best.s, afterArm: best.section.split(best.s)[1], cap: front ? capFront : capBack, hps: best.f(r.neckPoint), raglanNeck: best.f(r.raglanNeck), unplace }
+}
+
+/**
+ * Where the over-arm line meets the shoulders. A front made longer or shorter than the back (blocks/fit.mjs) would
+ * leave the seam's two sides unequal on the sleeve's centre line, so the line's top moves across until they match.
+ * 0, the centre line, on a body as FreeSewing drafts it.
+ */
+function overarmCentre(sh) {
+  if (!sh.store.get(['fit', 'moved'], false)) return 0
+  const wrist = sh.points.centerWrist
+  const gap = (x) => {
+    const [f, b] = [placeSection(sh, 'front', x), placeSection(sh, 'back', x)]
+    return f && b ? f.s.dist(wrist) - b.s.dist(wrist) : null
+  }
+  // Out from the centre line, a little at a time, on whichever side closes the gap
+  const most = Math.abs(sh.points.bicepsRight.x) * 0.3
+  const start = gap(0)
+  for (const way of [1, -1]) {
+    let last = 0
+    for (let x = 2; x <= most; x += 2) {
+      const g = gap(way * x)
+      if (g === null) break
+      if (Math.sign(g) !== Math.sign(start)) {
+        let [near, far] = [last, x]
+        for (let i = 0; i < 25; i++) {
+          const m = (near + far) / 2
+          if (Math.sign(gap(way * m)) === Math.sign(start)) near = m
+          else far = m
+        }
+        return (way * (near + far)) / 2
+      }
+      if (Math.abs(g) > Math.abs(start) + 0.01) break // going the wrong way
+      last = x
+    }
+  }
+  return 0
 }
 
 /** Two allowance runs meeting at an inward corner: each cut where they cross, so they don't loop */
@@ -259,7 +296,7 @@ export function raglanSleevePart({ name, after, which, nr, options = {}, hemSa =
       if (!enabled(o)) return part.hide()
       if (which === 'one') return oneSleeve(sh, nr, hemSa)
       const front = which === 'front'
-      const { s: shoulderSeamStart, afterArm, cap, hps, raglanNeck } = placeSection(sh, which)
+      const { s: shoulderSeamStart, afterArm, cap, hps, raglanNeck } = placeSection(sh, which, overarmCentre(sh))
       points.shoulder = shoulderSeamStart
       // Named for the 3D drape (drape/raglan.yaml): the neck edge runs between them
       points.hps = hps
@@ -308,8 +345,9 @@ export function raglanSleevePart({ name, after, which, nr, options = {}, hemSa =
 /** The one-piece raglan sleeve (raglanSleevePart with `which: 'one'`) */
 function oneSleeve(sh, nr, hemSa = 3) {
   const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
-  const fr = placeSection(sh, 'front')
-  const bk = placeSection(sh, 'back')
+  const centre = overarmCentre(sh)
+  const fr = placeSection(sh, 'front', centre)
+  const bk = placeSection(sh, 'back', centre)
   // Each side's run from the notch up the raglan line and round the neck to its neck point
   // (the neck point: the shoulder seam's far end, the first point past the shoulder point)
   const hpsOf = (afterArm) => afterArm.ops.map((op) => op.to).find((q) => q && q.dist(afterArm.start()) > 1)
@@ -322,7 +360,7 @@ function oneSleeve(sh, nr, hemSa = 3) {
   // The dart point: between the two shoulder points, moved square to the over-arm line onto
   // the line as far from both neck points, so the dart's legs match
   const [F, B] = [points.hpsFront, points.hpsBack]
-  const O = new Point(0, (fr.s.y + bk.s.y) / 2)
+  const O = new Point(centre, (fr.s.y + bk.s.y) / 2)
   const M = F.shiftFractionTowards(B, 0.5)
   const L = F.dist(B)
   const u = { x: -(B.y - F.y) / L, y: (B.x - F.x) / L } // along the perpendicular bisector

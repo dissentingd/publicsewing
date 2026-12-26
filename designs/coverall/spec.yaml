@@ -15,6 +15,7 @@ about:
   preview: cisMaleAdult38
 
 options:
+  legStance: { pct: 0, min: -3, max: 3, of: waistToFloor, menu: fit } # the hem moved out (feet apart) or in, the leg slanted from the crotch
   chestEase: { pct: 18, min: 10, max: 30, menu: fit } # outerwear starting fit, ours
   seatEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
   waistEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
@@ -80,12 +81,14 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          legStance: waistToFloor * legStance
           nr: 12
           dart: 0
           hemWidth: hemWidth
           hemSag: 0
           fly: waist * flyWidth
           flyLength: waistToSeat * 1.05
+          stand: chest * buttonExtension # laps as far as the body's front above it
           pocketTop: if(sidePockets, waistToSeat * 0.1, 0)
           pocketLength: if(sidePockets, waistToSeat * 0.6, 0)
           pocketWidth: seat * 0.08
@@ -98,6 +101,7 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          legStance: waistToFloor * legStance
           nr: 13
           matchOutseam: trousers.front.outseam
           dart: 0

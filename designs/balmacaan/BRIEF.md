@@ -42,6 +42,10 @@ A loose overcoat to below the knee with raglan sleeves:
 | Lining | Not given | `lining` off. The lining (from the peacoat) needs set-in sleeves |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Both of Simons' sleeves** (`raglanPieces`, 2026-11-01): the split sleeve (two pieces, an
   over-arm seam; the default) and the one-piece sleeve, the front and back halves joined down
   the over-arm line, the two shoulder seams becoming a dart from the neck. The dart's point is

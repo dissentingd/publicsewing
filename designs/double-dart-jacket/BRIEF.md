@@ -33,6 +33,8 @@ shawl collar, facings, lining and two-piece sleeve. Added for this jacket: a sec
 | Length, lap | As drawn, 1¼ in lap | The fitted jacket's: `lengthBelowWaist` 42%, `buttonExtension` 3.2% |
 
 ## Changes and what isn't modelled
+- **The second seam moves in on a narrow chest.** Where the armhole would cut across it, it starts nearer the
+  princess seam and runs straight down below the waist.
 - **The second seam doesn't open at the shoulder** (Mitchell's 1¼ in at 57–58): its top is a
   point, so the front shoulder still matches the back's.
 - **The shoulder width is Breanna's**, not 5½ in.
@@ -50,3 +52,6 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 3. E: join the facings (5) and their shawl collar at centre back, sew them to the front edges and outer collar, turn and press.
 4. F, G and C: sew each top sleeve (7) and under sleeve (8) together, then set the sleeves into the armholes, including the under-arm panels at their lower edges.
 5. H and BH: assemble the lining (10, 11) and attach it to the facings, finish the jacket and sleeve hems, then work the front buttonholes and sew on the buttons. This draft has no pockets.
+
+## Collar and sleeve (2026-12-26)
+The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md).

@@ -36,9 +36,12 @@ options:
   skirtLength: { pct: 45, min: 20, max: 90, menu: style }
   hemFlare: { pct: 3, min: 0, max: 10, menu: style }
   # Collar, sleeves, ties
-  neckFinish: { dflt: collar, list: [binding, band, collar], menu: style }
-  collarWidth: { pct: 21, min: 12, max: 30, of: neck, menu: style } # ours: a small flat collar
-  collarSpring: { pct: 18, min: 0, max: 25, menu: style } # ours: flat
+  neckFinish: { dflt: flat, list: [flat, collar, binding, band], menu: style }
+  collarWidth: { pct: 21, min: 12, max: 30, of: neck, menu: style } # ours: a turn-down collar, when chosen
+  collarSpring: { pct: 18, menu: false } # the slight curve, when fallCurve is 0
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # ours, CB to the front; 0: the slight curve
+  flatCollarWidth: { pct: 21, min: 10, max: 32, of: neck, menu: style } # ours
+  flatCollarLap: { deg: 10, min: 0, max: 20, menu: advanced } # ours: rolls just enough to hide its seam
   sleeves: { dflt: long, list: [long, short, none], menu: style }
   sleevePuff: { pct: 25, min: 0, max: 80, menu: style } # ours
   sleeveBandEase: { pct: 45, min: 5, max: 70, menu: style } # ours: passes the hand
@@ -60,6 +63,17 @@ pieces:
     cut: 2
     length: yoke.back.yokeY - yoke.back.neckY
     width: yoke.back.ext * 3
+  # A true flat collar, traced from the neck, its corners barely rounded
+  flatCollar:
+    part: flatCollar
+    after: [backBase, frontBase]
+    nr: 11
+    if: neckFinish == 'flat'
+    options: [neckFinish, flatCollarWidth, flatCollarLap]
+    measurements: [neck]
+    width: neck * flatCollarWidth
+    lap: flatCollarLap
+    round: neck * flatCollarWidth * 0.15
   tie:
     part: strip
     after: [backBase, frontBase]
@@ -85,8 +99,16 @@ variants:
 # The yoke garments' pattern map, with this design's pieces (SPEC.md, "Pattern map").
 patternMap:
   merge: true
-  pieces: { placket: null, openingFacing: 9, tie: 10 }
+  pieces: { placket: null, openingFacing: 9, tie: 10, flatCollar: 11 }
   codes:
+    D:
+      name: neckline and collar
+      stitch: SS
+      at:
+        - { part: frontYoke, between: [hps, neckFold], optional: true }
+        - { part: backYoke, between: [hps, neckFold], optional: true }
+        - { part: neckBand, path: neck, along: 0.5, optional: true }
+        - { part: flatCollar, path: neck, along: 0.4, optional: true }
     B:
       name: side seam
       stitch: SS

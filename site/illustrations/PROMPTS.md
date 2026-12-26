@@ -2350,3 +2350,49 @@ ribbed cowl, cuffs and hem, none of which the pattern has.
 > turned elastic, no snaps. Clean technical editorial illustration.
 >
 > Leave out: a person, a body shape, a skirt, sequins, cut-outs, tights, logos.
+
+## Shift dress sleeves (2026-12-25)
+
+### shift-dress.cap-sleeves: Shift dress, cap sleeves
+> A women's **simple shift dress** in plain cotton or linen (navy, rust or sage), **to the knee**, hanging **straight from
+> the shoulders** with **no waist seam and no waist shaping**, widening a little toward the hem. A **plain round neckline**,
+> finished flat. **Small cap sleeves**: each a short crescent that covers the point of the shoulder and **tapers to nothing
+> partway down the armhole**, so the underarm is bare. Clean edges with **no band**. Shown flat, front view.
+>
+> Leave out: sleeves that go round the arm, a sleeve band, puffed or gathered sleeves, ruffles, a collar, buttons on the front,
+> a belt, darts, pockets, a person.
+
+### shift-dress.bell-sleeves: Shift dress, bell sleeves
+> A women's **simple shift dress** in plain cotton or linen (navy, rust or sage), **to the knee**, hanging **straight from
+> the shoulders** with **no waist seam and no waist shaping**, widening a little toward the hem. A **plain round neckline**,
+> finished flat. **Bell sleeves**: smooth and ungathered at the shoulder, **flaring evenly to a wide, loose hem at
+> about the elbow**, falling in soft folds, with a narrow plain hem and **no band or cuff**. Shown flat, front view.
+>
+> Leave out: a seam or ruffle partway down the sleeve, puffed shoulders, cuffs, elastic, a collar, buttons on the front, a belt,
+> darts, pockets, a person.
+
+## Peasant blouse (2026-12-26)
+
+### peasant-blouse: Peasant blouse
+> A women's loose **peasant blouse** in light, soft white cotton, hip length. A **wide, round, scooped neckline gathered all
+> round into soft, even folds** on a narrow elastic casing, with a tiny frill-free edge. **Raglan sleeves**: a seam runs from each
+> underarm up **into the gathered neckline**, and there is **no shoulder seam**. **Long, full sleeves** gathered onto elastic
+> at the wrists, blousing a little over them. Straight, loose body with a plain hem. Shown flat, front view, plain background,
+> clean technical editorial illustration.
+>
+> Leave out: embroidery, lace, a yoke, a front opening, buttons, a tie, a frill at the neck, cuffs, a waist seam or belt, a person.
+
+### peasant-blouse.short-sleeves: Peasant blouse, short puffed sleeves
+> The same loose blouse in soft pale blue cotton: a wide, scooped neckline gathered all round on elastic, raglan seams running
+> into the neckline, no shoulder seam. **Short, very full puffed sleeves gathered onto elastic just above the elbow.** Plain hem
+> at the hip. Shown flat, front view, plain background, clean technical editorial illustration.
+>
+> Leave out: long sleeves, embroidery, lace, a yoke, buttons, a tie, cuffs, a waist seam or belt, a person.
+
+### peasant-blouse.drawstring: Peasant blouse, drawstring neck
+> The same loose white cotton blouse with long, full sleeves gathered at the wrists. The scooped neckline is gathered on a
+> **narrow fabric drawstring that comes out through two small eyelets at the centre front and ties in a bow**, its ends
+> hanging a little way down the front. Raglan seams run into the neckline. Shown flat, front view, plain background, clean
+> technical editorial illustration.
+>
+> Leave out: a front slit or opening, tassels, embroidery, lace, a yoke, buttons, cuffs, a waist seam or belt, a person.

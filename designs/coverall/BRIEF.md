@@ -19,7 +19,7 @@ The source joins a flat jacket body to flat two-piece trousers at the waist, add
 | Body fit | 18% chest ease, 15% waist and seat ease | `chestEase`, `waistEase`, `seatEase` |
 | Extra body length | 28% of waist to seat below the waist | `lengthBelowWaist` |
 | Trouser fit | 31% knee ease and 6% crotch drop | `kneeEase`, `crotchDrop` |
-| Front stand | 2% of chest | `buttonExtension` |
+| Front stand | 2% of chest, on the body and on the trouser front down to the end of the fly | `buttonExtension` |
 | Cuff | 20% of wrist depth, 30% fit allowance | `cuffDepth`, `cuffFit` |
 
 These are graded starting proportions. The body lower edge is eased into the trouser waist by about 1–15% over the checked child, adult and stout sets; distribute this at the waist join.
@@ -29,6 +29,9 @@ These are graded starting proportions. The body lower edge is eased into the tro
 `plain` omits the breast pockets and flaps while retaining the side trouser pocket bags.
 
 ## Changes and limitations
+
+- **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
+  from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 
 The flat source body is adapted from our existing shirt block, and the trouser is drafted from Titan. The sleeves are single-piece with a separate cuff, rather than the source's split sleeve and elbow tuck. The side pocket is an on-seam bag rather than a shaped side-front section; the trousers have a fly shield and facing. This pattern is not an enclosed protective garment and has not been sewn or fit tested. Check sitting and reaching room, body-to-waist easing, crotch balance and closure overlap in a muslin.
 

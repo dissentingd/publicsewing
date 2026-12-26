@@ -46,6 +46,10 @@ finds 30, none a jacket. No free equivalent was found.
 | Breast pocket, vent, sleeve vent | None drawn | `breastPockets`, `vent`, `sleeveVent` off |
 
 ## Changes and what isn't modelled
+- **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
+  front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
+- **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
+  back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **A side panel** (the three-piece body) in place of Simons' forepart and its Vees: the gorge Vee
   at 20, the ¼ in at 18 and the dart 16-17 aren't cut; their suppression is in the side panel.
 - **The slash pocket** sewn into the Vee isn't offered; the regular pocket is.

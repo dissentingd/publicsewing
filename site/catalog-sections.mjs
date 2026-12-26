@@ -1,55 +1,60 @@
-// Browsing hierarchy for the Designs index. These ids refer to catalog entries, including
-// linked Open+Pattern designs. Assign each entry once; the generator checks this list.
-const section = (id, label, ids) => ({ id, label, ids: ids.trim().split(/\s+/) })
+// The Designs menu, in three tiers: groups and sections in the sidebar, and, where a section is long,
+// finer headings (`parts`) on the Designs page only. Sections go by what a garment is worn for, so
+// nobody has to tell a coat from a jacket. These ids refer to catalog entries, including linked
+// Open+Pattern designs. Assign each entry once; the generator checks this list.
+// `was`: ids of the sections a part took over, kept as addresses so that old links still land.
+const ids = (list) => list.trim().split(/\s+/)
+const part = (id, label, list, was = '') => ({ id, label, ids: ids(list), was: was ? ids(was) : [] })
+/** A section with finer headings: its parts */
+const section = (id, label, ...parts) => ({ id, label, parts, ids: parts.flatMap((p) => p.ids) })
+/** A section that is one list */
+const list = (id, label, designs, was) => section(id, label, part(id, null, designs, was))
 
 export const designGroups = [
-  { id: 'outer-layers', label: 'Outer layers', image: 'balmacaan', sections: [
-    section('everyday-coats', 'Everyday coats', `balmacaan reefer carlita carlton girls-coat skirt-coat womens-box-coat`),
-    section('winter-coats', 'Winter coats', `duffle-coat peacoat winter-coat womens-peacoat`),
-    section('tailored-coats', 'Tailored & dress coats', `box-overcoat fitted-overcoat overcoat princess-coat riding-frock-coat riding-habit-coat surtout three-piece-long-coat topcoat ulster`),
-    section('protective-coats', 'Rain, work coats & parkas', `raincoat trench-coat shop-coat openpattern-us-m1951-fishtail-parka-pattern`),
-    section('capes-wraps', 'Capes & wraps', `cape cape-overcoat dolman-cape mantle inverness-coat`),
-    section('rain-wind-jackets', 'Rain & wind jackets', `anorak openpattern-british-army-combat-rain-jacket-pattern harrington-jacket openpattern-us-pt-windbreaker-jacket windbreaker`),
-    section('cold-weather-jackets', 'Cold-weather jackets', `openpattern-bundeswehr-reversible-jacket-snow openpattern-finnish-m62-reversible-jacket openpattern-ma-1-bomber-jacket-1971 mackinaw quilted-jacket openpattern-swedish-army-motorcycle-jacket-ordonnansjacka-m-1954 openpattern-swedish-army-m90-air-combat-jacket`),
-    section('utility-jackets', 'Utility jackets', `openpattern-british-army-cs95-field-combat-smock field-jacket hunting-coat openpattern-swiss-m70-field-jacket openpattern-us-army-acu-jacket-2014 openpattern-us-army-bdu-jacket-1981 openpattern-us-army-m65-jacket openpattern-us-army-tropical-combat-jacket openpattern-us-tactical-smock`),
-    section('everyday-jackets', 'Work & everyday jackets', `barbers-coat boys-work-coat chore-coat devon jett kimono-jacket military-tunic painters-jacket pantry-jacket scout-coat`),
-    section('suit-jackets', 'Suit jackets', `boys-suit-jacket dinner-jacket jaeger sack-coat smoking-jacket suit-jacket tailored-jacket`),
-    section('dress-jackets', 'Shaped & dress jackets', `collarless-jacket double-dart-jacket eton-jacket fitted-jacket frock-coat norfolk-jacket prince-albert-jacket tailcoat`),
+  { id: 'coats-jackets', label: 'Coats & jackets', image: 'balmacaan', was: ['outer-layers'], sections: [
+    list('everyday-outerwear', 'Everyday', `barbers-coat boys-work-coat chore-coat devon field-jacket hunting-coat jett painters-jacket pantry-jacket scout-coat shop-coat`, 'everyday-jackets'),
+    section('weather-outerwear', 'Cold & wet weather',
+      part('winter-coats', 'Warm', `carlita carlton duffle-coat mackinaw peacoat quilted-jacket reefer ulster winter-coat womens-peacoat`),
+      part('rain-wind-jackets', 'Rain & wind', `anorak harrington-jacket raincoat trench-coat windbreaker`, 'protective-coats'),
+      part('capes-wraps', 'Capes', `cape cape-overcoat dolman-cape inverness-coat mantle`)),
+    section('smart-outerwear', 'Smart & formal',
+      part('suit-jackets', 'Suits', `boys-suit-jacket collarless-jacket double-dart-jacket fitted-jacket jaeger kimono-jacket norfolk-jacket sack-coat suit-jacket tailored-jacket`, 'dress-jackets'),
+      part('overcoats', 'Overcoats', `balmacaan box-overcoat fitted-overcoat girls-coat overcoat princess-coat skirt-coat surtout three-piece-long-coat topcoat womens-box-coat`, 'everyday-coats tailored-coats'),
+      part('evening-wear', 'Evening', `dinner-jacket eton-jacket frock-coat prince-albert-jacket smoking-jacket tailcoat`),
+      part('riding-coats', 'Riding', `riding-frock-coat riding-habit-coat`)),
+    list('military-outerwear', 'Military', `military-tunic openpattern-british-army-combat-rain-jacket-pattern openpattern-british-army-cs95-field-combat-smock openpattern-bundeswehr-reversible-jacket-snow openpattern-finnish-m62-reversible-jacket openpattern-ma-1-bomber-jacket-1971 openpattern-swedish-army-m90-air-combat-jacket openpattern-swedish-army-motorcycle-jacket-ordonnansjacka-m-1954 openpattern-swiss-m70-field-jacket openpattern-us-army-acu-jacket-2014 openpattern-us-army-bdu-jacket-1981 openpattern-us-army-m65-jacket openpattern-us-army-tropical-combat-jacket openpattern-us-m1951-fishtail-parka-pattern openpattern-us-pt-windbreaker-jacket openpattern-us-tactical-smock`, 'cold-weather-jackets utility-jackets'),
   ] },
-  { id: 'upper-layers', label: 'Upper layers', image: 'dress-shirt', sections: [
-    section('shirts-overshirts', 'Shirts & overshirts', `button-middy dress-shirt formal-shirt service-shirt simon simone openpattern-swiss-m59-field-shirt openpattern-m83-swiss-overshirt`),
-    section('blouses-smocks', 'Pullovers, blouses & smocks', `openpattern-british-army-cs95-ubacs-shirt openpattern-british-95-combat-shirt-pattern childrens-smock middy-blouse work-shirt`),
-    section('tshirts-tanks', 'T-shirts & tanks', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
-    section('simple-tops', 'Other simple tops', `bibi bodysuit choli cowl-top diana shell-top tamiko tristan`),
-    section('sweaters-hoodies', 'Sweaters, sweatshirts & hoodies', `cardigan hannah henley huey hugo sven track-jacket turtleneck openpattern-us-navy-sweater yuri`),
-    section('vests-waistcoats', 'Vests & waistcoats', `bar-vest openpattern-british-high-vis-vest db-waistcoat wahid waistcoat`),
+  { id: 'tops', label: 'Tops', image: 'dress-shirt', was: ['upper-layers'], sections: [
+    list('shirts-blouses', 'Shirts & blouses', `button-middy childrens-smock choli cowl-top dress-shirt formal-shirt middy-blouse peasant-blouse service-shirt shell-top simon simone tamiko tristan work-shirt openpattern-british-95-combat-shirt-pattern openpattern-british-army-cs95-ubacs-shirt openpattern-m83-swiss-overshirt openpattern-swiss-m59-field-shirt`, 'shirts-overshirts blouses-smocks'),
+    section('t-shirts-knitwear', 'T-shirts & knitwear',
+      part('tshirts-tanks', 'T-shirts', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
+      part('knit-tops', 'Other knit tops', `bibi bodysuit diana`, 'simple-tops'),
+      part('sweaters-hoodies', 'Sweaters & hoodies', `cardigan hannah henley huey hugo openpattern-us-navy-sweater sven track-jacket turtleneck yuri`)),
+    list('vests-waistcoats', 'Vests', `bar-vest db-waistcoat openpattern-british-high-vis-vest wahid waistcoat`),
   ] },
-  { id: 'lower-layers', label: 'Lower layers', image: 'work-pants', sections: [
-    section('everyday-trousers', 'Everyday & tailored trousers', `charlie jeans paco peg-pants sailor-pants slacks suit-trousers womens-trousers`),
-    section('utility-trousers', 'Work & utility trousers', `openpattern-british-army-cs95-field-combat-trouser field-trousers scout-pants openpattern-swiss-m70-field-pant openpattern-us-army-combat-uniform-acu-pant work-pants`),
-    section('draped-trousers', 'Draped & wrap trousers', `churidar salwar waralee`),
-    section('shorts', 'Shorts', `ashley percy shale shorts`),
-    section('breeches', 'Breeches & knee-length trousers', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs knee-pants`),
-    section('full-skirts', 'Full & pleated skirts', `circular-skirt gathered-skirt kilt pleated-skirt sandy tiered-skirt`),
-    section('fitted-skirts', 'Fitted & panelled skirts', `four-gore-skirt gored-skirt penelope straight-skirt tunic-skirt two-piece-skirt yoke-skirt`),
-    section('divided-skirts', 'Divided & riding skirts', `apron-riding-skirt culottes riding-skirt`),
-    section('active-bottoms', 'Stretch & active bottoms', `crux joggers lily lumina lumira`),
+  { id: 'trousers-skirts', label: 'Trousers & skirts', image: 'work-pants', was: ['lower-layers'], sections: [
+    section('trousers', 'Trousers',
+      part('everyday-trousers', 'Everyday', `charlie crux jeans joggers paco peg-pants sailor-pants slacks suit-trousers womens-trousers`),
+      part('utility-trousers', 'Work', `field-trousers openpattern-british-army-cs95-field-combat-trouser openpattern-swiss-m70-field-pant openpattern-us-army-combat-uniform-acu-pant scout-pants work-pants`),
+      part('draped-trousers', 'Loose & wrap', `churidar salwar waralee`),
+      part('breeches', 'Knee-length', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs knee-pants`)),
+    list('shorts-leggings', 'Shorts & leggings', `ashley lily lumina lumira percy shale shorts`, 'shorts active-bottoms'),
+    list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy straight-skirt tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
   ] },
-  { id: 'one-piece', label: 'One-piece garments', image: 'shirtwaist-dress', sections: [
-    section('shaped-dresses', 'Shaped dresses & tunics', `fitted-dress fitted-kameez halter-dress princess-dress strapless-dress sasha sophie wrap-dress`),
-    section('relaxed-dresses', 'Relaxed dresses & tunics', `childs-dress dungaree-dress frock kimono-dress pinafore shift-dress smocked-dress t-shirt-dress kameez kalidar-kurta`),
-    section('shirt-dresses', 'Shirt dresses', `shirt-dress shirtwaist-dress`),
-    section('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal overall-pants openpattern-tuta-jumpsuit-thayaht-1920`),
-    section('baby-one-pieces', 'Baby one-pieces', `onyx otis sleepsuit`),
+  { id: 'dresses-one-pieces', label: 'Dresses & one-pieces', image: 'shirtwaist-dress', was: ['one-piece'], sections: [
+    section('dresses', 'Dresses',
+      part('shaped-dresses', 'Fitted', `fitted-dress fitted-kameez halter-dress princess-dress sasha sophie strapless-dress wrap-dress`),
+      part('relaxed-dresses', 'Loose', `childs-dress dungaree-dress frock kalidar-kurta kameez kimono-dress pinafore shift-dress smocked-dress t-shirt-dress`),
+      part('shirt-dresses', 'Shirt dresses', `shirt-dress shirtwaist-dress`)),
+    list('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal openpattern-tuta-jumpsuit-thayaht-1920 overall-pants`),
+    list('baby-one-pieces', 'Baby', `onyx otis sleepsuit`),
   ] },
-  { id: 'close-to-body', label: 'Close-to-body & home', image: 'nightshirt', sections: [
-      section('underwear', 'Underwear & foundations', `bloomers boxer-shorts bruce cathrin drawers slip uma umbra undershirt`),
-    section('sleepwear', 'Sleepwear & robes', `bathrobe dressing-gown jersey-pyjamas nightgown nightshirt pyjama-jacket pyjama-trousers`),
-    section('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin swimsuit`),
+  { id: 'underwear-sleep-swim', label: 'Underwear, sleep & swim', image: 'nightshirt', was: ['close-to-body'], sections: [
+    list('underwear-sleepwear', 'Underwear & sleepwear', `bathrobe bloomers boxer-shorts bruce cathrin drawers dressing-gown jersey-pyjamas nightgown nightshirt pyjama-jacket pyjama-trousers slip uma umbra undershirt`, 'underwear sleepwear'),
+    list('swim-sport', 'Swim & sport', `bee leggings sabrina shelly shin swimsuit`),
   ] },
-  { id: 'accessory-group', label: 'Accessories', image: 'brimmed-hat', sections: [
-    section('hats', 'Hats', `brimmed-hat florent holmes`),
-    section('aprons-bibs', 'Aprons & bibs', `albert aprons bob`),
-    section('neckwear-bags', 'Neckwear & bags', `benjamin hortensia trayvon`),
+  // One short list: the group is its own only section
+  { id: 'accessories', label: 'Accessories', image: 'brimmed-hat', was: ['accessory-group'], sections: [
+    list('accessories', 'Accessories', `albert aprons benjamin bob brimmed-hat florent holmes hortensia trayvon`, 'hats aprons-bibs neckwear-bags'),
   ] },
 ]

@@ -37,6 +37,8 @@ export function draftJacketCapeBase(sh, { which }) {
  *   flare (degrees): how far each piece's edge leans out past the seam's line below that;
  *   lap, facing: the front edge past CF, then folded back; optional dartWidth, dartGap,
  *   dartLength: two marked shoulder darts on the one-piece cape }
+ * The figure settings (blocks/fit.mjs) move the block's shoulders and necks, which here only slide the pieces, so
+ * the length they add or take goes on the hem: all of it at CB or CF, tapering to nothing at the side seam.
  * Coordinates: x along CB's line, y along CF's, from where they cross.
  */
 export function draftCapeLayout(sh, { length, drop, gap, pivotLess, seamDrop, flare, lap, facing, dartWidth = 0, dartGap = 0, dartLength = 0 }) {
@@ -62,17 +64,23 @@ export function draftCapeLayout(sh, { length, drop, gap, pivotLess, seamDrop, fl
   const cb = B(b.centre)
   const cf = F(f.centre)
   const [hb, hf, tb, tf] = [B(b.hps), F(f.hps), B(b.tip), F(f.tip)]
-  const span = cb.dist(cf)
-  const P = cf.shiftTowards(cb, Math.max(span / 2 - pivotLess, 0))
-  const hemCb = new Point(cb.x + length, 0)
-  const R = P.dist(new Point(hemCb.x - drop, 0))
+  const added = (side) => store.get(['fit', 'added', side], null) ?? { longer: 0, open: 0 }
+  const [moreF, moreB] = [added('front').longer, added('back').longer]
+  // The hem's circle is laid out from the necks as they were before the stance raised one
+  const cb0 = new Point(cb.x + added('back').open, cb.y)
+  const cf0 = new Point(cf.x, cf.y + added('front').open)
+  const span = cb0.dist(cf0)
+  const P = cf0.shiftTowards(cb0, Math.max(span / 2 - pivotLess, 0))
+  const hemAt = cb0.x + length
+  const hemCb = new Point(hemAt + moreB, 0)
+  const R = P.dist(new Point(hemAt - drop, 0))
   const yCf = P.y + Math.sqrt(R * R - P.x * P.x)
-  const onCircle = (a) => new Point(P.x + R * Math.cos(a), P.y + R * Math.sin(a))
+  const onCircle = (a, more = 0) => new Point(P.x + (R + more) * Math.cos(a), P.y + (R + more) * Math.sin(a))
   const angleOf = (q) => Math.atan2(q.y - P.y, q.x - P.x)
   const aCf = angleOf(new Point(0, yCf))
   const aCb = -Math.asin(P.y / R)
   const edgeX = -(lap + facing)
-  const hemCf = new Point(0, yCf)
+  const hemCf = new Point(0, yCf + moreF)
   const unit = (p, q) => {
     const n = p.dist(q)
     return { x: (q.x - p.x) / n, y: (q.y - p.y) / n }
@@ -95,10 +103,10 @@ export function draftCapeLayout(sh, { length, drop, gap, pivotLess, seamDrop, fl
     const mid = a.shiftFractionTowards(b, 0.5)
     return { a, b, tip: go(mid, inward, Math.min(dartLength, shoulderLength * 0.45)) }
   }) : []
-  const arc = Array.from({ length: 5 }, (_, i) => onCircle(aCf + ((aCb - aCf) * i) / 4))
+  const arc = Array.from({ length: 5 }, (_, i) => onCircle(aCf + ((aCb - aCf) * i) / 4, [moreF, moreF / 2, 0, moreB / 2, moreB][i]))
   const whole = {
-    top: new Path().move(cb.clone()).join(backNeck.clone().reverse()).line(tm.clone()).line(hf.clone()).join(frontNeck.clone()).line(new Point(edgeX, cf.y)).line(new Point(edgeX, yCf)),
-    hem: new Path().move(new Point(edgeX, yCf)).line(hemCf.clone()).join(through(Path, Point, [hemCf, ...arc.slice(1, -1), hemCb], { x: 1, y: 0 }, { x: 0, y: -1 })),
+    top: new Path().move(cb.clone()).join(backNeck.clone().reverse()).line(tm.clone()).line(hf.clone()).join(frontNeck.clone()).line(new Point(edgeX, cf.y)).line(new Point(edgeX, hemCf.y)),
+    hem: new Path().move(new Point(edgeX, hemCf.y)).line(hemCf.clone()).join(through(Path, Point, [hemCf, ...arc.slice(1, -1), hemCb], { x: 1, y: 0 }, { x: 0, y: -1 })),
     dart: [hb.dist(tm), hf.dist(tm)],
     darts,
   }
@@ -125,11 +133,11 @@ export function draftCapeLayout(sh, { length, drop, gap, pivotLess, seamDrop, fl
     return new Path().move(top.clone()).line(tip.clone()).curve(go(tip, unit(top, tip), k), go(P9, d, -k), P9.clone()).line(end.clone())
   }
   const square = (d, sign) => ({ x: sign * d.y, y: -sign * d.x })
-  const midF = onCircle((aCf + angleOf(eF)) / 2)
-  const midB = onCircle((aCb + angleOf(eB)) / 2)
+  const midF = onCircle((aCf + angleOf(eF)) / 2, moreF / 2)
+  const midB = onCircle((aCb + angleOf(eB)) / 2, moreB / 2)
   const front = {
-    edge: new Path().move(cf.clone()).line(new Point(edgeX, cf.y)).line(new Point(edgeX, yCf)),
-    hem: new Path().move(new Point(edgeX, yCf)).line(hemCf.clone()).join(through(Path, Point, [hemCf, midF, eF], { x: 1, y: 0 }, square(dF, 1))),
+    edge: new Path().move(cf.clone()).line(new Point(edgeX, cf.y)).line(new Point(edgeX, hemCf.y)),
+    hem: new Path().move(new Point(edgeX, hemCf.y)).line(hemCf.clone()).join(through(Path, Point, [hemCf, midF, eF], { x: 1, y: 0 }, square(dF, 1))),
     side: side(hf, tf, dF, eF),
     neck: frontNeck.clone(),
   }
@@ -140,13 +148,13 @@ export function draftCapeLayout(sh, { length, drop, gap, pivotLess, seamDrop, fl
     start: cb.clone(),
     end: hemCb.clone(),
   }
-  store.set('cape.layout', { front, back, whole, cf, cb, edgeX, lap, facing, yCf })
+  store.set('cape.layout', { front, back, whole, cf, cb, edgeX, lap, facing, yCf: hemCf.y })
   store.set('cape.seams', {
     side: [front.side.length(), back.side.length()],
     shoulder: [hf.dist(tf), hb.dist(tb)],
     dart: whole.dart,
-    hemCf: yCf - cf.y,
-    hemCb: length,
+    hemCf: hemCf.y - cf.y,
+    hemCb: hemCb.x - cb.x,
     sweep: 2 * (whole.hem.length() - (hemCf.x - edgeX)),
   })
   store.set('coat.back', { neck: b.neck.length() })
@@ -349,11 +357,12 @@ export function capePart({ name, after, which, nr, buttons = () => ({ count: 0 }
         store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
       }
       if (which !== 'back') {
-        paths.lapFold = new Path().move(new Point(-c.lap, c.cf.y)).line(new Point(-c.lap, c.yCf)).addClass('mark dotted').addText('fold', 'center text-sm')
-        paths.cf = new Path().move(new Point(0, c.cf.y)).line(new Point(0, c.yCf)).addClass('help dashed')
+        const cfX = which === 'front' ? c.cf.x : 0
+        paths.lapFold = new Path().move(new Point(cfX - c.lap, c.cf.y)).line(new Point(cfX - c.lap, c.yCf)).addClass('mark dotted').addText('fold', 'center text-sm')
+        paths.cf = new Path().move(new Point(cfX, c.cf.y)).line(new Point(cfX, c.yCf)).addClass('help dashed')
         const { count = 0, spacing = 0 } = buttons(sh)
         for (let i = 0; i < count; i++) {
-          points[`button${i}`] = new Point(0, c.cf.y + spacing * (i + 0.5))
+          points[`button${i}`] = new Point(cfX, c.cf.y + spacing * (i + 0.5))
           snippets[`button${i}`] = new Snippet('button', points[`button${i}`])
         }
       }

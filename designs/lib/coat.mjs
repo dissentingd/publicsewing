@@ -1,6 +1,7 @@
 // Shared drafting for the PublicSewing coats built on FreeSewing's Brian block (chore coat,
 // mackinaw, hunting coat). Parts call these from their own draft functions; everything they
 // need to agree on goes through the store under `coat.*`.
+import { stripGrain } from './grain.mjs'
 import { hidePresets } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { lapelLines } from './lapel.mjs'
@@ -453,9 +454,9 @@ export function draftShawl(sh, { stand, width, lapel, lean = 0 }) {
   const along = (p, k) => new Point(p.x + u.x * k, p.y + u.y * k)
   const across = (p, k) => new Point(p.x + perp.x * k, p.y + perp.y * k)
 
-  // Back neck length (Brian's back neck curve, recomputed here on the front)
+  // Back neck length: the back's own, or before it's drafted, Brian's back neck curve recomputed on the front
   const cp = utils.beamIntersectsY(points.neck, points._tmp4, points.cbNeck.y)
-  const backNeck = new Path().move(points.hps).curve_(cp, points.cbNeck).length()
+  const backNeck = store.get('coat.back', null)?.neck ?? new Path().move(points.hps).curve_(cp, points.cbNeck).length()
   // Up the back neck: the roll line's direction, turned away from the front edge by `lean`
   const t = (lean * Math.PI) / 180
   const ub = { x: u.x * Math.cos(t) - perp.x * Math.sin(t), y: u.y * Math.cos(t) - perp.y * Math.sin(t) }
@@ -525,7 +526,7 @@ export function draftNotchLapel(sh, { breakY, rollOut, gorgeAt, width, peak = fa
   snippets.gorge = new Snippet('notch', points.gorge)
   store.set('coat.frontEdge', { ...store.get('coat.frontEdge'), vNeck: true })
   store.set('coat.front', { ...store.get('coat.front'), neckline: paths.neckline.length(), edge: B.dist(points.cornerTop) })
-  store.set('coat.lapel', { neck: toGorge.length(), breakY: B.y })
+  store.set('coat.lapel', { neck: toGorge.length(), breakY: B.y, notch: points.gorge.dist(N) })
 }
 
 /**
@@ -563,9 +564,20 @@ export function draftBackVent(sh, { length, width, pleat = false }) {
 }
 
 /** Buttons in one or two rows (x offsets from CF), evenly spaced from `top` to `bottom` */
-export function placeButtons({ points, Point, snippets, Snippet, store }, { count, top, bottom, rows, buttonholes = false }) {
+export function placeButtons({ points, Point, snippets, Snippet, store }, { count, top, bottom, rows, buttonholes = false, belt = null }) {
+  let ys = Array.from({ length: count }, (_, i) => (count > 1 ? top + ((bottom - top) * i) / (count - 1) : top))
+  if (belt) {
+    // None half under the sewn-on belt: the nearest goes to the belt's middle, any other clear of it
+    const mid = belt.y + belt.w / 2
+    const reach = belt.w / 2 + (belt.clear ?? 14)
+    const under = ys.filter((y) => Math.abs(y - mid) < reach)
+    const nearest = under.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0]
+    // (`clear`, mm: all of them that far off it, for a belt with no fastening of its own)
+    ys = ys.map((y) => (Math.abs(y - mid) >= reach ? y : y === nearest && !belt.clear ? mid : mid + (y < mid || belt.clear ? -1 : 1) * reach))
+    if (!belt.clear) store.set('coat.beltRows', rows)
+  }
   for (let i = 0; i < count; i++) {
-    const y = count > 1 ? top + ((bottom - top) * i) / (count - 1) : top
+    const y = ys[i]
     rows.forEach((x, k) => {
       const id = `button${k}_${i}`
       points[id] = new Point(x - frontShift(store, y), y)
@@ -624,6 +636,7 @@ export function cuffPart({ name, after, nr, size, enabled = () => true }) {
         { cut: 2, from: 'fabric' },
         { cut: 2, from: 'interfacing' },
       ])
+      stripGrain(sh, { length: L, width: W })
       title(macro, { at: new Point(L * 0.35, depth * 1.2), nr, title: 'cuff', scale: 0.3 })
       return part
     },
@@ -884,8 +897,12 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
  * the outer edge parallel to it and the front end square. Positive, the outer edge is longer (a fall);
  * negative, shorter (a stand, leaning in to the neck). With `turn`, `buttons` { count, ext } closes a tall
  * collar up its front: that many, evenly spaced, on the CF line `ext` back from the front edge.
+ *
+ * `end` (mm): the front end's length, neck edge to tip, at the angle it would have had. The collar narrows to
+ * it in one even sweep from CB. Beside a lapel the stand runs out at the front, so an end as deep as the
+ * back would dwarf the lapel.
  */
-export function draftCollar(sh, { target, spring = 0, turn = null, buttons = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
+export function draftCollar(sh, { target, spring = 0, turn = null, buttons = null, end = null, width, point, nr = 4, key = 'coat.collar', title: label = 'collar', fold = 'cb', shoulder, round = 0 }) {
   const { points, paths, Path, Point, store, sa, macro, snippets, Snippet, part } = sh
   const atFront = fold === 'front'
   // Square to a fold at the front, or the cut piece would come to a shallow V there
@@ -938,6 +955,16 @@ export function draftCollar(sh, { target, spring = 0, turn = null, buttons = nul
   }
 
   // Counter-clockwise on the page (outer edge first), so the allowance offsets outward
+  if (end && end < points.frontNeck.dist(points.tip)) {
+    points.tip = points.frontNeck.shiftTowards(points.tip, end)
+    // An even arc, square to CB
+    const rise = points.cbOuter.angle(points.tip)
+    const lift = rise > 180 ? rise - 360 : rise
+    const chord = points.cbOuter.dist(points.tip)
+    const reach = Math.abs(lift) < 0.1 ? chord / 3 : ((4 / 3) * Math.tan((lift * Math.PI) / 360) * chord) / (2 * Math.sin((lift * Math.PI) / 180))
+    points.cbOuterCp = points.cbOuter.shift(0, reach)
+    points.tipCp = points.tip.shift(180 + 2 * lift, reach)
+  }
   const outer = new Path().move(points.cbOuter).curve(points.cbOuterCp, points.tipCp, points.tip)
   // `round`: the front end's outer corner rounded by this radius (a band collar)
   const r = Math.min(round, points.tip.dist(points.frontNeck) * 0.9)
@@ -1125,6 +1152,20 @@ export function draftWingCollar(sh, { target, ext, rise = 0, width, front, wing,
 }
 
 /**
+ * The grain line of a one-piece sleeve: straight down the arm from its `cap` to its `hem` (y, or a path), between the
+ * middle (`from`) and the underarm edge (`side`): left, clear of the title, and
+ * ending above a wrist opening (its top is then the `hem`). The library sleeve's own is lost
+ * with the paths a design draws again
+ */
+export function sleeveGrain({ macro, Point, cap, from, side, hem }) {
+  const x = from.x + (side.x - from.x) * 0.3
+  const top = Math.min(...cap.intersectsX(x).map((p) => p.y))
+  const foot = typeof hem === 'number' ? hem : hem.intersectsX(x)[0].y
+  const at = (share) => new Point(x, top + (foot - top) * share)
+  macro('grainline', { from: at(0.92), to: at(0.12) })
+}
+
+/**
  * One-piece sleeve: FreeSewing's sleeve fitted to the armhole, straight to a hem. `slit(sh)`:
  * a cuffed sleeve's opening, this long up from the hem in the middle of the back half (0:
  * none, a turned hem); with one the hem takes a plain seam allowance, for the cuff. `strap(sh)`:
@@ -1166,7 +1207,8 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         .line(points.wristLeft)
         .hide()
       paths.seam = paths.hemBase.join(paths.saBase).close().addClass('fabric')
-      if (sa) paths.sa = allowance(paths, Path, sa).line(paths.hemBase.offset(sa * (cut > 0 ? 1 : 3)).start()).addClass('fabric sa')
+      const hemSa = cut > 0 ? 1 : 3
+      if (sa) paths.sa = allowance(paths, Path, sa, null, hemSa).line(paths.hemBase.offset(sa * hemSa).start()).addClass('fabric sa')
       // Cut again from lining (a lined coat's sleeves)
       if (lining && lining(o)) store.cutlist.addCut({ cut: 2, from: 'lining' })
       if (cut > 0) {
@@ -1194,6 +1236,7 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
           store.get('library.sleeve.frontArmholeLength') + store.get('library.sleeve.backArmholeLength'),
         underarm: [points.wristLeft.dist(points.bicepsLeft), points.wristRight.dist(points.bicepsRight)],
       })
+      sleeveGrain({ macro, Point: sh.Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: (cut > 0 ? points.slitTop : points.wristLeft).y })
       return part
     },
   }

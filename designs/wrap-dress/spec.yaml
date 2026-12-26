@@ -23,7 +23,7 @@ options:
   seatEase: { pct: 6, min: 0, max: 15, menu: fit }
   hemFlare: { pct: 8, min: 0, max: 20, of: seat, menu: style }
   tieLength: { pct: 120, min: 75, max: 200, of: waist, menu: style }
-  tieWidth: { pct: 3, min: 2, max: 6, of: waistToSeat, menu: style, description: 'Cut width of each tie as a share of waist to seat.' }
+  tieWidth: { pct: 20, min: 14, max: 35, of: waistToSeat, menu: style, description: 'Cut width of each tie as a share of waist to seat, before folding it in half along its length.' }
 
 pieces:
   back:
@@ -88,12 +88,14 @@ pieces:
     dartDepth: 0.7
   tie:
     part: polygon
+    lengthwise: true
     nr: 5
     label: tie
     options: [tieLength, tieWidth]
     measurements: [waist, waistToSeat]
     points: [[0, 0], [waist * tieLength, 0], [waist * tieLength, waistToSeat * tieWidth], [0, waistToSeat * tieWidth]]
     allowance: [1, 1, 1, 1]
+    lines: [[[0, waistToSeat * tieWidth / 2], [waist * tieLength, waistToSeat * tieWidth / 2]]] # the fold
     cut: 2
 
 variants:

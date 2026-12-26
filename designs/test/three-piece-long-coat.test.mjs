@@ -4,6 +4,7 @@ import { testJacket } from './jacket-checks.mjs'
 
 testJacket('Three-piece long coat', ThreePieceLongCoat, {
   default: {},
+  tailoredSleeve: { sleeveCut: 'tailored' },
   fuller: { seatEase: 0.12 },
   plain: { lining: false, buttons: 2, lengthBelowWaist: 0.5 },
 }, (pattern) => {

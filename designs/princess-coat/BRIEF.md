@@ -69,3 +69,7 @@ jet and bag for each pocket; half belt; lining for the front and back (the side 
 - **Lapelled when open:** a convertible collar makes lapels only by turning the fronts back. The `notch` variant cuts real lapels instead.
 - **Men's sizes** draft cleanly, but Breanna is a bust block, and the seams curve strongly over a bust the wearer doesn't have.
 - **The half belt's place isn't marked.** The chapter's loose-hanging coat (pp. 279-282) isn't built here; `womens-box-coat` is close.
+
+## Collar and sleeve (2026-12-26)
+With lapels, the collar takes the tailored jacket's curve and front end; closed to the neck it's drafted as before. The
+tailored sleeve (`sleeveCut`) is optional: see [the tailored jacket's brief](../tailored-jacket/BRIEF.md).

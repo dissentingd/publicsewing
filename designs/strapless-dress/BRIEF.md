@@ -30,7 +30,7 @@ These percentages are our graded starting points, not source measurements.
 
 ## Changes and limitations
 
-The source contours the upper edge across the bust; our first draft uses a level cut on each front and back pair of panels. The source gives extra room beside the bust point for boning; this draft marks a central channel in each lined panel and leaves its sewn width to the maker. Add suitably protected boning ends, a top stay tape, and a waist stay during construction. The lining pieces follow the full panel shapes. A secure strapless fit depends on fabric, support, and a physical fitting trial; this digital draft has not been tested in cloth.
+The source contours the upper edge across the bust; our first draft uses a level cut on each front and back pair of panels, except that the front side panel slopes down from the princess seam to meet the back at the side. The source gives extra room beside the bust point for boning; this draft marks a central channel in each lined panel and leaves its sewn width to the maker. Add suitably protected boning ends, a top stay tape, and a waist stay during construction. The lining pieces follow the full panel shapes. A secure strapless fit depends on fabric, support, and a physical fitting trial; this digital draft has not been tested in cloth.
 
 ## Pieces
 

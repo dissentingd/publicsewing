@@ -16,6 +16,10 @@ about:
   source: "Vincent, The Cutter's Practical Guide to Cutting and Making Shirts, Undergarments (1890), Pyjama Jackets, p. 25 (vincentmakingshirts18xx)"
 
 options:
+  fitMeasured: { bool: false, menu: false } # not a coat: the front keeps the back's length
+  fitStance: { pct: 0, menu: false }
+  fitBack: { pct: 0, menu: false }
+  fitChest: { pct: 0, menu: false }
   # "9 to 20 half chest plus 2 inches": 4" over the chest
   chestEase: { pct: 11 }
   # Cuff "one-sixth breast less 1/2 in." each half: about 11 3/4" round at breast 38

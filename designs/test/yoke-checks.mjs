@@ -23,6 +23,15 @@ export function checkYoke(pattern) {
     else near(sl.cap, sl.armhole, 3, 'sleeve cap vs armhole')
     near(sl.underarm[0], sl.underarm[1], 0.5, 'sleeve underarm seam')
     assert.ok(sl.hem >= sl.band * 0.95, 'sleeve hem gathers into its band')
+    // Its grain line: drawn, upright, and inside the piece
+    const sleeve = Object.values(pattern.parts[0]).find((p) => !p.hidden && /\.sleeve$/.test(p.name) && p.paths.seam)
+    const grain = Object.entries(sleeve.paths).find(([k]) => /grainline/.test(k))?.[1]
+    assert.ok(grain, 'the sleeve has a grain line')
+    const [g0, g1] = [grain.start(), grain.end()]
+    near(g0.x, g1.x, 0.01, 'the grain line is upright')
+    const ys = sleeve.paths.seam.intersectsX(g0.x).map((p) => p.y)
+    assert.ok(Math.min(g0.y, g1.y) > Math.min(...ys) && Math.max(g0.y, g1.y) < Math.max(...ys), 'the grain line is inside the sleeve')
+    assert.ok(Math.abs(g0.y - g1.y) > 20, 'the grain line is long enough to measure from')
   }
   const collar = store.get('coat.collar', null)
   if (collar) near(collar.neck, collar.target, 1, 'neck band vs neckline')

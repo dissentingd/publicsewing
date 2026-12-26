@@ -646,6 +646,12 @@ options:
   turnUpDepth:
     title: Turn-up depth
     description: Depth of the cuff when finished, as a share of waist to floor.
+  legStance:
+    title: Leg stance
+    description: >
+      For a wearer who stands with the feet apart or close together. Raise it if the feet are apart and the leg pulls
+      or hangs off its crease; lower it if they're close together. Moves the hem out or in, as a share of waist to
+      floor, with the leg slanted from the crotch; 1% is about a centimetre.
   hemShaping:
     title: Hem shaping
     description: How far the hem curves down at the back crease and up at the front, so it sits level over the shoe, as a share of waist to floor.
@@ -790,7 +796,19 @@ options:
   sleeves:
     title: Sleeves
     description: Whether the garment has sleeves, and which.
-    choices: { long: Long, short: Short, none: None }
+    choices: { long: Long, short: Short, cap: Cap, bell: Bell, none: None }
+  capSleeveLength:
+    title: Cap sleeve length
+    description: How far a cap sleeve reaches down from the top of the shoulder, as a share of shoulder to wrist.
+  capSleeveStart:
+    title: Cap sleeve start
+    description: How far up the armhole from the underarm a cap sleeve begins, as a share of the armhole. Less covers more of the arm.
+  bellLength:
+    title: Bell sleeve length
+    description: Length of a bell sleeve from the top of the shoulder, as a share of shoulder to wrist.
+  bellFlare:
+    title: Bell sleeve flare
+    description: How much wider a bell sleeve is at the hem than at the top of the arm.
   sleeveStyle:
     title: Sleeve style
     description: Set-in sleeves, or raglan sleeves running up to the neck.
@@ -815,8 +833,8 @@ options:
     choices: { stand: Stand collar, open: Open }
   neckFinish:
     title: Neck finish
-    description: Finish the neck with a binding, a band collar, or a turn-down collar.
-    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only) }
+    description: "How the neck is finished: a binding, a band, a collar, or gathered onto elastic or a drawstring."
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only), elastic: Elastic, drawstring: Drawstring }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.
@@ -890,6 +908,34 @@ options:
   standCurve:
     title: Stand curve
     description: How much the collar stand curves in to the neck toward the front. 0 is nearly straight.
+  fitMeasured:
+    title: Use my front length
+    description: >
+      Gives the front its own length from your neck-to-waist measurement at the front. Without that measurement, or
+      with this off, the front is as long as the back.
+  fitStance:
+    title: Stance
+    description: >
+      For a figure that stoops or stands very upright. Raise it if the coat's back rides up and its hem swings out
+      behind (a rounded upper back); lower it if the front does (a chest held up and back). As a share of the back length to
+      the waist; 1% is about half a centimetre.
+  fitBack:
+    title: Upper back length
+    description: >
+      Makes the back longer or shorter between the neck and the middle of the armhole, all the way across. Raise it if a level
+      back still pulls up; lower it if spare cloth lies in a fold across the shoulder blades. Measure your back length
+      first: the pattern already follows it.
+  fitChest:
+    title: Upper chest length
+    description: >
+      Makes the front longer or shorter between the neck and the middle of the armhole. Lower it if spare cloth lies in a
+      fold across the upper chest, and raise it if the front pulls up. Measure your front length first: the pattern
+      follows it when it's entered.
+  collarEnd:
+    title: Collar end
+    description: >
+      Length of the collar's front end, as a share of the lapel edge beside it. The collar narrows to it from the
+      centre back. 0 keeps it as deep at the front as at the back.
   fallCurve:
     title: Collar curve
     description: >

@@ -23,6 +23,7 @@ options:
   neckDepth: { pct: 22, min: 12, max: 50, of: hpsToWaistFront, menu: style } # x front neck-to-waist
   backNeckDepth: { pct: 12, min: 0, max: 30, of: hpsToWaistBack, menu: style } # x back neck-to-waist
   hipLength: { pct: 15, min: 5, max: 45, of: waistToSeat, menu: style } # x waist-to-seat, below waist
+  buttons: { count: 5, min: 3, max: 10, menu: style } # down the back; ours
   hipFlare: { pct: 0, min: 0, max: 10, of: seat, menu: fit } # x seat at side hem
   sleeves: { dflt: short, list: [short, long, none], menu: style }
   shortSleeve: { pct: 32, min: 15, max: 60, menu: style } # x shoulder-to-wrist
@@ -31,12 +32,14 @@ pieces:
   back:
     from: bella.back
     hide: tree
-    options: [neckWiden, backNeckDepth, hipLength, hipFlare]
+    options: [neckWiden, backNeckDepth, hipLength, hipFlare, buttons]
     measurements: [neck, hpsToWaistBack, waistToSeat, seat]
     ops:
       - brand: { nr: 2, title: back }
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
-      - bodiceHip: { which: back, length: waistToSeat * hipLength, flare: seat * hipFlare }
+      - bodiceHip: { which: back, length: waistToSeat * hipLength, flare: seat * hipFlare, dartTo: waistToSeat * 0.7 }
+      # The two backs meet edge to edge: a button on one, a loop on the other, at each mark
+      - snippetRow: { id: button, type: button, count: buttons, ends: true, from: [neckCb.x + 6, neckCb.y + 14], to: [hipCenter.x + 6, hipCenter.y - 26] }
       - cutlist: { cut: 2, from: fabric, onFold: false }
   front:
     from: bella.front
@@ -46,7 +49,7 @@ pieces:
     ops:
       - brand: { nr: 1, title: front }
       - bodiceNeck: { which: front, widen: neck * neckWiden, style: neckShape, depth: hpsToWaistFront * neckDepth }
-      - bodiceHip: { which: front, length: waistToSeat * hipLength, flare: seat * hipFlare }
+      - bodiceHip: { which: front, length: waistToSeat * hipLength, flare: seat * hipFlare, dartTo: waistToSeat * 0.7 }
   sleeve:
     from: bella.sleeve
     hide: tree
@@ -54,8 +57,8 @@ pieces:
     options: [sleeves, shortSleeve]
     measurements: [shoulderToWrist]
     ops:
-      - brand: { nr: 3, title: sleeve }
       - bodiceSleeve: { length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+      - brand: { nr: 3, title: sleeve }
 
 variants:
   square:

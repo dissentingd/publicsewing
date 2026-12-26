@@ -33,8 +33,14 @@ the shoulder to the hem, no waist seam.
 | Ease | Fitted in cloth | `chestEase` 12% |
 | Length | To measure | `skirtLength` 45% of waist to floor below the waist (to the knee) |
 | Opening | Not given | A placket down the CB from the neck, `placketDepth` 40%, `buttons` 2 |
-| Neck | Not given | `neckFinish` binding (or a band, or a flat collar) |
-| Sleeves | "The regular instructions" | The yoke sleeve, `sleeves` short (or long, or none) |
+| Neck | Not given | `neckFinish` binding (or a band, a flat or half collar, or a turn-down collar) |
+| Sleeves | "The regular instructions" | The yoke sleeve, `sleeves` short (or long, cap, bell, or none) |
+
+## Variant: `collar`
+`neckFinish: flat` (2026-12-26): a flat collar traced from the neckline, so it lies on the shoulders; `flatCollarWidth` 21% of the
+neck, its corners barely rounded. Before, this variant's strip collar was called flat but would have stood about half its
+depth. The strip is still there as `neckFinish: collar`, a turn-down collar, and curves more (`fallCurve` 20 degrees). Not draped or sewn.
+Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the method only.
 
 ## Variant: `half-collar`
 `neckFinish: half` (2026-12-25): a flat collar on the front only, ours. Its neck edge is the front's own neckline and
@@ -43,6 +49,32 @@ the shoulder if little of it is left (a boat neck on a child). The two halves me
 on the round, V and square necks; on a square neck it goes round the corner at its full width.
 
 The half collar is inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the idea only.
+
+## Variants: `cap-sleeves` and `bell-sleeves`
+Added 2026-12-25, ours, not Pivnick's; both start from the fitted sleeve and have no band (`lib/sleeve-shapes.mjs`).
+
+| Sleeve | Default | Option |
+|---|---|---|
+| Cap: length at the shoulder | 14% of shoulder to wrist (about 8 cm on a women's 36) | `capSleeveLength` (9 to 24%) |
+| Cap: where it starts | 35% of the shorter armhole half, up from the underarm, notched on front and back | `capSleeveStart` (20 to 50%) |
+| Bell: length | 62% of shoulder to wrist, to about the elbow | `bellLength` (30 to 105%) |
+| Bell: flare | the hem 80% wider than the sleeve at the underarm | `bellFlare` (20 to 160%) |
+
+- **Cap:** the top of the fitted cap, tapering to a point at each end. It's cut double and seamed along its curved hem. The armhole
+  below it is bound.
+- **Bell:** the sleeve fans out evenly from the cap, so its folds fall all round the arm and not only at the underarm seam. The
+  cap keeps its length, so it goes into the same armhole. A very short, very full bell is held to 75 degrees of flare a side.
+
+### What we took
+Both sleeves are inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the
+maintainer's own copy, in copyright: the ideas of spreading a sleeve from its cap and of a cap sleeve cut from the
+top of a fitted one. The proportions, the cap sleeve's start and double layer, and the drafting are ours. Neither has been sewn.
+
+### Draped (2026-12-25)
+One 3D drape of each on a women's 36, in linen. Both sleeves sew into the armhole and hang without pulling. The cap covers the
+point of the shoulder and leaves the underarm bare; its edge stands a little away from the arm. The bell flares smoothly
+from the shoulder and, in linen, stands out more than it folds: use a softer cloth, or less `bellFlare`, for a quieter
+sleeve. With the arms lowered both press at the underarm, as this dress does with its plain sleeves.
 
 ## Changes and what isn't modelled
 - **No waist darts**: the shift is the foundation without its optional darts.
@@ -66,10 +98,11 @@ The half collar is inspired by Winifred Aldrich, *Metric Pattern Cutting for Men
 
 ## Pieces
 Front (on the fold), back (on the fold, with the placket slit), sleeves and sleeve bands, placket,
-neck binding (or band or collar; or a half collar, two halves, each with its under collar).
+neck binding (or band or collar; or a half collar, two halves, each with its under collar). Cap sleeves
+(two, each double) or bell sleeves have no bands.
 
 ## Construction
 1. Finish the Z placket at the CB slit and join the A shoulder seams.
 2. Bind the D neckline or attach the selected band or collar. A half collar goes on before step 1's shoulder seams: sew each half to its under collar round the outer edge, turn and press, tack it to the front at the neck and shoulder with the ends meeting at CF, then sew the shoulders and bind the whole neckline over it.
-3. Set sleeves at C, attach the W sleeve bands, then close the F underarm and B body side seams in one.
+3. Set sleeves at C, attach the W sleeve bands, then close the F underarm and B body side seams in one. Bell sleeves have no band: hem them narrowly at W last. For cap sleeves, sew each pair of layers together along the W hem, turn and press; close the B side seams first, then sew each sleeve into its armhole at C between the front and back notches and bind the whole armhole, over the sleeve's edge and round the bare underarm.
 4. Finish the H hem; work the placket buttonholes and attach buttons opposite.

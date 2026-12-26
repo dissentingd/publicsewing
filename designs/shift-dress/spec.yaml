@@ -9,7 +9,7 @@ extends: ../templates/yoke.yaml
 # The one-piece body has no yoke seam.
 patternMap:
   merge: true
-  pieces: { halfCollar: 12 }
+  pieces: { flatCollar: 11, halfCollar: 12 }
   codes:
     Y: null
     D:
@@ -21,6 +21,7 @@ patternMap:
         - { part: frontYoke, between: [hps, neckFold], optional: true }
         - { part: backYoke, between: [hps, neckFold], optional: true }
         - { part: neckBand, path: neck, along: 0.5, optional: true }
+        - { part: flatCollar, path: neck, along: 0.4, optional: true }
         - { part: halfCollar, path: neck, along: 0.5, optional: true }
 
 about:
@@ -44,19 +45,38 @@ options:
   opening: { dflt: back, list: [back, front], menu: style }
   placketDepth: { pct: 40, min: 20, max: 80, menu: style } # x HPS to waist: a neck opening down the CB
   buttons: { count: 2, min: 1, max: 6, menu: style }
-  neckFinish: { dflt: binding, list: [binding, band, collar, half], menu: style }
+  neckFinish: { dflt: binding, list: [binding, band, collar, flat, half], menu: style }
   halfCollarWidth: { pct: 18, min: 10, max: 30, of: neck, menu: style } # a flat collar on the front only, ours, when chosen
   # Neckline shapes: ours, not Pivnick's, who keeps the foundation's neck. Defaults leave it as drafted
   neckline: { dflt: round, list: [round, square, boat, v], menu: style }
   neckWiden: { pct: 0, min: 0, max: 25, of: neck, menu: style } # each neck point out along the shoulder
   neckDrop: { pct: 0, min: 0, max: 80, menu: style } # x neck point to chest line, at CF
-  collarWidth: { pct: 25, min: 15, max: 35, of: neck, menu: style } # a flat collar, when chosen
-  collarSpring: { pct: 15, min: 0, max: 25, menu: style }
-  sleeves: { dflt: short, list: [long, short, none], menu: style }
+  collarWidth: { pct: 25, min: 15, max: 35, of: neck, menu: style } # a turn-down collar, when chosen
+  collarSpring: { pct: 15, menu: false } # the slight curve, when fallCurve is 0
+  fallCurve: { deg: 20, min: 0, max: 30, menu: style } # ours, CB to the front; 0: the slight curve
+  flatCollarWidth: { pct: 21, min: 10, max: 32, of: neck, menu: style } # ours
+  flatCollarLap: { deg: 10, min: 0, max: 20, menu: advanced } # ours: rolls just enough to hide its seam
+  sleeves: { dflt: short, list: [long, short, cap, bell, none], menu: style }
+  # The cap and bell sleeves are ours, not Pivnick's
+  capSleeveLength: { pct: 14, min: 9, max: 24, of: shoulderToWrist, menu: style } # at the shoulder
+  capSleeveStart: { pct: 35, min: 20, max: 50, menu: style } # x the shorter armhole half, up from the underarm
+  bellLength: { pct: 62, min: 30, max: 105, of: shoulderToWrist, menu: style } # from the top of the cap: to about the elbow
+  bellFlare: { pct: 80, min: 20, max: 160, menu: style } # x the sleeve's width, added at the hem
   sideSlit: { pct: 0, min: 0, max: 30, menu: style }
   hemCorner: { pct: 0, min: 0, max: 100, menu: style }
 
 pieces:
+  # A true flat collar, traced from the neck, its corners barely rounded
+  flatCollar:
+    part: flatCollar
+    after: [backBase, frontBase]
+    nr: 11
+    if: neckFinish == 'flat'
+    options: [neckFinish, flatCollarWidth, flatCollarLap]
+    measurements: [neck]
+    width: neck * flatCollarWidth
+    lap: flatCollarLap
+    round: neck * flatCollarWidth * 0.15
   halfCollar:
     part: halfCollar
     after: [backBase, frontBase]
@@ -76,11 +96,19 @@ variants:
   collar:
     name: With a collar
     description: "A flat collar around the neck in place of the plain binding, with the short buttoned opening moved to the front, under it."
-    options: { neckFinish: collar, opening: front }
+    options: { neckFinish: flat, opening: front }
   half-collar:
     name: Half collar
     description: "A flat, round-ended collar on the front only: its two halves meet at the centre front and end in the shoulder seams, and the back neck stays plain."
     options: { neckFinish: half }
+  cap-sleeves:
+    name: Cap sleeves
+    description: "Small sleeves that cover the point of the shoulder and end partway down the armhole, leaving the underarm bare."
+    options: { sleeves: cap }
+  bell-sleeves:
+    name: Bell sleeves
+    description: "Sleeves smooth over the shoulder that flare evenly to a wide, loose hem at about the elbow, with no band."
+    options: { sleeves: bell }
   scoop:
     name: Scoop neck
     description: "A wider, deeper round neck, finished with the same bias binding."

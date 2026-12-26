@@ -1,0 +1,141 @@
+# Peasant blouse: a loose pull-on blouse gathered round the neck and at the sleeve hems, its raglan sleeves cut in
+# one piece from the neck to the hem. Brian's body and sleeve on our raglan line, widened for the gathers; the
+# idea of gathering a raglan blouse this way is Joseph-Armstrong's. For any size. See BRIEF.md.
+about:
+  id: peasant-blouse
+  name: Peasant blouse
+  category: tops
+  description: "A loose pull-on blouse with raglan sleeves, gathered at the neck and sleeve hems on elastic or a drawstring"
+  difficulty: 2
+  tags: [tops]
+  techniques: [raglan, gathering, casing, elastic]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: gathered raglan cut and its casings # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: brian
+
+options:
+  # Fit: the gathers give most of the room
+  chestEase: { pct: 8, min: 2, max: 25, of: chest, menu: fit } # ours
+  seatEase: { pct: 8, min: 2, max: 25, of: seat, menu: fit } # ours
+  lengthBelowWaist: { pct: 80, min: 30, max: 130, menu: style } # ours: x waist to seat, to tuck in or wear out
+  hemFlare: { pct: 0, min: 0, max: 10, menu: style }
+  s3Collar: { pct: 0, menu: false } # the neck is opened from Brian's own shoulder seam
+  s3Armhole: { pct: 0, menu: false }
+  # Neck
+  neckWiden: { pct: 11, min: 3, max: 25, of: neck, menu: style } # ours: about 4 cm along the shoulder on a women's 36
+  frontNeckDepth: { pct: 14, min: 5, max: 26, of: hpsToWaistFront, menu: style, title: Front neck depth, description: "How much lower the front neck is than a close round neck, as a share of the neck point to the front waist." } # ours
+  backNeckDepth: { pct: 6, min: 0, max: 20, of: hpsToWaistBack, menu: style } # ours
+  neckFinish: { dflt: elastic, list: [elastic, drawstring], menu: style }
+  neckHold: { pct: 88, min: 70, max: 105, menu: fit, title: Neck hold, description: "How closely the elastic or drawstring draws the neck in, against the neck as it would lie without gathers. Less holds it higher and closer." } # ours
+  # Gathers
+  frontGather: { pct: 8, min: 3, max: 16, of: chest, menu: style, title: Front gathers, description: "Extra width at the centre front fold, on each half, as a share of the chest." } # ours
+  backGather: { pct: 5, min: 2, max: 12, of: chest, menu: style, title: Back gathers, description: "Extra width at the centre back fold, on each half, as a share of the chest." } # ours
+  sleeveGather: { pct: 40, min: 15, max: 90, of: biceps, menu: style, title: Sleeve gathers, description: "Extra width down the middle of each sleeve, as a share of the upper arm." } # ours
+  # Sleeves
+  gatheredSleeveLength: { pct: 104, min: 25, max: 112, of: shoulderToWrist, menu: style, title: Sleeve length, description: "From the top of the arm to the sleeve's hem, as a share of shoulder to wrist. A little over full length lets it blouse at the wrist." } # ours
+  gatheredSleeveFlare: { pct: 6, min: 0, max: 40, of: biceps, menu: style, title: Sleeve flare, description: "How much wider the sleeve is at each side of the hem than at the underarm, as a share of the upper arm." } # ours
+
+pieces:
+  back:
+    from: brian.back
+    hide: tree
+    options: [chestEase, seatEase, lengthBelowWaist, hemFlare, neckWiden, backNeckDepth, backGather]
+    measurements: [neck, hpsToWaistBack, chest]
+    ops:
+      - scoopedNeck: { which: back, widen: neck * neckWiden, drop: hpsToWaistBack * backNeckDepth }
+      - coatBack: { nr: 2 }
+      - gatheredRaglan: { which: back, neckShare: 0.4, gather: chest * backGather }
+  front:
+    from: brian.front
+    hide: tree
+    options: [chestEase, seatEase, lengthBelowWaist, hemFlare, neckWiden, frontNeckDepth, neckFinish, frontGather]
+    measurements: [neck, hpsToWaistFront, chest, seat, waist, waistToSeat]
+    ops:
+      - scoopedNeck: { which: front, widen: neck * neckWiden, drop: hpsToWaistFront * frontNeckDepth }
+      - coatFront: { ext: 0, r: 0, facing: 0, fold: true, nr: 1 }
+      - gatheredRaglan: { which: front, neckShare: 0.35, gather: chest * frontGather, eyelets: "if(neckFinish == 'drawstring', 12, 0)" }
+  sleeve:
+    part: gatheredSleeve
+    after: [back, front]
+    nr: 3
+    options: [sleeveGather, gatheredSleeveLength, gatheredSleeveFlare]
+    gather: biceps * sleeveGather
+    length: shoulderToWrist * gatheredSleeveLength
+    flare: biceps * gatheredSleeveFlare
+  # Bias, to lie round the curved neck: sewn on, turned inside and stitched down
+  neckCasing:
+    part: polygon
+    after: sleeve
+    nr: 4
+    label: neckCasing
+    let:
+      l: peasant.neck.flat
+      w: 16
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    grain: [[l * 0.7, 14], [l * 0.7 + 12, 2]]
+  neckElastic:
+    part: polygon
+    after: sleeve
+    nr: 5
+    label: neckElastic
+    material: elastic
+    if: neckFinish == 'elastic'
+    options: [neckHold, neckFinish]
+    measurements: [head]
+    let:
+      l: max(peasant.neck.fitted * neckHold, head * 0.7) # never so short it won't stretch over the head
+      w: 10
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [0, 1, 0, 1]
+  sleeveElastic:
+    part: polygon
+    after: sleeve
+    nr: 6
+    label: sleeveElastic
+    cut: 2
+    material: elastic
+    let:
+      l: peasant.sleeve.arm * 1.04
+      w: 10
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [0, 1, 0, 1]
+  # Long enough to go round the drawn-up neck and tie in a bow
+  drawstring:
+    part: strip
+    after: sleeve
+    nr: 7
+    fold: true
+    if: neckFinish == 'drawstring'
+    options: [neckHold, neckFinish]
+    measurements: [neck]
+    length: peasant.neck.fitted * neckHold + neck * 1.8
+    width: 10
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  short-sleeves:
+    name: Short puffed sleeves
+    description: "Short, fuller sleeves gathered just above the elbow."
+    options: { gatheredSleeveLength: 0.42, sleeveGather: 0.6, gatheredSleeveFlare: 0 }
+  drawstring:
+    name: Drawstring neck
+    description: "A fabric drawstring through the neck casing in place of the elastic, coming out at the centre front to tie in a bow. Not for small children, for whom a cord at the neck is dangerous: use the elastic."
+    options: { neckFinish: drawstring }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, neckCasing: 4, neckElastic: 5, sleeveElastic: 6, drawstring: 7 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish the raw edges, or make French seams" }
+    TS: { name: topstitch, key: topstitch beside the turned edge }
+    HS: { name: hem, key: turn twice and stitch the hem }
+  codes:
+    A: { name: front raglan seam, stitch: SS, at: [{ part: front, between: [armhole, raglanNeck] }, { part: sleeve, between: [underarmFront, neckFront] }] }
+    R: { name: back raglan seam, stitch: SS, at: [{ part: back, between: [armhole, raglanNeck] }, { part: sleeve, between: [neckBack, underarmBack] }] }
+    B: { name: side and sleeve underarm, stitch: SS, at: [{ part: front, between: [hem, armhole] }, { part: back, between: [hem, armhole] }, { part: sleeve, between: [hemFront, underarmFront] }, { part: sleeve, between: [underarmBack, hemBack] }] }
+    N: { name: neck casing, stitch: TS, at: [{ part: front, path: neckEdge, along: 0.5 }, { part: back, path: neckEdge, along: 0.5 }, { part: sleeve, path: neckEdge, along: 0.5 }, { part: neckCasing, path: seam, along: 0.2 }] }
+    W: { name: sleeve hem casing, stitch: TS, at: [{ part: sleeve, path: hemBase, along: 0.5 }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, path: hemBase, along: 0.6 }, { part: back, path: hemBase, along: 0.6 }] }

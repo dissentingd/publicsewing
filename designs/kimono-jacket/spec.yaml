@@ -31,6 +31,8 @@ options:
   breastPocket: { bool: false } # none drawn
   ticketPocket: { bool: false }
   bicepsEase: { menu: false }
+  sleeveCut: { dflt: simple, list: [simple], menu: false }
+  tailoredCapEase: { menu: false }
 
 pieces:
   frontBase:

@@ -36,7 +36,7 @@ Reference size `cisFemaleAdult36`.
 | Break | 4 in below the level waist (text) | `breakBelowBust` 11.4% of HPS to waist front, where the plate draws it, above the waist |
 | Back seam | Curving into the armhole | `backSeamRise` 55%, `backSeamChest` 200%: ours |
 | Back pleat, vent, CB shaping | None drawn | 0 |
-| Collar | Not given | The parent's: `collarWidth` 20% of the neck, `collarSpring` 14%, `collarPoint` 5% |
+| Collar | Not given | The parent's: `collarWidth` 20% of the neck, `fallCurve` 20 degrees from CB to the gorge and `collarEnd` 120% of the lapel's notch edge (both ours, see "Collar and sleeve"), `collarPoint` 5% |
 | Pockets | None drawn | Off |
 
 **Variant:** `fuller` (Fuller skirt): `skirtSpread` 11%. Ours.
@@ -63,3 +63,7 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 3. A, D and E: sew the shoulders, then the collar (6) and facings (5), the lapels turned back on the roll line.
 4. F, G and C: make the two-piece sleeves (7, 8) and set them, then line the coat and skirt (10, 11, 22).
 5. H and BH: hem, then make the buttonholes and sew on the buttons.
+
+## Collar and sleeve (2026-12-26)
+The collar's curve and front end are the tailored jacket's, and the optional tailored sleeve (`sleeveCut`) the fitted jacket's: see
+[the tailored jacket's brief](../tailored-jacket/BRIEF.md).

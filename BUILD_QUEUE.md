@@ -104,6 +104,11 @@ rows are in suggested order (options on existing designs first, then the largest
 numbers aren't. The plates of most were looked at, not drafted from. Threadloop hasn't been searched
 for any of them: do that first.
 
+M41–M51 were added 2026-12-26 from Joseph-Armstrong's *Patternmaking for Fashion Design*, after the same
+comparison, and come after them in suggested order. Again the plates of most were looked at, not drafted
+from, and Threadloop hasn't been searched. Its cap and bell sleeves (`shift-dress`) and M41,
+the peasant blouse, are done.
+
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
 | M21b | `track-jacket` (`fleece` variant) or `fleece-jacket` | Fleece jacket with raglan sleeves | Aldrich 2015 women's wear; Aldrich 2006 menswear | `track-jacket` on Bibi | I | Needs a knit raglan sleeve cut from Bibi's body and sleeve, which would also serve a raglan sweatshirt. The zip front, facing and rib collar are done (`track-jacket`) | open |
@@ -118,6 +123,16 @@ for any of them: do that first.
 | M35 | `yoked-duster` | Full-backed coat with over-yokes | Aldrich 2006 menswear | `overcoat` | D | Back gathered into a yoke under a loose cape yoke, back vent, strap front, tie belt | open |
 | M30 | `baby-dungarees`; `sleepsuit` (`footed` variant) | Baby dungarees, footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | Snap opening along the inner legs. Needs the infant safety review (`designs/safety`) before baby sizes are offered | open |
 | M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
+| M42 | `kaftan` | Kaftan, open down the front | Joseph-Armstrong 2010 | `kimono-dress` | C | Long and wide, the sleeve cut in one with the body, V neck, sash. The front opening does without the tree's `neck-split`; a pull-on one with a split neck is a separate question. A Western garment after a widely worn one: name and mark it so (`design-traditions.yaml`), and look for a source from one of its own traditions first | open |
+| M43 | `circular-skirt` (`handkerchief`, `high-low` variants) | Pointed and high-low hems | Joseph-Armstrong 2010 | `circular-skirt` | B | Hem options only. The high-low hem comes from setting the waist off centre | open |
+| M44 | `fitted-dress` (`blouson` variant) | Blouson dress | Joseph-Armstrong 2010 | `fitted-dress` | I | On the tree, buildable now: the bodice lengthened and left loose, gathered onto elastic at the waist | open |
+| M45 | `fitted-dress` (`one-shoulder` variant) | One-shoulder dress | Joseph-Armstrong 2010 | `fitted-dress` or `strapless-dress` | I | Fills `neck-off-shoulder`. Left and right differ, so the front and back are each one whole piece, cut right side up: a first for us. The upper edge needs fitting on cloth | open |
+| M46 | `bustier`, `waist-cincher` | Bustier with or without straps; waist cincher | Joseph-Armstrong 2010 | `strapless-dress` on Noble | I | Fills `closure-lacing`: eyelets, facings and boning channels at the front or back. FreeSewing's Cathrin is the only one listed. Hard to judge without a sewn test; after a tester has made `strapless-dress`, if one can be found | open |
+| M47 | `shift-dress` (`tent` variant) | Tent dress | Joseph-Armstrong 2010 | `shift-dress`, or Bella for the bust | C | A wide sweep from the bust. The source moves the bust dart into the hem; Brian has no bust dart, so compare a flared `shift-dress` first | open |
+| M48 | `pegged-skirt`; `draped-wrap-skirt` | Pegged skirt with waist pleats; wrap skirt with a draped front | Joseph-Armstrong 2010 | Sarah, as `yoke-skirt` | B | Sarah's darts opened into pleats, the hem narrow. The draped one adds a cascade at the wrap; build it second | open |
+| M49 | `swimsuit` (`lined`, `short-leg`, `skirted` variants) | Swimsuit with bust support, short legs or a skirt | Joseph-Armstrong 2010 | `swimsuit` | I | `swimsuit` has no bust shaping, so the lining comes first. Compare the skirted one with M31 | open |
+| M50 | `shell-top` (`raised-neck` variant) | Neckline raised above the neck, cut on | Joseph-Armstrong 2010 | `shell-top`; `collarless-jacket` after it | I | Completes `neck-raised`, partial now. The edge must stand clear of the neck and still pass the head, or open | open |
+| M51 | `twist-dress` | Bias dress with a twisted front | Joseph-Armstrong 2010 | `slip` | I | Last: the twist can't be checked without cloth, and `slip` hasn't been sewn | open |
 | M19 | — | Kim and Kim, *Patternmaking for Menswear* | On hold until the maintainer's print copy arrives | — | — | — | held |
 
 ### FreeSewing designs
@@ -139,13 +154,17 @@ Every element of these is covered (`COVERAGE.md`, ◐), so each is a spec on an 
 when a source turns up, or as our own designs.
 
 Button-down collar shirt (a `dress-shirt` variant), shirtwaist blouse, shawl-collar waistcoat,
-utility vest, wrap coat, poncho, neckerchief, blouson dress. (The overshirt is covered by the shirt
-jacket, M39. The blazer, grandad shirt, safari jacket, bathrobe and track jacket are queued above.)
+utility vest, wrap coat, poncho, neckerchief. (The overshirt is covered by the shirt jacket, M39. The
+blazer, grandad shirt, safari jacket, bathrobe, track jacket and blouson dress are queued above.)
 
 **In Aldrich's books but not queued:** the denim jacket and swim trunks (listed from FreeSewing: Devon,
 Shin); anoraks, duffle coat, nightshirt, waistcoat, jeans and gored, circular and yoke skirts (built);
 medical trousers (a pull-on trouser only, with nothing on what scrubs need); the lingerie block's
 petticoats (close to `slip` and `princess-dress`; still research).
+
+**In Joseph-Armstrong's book but not queued:** the bikini top (listed from FreeSewing: Bee); gored, pleated,
+circular, yoke and tiered skirts, princess and empire dresses, shirts, jackets, capes, hoods, dungarees,
+knit tops, leotards and leggings (built). Its kimono sleeve gusset may help the bathrobe, M24.
 
 ### Source-backed follow-ups
 

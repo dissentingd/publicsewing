@@ -71,7 +71,7 @@ pieces:
           facing: chest * facingWidth
           band: neck * bandHeight
           # From CF and the shoulder line (source: 2 cm from CF, 15.5 cm down; 9 cm, 43.6 cm)
-          breastPocket: { if: breastPockets, x: chest * 0.02, y: hpsToWaistBack * 0.33, w: chest * 0.14, h: chest * 0.16 }
+          breastPocket: { if: breastPockets, x: "chest * (buttonExtension + 0.02)", y: hpsToWaistBack * 0.33, w: chest * 0.14, h: chest * 0.16 }
           lowerPocket: { if: lowerPockets, x: seat * 0.08, y: hpsToWaistBack * 0.93, w: seat * 0.19, h: seat * 0.26, slant: seat * 0.08 }
   sleeve: { part: suitPiece, piece: sleeve, after: body, nr: 2 }
   armGusset: { part: suitPiece, piece: armGusset, after: body, nr: 3 }

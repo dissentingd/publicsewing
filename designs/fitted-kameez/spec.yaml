@@ -43,7 +43,7 @@ pieces:
     ops:
       - brand: { nr: 2, title: back }
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
-      - bodiceHip: { which: back, length: waistToFloor * skirtLength, flare: seat * hemFlare, seat: seat * (1 + seatEase), hipDepth: waistToSeat, dartLength: waistToSeat * lowerDart, slit: waistToFloor * skirtLength * sideSlit, zip: "min(waistToSeat * zipLength, waistToFloor * skirtLength * (1 - sideSlit) - 40)" }
+      - bodiceHip: { which: back, fold: true, length: waistToFloor * skirtLength, flare: seat * hemFlare, seat: seat * (1 + seatEase), hipDepth: waistToSeat, dartLength: waistToSeat * lowerDart, slit: waistToFloor * skirtLength * sideSlit, zip: "min(waistToSeat * zipLength, waistToFloor * skirtLength * (1 - sideSlit) - 40)" }
       - cutlist: { cut: 1, from: fabric, onFold: true }
   front:
     from: bella.front
@@ -63,8 +63,8 @@ pieces:
     options: [sleeves, shortSleeve]
     measurements: [shoulderToWrist]
     ops:
-      - brand: { nr: 3, title: sleeve }
       - bodiceSleeve: { length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+      - brand: { nr: 3, title: sleeve }
 
 variants:
   kurti:

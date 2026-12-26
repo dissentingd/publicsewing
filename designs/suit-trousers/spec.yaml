@@ -22,6 +22,7 @@ options:
   kneeEase: { pct: 25, min: 5, max: 25, of: knee, menu: fit }
   legBalance: { pct: 55, min: 52.5, max: 62.5, menu: advanced }
   fitKnee: { bool: true, menu: style }
+  legStance: { pct: 0, min: -3, max: 3, of: waistToFloor, menu: fit } # the hem moved out (feet apart) or in, the leg slanted from the crotch
   # Style
   lengthBonus: { pct: -4, min: -20, max: 5, menu: style } # x waistToFloor: the hem clear of the floor
   hemWidth: { pct: 93, min: 70, max: 110, menu: style } # x the knee's width
@@ -53,6 +54,7 @@ pieces:
           which: front
           dart: d * frontDart
           dartAt: 0.55
+          legStance: waistToFloor * legStance
           dartLength: waistToSeat * frontDartLength
           hemWidth: hemWidth
           hemSag: waistToFloor * hemShaping
@@ -75,6 +77,7 @@ pieces:
       - trouserLeg:
           which: back
           matchOutseam: trousers.front.outseam
+          legStance: waistToFloor * legStance
           dart: d * backDart
           dartAt: 0.4
           dartFrom: centre

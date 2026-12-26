@@ -98,6 +98,8 @@ for (const design of designs) {
     return ok
   }
   const select = page.locator('.pattern-editor select').filter({ hasText: /\d/ }).first()
+  // The tool loads after the page: wait for its sizes, or for it to say it needs none
+  await select.locator('option').nth(1).or(page.locator('.size-picker').getByText('No measurements needed')).first().waitFor({ state: 'attached', timeout: 60000 }).catch(() => {})
   // A design that needs no measurements (the handbag, the bow tie) has no size to pick: it's drafted at once
   const noSizes = await page.locator('.size-picker').getByText('No measurements needed').count()
   const labels = noSizes ? [] : await select.locator('option').allInnerTexts()

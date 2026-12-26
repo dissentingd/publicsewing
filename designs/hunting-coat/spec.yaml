@@ -15,6 +15,10 @@ about:
 block: brian
 
 options:
+  fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   # Fit (cotton khaki, like the work coat). Until 2026-10-25 the coded design drafted with
   # Brian's 15/15/20% here instead (its parts were listed front first, so Brian's options won),
@@ -71,6 +75,7 @@ pieces:
           top: cfNeck.y + ext * 0.8
           bottom: cfWaist.y + waistToSeat * 0.75
           rows: [0]
+          belt: { if: belt, y: beltY, w: beltW }
       - markLine: { id: beltTop, from: [-ext, beltY], to: [sideHem.x, beltY], class: mark dashed, if: belt }
       - markLine: { id: beltBottom, from: [-ext, beltY + beltW], to: [sideHem.x, beltY + beltW], class: mark dashed, if: belt }
       # Box-pleated, flapped patch pockets with rounded bottoms (Diagram XII): breast pockets

@@ -43,7 +43,7 @@ the center front to the back seam."
 | Extra flare | "the amount necessary" | `skirtSpread` 0% by default; the `flared` variant uses 4% of the chest at each of the 3 seams, our number |
 | Lapel | Peaked, generally | `lapelStyle` peak; `notch` is a variant |
 | CB, under-arm panel, ease, sleeve | As the tight-fitted jacket | Inherited from `fitted-jacket` |
-| Collar | Not described | The tailored jacket's "mannish" collar |
+| Collar | Not described | The tailored jacket's "mannish" collar, with its curve and narrower front end |
 | Buttons | Not printed | 3 (inherited), on CF from the break to just above the waist seam |
 
 ## Pieces
@@ -74,3 +74,7 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 - **Back lining:** one piece to the hem on the fold, with no vent or pleat of its own, left open
   over both when sewn. Not spelled out by the source.
 - **No pockets**, as none are drawn. The bodice's seams and skirt could take them, unbuilt.
+
+## Collar and sleeve (2026-12-26)
+The collar's curve and front end are the tailored jacket's, and the optional tailored sleeve (`sleeveCut`) the fitted jacket's: see
+[the tailored jacket's brief](../tailored-jacket/BRIEF.md).

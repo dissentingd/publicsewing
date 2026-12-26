@@ -17,6 +17,7 @@ about:
   preview: cisMaleAdult34 # Simons drafts waist 34, seat 40
 
 options:
+  legStance: { pct: 0, menu: false } # tried on the suit trousers first
   # Waist 34, seat 40, "11 1/2 inch rise including a 2 inch waistband", the leg on a 32 inseam
   frontDart: { pct: 0, min: 0, max: 60, menu: style } # a plain front: "M and N are each 1/4 of 17 from L"
   backDart: { pct: 15 } # "Take out a 1/2 inch vee at point W": of about 3 3/8" at 34/40

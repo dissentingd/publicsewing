@@ -14,6 +14,11 @@ export function brandPart(sh, { nr, title: name }) {
   // Its sleeve adds a cut to an inherited one, and its cuff keeps the sleeve's: say each once
   if (name === 'sleeve') store.cutlist.setCut({ cut: 2, from: 'fabric' })
   if (name === 'cuff') store.cutlist.setCut({ cut: 2, from: 'ribbing' })
+  // Bibi's bands and bindings are drawn on end: the ribs run across them, so they stretch round the wearer
+  if (points.topFold && points.bottomFold) {
+    const y = points.bottomLeft.y * 0.15
+    macro('grainline', { from: new Point(points.topRight.x * 0.1, y), to: new Point(points.topRight.x * 0.9, y) })
+  }
   let at = points.title
   if (!at) {
     const box = Object.values(paths).find((p) => !p.hidden)?.bbox()

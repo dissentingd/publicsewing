@@ -1,6 +1,8 @@
 // Trousers on FreeSewing's Titan block. Full legs gathered into bands below the knee, with an
 // elastic waist (Walker 1909, knickerbockers and drawers; store `knickers.*`), and tailored
 // legs with a waist dart, a tapered hem, a fly and pockets (ЕМКО trousers; store `trousers.*`).
+import { stripGrain } from './grain.mjs'
+import { trimmedOffset } from './outline.mjs'
 import { cleanup, title } from './coat.mjs'
 
 /**
@@ -126,6 +128,7 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
     if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
     store.set('knickers.band', { length: L - 30 })
     store.cutlist.setCut({ cut: 2, from: 'fabric' })
+    stripGrain(sh, { length: L, width: W })
     title(macro, { at: new Point(L * 0.3, W * 0.25), nr, title: 'legBand', scale: 0.3 })
     return part
   },
@@ -137,6 +140,10 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  *   long, square to the waist. The sewn waist stays Titan's: the dart opens the waist at CB/CF
  *   (`dartFrom: 'centre'`, up to Titan's own shaping there, straightening the crotch seam) and
  *   the rest at the outseam, which then curves out from the seat line to meet it.
+ * - `legStance`: for a wearer who stands with the feet apart (positive) or close together: the hem moved this far
+ *   toward the outseam (or the inseam), and all below the fork slanted evenly with it, the crease and grain too.
+ *   The seams keep their lengths, so the hem tilts a little. Give both pieces the same. Not with a straight
+ *   outseam or shorts.
  * - `matchOutseam`: the other piece's outseam length; the waist corner moves up or down to match.
  * - `hemWidth`: the hem's width as a fraction of the knee's; `hemSag`: the hem curves this far
  *   down (back) or up (front) at the crease; `hemSa`: the hem allowance, in seam allowances.
@@ -145,6 +152,7 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  *   out by an eighth of the depth at the cuff's fold and at the raw edge, so it folds up to fit the
  *   leg. The hem is then straight (`hemSag` is ignored); its allowance is a single one. Also on a
  *   breeches leg carried to the ankle (jodhpurs).
+ * - `stand` (front, with `fly`): the front edge this far past CF, down to the end of the fly.
  * - `fly`, `flyLength` (front): the fly's stitching line, `fly` in from CF, `flyLength` down.
  * - `sideZip`: a side opening (Simons 1945, Diagram 39), the zip's end notched this far down the
  *   outseam (on both pieces; sewn in the left leg only), for trousers with no fly.
@@ -285,6 +293,36 @@ export function draftTrouserLeg(sh, args) {
       : back
       ? new Path().move(points.hemOut).line(points.kneeOut).curve(points.kneeOutCp2, points.seatOutCp1, points.seatOut).curve_(points.seatOutCp2, points.wOut).reverse()
       : new Path().move(points.wOut)._curve(points.seatOutCp1, points.seatOut).curve(points.seatOutCp2, points.kneeOutCp1, points.kneeOut).line(points.hemOut)
+  // Leg stance: the leg slanted from the fork down. A leg that leans is as long as it was, so each seam
+  // keeps its length: the hem's corners move up or down a little for it, and nothing above the fork changes
+  const { legStance = 0 } = args
+  const creaseTop = new Point(points.floor.x, points.fork.y)
+  if (legStance && !straight) {
+    const drawInseam = () => {
+      const p = back
+        ? new Path().move(points.fork).curve(points.forkCp2, points.kneeInCp1, points.kneeIn)
+        : new Path().move(points.fork).curve(points.forkCp1, points.kneeInCp2, points.kneeIn)
+      return (br ? p.line(points.calfIn) : p).line(points.hemIn)
+    }
+    const [insideWas, outsideWas] = [drawInseam().length(), drawOutseam().length()]
+    const reach = points.floor.y - points.fork.y
+    for (const k in points) {
+      const p = points[k]
+      if (p.y > points.fork.y) points[k] = p.shift(0, (out * legStance * (p.y - points.fork.y)) / reach)
+    }
+    let [dIn, dOut] = [0, 0]
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = [insideWas - drawInseam().length(), outsideWas - drawOutseam().length()]
+      points.hemIn = points.hemIn.shift(-90, x)
+      points.hemOut = points.hemOut.shift(-90, y)
+      dIn += x
+      dOut += y
+    }
+    points.hemCp1 = points.hemCp1.shift(-90, (2 * dIn + dOut) / 3)
+    points.hemCp2 = points.hemCp2.shift(-90, (dIn + 2 * dOut) / 3)
+    hem = turnUp > 0 ? turnUpHem() : new Path().move(points.hemIn).curve(points.hemCp1, points.hemCp2, points.hemOut)
+  }
+  const creaseAt = (y) => new Point(creaseTop.x + ((points.floor.x - creaseTop.x) * (y - creaseTop.y)) / (points.floor.y - creaseTop.y), y)
   // Shorts: everything below `shortInseam` under the fork cut off
   // (at the same height on back and front, whose forks differ: the full inseam's length above the floor, less this)
   const fullInseam = sh.measurements.inseam ?? points.floor.y - points.fork.y
@@ -386,6 +424,24 @@ export function draftTrouserLeg(sh, args) {
     snippets.bandWaistOut = new Snippet('notch', points.wOut)
   }
 
+  // `stand` (front, with a fly): the front edge runs this far past CF down to the end of the fly, to
+  // lap as the front of a bodice sewn to the waist does
+  let standing = false
+  if (!back && args.stand > 0 && args.fly > 0) {
+    const L = Math.min(args.flyLength, crotch.length() * 0.9)
+    const end = crotch.shiftAlong(L)
+    const [upper, lower] = crotch.split(end)
+    const inwardX = points.wOut.x - wIn.x
+    const side = (upper.offset(args.stand).start().x - wIn.x) * inwardX < 0 ? 1 : -1
+    const edge = upper.offset(side * args.stand)
+    points.standTop = edge.start()
+    points.standEnd = edge.end()
+    crotchCut = new Path().move(points.standTop).join(edge).line(end).join(lower)
+    waist = waist.line(points.standTop)
+    topIn = points.standTop
+    standing = true
+  }
+
   // Back: waist > crotch > inseam > hem > outseam; front the other way round
   paths.seam = (back
     ? waist.clone().join(crotchCut).join(inseam).join(hem).join(outseamCut.reverse())
@@ -398,14 +454,14 @@ export function draftTrouserLeg(sh, args) {
       : [[outseamCut, 1], [hem.reverse(), hemAllowance], [inseam.reverse(), 1], [crotchCut.reverse(), 1], [straightWaist.reverse(), 1]]
     let o
     for (const [p, k] of segs) {
-      const off = p.offset(sa * k)
+      const off = standing ? trimmedOffset(p, sa * k) : p.offset(sa * k)
       o = o ? o.line(off.start()).join(off) : off
     }
     paths.sa = o.close().addClass('fabric sa')
   }
   // `keepOutline`: the outline's seams for an operation that cuts the leg up after this one (jeans)
   if (args.keepOutline) store.set(`trousers.outline.${which}`, { waist, crotch: crotchCut, inseam, hem, outseam: outseamCut, hemAllowance })
-  paths.crease = new Path().move(cut ? new Point(points.floor.x, cutY) : points.floor).line(new Point(points.floor.x, points.fork.y)).addClass('help dashed')
+  paths.crease = new Path().move(cut ? creaseAt(cutY) : points.floor).line(creaseTop).addClass('help dashed')
   if (!straight && !cut) snippets.knee = new Snippet('notch', points.kneeOut)
   if (!cut) snippets.kneeIn = new Snippet('notch', points.kneeIn)
 
@@ -540,7 +596,7 @@ export function draftTrouserLeg(sh, args) {
   store.set(`trousers.${which}`, info)
   // Shorts: the grainline and title on the cut leg, not down to the floor and knee
   const bottomY = cut ? cutY : points.floor.y
-  macro('grainline', { from: new Point(points.floor.x, bottomY - 30), to: new Point(points.floor.x, points.fork.y) })
+  macro('grainline', { from: creaseAt(bottomY - 30), to: creaseTop })
   store.cutlist.setCut({ cut: 2, from: 'fabric' })
   title(macro, { at: new Point(points.knee.x, cut ? (points.fork.y + cutY) / 2 : (points.fork.y + points.knee.y) / 2), nr: nr ?? (back ? 2 : 1), title: which })
   return part
@@ -649,21 +705,28 @@ export const legInOnePart = ({ name, after, nr = 1, fall: fallOf = () => null })
   },
 })
 
-/** A rectangle `length` by `width` (`fold`: cut twice as wide, folded lengthwise). `options`: this piece's own. */
-export const stripPart = ({ name, after, nr, label, cut = 1, fold = false, material = 'fabric', enabled = () => true, size, options }) => ({
+/** A rectangle `length` by `width` (`fold`: cut twice as wide, folded lengthwise).
+ * `fastening`: { type, count, inset }, that many buttons or buttonholes along it, `inset` from its long edge, `from` and `to` as shares of its length. `options`: this piece's own. */
+export const stripPart = ({ name, after, nr, label, cut = 1, fold = false, material = 'fabric', enabled = () => true, size, options, fastening }) => ({
   name,
   after,
   ...(options ? { options } : {}),
   draft: (sh) => {
-    const { paths, Path, Point, store, sa, macro, options, part } = sh
+    const { paths, Path, Point, store, sa, macro, snippets, Snippet, options, part } = sh
     if (!enabled(options)) return part.hide()
     const { length: L, width } = size(sh)
     const W = fold ? width * 2 : width
     paths.seam = new Path().move(new Point(L, 0)).line(new Point(0, 0)).line(new Point(0, W)).line(new Point(L, W)).close().addClass('fabric')
     if (fold) paths.fold = new Path().move(new Point(0, width)).line(new Point(L, width)).addClass('help dashed')
     if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+    const { from = 0.1, to = 0.9 } = fastening ?? {}
+    for (let i = 0; i < (fastening?.count ?? 0); i++) {
+      snippets[`${fastening.type}${i}`] = new Snippet(fastening.type, new Point(L * (from + ((to - from) * i) / Math.max(1, fastening.count - 1)), fastening.inset))
+      if (fastening.type === 'buttonhole') snippets[`buttonhole${i}`].attr('data-rotate', 90)
+    }
     store.set(`trousers.strips.${name.split(".").pop()}`, { length: L, width })
     store.cutlist.setCut({ cut, from: material })
+    stripGrain(sh, { length: L, width: W })
     title(macro, { at: new Point(L * 0.3, W * 0.25), nr, title: label, scale: Math.min(0.4, W / 200) })
     return part
   },

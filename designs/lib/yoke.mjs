@@ -6,9 +6,11 @@
 // A design is a spec extending templates/yoke.yaml: Brian's back and front drafted by
 // draftYokeSide (the `yokeSide` operation) with these options (yokeOptions), whose defaults the
 // design sets. Everything the parts must agree on goes through the store under `yoke.*`.
+import { stripGrain } from './grain.mjs'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
-import { cleanup, armhole, title, BRAND, draftCollar } from './coat.mjs'
+import { cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
+import { bellSleeve, capSleeve, capSleeveStart } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
 export const yokeOptions = {
@@ -43,7 +45,9 @@ function levels({ points, measurements, options }, c) {
   // From the neck point (y = 0) down: the same level on back and front, unless a design cuts its
   // back elsewhere (`backYokeAt`, a design option)
   const at = (c === 'cb' && 'backYokeAt' in options && options.backYokeAt) || options.yokeAt
-  const yokeY = at === 'waist' ? waistY : points.armhole.y * options.yokeDepth
+  // (deep enough to leave a strip under the front neck, which comes to 16% of the neck measurement below the
+  // neck point: on a child a shallow yoke would end above it)
+  const yokeY = at === 'waist' ? waistY : Math.max(points.armhole.y * options.yokeDepth, measurements.neck * 0.215)
   const hemY = waistY + measurements.waistToFloor * options.skirtLength
   return { waistY, yokeY, hemY }
 }
@@ -404,6 +408,11 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
           const [x0, y0, x1, y1] = [pk.x, pk.y, pk.x + pk.w, pk.y + pk.h]
           paths.pocket = new Path().move(new Point(x0, y0)).line(new Point(x0, y1)).line(new Point(x1, y1)).line(new Point(x1, y0)).addClass('mark dashed').addText('pocket (left side)', 'center text-sm')
         }
+        // Where a cap sleeve starts, up the armhole from the underarm (a body with no yoke)
+        if (options.sleeves === 'cap' && y.whole) {
+          points.capSleeveStart = outline.split(points.sideTop)[1].shiftAlong(capSleeveStart(store, options))
+          snippets.capSleeveStart = new Snippet('notch', points.capSleeveStart)
+        }
         // Where the back's waist seam meets this side seam
         if (y.waistNotch) {
           const [a, b] = [y.marks.body.sideTop, y.marks.body.hemSide]
@@ -432,6 +441,29 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
         const t1 = y.hemY - (y.hemY - y.neckY) * 0.15
         return Array.from({ length: n }, (_, i) => (n > 1 ? t0 + ((t1 - t0) * i) / (n - 1) : t0))
       }
+      // An opening that runs on well below the yoke, in a placket: the buttons spread down all of it,
+      // clear of the yoke seam
+      const long = y.open && y.slit > 40 && !y.whole && !y.openFull
+      const longButtons = () => {
+        const n = options.buttons
+        const [t0, t1] = [y.neckY + 15, y.slitTop + y.slit - 25]
+        return Array.from({ length: n }, (_, i) => (n > 1 ? t0 + ((t1 - t0) * i) / (n - 1) : t0)).map((by) =>
+          Math.abs(by - y.yokeY) < 12 ? y.yokeY + (by < y.yokeY ? -12 : 12) : by
+        )
+      }
+      if (long && (piece === 'body' || piece === 'yoke')) {
+        longButtons()
+          .filter((by) => (piece === 'yoke') === by < y.yokeY)
+          .forEach((by, i) => (snippets[`b${i}`] = new Snippet('button', new Point(0, by))))
+      }
+      // Notches along the yoke seam, x from the centre (`yoke.<side>SeamMarks`): a pocket sewn into it
+      for (const x of Object.values(store.get(`yoke.${side}SeamMarks`, null) ?? {})) snippets[`seam${Math.round(x)}`] = new Snippet('notch', new Point(x, y.yokeY))
+      // Where a sash or band goes round (`yoke.<side>Band`: { y })
+      const band = piece === 'body' ? store.get(`yoke.${side}Band`, null) : null
+      if (band) {
+        const hit = outline.intersectsY(band.y).sort((a, b) => b.x - a.x)[0]
+        if (hit) paths.band = new Path().move(new Point(0, band.y)).line(hit).addClass('mark dashed').addText('sash', 'center text-sm')
+      }
       if (piece === 'body' && y.openFull) {
         // The centre line (the button stand runs past it) and the buttons on it below the yoke
         const { top, bottom } = y.openFull
@@ -452,7 +484,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
         fullButtons()
           .filter((by) => by < y.yokeY - 10)
           .forEach((by, i) => (snippets[`b${i}`] = new Snippet('button', new Point(0, by))))
-      } else if (piece === 'yoke' && y.open) {
+      } else if (piece === 'yoke' && y.open && !long) {
         // Buttons down the opening, on the centre line
         const n = options.buttons
         const bottom = y.yokeY - 15
@@ -485,6 +517,7 @@ export function placketPart({ name, after, nr }) {
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.cutlist.setCut({ cut: 1, from: 'fabric' })
       store.set('yoke.placket', { length: L })
+      stripGrain({ macro, Point }, { length: L, width: W })
       title(macro, { at: new Point(L * 0.3, W * 0.25), nr, title: 'placket', scale: 0.25 })
       return part
     },
@@ -493,7 +526,8 @@ export function placketPart({ name, after, nr }) {
 
 /**
  * Neck band (a low stand) when neckFinish is 'band'; a turn-down collar, square-ended, when it
- * is 'collar' (the design then defines collarWidth, x neck, and collarSpring, x the neckline).
+ * is 'collar' (the design then defines collarWidth, x neck, and collarSpring, x the neckline; or
+ * fallCurve, degrees the neck edge turns, CB to the front, in place of the spring).
  */
 export function neckBandPart({ name, after, nr }) {
   return {
@@ -513,7 +547,8 @@ export function neckBandPart({ name, after, nr }) {
       const fold = options.opening === 'back' ? 'front' : 'cb'
       const shoulder = b.neck + b.ext / 2
       if (options.neckFinish === 'collar') {
-        return draftCollar(sh, { target, spring: target * options.collarSpring, width: measurements.neck * options.collarWidth, point: 0, nr, fold, shoulder })
+        const turn = 'fallCurve' in options && options.fallCurve > 0 ? options.fallCurve : null
+        return draftCollar(sh, { target, spring: target * options.collarSpring, turn, width: measurements.neck * options.collarWidth, point: 0, nr, fold, shoulder })
       }
       return draftCollar(sh, { target, spring: target * 0.05, width: measurements.neck * options.bandHeight, point: 0, nr, fold, shoulder })
     },
@@ -561,6 +596,8 @@ export function yokeSleevePart({ name, after, nr }) {
         for (const k in snippets) snippets[k] = new Snippet(snippets[k].def, tf(snippets[k].anchor))
         paths.capGathers = new Path().move(paths.sleevecap.shiftFractionAlong(0.3)).line(paths.sleevecap.shiftFractionAlong(0.7)).addClass('hidden').addText('gather the cap', 'center text-sm')
       }
+      // Shaped sleeves (lib/sleeve-shapes.mjs), where a design's `sleeves` offers them: no band
+      if (options.sleeves === 'cap' || options.sleeves === 'bell') return shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet, macro, options, measurements, part, nr })
       paths.hemBase = new Path().move(points.wristLeft).line(points.wristRight).hide()
       paths.saBase = new Path().move(points.wristRight).line(points.bicepsRight).join(paths.sleevecap).line(points.wristLeft).hide()
       paths.seam = paths.hemBase.join(paths.saBase).close().addClass('fabric')
@@ -596,9 +633,65 @@ export function yokeSleevePart({ name, after, nr }) {
         ...(slit ? { slit } : {}),
       })
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
+      sleeveGrain({ macro, Point, cap: paths.sleevecap, from: points.sleeveTip, side: points.bicepsLeft, hem: (slit > 0 ? points.slitTop : points.wristLeft).y })
       return part
     },
   }
+}
+
+/**
+ * A bell or cap sleeve in place of the fitted one. Bell: `bellLength` (x shoulder to wrist, from the
+ * top of the cap) and `bellFlare` (the hem's extra width, x the sleeve's). Cap: `capSleeveLength` (x
+ * shoulder to wrist, at the shoulder) and `capSleeveStart` (x the armhole, up from the underarm);
+ * the armhole below it is bound, and the sleeve is cut double, seamed along its hem.
+ */
+function shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet, macro, options, measurements, part, nr }) {
+  const armhole = store.get('library.sleeve.frontArmholeLength') + store.get('library.sleeve.backArmholeLength')
+  const tip = points.sleeveTip
+  const fitted = paths.sleevecap
+  const bell = options.sleeves === 'bell'
+  const start = bell ? 0 : capSleeveStart(store, options)
+  let shape
+  if (bell) {
+    const y = Math.max(tip.y + measurements.shoulderToWrist * options.bellLength, points.bicepsLeft.y + measurements.shoulderToWrist * 0.06)
+    shape = bellSleeve(fitted, { y, flare: options.bellFlare }, { Path, Point })
+    for (const k in snippets) snippets[k] = new Snippet(snippets[k].def, shape.turn(snippets[k].anchor))
+    Object.assign(points, { bicepsRight: shape.cap.start(), bicepsLeft: shape.cap.end(), wristLeft: shape.hem.start(), wristRight: shape.hem.end() })
+  } else {
+    shape = capSleeve(fitted, { start, length: measurements.shoulderToWrist * options.capSleeveLength, tip }, { Path, Point })
+    const lowest = Math.max(shape.from.y, shape.to.y)
+    for (const k in snippets) if (snippets[k].anchor.y > lowest - 1) delete snippets[k]
+    for (const k of ['bicepsLeft', 'bicepsRight', 'wristLeft', 'wristRight']) delete points[k]
+    Object.assign(points, { capStart: shape.from, capEnd: shape.to })
+  }
+  paths.sleevecap = shape.cap.hide()
+  paths.hemBase = shape.hem.hide()
+  paths.seam = bell
+    ? new Path().move(points.wristRight).line(points.bicepsRight).join(shape.cap).line(points.wristLeft).join(shape.hem).close().addClass('fabric')
+    : shape.cap.clone().unhide().join(shape.hem).close().addClass('fabric')
+  if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+  store.set('yoke.sleeve', {
+    cap: shape.cap.length(),
+    armhole: armhole - 2 * start,
+    underarm: bell ? [points.wristLeft.dist(points.bicepsLeft), points.wristRight.dist(points.bicepsRight)] : [0, 0],
+    hem: shape.hem.length(),
+    band: shape.hem.length(),
+    plainHem: true,
+    shape: options.sleeves,
+    ...(bell ? { width: shape.width } : { start }),
+  })
+  store.cutlist.setCut({ cut: bell ? 2 : 4, from: 'fabric' })
+  if (bell) sleeveGrain({ macro, Point, cap: shape.cap, from: tip, side: points.bicepsLeft, hem: shape.hem })
+  else {
+    // A cap sleeve is too small for that: its grain line down the middle, and a small title beside it
+    const foot = shape.hem.intersectsX(tip.x)[0].y
+    const grain = (share) => new Point(tip.x, tip.y + (foot - tip.y) * share)
+    macro('grainline', { from: grain(0.92), to: grain(0.08) })
+    macro('rmtitle')
+    points.titleAt = new Point(tip.x + 8, tip.y + (foot - tip.y) * 0.4)
+    title(macro, { at: points.titleAt, nr, title: 'sleeve', scale: 0.25 })
+  }
+  return part
 }
 
 /**
@@ -611,7 +704,7 @@ export function sleeveBandPart({ name, after, nr }) {
     after,
     draft: ({ points, paths, Path, Point, store, sa, macro, options, measurements, snippets, Snippet, part }) => {
       // A plain hemmed sleeve (`sleeveFinish: hem`, a design option) has no band
-      if (options.sleeves === 'none' || ('sleeveFinish' in options && options.sleeveFinish === 'hem')) {
+      if (['none', 'cap', 'bell'].includes(options.sleeves) || ('sleeveFinish' in options && options.sleeveFinish === 'hem')) {
         macro('rmtitle')
         return part.hide()
       }
@@ -640,6 +733,7 @@ export function sleeveBandPart({ name, after, nr }) {
       at('overarm', lap ? lap + s.band * 0.75 : s.band / 2)
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
+      stripGrain({ macro, Point }, { length: L, width: W })
       title(macro, { at: new Point(L * 0.3, W * 0.3), nr, title: 'sleeveBand', scale: 0.25 })
       return part
     },
@@ -667,6 +761,7 @@ export function sleevePlacketPart({ name, after, nr, width = 0.2, storeKey = 'yo
       paths.fold = new Path().move(new Point(0, W / 2)).line(new Point(L, W / 2)).addClass('help dashed')
       if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
+      stripGrain({ macro, Point }, { length: L, width: W })
       title(macro, { at: new Point(L * 0.3, W * 0.2), nr, title: 'sleevePlacket', scale: 0.2 })
       return part
     },
@@ -814,7 +909,19 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
       points.shoulderOuter = hb.shift(ends[1] - 90, width)
       points.cfOuter = points.cfNeck.shift(ends[2] - 90, width)
       const arc = ringArc
-      const outer = arc(arc(new Path().move(points.cbOuter), points.cbOuter, ends[0], points.shoulderOuter, ends[1]), points.shoulderOuter, ends[1], points.cfOuter, ends[2])
+      // A square neck's corner: the outer edge passes it at the collar's full width, or it would pinch there
+      const corner = f.neckPath.ops.length === 3 && f.neckPath.ops.every((op) => op.type !== 'curve') ? T(f.neckPath.ops[1].to) : null
+      const sharp = corner && Math.abs(((hb.angle(corner) - corner.angle(points.cfNeck) + 540) % 360) - 180) > 45
+      let outer = new Path().move(points.cbOuter)
+      if (sharp) {
+        // Halfway between the neck edge's directions before and after it
+        const before = hb.angle(corner)
+        const mid = before + ((((corner.angle(points.cfNeck) - before + 540) % 360) - 180) / 2)
+        ends[1] = before
+        points.shoulderOuter = hb.shift(before - 90, width)
+        points.cornerOuter = corner.shift(mid - 90, width)
+        outer = arc(arc(arc(outer, points.cbOuter, ends[0], points.shoulderOuter, before), points.shoulderOuter, before, points.cornerOuter, mid), points.cornerOuter, mid, points.cfOuter, ends[2])
+      } else outer = arc(arc(outer, points.cbOuter, ends[0], points.shoulderOuter, ends[1]), points.shoulderOuter, ends[1], points.cfOuter, ends[2])
       const open = options.opening === 'back'
       const r = Math.min(round, width * 0.85)
       const O = outer.length()
@@ -841,7 +948,11 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
         paths.sa = (open ? off.close() : new Path().move(points.cbOuter).line(off.start()).join(off).line(points.cbNeck)).addClass('fabric sa')
       }
       snippets.shoulder = new Snippet('notch', hb.clone())
-      store.set('yoke.flatCollar', { neck: L, target: b.neck + f.neck, outer: outer.length(), halves: open })
+      // Its narrowest, neck edge to outer edge, for the checks
+      const at = (path, k) => path.shiftAlong(Math.min(Math.max(path.length() * k, 0.01), path.length() - 0.01))
+      const out = Array.from({ length: 61 }, (_, i) => at(outer, i / 60)).filter(Boolean)
+      const least = Math.min(...Array.from({ length: 41 }, (_, i) => at(neck, i / 40)).filter(Boolean).map((q) => Math.min(...out.map((o) => o.dist(q)))))
+      store.set('yoke.flatCollar', { neck: L, target: b.neck + f.neck, outer: outer.length(), halves: open, least: least / width })
       if (open) {
         macro('grainline', { from: points.cbRound.shift(0, 12), to: points.cbNeck.shift(0, 12) })
         store.cutlist.setCut([{ cut: 4, from: 'fabric' }, { cut: 2, from: 'interfacing' }])

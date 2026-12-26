@@ -29,7 +29,14 @@ export function readSpec(file) {
     const { merge, ...own } = spec.patternMap
     patternMap = Object.fromEntries(['pieces', 'stitches', 'codes'].map((k) => [k, { ...parent.patternMap[k], ...own[k] }]))
   }
-  return { ...parent, about: spec.about ?? parent.about, options, pieces: { ...pieces, ...spec.pieces }, variants: spec.variants, patternMap }
+  // `addOps` alone on a piece: the parent's piece, with these operations run after its own
+  const own = {}
+  for (const [k, p] of Object.entries(spec.pieces ?? {})) {
+    if (!p?.addOps) own[k] = p
+    else if (!pieces[k]?.ops) throw new Error(`${k}: addOps needs a parent piece with ops`)
+    else own[k] = { ...pieces[k], ops: [...pieces[k].ops, ...p.addOps], options: pieces[k].options === 'all' ? 'all' : [...(pieces[k].options ?? []), ...(p.options ?? [])] }
+  }
+  return { ...parent, about: spec.about ?? parent.about, options, pieces: { ...pieces, ...own }, variants: spec.variants, patternMap }
 }
 
 /** Read a spec file and build its design */
