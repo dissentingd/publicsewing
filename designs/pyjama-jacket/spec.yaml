@@ -29,6 +29,8 @@ options:
   frontDrop: { pct: 7 } # x waistToSeat: 3/4"
   buttonExtension: { pct: 3.9 } # x chest: "add on 1 1/2 in. for button-stand"
   buttons: { count: 5 } # Diagram 1: five, the neck to the waist
+  flyFront: { bool: false, menu: false } # its buttons show
+  flyLap: { menu: false }
   collarHeight: { pct: 10 } # x neck: "width of collar about 1 1/2 in."
   lowerPockets: { bool: false } # "a patch-pocket is generally put on the left breast"
   pocketShape: { dflt: square }
@@ -39,3 +41,10 @@ variants:
     name: Open neck
     description: "No collar: the neck opens in a V to the top button, a little above the chest line, finished with a facing."
     options: { neckStyle: open }
+
+# The barber's coat's pattern map, without its fly.
+patternMap:
+  merge: true
+  pieces: { fly: null }
+  codes:
+    FL: null

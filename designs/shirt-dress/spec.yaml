@@ -18,8 +18,8 @@ about:
   preview: cisFemaleAdult36
 
 options:
-  shirtBand: { bool: false, menu: false } # tried on the dress shirt first
-  shirtBandWidth: { menu: false }
+  # The shirt's front band, off: on down the skirt in a second piece, joined at the waist seam
+  shirtBand: { bool: false }
   # The shirt's collar as first drafted: its new curves are on the shirts only
   standCurve: { deg: 0, menu: false }
   fallCurve: { deg: 0, menu: false }
@@ -59,9 +59,9 @@ pieces:
     from: brian.front
     hide: tree
     measurements: [seat, waist, waistToSeat]
-    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps, waistShaping, waistEase]
+    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps, waistShaping, waistEase, shirtBand, shirtBandWidth]
     let:
-      ext: chest * buttonExtension
+      ext: chest * if(shirtBand, shirtBandWidth / 2, buttonExtension)
       q: underarm.x
     ops:
       - coatFront: { ext: ext, r: 0, drop: 0, facing: chest * facingWidth, hemSa: 1 }
@@ -82,6 +82,7 @@ pieces:
 
   # The skirt, gathered to the bodice: two fronts, each with the shirt's button stand, and a back on
   # the fold. Their sides are alike
+  shirtBand: { prefix: shirt, part: shirtBand, from: front, nr: 19, if: shirtBand, options: [shirtBand, shirtBandWidth] }
   skirtFront:
     part: polygon
     after: [front, back]
@@ -113,12 +114,29 @@ pieces:
       d: len - sqrt(len * len - f * f)
     points: [[0, 0], [w, 0], [w + f, len - d], [w * 0.4, len], [0, len]]
     allowance: [1, 1, 3, 3, 0]
-  # Faces the skirt's front edges, as the shirt's facing does the bodice's
+  # The band's lower half: as wide as the bodice's, its buttonholes on CF where the skirt's buttons are
+  skirtBand:
+    part: polygon
+    after: [skirtFront, shirtBand]
+    nr: 20
+    label: skirtBand
+    cut: 1
+    interfaced: true
+    if: shirtBand
+    options: [shirtBand]
+    let:
+      e: coat.frontEdge.ext
+      len: waistToFloor * skirtLength
+    points: [[-e, 0], [e, 0], [e, len], [-e, len]]
+    allowance: [1, 1, 3, 1]
+    buttonholes: [[0, len * 0.08], [0, len * 0.27], [0, len * 0.46], [0, len * 0.65]]
+  # Faces the skirt's front edges, as the shirt's facing does the bodice's; with a band, the button side only
   skirtFacing:
     part: strip
     after: skirtFront
     nr: 17
-    cut: 2
+    cut: "if(shirtBand, 1, 2)"
+    options: [shirtBand]
     length: waistToFloor * skirtLength
     width: coat.frontEdge.ext * 2.5
   # A tie belt, folded lengthwise, in two halves joined at the back: once round and enough to tie
@@ -147,7 +165,7 @@ variants:
 # The dress shirt's pattern map, with the skirt's pieces; the shirt's hem becomes the waist seam.
 patternMap:
   merge: true
-  pieces: { shirtBand: null, skirtFront: 15, skirtBack: 16, skirtFacing: 17, tieBelt: 18 }
+  pieces: { shirtBand: 19, skirtBand: 20, skirtFront: 15, skirtBack: 16, skirtFacing: 17, tieBelt: 18 }
   stitches:
     HS: { name: hem, key: turn and stitch the hem }
   codes:
@@ -164,9 +182,9 @@ patternMap:
       stitch: SS
       at: [{ part: skirtFront, between: [c1, c2] }, { part: skirtBack, between: [c1, c2] }]
     G:
-      name: skirt front edge and facing
+      name: skirt front edge, and facing or band
       stitch: SS
-      at: [{ part: skirtFront, between: [c4, c0] }]
+      at: [{ part: skirtFront, between: [c4, c0] }, { part: skirtBand, between: [c3, c0], optional: true }]
     K:
       name: skirt hem
       stitch: HS

@@ -23,6 +23,8 @@ options:
   buttonExtension: { pct: 3, min: 2, max: 5, of: chest, menu: style } # ours
   toggleInset: { pct: 5, min: 4, max: 7, of: chest, menu: style } # fastenings approx. 5 cm from front edge
   buttons: { count: 3, min: 3, max: 3, menu: false }
+  flyFront: { bool: false, menu: false } # toggles
+  flyLap: { menu: false }
   neckStyle: { dflt: stand, menu: false }
   breastPocket: { bool: false, menu: false }
   lowerPockets: { bool: true, menu: style }
@@ -105,8 +107,9 @@ variants:
 patternMap:
   # merged with the barber's coat's map: its shoulder, side, sleeve, facing and hem seams carry over
   merge: true
-  pieces: { collar: null, backNeckFacing: null, breastPocket: null, hood: 9, toggleTab: 10, toggleLoop: 11 }
+  pieces: { fly: null, collar: null, backNeckFacing: null, breastPocket: null, hood: 9, toggleTab: 10, toggleLoop: 11 }
   codes:
+    FL: null
     D:
       name: neckline and hood
       stitch: SS

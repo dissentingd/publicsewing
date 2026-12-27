@@ -673,7 +673,8 @@ export function zipFlapPart({ name, after, nr, width, enabled = () => true }) {
  * A fly front on a single-breasted coat, after `placeButtons`: the buttons are hidden, their buttonholes in a strip
  * (`coatFlyPart`) sewn behind the buttonhole front. Marks the strip's stitching on the front, `width` in from the
  * edge, from half the lap above the top button (never above the neckline) to half the lap below the last, then
- * slanting down to the edge below the strip; notches on the edge at each end of the strip. Store: `coat.fly` { w, top, bottom }.
+ * slanting down to the edge below the strip; notches on the edge at each end of the strip. The front's own buttonhole
+ * marks go: they're in the strip. Store: `coat.fly` { w, top, bottom }.
  */
 export function placeFly({ points, paths, Path, Point, snippets, Snippet, store }, { width }) {
   const { ext } = store.get('coat.frontEdge')
@@ -693,14 +694,16 @@ export function placeFly({ points, paths, Path, Point, snippets, Snippet, store 
   const inside = new Path().move(at(bottom, inner))
   for (const y of [points.cfWaist.y, points.armhole.y]) if (y > top && y < bottom) inside.line(at(y, inner))
   inside.line(at(top, inner))
+  for (const id in snippets) if (/^buttonhole/.test(id)) delete snippets[id]
   store.set('coat.fly', { w: width, top, bottom, outer, inside })
 }
 
 /** A coat's fly (after `placeFly`): the strip with the hidden buttonholes on CF, cut 2 (the fly and its facing) */
-export function coatFlyPart({ name, after, nr, enabled = () => true }) {
+export function coatFlyPart({ name, after, nr, enabled = () => true, options }) {
   return {
     name,
     after,
+    ...(options ? { options } : {}),
     draft: (sh) => {
       const { paths, Path, Point, points, store, sa, macro, snippets, options, part } = sh
       if (!enabled(options)) return part.hide()

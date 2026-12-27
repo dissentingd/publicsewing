@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { BarbersCoat } from '../barbers-coat/src/index.mjs'
-import { testCoat, near } from './coat-checks.mjs'
+import { testCoat, near, checkFly } from './coat-checks.mjs'
 
 // Open neck: the back neck facing meets the front facings at the shoulder
 function neckFacings(pattern) {
@@ -14,6 +14,11 @@ function neckFacings(pattern) {
 
 testCoat('barber\'s coat', BarbersCoat, 'barberscoat.front', {
   default: {},
+  fly: { flyFront: true },
+  flyOpen: { flyFront: true, neckStyle: 'open', flyLap: 1.5, buttons: 7 },
   openNeck: { neckStyle: 'open' },
   open: { neckStyle: 'open', hemCurve: 0.5, pocketShape: 'chamfered' },
-}, neckFacings)
+}, (pattern) => {
+  neckFacings(pattern)
+  checkFly(pattern, 'barberscoat.front', 'barberscoat.fly')
+})

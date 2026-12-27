@@ -43,25 +43,25 @@ Values not marked as ours were set with the source as a guide.
 - **No bust dart.** The source turns its dart into fullness under a front yoke. Brian's front has none, so the ease and the blousing have to serve. A full bust may need more `chestEase`.
 - **The yoke is at the back only**, as on the dress shirt; the source's comes over to the front.
 - **Gathers, not pleats:** the source's skirt has a box pleat in front and an inverted one behind. Ours is gathered all round.
-- **A facing, not a strap:** the front edges are faced as the shirt's are, rather than having a strap sewn on.
+- **A facing, not a strap,** by default: the front edges are faced as the shirt's are, rather than having a strap sewn on. `shirtBand` (off; 2026-12-27) sews one on, the dress shirt's band carried down the skirt in a second piece, `shirtBandWidth` 3.6% of the chest wide. CF runs down its middle, so the button stand becomes half its width.
 - **The waist seam sits below the waist** by the blousing, and the skirt's length runs from the seam, so the dress is that much longer than `skirtLength` alone.
 - The skirt's four buttonholes stop at two thirds of its length. Their number is fixed.
 
 ## Pieces
 
-The dress shirt's front (cut 2), back yoke and back (on the fold), facing, collar stand and collar, sleeve, cuff, sleeve placket and optional breast pocket; skirt front (cut 2), skirt back (on the fold), skirt facing (cut 2) and tie belt (cut 2, joined at the back).
+The dress shirt's front (cut 2), back yoke and back (on the fold), facing, collar stand and collar, sleeve, cuff, sleeve placket and optional breast pocket; skirt front (cut 2), skirt back (on the fold), skirt facing (cut 2) and tie belt (cut 2, joined at the back). With `shirtBand`: the two facings cut 1 each, for the button side, and the front band and skirt band (cut 1 each, interfaced).
 
 ## Construction
 
 Proposed making-up order for this unsewn draft. Letters are the seam codes on the pattern; numbers are the pieces.
 
 1. Attach the breast pocket at P7, if chosen. Gather the back's top edge to the yoke's width and sew the Y yoke seam; join the A shoulders.
-2. Finish the E bodice fronts with their facings. Make the collar on its stand and attach it at D.
+2. Finish the E bodice fronts with their facings. With a front band, face only the button side; on the other front sew the band (19) at E, its right side to the bodice's wrong side, turn it out over the front, press in its long edge and topstitch both sides. Make the collar on its stand and attach it at D.
 3. Bind the sleeve slits with the placket strips; set the sleeves at C; sew the F underarm and B side seams in one.
 4. Pleat each sleeve's hem into its cuff, the cuff lapping past the opening.
-5. Sew the S side seams of the skirt fronts (15) and back (16). Finish the G front edges with the skirt facings (17).
+5. Sew the S side seams of the skirt fronts (15) and back (16). Finish the G front edges with the skirt facings (17). With a front band, face the button side only and sew the skirt band (20) to the other as on the bodice, so that the two halves meet at the waist seam.
 6. Gather the skirt's top, leaving the button stands flat, and gather the bodice back's extra width at its foot. Sew them together at H, matching the side seams and front edges.
-7. Turn up the K hem. Work the BH buttonholes down the right front of bodice and skirt and on the cuffs, buttons opposite.
+7. Turn up the K hem. Work the BH buttonholes down the right front of bodice and skirt, on the band if there is one, and on the cuffs, buttons opposite.
 8. Join the belt's halves (18), fold it lengthwise, sew round it leaving a gap, turn and press.
 
 ## Checks

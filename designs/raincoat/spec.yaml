@@ -55,10 +55,6 @@ options:
   lining: { bool: false } # none described
 
 pieces:
-  front:
-    options: [flyFront, flyLap]
-    addOps:
-      - flyFront: { width: "min(coat.frontEdge.ext * flyLap, coat.frontEdge.facing - 5)", if: flyFront }
   fly: { part: coatFly, after: front, nr: 21, if: flyFront }
   # The stand: the whole neckline, front edge to front edge, rising a little to the front
   collar:

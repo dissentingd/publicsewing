@@ -6,7 +6,7 @@ steps:
   - { order: 2, action: prepare and attach pockets, pieces: [7, 8, 1], placements: [P7, P8], stitches: [TS], whenAny: [breastPocket, lowerPockets] }
   - { order: 3, action: join shoulders, pieces: [1, 2], seams: [A], stitches: [FF] }
   - { order: 4, action: make and set collar or neck facing, pieces: [4, 1, 2, 6], seams: [G, D], stitches: [SS] }
-  - { order: 5, action: apply facings, pieces: [5, 1], seams: [E], stitches: [SS] }
+  - { order: 5, action: "apply facings, with the fly if chosen", pieces: [5, 1, 9], seams: [E], placements: [FL], stitches: [SS, TS] }
   - { order: 6, action: set and close sleeves and sides, pieces: [3, 1, 2], seams: [C, F, B], stitches: [SS, FF] }
   - { order: 7, action: turn and topstitch hems, pieces: [1, 2, 3], seams: [H], stitches: [TS] }
   - { order: 8, action: work buttonholes and attach buttons, pieces: [1], placements: [BH], stitches: [BH] }

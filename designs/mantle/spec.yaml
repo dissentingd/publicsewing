@@ -27,6 +27,8 @@ options:
   # Front: a lap of about 2 1/4", three buttons from 5" below the chest line to 8" below the waist
   buttonExtension: { pct: 6 }
   buttons: { count: 3 }
+  flyFront: { bool: false, menu: false } # its buttons show
+  flyLap: { menu: false }
   buttonTop: { pct: 214 } # x the lap, below the chest line
   buttonBottom: { pct: 75 } # x waistToSeat, below the waist
   # One large flapped patch pocket each side, below the waist
@@ -103,7 +105,9 @@ variants:
 # Adapt inherited coat codes to the back-and-sleeve piece and front raglan sleeve.
 patternMap:
   merge: true
+  pieces: { fly: null }
   codes:
+    FL: null
     A:
       name: sleeve seam (over-arm with the split back)
       stitch: SS

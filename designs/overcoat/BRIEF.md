@@ -39,13 +39,16 @@ Proposed making-up order for this unsewn draft; the source does not draft pocket
 2. If breast pockets are selected, prepare them and stitch them at P6 with their flaps.
 3. If lower patch pockets are selected, prepare them and stitch them at P8 with their flaps.
 4. Sew the centre-back seam, leaving the vent open. Fold and finish its lap, then join the A shoulders and B side seams.
-5. Sew the G collar outer edge, turn it, attach it at D to the neckline, and sew the E front facings to the front edges and lapels. Join the back-neck facing to the front facings and finish the gorge.
+5. Sew the G collar outer edge, turn it, attach it at D to the neckline, and sew the E front facings to the front edges and lapels. Join the back-neck facing to the front facings and finish the gorge. With a fly front, stitch its strip at FL as below.
 6. Sew each F sleeve underarm seam and set the sleeves at C into the armholes, easing the caps.
 7. Assemble the body and sleeve linings with a centre-back ease pleat. Finish the lining around the vent and attach it to the facings.
 8. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 9. Finish the H coat and sleeve hems, allowing an ease fold in the lining. Work the BH buttonholes in one row on the overlapping front and sew the corresponding buttons to the underlap.
 
+**With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the buttonholes in step 9.
+
 ## Changes and what isn't modelled
+- **Fly front** (`flyFront`, off; the `fly-front` variant; 2026-12-27): the buttons hidden behind the front that laps over, their holes in a strip `flyLap` 170% of the lap wide, as on the raincoat. Ours; the idea of a separate strip behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only. Under the lapel, the top button goes down to 60% of the lap below the fold, so that the strip starts below it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a

@@ -1,10 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Topcoat } from '../topcoat/src/index.mjs'
-import { sets, checkClean, near } from './coat-checks.mjs'
+import { sets, checkClean, near, checkFly } from './coat-checks.mjs'
 
 const variants = {
   default: {},
+  fly: { flyFront: true },
   plain: { vent: false, lowerPockets: false, breastPockets: true, buttons: 3, lengthBelowWaist: 1.6, lining: false },
 }
 
@@ -46,6 +47,7 @@ for (const [v, options] of Object.entries(variants)) {
       }
       const b = get('coat.buttons')
       assert.ok(b.top < b.bottom, 'buttons run down the front')
+      checkFly(pattern, 'topcoat.front', 'topcoat.fly')
     })
   }
 }

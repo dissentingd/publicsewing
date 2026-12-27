@@ -332,7 +332,7 @@ export const suitPiecePart = ({ name, after, piece, nr, label, enabled = () => t
  * Its edges' lengths go to `polygon.<piece>` (`edges`, `width`, `height`). Its corners are points
  * `c0`... in order and `r1`... from the last, for pattern-map anchors.
  */
-export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabric', lengthwise = false, enabled = () => true, shape }) => ({
+export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabric', interfaced = false, lengthwise = false, enabled = () => true, shape }) => ({
   name,
   after,
   draft: (sh) => {
@@ -378,7 +378,8 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
       const margin = Math.min(15, (y1 - y0) * 0.15)
       macro('grainline', { from: new Point((x0 + x1) / 2, y1 - margin), to: new Point((x0 + x1) / 2, y0 + margin) })
     }
-    store.cutlist.setCut({ cut, from: material, onFold: fold >= 0 })
+    const cuts = { cut, from: material, onFold: fold >= 0 }
+    store.cutlist.setCut(interfaced ? [cuts, { ...cuts, from: 'interfacing' }] : cuts)
     title(macro, { at: new Point(x0 + (x1 - x0) * 0.15, y0 + (y1 - y0) * 0.3), nr, title: label ?? name.split('.').pop(), scale: Math.min(0.4, (x1 - x0) / 300) })
     return part
   },

@@ -17,6 +17,8 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  zipGuard: { bool: false, menu: false } # tried on the track jacket
+  zipGuardWidth: { menu: false }
   # Roomier than the track jacket: fleece is thick, and goes over a jumper
   chestEase: { pct: 22, min: 12, max: 25 } # ours
   hipsEase: { pct: 18 } # ours
@@ -68,6 +70,7 @@ variants:
 
 patternMap:
   merge: true
+  pieces: { zipGuard: null }
   codes:
     A: { name: raglan seam, stitch: SS, at: [{ part: front, path: raglan, along: 0.5 }, { part: back, path: raglan, along: 0.5 }, { part: sleeve, path: raglanFront, along: 0.5 }, { part: sleeve, path: raglanBack, along: 0.5 }] }
     C: { name: underarm curve, stitch: SS, at: [{ part: front, path: armhole, along: 0.5 }, { part: back, path: armhole, along: 0.5 }, { part: sleeve, path: capFront, along: 0.5 }, { part: sleeve, path: capBack, along: 0.5 }] }

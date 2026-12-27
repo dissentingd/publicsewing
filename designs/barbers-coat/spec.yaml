@@ -32,6 +32,9 @@ options:
   sleeveLengthBonus: { pct: 3, min: -20, max: 15, menu: style }
   buttonExtension: { pct: 3.4, min: 2.5, max: 6, of: chest, menu: style }
   buttons: { count: 4, min: 3, max: 7, menu: style }
+  # The line through X's buttons may be a fly: the buttons hidden. Off
+  flyFront: { bool: false, menu: style }
+  flyLap: { pct: 170, min: 150, max: 200, menu: construction } # x the lap: past CF enough for the buttons and stitching
   hemCurve: { pct: 0, min: 0, max: 100, menu: style }
   collarHeight: { pct: 11.5, min: 8, max: 16, of: neck, menu: style }
   breastPocket: { bool: true, menu: style }
@@ -52,7 +55,7 @@ pieces:
     from: brian.front
     hide: tree
     measurements: [seat, waist, waistToSeat]
-    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, lowerPockets, pocketShape]
+    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, lowerPockets, pocketShape, flyFront, flyLap]
     let:
       ext: chest * buttonExtension
       q: underarm.x # the front's width at the chest, CF to side seam
@@ -76,6 +79,7 @@ pieces:
           top: if(open, neckY + ext * 0.6, cfNeck.y + ext * 0.9)
           bottom: cfWaist.y + waistToSeat * 0.6
           rows: [0]
+      - flyFront: { width: "min(max(coat.frontEdge.ext * flyLap, coat.frontEdge.ext + 12), coat.frontEdge.facing - 5)", if: flyFront }
       # Pockets (Diagram X): "The top patch should be made 5 1/2 inches wide and 6 1/2 inches
       # deep. The lower patch should be made 6 1/2 inches wide and 8 1/2 inches deep" (breast
       # 38). As shares of the front's chest width q (11 1/4" at 38 with our ease).
@@ -103,6 +107,7 @@ pieces:
     part: facing
     from: front
     nr: 5
+  fly: { part: coatFly, after: front, nr: 9, if: flyFront, options: [flyFront] }
 
   backNeckFacing:
     part: backNeckFacing
@@ -153,12 +158,16 @@ variants:
     name: Open neck
     description: "Simons' no-collar barber's coat: open in a V to the top button, a little above the chest line, finished with a facing."
     options: { neckStyle: open }
+  fly-front:
+    name: Fly front
+    description: "No buttons on show: they close through a strip hidden behind the front, held by a line of stitching. The rest of the coat is the same."
+    options: { flyFront: true }
 
 # The pattern map (SPEC.md, "Pattern map"), as the chore coat's, for a stand collar or the open
 # neck's back-neck facing; construction.yaml gives the sewing order. drape: seam ids in
 # drape/coat-shell.yaml.
 patternMap:
-  pieces: { front: 1, back: 2, sleeve: 3, collar: 4, facing: 5, backNeckFacing: 6, breastPocket: 7, lowerPocket: 8 }
+  pieces: { front: 1, back: 2, sleeve: 3, collar: 4, facing: 5, backNeckFacing: 6, breastPocket: 7, lowerPocket: 8, fly: 9 }
   stitches:
     FF: { name: flat-felled seam, key: flat-fell the allowances }
     SS: { name: straight seam, key: "straight-join; finish raw edges" }
@@ -223,6 +232,11 @@ patternMap:
       stitch: TS
       kind: placement
       at: [{ part: front, path: lowerPocket, along: 0.5, optional: true }]
+    FL:
+      name: fly stitching
+      stitch: TS
+      kind: placement
+      at: [{ part: front, path: flyStitch, along: 0.5, optional: true }, { part: fly, path: edge, along: 0.5, optional: true }]
     BH:
       name: buttonhole marks
       stitch: BH
