@@ -38,6 +38,7 @@ options:
   beltLoops: { count: 0, menu: false }
   flyWidth: { pct: 3.5, menu: false }
   waistbandHeight: { pct: 3.75, menu: false }
+  bandRoom: { bool: false, menu: false } # no band
 
 pieces:
   front:
