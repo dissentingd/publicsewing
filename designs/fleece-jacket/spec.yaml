@@ -27,7 +27,7 @@ options:
   # The raglan line
   raglanNeck: { pct: 32, min: 15, max: 50, menu: style, title: Raglan at the neck, description: "Where the sleeve's seam leaves the neckline, as a share of the way from the side of the neck to the centre." } # ours
   raglanDepth: { pct: 34, min: 20, max: 50, menu: style, title: Raglan depth, description: "Where the raglan seam joins the armhole's curve, as a share of the way up from the underarm." } # guided by the source
-  armLift: { pct: 8, min: 0, max: 16, of: biceps, menu: fit, title: Arm lift, description: "Length added to the sleeve at the underarm, as a share of the upper arm. More makes the arm easier to raise and leaves more folds under it." } # guided by the source
+  armLift: { pct: 8, min: 0, max: 16, of: biceps, menu: fit, title: Arm lift, description: "Length added to the sleeve at the underarm, as a share of the upper arm. More makes the arm easier to raise and leaves more folds under it. A shallow raglan takes less." } # guided by the source
 
 pieces:
   back:
@@ -59,3 +59,16 @@ pieces:
     round: false
     nr: 4
     label: collar
+
+variants:
+  midlayer:
+    name: Midlayer
+    description: "A closer body and sleeves and a lower collar, for thin fleece under a coat."
+    options: { chestEase: 0.14, hipsEase: 0.1, seatEase: 0.08, bicepsEase: 0.18, collarHeight: 0.12 }
+
+patternMap:
+  merge: true
+  codes:
+    A: { name: raglan seam, stitch: SS, at: [{ part: front, path: raglan, along: 0.5 }, { part: back, path: raglan, along: 0.5 }, { part: sleeve, path: raglanFront, along: 0.5 }, { part: sleeve, path: raglanBack, along: 0.5 }] }
+    C: { name: underarm curve, stitch: SS, at: [{ part: front, path: armhole, along: 0.5 }, { part: back, path: armhole, along: 0.5 }, { part: sleeve, path: capFront, along: 0.5 }, { part: sleeve, path: capBack, along: 0.5 }] }
+    N: { name: collar to neckline, stitch: SS, at: [{ part: front, path: frontNeck, along: 0.5 }, { part: back, path: backNeck, along: 0.5 }, { part: sleeve, path: neckEdge, along: 0.5 }, { part: collar, path: seam, along: 0.15 }] }

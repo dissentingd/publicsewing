@@ -39,7 +39,7 @@ Values not marked as ours were set with the source as a guide.
 ## Changes and what isn't modelled
 
 - **No hood or back yoke.** The source's track suit top has both; the collar here is from its fleece jacket.
-- **No raglan sleeve.** The source's fleece jacket has one. It needs a knit raglan we don't have yet, so it's queued separately.
+- **No raglan sleeve.** The source's fleece jacket has one; so does our [fleece jacket](../fleece-jacket/BRIEF.md).
 - **Slanted welt pockets** in place of the source's front pouch and zipped pockets.
 - **The hem band** is Bibi's, drafted as a ring for a closed top. Here its ends stop at the zip, so don't join them. It is longer than the hem needs by the zip's width: trim it to fit.
 - **No sleeve stripes.** Sew tape down the sleeve's centre before closing it, if you want them.

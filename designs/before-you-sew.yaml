@@ -753,6 +753,20 @@ designs:
     stiffener: light iron-on interfacing
     mark: "Copy the notches, centre front and the pocket openings."
     scrap: "Sew a short zip to a scrap of the knit. If the knit waves, steady it with interfacing or tape first."
+  fleece-jacket:
+    family: knit
+    noun: jacket
+    cloth: "Polyester fleece of medium weight, or thick sweatshirt cloth. Stretch a cut edge: good fleece springs back and doesn't grow."
+    rib: firm rib for the collar, cuffs and hem band
+    closures: [a separating zip the length of the front]
+    stiffener: low-heat iron-on interfacing
+    interface: [pocketWelt]
+    wash: "**Wash and dry the cloth** the way you'll wash the {noun}. Fleece hardly shrinks, but rib does. Keep a hot iron off fleece: it melts."
+    gather: "Buy the zip after you've drafted your size, and measure the front edge."
+    trial: "**Sew a quick trial** of the body and one sleeve in cheap fleece. Raise your arm, and check that the sleeve lies smooth over your shoulder."
+    cut+: "Fleece has a nap, so lay every piece the same way up, and cut the thick kinds one layer at a time."
+    mark: "Copy the notches with a pen or chalk, and the pocket openings. Mark each sleeve's back edge: it has the two notches."
+    scrap: "Sew a short zip to a scrap of the fleece. If it waves, use a longer stitch and steady the edge with interfacing first."
   joggers:
     family: knit
     noun: pair of joggers

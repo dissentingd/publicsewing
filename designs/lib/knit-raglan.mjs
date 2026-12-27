@@ -4,10 +4,14 @@
 // source gives the idea; the lines, and how the pieces are matched, are ours.
 import { trimmedOffset } from './outline.mjs'
 
+const MOST = 0.8 // radians: the furthest the sleeve's underarm swings out
+
 /** The way a path is heading at its `end` ('start' or 'end'), as a unit vector */
 const heading = (path, end) => {
-  const l = path.length()
-  const [a, b] = end === 'start' ? [path.start(), path.shiftAlong(Math.min(1, l / 4))] : [path.shiftAlong(l - Math.min(1, l / 4)), path.end()]
+  // (from an end: a length measured from the far one can round past a curve's own)
+  const from = end === 'start' ? path : path.reverse()
+  const near = from.shiftAlong(Math.min(1, path.length() / 4))
+  const [a, b] = end === 'start' ? [path.start(), near] : [near, path.end()]
   const d = a.dist(b)
   return { x: (b.x - a.x) / d, y: (b.y - a.y) / d }
 }
@@ -139,25 +143,27 @@ export function draftKnitRaglanSleeve(sh, { lift }) {
     half *= taken / neck.length()
   }
 
-  // Swing the underarm out and up about each notch until the underarm seam is `lift` longer
+  // Swing the underarm out and up about each notch until the underarm seam is `lift` longer, or as much
+  // longer as a swing of MOST allows (a shallow raglan leaves little to swing). Bibi's back and front armholes
+  // differ a little, so both sides go to one length
+  const about = (which, a) => (p) => {
+    const { notch, x } = side[which]
+    const [dx, dy, c, s] = [p.x - notch.x, p.y - notch.y, Math.cos(a), -x * Math.sin(a)]
+    return new Point(notch.x + dx * c - dy * s, notch.y + dx * s + dy * c)
+  }
+  const seam = (which, a) => points[which === 'front' ? 'cuffRight' : 'cuffLeft'].dist(about(which, a)(side[which].lower.start()))
+  const both = (pick, a) => pick(seam('front', a), seam('back', a))
+  const want = Math.min(both(Math.max, 0) + lift, both(Math.min, MOST))
   const swing = (which) => {
-    const { lower, notch, x } = side[which]
-    const cuff = points[which === 'front' ? 'cuffRight' : 'cuffLeft']
-    const under = lower.start()
-    const by = (a) => (p) => {
-      const [dx, dy] = [p.x - notch.x, p.y - notch.y]
-      return new Point(notch.x + dx * Math.cos(a) - dy * Math.sin(a), notch.y + dx * Math.sin(a) + dy * Math.cos(a))
-    }
-    const want = cuff.dist(under) + lift
-    let [lo, hi] = [0, 1.2]
+    let [lo, hi] = [-0.3, MOST]
     for (let i = 0; i < 40; i++) {
       const mid = (lo + hi) / 2
-      if (cuff.dist(by(-x * mid)(under)) < want) lo = mid
+      if (seam(which, mid) < want) lo = mid
       else hi = mid
     }
-    const go = by(-x * lo)
+    const go = about(which, lo)
     const out = new Path()
-    for (const op of lower.ops) {
+    for (const op of side[which].lower.ops) {
       if (op.type === 'move') out.move(go(op.to))
       else if (op.type === 'line') out.line(go(op.to))
       else if (op.type === 'curve') out.curve(go(op.cp1), go(op.cp2), go(op.to))

@@ -29,7 +29,7 @@ export const designGroups = [
     section('t-shirts-knitwear', 'T-shirts & knitwear',
       part('tshirts-tanks', 'T-shirts', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
       part('knit-tops', 'Other knit tops', `bibi bodysuit diana`, 'simple-tops'),
-      part('sweaters-hoodies', 'Sweaters & hoodies', `cardigan hannah henley huey hugo openpattern-us-navy-sweater sven track-jacket turtleneck yuri`)),
+      part('sweaters-hoodies', 'Sweaters & hoodies', `cardigan fleece-jacket hannah henley huey hugo openpattern-us-navy-sweater sven track-jacket turtleneck yuri`)),
     list('vests-waistcoats', 'Vests', `bar-vest db-waistcoat openpattern-british-high-vis-vest wahid waistcoat`),
   ] },
   { id: 'trousers-skirts', label: 'Trousers & skirts', image: 'work-pants', was: ['lower-layers'], sections: [
