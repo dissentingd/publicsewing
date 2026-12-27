@@ -15,6 +15,7 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  fitSway: { menu: false } # the tailored jacket's only
   # The plate's waist-to-hem distance is about 1.15 times neck-to-waist;
   # 70% of waist-to-floor gives that long proportion on the reference model.
   lengthBelowWaist: { pct: 70, min: 35, max: 90, menu: style }
@@ -68,3 +69,9 @@ variants:
     name: Fuller coat
     description: "More room through the hip for layering."
     options: { seatEase: 0.12 }
+
+# The tailored jacket's pattern map, without the seam its sway back adds
+patternMap:
+  merge: true
+  codes:
+    CB: null

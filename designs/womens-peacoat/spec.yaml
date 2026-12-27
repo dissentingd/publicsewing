@@ -18,6 +18,7 @@ about:
   preview: cisFemaleAdult36 # the size of the pattern-pieces preview on its page (tools/preview.mjs)
 
 options:
+  fitSway: { menu: false } # the tailored jacket's only
   # Fit: semi-fitted, worn over a sweater
   chestEase: { pct: 18 }
   waistEase: { pct: 20 }
@@ -142,6 +143,7 @@ patternMap:
   merge: true
   pieces: { hipFlap: 14, hipJet: 15, hipBag: 16, breastWelt: null, breastBag: null, ticketFlap: null, ticketJet: null, ticketBag: null }
   codes:
+    CB: null # no sway back
     BH:
       name: buttonhole marks
       stitch: BH

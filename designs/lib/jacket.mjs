@@ -175,7 +175,7 @@ function letOutWaist(bk, fr, girth = 0) {
  * seam }. Store: `jacket.seams.waist` [bodice, skirt] and `.pleat` [back, skirt].
  *
  * `sway`: a hollow back, this deep a wedge taken out of the back panels across the waist at the CB, nothing
- * at the under-arm seam (negative: let in). The CB, and its lining's, is then a seam even if it was on a fold.
+ * at the under-arm seam, or the side seam without one (negative: let in). The CB, and its lining's, is then a seam even if it was on a fold.
  * Store: `jacket.sway` { centre, princess: the lengths lost, angle }.
  *
  * `hemFlare` (Pivnick's fitted coat): each seam edge's width past its waist point at the hem, if more
@@ -380,7 +380,7 @@ export function draftJacketLayout(sh, a) {
     panels.back = {
       outline: centre,
       fold: !cbIn && !ws && !a.cb?.flare && !hollow, // (a vent's, a flared or a bent CB can't be on a fold)
-      marks: { hps: r.hps, cbNeck: r.centerNeck, cbHem: hemC, hemSeam: hemCs, seamWaist: r.lower.c, seamBust: M, seamTop: ba ? Z : r.upper.c },
+      marks: { hps: r.hps, cbNeck: r.centerNeck, cbHem: hemC, ...(hollow ? { cbWaist } : {}), hemSeam: hemCs, seamWaist: r.lower.c, seamBust: M, seamTop: ba ? Z : r.upper.c },
     }
     panels.sideBack = {
       outline: closeOver(side, r.scye, r.shoulder, r.upper.s, Path),
