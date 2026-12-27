@@ -148,7 +148,8 @@ export function swingPiecePart({ name, after, nr, label, piece, args }) {
       // The pocket's opening, as far down the panel seam on both pieces
       const pocket = (foot) => {
         if (!a.pocket || !h.front) return
-        const from = a.waistY + a.pocket.top - h.K.y
+        // (higher on a short coat, to stay clear of the hem)
+        const from = Math.min(a.waistY + a.pocket.top - h.K.y, g.hemY - h.K.y - a.pocket.long - 45)
         notch('pocketTop', h.K.shiftTowards(foot, from))
         notch('pocketFoot', h.K.shiftTowards(foot, from + a.pocket.long))
       }

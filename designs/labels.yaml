@@ -1759,6 +1759,9 @@ parts:
   backLower: Back lower
   sideBody: Side body
   sideBack: Side back
+  pocketBag: Pocket bag
+  frontCentre: Centre front
+  backCentre: Centre back
   sidePanel: Side panel
   backPanel: Back panel
   godet: Godet

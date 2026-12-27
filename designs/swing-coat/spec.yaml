@@ -46,7 +46,7 @@ pieces:
     nr: 1
     label: backCentre
     options: &opts [chestEase, bicepsEase, underarmDrop, armLift, neckRoom, coatLength, swing, panelPlace, raglanNeck, sleeveLength, sleeveWidth, buttonStand, buttons, buttonFoot, pockets, facingWidth]
-    measurements: &body [chest, waist, seat, neck, biceps, shoulderToShoulder, shoulderSlope, shoulderToWrist, hpsToWaistBack, waistToArmpit, waistToSeat, waistToFloor]
+    measurements: &body [chest, waist, seat, neck, biceps, shoulderToShoulder, shoulderSlope, shoulderToWrist, wrist, hpsToWaistBack, waistToArmpit, waistToSeat, waistToFloor]
     let: &coat
       neckW: neck * (1 + neckRoom) * 0.18
       backNeck: neck * 0.055
@@ -54,7 +54,9 @@ pieces:
       slope: shoulderSlope
       reach: shoulderToShoulder / 2 - neckW + shoulderToWrist * sleeveLength
       arm: biceps * (1 + bicepsEase) / 2
-      cuff: arm * sleeveWidth
+      # Never narrower than the arm where the sleeve ends, with room for the hand to pass
+      _there: wrist + (biceps - wrist) * min(1, max(0, 1 - sleeveLength) * 1.4)
+      cuff: max(arm * sleeveWidth, _there * 1.25 / 2)
       half: max(chest * (1 + chestEase), waist * 1.1, seat * 0.98) / 4
       armpit: hpsToWaistBack - waistToArmpit + chest * underarmDrop
       round: chest * 0.11
@@ -98,3 +100,40 @@ pieces:
     let: { l: chest * 0.16 }
     points: [[0, 0], [0, l], [l * 0.35, l * 1.6], [l * 1.05, l * 1.6], [l * 1.2, l * 1.2], [l * 1.05, l * 0.25], [l * 0.5, 0]]
     allowance: [1, 1, 1, 1, 1, 1, 1]
+
+variants:
+  jacket:
+    name: Swing jacket
+    description: "The same shape cut short, to the hip."
+    options: { coatLength: 0.22 }
+  bracelet-sleeves:
+    name: Bracelet sleeves
+    description: "Wide sleeves that stop above the wrist, with a little more swing at the hem."
+    options: { sleeveLength: 0.8, sleeveWidth: 0.9, swing: 0.16 }
+
+patternMap:
+  pieces: { backCentre: 1, sideBack: 2, frontCentre: 3, sideFront: 4, sleeve: 5, facing: 6, collar: 7, pocketBag: 8 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; bind or fell the allowances" }
+    TS: { name: topstitch, key: topstitch beside the seam or turned edge }
+    HS: { name: hem, key: turn up and hem by hand or machine }
+    BH: { name: buttonhole, key: machine or bound buttonhole }
+  codes:
+    P: { name: panel seam, stitch: SS, at: [{ part: backCentre, path: panel, along: 0.5 }, { part: sideBack, path: panel, along: 0.5 }, { part: frontCentre, path: panel, along: 0.25 }, { part: sideFront, path: panel, along: 0.75 }] }
+    R:
+      name: raglan seam
+      stitch: SS
+      at:
+        - { part: backCentre, path: raglan, along: 0.5 }
+        - { part: sideBack, path: raglan, along: 0.5 }
+        - { part: frontCentre, path: raglan, along: 0.5 }
+        - { part: sideFront, path: raglan, along: 0.5 }
+        - { part: sleeve, path: raglanFront, along: 0.4 }
+        - { part: sleeve, path: raglanBack, along: 0.4 }
+    B: { name: side seam, stitch: SS, at: [{ part: sideBack, path: side, along: 0.4 }, { part: sideFront, path: side, along: 0.4 }] }
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, path: underFront, along: 0.5 }, { part: sleeve, path: underBack, along: 0.5 }] }
+    D: { name: neckline and collar, stitch: SS, at: [{ part: backCentre, path: neck, along: 0.5 }, { part: frontCentre, path: neck, along: 0.4 }, { part: sleeve, path: neck, along: 0.25 }, { part: collar, path: neck, along: 0.5 }] }
+    E: { name: front edge and facing, stitch: SS, at: [{ part: frontCentre, between: [edgeNeck, centreHem] }, { part: facing, between: [edgeNeck, centreHem] }] }
+    K: { name: pocket bag to its opening in the panel seam, stitch: SS, kind: placement, at: [{ part: frontCentre, point: pocketTop, optional: true }, { part: sideFront, point: pocketTop, optional: true }, { part: pocketBag, between: [c0, c1], optional: true }] }
+    H: { name: hems, stitch: HS, at: [{ part: backCentre, path: hem, along: 0.5 }, { part: sideBack, path: hem, along: 0.5 }, { part: frontCentre, path: hem, along: 0.5 }, { part: sideFront, path: hem, along: 0.5 }, { part: sleeve, path: hem, along: 0.5 }] }
+    BH: { name: buttonhole marks, stitch: BH, kind: closure, at: [{ part: frontCentre, snippet: buttonhole0 }] }

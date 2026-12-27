@@ -111,7 +111,6 @@ M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bust
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M28 | `swing-coat` | Swing coat | Aldrich 2015 women's wear | `kimono-jacket` or `balmacaan` | E | Raglan seams taken from a sleeve cut in one, flared panels, shaped collar. A new silhouette for us | open |
 | M31 | `sports-skirt` | Sports skirt with attached shorts | Aldrich 2015 women's wear | `leggings` | I | Flared knit skirt over fitted pants. After M18, which supplies the knit leg edges, and M26 | open |
 | M32 | `t-shirt-dress` (`panelled` variant) or `knit-dress` | Fitted panelled knit dress | Aldrich 2015 women's wear | `t-shirt-dress` | I | Front side panels shape the waist without darts | open |
 | M33 | `pleated-dress` | Pleated dress with a low waistband | Aldrich 2015 women's wear | `shift-dress` | C | Square neck, pleats from a yoke, a band at the hip, pleated skirt. Compare with `childs-dress` and `fitted-dress.dropped` | open |

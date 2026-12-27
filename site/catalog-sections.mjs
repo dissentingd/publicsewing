@@ -19,7 +19,7 @@ export const designGroups = [
       part('capes-wraps', 'Capes', `cape cape-overcoat dolman-cape inverness-coat mantle`)),
     section('smart-outerwear', 'Smart & formal',
       part('suit-jackets', 'Suits', `boys-suit-jacket collarless-jacket double-dart-jacket fitted-jacket jaeger kimono-jacket norfolk-jacket sack-coat suit-jacket tailored-jacket`, 'dress-jackets'),
-      part('overcoats', 'Overcoats', `balmacaan box-overcoat fitted-overcoat girls-coat overcoat princess-coat skirt-coat surtout three-piece-long-coat topcoat womens-box-coat`, 'everyday-coats tailored-coats'),
+      part('overcoats', 'Overcoats', `balmacaan box-overcoat fitted-overcoat girls-coat overcoat princess-coat skirt-coat surtout swing-coat three-piece-long-coat topcoat womens-box-coat`, 'everyday-coats tailored-coats'),
       part('evening-wear', 'Evening', `dinner-jacket eton-jacket frock-coat prince-albert-jacket smoking-jacket tailcoat`),
       part('riding-coats', 'Riding', `riding-frock-coat riding-habit-coat`)),
     list('military-outerwear', 'Military', `military-tunic openpattern-british-army-combat-rain-jacket-pattern openpattern-british-army-cs95-field-combat-smock openpattern-bundeswehr-reversible-jacket-snow openpattern-finnish-m62-reversible-jacket openpattern-ma-1-bomber-jacket-1971 openpattern-swedish-army-m90-air-combat-jacket openpattern-swedish-army-motorcycle-jacket-ordonnansjacka-m-1954 openpattern-swiss-m70-field-jacket openpattern-us-army-acu-jacket-2014 openpattern-us-army-bdu-jacket-1981 openpattern-us-army-m65-jacket openpattern-us-army-tropical-combat-jacket openpattern-us-m1951-fishtail-parka-pattern openpattern-us-pt-windbreaker-jacket openpattern-us-tactical-smock`, 'cold-weather-jackets utility-jackets'),
