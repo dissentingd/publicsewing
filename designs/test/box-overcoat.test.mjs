@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { BoxOvercoat } from '../box-overcoat/src/index.mjs'
-import { testCoat, near } from './coat-checks.mjs'
+import { testCoat, near, checkFly } from './coat-checks.mjs'
 
 // The hand-warmer pocket stays on the front, clear of the side seam and the hem
 const handPocket = (pattern) => {
@@ -33,6 +33,7 @@ testCoat(
   'mackinaw.front',
   {
     default: {},
+    fly: { flyFront: true },
     convertible: { collarStyle: 'convertible', buttons: 5, hemFlare: 0 },
     raglan: { sleeveStyle: 'raglan', collarStyle: 'military' },
     plain: { handPockets: false, lengthBelowWaist: 1.8, vent: false, lining: false },
@@ -40,5 +41,6 @@ testCoat(
   (pattern) => {
     handPocket(pattern)
     liningVentLapel(pattern)
+    checkFly(pattern, 'mackinaw.front', 'overcoat.fly')
   },
 )

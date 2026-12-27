@@ -35,6 +35,8 @@ options:
   # The zip and its facing
   zipWidth: { pct: 1.4, min: 0.6, max: 3, of: chest, menu: construction, title: Zip width, description: "How much of the zip shows between the fronts, as a share of the chest. Set it to your zip." } # ours: about 12 mm
   facingWidth: { pct: 7, min: 4, max: 11, of: chest, menu: construction } # ours
+  zipGuard: { bool: false, menu: construction }
+  zipGuardWidth: { pct: 4, min: 2.5, max: 6, of: chest, menu: construction } # finished; ours
   pockets: { bool: true, menu: style }
   pocketSlant: { pct: 22, min: 0, max: 50, menu: style } # ours
 
@@ -107,6 +109,19 @@ pieces:
     nr: 4
     label: collar
   facing: { part: zipFacing, after: front, nr: 7, label: facing }
+  # Folded lengthwise, sewn in with the zip on one front only: as long as the zip, which runs on through the
+  # hem band (its finished height) and the collar
+  zipGuard:
+    part: strip
+    after: [front, collar, hemBand]
+    nr: 10
+    label: zipGuard
+    fold: true
+    if: zipGuard
+    options: [zipGuard, zipGuardWidth, useWaistRibbing]
+    measurements: [chest]
+    length: knit.front.edge + rib.collar.height + if(useWaistRibbing, block.ribbingHeight, 0)
+    width: chest * zipGuardWidth
   # A welt for each mouth, and a bag lying toward the zip, two layers a side
   pocketWelt:
     part: polygon
@@ -145,7 +160,7 @@ variants:
     options: { useCuffRibbing: false, useWaistRibbing: false, pockets: false }
 
 patternMap:
-  pieces: { front: 1, back: 2, sleeve: 3, collar: 4, cuff: 5, hemBand: 6, facing: 7, pocketWelt: 8, pocketBag: 9 }
+  pieces: { front: 1, back: 2, sleeve: 3, collar: 4, cuff: 5, hemBand: 6, facing: 7, pocketWelt: 8, pocketBag: 9, zipGuard: 10 }
   stitches:
     SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
     TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }

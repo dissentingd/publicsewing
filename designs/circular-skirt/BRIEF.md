@@ -5,6 +5,9 @@
 p. 111, continued text p. 112, diagram p. 113 (PDF pp. 114-117); the foundation pp. 84-87. US 1921,
 public domain. Inches below are Mitchell's, for a 40 in hip and 26½ in waist (p. 84).
 
+The pointed and high-low hems are inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the
+maintainer's own copy; not in the repository. In copyright: only the idea is used. This text and the pattern are our own.
+
 **Block:** FreeSewing's Sarah, through the two-piece skirt (`extends: ../two-piece-skirt/spec.yaml`,
 `lib/skirt.mjs`): its waistband and CB zip. Added for this skirt: the `circularLayout` operation and
 the `circular` piece type.
@@ -66,6 +69,13 @@ against the 47 measured off p. 113, the waists 6.2 and 7.1 in against his 6¼ an
   dart. Not checked on a body.
 - **Grain:** the source gives none. The front's CF is on the fold; the back's grain is the middle of its
   middle panel (ours), so the CB and side seams fall on the bias, as the wide hem needs.
+- **Uneven hems are shaped on this skirt, not cut from a circle.** Joseph-Armstrong points or curves the outer edge of a full circle at the waist, and
+  sets the waist off centre for a hem longer behind. Mitchell's skirt fits to the hip, so here the hem alone moves: `hemStyle`. The
+  amounts are ours. A pointed hem runs straight from each centre and side seam to a point halfway between, `hemPoint` 22% of the length
+  lower; the side seams keep their length. A high-low hem is `hemLift` 25% shorter at the centre front and `hemDrop` 25% longer at the centre back, in one curve
+  that crosses the side seams without a corner. Nothing goes below 97% of waist to floor.
+- **Shaped hems get a narrow allowance,** 1½ seam allowances, since points and curves can't be turned up deep.
+- **A high-low hem shows its wrong side** behind: choose cloth that looks well on both.
 - **Hem allowance:** the block's. On this much curve a narrow hem is easier; set it with the hem option.
 
 ## Pieces
@@ -78,9 +88,9 @@ Letters are the seam codes on the pattern map; numbers are printed on the pieces
 2. Sew the centre back seam **CB** of the back **2** below the zip, then the zip.
 3. Sew the side seams **S** of the front **1** and back **2**, matching the notches.
 4. Sew the waistband **9**.
-5. Level the hem of the front **1** and back **2** on the wearer if the bias has dropped, then hem, easing the fullness in.
+5. Level the hem of the front **1** and back **2** on the wearer if the bias has dropped, keeping any points or slope, then hem, easing the fullness in. Turn a shaped hem narrow, or roll it, and mitre its points.
 
 ## Checks
-`test/circular-skirt.test.mjs`: every size; the default, the wide variant, no spread at a short length, and
-floor length with equal front and back. Side seams within 3 mm, the waist within 2% of the measure, the
+`test/circular-skirt.test.mjs`: every size; the default, the wide, handkerchief and high-low variants, no spread at a short length,
+floor length with equal front and back, and both shaped hems at their largest. Side seams within 3 mm, the waist within 2% of the measure, the
 waistband fits it, the back's hem wider than the front's and the whole hem wide.

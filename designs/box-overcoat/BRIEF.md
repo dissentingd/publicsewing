@@ -25,6 +25,7 @@ front, notched lapel and collar, vent, pockets and lining, cut looser and flared
 | Everything else | — | As the overcoat |
 
 ## Changes and what isn't modelled
+- **Fly front** (`flyFront`, off; the `fly-front` variant; 2026-12-27): the buttons hidden behind the front that laps over, their holes in a strip `flyLap` 170% of the lap wide, as on the raincoat. Ours; the idea of a separate strip behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only. The overcoat's, with its lowered top button.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
@@ -41,7 +42,9 @@ front, notched lapel and collar, vent, pockets and lining, cut looser and flared
 2. If breast pockets are selected, prepare them and stitch them at P6 with their flaps.
 3. If lower patch pockets are selected, prepare them and stitch them at P8 with their flaps.
 4. Sew the centre-back seam and vent, then the A shoulder and B side seams. The box shape comes from the side flare; do not add waist shaping.
-5. Sew the G collar outer edge, turn it, and attach it at D to the neckline. Attach the E front facings to the lapel and front edge.
+5. Sew the G collar outer edge, turn it, and attach it at D to the neckline. Attach the E front facings to the lapel and front edge. With a fly front, stitch its strip at FL as below.
 6. Close the F sleeve underarm seams and set the sleeves at C, easing their caps. Make the lining and attach it to the facings.
 7. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 8. Finish the vent and H coat and sleeve hems with room for the lining to move. Work the BH front buttonholes and sew on the buttons. This follows the overcoat and peacoat construction in this collection.
+
+**With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the front buttonholes in step 8.

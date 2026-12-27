@@ -42,6 +42,7 @@ A loose overcoat to below the knee with raglan sleeves:
 | Lining | Not given | `lining` off. The lining (from the peacoat) needs set-in sleeves |
 
 ## Changes and what isn't modelled
+- **Fly front** (`flyFront`, off; the `fly-front` variant; 2026-12-27): the buttons hidden behind the front that laps over, their holes in a strip `flyLap` 145% of the lap wide, as on the raincoat. Ours; the idea of a separate strip behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only. With the lapel collar the top button goes down, as on the overcoat.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
@@ -75,6 +76,8 @@ The following order is a proposed method for this unsewn draft.
 2. P8: with hand pockets on, make the slanted welt and bag at each front mark before closing the body.
 3. A and C: for the split raglan sleeve, join its front and back halves along the over-arm edge, then sew them to the front and back raglan lines. With the one-piece variant, close its shoulder dart before attaching it.
 4. F and B: close the sleeve underarms and body side seams from cuff to hem.
-5. G, D and E: make the collar, attach it around the neck, then join the facings to the fronts.
+5. G, D and E: make the collar, attach it around the neck, then join the facings to the fronts. With a fly front, stitch its strip at FL as below.
 6. H and BH: turn the coat and sleeve hems, work the buttonholes on the wearer's left front (men's; right for women's), and attach buttons opposite.
+
+**With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the buttonholes in step 6.
 

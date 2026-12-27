@@ -125,8 +125,9 @@ pieces:
 # numbered (SPEC.md, "Pattern map").
 patternMap:
   merge: true
-  pieces: { cuff: 9, sleevePlacket: 10, belt: 11 }
+  pieces: { fly: null, cuff: 9, sleevePlacket: 10, belt: 11 }
   codes:
+    FL: null
     BH:
       name: buttons and buttonholes
       stitch: BH

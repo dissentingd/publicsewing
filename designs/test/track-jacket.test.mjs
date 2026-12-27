@@ -7,6 +7,8 @@ const variants = {
   default: {},
   'high-collar': { collarHeight: 0.2, chestEase: 0.24, bicepsEase: 0.32 },
   hemmed: { useCuffRibbing: false, useWaistRibbing: false, pockets: false },
+  guard: { zipGuard: true },
+  guardHemmed: { zipGuard: true, useWaistRibbing: false },
   apart: { chestEase: 0.08, hipsEase: 0.4, seatEase: 0.4, necklineWidth: 0.2, necklineDepth: 0.35, collarStretch: 0.3, collarHeight: 0.24, zipWidth: 0.03, facingWidth: 0.11, pocketSlant: 0.5, sleeveLength: 0.6 },
 }
 
@@ -30,6 +32,9 @@ testKnit('track jacket', TrackJacket, 'track-jacket', variants, (pattern) => {
   const c = store.get('rib.collar')
   near(c.edge, 2 * (f.neck + store.get('neckSizeBack')), 0.01, 'collar sewn to the whole neckline')
   assert.ok(m.neck / c.length - 1 <= 0.5, `collar stretches ${(100 * (m.neck / c.length - 1)).toFixed(0)}% round the neck`)
+  // A zip guard runs as far as the zip: hem band, front edge and collar
+  assert.equal(!parts['track-jacket.zipGuard'].hidden, o.zipGuard, 'zip guard')
+  if (o.zipGuard) near(store.get('trousers.strips.zipGuard').length, f.edge + c.height + (o.useWaistRibbing ? store.get('ribbingHeight') : 0), 0.5, 'the guard is as long as the zip')
   // The facing is the front's own edge and neck, and stays inside the armhole
   const g = store.get('knit.zipFacing')
   near(g.edge, f.edge, 0.01, 'facing as long as the front')

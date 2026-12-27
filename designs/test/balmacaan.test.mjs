@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { Balmacaan } from '../balmacaan/src/index.mjs'
-import { testCoat, near } from './coat-checks.mjs'
+import { testCoat, near, checkFly } from './coat-checks.mjs'
 
 // The hand-warmer pocket stays on the front, clear of the side seam and the hem
 const handPocket = (pattern) => {
@@ -40,6 +40,8 @@ testCoat(
   'mackinaw.front',
   {
     default: {},
+    fly: { flyFront: true },
+    flyLapel: { flyFront: true, sleeveStyle: 'setIn', collarStyle: 'ulster' },
     setInSleeves: { sleeveStyle: 'setIn' },
     setIn: { sleeveStyle: 'setIn', buttons: 5 },
     ulster: { collarStyle: 'ulster', buttonTop: 1.6, lining: true, hemFlare: 0 },
@@ -50,5 +52,6 @@ testCoat(
     handPocket(pattern)
     topButton(pattern)
     liningVentLapel(pattern)
+    checkFly(pattern, 'mackinaw.front', 'overcoat.fly')
   },
 )

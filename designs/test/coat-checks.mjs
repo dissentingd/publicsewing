@@ -111,3 +111,34 @@ export function testCoat(label, Design, frontName, variants = { default: {} }, e
     }
   }
 }
+
+/**
+ * A fly front (`flyFront` on `front`, its strip the piece `fly`): there only when chosen; each hidden buttonhole meets a
+ * button, inside the strip and its stitching; the strip lies on the front edge, below a lapel's fold, under the facing
+ * and clear of the welt pockets.
+ */
+export function checkFly(pattern, front, fly) {
+  const store = pattern.setStores[0]
+  const parts = pattern.parts[0]
+  const on = pattern.settings[0].options.flyFront
+  assert.equal(!parts[fly].hidden, on, 'fly strip')
+  assert.equal(Boolean(parts[front].paths.flyStitch), on, 'fly stitching')
+  if (!on) return
+  const p = parts[front].points
+  const ys = (part, def) => Object.values(part.snippets).filter((s) => s.def === def).map((s) => s.anchor.y).sort((a, b) => a - b)
+  const buttons = ys(parts[front], 'button')
+  const holes = ys(parts[fly], 'buttonhole')
+  assert.equal(ys(parts[front], 'buttonhole').length, 0, 'no buttonholes through the front')
+  assert.equal(holes.length, buttons.length, 'a hidden buttonhole for each button')
+  holes.forEach((y, i) => near(y, buttons[i], 0.01, 'buttonhole meets its button'))
+  const { ext, facing } = store.get('coat.frontEdge')
+  const f = store.get('coat.fly')
+  for (const y of holes) assert.ok(y > f.top + 5 && y < f.bottom - 5, 'buttonhole inside the strip')
+  assert.ok(f.w - ext > 10, `the stitching clears the buttons: ${(f.w - ext).toFixed(1)}`)
+  assert.ok(f.w < facing, 'the facing covers the strip')
+  assert.ok(f.top > p.edgeNeck.y && f.bottom < p.cornerTop.y, 'the strip lies on the front edge')
+  const lapel = store.get('coat.lapel', null)
+  if (lapel) assert.ok(f.top >= lapel.breakY - 0.01, 'the strip starts below the fold of the lapel')
+  const pocket = store.get('coat.welts', null)?.hand
+  if (pocket) assert.ok(pocket.x0 > f.w - ext, 'the stitching clears the pocket')
+}

@@ -23,6 +23,8 @@ options:
   seatEase: { pct: 10 }
   bicepsEase: { pct: 22 }
   cuffEase: { pct: 75 }
+  flyFront: { bool: false, menu: false } # tried on the topcoat; a jacket's buttons show
+  flyLap: { menu: false }
   # The wearer's figure (blocks/fit.mjs), ours: x the back length to the waist. 0 changes nothing
   fitMeasured: { bool: true, menu: fit } # the front's own length above the armhole's middle, when it's been measured
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
@@ -129,4 +131,7 @@ pieces:
 patternMap:
   merge: true
   pieces:
+    fly: null
     lowerFlap: 12
+  codes:
+    FL: null

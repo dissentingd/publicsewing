@@ -177,7 +177,7 @@ elements:
   closure-frogs:
     { name: Frogs or toggles, group: closure, status: covered, lib: [polygon, buttons], seen: [smoking-jacket, duffle-coat], note: "Duffle coat cuts fabric tabs and loops and marks three toggle placements; hardware attached when sewn", queue: "M15" }
   closure-lacing:
-    { name: Lacing, group: closure, status: gap, freesewing: [cathrin], queue: "M46" }
+    { name: Lacing, group: closure, status: covered, lib: [corsetPanel, corsetFacing], seen: [bustier, waist-cincher], freesewing: [cathrin], note: "Eyelets down a faced centre edge of a boned panel, with a gap" }
   closure-snaps:
     { name: Snaps or press studs, group: closure, status: partial, lib: [buttons], note: "Marked as buttons" }
 
@@ -302,6 +302,8 @@ elements:
     { name: Curved shirt tails, group: hem, status: covered, lib: [coatFront], seen: [dress-shirt] }
   hem-side-slits:
     { name: Side slits, group: hem, status: covered, lib: [yokeSide], seen: [work-shirt] }
+  hem-uneven:
+    { name: Pointed or high-low hem, group: hem, status: covered, lib: [circularLayout.hem], seen: [circular-skirt], note: "On the circular skirt; a pointed or sloped hem on other skirts would need its own shaping" }
   vent-back:
     { name: Back vent, group: hem, status: covered, lib: [backVent, body3Back, straightSkirt], seen: [suit-jacket, overcoat, straight-skirt] }
   front-cutaway:
@@ -341,7 +343,7 @@ elements:
 
   # --- Special construction ---
   corsetry:
-    { name: Boned corset panels, group: special, status: covered, lib: [straplessPanel], seen: [strapless-dress], freesewing: [cathrin], note: "Lined panels with boning channel guides; support requires sewn fitting", queue: "M16" }
+    { name: Boned corset panels, group: special, status: covered, lib: [straplessPanel, corsetLayout, corsetPanel], seen: [strapless-dress, bustier, waist-cincher], freesewing: [cathrin], note: "Lined panels with boning channel guides; support requires sewn fitting", queue: "M16" }
   crotch-gusset:
     { name: Crotch gusset, group: special, status: covered, lib: [babySuitGusset], seen: [sleepsuit], freesewing: [crux] }
   headwear-panels:

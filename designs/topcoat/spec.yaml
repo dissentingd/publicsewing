@@ -27,6 +27,9 @@ options:
   frontDrop: { pct: 5 }
   buttonExtension: { pct: 3.2 }
   buttons: { count: 4, min: 3, max: 6 }
+  # A fly front, ours: the buttons hidden. Off
+  flyFront: { bool: false, menu: style }
+  flyLap: { pct: 170, min: 150, max: 200, menu: construction } # x the lap: past CF enough for the buttons and stitching
   collarWidth: { pct: 27, min: 18, max: 40, of: neck, menu: style }
   breastPockets: { bool: false }
   vent: { bool: true, menu: style }
@@ -56,7 +59,7 @@ pieces:
     from: bent.front
     hide: tree
     measurements: [seat, waist, waistToSeat]
-    options: [frontDrop, buttonExtension, buttons, breastPockets, lowerPockets, facingWidth, lining, neckFacingWidth, insidePockets]
+    options: [frontDrop, buttonExtension, buttons, breastPockets, lowerPockets, facingWidth, lining, neckFacingWidth, insidePockets, flyFront, flyLap]
     let:
       ext: chest * buttonExtension
       q: underarm.x # the front's width at the chest, CF to the old side seam
@@ -77,8 +80,11 @@ pieces:
           welts:
             breast: { x: q * 0.22, y: underarm.y + q * 0.08, len: q * 0.36, rise: q * 0.06, bag: 1.15, mark: breastPockets }
             lower: { x: q * 0.24, y: cfWaist.y + waistToSeat * 0.3, len: q * 0.5, rise: q * 0.12, bag: 1.4, mark: lowerPockets }
+      - flyFront: { width: "min(max(coat.frontEdge.ext * flyLap, coat.frontEdge.ext + 12), coat.frontEdge.facing - 5)", if: flyFront }
       # Lined: the facing meets a back-neck facing on the shoulder
       - store: { key: coat.neckFacing, value: { width: neck * neckFacingWidth }, if: lining }
+
+  fly: { part: coatFly, after: front, nr: 18, if: flyFront, options: [flyFront] }
 
   # A turn-down collar, front edge to front edge
   collar:
@@ -101,6 +107,13 @@ pieces:
   insideWelt: { part: welt, after: frontLining, key: inside, store: blouse.insideWelts, nr: 16, if: lining and insidePockets }
   insideBag: { part: weltBag, after: frontLining, key: inside, store: blouse.insideWelts, nr: 17, if: lining and insidePockets }
 
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  fly-front:
+    name: Fly front
+    description: "No buttons on show: they close through a strip hidden behind the front, held by a line of stitching. The rest of the coat is the same."
+    options: { flyFront: true }
+
 # The military tunic's pattern map, with the lining and back-neck facing numbered (SPEC.md, "Pattern map").
 patternMap:
   merge: true
@@ -110,6 +123,7 @@ patternMap:
     backLining: 15
     insideWelt: 16
     insideBag: 17
+    fly: 18
   codes:
     E:
       name: neckline and collar
@@ -128,3 +142,8 @@ patternMap:
           path: backCollar
           along: 0.5
           optional: true
+    FL:
+      name: fly stitching
+      stitch: SS
+      kind: placement
+      at: [{ part: front, path: flyStitch, along: 0.5, optional: true }, { part: fly, path: edge, along: 0.5, optional: true }]

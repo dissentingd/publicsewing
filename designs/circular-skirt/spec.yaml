@@ -36,6 +36,11 @@ options:
   # p. 112: 1/4 waist less 3/8 in for the front, plus 3/8 in for the back, x the 26 1/2 in waist (p. 84)
   waistShift: { pct: 1.4, min: 0, max: 4, of: waist, menu: advanced }
   length: { pct: 70 } # x waist to floor: below the knee (Mitchell's is near the floor)
+  # Uneven hems, after an idea in Joseph-Armstrong's book: hers start from a circle at the waist; the amounts are ours
+  hemStyle: { dflt: level, list: [level, pointed, highLow], menu: style }
+  hemPoint: { pct: 22, min: 5, max: 40, menu: style } # x the skirt's length, below the level hem
+  hemLift: { pct: 25, min: 0, max: 45, menu: style } # x the skirt's length, up at CF
+  hemDrop: { pct: 25, min: 0, max: 45, menu: style } # x the skirt's length, down at CB, never to the floor
   # The two-piece skirt's shaping, which the spreads and the dart replace (no menu: not shown)
   gores: { menu: false }
   cbShaping: { menu: false }
@@ -63,6 +68,11 @@ pieces:
           flare: goreFlare
           frontDrop: waistToSeat * frontWaistDrop
           waistShift: waist * waistShift
+          hem:
+            style: hemStyle
+            point: waistToFloor * length * hemPoint
+            lift: waistToFloor * length * hemLift
+            drop: waistToFloor * length * hemDrop
   frontPanel: { part: circular, which: front, after: layout, nr: 1 }
   gore1: { part: circular, which: back, after: layout, nr: 2, zip: waistToSeat * zipLength }
 
@@ -72,6 +82,14 @@ variants:
     name: Extra wide
     description: "Twice Mitchell's spread at every slash: still least at the front and most at the back, as the rule asks, for a hem that falls in deep folds."
     options: { spreadFront: 0.1, spreadSide: 0.15, spreadBack: 0.2 }
+  handkerchief:
+    name: Handkerchief hem
+    description: "Four points hang below the hem, two in front and two behind, as if the skirt were cut from a square."
+    options: { hemStyle: pointed }
+  high-low:
+    name: High-low hem
+    description: "Short in front and long behind, in one smooth curve round the sides."
+    options: { hemStyle: highLow }
 
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
 patternMap:

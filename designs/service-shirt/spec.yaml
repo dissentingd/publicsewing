@@ -26,6 +26,9 @@ options:
   hemCurve: { pct: 40 } # the front corner rounded
   buttonExtension: { pct: 3.5 } # 1 1/4 in stand
   buttons: { count: 6 }
+  # A band down the buttonhole front instead of a plain faced edge, as on the dress shirt: ours, off
+  shirtBand: { bool: false, menu: style }
+  shirtBandWidth: { pct: 4, min: 2.4, max: 6, of: chest, menu: style } # CF down its middle, so it sets the button stand
   cuffEase: { pct: 75 }
   yokeDepth: { pct: 35, min: 20, max: 60, menu: style } # x CB neck to the chest line
   collarWidth: { pct: 20, min: 14, max: 30, of: neck, menu: style } # Simons' convertible collar, a shirt's depth
@@ -34,6 +37,9 @@ options:
   pocketShape: { dflt: pointed }
 
 pieces:
+  facing: { prefix: barberscoat, part: facing, from: front, nr: 5, cut: "if(shirtBand, 1, 2)", options: [shirtBand] }
+  shirtBand: { part: shirtBand, from: front, nr: 12, if: shirtBand, options: [shirtBand, shirtBandWidth] }
+
   # The back cut at a yoke (as the windbreaker's)
   back:
     prefix: barberscoat
@@ -51,9 +57,9 @@ pieces:
     from: brian.front
     hide: tree
     measurements: [seat, waist, waistToSeat]
-    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps]
+    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps, shirtBand, shirtBandWidth]
     let:
-      ext: chest * buttonExtension
+      ext: chest * if(shirtBand, shirtBandWidth / 2, buttonExtension)
       q: underarm.x # the front's width at the chest, CF to side seam
     ops:
       - coatFront:
@@ -116,7 +122,7 @@ pieces:
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. The dress
 # shirt inherits it.
 patternMap:
-  pieces: { front: 1, backYoke: 2, sleeve: 3, collar: 4, facing: 5, breastPocket: 7, breastFlap: 8, shoulderStrap: 10, backBody: 11 }
+  pieces: { front: 1, backYoke: 2, sleeve: 3, collar: 4, facing: 5, breastPocket: 7, breastFlap: 8, shoulderStrap: 10, backBody: 11, shirtBand: 12 }
   stitches:
     SS: { name: straight seam, key: "straight seam; fell or finish the allowances" }
     TS: { name: topstitch, key: topstitch beside the seam or turned edge }
@@ -150,9 +156,12 @@ patternMap:
         - { part: backYoke, path: backCollar, along: 0.5 }
         - { part: collar, path: neck, along: 0.5 }
     E:
-      name: front edge and facing
+      name: front edge, and facing or band
       stitch: SS
-      at: [{ part: front, path: edge, along: 0.5 }, { part: facing, path: edge, along: 0.5 }]
+      at:
+        - { part: front, path: edge, along: 0.5 }
+        - { part: facing, path: edge, along: 0.5 }
+        - { part: shirtBand, path: edge, along: 0.5, optional: true }
     F:
       name: sleeve underarm
       stitch: SS

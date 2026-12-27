@@ -80,6 +80,8 @@ a check that the pieces sew together into the garment, not a fit result.
 | `duffle-coat` | Hooded straight coat with patch pockets and toggle tabs | Aldrich 2009 (method inspired) |
 | `smocked-dress` | Child's dress smocked across the front below a high yoke | Aldrich 2009 (method inspired) |
 | `strapless-dress` | Lined strapless princess dress with boning guides and back zip | Joseph-Armstrong 2010 (method inspired) |
+| `bustier` | Strapless, boned and lined top in shaped panels, laced down the back; with straps or laced in front as variants; adults only | Joseph-Armstrong 2010 (method inspired) |
+| `waist-cincher` | Wide boned belt in shaped panels, pointed at the centres, laced down the back; front-laced and straight-edged variants; adults only | Joseph-Armstrong 2010 (method inspired) |
 | `halter-dress` | Darted halter dress with low back, neck ties and raised skirt join | Cole 2016 (method inspired) |
 | `slip` | Bias-cut slip with narrow straps, measured fabric stretch adjustment and a longer slip-dress variant | Joseph-Armstrong 2010 (method inspired) |
 | `drawers` | Easy-fitting drawers to just below the knee, each leg in one piece with no side seam, buttoned at the waist | Vincent 1890 |
@@ -102,7 +104,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `skirt-coat` | Long coat with a curved, dropped seam joining its bodice and flared skirt | Sheifer 1908 |
 | `gored-skirt` | Flared skirt of five to fifteen gores, shaped in its seams, with a CB zip and waistband | Mitchell 1921 |
 | `pleated-skirt` | Skirt fitted to the hips and pleated below them, side or box pleats, CB zip and waistband | Mitchell 1921 |
-| `circular-skirt` | Skirt close at the waist and hips and very wide at the hem, in two pieces, CB zip and waistband | Mitchell 1921 |
+| `circular-skirt` | Skirt close at the waist and hips and very wide at the hem, in two pieces, CB zip and waistband; extra wide, handkerchief-hem and high-low variants | Mitchell 1921; hems inspired by Joseph-Armstrong 2010 |
 | `tunic-skirt` | Short radial overskirt with a central waist dart and a curved hem | Schorr 1917 |
 | `four-gore-skirt` | Long panel skirt with Schorr's three-part waist shaping | Schorr 1917 |
 | `yoke-skirt` | Long skirt of eight flared gores below a smooth hip yoke, the waist darts closed in the yoke, side zip | Aldrich 2015 (inspired by) |

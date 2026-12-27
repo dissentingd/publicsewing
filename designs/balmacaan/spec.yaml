@@ -27,6 +27,7 @@ options:
   collarStyle: { dflt: military, description: "A military (stand) collar buttoned to the throat, or the mackinaw's other collars." }
   collarWidth: { pct: 27 } # x neck: "drafted the same as ... Military Collar Mackinaw" (p. 33), the mackinaw's default
   buttonExtension: { pct: 5.3 } # x chest: a 2" lap (Y-Z, p. 32)
+  flyLap: { pct: 145 } # its lap is wider than the overcoat's
   buttons: { count: 4 }
   buttonTop: { pct: -320, min: -400 } # x the lap: the top button at the throat, about 2" below the neck (6 1/2" above the chest line)
   buttonBottom: { pct: 78 } # x waistToSeat: the last button about 2" below the hip line (8 1/4" below the waist)
@@ -71,6 +72,10 @@ variants:
     name: Set-in sleeves
     description: "Ordinary sleeves sewn into an armhole, with a shoulder seam, on the same loose body and stand collar."
     options: { sleeveStyle: setIn }
+  fly-front:
+    name: Fly front
+    description: "No buttons on show: they close through a strip hidden behind the front, held by a line of stitching. The rest of the coat is the same."
+    options: { flyFront: true }
 
 # Adapt inherited coat codes to the default split raglan sleeve.
 patternMap:

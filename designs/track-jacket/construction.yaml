@@ -7,5 +7,5 @@ steps:
   - { order: 3, action: set sleeves and close sides, pieces: [3], seams: [C, B], stitches: [SS] }
   - { order: 4, action: attach hem band and cuffs, or hem, pieces: [6, 5], seams: [R, H], stitches: [SS, TN] }
   - { order: 5, action: attach collar's outer layer, pieces: [4], seams: [N], stitches: [SS] }
-  - { order: 6, action: sew in zip and facings, pieces: [7], seams: [Z], stitches: [ZS] }
+  - { order: 6, action: sew in zip and facings, pieces: [7, 10], seams: [Z], stitches: [ZS] }
   - { order: 7, action: close collar over zip and finish neck }

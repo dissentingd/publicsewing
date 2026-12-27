@@ -26,6 +26,8 @@ options:
   hemFlare: { pct: 0, min: 0, max: 10, of: seat, menu: style }
   frontDrop: { pct: 0, min: 0, max: 15, of: waistToSeat, menu: style }
   facingWidth: { pct: 12, min: 8, max: 20, of: chest, menu: construction }
+  zipGuard: { bool: false, menu: construction }
+  zipGuardWidth: { pct: 4, min: 2.5, max: 6, of: chest, menu: construction } # finished
   collarWidth: { pct: 9, min: 6, max: 15, of: neck, menu: style }
   sleeveLengthBonus: { pct: 0, min: -5, max: 10, menu: style }
   ribStretch: { pct: 15, min: 5, max: 30, menu: fit }
@@ -54,6 +56,8 @@ pieces:
       - zip: { top: edgeNeck.y, bottom: edgeHem.y }
       - coatHem: { which: front }
   facing: { part: facing, from: front }
+  # Folded lengthwise, sewn in with the zip on one front only
+  zipGuard: { part: strip, after: [front], nr: 8, label: zipGuard, fold: true, length: coat.zip.length, width: chest * zipGuardWidth, if: zipGuard, options: [zipGuard, zipGuardWidth], measurements: [chest] }
   collar:
     after: [back, front]
     options: [collarWidth]
@@ -104,7 +108,7 @@ variants:
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. The rib
 # cuffs and waistband carry numbers only.
 patternMap:
-  pieces: { front: 1, back: 2, sleeve: 3, collar: 4, facing: 5, cuff: 6, waistband: 7 }
+  pieces: { front: 1, back: 2, sleeve: 3, collar: 4, facing: 5, cuff: 6, waistband: 7, zipGuard: 8 }
   stitches:
     SS: { name: straight seam, key: "straight seam, pressed open or toward the back" }
     RB: { name: rib seam, key: stretch the rib to fit while stitching; stretch or zigzag stitch }

@@ -12,6 +12,7 @@ import { checkNobleClean } from './bodice-checks.mjs'
 import { babies } from '../sizes/babies.mjs'
 import { only } from './only.mjs'
 
+const adults = Object.fromEntries(Object.entries(sets).filter(([k]) => !k.startsWith('usda')))
 const root = new URL('../', import.meta.url)
 const designs = readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root)))
 
@@ -55,7 +56,7 @@ for (const d of only(designs)) {
         assert.notEqual(full, drawn(Design, measurements, rest), `${name} changes nothing`)
       }
     })
-    for (const [name, measurements] of Object.entries(spec.about?.sizes === 'babies' ? babies : sets)) {
+    for (const [name, measurements] of Object.entries(spec.about?.sizes === 'babies' ? babies : spec.about?.sizes === 'adults' ? adults : sets)) {
       test(`variant ${d}.${key}: ${name}`, () => {
         // (a knit design on Bibi allows Bibi's own warning: test/knit-checks.mjs)
         ;(spec.block === 'bibi' ? checkKnitClean : spec.block === 'noble' ? checkNobleClean : checkClean)(new Design({ measurements, sa: 10, options: v.options }).draft())

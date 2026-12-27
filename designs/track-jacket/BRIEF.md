@@ -42,6 +42,7 @@ Values not marked as ours were set with the source as a guide.
 - **No raglan sleeve.** The source's fleece jacket has one; so does our [fleece jacket](../fleece-jacket/BRIEF.md).
 - **Slanted welt pockets** in place of the source's front pouch and zipped pockets.
 - **The hem band** is Bibi's, drafted as a ring for a closed top. Here its ends stop at the zip, so don't join them. It is longer than the hem needs by the zip's width: trim it to fit.
+- **Zip guard** (`zipGuard`, off; 2026-12-27): the windbreaker's, a strip folded to `zipGuardWidth` 4% of the chest, as long as the zip: front edge, finished hem band and finished collar. Cut it from the body cloth or a light woven. The width is ours; the idea is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 - **No sleeve stripes.** Sew tape down the sleeve's centre before closing it, if you want them.
 - The pocket bags are plain shapes to trim to the jacket; their fit hasn't been tried.
 
@@ -55,6 +56,7 @@ Values not marked as ours were set with the source as a guide.
 6. Hem band (with `useWaistRibbing`).
 7. Zip facing, cut 2.
 8. Pocket welt, cut 2, and 9. pocket bag, cut 4 (with `pockets`).
+10. Zip guard, cut 1 (with `zipGuard`).
 
 ## Construction
 
@@ -64,7 +66,7 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 3. C and B: set the sleeves (3) in flat, then sew each side and sleeve seam in one.
 4. R and H: fold the hem band (6) in half lengthwise and sew it to the hem, its ends at the front edges; sew on the cuffs (5) as rings. In the hemmed variant, turn and stitch the hems instead.
 5. N: sew one long edge of the collar (4) to the neckline, stretching it evenly between the quarter notches, its ends at the front edges.
-6. Z: interface the fronts' edges and the facings (7). Baste the zip face down along each front, from the foot of the hem band to the collar's fold line, and sew the facings over it. Turn them in and press.
+6. Z: interface the fronts' edges and the facings (7). Baste the zip face down along each front, from the foot of the hem band to the collar's fold line, and sew the facings over it. Turn them in and press. With a zip guard (10), fold it lengthwise, right side in, sew its ends, turn it, and catch its raw edges between the zip and the facing on one front only.
 7. Fold the collar down over the top of the zip, turn in its ends, and stitch its inner edge over the neck seam. Topstitch beside the zip, and catch the facings at the shoulders.
 
 ## Checks

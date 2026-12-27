@@ -18,6 +18,7 @@ The body and sleeve are the work coat's (the chore coat's rules).
 |---|---|---|
 | Back, forepart | `back` (fold), `front` | 1, 2 |
 | (facing) | `facing`; for the open neck it runs up to the shoulder (XI) | 2 |
+| Fly strip, with `flyFront` (ours) | `fly` | 2 + interfacing |
 | Back neck piece "about two inches wide" (XI) | `backNeckFacing`, on fold | 1 |
 | Military standing collar (X, 20–25) | `collar` (`neckStyle: stand`) | 2 on fold + interfacing |
 | Work-coat sleeve | `sleeve` | 2 |
@@ -40,8 +41,7 @@ The body and sleeve are the work coat's (the chore coat's rules).
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
   back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
-- **A line runs through X's buttons.** It may mark a fly (concealed buttons). We sew the
-  buttons through.
+- **A line runs through X's buttons.** It may mark a fly (concealed buttons). By default the buttons show; `flyFront` (the `fly-front` variant, 2026-12-27) hides them, their holes in a strip `flyLap` 170% of the lap wide behind the front. The strip is ours, as on the raincoat; the idea of a separate one behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 - **Two slanted lines on XI** may be welt pockets. Both versions get the patch pockets.
 - **XI's rounded front corner** is available as `hemCurve`; the default is square.
 - **Side seam at the side**, as on the chore coat. Back on the fold.
@@ -58,7 +58,9 @@ The letters below identify matching seam lines in the pattern map. Numbers are p
 2. Hem the top edges of breast pocket **7** and lower pockets **8**. Press their other allowances under and use **TS** to attach them at marks **P7** and **P8** on fronts **1**.
 3. Join front **1** to back **2** at shoulders **A** with **FF**. Leave side seams **B** open for setting the sleeves flat.
 4. Stand collar: join the collar layers **4** along outer edge **G** with **SS**, turn and press, and attach it to neckline **D** of fronts **1** and back **2**. Open neck: join the back-neck facing **6** to the facings at the shoulders, to be sewn to neckline **D** with them.
-5. Join facings **5** to front edges **E** of fronts **1** with **SS**, and along the neck for the open style. Trim, turn and press, and finish the facings' inner edges.
+5. Join facings **5** to front edges **E** of fronts **1** with **SS**, and along the neck for the open style. Trim, turn and press, and finish the facings' inner edges. With a fly front, stitch its strip **9** at **FL** as below.
 6. Set sleeves **3** into armholes **C** of fronts **1** and back **2** with **SS** while the underarm is open. Close sleeve underarm **F** and side seam **B** in one run with **FF**.
 7. Turn up the hems of fronts **1**, back **2** and sleeves **3** and use **TS** along hem edges **H**.
-8. Work the four **BH** at the marked positions on the wearer's left front **1** (men's; right for women's) and sew buttons at the marked centres. The concealed fly suggested by the source is not made here.
+8. Work the four **BH** at the marked positions on the wearer's left front **1** (men's; right for women's) and sew buttons at the marked centres. With a fly front, leave the buttonholes out here.
+
+**With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch the strip **9** at **FL** through the front and facing.

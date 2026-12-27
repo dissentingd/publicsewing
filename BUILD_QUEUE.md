@@ -107,7 +107,7 @@ for any of them: do that first.
 M41–M51 were added 2026-12-26 from Joseph-Armstrong's *Patternmaking for Fashion Design*, after the same
 comparison, and come after them in suggested order. Again the plates of most were looked at, not drafted
 from, and Threadloop hasn't been searched. Its cap and bell sleeves (`shift-dress`),
-M41, the peasant blouse, and M42, the kaftan, are done.
+M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bustier and waist cincher, are done.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
@@ -122,10 +122,8 @@ M41, the peasant blouse, and M42, the kaftan, are done.
 | M35 | `yoked-duster` | Full-backed coat with over-yokes | Aldrich 2006 menswear | `overcoat` | D | Back gathered into a yoke under a loose cape yoke, back vent, strap front, tie belt | open |
 | M30 | `baby-dungarees`; `sleepsuit` (`footed` variant) | Baby dungarees, footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | Snap opening along the inner legs. Needs the infant safety review (`designs/safety`) before baby sizes are offered | open |
 | M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
-| M43 | `circular-skirt` (`handkerchief`, `high-low` variants) | Pointed and high-low hems | Joseph-Armstrong 2010 | `circular-skirt` | B | Hem options only. The high-low hem comes from setting the waist off centre | open |
 | M44 | `fitted-dress` (`blouson` variant) | Blouson dress | Joseph-Armstrong 2010 | `fitted-dress` | I | On the tree, buildable now: the bodice lengthened and left loose, gathered onto elastic at the waist | open |
 | M45 | `fitted-dress` (`one-shoulder` variant) | One-shoulder dress | Joseph-Armstrong 2010 | `fitted-dress` or `strapless-dress` | I | Fills `neck-off-shoulder`. Left and right differ, so the front and back are each one whole piece, cut right side up: a first for us. The upper edge needs fitting on cloth | open |
-| M46 | `bustier`, `waist-cincher` | Bustier with or without straps; waist cincher | Joseph-Armstrong 2010 | `strapless-dress` on Noble | I | Fills `closure-lacing`: eyelets, facings and boning channels at the front or back. FreeSewing's Cathrin is the only one listed. Hard to judge without a sewn test; after a tester has made `strapless-dress`, if one can be found | open |
 | M47 | `shift-dress` (`tent` variant) | Tent dress | Joseph-Armstrong 2010 | `shift-dress`, or Bella for the bust | C | A wide sweep from the bust. The source moves the bust dart into the hem; Brian has no bust dart, so compare a flared `shift-dress` first | open |
 | M48 | `pegged-skirt`; `draped-wrap-skirt` | Pegged skirt with waist pleats; wrap skirt with a draped front | Joseph-Armstrong 2010 | Sarah, as `yoke-skirt` | B | Sarah's darts opened into pleats, the hem narrow. The draped one adds a cascade at the wrap; build it second | open |
 | M49 | `swimsuit` (`lined`, `short-leg`, `skirted` variants) | Swimsuit with bust support, short legs or a skirt | Joseph-Armstrong 2010 | `swimsuit` | I | `swimsuit` has no bust shaping, so the lining comes first. Compare the skirted one with M31 | open |
