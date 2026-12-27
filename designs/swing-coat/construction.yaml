@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: swing-coat
+steps:
+  - { order: 1, action: sew front panel seams and pockets, pieces: [3, 4, 8], seams: [P], placements: [K], stitches: [SS] }
+  - { order: 2, action: sew back panel seams, pieces: [1, 2] }
+  - { order: 3, action: sew sleeves to body, pieces: [5], seams: [R], stitches: [SS] }
+  - { order: 4, action: close sides and sleeves, seams: [B, F], stitches: [SS] }
+  - { order: 5, action: collar and facings, pieces: [6, 7], seams: [D, E], stitches: [SS] }
+  - { order: 6, action: hems, seams: [H], stitches: [HS] }
+  - { order: 7, action: topstitch, buttonholes and buttons, placements: [BH], stitches: [BH, TS] }

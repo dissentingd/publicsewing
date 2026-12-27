@@ -55,7 +55,7 @@ Values not marked as ours were set with the source as a guide.
 
 1. Front, cut 2.
 2. Back, on the fold.
-3. Sleeve, cut 2. The two notches mark the back seam and the single one the front.
+3. Sleeve, cut 2. The notch drawn as a crossed circle marks the back seam, the plain dot the front.
 4. Collar, a rib strip folded along its length.
 5. Cuff, cut 2 (with `useCuffRibbing`).
 6. Hem band (with `useWaistRibbing`).

@@ -261,6 +261,14 @@ designs:
     cloth: "Cotton canvas or a close, water-resistant twill. The pleated back and the pockets fold it several times, so avoid the heaviest."
     closures: ["{buttons} for the front", more for the four pocket flaps and the belt]
     scrap: "Fold and press one pocket's box pleat, then sew through its thickest corner to see that your machine can."
+  safari-jacket:
+    family: work-coat
+    noun: jacket
+    cloth: "A light but firm cotton such as drill, twill or a cotton and linen mix. The pleated pockets fold it several times, so avoid heavy canvas."
+    closures: ["{buttons} for the front", one for each pocket flap and shoulder strap, a belt buckle]
+    trial: "**Make a muslin.** Try it belted over a shirt. Check that the belt sits at your waist, and that the pockets clear it."
+    mark: "Copy the notches, centre front, the buttons, and every line for the pockets, flaps and belt. There are many small pieces, so label each with its number."
+    scrap: "Make one whole pocket with its pleat and flap in spare cloth before you sew on the real ones."
   military-tunic:
     family: work-coat
     noun: jacket
@@ -418,6 +426,14 @@ designs:
     cloth: "Tweed or a medium-weight wool coating with a good fall, for the cape. The coat isn't lined, so plan to bind the seams."
     cut+: "Cut the cape first: it's the widest piece."
     scrap: "Bind a raw edge with bias tape, and turn up a curved hem like the cape's."
+  swing-coat:
+    family: wool-coat
+    cloth: "A medium-weight wool coating with a soft fall, or boiled wool. Stiff cloth stands out like a tent. The hem is very wide, so check how much you need before you buy."
+    closures: ["{buttons}, large ones suit it"]
+    trial: "**Make a muslin** of the body and one sleeve. Check that it hangs evenly from your shoulders, and lift your arm: if the coat rises with it, add arm lift."
+    interface: [facing, collar]
+    mark: "Copy the notches, centre front, the buttons and both pocket notches. The panels look alike, so label each with its number and which way is up."
+    scrap: "Sew two long edges cut at a slant, then hang the piece up overnight to see how far your cloth drops."
   womens-box-coat:
     family: wool-coat
     cloth: "A medium-weight wool coating with enough body to hang straight. It isn't lined, so plan to bind the seams."
@@ -784,7 +800,7 @@ designs:
     gather: "Buy the zip after you've drafted your size, and measure the front edge."
     trial: "**Sew a quick trial** of the body and one sleeve in cheap fleece. Raise your arm, and check that the sleeve lies smooth over your shoulder."
     cut+: "Fleece has a nap, so lay every piece the same way up, and cut the thick kinds one layer at a time."
-    mark: "Copy the notches with a pen or chalk, and the pocket openings. Mark each sleeve's back edge: it has the two notches."
+    mark: "Copy the notches with a pen or chalk, and the pocket openings. Mark each sleeve's back edge: its notch is drawn as a crossed circle."
     scrap: "Sew a short zip to a scrap of the fleece. If it waves, use a longer stitch and steady the edge with interfacing first."
   tunic-top:
     family: knit
