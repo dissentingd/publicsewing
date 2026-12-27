@@ -53,3 +53,6 @@ pattern map; Sheifer gives no sewing order, so this one is ours.
 
 ## Collar and sleeve (2026-12-26)
 The collar's curve and front end and the optional tailored sleeve (`sleeveCut`) are the womens-box-coat's: see [its brief](../womens-box-coat/BRIEF.md).
+
+## Fitting the figure (2026-12-27)
+`fitStance`, `fitBack` and `fitChest`, all 0 by default, are the womens-box-coat's: see [its brief](../womens-box-coat/BRIEF.md). Not draped or sewn.

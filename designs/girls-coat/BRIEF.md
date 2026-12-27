@@ -66,3 +66,6 @@ Proposed making-up order for this unsewn draft:
 
 ## Collar (2026-12-26)
 The collar's curve and front end are the women's box coat's: see [its brief](../womens-box-coat/BRIEF.md). The sleeve is the simple one only.
+
+## Fitting the figure (2026-12-27)
+`fitStance`, `fitBack` and `fitChest`, all 0 by default, are the womens-box-coat's: see [its brief](../womens-box-coat/BRIEF.md). Not draped or sewn.
