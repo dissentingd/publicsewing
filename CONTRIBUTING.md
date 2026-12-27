@@ -70,7 +70,7 @@ Setup:
 ```bash
 cd designs
 npm install
-npm test
+node --test test/chore-coat.test.mjs    # one design, to check the setup
 ```
 
 Playwright, for PNG renders:
@@ -544,7 +544,7 @@ pattern. `test/before-you-sew.test.mjs` fails without an entry.
 3. **Docs:**
    - BUILD_QUEUE.md: the item's status, `done (<design>)`, and an "As built" note on anything that
      differed from the item; then move the row to BUILT_QUEUE.md. Both in the design's own commit.
-   - README.md: the Status table row; it sets the site's order.
+   - designs/CATALOG.md: the design's row; its page on the site takes its description and source from it.
    - designs/README.md: the Contents row, and the `lib/` row if you extended a library.
    - designs/SPEC.md: any new operation or piece type.
    - SOURCING.md: the source's row, listing the designs it feeds.
@@ -682,7 +682,7 @@ What made these builds cheap, roughly in order of how much it saved:
   ```bash
   grep -E "AssertionError|Error:" out.txt | sed 's/[0-9.]\+/N/g' | sort | uniq -c | sort -rn | head
   ```
-- **Run the small test set while you build,** and the full suite once, in the background, before a push.
+- **Run the small test set while you build,** and `npm run test:affected` once, in the background, before a push.
 - **Draft at one size first.** `probe.mjs` answers in about a second, against minutes for the tests.
 - **Ask early.** A question costs a line. Building the wrong kilt costs a session.
 - **Write down what cost time,** at once, in your notes file.

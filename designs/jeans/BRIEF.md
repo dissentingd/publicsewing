@@ -34,7 +34,7 @@ pockets on the seat, at comparable proportions. The bootcut's flare was checked 
 | Yoke | `yokeDepth` 37% at centre back, `yokeSide` 31% at the side, of waist to seat |
 | Pocket opening | `pocketEntryWidth` 10.8% of the seat, `pocketEntryDepth` 34% of waist to seat |
 | Pocket bag | `pocketBagWidth` 13.5% of the seat, `pocketBagDepth` 86% of waist to seat; the facing 71% of the bag's depth |
-| Coin pocket | `coinPocketWidth` 7.4% of the seat, its depth 1.18 Ã— its width |
+| Coin pocket | `coinPocketWidth` 7.4% of the seat, its depth 1.18 × its width |
 | Back pocket | `backPocketWidth` and `backPocketDepth` 16.2% of the seat, `backPocketPoint` 12.5% of its depth |
 | Fly | `flyWidth` 5.6% of the waist |
 | Tapered leg | The `tapered` variant: `hemWidth` 60% |

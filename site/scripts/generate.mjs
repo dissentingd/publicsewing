@@ -51,8 +51,9 @@ const ids = readdirSync(designsDir).filter((d) => existsSync(join(designsDir, d,
 // A design page shows its pattern map once its own construction steps check out against it
 const mapped = new Set(mappedDesigns().filter((d) => ids.includes(d)))
 for (const d of mapped) validateConstruction(d)
-const readme = readFileSync(join(site, '..', 'README.md'), 'utf8')
-const order = [...readme.matchAll(/^\| `([a-z-]+)` \| (.+?) \| (.+?) \|$/gm)].map((m) => ({ id: m[1], garment: m[2], source: m[3] }))
+// Each design's garment line and source, from the catalog table
+const catalogTable = readFileSync(join(designsDir, 'CATALOG.md'), 'utf8')
+const order = [...catalogTable.matchAll(/^\| `([a-z-]+)` \| (.+?) \| (.+?) \|$/gm)].map((m) => ({ id: m[1], garment: m[2], source: m[3] }))
 
 const specs = {}
 for (const id of ids) specs[id] = readSpec(join(designsDir, id, 'spec.yaml'))

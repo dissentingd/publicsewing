@@ -1,7 +1,7 @@
 # Boys' knickers
 
 **Source:** Simons, *Designing Boys' and Juveniles' Clothing* (1922), corpus
-`designingboysjuv00simo` (laptop). "Boys' Knickerbockers", Diagram 41, pp. 117–119. US 1922,
+`designingboysjuv00simo` (tracked). "Boys' Knickerbockers", Diagram 41, pp. 117–119. US 1922,
 public domain. Size 6: waist 24, seat 26, rise 6, knee 11½, below knee 10 (inches).
 
 **Block:** FreeSewing's Titan, through ЕМКО's trousers (`extends: ../suit-trousers/spec.yaml`), the

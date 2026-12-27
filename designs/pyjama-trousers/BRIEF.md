@@ -2,7 +2,7 @@
 
 **Source:** Vincent, *The Cutter's Practical Guide to Cutting and Making Shirts, Undergarments,
 Collars, Cuffs, Aprons, and Specialité Clothing for Various Occupations* (London, 1890), corpus
-`vincentmakingshirts18xx` (Cloudbox; PDF p. 30). "Pyjama Trousers", p. 26; "Pants or Drawers",
+`vincentmakingshirts18xx` (tracked; PDF p. 30). "Pyjama Trousers", p. 26; "Pants or Drawers",
 p. 24, which Vincent says they may also be cut from. Public domain (published 1890; Vincent died
 1926). Inches below are Vincent's, for a seat of 40.
 

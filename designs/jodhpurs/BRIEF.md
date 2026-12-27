@@ -1,8 +1,8 @@
 # Jodhpurs
 
 **Source:** Simons, *Drafting Trousers for Men, Boys, Women* (The Garment Technical Institute,
-Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not tracked; a copy on the laptop and
-on the home server). Men's jodhpurs, Diagram 18, text pp. 70–73, plate p. 71 (PDF pp. 78–81); ladies'
+Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not
+tracked). Men's jodhpurs, Diagram 18, text pp. 70–73, plate p. 71 (PDF pp. 78–81); ladies'
 jodhpurs, Diagram 45, text pp. 133–136 (PDF pp. 141–144). US 1945, not renewed (NYPL renewal records
 for 1972–73, checked 2026-11-11): public domain in the US. Inches below are Simons': men's waist 34,
 seat 40, rise 11 including a 2 in band, inseam 31, knee 15, calf 14½, bottom 15; ladies' waist 28,

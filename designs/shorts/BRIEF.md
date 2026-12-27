@@ -1,8 +1,8 @@
 # Shorts
 
 **Source:** Simons, *Drafting Trousers for Men, Boys, Women* (The Garment Technical Institute,
-Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not tracked; a copy on the laptop and
-on the home server). Men's shorts, Diagram 21, text p. 78, plate p. 79 (PDF pp. 86–87); boys' shorts,
+Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not
+tracked). Men's shorts, Diagram 21, text p. 78, plate p. 79 (PDF pp. 86–87); boys' shorts,
 Diagram 35 (pp. 104–105); ladies' shorts, Diagram 41 (pp. 121–123). US 1945, not renewed (NYPL renewal
 records for 1972–73, checked 2026-11-11): public domain in the US. Inches below are Simons', for waist
 34, seat 40, rise 11½ including a 2 in waistband, on a 32 inseam (men's).

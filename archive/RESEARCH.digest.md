@@ -1,3 +1,5 @@
+> **Archived 2026-12-27; superseded.** See the note at the top of [RESEARCH.md](RESEARCH.md).
+
 # RESEARCH.md: digest (as of 2026-10-16, rounds 1–3 + similar-projects round 2)
 
 **Goal:** open infrastructure for timeless made-to-measure wardrobes (men,
