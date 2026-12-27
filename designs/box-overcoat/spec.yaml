@@ -21,3 +21,10 @@ options:
   # 44" from the nape, "finishing up about 66 inches sweep"
   lengthBelowWaist: { pct: 250 }
   hemFlare: { pct: 10 } # x seat, at each side seam: a 66" sweep at FreeSewing's 38
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  fly-front:
+    name: Fly front
+    description: "No buttons on show: they close through a strip hidden behind the front, held by a line of stitching. The top one sits a little lower, below the fold of the lapel; the rest of the coat is the same."
+    options: { flyFront: true }
