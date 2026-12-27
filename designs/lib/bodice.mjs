@@ -403,7 +403,13 @@ export function draftBodiceHip(sh, args) {
 
 const baseHasPoint = (path, point) => path.divide().some((segment) => segment.end().sitsRoughlyOn(point))
 
-function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLength, slit = 0, zip = 0, fold = false }) {
+/**
+ * `sway` (mm, the back only): a hollow back, a wedge out across the waist, this deep at the centre back and nothing at
+ * the side (negative: let in). What is below turns up about the side waist, so the centre back bends there and
+ * can't be on a fold (`fold` false). The waist dart moves up with the waist at its place, upright, its sides equal.
+ * Stores `bodice.sway` { centre, dart, angle }.
+ */
+function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLength, slit = 0, zip = 0, fold = false, sway = 0 }) {
   const { points, paths, Path, Point, sa, store, Snippet, snippets, macro } = sh
   const front = which === 'front'
   const other = front ? 'back' : 'front'
@@ -416,25 +422,51 @@ function draftBodiceTunic(sh, { which, length, flare = 0, seat, hipDepth, dartLe
   if (!(hipDepth > 20 && hipDepth < length - 50)) throw new Error(`hip line ${hipDepth.toFixed(0)} mm below the waist misses a ${length.toFixed(0)} mm body`)
   // Out to the seat's quarter at the hip line (never in: a waist bigger than the seat runs straight)
   const out = Math.max(0, seat / 4 - (side.x - center.x))
-  const hipSide = new Point(side.x + out, side.y + hipDepth)
+  let hipSide = new Point(side.x + out, side.y + hipDepth)
   const upperSide = side.dist(hipSide)
   // Below the hip: down to the hem, parallel to the waist line (Bella's waists slope: the back's rises
   // to the side, the front's dips), or to the other piece's side seam length where it's drafted
   const first = store.get(`bodice.tunic.${other}`, null)
   const lower = first ? first.side - upperSide : Math.hypot(flare, side.y + length - hipSide.y)
   if (!(lower > Math.abs(flare) + 10)) throw new Error(`side seam below the hip is ${lower.toFixed(0)} mm`)
-  const hemSide = new Point(hipSide.x + flare, hipSide.y + Math.sqrt(lower ** 2 - flare ** 2))
-  const hemCenter = new Point(center.x, center.y + length)
-  Object.assign(points, { hipSide, hipCenter: hemCenter, hemSide })
+  let hemSide = new Point(hipSide.x + flare, hipSide.y + Math.sqrt(lower ** 2 - flare ** 2))
+  let hemCenter = new Point(center.x, center.y + length)
   const upper = paths.seam.split(side)[1]
+  const hollow = !front && Math.abs(sway) > 0.01
+  let dartUp = 0
+  if (hollow) {
+    if (fold) throw new Error('a sway back needs a centre back seam')
+    // The centre back's own line, straight from the neck to the hem, at the waist
+    const neck = points.neckCb
+    const waist = new Point(neck.x + ((hemCenter.x - neck.x) * (center.y - neck.y)) / (hemCenter.y - neck.y), center.y)
+    const angle = (Math.atan2(sway, side.x - waist.x) * 180) / Math.PI
+    const up = (p) => p.rotate(-angle, side)
+    points.swayWaist = up(waist)
+    ;[hipSide, hemSide, hemCenter] = [hipSide, hemSide, hemCenter].map(up)
+    if (hasDart) {
+      const mid = new Point((left.x + right.x) / 2, (left.y + right.y) / 2)
+      dartUp = mid.y - up(mid).y
+    }
+    store.set('bodice.sway', { centre: waist.y - points.swayWaist.y, dart: dartUp, angle })
+  }
+  Object.assign(points, { hipSide, hipCenter: hemCenter, hemSide })
   if (hasDart) {
     const mid = new Point((left.x + right.x) / 2, (left.y + right.y) / 2)
     const tip = new Point(mid.x, mid.y + Math.min(dartLength ?? hipDepth * 0.6, hipDepth - 10))
     points.hipDartTip = tip
     const dart = paths.seam.split(left)[1].split(right)[0]
+    if (dartUp) {
+      // Its upper half shortened evenly from its point, its lower half moved
+      const top = points.dartTip.y
+      const eased = (p) => p.shift(90, dartUp * Math.max(0, (p.y - top) / (mid.y - top)))
+      for (const op of dart.ops) for (const k of ['cp1', 'cp2', 'to']) if (op[k]) op[k] = eased(op[k])
+      ;[left, right, tip].forEach((p) => (p.y -= dartUp))
+    }
     paths.waistDart = new Path().move(tip).line(left).join(dart).line(tip).close().addClass('mark dashed')
   }
-  const outline = new Path().move(hemCenter).line(hemSide).line(hipSide).line(side).join(upper).line(hemCenter).close().attr('class', 'fabric')
+  const outline = new Path().move(hemCenter).line(hemSide).line(hipSide).line(side).join(upper)
+  if (hollow) outline.line(points.swayWaist)
+  outline.line(hemCenter).close().attr('class', 'fabric')
   paths.seam = outline
   if (fold) {
     // Bella's back is cut in two; here its centre, one straight line from the neck to the hem, is the fold
