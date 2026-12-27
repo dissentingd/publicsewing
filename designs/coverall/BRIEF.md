@@ -30,6 +30,9 @@ These are graded starting proportions. The body lower edge is eased into the tro
 
 ## Changes and limitations
 
+- **Inseams that match** (2026-12-27): the front and back inseams differed by up to 6 mm on our size sets and 15 mm on a large seat, because Titan matched
+  them for a leg drawn without a fitted knee (`fitKnee`), and ours has one. It's on now. The leg below the crotch is a little narrower on the stout and
+  some of the older girls' sizes; its knee keeps the same 31% ease as every other size.
 - **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
   from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 

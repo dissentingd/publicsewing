@@ -21,6 +21,7 @@ options:
   waistEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
   waistShaping: { bool: true, menu: false } # taper jacket sides toward the trouser waist
   kneeEase: { pct: 31, min: 15, max: 45, menu: fit } # full trouser leg
+  fitKnee: { bool: true, menu: false } # `trouserLeg` draws Titan's fitted knee; without it Titan matches the seams along another shape
   lengthBelowWaist: { pct: 28, min: 15, max: 45, menu: style } # ours
   frontDrop: { pct: 0, menu: false }
   hemCurve: { pct: 0, menu: false }
