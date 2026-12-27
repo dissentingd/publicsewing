@@ -31,7 +31,7 @@ options:
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # Style
   lengthBelowWaist: { pct: 118, min: 60, max: 220, menu: style } # x waistToSeat, ours: just past the seat
-  sleeveLengthBonus: { pct: -7, min: -20, max: 15, menu: style } # ours: the cuff adds about 11%, so the sleeve blouses a little over it
+  sleeveLengthBonus: { pct: 4, min: -10, max: 15, menu: style } # ours: with its cuff, so the sleeve blouses a little
   yokeDepth: { pct: 42, min: 20, max: 65, menu: style } # x CB neck to the chest line; guided by the source
   frontYokeDepth: { pct: 46, min: 25, max: 70, menu: style } # x CF neck to the chest line; guided by the source
   buttonExtension: { pct: 2.6, min: 1.8, max: 5, of: chest, menu: style } # ours
@@ -150,6 +150,7 @@ pieces:
     options: [sleeveLengthBonus, sleeveSlit, cuffFit, cuffDepth, cuffLap, armLift]
     measurements: [biceps]
     slit: wrist * sleeveSlit
+    cuff: wrist * cuffDepth # the sleeve and cuff together are the sleeve's length
     lift: biceps * armLift
   cuff: { part: cuff, after: sleeve, nr: 9, length: wrist * (1 + cuffFit), depth: wrist * cuffDepth, lap: wrist * cuffLap }
   sleevePlacket: { part: sleevePlacket, after: sleeve, nr: 10, store: coat.sleeve, width: 0.15 }
