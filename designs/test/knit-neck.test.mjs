@@ -16,6 +16,8 @@ for (const d of only(designs)) {
   const file = new URL(`${d}/spec.yaml`, root)
   const spec = readSpec(file)
   if (spec.block !== 'bibi' || spec.pieces.neckBinding?.if !== false) continue
+  // (a neck cut on yokes is its own test's: the tunic top's)
+  if (Object.values(spec.pieces).some((p) => p?.part === 'squareYoke')) continue
   const { Design } = loadSpec(file)
   for (const [v, options] of [['default', {}], ...Object.entries(spec.variants ?? {}).map(([k, x]) => [k, x.options])]) {
     for (const [name, measurements] of Object.entries(sets)) {

@@ -1758,6 +1758,7 @@ parts:
   godet: Godet
   frontPeplum: Front peplum
   backPeplum: Back peplum
+  waistCasing: Waist casing
   sideFront: Side front
   placket: Placket
   neckBand: Neck band

@@ -1,0 +1,10 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: tunic-top
+steps:
+  - { order: 1, action: join yoke shoulders, pieces: [1, 2], seams: [A], stitches: [SS] }
+  - { order: 2, action: sew yoke to its lining round neck, seams: [N], stitches: [SS] }
+  - { order: 3, action: gather bodies onto yokes, pieces: [3], seams: [G], stitches: [GS] }
+  - { order: 4, action: set sleeves or bind armholes, and close sides, pieces: [4, 6], seams: [C, B], stitches: [SS] }
+  - { order: 5, action: casing and elastic, pieces: [5], placements: [E], stitches: [TS], whenAny: [waistElastic] }
+  - { order: 6, action: hems, seams: [H], stitches: [TN] }
