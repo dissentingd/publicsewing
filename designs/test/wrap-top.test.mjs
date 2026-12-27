@@ -8,6 +8,9 @@ const variants = {
   default: {},
   cropped: { peplum: false },
   sleeveless: { sleeves: false },
+  // The figure settings at their limits (test/fit-bodice.test.mjs checks what they move)
+  stooped: { fitStance: 0.04, fitBack: 0.05, fitChest: -0.05 },
+  upright: { fitStance: -0.04, fitBack: -0.05, fitChest: 0.05 },
   tall: { midriffHeight: 0.7, midriffSide: 1, neckSnug: 0.06, wrapOverlap: 0.4, neckWiden: 0.12, peplumLength: 0.6, peplumFlare: 0.5 },
   low: { midriffHeight: 0.35, midriffSide: 0.4, neckSnug: 0, wrapOverlap: 0.15, neckWiden: 0, backNeckDepth: 0.25, peplumLength: 0.05, peplumFlare: 0 },
 }
