@@ -28,7 +28,7 @@ export const designGroups = [
     list('shirts-blouses', 'Shirts & blouses', `bustier button-middy childrens-smock choli cowl-top dress-shirt formal-shirt middy-blouse peasant-blouse service-shirt shell-top simon simone tamiko tristan work-shirt wrap-top openpattern-british-95-combat-shirt-pattern openpattern-british-army-cs95-ubacs-shirt openpattern-m83-swiss-overshirt openpattern-swiss-m59-field-shirt`, 'shirts-overshirts blouses-smocks'),
     section('t-shirts-knitwear', 'T-shirts & knitwear',
       part('tshirts-tanks', 'T-shirts', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
-      part('knit-tops', 'Other knit tops', `bibi bodysuit diana`, 'simple-tops'),
+      part('knit-tops', 'Other knit tops', `bibi bodysuit diana tunic-top`, 'simple-tops'),
       part('sweaters-hoodies', 'Sweaters & hoodies', `cardigan fleece-jacket hannah henley huey hugo openpattern-us-navy-sweater sven track-jacket turtleneck yuri`)),
     list('vests-waistcoats', 'Vests', `bar-vest db-waistcoat openpattern-british-high-vis-vest wahid waistcoat`),
   ] },

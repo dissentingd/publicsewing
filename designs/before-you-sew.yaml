@@ -775,6 +775,14 @@ designs:
     cut+: "Fleece has a nap, so lay every piece the same way up, and cut the thick kinds one layer at a time."
     mark: "Copy the notches with a pen or chalk, and the pocket openings. Mark each sleeve's back edge: it has the two notches."
     scrap: "Sew a short zip to a scrap of the fleece. If it waves, use a longer stitch and steady the edge with interfacing first."
+  tunic-top:
+    family: knit
+    cloth: "Light, soft jersey such as viscose or fine cotton, that gathers and hangs. Thick jersey makes a bulky seam at the yoke."
+    closures: [elastic for the casing]
+    gather: "Cut the elastic after you've tried it round you where the casing will lie: it should hold without pinching."
+    cut+: "The front and back of the body are the same piece."
+    mark: "Copy the notches with a pen or chalk: the gathers go between them. Copy the casing's two lines onto the wrong side."
+    scrap: "Gather a strip of the jersey and sew it to a flat one, keeping the gathers even. Then sew a square corner in two layers, clip into it and turn it out."
   joggers:
     family: knit
     noun: pair of joggers

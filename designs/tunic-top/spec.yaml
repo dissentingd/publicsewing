@@ -110,3 +110,19 @@ variants:
     name: Smock
     description: "Loose and flared, with no elastic, and short sleeves gathered at the head."
     options: { waistElastic: false, headSleeves: true, tunicFlare: 0.2, bodyGather: 0.65 }
+
+patternMap:
+  pieces: { yokeFront: 1, yokeBack: 2, body: 3, sleeve: 4, casing: 5, armholeBinding: 6 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    GS: { name: gathered seam, key: "gather between the notches, then a stretch seam" }
+    TS: { name: topstitching, key: "stretch stitch or twin needle, through all the layers" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: yokeFront, between: [shoulderEnd, neckPoint] }, { part: yokeBack, between: [shoulderEnd, neckPoint] }] }
+    N: { name: "neck: yoke to its lining", stitch: SS, at: [{ part: yokeFront, between: [neckCorner, neckFold] }, { part: yokeBack, between: [neckCorner, neckFold] }] }
+    G: { name: body gathered to yoke, stitch: GS, at: [{ part: body, path: gathers, along: 0.5 }, { part: yokeFront, between: [yokeFold, yokeCorner] }, { part: yokeBack, between: [yokeFold, yokeCorner] }] }
+    C: { name: "armhole: sleeve or binding", stitch: SS, at: [{ part: body, path: armhole, along: 0.5 }, { part: yokeFront, between: [yokeCorner, shoulderEnd] }, { part: yokeBack, between: [yokeCorner, shoulderEnd] }, { part: sleeve, path: crown, along: 0.3, optional: true }, { part: armholeBinding, path: seam, along: 0.6, optional: true }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: body, path: sideSeam, along: 0.5 }, { part: sleeve, between: [hemFront, underarmFront], optional: true }] }
+    E: { name: elastic casing, stitch: TS, kind: placement, at: [{ part: body, path: casingTop, along: 0.6, optional: true }, { part: casing, between: [c0, c1], optional: true }] }
+    H: { name: hem, stitch: TN, at: [{ part: body, path: hem, along: 0.5 }, { part: sleeve, between: [hemBack, hemFront], optional: true }] }

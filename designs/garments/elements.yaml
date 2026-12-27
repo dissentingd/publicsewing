@@ -221,7 +221,7 @@ elements:
   darts:
     { name: Waist darts, group: shaping, status: covered, lib: [coatFront.dart, trouserLeg.dart, skirtLayout], seen: [suit-trousers, gored-skirt] }
   gathers:
-    { name: Gathers, group: shaping, status: covered, lib: [yokePiece, gatheredLeg, wrapMidriff], seen: [nightgown, bloomers, wrap-top] }
+    { name: Gathers, group: shaping, status: covered, lib: [yokePiece, gatheredLeg, wrapMidriff, tunicBody], seen: [nightgown, bloomers, wrap-top, tunic-top] }
   pleats-skirt:
     { name: Knife or box pleats in a skirt, group: shaping, status: covered, lib: [gore.pleat, kiltPleats], seen: [pleated-skirt, kilt] }
   pleats-trouser:
