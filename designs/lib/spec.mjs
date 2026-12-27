@@ -319,6 +319,10 @@ const factories = {
       enabled: enabledBy(p.if),
       lining: p.lining === undefined ? false : enabledBy(p.lining),
       ...(p.slit === undefined ? {} : { slit: (sh) => evaluate(p.slit, lookupIn(sh, ctx.block, {})) }),
+      // `cuff`: the finished depth of the cuff sewn to it, taken off its length
+      ...(p.cuff === undefined ? {} : { cuff: (sh) => evaluate(p.cuff, lookupIn(sh, ctx.block, {})) }),
+      // `lift`: mm more in the underarm seam, for raising the arm
+      ...(p.lift === undefined ? {} : { lift: (sh) => evaluate(p.lift, lookupIn(sh, ctx.block, {})) }),
       // `strap: { if, above, width }`: a strap's place round the sleeve
       ...(p.strap === undefined ? {} : { strap: (sh) => evalValue(p.strap, lookupIn(sh, ctx.block, {}), {}) }),
     }),
@@ -390,7 +394,7 @@ const factories = {
   // Yoke garments (lib/yoke.mjs): a body or yoke piece cut from a base, sleeve, band, placket
   yokePiece: (p, ctx) =>
     yokePiecePart({ name: p.name, after: ctx.after(p), side: p.side, piece: p.piece, nr: p.nr, label: p.label, cut: p.cut }),
-  yokeSleeve: (p, ctx) => yokeSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr }),
+  yokeSleeve: (p, ctx) => yokeSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, ...(p.cuff === undefined ? {} : { cuff: (sh) => evaluate(p.cuff, lookupIn(sh, ctx.block, {})) }) }),
   sleeveBand: (p, ctx) => sleeveBandPart({ name: p.name, after: ctx.after(p), nr: p.nr }),
   sleevePlacket: (p, ctx) => sleevePlacketPart({ name: p.name, after: ctx.after(p), nr: p.nr, width: p.width, storeKey: p.store }),
   // A shirt's cuff (lib/coat.mjs): { length, depth, lap }

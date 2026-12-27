@@ -55,7 +55,9 @@ waistband or fly shield, its grain along its length; its size goes to `trousers.
 `tunic` (Schorr's radial half panel from `tunicLayout`, cut twice with a central dart and matched front and back seams; store `skirt.tunic.seams`),
 `frontLining` and `backLining` (a Brian coat's lining, `from` the front or the back; the back
 takes `width:`, its back-neck facing's, and `pleat:`; `sleeve` takes `lining:` too, and
-`slit:` (a cuffed sleeve's opening, its length; store `coat.sleeve.slit` and `.hem`)),
+`slit:` (a cuffed sleeve's opening, its length; store `coat.sleeve.slit` and `.hem`),
+`cuff:` (the finished depth of the cuff sewn to it, taken off its length, so that the two together are the sleeve's length; `yokeSleeve` takes it too),
+and `lift:` (mm more in the underarm seam, for raising the arm; the cap keeps its length)),
 `body3FrontLining` and `body3BackLining` (the same on a three-piece body, `from` its front or
 back; the front takes `pocket:`, an inside breast pocket's opening length, its welt and bag the
 `welt`/`weltBag` pieces with `store: blouse.insideWelts`; `sideBody` and `library` take

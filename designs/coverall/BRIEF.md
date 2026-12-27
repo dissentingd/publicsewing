@@ -35,6 +35,8 @@ These are graded starting proportions. The body lower edge is eased into the tro
 
 The flat source body is adapted from our existing shirt block, and the trouser is drafted from Titan. The sleeves are single-piece with a separate cuff, rather than the source's split sleeve and elbow tuck. The side pocket is an on-seam bag rather than a shaped side-front section; the trousers have a fly shield and facing. This pattern is not an enclosed protective garment and has not been sewn or fit tested. Check sitting and reaching room, body-to-waist easing, crotch balance and closure overlap in a muslin.
 
+**Corrected 2026-12-27:** earlier versions made the sleeve too long, because the cuff's depth wasn't taken off it. The sleeve and cuff together are now about 3% longer than the arm. If you have an older pattern, draft it again or shorten the sleeve by the cuff's finished depth.
+
 ## Pieces
 
 Front body, back body and back yoke; sleeves, cuffs, convertible collar and front facing; optional breast pockets and flaps; front and back trousers, side pocket bags, fly shield and fly facing.

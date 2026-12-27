@@ -87,7 +87,7 @@ elements:
   cuff-band:
     { name: Sleeve band, group: cuff, status: covered, lib: [sleeveBand], seen: [shift-dress, middy-blouse] }
   cuff-barrel:
-    { name: Buttoned barrel cuff over a sleeve placket, group: cuff, status: covered, lib: [cuff, sleevePlacket, sleeve.slit], seen: [dress-shirt, button-middy] }
+    { name: Buttoned barrel cuff over a sleeve placket, group: cuff, status: covered, lib: [cuff, sleevePlacket, sleeve.slit], seen: [dress-shirt, button-middy, shirt-jacket] }
   cuff-turnback:
     { name: Turned-back or gauntlet cuff, group: cuff, status: partial, lib: [polygon], seen: [smoking-jacket], note: "A flat piece; no shaped cuff" }
   cuff-french:
@@ -185,7 +185,7 @@ elements:
   pocket-patch:
     { name: Patch pocket, group: pocket, status: covered, lib: [pocket, markPocket, gatheredLeg.patchPocket], seen: [chore-coat, barbers-coat, boxer-shorts] }
   pocket-patch-flap:
-    { name: Patch pocket with a flap, group: pocket, status: covered, lib: [pocket, flap], seen: [service-shirt, scout-coat] }
+    { name: Patch pocket with a flap, group: pocket, status: covered, lib: [pocket, flap], seen: [service-shirt, scout-coat, shirt-jacket] }
   pocket-welt:
     { name: Welt or jetted pocket, group: pocket, status: covered, lib: [welt, weltBag, setInPocket], seen: [suit-jacket, tailored-jacket] }
   pocket-flap-set-in:

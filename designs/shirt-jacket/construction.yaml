@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: shirt-jacket
+steps:
+  - { order: 1, action: make and sew on pockets and flaps, pieces: [11, 12, 13], placements: [P, Q], stitches: [TS], whenAny: [chestPockets, hipPockets] }
+  - { order: 2, action: join yokes to fronts and back, pieces: [1, 2, 4, 5], seams: [X, Y], stitches: [FF] }
+  - { order: 3, action: join shoulders, seams: [A], stitches: [FF] }
+  - { order: 4, action: sew on facings, pieces: [6], seams: [E], stitches: [SS] }
+  - { order: 5, action: make and sew on collar, pieces: [7, 8], seams: [G, D], stitches: [SS] }
+  - { order: 6, action: bind sleeve openings, set sleeves and close sides, pieces: [3, 10], seams: [C, F, B], stitches: [SS, FF] }
+  - { order: 7, action: sew on cuffs, pieces: [9], seams: [K], stitches: [SS] }
+  - { order: 8, action: hem, buttonholes and buttons, seams: [H], stitches: [TS, BH] }
