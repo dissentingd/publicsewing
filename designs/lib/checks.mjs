@@ -64,3 +64,19 @@ export function flagMeasurements({ store, measurements }) {
     desc: `${problems.join(' ')} See how to take them on the [Measure page](/measure).`,
   })
 }
+
+/** Below this much room round the thigh, x the thigh, a trouser leg is likely to bind */
+export const THIGH_SNUG = 0.05
+
+/** Notes a trouser leg tight round the wearer's thigh (`room`, mm more than it), `fitted` when the setting has added all it can */
+export function flagThigh({ store, measurements }, room, fitted = false) {
+  if (room >= measurements.upperLeg * THIGH_SNUG) return
+  const cm = Math.abs(room / 10).toFixed(1)
+  store.flag.warn({
+    id: 'thighTight',
+    title: 'The leg may be tight at the thigh',
+    desc: `${room > 0 ? `It has ${cm} cm of room` : `It's ${cm} cm smaller than your thigh`} at the top. ${
+      fitted ? 'That is with all the room "Fit my thigh" can add: raise the seat ease too, and make a muslin first.' : 'Turn on "Fit my thigh" in the fit settings to add room.'
+    }`,
+  })
+}

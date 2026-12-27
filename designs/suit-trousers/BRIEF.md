@@ -18,7 +18,7 @@ little from the knee to a hem curved at the creases. Our defaults are guided by 
 |---|---|
 | Seat ease | `seatEase` 5% of the seat |
 | Waist ease | `waistEase` 7% of the waist |
-| Knee | `fitKnee` on, `kneeEase` 25%, `legBalance` 55% |
+| Knee | `fitKnee` on (fixed: the leg is only drawn this way), `kneeEase` 25%, `legBalance` 55% |
 | Hem width | `hemWidth` 93% of the knee's width |
 | Hem shape | `hemShaping` 1% of waist to floor |
 | Length | `lengthBonus` -4% of waist to floor |
@@ -39,6 +39,10 @@ little from the knee to a hem curved at the creases. Our defaults are guided by 
   over the fly shield; **belt loops** (`beltLoops`, 7) cut from one strip.
 
 ## Fitting the figure
+- **Large thighs** (`fitThigh`, off; 2026-12-27; ours): Titan drafts the leg from the seat and never asks for the thigh. On a man's 38 that leaves 9 cm of room, but only 3 cm if the thigh
+  is a tenth larger. With `fitThigh` on, a leg with less than `thighEase` (10% of the thigh) to spare gets what's missing, up to a tenth of the thigh: a quarter at each crotch point
+  (no more than 3% of the thigh, since the seat seam grows by about as much), the rest at the side seams, which swell between the seat and the knee and let the seat out by half as much.
+  The waist and knee don't move, and the inseams grow alike. The other trousers with a tailored leg have it too, but for the breeches family, flared at the thigh by its own rule, and those whose outseam is one straight line. Off, or if that isn't enough, the pattern tool shows a note when the room is under 5%. The thigh measurement is optional.
 **Leg stance** (`legStance`, 0 by default; 2026-12-25), for a wearer who stands with the feet apart or close together, so the leg doesn't
 hang on its crease. The hem moves out or in on both pieces, and everything below the crotch slants evenly with it, crease and grain
 included. The knee keeps its width and the seams their lengths, so the hem tilts a little, and nothing above the crotch changes.

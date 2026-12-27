@@ -41,3 +41,17 @@ for (const id of only(readdirSync(root).filter((d) => existsSync(new URL(`${d}/s
     }
   })
 }
+
+// The tailored leg is drawn with Titan's fitted knee; without it Titan matches the two inseams along another shape
+for (const id of only(readdirSync(root).filter((d) => existsSync(new URL(`${d}/spec.yaml`, root))))) {
+  const Design = await loadDesign(id)
+  const { fitKnee } = Design.patternConfig.options
+  if (!fitKnee) continue
+  const store = new Design({ measurements: sets.cisMaleAdult38, sa: 10 }).draft().setStores[0]
+  if (!store.get('trousers.outline.front', null) && !store.get('trousers.front', null)?.crotch) continue // a gathered leg
+  test(`${id}: the fitted knee stays on, and the inseams match`, () => {
+    assert.deepEqual([fitKnee.bool, fitKnee.menu], [true, false])
+    const { front, back } = store.get('trousers')
+    near(front.inseam, back.inseam, 1.5, 'inseams')
+  })
+}

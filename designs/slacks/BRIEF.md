@@ -47,6 +47,8 @@ Drafted from the wearer's measurements, so it fits any size.
 ## Changes and what isn't modelled
 - **Two bands, two heights** (2026-12-27): the cut-on band stands above the waist, as drawn. A separate one (`continuousBand` off) has its top at the waist, the leg leaving its height, as on the
   suit trousers.
+- **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
+  trousers, whose brief explains it.
 - **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
   from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **Equal pleats:** the trousers' library lays the pleat width in equal pleats; Simons' are 1½ and 1 in.

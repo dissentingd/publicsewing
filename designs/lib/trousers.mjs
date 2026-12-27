@@ -1,6 +1,7 @@
 // Trousers on FreeSewing's Titan block. Full legs gathered into bands below the knee, with an
 // elastic waist (Walker 1909, knickerbockers and drawers; store `knickers.*`), and tailored
 // legs with a waist dart, a tapered hem, a fly and pockets (ЕМКО trousers; store `trousers.*`).
+import { flagThigh } from './checks.mjs'
 import { stripGrain } from './grain.mjs'
 import { trimmedOffset } from './outline.mjs'
 import { cleanup, title } from './coat.mjs'
@@ -144,6 +145,13 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  *   toward the outseam (or the inseam), and all below the fork slanted evenly with it, the crease and grain too.
  *   The seams keep their lengths, so the hem tilts a little. Give both pieces the same. Not with a straight
  *   outseam or shorts.
+ * - `fitThigh`, `thighEase`: room for a large thigh, when the wearer's `upperLeg` is known. Titan drafts the leg from the
+ *   seat. If the two pieces, level with the crotch point, come to less than the thigh and this much ease, the shortfall
+ *   is added: a quarter at each crotch point, up to 3% of the thigh (the seat seam grows with it), and the rest on the
+ *   outseams, in a curve that leaves the waist and the knee where they are and lets the seat line out half as much. At
+ *   most 10% of the thigh. Give both pieces the same. A leg still tight raises a note (`lib/checks.mjs`). Store:
+ *   `trousers.thigh` { room, added }.
+ *   Not with breeches or a straight outseam.
  * - `matchOutseam`: the other piece's outseam length; the waist corner moves up or down to match.
  * - `hemWidth`: the hem's width as a fraction of the knee's; `hemSag`: the hem curves this far
  *   down (back) or up (front) at the crease; `hemSa`: the hem allowance, in seam allowances.
@@ -270,6 +278,43 @@ export function draftTrouserLeg(sh, args) {
   if (turnUp > 0) hem = turnUpHem()
   const hemAllowance = turnUp > 0 ? 1 : hemSa
 
+  // Room for a large thigh
+  let swell = false
+  if (args.thighEase !== undefined && !br && !args.straightOutseam && 'upperLeg' in sh.measurements) {
+    const { upperLeg } = sh.measurements
+    const drafted = store.get(['titan', 'thigh', 'front']) + store.get(['titan', 'thigh', 'back'])
+    const added = args.fitThigh ? Math.min(Math.max(upperLeg * (1 + args.thighEase) - drafted, 0), upperLeg * 0.1) : 0
+    const room = drafted + added - upperLeg
+    store.set('trousers.thigh', { room, added })
+    if (!back) flagThigh(sh, room, args.fitThigh)
+    if (added > 0) {
+      const inner = Math.min(added / 4, upperLeg * 0.03)
+      const outer = added / 2 - inner
+      const move = (names, by) => names.forEach((k) => (points[k] = points[k].shift(0, by)))
+      // The outseam cut level with the crotch point, and that place moved out with its curve on both sides
+      const [seatCp, kneeCp] = back ? ['seatOutCp1', 'kneeOutCp2'] : ['seatOutCp2', 'kneeOutCp1']
+      const seam = new Path().move(points.seatOut).curve(points[seatCp], points[kneeCp], points.kneeOut)
+      const at = seam.intersectsY(points.fork.y)[0]
+      if (at) {
+        const [above, below] = seam.split(at).map((p) => p.ops[1])
+        Object.assign(points, { thighOut: at.clone(), thighOutCp1: above.cp2.clone(), thighOutCp2: below.cp1.clone(), seatOutCpT: above.cp1.clone(), kneeOutCpT: below.cp2.clone() })
+        move(['thighOut', 'thighOutCp1', 'thighOutCp2'], out * outer)
+        move(['seatOut', 'seatOutCp1', 'seatOutCp2', 'seatOutCpT'], (out * outer) / 2)
+        swell = true
+      }
+      // The crotch point; the back's a hair up or down as well, so that both inseams grow alike
+      const fork = back ? ['fork', 'forkCp2', 'crossSeamCurveCp2'] : ['fork', 'forkCp1', 'crotchSeamCurveCp1']
+      const inside = () => new Path().move(points.fork).curve(points[fork[1]], points[back ? 'kneeInCp1' : 'kneeInCp2'], points.kneeIn).length()
+      const was = inside()
+      move(fork, -out * inner)
+      if (!back) store.set(['titan', 'thigh', 'inseam'], inside() - was)
+      else for (let i = 0; i < 4; i++) {
+        const long = inside() - was - store.get(['titan', 'thigh', 'inseam'])
+        for (const k of fork) points[k] = points[k].shift(-90, long)
+      }
+    }
+  }
+
   // Seams: outseam from the waist down (always through the seat line), inseam from the fork
   // down, crotch from the waist
   const straight = Boolean(args.straightOutseam) && !br
@@ -292,6 +337,13 @@ export function draftTrouserLeg(sh, args) {
           .curve(points.seatOutCpD, points.thighOutCp1, points.thighOut)
           .curve(points.thighOutCp2, points.kneeOutCpU, points.kneeOut)
           .line(points.calfOut)
+          .line(points.hemOut)
+      : swell
+      ? new Path()
+          .move(points.wOut)
+          ._curve(back ? points.seatOutCp2 : points.seatOutCp1, points.seatOut)
+          .curve(points.seatOutCpT, points.thighOutCp1, points.thighOut)
+          .curve(points.thighOutCp2, points.kneeOutCpT, points.kneeOut)
           .line(points.hemOut)
       : back
       ? new Path().move(points.hemOut).line(points.kneeOut).curve(points.kneeOutCp2, points.seatOutCp1, points.seatOut).curve_(points.seatOutCp2, points.wOut).reverse()

@@ -16,6 +16,8 @@ about:
   source: Simons, Drafting Pants and Overalls (1916), Riding Breeches, Diagram XV (draftingpantsove00simo)
 
 options:
+  fitThigh: { bool: false, menu: false } # tried on the suit trousers first
+  thighEase: { menu: false }
   legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }

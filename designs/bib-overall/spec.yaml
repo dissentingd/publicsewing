@@ -44,6 +44,7 @@ pieces:
   front:
     prefix: trousers # named like the inherited pieces
     from: titan.front
+    optionalMeasurements: [upperLeg]
     hide: tree
     options: all
     measurements: [waistToSeat, hpsToWaistFront, hpsToWaistBack]
@@ -52,6 +53,8 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          fitThigh: fitThigh
+          thighEase: thighEase
           legStance: waistToFloor * legStance
           dart: 0
           hemWidth: hemWidth
@@ -68,6 +71,7 @@ pieces:
   back:
     prefix: trousers # named like the inherited pieces
     from: titan.back
+    optionalMeasurements: [upperLeg]
     after: front
     hide: tree
     options: all
@@ -77,6 +81,8 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          fitThigh: fitThigh
+          thighEase: thighEase
           legStance: waistToFloor * legStance
           matchOutseam: trousers.front.outseam
           dart: 0
