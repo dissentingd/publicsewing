@@ -32,6 +32,7 @@ options:
   frontDart: { pct: 20, min: 0, max: 40, menu: style } # x the half waist shaping, at the crease
   frontDartLength: { pct: 68, min: 30, max: 80, menu: style } # x waistToSeat
   waistbandHeight: { pct: 3.75, min: 2.5, max: 6, of: waistToFloor, menu: style } # finished
+  bandRoom: { bool: true, menu: false } # the leg's top lowered by the band's height, so its top is at the waist (blocks/titan.mjs)
   flyWidth: { pct: 3.5, min: 2.5, max: 5, of: waist, menu: style }
   sidePockets: { bool: true, menu: style }
   backPocket: { bool: true, menu: style }

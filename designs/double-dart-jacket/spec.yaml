@@ -33,7 +33,7 @@ pieces:
     after: [backBase]
     hide: { self: true, from: true, inherited: true }
     options: all
-    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
+    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront, hpsToWaistBack]
     let:
       # Half the seat less half the waist, with ease; the CB and under-arm seams take their
       # shares of it, scaled down where that would leave less than about 6% ease round the waist (Breanna's waist comes out a few % under its waistEase)
@@ -64,6 +64,7 @@ pieces:
           cb:
             waist: d * cbSuppression * k
             hip: waist * cbSeat # (`waist` here is the entry above: the CB suppression)
+          sway: hpsToWaistBack * fitSway
           facing: chest * facingWidth
           backFacing: chest * backFacingDepth
           lining: lining

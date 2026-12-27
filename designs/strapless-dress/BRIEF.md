@@ -24,6 +24,12 @@ The source uses shaped princess panels with a low back, a fitted upper edge, lin
 
 These percentages are our graded starting points, not source measurements.
 
+## Sway back
+
+`fitSway` (2026-12-27), 0 by default, takes a hollow lower back out of the back panels at the waist, as on the princess dress: see
+[its brief](../princess-dress/BRIEF.md). Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in
+copyright); the construction is ours.
+
 ## Variants
 
 `plain` removes the hem flare for a straighter skirt. The upper edge and lining stay the same.

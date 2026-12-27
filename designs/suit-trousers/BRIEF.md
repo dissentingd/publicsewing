@@ -24,7 +24,7 @@ little from the knee to a hem curved at the creases. Our defaults are guided by 
 | Length | `lengthBonus` -4% of waist to floor |
 | Back dart | `backDart` 40% of the half seat-waist difference (with ease), at 40% of the back waist, `backDartLength` 56% of waist to seat; taken out of Titan's CB shaping |
 | Front dart | `frontDart` 20%, at 55% of the front waist from CF (about the crease), `frontDartLength` 68% of waist to seat; let out at the side seam |
-| Waistband | Titan lowers the top edge by its `waistbandWidth`; the band (`waistbandHeight` 3.75% of waist to floor, about 4 cm) goes on above it |
+| Waistband | The leg's top edge starts below the waist by the band's own height, `waistbandHeight` 3.75% of waist to floor (about 4 cm), so the band's top is at the waist |
 | Crotch | Titan's crotch seam, fitted to the wearer's cross-seam measurement |
 
 ## Added here
@@ -58,6 +58,9 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 7. Turn up the hems **H** of the fronts **1** and backs **2** on the curved line with **HS**.
 
 ## Changes and what isn't modelled
+- **Room for the waistband** (2026-12-27): Titan left its own 3% of waist to floor, rounded to 20, 30 or 40 mm, whatever the band's height. The band stood about 4 to 13 mm
+  above the waist, and the rise jumped 10 mm between sizes. The leg now leaves the band's height exactly (`bandRoom`). The fly and dart points end where they did on the body;
+  pockets are measured from the band's seam, so they move with it.
 - **Turn-ups** (off; `turnUps`, and the variant): Simons, *Drafting Pants and Overalls* (1916), `draftingpantsove00simo`,
   Diagrams F and G, page 26. Below the hem line 2 in for the cuff, 2 in folded under and 1 in of hem, 5 in in all, the sides
   going out ¼ in at the cuff's fold and at the raw edge. `turnUpDepth` 5% of waist to floor, 2 in on about 41 in (our

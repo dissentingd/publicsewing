@@ -48,6 +48,7 @@ from the wearer's measurements, so it serves men, women and children.
 | Ladies' | Flare 1½ on 38, the back 3½ from its own line; knee 15½ on 14.4; calf 15 on the knee; calf 5½ below the knee on 17.6; 1¼ in cuff; side opening, 1½ in facing | the `ladies` variant: `thighFlare` 3.9%, `backFlare` 230%, `kneeEase` 8%, `legBalance` 56%, `calfWidth` 104%, `calfAt` 31%, `turnUpDepth` 3.2%, `opening: side` (`sideUnderlap` 5.4%) |
 
 ## Changes and what isn't modelled
+- **The band's top is at the waist** (2026-12-27): the leg leaves the band's height, as on the suit trousers. Before, the band stood about 12 to 26 mm above the waist.
 - **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
   from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **The knee fits at Titan's knee line**, not an inch below it.
