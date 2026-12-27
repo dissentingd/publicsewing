@@ -16,6 +16,8 @@ about:
   source: ЕМКО СЭВ т.3 (1988), men's insulated jacket
 
 options:
+  zipGuard: { bool: false, menu: false } # buttoned, not zipped
+  zipGuardWidth: { menu: false }
   # Fit: room for the quilting
   chestEase: { pct: 27 }
   bicepsEase: { pct: 34 }
@@ -103,7 +105,7 @@ variants:
 # The windbreaker's pattern map, with the collar numbered (SPEC.md, "Pattern map").
 patternMap:
   merge: true
-  pieces: { collar: 8 }
+  pieces: { zipGuard: null, collar: 8 }
   stitches:
     BH: { name: buttonhole, key: work buttonholes through the finished front }
   codes:

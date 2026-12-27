@@ -18,6 +18,8 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  shirtBand: { bool: false, menu: false } # tried on the dress shirt first
+  shirtBandWidth: { menu: false }
   # The shirt's collar as first drafted: its new curves are on the shirts only
   standCurve: { deg: 0, menu: false }
   fallCurve: { deg: 0, menu: false }
@@ -145,7 +147,7 @@ variants:
 # The dress shirt's pattern map, with the skirt's pieces; the shirt's hem becomes the waist seam.
 patternMap:
   merge: true
-  pieces: { skirtFront: 15, skirtBack: 16, skirtFacing: 17, tieBelt: 18 }
+  pieces: { shirtBand: null, skirtFront: 15, skirtBack: 16, skirtFacing: 17, tieBelt: 18 }
   stitches:
     HS: { name: hem, key: turn and stitch the hem }
   codes:

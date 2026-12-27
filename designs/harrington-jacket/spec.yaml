@@ -25,7 +25,6 @@ options:
   lengthBelowWaist: { pct: 65, min: 40, max: 95, of: waistToSeat, menu: style }
   hemFlare: { pct: 0, min: 0, max: 10, of: seat, menu: style }
   frontDrop: { pct: 0, min: 0, max: 15, of: waistToSeat, menu: style }
-  buttonExtension: { pct: 2, min: 1, max: 5, of: chest, menu: style }
   facingWidth: { pct: 12, min: 8, max: 20, of: chest, menu: construction }
   collarWidth: { pct: 9, min: 6, max: 15, of: neck, menu: style }
   sleeveLengthBonus: { pct: 0, min: -5, max: 10, menu: style }
@@ -46,12 +45,11 @@ pieces:
   front:
     from: brian.front
     hide: tree
-    options: [buttonExtension, facingWidth, frontDrop, hemFlare]
+    options: [facingWidth, frontDrop, hemFlare]
     measurements: [chest, seat, waist, waistToSeat]
-    let:
-      ext: chest * buttonExtension
     ops:
-      - coatFront: { ext: ext, r: 0, drop: waistToSeat * frontDrop, facing: chest * facingWidth, hemSa: 1 }
+      # A zip front: the edges meet at CF, over the zip, with no lap
+      - coatFront: { ext: 0, r: 0, drop: waistToSeat * frontDrop, facing: chest * facingWidth, hemSa: 1 }
       - raglan: { which: front, hemSa: 1 }
       - zip: { top: edgeNeck.y, bottom: edgeHem.y }
       - coatHem: { which: front }
@@ -62,7 +60,7 @@ pieces:
     measurements: [neck]
     ops:
       - collar:
-          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * 0.9
+          target: coat.back.neck + coat.front.neck
           spring: target * 0.06
           width: neck * collarWidth
           point: 0

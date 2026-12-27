@@ -45,7 +45,7 @@ elements:
   body-yoke:
     { name: Loose body hung from a yoke or bodice, group: body, status: covered, lib: [yokeSide, yokePiece], seen: [work-shirt, shift-dress, nightgown] }
   body-flat:
-    { name: Flat-cut body from rectangles, group: body, status: covered, lib: [suitBody, suitPiece], seen: [jumpsuit] }
+    { name: Flat-cut body from rectangles, group: body, status: covered, lib: [suitBody, suitPiece, polygon], seen: [jumpsuit, kaftan] }
   body-darted-bodice:
     { name: Fitted dress bodice with bust and waist darts, group: body, status: covered, lib: [jacketBase], seen: [tailored-jacket], note: "The Bella block (blocks/bella.mjs, 2026-11-10) drafts it to the waist, checked by test/bodice-checks.mjs; Breanna's darts are used only as jacket panels", freesewing: [bella] }
   body-knit:
@@ -67,7 +67,7 @@ elements:
   sleeve-raglan:
     { name: Raglan sleeve, group: sleeve, status: covered, lib: [raglan, raglanSleeve], seen: [balmacaan, raincoat] }
   sleeve-kimono:
-    { name: Kimono sleeve, cut in one with the body, group: sleeve, status: covered, lib: [yokeSide, jacketLayout.kimono, robeBack, robeFront], seen: [kimono-dress, kimono-jacket, bathrobe] }
+    { name: Kimono sleeve, cut in one with the body, group: sleeve, status: covered, lib: [yokeSide, jacketLayout.kimono, robeBack, robeFront], seen: [kimono-dress, kimono-jacket, bathrobe, kaftan] }
   sleeve-dolman:
     { name: Dolman (cape) sleeve, group: sleeve, status: covered, lib: [dolmanLayout], seen: [dolman-cape] }
   sleeve-short:

@@ -454,3 +454,5 @@ A strapless princess dress with lined panels and boning guides is drafted (`desi
 A halter dress with a darted front, low back, neck ties and raised skirt join is drafted (`designs/halter-dress`, draft, not sewn). It adapts a knit source to woven Bella geometry and needs a cloth fitting.
 
 A peasant blouse with gathered raglan sleeves is drafted (`designs/peasant-blouse`, 2026-12-26, draft, not sewn), on elastic or a drawstring.
+
+A kaftan open down the front is drafted (`designs/kaftan`, 2026-12-26, draft, not sewn): a modern one, and Egyptian and yelek variants from Tilke's plates. His other plates (djellaba, binish, djubbeh, aba, shirts) are drawn to scale the same way and could source some of the robes above.
