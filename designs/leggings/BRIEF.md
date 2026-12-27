@@ -22,7 +22,7 @@ Cole's leggings join the front and back four-way stretch pant foundations at the
 | Elastic casing | 10% of waist to upper leg | `leggingCasingDepth` |
 | Turned hem | 3% of waist to floor | `hemDepth` |
 
-The numbers are our starting fit, not values prescribed by Cole. The waist edge is widened as needed so it needs at most 50% stretch to pass over the seat. The knee and ankle controls keep their circumferences independent of the seat. The hem is also widened where it would have to stretch more than 70% to pass over the heel (ours).
+The numbers are our starting fit, not values prescribed by Cole. The waist edge is widened as needed so it needs at most 50% stretch to pass over the wearer's own seat, however closely the leggings are cut to it. The knee and ankle controls keep their circumferences independent of the seat. The hem is also widened where it would have to stretch more than 70% to pass over the heel (ours).
 
 ## Variants
 

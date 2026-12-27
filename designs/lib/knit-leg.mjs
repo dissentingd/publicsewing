@@ -20,8 +20,9 @@ export const knitLegPart = ({ name, nr, options, heelStretch = 0.7, material = '
     const ankle = shorts ? knee : Math.max(m.ankle * (1 + o.leggingAnkleEase), m.heel / (1 + heelStretch))
     // The elastic edge must stretch over the seat to pull on. Limit the required extension to
     // 50% even when the fabric itself stretches further.
-    // (the shorts' waist is a skirt's too: over the wearer's own seat)
-    const waist = Math.max(m.waist * (1 + o.waistEase), (shorts ? m.seat : seat) / 1.5)
+    // That is the wearer's own seat, however closely the leg is cut to it, or the leg's where it's bigger
+    // (but not on shorts, whose waist is their skirt's too).
+    const waist = Math.max(m.waist * (1 + o.waistEase), (shorts ? m.seat : Math.max(m.seat, seat)) / 1.5)
     const casing = shorts ? 0 : m.waistToUpperLeg * o.leggingCasingDepth
     const hipY = casing + m.waistToSeat
     const crotchY = casing + m.waistToUpperLeg
