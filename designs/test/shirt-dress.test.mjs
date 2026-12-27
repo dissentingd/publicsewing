@@ -4,6 +4,7 @@ import { testCoat, near } from './coat-checks.mjs'
 
 const variants = {
   default: {},
+  band: { shirtBand: true },
   long: { skirtLength: 0.9, skirtGathers: 1.5, breastPocket: true },
   'band-collar': { neckFinish: 'band', skirtLength: 0.48, skirtGathers: 1.15 },
   plain: { yokeGather: 0, belt: false, skirtGathers: 1, skirtFlare: 0 },
@@ -35,5 +36,17 @@ testCoat('shirt dress', ShirtDress, 'barberscoat.front', variants, (pattern) => 
   const body = parts['service-shirt.backBody'].points
   near(body.armYoke.x, parts['service-shirt.backYoke'].points.armYoke.x + g, 0.5, 'back fullness at the yoke')
   near(body.hem.x, back + g, 0.5, 'and at the waist')
+  // A front band in two pieces, equally wide, meeting at the waist seam; the button side alone is faced
+  for (const k of ['shirt.shirtBand', 'shirt-dress.skirtBand']) assert.equal(!parts[k].hidden, o.shirtBand, k)
+  if (o.shirtBand) {
+    const b = store.get('coat.shirtBand')
+    const skirt = store.get('polygon.skirtBand')
+    near(b.width, m.chest * o.shirtBandWidth, 0.01, 'band width')
+    near(skirt.width, b.width, 0.01, 'the two halves are as wide')
+    near(skirt.height, F.c0.dist(F.c4), 0.01, "the skirt's half is as long as its edge")
+    const holes = (part) => Object.values(part.snippets).filter((s) => s.def === 'buttonhole').map((s) => s.anchor.y)
+    assert.deepEqual(holes(parts['shirt-dress.skirtBand']), holes(parts['shirt-dress.skirtFront']), "the band's buttonholes meet the skirt's buttons")
+    assert.equal(store.cutlist['shirt-dress.skirtFacing'].materials.fabric[0].cut, 1, 'one skirt facing')
+  }
   assert.equal(parts['shirt-dress.tieBelt'].hidden, o.belt === false, 'belt unless turned off')
 })

@@ -725,7 +725,7 @@ export const stripPart = ({ name, after, nr, label, cut = 1, fold = false, mater
       if (fastening.type === 'buttonhole') snippets[`buttonhole${i}`].attr('data-rotate', 90)
     }
     store.set(`trousers.strips.${name.split(".").pop()}`, { length: L, width })
-    store.cutlist.setCut({ cut, from: material })
+    store.cutlist.setCut({ cut: typeof cut === 'function' ? cut(sh) : cut, from: material })
     stripGrain(sh, { length: L, width: W })
     title(macro, { at: new Point(L * 0.3, W * 0.25), nr, title: label, scale: Math.min(0.4, W / 200) })
     return part

@@ -283,7 +283,7 @@ const factories = {
   facing: (p, ctx) =>
     facingPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr, ...(p.cut === undefined ? {} : { cut: (sh) => evaluate(p.cut, lookupIn(sh, ctx.block, {})) }) }),
   // A Brian coat's fly, after `flyFront` on its front
-  coatFly: (p, ctx) => coatFlyPart({ name: p.name, after: ctx.after(p), nr: p.nr, enabled: enabledBy(p.if) }),
+  coatFly: (p, ctx) => coatFlyPart({ name: p.name, after: ctx.after(p), nr: p.nr, enabled: enabledBy(p.if), ...(p.options ? { options: ctx.options(p) } : {}) }),
   // A buttoned flap over a zip, `width` wide, after `zip` and `buttons` on the front
   zipFlap: (p, ctx) => zipFlapPart({ name: p.name, after: ctx.after(p), nr: p.nr, enabled: enabledBy(p.if), width: (sh) => evaluate(p.width, lookupIn(sh, ctx.block, {})) }),
   // A shirt's front band, on the buttonhole front
@@ -431,7 +431,7 @@ const factories = {
       after: ctx.after(p),
       nr: p.nr,
       label: p.label ?? p.name.split('.').pop(),
-      cut: p.cut ?? 1,
+      cut: typeof p.cut === 'string' ? (sh) => evaluate(p.cut, lookupIn(sh, ctx.block, {})) : (p.cut ?? 1),
       fold: p.fold ?? false,
       material: p.material ?? 'fabric',
       enabled: enabledBy(p.if),
@@ -594,6 +594,7 @@ const factories = {
       label: p.label,
       cut: p.cut ?? 1,
       material: p.material ?? 'fabric',
+      interfaced: p.interfaced ?? false,
       lengthwise: p.lengthwise ?? false,
       enabled: enabledBy(p.if),
       shape: (sh) =>

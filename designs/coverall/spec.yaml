@@ -26,6 +26,8 @@ options:
   hemCurve: { pct: 0, menu: false }
   buttonExtension: { pct: 2, min: 1.5, max: 4, menu: style } # ours
   buttons: { count: 5, min: 3, max: 8, menu: style }
+  shirtBand: { bool: false, menu: false } # faced, as work clothes are
+  shirtBandWidth: { menu: false }
   shoulderStraps: { bool: false, menu: false }
   pocketFlaps: { bool: true, menu: style }
   breastPocket: { bool: true, menu: style }
@@ -122,7 +124,7 @@ patternMap:
   # merged with the service shirt's map: its yoke, shoulder, armhole, collar, facing, side and
   # buttonhole codes carry over; the shirt hem becomes the waist join, the sleeve hem the cuff
   merge: true
-  pieces: { trouserFront: 12, trouserBack: 13, sidePocketBag: 14, flyShield: 15, flyFacing: 16, cuff: 17 }
+  pieces: { shirtBand: null, trouserFront: 12, trouserBack: 13, sidePocketBag: 14, flyShield: 15, flyFacing: 16, cuff: 17 }
   codes:
     P7:
       name: breast pocket and flap placement
