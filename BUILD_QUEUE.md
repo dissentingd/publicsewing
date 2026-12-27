@@ -30,7 +30,7 @@ Follow [AGENTS.md](AGENTS.md), with [CONTRIBUTING.md](CONTRIBUTING.md) Steps 2â€
 source's pages (render the diagrams and read them as images, not only the OCR), map every
 source number to an option default, extend the "start from" design, make every size pass,
 snapshot every design whose shared `lib/` file you change, look at the renders, write the
-brief, then the preview, illustration prompt and docs of Step 10. Also:
+brief, then the preview and docs of Step 10 (its line drawing is made later, from the pattern). Also:
 - **Threadloop:** note in the brief whether a free equivalent exists and whether any is drafted
   from measurements (SOURCING.md, "Free modern patterns").
 - **Labels and variants:** every new menu option needs a label in `designs/labels.yaml`; add the
@@ -68,7 +68,7 @@ Each lane is the shared code its items are likely to touch. One agent per lane a
 | H | `designs/freesewing.yaml`, `site/` | FreeSewing designs listed as theirs |
 | I | `designs/blocks/`, a new checks module | new blocks (Bella, Bibi) |
 
-`lib/spec.mjs`, `labels.yaml`, `tools/variants.json`, the READMEs and `PROMPTS.md` are touched
+`lib/spec.mjs`, `labels.yaml`, `tools/variants.json` and the READMEs are touched
 by every item; their changes are additions, so pull and rebase before committing and expect
 small merge conflicts there.
 

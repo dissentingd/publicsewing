@@ -13,6 +13,8 @@ testDress('wrap dress', WrapDress, 'wrap-dress', {
   assert.ok(store.get('bodice.wrap').overlap > 0, 'front overlaps centre')
   assert.ok(pattern.parts[0]['wrap-dress.tie'].paths.seam.length() > 0, 'tie drafted')
   for (const name of ['front', 'skirtFront', 'tie']) {
+    const { paths } = pattern.parts[0][`wrap-dress.${name}`]
+    assert.ok(!Object.keys(paths).some((k) => k.includes('cutonfold')), `${name} prints no fold line`)
     const cut = store.cutlist[`wrap-dress.${name}`]
     assert.equal(cut.materials.fabric[0].cut, 2, `${name} cut twice`)
     assert.equal(cut.materials.fabric[0].onFold, false, `${name} is not on a fold`)

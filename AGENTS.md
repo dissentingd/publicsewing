@@ -51,8 +51,9 @@ Work in `designs/`, with one commit per garment. Stage files by name.
 10. **Write `BRIEF.md`** from the template in CONTRIBUTING.md, Step 9, keeping apart what the text states, what you read from the plate and what's ours. A source still in copyright gets the shorter brief described there: nothing expressive from the book, and no quotations in the brief or spec comments. `test/brief.test.mjs` checks its sections. Then give the design its entry in `before-you-sew.yaml`: a garment family, plus only what's particular to it.
 11. **Finish.** Copy the shape of the last garment's commit: `git show --stat HEAD`, then
     `git show HEAD -- README.md designs/README.md SOURCING.md WARDROBE_GAPS.md BUILD_QUEUE.md`.
-    Run `NODE_PATH=$(npm root -g) node tools/preview.mjs <design>`, add the illustration prompt, add the
-    design to the muslin report, and set the queue status. Then `npm run build` in `site/` and
+    Run `NODE_PATH=$(npm root -g) node tools/preview.mjs <design>`, add the
+    design to the muslin report, and set the queue status. Its line drawing is made from the pattern later, by the maintainer's
+    scripts: write no illustration prompt. Then `npm run build` in `site/` and
     `NODE_PATH=$(npm root -g) node tools/page-check.mjs <design>`. Add the design to its type in
     `designs/garments/tree.yaml`, mark any element you built as covered, and run `node tools/garments.mjs`.
 12. **Report** what you changed from the source and anything you didn't run or verify. Add a line to
