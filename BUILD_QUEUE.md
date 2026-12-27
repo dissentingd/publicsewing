@@ -111,7 +111,6 @@ M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bust
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M40 | `safari-jacket` | Safari jacket | Aldrich 2006 menswear (semi-fitted jacket) | `hunting-coat` | D | Four flapped patch pockets, shoulder straps, belt. The source's belt spans the back only; a full belt is our choice | open |
 | M28 | `swing-coat` | Swing coat | Aldrich 2015 women's wear | `kimono-jacket` or `balmacaan` | E | Raglan seams taken from a sleeve cut in one, flared panels, shaped collar. A new silhouette for us | open |
 | M31 | `sports-skirt` | Sports skirt with attached shorts | Aldrich 2015 women's wear | `leggings` | I | Flared knit skirt over fitted pants. After M18, which supplies the knit leg edges, and M26 | open |
 | M32 | `t-shirt-dress` (`panelled` variant) or `knit-dress` | Fitted panelled knit dress | Aldrich 2015 women's wear | `t-shirt-dress` | I | Front side panels shape the waist without darts | open |
@@ -148,7 +147,7 @@ when a source turns up, or as our own designs.
 
 Button-down collar shirt (a `dress-shirt` variant), shirtwaist blouse, shawl-collar waistcoat,
 utility vest, wrap coat, poncho, neckerchief. (The overshirt is covered by the shirt jacket, built. The
-blazer, grandad shirt, safari jacket, bathrobe, track jacket and blouson dress are queued above.)
+blazer, grandad shirt, safari jacket (built), bathrobe, track jacket and blouson dress are queued above.)
 
 **In Aldrich's books but not queued:** the denim jacket and swim trunks (listed from FreeSewing: Devon,
 Shin); anoraks, duffle coat, nightshirt, waistcoat, jeans and gored, circular and yoke skirts (built);

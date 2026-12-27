@@ -203,7 +203,7 @@ elements:
   pocket-on-seam:
     { name: In-seam side pocket, group: pocket, status: covered, lib: [gatheredLeg, polygon], seen: [joggers], freesewing: [sasha] }
   pocket-cargo:
-    { name: Bellows (cargo) pocket, group: pocket, status: covered, lib: [pocket, flap], seen: [field-trousers, hunting-coat] }
+    { name: Bellows (cargo) pocket, group: pocket, status: covered, lib: [pocket, flap], seen: [field-trousers, hunting-coat, safari-jacket] }
   pocket-kangaroo:
     { name: Kangaroo pocket, group: pocket, status: covered, lib: [polygon, yokeSide], seen: [anorak], freesewing: [hugo] }
 

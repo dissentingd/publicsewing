@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: safari-jacket
+steps:
+  - { order: 1, action: make and sew on pockets and flaps, pieces: [1, 7, 8, 9, 10], placements: [P7, P9], stitches: [TS], whenAny: [breastPockets, lowerPockets] }
+  - { order: 2, action: centre back seam and vent, pieces: [2], seams: [CB], stitches: [SS], whenAny: [vent] }
+  - { order: 3, action: join shoulders, seams: [A], stitches: [SS] }
+  - { order: 4, action: make and sew on collar and facings, pieces: [4, 5, 6], seams: [G, D, E], stitches: [SS] }
+  - { order: 5, action: straps and sleeves, pieces: [3, 11], seams: [C], stitches: [SS] }
+  - { order: 6, action: close sides and sleeves with loops or half belt, pieces: [13, 14], seams: [F, B], placements: [BT], stitches: [SS, TS] }
+  - { order: 7, action: hems, seams: [H], stitches: [TS] }
+  - { order: 8, action: buttonholes, buttons and belt, pieces: [12], placements: [BH], stitches: [BH, TS] }
