@@ -155,27 +155,64 @@ export function draftWrapFront(sh, { overlap }) {
 }
 
 /** Continue one Noble princess panel below the waist. Matching princess edges receive the same
- * flare and length, and both outside panels receive the same side flare. */
-export function draftPrincessDress(sh, { panel, length, princessFlare = 0, sideFlare = 0, zip = 0 }) {
+ * flare and length, and both outside panels receive the same side flare. `sway` (mm): a hollow back, taken
+ * out of the back panels as a wedge across the waist, this deep at the centre back and nothing at the side
+ * (negative: let in, for a long back). What is below turns up about the side waist to close it, so the
+ * centre back seam bends at the waist, both panels lose the same where they meet, and the side seam keeps
+ * its length. Store: `princessDress.sway` { panel: { centre, princess } }, the lengths lost. */
+export function draftPrincessDress(sh, { panel, length, princessFlare = 0, sideFlare = 0, zip = 0, sway = 0 }) {
   const { points, paths, Path, Point, Snippet, snippets, sa, store } = sh
   const inside = panel.endsWith('Inside')
   const back = panel.startsWith('back')
   const pathName = back ? (inside ? 'insideSeam' : 'outsideSeam') : 'seam'
   const base = paths[pathName]
-  const waist = back
+  let waist = back
     ? (inside ? points.dartBottomLeft : points.dartBottomRight)
     : (inside ? points.waistDartLeft : points.waistDartRight)
-  const outer = inside
+  let outer = inside
     ? (back ? points.waistCenter : points.cfHem)
     : (back ? points.waistSide : points.sideHem)
-  const princessHip = new Point(waist.x + princessFlare, waist.y + length)
-  const outerHip = new Point(outer.x + (inside ? 0 : sideFlare), outer.y + length)
+  let princessHip = new Point(waist.x + princessFlare, waist.y + length)
+  let outerHip = new Point(outer.x + (inside ? 0 : sideFlare), outer.y + length)
+  const hollow = back && Math.abs(sway) > 0.01
+  if (hollow) {
+    // The two panels turn as one, the dart between them shut
+    const { waistCenter, waistSide, dartBottomLeft: left, dartBottomRight: right, dartTip: tip } = points
+    const gap = right.x - left.x
+    const pivot = inside ? new Point(waistSide.x - gap, waistSide.y - (right.y - left.y)) : waistSide
+    const angle = (Math.atan2(sway, waistSide.x - waistCenter.x - gap) * 180) / Math.PI
+    // Turning also moves the shared point a little sideways, which lengthens one of the dart's legs more than
+    // the other: the inside panel gives up the difference
+    const [dx, dy] = [right.rotate(-angle, waistSide)].flatMap((p) => [p.x - right.x, p.y - right.y])
+    const longer = (p) => Math.hypot(p.x + dx - tip.x, p.y + dy - tip.y) - p.dist(tip)
+    const trim = inside ? longer(left) - longer(right) : 0
+    const up = (p) => p.rotate(-angle, pivot).shift(90, trim)
+    const was = { waist, outer }
+    ;[waist, princessHip, outerHip] = [waist, princessHip, outerHip].map(up)
+    if (inside) outer = up(outer)
+    // The princess seam between the dart's tip and the waist, shortened evenly
+    const eased = (p) => {
+      const k = Math.max(0, (p.y - tip.y) / (was.waist.y - tip.y))
+      return new Point(p.x + (waist.x - was.waist.x) * k, p.y + (waist.y - was.waist.y) * k)
+    }
+    const { ops } = base
+    const start = ops.findIndex((op) => op.to?.sitsRoughlyOn(was.waist))
+    const curves = ops.filter((op, i) => op.type === 'curve' && [op.to, ops[i - 1]?.to].some((p) => p?.sitsRoughlyOn(was.waist)) && [op.to, ops[i - 1]?.to].some((p) => p?.sitsRoughlyOn(tip)))
+    if (start < 0 || curves.length !== 1) throw new Error(`sway back: ${panel}'s princess seam not found`)
+    for (const op of curves) for (const k of ['cp1', 'cp2']) op[k] = eased(op[k])
+    for (const op of ops) if (op.to?.sitsRoughlyOn(was.waist)) op.to = waist.clone()
+    points[inside ? 'dartBottomLeft' : 'dartBottomRight'] = waist
+    if (inside) points.waistCenter = outer
+    store.set(['princessDress', 'sway', panel], { princess: was.waist.y - waist.y, ...(inside ? { centre: was.outer.y - outer.y } : {}) })
+  }
   points.princessHip = princessHip
   points.outerHip = outerHip
   let outline
   if (back && inside) {
     const upper = base.split(waist)[1]
-    outline = new Path().move(outerHip).line(princessHip).line(waist).join(upper).line(outerHip).close()
+    outline = new Path().move(outerHip).line(princessHip).line(waist).join(upper)
+    if (hollow) outline.line(outer)
+    outline.line(outerHip).close()
   } else if (inside) {
     const upper = base.split(waist)[1].split(outer)[0]
     outline = new Path().move(outerHip).line(princessHip).line(waist).join(upper).line(outerHip).close()
@@ -214,7 +251,8 @@ export function draftPrincessDress(sh, { panel, length, princessFlare = 0, sideF
     store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
     if (zip > 0) {
       const y = outer.y + zip
-      const x = points.cbNeck.x + (outerHip.x - points.cbNeck.x) * (y - points.cbNeck.y) / (outerHip.y - points.cbNeck.y)
+      const top = hollow ? outer : points.cbNeck
+      const x = top.x + (outerHip.x - top.x) * (y - top.y) / (outerHip.y - top.y)
       snippets.zipEnd = new Snippet('notch', new Point(x, y))
     }
   }

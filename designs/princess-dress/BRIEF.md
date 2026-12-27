@@ -17,6 +17,20 @@
 | Side flare | 8% of seat | `sideFlare` | Walking room and a balanced skirt |
 | Centre back zip | from neck to 60% of waist to seat below waist | `zipLength` | Opens the fitted dress for dressing |
 
+## Sway back
+
+`fitSway` (2026-12-27, `lib/bodice.mjs`), 0 by default, is for a hollow lower back. A dress with no waist seam can't take up the
+spare length there, so it folds across the back of the waist. The setting is a share of the back length to the waist:
+
+- It takes a wedge out across the back at the waist, that deep at the centre back and nothing at the side. What is below turns up
+  about the side waist to close it, so the centre back seam bends into the hollow. Below 0 it lets length in.
+- The two back panels lose the same amount where they meet. The side seam, the front and the hem's width don't change.
+- The zip bends with the seam: at more than about 3%, choose a lightweight one and ease it in.
+
+Not draped or sewn: pin the fold out on a muslin and measure it. Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
+Wear*, 6th ed. (Wiley, 2015), the maintainer's own copy, in copyright: the idea of taking the excess out at the waist only. How ours
+turns the panels, and its limits, are our own.
+
 ## Variants
 
 - **Armhole princess:** Noble's princess lines begin at the armhole instead of the shoulder; the same skirt continues below.
