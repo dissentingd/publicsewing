@@ -17,8 +17,6 @@ about:
   preview: cisMaleAdult34 # Simons drafts waist 34, seat 40
 
 options:
-  fitThigh: { bool: false, menu: false } # tried on the suit trousers first
-  thighEase: { menu: false }
   legStance: { pct: 0, menu: false } # tried on the suit trousers first
   # Waist 34, seat 40, "11 1/2 inch rise including a 2 inch waistband", the leg on a 32 inseam
   frontDart: { pct: 0, min: 0, max: 60, menu: style } # a plain front: "M and N are each 1/4 of 17 from L"
@@ -45,6 +43,7 @@ pieces:
   front:
     prefix: trousers # named like the inherited pieces
     from: titan.front
+    optionalMeasurements: [upperLeg]
     hide: tree
     options: all
     measurements: [waistToSeat, inseam]
@@ -53,6 +52,8 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          fitThigh: fitThigh
+          thighEase: thighEase
           dart: d * frontDart
           dartAt: 0.55
           dartLength: waistToSeat * frontDartLength
@@ -84,6 +85,7 @@ pieces:
   back:
     prefix: trousers
     from: titan.back
+    optionalMeasurements: [upperLeg]
     after: front
     hide: tree
     options: all
@@ -93,6 +95,8 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          fitThigh: fitThigh
+          thighEase: thighEase
           matchOutseam: trousers.front.outseam
           matchInseam: trousers.front.inseam
           dart: d * backDart

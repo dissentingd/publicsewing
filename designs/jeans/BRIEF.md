@@ -41,6 +41,8 @@ pockets on the seat, at comparable proportions. The bootcut's flare was checked 
 | Bootcut leg | The `bootcut` variant: `kneeEase` 10%, `hemWidth` 115% |
 
 ## Changes and what isn't modelled
+- **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
+  trousers, whose brief explains it; here the least room is 8% of the thigh, since jeans are cut closer.
 - **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
   from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **Pocket depths** are measured down from the waistband's lower edge.

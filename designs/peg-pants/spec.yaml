@@ -16,8 +16,6 @@ about:
   source: Simons, Drafting Pants and Overalls (1916), Full Peg Pants, Diagram VIII (draftingpantsove00simo)
 
 options:
-  fitThigh: { bool: false, menu: false } # tried on the suit trousers first
-  thighEase: { menu: false }
   # 34 waist, 40 seat, knee 22, bottom 16, rise 9; the front and back waist together 1/2 seat plus
   # 2 1/4 in (22 1/4), 5 1/4 in over the half waist
   seatEase: { pct: 8 }
@@ -38,6 +36,7 @@ pieces:
   front:
     prefix: trousers # named like the inherited pieces
     from: titan.front
+    optionalMeasurements: [upperLeg]
     hide: tree
     options: all
     measurements: [waistToSeat]
@@ -46,6 +45,8 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          fitThigh: fitThigh
+          thighEase: thighEase
           legStance: waistToFloor * legStance
           dart: d * frontDart
           dartAt: 0.4

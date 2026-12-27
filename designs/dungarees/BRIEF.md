@@ -30,6 +30,8 @@ The numbers are our graded starting points. A muslin must establish the brace le
 
 ## Changes and limitations
 
+- **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
+  trousers, whose brief explains it.
 - **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
   from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 
