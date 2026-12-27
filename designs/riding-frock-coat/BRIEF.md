@@ -72,3 +72,6 @@ The collar's curve and front end are the tailored jacket's, and the optional tai
 
 ## Fitting the figure (2026-12-27)
 `fitStance`, `fitBack` and `fitChest`, all 0 by default, are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md). Not draped or sewn.
+
+`fitSway`, 0 by default, is a sway back, also the fitted jacket's. Only the back runs on below the waist here, so it alone turns; the
+skirt is unchanged, and hangs from the shorter waist seam at the back. Not draped or sewn.

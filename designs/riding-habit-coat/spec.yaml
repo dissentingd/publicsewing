@@ -50,7 +50,7 @@ pieces:
     after: [backBase]
     hide: { self: true, from: true, inherited: true }
     options: all
-    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
+    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront, hpsToWaistBack]
     let:
       d: max(0, seat * (1 + seatEase) - waist * (1 + waistEase)) / 2
       k: min(1, max(0, waist * (waistEase - 0.09) / 2) / max(1, d * (underarmSuppression + secondSuppression)))
@@ -78,6 +78,7 @@ pieces:
             at: secondAt
             suppression: d * secondSuppression * k
           cb: { waist: 0, hip: 0 }
+          sway: hpsToWaistBack * fitSway
           facing: chest * facingWidth
           backFacing: chest * backFacingDepth
           lining: lining
