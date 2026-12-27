@@ -24,6 +24,7 @@ night-shirt traces, and `pilot/` (what worked and what didn't in reading old dia
 | `pilot/` | Pilot runs and their findings (OCR, figure reading, grids) |
 | `drape/` | Its 3D drape trials (the current ones are in `../designs/drape/`) |
 | `tests/`, `pyproject.toml` | Its pytest suite: `cd archive && python -m pytest` |
+| `illustration-prompts.md` | Prompts for the painted illustrations, replaced by line drawings made from the patterns (2026-12-24). Nothing uses them |
 | `scripts/` | Its build, OCR, trace and search scripts (the live corpus scripts stay in `../scripts/`) |
 | `sourcing/` | A Google Books search sweep and its hits |
 | `PIPELINE.md` | The pipeline's design and rules |
