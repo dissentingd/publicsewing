@@ -1,0 +1,112 @@
+# Tunic top: a jersey body gathered into a square-necked yoke, with elastic in a casing below the waist and
+# no sleeves; as a smock, flared and loose with sleeves gathered at the head. After Aldrich's jersey tunic
+# and smock, on FreeSewing's Bibi. For any size. See BRIEF.md.
+about:
+  id: tunic-top
+  name: Tunic top
+  category: tops
+  description: "A jersey tunic gathered into a square-necked yoke, with elastic below the waist; a flared smock with sleeves as a variant"
+  difficulty: 2
+  tags: [tops, knits]
+  techniques: [knit, yoke, gathers, elastic, casing, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: square yoke over a gathered body, and the casing below the waist # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: bibi
+
+options:
+  chestEase: { pct: 8, min: 2, max: 20, of: chest, menu: fit } # ours, before the gathers
+  fitWaist: { bool: false, menu: false } # straight sides
+  # The yoke
+  yokeDepth: { pct: 54, min: 35, max: 75, menu: style, title: Yoke depth, description: "How low the yoke's edge lies, as a share of the way from the shoulder to the underarm." } # guided by the source
+  yokeInset: { pct: 3, min: 0, max: 12, of: shoulderToShoulder, menu: style, title: Armhole inset, description: "How far the yoke's end is set in from a T-shirt's armhole, as a share of the shoulder width." } # guided by the source
+  yokeNeckWidth: { pct: 36, min: 15, max: 65, menu: style, title: Neck width, description: "How far the square neck is set out along the shoulder. It opens further where the head needs it." } # ours
+  yokeFrontNeck: { pct: 66, min: 30, max: 82, menu: style, title: Front neck depth, description: "How far the front neck drops, as a share of the way to the yoke's lower edge. It opens further where the head needs it." } # guided by the source
+  yokeBackNeck: { pct: 40, min: 15, max: 80, menu: style, title: Back neck depth, description: "How far the back neck drops, as a share of the way to the yoke's lower edge. It opens further where the head needs it." } # ours
+  neckStretch: { pct: 8, min: 0, max: 25, menu: fit, title: Neckline stretch, description: "How far the neck may stretch to pass over the head. The yoke is double, so it stretches less than the knit does." } # ours
+  # The body
+  bodyGather: { pct: 50, min: 15, max: 100, menu: style, title: Gathers, description: "Cloth added to the body for gathering into the yoke, as a share of the yoke's width." } # ours
+  tunicLength: { pct: 125, min: 60, max: 260, of: waistToSeat, menu: style, title: Length below the waist, description: "How far the top hangs below the waist, as a share of waist to seat." } # ours
+  tunicFlare: { pct: 4, min: 0, max: 25, menu: style, title: Side flare, description: "How far each side seam runs out at the hem, as a share of its length." } # ours
+  waistElastic: { bool: true, menu: style, title: Elastic casing, description: "A casing inside the body, a little below the waist, for elastic." }
+  casingDrop: { pct: 30, min: 0, max: 60, of: waistToSeat, menu: style, title: Casing below the waist, description: "How far below the waist the elastic lies, as a share of waist to seat." } # guided by the source
+  casingHeight: { pct: 12, min: 7, max: 20, of: waistToSeat, menu: construction, title: Casing depth, description: "Finished depth of the elastic's casing, as a share of waist to seat." } # ours: about 25 mm
+  # Sleeves
+  headSleeves: { bool: false, menu: style.sleeves, title: Sleeves, description: "Short sleeves gathered at the head. Without them the armholes are bound." }
+  sleeveRoom: { pct: 35, min: 15, max: 80, of: biceps, menu: style.sleeves, title: Sleeve ease, description: "Room round the upper arm, as a share of the arm." } # ours
+  sleeveGather: { pct: 60, min: 20, max: 120, menu: style.sleeves, title: Sleeve gathers, description: "How much longer the sleeve's head is than the yoke's edge it is gathered to." } # ours
+  underarmLength: { pct: 14, min: 5, max: 60, of: shoulderToWrist, menu: style.sleeves, title: Underarm length, description: "Length of the sleeve's underarm seam, as a share of shoulder to wrist." } # ours
+  armholeBindingWidth: { pct: 4, min: 2, max: 8, of: neck, menu: construction, title: Binding width, description: "Finished width of the armhole's binding, as a share of the neck." } # ours
+
+pieces:
+  body:
+    from: bibi.back
+    hide: tree
+    options: [chestEase, fitWaist, yokeDepth, yokeInset, yokeNeckWidth, yokeFrontNeck, yokeBackNeck, neckStretch, bodyGather, tunicLength, tunicFlare, waistElastic, casingDrop, casingHeight]
+    measurements: [shoulderToShoulder, neck, head, waistToSeat]
+    ops:
+      - tunicBody:
+          yokeDepth: yokeDepth
+          inset: shoulderToShoulder * yokeInset
+          neckWidth: yokeNeckWidth
+          frontDepth: yokeFrontNeck
+          backDepth: yokeBackNeck
+          snug: neck * 0.02 # ours: the neck's edge a few millimetres low at the shoulder, to lie flat
+          gather: bodyGather
+          length: waistToSeat * tunicLength
+          flare: tunicFlare
+          casingDrop: waistToSeat * casingDrop
+          casingHeight: if(waistElastic, waistToSeat * casingHeight, 0)
+          head: head
+          stretch: neckStretch
+      - brand: { nr: 3, title: body }
+  # Bibi's neck binding, drafted (its back reads the height) but not cut
+  neckBinding: { from: bibi.neckBinding, hide: tree, if: false }
+  yokeFront: { part: squareYoke, which: front, after: body, nr: 1, label: frontYoke }
+  yokeBack: { part: squareYoke, which: back, after: body, nr: 2, label: backYoke }
+  sleeve:
+    part: gatheredHeadSleeve
+    after: body
+    if: headSleeves
+    nr: 4
+    label: sleeve
+    options: [headSleeves, sleeveRoom, sleeveGather, underarmLength]
+    measurements: [biceps, shoulderToWrist]
+    width: biceps * (1 + sleeveRoom)
+    gather: sleeveGather
+    length: shoulderToWrist * underarmLength
+    flare: 0.04
+  # Inside the body at the marked lines, joined at the side seams
+  casing:
+    part: polygon
+    lengthwise: true
+    after: body
+    if: waistElastic
+    nr: 5
+    label: waistCasing
+    cut: 2
+    options: [waistElastic]
+    points: [[0, 0], [knit.tunic.casing.width, 0], [knit.tunic.casing.width, knit.tunic.casing.height], [0, knit.tunic.casing.height]]
+    allowance: [1, 1, 1, 1]
+  armholeBinding:
+    part: rib
+    after: body
+    if: not headSleeves
+    nr: 6
+    label: armholeBinding
+    cut: 2
+    material: fabric
+    options: [headSleeves, armholeBindingWidth]
+    measurements: [neck]
+    edge: knit.tunic.armhole.whole
+    stretch: 0.1
+    height: neck * armholeBindingWidth
+    round: true
+
+variants:
+  smock:
+    name: Smock
+    description: "Loose and flared, with no elastic, and short sleeves gathered at the head."
+    options: { waistElastic: false, headSleeves: true, tunicFlare: 0.2, bodyGather: 0.65 }
