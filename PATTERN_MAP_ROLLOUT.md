@@ -33,7 +33,9 @@ At a 390 px browser viewport, the page's map viewport is 358 px wide and scrolls
 
 ## Review and next steps (2026-11-20)
 
-Construction-record continuation: the current inventory is 99 mapped designs, 66 with
+**Since done:** every design now has its `construction.yaml`. The rest of this section is the record as of 2026-11-20.
+
+Construction-record continuation: the inventory was 99 mapped designs, 66 with
 `construction.yaml`, and 33 still requiring records. This stage covers skirt, trouser, shirt,
 nightwear, waistcoat, and outerwear families. Each new record follows numbered prose in its
 brief and resolves against its map. Optional pocket and belt operations have separate `whenAny`

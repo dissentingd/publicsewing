@@ -1,10 +1,10 @@
-// The sway back (`fitSway`) on the princess-seamed dresses and jackets, at every size and at its limits: the centre back loses
+// The sway back (`fitSway`) on the princess-seamed dresses and jackets and the fitted kameez, at every size and at its limits: the centre back loses
 // what was asked at the waist, the side seam nothing, and the two back panels still sew together.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { loadDesign } from '../tools/render.mjs'
-import { sets, near } from './coat-checks.mjs'
-import { along, checkNobleClean } from './bodice-checks.mjs'
+import { sets, checkClean, near } from './coat-checks.mjs'
+import { along, onSeam, checkNobleClean } from './bodice-checks.mjs'
 import { checkJacket } from './jacket-checks.mjs'
 import { mapFor, resolve } from '../lib/pattern-map.mjs'
 import { only } from './only.mjs'
@@ -136,4 +136,59 @@ for (const id of only(['tailored-jacket'])) {
 for (const id of only(['kimono-jacket', 'three-piece-long-coat', 'womens-peacoat', 'princess-coat'])) {
   const Design = await loadDesign(id)
   test(`${id}: no sway back offered`, () => assert.equal(Design.patternConfig.options.fitSway.menu, false))
+}
+
+// The fitted kameez: a back in one piece, its waist dart inside, on the fold until the setting is used
+for (const id of only(['fitted-kameez'])) {
+  const Design = await loadDesign(id)
+  const read = (measurements, options) => {
+    const pattern = new Design({ measurements, sa: 10, options }).draft()
+    const store = checkClean(pattern)
+    const [back, front] = ['back', 'front'].map((p) => pattern.parts[0][`${id}.${p}`])
+    const p = back.points
+    return {
+      pattern, back, p,
+      sway: store.get('bodice.sway', null),
+      cutting: store.cutlist[`${id}.back`].materials.fabric[0],
+      front: front.paths.seam.asPathstring(),
+      side: along(back, 'hemSide', 'waistSide'),
+      hem: p.hipCenter.dist(p.hemSide),
+      slit: back.snippets.slitTop.anchor.dist(p.hemSide),
+      upper: p.dartTip && p.hipDartTip ? [p.dartBottomLeft, p.dartBottomRight].map((q) => q.dist(p.dartTip)) : null,
+      lower: p.hipDartTip ? [p.dartBottomLeft, p.dartBottomRight].map((q) => q.dist(p.hipDartTip)) : null,
+    }
+  }
+  const styles = [{}, { neckShape: 'v', backNeckDepth: 0.3, skirtLength: 0.85, hemFlare: 0.15, seatEase: 0.3, sideSlit: 0.75, lowerDart: 0.9, zipLength: 0 }]
+  for (const [set, measurements] of Object.entries(sets)) {
+    test(`${id}: sway back at ${set}`, () => {
+      const scale = measurements.hpsToWaistBack
+      for (const style of styles) {
+        const plain = read(measurements, style)
+        assert.equal(plain.sway, null)
+        assert.deepEqual([plain.cutting.cut, plain.cutting.onFold], [1, true], 'on the fold at 0')
+        for (const fitSway of [0.05, -0.05]) {
+          const d = read(measurements, { ...style, fitSway })
+          const at = (msg) => `${JSON.stringify(style)} ${fitSway}: ${msg}`
+          near(d.sway.centre, scale * fitSway, scale * 0.002, at('centre back'))
+          for (const k of ['side', 'hem', 'slit']) near(d[k], plain[k], 0.1, at(k))
+          assert.equal(d.front, plain.front, at('front'))
+          assert.ok(['swayWaist', 'hipSide', 'hemSide', 'hipCenter'].every((k) => onSeam(d.back, k)), at('on the outline'))
+          if (d.lower) {
+            // The dart: both halves' sides still equal, its lower half the same length, its point above the hip
+            near(d.upper[0] - d.upper[1], plain.upper[0] - plain.upper[1], 0.1, at('dart above the waist'))
+            near(d.lower[0] - d.lower[1], plain.lower[0] - plain.lower[1], 0.1, at('dart below the waist'))
+            near(d.lower[0], plain.lower[0], 0.1, at('dart length below the waist'))
+            const share = d.sway.dart / d.sway.centre
+            assert.ok(share > 0.25 && share < 0.75, at(`the dart loses about half as much: ${share.toFixed(2)}`))
+            // (the hip line turned back level with the body it's on)
+            assert.ok(d.p.hipDartTip.rotate(d.sway.angle, d.p.waistSide).y < plain.p.hipSide.y, at('dart closes above the hip'))
+          }
+          assert.deepEqual([d.cutting.cut, d.cutting.onFold], [2, false], at('cut as a pair'))
+          assert.ok(d.back.paths.sa.bbox().topLeft.x < d.back.paths.seam.bbox().topLeft.x - 5, at('centre back allowance'))
+          assert.equal(resolve(d.pattern, mapFor(Design)).filter((m) => m.code === 'CB').length, 1, at('labelled'))
+        }
+        assert.equal(resolve(plain.pattern, mapFor(Design)).filter((m) => m.code === 'CB').length, 0, 'no label at 0')
+      }
+    })
+  }
 }

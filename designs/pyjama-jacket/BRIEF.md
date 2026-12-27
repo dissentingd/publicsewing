@@ -2,7 +2,7 @@
 
 **Source:** Vincent, *The Cutter's Practical Guide to Cutting and Making Shirts, Undergarments,
 Collars, Cuffs, Aprons, and Specialité Clothing for Various Occupations* (London, 1890), corpus
-`vincentmakingshirts18xx` (Cloudbox; PDF p. 29). "Pyjama Jackets", p. 25, Diagrams 1–3. Public
+`vincentmakingshirts18xx` (tracked; PDF p. 29). "Pyjama Jackets", p. 25, Diagrams 1–3. Public
 domain (published 1890; Vincent died 1926). Inches below are Vincent's.
 
 **Block:** FreeSewing's Brian, through the barber's coat (`extends: ../barbers-coat/spec.yaml`):

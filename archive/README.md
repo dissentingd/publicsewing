@@ -27,6 +27,8 @@ night-shirt traces, and `pilot/` (what worked and what didn't in reading old dia
 | `illustration-prompts.md` | Prompts for the painted illustrations, replaced by line drawings made from the patterns (2026-12-24). Nothing uses them |
 | `scripts/` | Its build, OCR, trace and search scripts (the live corpus scripts stay in `../scripts/`) |
 | `sourcing/` | A Google Books search sweep and its hits |
+| `RESEARCH.md`, `RESEARCH.digest.md` | The project's first research and plan (October 2026). Its policies are superseded |
+| `SOURCING-ARCHIVE.digest.md` | A summary of [SOURCING-ARCHIVE.md](../SOURCING-ARCHIVE.md), no longer updated |
 | `PIPELINE.md` | The pipeline's design and rules |
 
 Links inside these files were written for their old places at the repository root, so some

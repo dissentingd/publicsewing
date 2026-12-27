@@ -1,7 +1,7 @@
 # Middy blouse
 
 **Source:** Simons, *Designing Boys' and Juveniles' Clothing* (1922), corpus
-`designingboysjuv00simo` (laptop, Cloudbox). "Sailor's Middy Blouse", Diagram 9, pp. 36–40. US
+`designingboysjuv00simo` (tracked). "Sailor's Middy Blouse", Diagram 9, pp. 36–40. US
 1922, public domain. Size 6: breast 24, waist 24, waist length 10½, full length 21½ (inches).
 
 **Block:** FreeSewing's Brian, through the yoke template (`extends: ../templates/yoke.yaml`,

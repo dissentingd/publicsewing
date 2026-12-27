@@ -48,7 +48,7 @@ proportions of a fitted kameez.
   back's rises).
 - **The openings** are our own: a fitted kameez needs a way over the head and a way over the bust and
   hips.
-- **The back** is cut on the fold in one piece; Bella's is cut in two, with its centre curving in at the waist.
+- **The back** is cut on the fold in one piece, unless `fitSway` is used (below); Bella's is cut in two, with its centre curving in at the waist.
   Ours runs straight from the neck to the hem, leaning in by about 7 mm on a women's 36, so it lies along a
   fold. Lay that edge on the fold, not the edge of the paper: the grain follows it. (Until 2026-12-26 the pattern
   gave this edge 1 cm of allowance and no fold mark, which cut the back about 2 cm too wide.)
@@ -60,19 +60,32 @@ proportions of a fitted kameez.
 or short upper back or chest: see [its brief](../fitted-dress/BRIEF.md). All 0 by default; not draped or sewn. The method is inspired
 by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear* (2015), in copyright: the idea only.
 
+## Sway back
+
+`fitSway` (2026-12-27), 0 by default, is for a hollow lower back, where the kameez folds across the back of the waist. It's a share of
+the back length to the waist (`sway`, `lib/bodice.mjs`, as on the [princess dress](../princess-dress/BRIEF.md)):
+
+- It takes a wedge out of the back at the waist, that deep at the centre back and nothing at the side seam. Below 0 it lets length in.
+  The side seam's length, its slit and zip, the front and the hem's width don't change.
+- The waist darts move up with the waist, upright, their two sides still equal.
+- A bent edge can't be on a fold, so the back is then cut as a pair, with a centre back seam and its allowance.
+
+Not draped or sewn: pin the fold out on a muslin and measure it. The idea is Aldrich's, from the same book; the construction and its
+limits are our own.
+
 ## Variants
 - **Kurti:** to mid-thigh (`skirtLength` 32%), shorter slits (30%).
 - **Long sleeves:** Bella's sleeve to the wrist, hemmed.
 
 ## Pieces
 1. Front, on the fold.
-2. Back, on the fold.
+2. Back, on the fold; cut two with `fitSway`.
 3. Sleeve, cut two.
 
 ## Construction
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
-1. D: sew the waist darts on the front (1) and back (2) through their lower points, and the front bust darts.
+1. CB and D: with `fitSway`, first sew the centre back seam; the back is on the fold otherwise. Sew the waist darts on the front (1) and back (2) through their lower points, and the front bust darts.
 2. L, A and N: cut and face or bind the neck slit, sew the shoulders, and bind the neck.
 3. C: set the sleeves (3) in flat.
 4. B and Z: sew the right side seam from the sleeve's hem to the slit's notch; sew the left from the zip's notch to the slit's, and from the sleeve's hem to just below the armhole. Set the zip.

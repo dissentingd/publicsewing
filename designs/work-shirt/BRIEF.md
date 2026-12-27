@@ -1,7 +1,7 @@
 # Work shirt
 
 **Source:** W. D. F. Vincent, *The Cutter's Practical Guide to Cutting and Making Shirts,
-Undergarments, Collars…* (London, 1890), corpus `vincentmakingshirts18xx` (laptop). "The
+Undergarments, Collars…* (London, 1890), corpus `vincentmakingshirts18xx` (tracked). "The
 working-man's shirt", Diagrams 1–3, p. 17; "How to cut and make a workman's shirt", p. 34. Public
 domain (published 1890, Vincent died 1926). Inches below are Vincent's.
 

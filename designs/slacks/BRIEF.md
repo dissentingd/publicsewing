@@ -1,8 +1,8 @@
 # Slacks
 
 **Source:** Simons, *Drafting Trousers for Men, Boys, Women* (The Garment Technical Institute,
-Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not tracked; a copy on the laptop and
-on the home server). Young men's slacks, Diagram 9 (pp. 42–44); slacks with a continuous waistband,
+Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not
+tracked). Young men's slacks, Diagram 9 (pp. 42–44); slacks with a continuous waistband,
 Diagram 10 (pp. 45–46); cotton slacks, Diagram 10A (p. 47). PDF pages are the book's plus 8 (Diagram
 10's plate is PDF p. 54). US 1945, **not renewed**: NYPL's renewal records for 1972 and 1973, the years
 a 1945 copyright had to be renewed in, list no renewal by Simons or his publisher (checked

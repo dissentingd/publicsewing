@@ -1,7 +1,7 @@
 # Knee pants
 
 **Source:** Simons, *Designing Boys' and Juveniles' Clothing* (1922), corpus
-`designingboysjuv00simo` (laptop). "Boys' Knee Pants", Diagram 40, pp. 115–116. US 1922, public
+`designingboysjuv00simo` (tracked). "Boys' Knee Pants", Diagram 40, pp. 115–116. US 1922, public
 domain. Size 6: waist 24, seat 26, rise 6, inseam 8, knee 12 (inches).
 
 **Block:** FreeSewing's Titan, through ЕМКО's trousers (`extends: ../suit-trousers/spec.yaml`), the

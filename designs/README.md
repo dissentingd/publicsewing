@@ -1,12 +1,14 @@
 # designs/ (PublicSewing)
 
 PublicSewing's made-to-measure designs on FreeSewing's MIT-licensed core and blocks (used as npm packages,
-not copied), plus children's measurement sets. Node 22.
+not copied), plus children's and babies' measurement sets. Node 22. [CATALOG.md](CATALOG.md) lists the designs
+with their sources.
 
 ```bash
 cd designs
 npm install
-npm test                                   # sizes + every design at every size
+npm run test:affected                      # what your changes can affect (usually all you need)
+npm test                                   # sizes + every design at every size: many minutes; runs nightly
 npm run test:robust                        # every menu option at its extremes, core settings, each part alone
 npm run sizes                              # re-parse and check the USDA transcription
 NODE_PATH=$(npm root -g) node tools/render.mjs chore-coat cisMaleAdult38 usdaBoyC5 stoutMale48 --png
@@ -25,10 +27,10 @@ node tools/snapshot.mjs chore-coat compare --variants '{"default":{},"square":{"
 ```
 
 `tools/render.mjs` writes 1:1 SVGs (mm) to `out/` (gitignored). `--png` adds scaled previews and
-needs a global Playwright with Chromium (hence `NODE_PATH`): the cloud container has it, and on
-the laptop it's `npm install -g playwright` then `npx playwright install chromium`.
+needs a global Playwright with Chromium (hence `NODE_PATH`): install it with
+`npm install -g playwright` then `npx playwright install chromium`.
 
-3D drapes (GarmentCode on Cloudbox): `tools/drape-export.mjs` exports a design's outlines,
+3D drapes (GarmentCode on a GPU machine): `tools/drape-export.mjs` exports a design's outlines,
 `tools/drape_spec.py` stitches and places them, and `tools/drape_inside.py` (run in the
 container) reports where the draped cloth goes inside the body. Configs, commands and results
 are in [drape/README.md](drape/README.md).
@@ -39,7 +41,7 @@ without declaring them, so they are listed in our package.json.
 ## Contents
 | Folder | What | Status | 3D drape ([how](drape/README.md)) |
 |---|---|---|---|
-| `sizes/` | 75 children's sets (USDA 1939: 39 boys', 36 girls'); `usdaBoyC5` etc. Measurement map and derived rules in `children.mjs` | transcribed + checked |  |
+| `sizes/` | 75 children's sets (USDA 1939: 39 boys', 36 girls'); `usdaBoyC5` etc. Measurement map and derived rules in `children.mjs`. Baby and toddler sets, 3 months to 3 years (CS151-50, 1950, and Snyder 1975), in `babies.mjs`, for the designs offered at those sizes | transcribed + checked |  |
 | `chore-coat/` | Work coat from Simons 1918, on Brian. [BRIEF.md](chore-coat/BRIEF.md) | draft (not sewn) | OK, 2026-10-26 |
 | `mackinaw/` | Double-breasted belted mackinaw (convertible, military or shawl collar; raglan option), Simons 1918. [BRIEF.md](mackinaw/BRIEF.md) | draft (not sewn) | OK, 2026-10-26 |
 | `hunting-coat/` | Belted field coat, three-piece action-pleated back, box-pleated flap pockets, Simons 1918. [BRIEF.md](hunting-coat/BRIEF.md) | draft (not sewn) | OK, 2026-10-26 |
@@ -186,20 +188,20 @@ without declaring them, so they are listed in our package.json.
 | `quilted-jacket/` | The windbreaker buttoned to the throat, front yoke seam sloping up to the armhole, cut again in quilted lining, ЕМКО 1988. [BRIEF.md](quilted-jacket/BRIEF.md) | draft (not sewn) | not draped |
 | `winter-coat/` | Straight knee-length coat on the windbreaker's body: shallow back yoke, deep front yoke, near-level hip welts, turn-down collar, lining (hood optional), ЕМКО 1988. [BRIEF.md](winter-coat/BRIEF.md) | draft (not sewn) | not draped |
 | `topcoat/` | Semi-fitted knee-length coat on the military blouse's three-piece body: back vent, slanted welts, turn-down collar, two-piece sleeves, ЕМКО 1988. [BRIEF.md](topcoat/BRIEF.md) | draft (not sewn) | not draped |
-| `suit-jacket/` | Single-breasted two-button jacket on the topcoat's three-piece body: notched lapel and collar, rounded front corners, flap pockets, breast welt, back vent, two-piece sleeves, ЕМКО 1988. [BRIEF.md](jacket/BRIEF.md) | draft (not sewn) | not draped |
+| `suit-jacket/` | Single-breasted two-button jacket on the topcoat's three-piece body: notched lapel and collar, rounded front corners, flap pockets, breast welt, back vent, two-piece sleeves, ЕМКО 1988. [BRIEF.md](suit-jacket/BRIEF.md) | draft (not sewn) | not draped |
 | `smoking-jacket/` | Vincent's smoking jacket: the dressing gown short, a wide overlap with three frogs, a wide roll collar, gauntlet cuffs, slanted set-in hip pockets, lined, Vincent 1890 p. 28. [BRIEF.md](smoking-jacket/BRIEF.md) | draft (not sewn) | not draped |
 | `eton-jacket/` | Simons' English Eton coat: the boys' suit jacket cut off 3 in below the waist, a wide lapel rolling to the waist, a square front corner, no pockets or vent, Simons 1922 Diagram 13. [BRIEF.md](eton-jacket/BRIEF.md) | draft (not sewn) | not draped |
 | `pantry-jacket/` | Footman's pantry jacket: a short three-piece Eton-style body with four buttons and two welt pockets, Vincent 1897 Plate 24. [BRIEF.md](pantry-jacket/BRIEF.md) | draft (not sewn) | not draped |
 | `golf-pants/` | Simons' boys' golf pants: the breeches short, full at the thigh, fitted through the knee to a straight hem 2 in below it, a buttoned side vent, Simons 1922 Diagram 43. [BRIEF.md](golf-pants/BRIEF.md) | draft (not sewn) | not draped |
 | `scout-pants/` | Simons' scout pants: full-length tapered trousers with extra room at the back knee and calf, a V tuck at the back knee and a back hem pleat, Simons 1922 Diagram 44. [BRIEF.md](scout-pants/BRIEF.md) | draft (not sewn) | not draped |
-| `boys-suit-jacket/` | Boys' suit jacket: the suit jacket at Simons' boys' proportions, three buttons from a break above the waist, flap pockets, no vent or breast welt, for any size, Simons 1922 Diagram 2. [BRIEF.md](boys-jacket/BRIEF.md) | draft (not sewn) | not draped |
+| `boys-suit-jacket/` | Boys' suit jacket: the suit jacket at Simons' boys' proportions, three buttons from a break above the waist, flap pockets, no vent or breast welt, for any size, Simons 1922 Diagram 2. [BRIEF.md](boys-suit-jacket/BRIEF.md) | draft (not sewn) | not draped |
 | `sack-coat/` | Sack coat: Simons' conservative sack, the suit jacket hanging straight from the chest, three buttons from a break just below the chest, slanted flap pockets, no vent or breast welt, for any size, Simons 1918 Diagrams I–V; double-breasted, English and blazer (patch pocket) variants. [BRIEF.md](sack-coat/BRIEF.md) | draft (not sewn) | not draped |
 | `dinner-jacket/` | Dinner jacket: Simons' tuxedo, the sack coat's two-button English cut with a narrow stand, one button at the waist, peaked lapels, the front cut away below the button and jetted pockets, for any size, Simons 1918 Diagram X. [BRIEF.md](dinner-jacket/BRIEF.md) | draft (not sewn) | not draped |
 | `tailcoat/` | Tailcoat: Simons' full dress coat on the surtout's body cut at the waist, the fronts cut off just below it and worn open, peaked lapels, three buttons on each front, and the skirt cut away to tails, for any size, Simons 1918 Diagram XII. [BRIEF.md](tailcoat/BRIEF.md) | draft (not sewn) | not draped |
 | `frock-coat/` | Frock coat: Simons' three-button single-breasted frock coat on the tailcoat, the waist seam 1¼ in below the waist, notched lapels, and the skirt sloping from the front edge to a narrow hem behind, for any size, Simons 1918 Diagram XI. [BRIEF.md](frock-coat/BRIEF.md) | draft (not sewn) | not draped |
 | `waistcoat/` | Lined V-neck waistcoat on Brian: cutaway points, back fish dart and front dart, cut-in armholes, chest and waist welts, ЕМКО 1988. [BRIEF.md](waistcoat/BRIEF.md) | draft (not sewn) | not draped |
 | `db-waistcoat/` | Simons' double-breasted vest: the waistcoat's body with a wide stand, two rows of buttons, a V neck to the front edge and a deep chamfered point, Simons 1922 Diagram 16. [BRIEF.md](db-waistcoat/BRIEF.md) | draft (not sewn) | not draped |
-| `suit-trousers/` | Semi-fitted straight trousers on Titan: back and front waist darts, legs narrowing to a curved hem, zip fly, side pockets, jetted back pocket, waistband, ЕМКО 1988. [BRIEF.md](trousers/BRIEF.md) | draft (not sewn) | not draped |
+| `suit-trousers/` | Semi-fitted straight trousers on Titan: back and front waist darts, legs narrowing to a curved hem, zip fly, side pockets, jetted back pocket, waistband, ЕМКО 1988. [BRIEF.md](suit-trousers/BRIEF.md) | draft (not sewn) | not draped |
 | `lib/yoke.mjs` | Shared yoke-garment drafting (Walker designs); a bodice's blousing and waist shaping, a bound sleeve opening with a lapped cuff, the sleeve placket strip (shirtwaist dress); a kimono sleeve cut in one with the bodice (kimono dress) | |  |
 | `lib/bodice.mjs` | Bella bodice necklines, natural, raised and dropped dress joins, continuous hip-length darted panels, crossing wrap fronts and skirts; Noble princess panels extended through a dress skirt | |  |
 | `lib/coat.mjs`, `raglan.mjs`, `panels.mjs` | Coats on Brian: body (stout, waisted, flared), fronts (V neck, shawl collar, notched lapel), facings, collars, sleeves, back vent, lining, zip, raglan sleeves (in two pieces or one), back panels, front yokes; sleeveless armholes, waist darts, cutaway points (waistcoat); a collar on a stand, a cuffed sleeve with a slit, cuffs (shirt); stored body and one-piece raglan sleeve hem edges for rib bands | |

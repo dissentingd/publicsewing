@@ -37,18 +37,20 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # A hollow lower back, taken out across the back at the waist (lib/bodice.mjs, `sway`); ours. The back then has a CB seam
+  fitSway: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
 
 pieces:
   back:
     from: bella.back
     hide: tree
-    options: [neckWiden, backNeckDepth, skirtLength, hemFlare, seatEase, sideSlit, lowerDart, zipLength]
+    options: [neckWiden, backNeckDepth, skirtLength, hemFlare, seatEase, sideSlit, lowerDart, zipLength, fitSway]
     measurements: [neck, hpsToWaistBack, waistToSeat, waistToFloor, seat]
     ops:
       - brand: { nr: 2, title: back }
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
-      - bodiceHip: { which: back, fold: true, length: waistToFloor * skirtLength, flare: seat * hemFlare, seat: seat * (1 + seatEase), hipDepth: waistToSeat, dartLength: waistToSeat * lowerDart, slit: waistToFloor * skirtLength * sideSlit, zip: "min(waistToSeat * zipLength, waistToFloor * skirtLength * (1 - sideSlit) - 40)" }
-      - cutlist: { cut: 1, from: fabric, onFold: true }
+      - bodiceHip: { which: back, fold: fitSway == 0, sway: hpsToWaistBack * fitSway, length: waistToFloor * skirtLength, flare: seat * hemFlare, seat: seat * (1 + seatEase), hipDepth: waistToSeat, dartLength: waistToSeat * lowerDart, slit: waistToFloor * skirtLength * sideSlit, zip: "min(waistToSeat * zipLength, waistToFloor * skirtLength * (1 - sideSlit) - 40)" }
+      - cutlist: { cut: "if(fitSway == 0, 1, 2)", from: fabric, onFold: fitSway == 0 }
   front:
     from: bella.front
     hide: tree
@@ -90,6 +92,7 @@ patternMap:
   codes:
     D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
     L: { name: neck slit, stitch: BD, kind: placement, at: [{ part: front, path: neckSlit, along: 0.5, optional: true }] }
+    CB: { name: centre back seam (with a sway back), stitch: SS, at: [{ part: back, between: [neckCb, swayWaist], optional: true }] } # swayWaist is only there when the back is a pair
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
     N: { name: neckline binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
     C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }] }

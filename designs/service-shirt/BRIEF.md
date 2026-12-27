@@ -2,7 +2,7 @@
 
 **Sources:**
 - W. D. F. Vincent, *The Cutter's Practical Guide to Cutting and Making Shirts, Undergarments,
-  Collars…* (London, 1890), corpus `vincentmakingshirts18xx` (laptop). "Coat Shirts", the S.B.
+  Collars…* (London, 1890), corpus `vincentmakingshirts18xx` (tracked). "Coat Shirts", the S.B.
   front, Diagrams 1–2 and 4, pp. 12–13. Public domain (published 1890, Vincent died 1926).
 - Simons, *Drafting Cotton Garments and Mackinaws* (1918), corpus `draftingcottonga00simo`
   (tracked). The convertible collar, Diagram XX (as the mackinaw's). US 1918, public domain.

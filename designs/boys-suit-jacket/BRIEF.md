@@ -1,7 +1,7 @@
 # Boys' suit jacket
 
 **Source:** Simons, *Designing Boys' and Juveniles' Clothing* (The Clothing Designer Co., New
-York, 1922), corpus `designingboysjuv00simo` (laptop). Diagram 1, construction lines (pp.
+York, 1922), corpus `designingboysjuv00simo` (tracked). Diagram 1, construction lines (pp.
 18–20), and Diagram 2, single-breasted sack coat (pp. 21–23; PDF pp. 24–29); the coat lengths
 (p. 13). US 1922, public domain. Inches below are Simons', for size 6 (breast 24, waist length
 10½, seat length 14¾, full length 20).
