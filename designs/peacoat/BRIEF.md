@@ -47,7 +47,7 @@ hip. Two of his drafts give its details:
 7. Make the lining: join its back and fronts with an ease pleat at CB, make and set the sleeve linings, finish around the vent, and attach it to the facings.
 8. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 9. Finish the H coat and sleeve hems, leaving ease in the lining hem.
-10. Work the BH buttonholes in two rows on the overlapping right front and sew buttons opposite.
+10. Work the BH buttonholes in two rows on the overlapping front (the wearer's left for men's, right for women's) and sew buttons opposite.
 
 ## Changes and what isn't modelled
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the

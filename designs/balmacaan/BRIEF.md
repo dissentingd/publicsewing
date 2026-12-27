@@ -76,5 +76,5 @@ The following order is a proposed method for this unsewn draft.
 3. A and C: for the split raglan sleeve, join its front and back halves along the over-arm edge, then sew them to the front and back raglan lines. With the one-piece variant, close its shoulder dart before attaching it.
 4. F and B: close the sleeve underarms and body side seams from cuff to hem.
 5. G, D and E: make the collar, attach it around the neck, then join the facings to the fronts.
-6. H and BH: turn the coat and sleeve hems, work right-front buttonholes, and attach left-front buttons.
+6. H and BH: turn the coat and sleeve hems, work the buttonholes on the wearer's left front (men's; right for women's), and attach buttons opposite.
 

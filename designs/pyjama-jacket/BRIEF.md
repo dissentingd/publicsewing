@@ -54,4 +54,4 @@ Back (on the fold), front (cut 2), facing (cut 2), stand collar (cut 2 + interfa
 3. Join the A shoulders and B side seams, felled or turned in and stitched.
 4. Sew the G collar outer edge, turn it, attach it at D to the neckline, then sew the E facings to the fronts.
 5. Sew the F sleeve underarm seams, then set the sleeves at C.
-6. Finish the H hems; work the BH buttonholes on the right front (men's) and attach buttons on the left.
+6. Finish the H hems; work the BH buttonholes on the wearer's left front (men's; right for women's) and attach buttons opposite.

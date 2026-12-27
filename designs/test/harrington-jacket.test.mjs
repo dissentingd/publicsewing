@@ -24,6 +24,11 @@ for (const [variant, options] of Object.entries(variants)) for (const [set, meas
     near(store.get('rib.cuff').edge, store.get('coat.raglanSleeveHem'), 0.01, 'cuff to sleeve hem')
     near(store.get('rib.waistband').edge, 2 * (store.get('coat.hem.back') + store.get('coat.hem.front')), 0.01, 'band to body hem')
     assert.ok(store.get('coat.zip').length > 0, 'front zip runs from collar to hem')
+    // A zip joins the fronts edge to edge: they meet at CF, and the collar ends there
+    const f = Object.entries(pattern.parts[0]).find(([k]) => k.endsWith('.front') && !k.startsWith('brian.'))[1].points
+    near(f.edgeNeck.x, 0, 0.01, 'front edge at CF')
+    near(f.zipTop.x, 0, 0.01, 'zip at CF')
+    near(store.get('coat.collar').target, back.neck + front.neck, 0.01, 'collar to CF')
     assert.equal(store.cutlist['harrington-jacket.cuff'].materials.ribbing[0].cut, 2, 'two rib cuffs')
   })
 }

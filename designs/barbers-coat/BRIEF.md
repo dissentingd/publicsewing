@@ -61,4 +61,4 @@ The letters below identify matching seam lines in the pattern map. Numbers are p
 5. Join facings **5** to front edges **E** of fronts **1** with **SS**, and along the neck for the open style. Trim, turn and press, and finish the facings' inner edges.
 6. Set sleeves **3** into armholes **C** of fronts **1** and back **2** with **SS** while the underarm is open. Close sleeve underarm **F** and side seam **B** in one run with **FF**.
 7. Turn up the hems of fronts **1**, back **2** and sleeves **3** and use **TS** along hem edges **H**.
-8. Work the four **BH** at the marked positions on the right front **1** and sew buttons at the marked centres. The concealed fly suggested by the source is not made here.
+8. Work the four **BH** at the marked positions on the wearer's left front **1** (men's; right for women's) and sew buttons at the marked centres. The concealed fly suggested by the source is not made here.

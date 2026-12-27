@@ -355,7 +355,7 @@ export const polygonPart = ({ name, after, nr, label, cut = 1, material = 'fabri
     }
     // A notch with a null coordinate (an `if` that fails; a spec list drops the null) is left out
     notches.forEach((p, i) => p.length === 2 && p.every(Number.isFinite) && (snippets[`notch${i}`] = new Snippet('notch', new Point(...p))))
-    buttons.forEach((p, i) => (snippets[`button${i}`] = new Snippet('button', new Point(...p))))
+    buttons.forEach((p, i) => p.length === 2 && (snippets[`button${i}`] = new Snippet('button', new Point(...p)))) // (a null one left out, as a notch is)
     buttonholes.forEach((p, i) => {
       snippets[`buttonhole${i}`] = new Snippet('buttonhole', new Point(p[0], p[1]))
       if (p[2]) snippets[`buttonhole${i}`].attr('data-rotate', p[2])

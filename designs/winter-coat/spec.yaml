@@ -16,6 +16,8 @@ about:
   source: ЕМКО СЭВ т.3 (1988), men's winter coat
 
 options:
+  zipGuard: { bool: false, menu: false } # buttoned, not zipped
+  zipGuardWidth: { menu: false }
   collarEase: { pct: 15, min: 5, max: 30, of: neck, menu: fit } # the neckline's ease: room over a shirt collar for a turn-down collar to lie down (publicsewing#40; Brian's own is 5%)
   # Fit: worn over a jacket
   chestEase: { pct: 27 }
@@ -30,6 +32,9 @@ options:
   frontYokeArm: { pct: 92 } # at the armhole, just above the underarm
   buttonExtension: { pct: 3.2, min: 2, max: 6, of: chest, menu: style }
   buttons: { count: 4, min: 3, max: 7, menu: style }
+  # A zip under a buttoned flap in place of the button lap, ours; not under a funnel, which buttons across
+  zipFlap: { bool: false, menu: style }
+  zipFlapWidth: { pct: 5.5, min: 4, max: 8, of: chest, menu: style } # never under 30 mm: room for a button beside the zip
   hood: { bool: false }
   collarWidth: { pct: 27 }
   # A tall funnel in place of the turn-down collar, ours: it stands straight up to the chin and buttons closed
@@ -64,9 +69,11 @@ pieces:
     from: brian.front
     hide: { self: true, from: true, inherited: true }
     measurements: [seat, waist, waistToSeat]
-    options: [buttonExtension, buttons, facingWidth, frontYokeDepth, frontYokeArm, handPockets, handPocketTop, handPocketAt, handPocketLength, handPocketLean, handPocketWelt]
+    options: [buttonExtension, buttons, zipFlap, zipFlapWidth, funnel, facingWidth, frontYokeDepth, frontYokeArm, handPockets, handPocketTop, handPocketAt, handPocketLength, handPocketLean, handPocketWelt]
     let:
-      ext: chest * buttonExtension
+      zipped: zipFlap and not funnel
+      lap: chest * buttonExtension
+      ext: if(zipped, 0, lap) # a zip's edges meet at CF
       q: underarm.x # the front's width at the chest, CF to side seam
     ops:
       - coatFront:
@@ -77,9 +84,10 @@ pieces:
       # Single-breasted, from below the collar to the pockets
       - buttons:
           count: buttons
-          top: cfNeck.y + ext * 1.2
+          top: cfNeck.y + lap * 1.2
           bottom: cfWaist.y + waistToSeat * 0.9
-          rows: [0]
+          rows: ["if(zipped, max(chest * zipFlapWidth, 30) * 0.6, 0)"] # under a flap, on the other front
+      - zip: { if: zipped }
       # A near-level welt: front end below the waist, running back toward the side seam
       - store:
           if: handPockets
@@ -99,7 +107,9 @@ pieces:
               bag: len * 1.1
       - markLine: { id: handPocket, from: [coat.welts.hand.x0, coat.welts.hand.y0], to: [coat.welts.hand.x1, coat.welts.hand.y1], class: mark, if: handPockets }
   frontYoke: { part: frontPanel, from: frontBase, panel: yoke, nr: 2, label: frontYoke, lining: lining }
-  front: { part: frontPanel, from: frontBase, panel: lower, nr: 1, label: front, keep: [handPocket], lining: lining }
+  front: { part: frontPanel, from: frontBase, panel: lower, nr: 1, label: front, keep: [handPocket, zip], lining: lining }
+  # Sewn into the edge of the front that laps over, buttoned to the other
+  zipFlap: { part: zipFlap, after: [frontBase], nr: 17, width: "max(chest * zipFlapWidth, 30)", if: zipFlap and not funnel, options: [zipFlap, funnel], measurements: [chest] }
 
   # A turn-down collar, or the funnel, front edge to front edge
   collar:
@@ -164,16 +174,32 @@ variants:
     name: Funnel neck
     description: "A tall funnel collar in place of the turn-down one: it stands up to the chin, a little wider at the top, and buttons closed in line with the coat."
     options: { funnel: true, collarEase: 0.22 }
+  zip-flap:
+    name: Zip under a flap
+    description: "A zip up the front in place of the button lap, covered by a buttoned flap to keep out the wind."
+    options: { zipFlap: true }
 
 # The windbreaker's pattern map, with the collar numbered (SPEC.md, "Pattern map").
 patternMap:
   merge: true
-  pieces: { collar: 8, hiddenStand: 16 }
+  pieces: { zipGuard: null, collar: 8, hiddenStand: 16, zipFlap: 17 }
   stitches:
     BH: { name: buttonhole, key: work buttonholes through the finished front }
     HS: { name: hem stitch, key: turn and secure the coat and sleeve hems }
   codes:
-    Z: null
+    E:
+      name: front edge and facing
+      stitch: SS
+      at:
+        - { part: frontYoke, between: [edgeNeck, edgeYoke] }
+        - { part: front, between: [edgeYoke, edgeHem] }
+        - { part: facing, path: edge, along: 0.5 }
+        - { part: zipFlap, path: edge, along: 0.5, optional: true }
+    Z:
+      name: zip placement
+      stitch: SS
+      kind: closure
+      at: [{ part: front, path: zip, along: 0.7, optional: true }]
     B:
       name: body side seam
       stitch: SS

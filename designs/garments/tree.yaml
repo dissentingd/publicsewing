@@ -244,7 +244,7 @@ nodes:
   robes: { name: Robes and gowns, parent: whole }
   dressing-gown-t: { name: Dressing gown, parent: robes, traits: [body-boxy, collar-shawl, closure-wrap, belt, pocket-patch], designs: [dressing-gown] }
   bathrobe-t: { name: Bathrobe with sleeves cut in one, parent: robes, traits: [body-flat, sleeve-kimono, collar-shawl, closure-wrap, belt, pocket-patch], designs: [bathrobe], variants: [bathrobe.short] }
-  kaftan: { name: Kaftan, parent: robes, traits: [body-flat, neck-split, hem-side-slits], note: "Queue M42, one open down the front" }
+  kaftan: { name: Kaftan, parent: robes, traits: [body-flat, sleeve-kimono, closure-wrap, belt, hem-side-slits], designs: [kaftan], variants: [kaftan.egyptian, kaftan.yelek], note: "Open down the front; a pull-on one with a split neck is not built" }
 
   # Kimono sleeves and robe silhouettes elsewhere in the tree are distinct from these garments.
   kimono-traditional: { name: Kimono (traditional construction), parent: robes, research: true }

@@ -95,7 +95,7 @@ The letters below identify matching seam lines in the pattern map. Numbers are p
 5. Join facings **5** to front edges **E** of fronts **1** with **SS**, enclosing the collar ends at the top and rounded corners below. Trim the corners, turn, press, and finish the facings' inner raw edges.
 6. Set sleeves **3** into armholes **C** of fronts **1** and back **2** with **SS** while the underarm is open, matching the cap notches; finish those raw allowances together. Close sleeve underarm **F** and body side seam **B** in one run with **FF**.
 7. Turn up the hems of fronts **1**, back **2** and sleeves **3** (3 × seam allowance) and use **TS** along hem edges **H**.
-8. Work **BH** at the marked positions on the right front **1** for men's wear (left for women's); sew buttons at the marked centre-front line. Fit a muslin before cutting final cloth.
+8. Work **BH** at the marked positions on the wearer's left front **1** for men's wear (right for women's); sew buttons at the marked centre-front line. Fit a muslin before cutting final cloth.
 
 ## Checks the tests run (`npm test`)
 At every FreeSewing adult set and all 75 USDA children's sets:

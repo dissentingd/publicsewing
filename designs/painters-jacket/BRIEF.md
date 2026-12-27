@@ -57,4 +57,4 @@ Back (on the fold), fronts, facing, collar, sleeves, cuffs, sleeve plackets, bre
 3. Join the A shoulders and B side seams; attach the E facings to the front edges.
 4. Sew the G collar outer edge, turn it, then attach it at D to the neckline with its ends at the front edges.
 5. Bind the sleeve openings, close the F underarm seams, set the sleeves at C and pleat their fullness into the cuffs.
-6. Finish the H hem, then work the BH front buttonholes on the right and attach buttons on the left.
+6. Finish the H hem, then work the BH buttonholes on the wearer's left front (men's; right for women's) and attach buttons opposite.

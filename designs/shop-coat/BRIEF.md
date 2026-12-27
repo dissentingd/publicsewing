@@ -56,4 +56,4 @@ The letters below identify matching seam lines in the pattern map. Numbers are p
 5. Join facings **5** to front edges **E** of fronts **1** with **SS**, enclosing the collar ends at the top. Trim, turn, press, and finish the facings' inner raw edges.
 6. Set sleeves **3** into armholes **C** of fronts **1** and back **2** with **SS** while the underarm is open, matching the cap notches. Close sleeve underarm **F** and the flared side seam **B** in one run with **FF**, keeping the back on its fold.
 7. Turn up the hems of the long fronts **1**, back **2** and sleeves **3** and use **TS** along hem edges **H**.
-8. Work the four **BH** at the marked positions on the right front **1**; sew buttons at the marked centre-front line.
+8. Work the four **BH** at the marked positions on the wearer's left front **1** (men's; right for women's); sew buttons at the marked centre-front line.

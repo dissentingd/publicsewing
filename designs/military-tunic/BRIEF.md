@@ -59,7 +59,7 @@ Harry Simons, *Drafting Cotton Garments and Mackinaws* (1918), corpus `draftingc
 3. Join the C back-body seams and B front-body seams, matching the curved waist notches, then sew the A shoulders.
 4. Interface the collar, sew its outer edge and ends, turn, then attach it at E to the neckline edge to edge.
 5. Sew the F front facings; join each two-piece sleeve at its H back and G front seams, set it at D, and finish the J body and sleeve hems.
-6. Work the BH buttonholes on the right front (men's) or left (women's), then attach buttons opposite.
+6. Work the BH buttonholes on the wearer's left front (men's) or right (women's), then attach buttons opposite.
 
 ## Checks the tests run
 `test/military-tunic.test.mjs` runs two option sets at every adult and children's measurement
