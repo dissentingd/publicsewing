@@ -1,7 +1,7 @@
 # SOURCING
 
 Where PublicSewing's garments come from, what makes a source worth fetching, and what's
-held but not built yet. Current as of 2026-10-27. The full research log (rounds 1–11:
+held but not built yet. The full research log (rounds 1–11:
 per-source scan quality, rights searches, gate checks, queries) is in
 [SOURCING-ARCHIVE.md](SOURCING-ARCHIVE.md); read it only when a source's detail is needed.
 Sources are cited by their corpus folder id ([corpus/MANIFEST.yaml](corpus/MANIFEST.yaml)).
@@ -9,7 +9,7 @@ Sources are cited by their corpus folder id ([corpus/MANIFEST.yaml](corpus/MANIF
 ## How sources are used
 Geometry comes from FreeSewing's blocks, drafted to the wearer's measurements. A source
 supplies the garment: its pieces, style lines, proportions, ease, closures and
-construction, as option defaults on a block (see CLAUDE.md, "Per-garment workflow").
+construction, as option defaults on a block (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 So a source is only worth fetching if it carries **numbers a design can be built from**.
 
 | Grade | Has | Examples | Fetch? |
@@ -109,12 +109,16 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | Woman's Institute, *Pattern Drafting* (1915/1920) `patterdraftingpicken` | A (blocks) | shirtwaist dress |
 | Mitchell, *Ladies' Tailor-Made Garments* (1921) `newstandardworko00mitc` | A | tailored jacket, fitted jacket, box coat, gored skirt, pleated skirt, circular skirt, divided riding skirt, apron riding skirt, kimono jacket, cape, Prince Albert jacket |
 | Schorr, *The Expert Designer* (1917) `expertdesignerpr00scho` | A | tunic skirt (Diagram 7), four-gore panel skirt (Diagram 65) |
+| Weiler, *The Weiler Ladies Tailor* (1915) `weilerladiestail00weil` | A | riding habit coat |
+| Ben-Yûsuf, *The Art of Millinery* (1909) `gb_benyusuf1909_artofmillinery` | A | brimmed hat |
 | d'Alessio, *The Art of Designing, Cutting and Grading Gentlemen and Boys Clothes* (1906) `artofdesigningcu00ales` | A | cycling breeches (Fig. 30) |
 | ЕМКО СЭВ т.3 (1988) `emko` | A (tables) | windbreaker, quilted jacket, winter coat, topcoat, jacket, waistcoat, trousers |
 | Tilke, *Oriental Costumes, Their Designs and Colors* (1922) `orientalcostumes00tilk` | A (drawn at 1:10, laid flat; wearers' sizes unknown) | kaftan (Egyptian and yelek variants, plates 21 and 24) |
 | Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (2010; in copyright, the maintainer's own copy, methods only) | A | tiered skirt, jeans, fitted-dress raised-waist variant, shift-dress cap and bell sleeves, peasant blouse, kaftan, circular skirt (pointed and high-low hems), bustier, waist cincher, bias slip and slip dress, formal shirt |
 | Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (2015; in copyright, the maintainer's own copy, methods only) | A | yoke skirt, jeans, formal shirt, shirt dress, trench coat, track jacket, fleece jacket, swimsuit, bodysuit, collarless jacket, straight skirt, wrap top, tunic top, swing coat, women's jackets (collar curve, shawl lean), shift, kimono and shirtwaist dresses (collars), fitted dress (bent sleeve), fitted and wrap dresses, shell top, choli, fitted kameez, women's jackets and coats (figure settings), princess and strapless dresses, the fitted jackets, the tailored jacket and the fitted kameez (sway back) |
 | Winifred Aldrich, *Metric Pattern Cutting for Menswear*, 4th ed. (2006; in copyright, the maintainer's own copy, methods only) | A | boxer shorts, dungarees, Bermuda shorts (front dart), suit jacket and women's jackets (tailored sleeve), two-piece sleeves (sleeve angle), smoking jacket (collar lean), dress and formal shirts (collar curves), dress shirt, service shirt and shirt dress (front band), raincoat, balmacaan, barber's coat, overcoats and topcoat (fly front), windbreaker, Harrington and track jacket (zip guard), winter coat (hidden stand, zip under a flap), shift dress (half collar), bathrobe, shirt jacket, safari jacket, men's coats, jackets, waistcoats and capes (figure settings), suit trousers and the other long trousers (leg stance) |
+| Winifred Aldrich, *Metric Pattern Cutting for Children's Wear and Babywear*, 4th ed. (2009; in copyright, the maintainer's own copy, methods only) | A | sleepsuit, duffle coat, dungaree dress, smocked dress, jersey pyjamas, T-shirt dress, undershirt |
+| Julie Cole, *Patternmaking with Stretch Knit Fabrics* (2016; in copyright, the maintainer's own copy, methods only) | A | leggings, halter dress, T-shirt dress and undershirt (stretch-fit variants) |
 | CBSE with NIFT, *Basic Pattern Development, Class XII* (2014; in copyright, methods only) | A | salwar, churidar, kameez, fitted kameez, kalidar kurta, Bella-based choli blouse |
 | Simons, *Drafting Pants and Overalls* (1916) `draftingpantsove00simo` | A | work pants, breeches, bib overall, overall pants, peg-top pants, turn-ups |
 | Simons, *Drafting Trousers for Men, Boys, Women* (1945, not renewed) `simonsdraftingtrousers1945` | A | slacks, shorts, women's trousers, jodhpurs |
@@ -130,8 +134,7 @@ grain. CLO puts the net outline on layer 1 and the cut line (with allowance) on 
 | Simons, *Designing Boys' and Juveniles' Clothing* (1922) `designingboysjuv00simo` | A | boy's jacket, Norfolk jacket, sailor pants, Eton jacket, golf pants, scout pants, cape overcoat, kilt (hem and length only), raincoat, double-breasted waistcoat, scout coat, button-on middy, reefer |
 | USDA O'Brien body-measurement surveys (1939–41) `childrensbodymea365obri`, `bodymeasurements366obri`, `womensmeasuremen454obri` | C | the 75 children's size sets (`designs/sizes/`) |
 
-Left to build from these: Mitchell's double-dart tight-fitted jacket; Simons 1916's
-balmacaans, mantle, surtout, French overcoats and cape overcoat.
+What's left to build from these is in [BUILD_QUEUE.md](BUILD_QUEUE.md).
 
 ## Held, grade A, not built yet
 In the corpus; all public domain in the US. Grouped by the gap they'd fill. **Variants are
@@ -158,14 +161,14 @@ skirts and dresses are under-represented.
 | Boy's suit jacket, children's | Greenstein, *Method of Cutting for Men's and Boy's Clothing* (New York 1895, bilingual; archive.org `erstefranzsischa00gree`, not yet downloaded) | Inch and reduction systems; children's clothing |
 | Boy's suit jacket | d'Alessio, *Designing, Cutting and Grading Gentlemen and Boys Clothes* (1906) `artofdesigningcu00ales` | Boy's jacket and sailor coat (8 years); grading |
 | Boy's suit jacket, boys' wear | Simons, *Designing Boys' and Juveniles' Clothing* (1922) `designingboysjuv00simo`; Vincent, *Cutter's Practical Guide*, boys (1902) `cutterspracticalguide-part1boys1902` | Same system as the built Simons designs |
-| Reefer | Vincent, *Cutter's Practical Guide to Jacket Cutting* (1897) `cutters-prac-guide-jacket-cutting` | Reefers, Norfolk and patrol jackets (the laptop's copy lacks book pp. 57–60, plates 26–27: the dressing gown and pyjama jackets) |
+| Reefer | Vincent, *Cutter's Practical Guide to Jacket Cutting* (1897) `cutters-prac-guide-jacket-cutting` | Reefers, Norfolk and patrol jackets (the held copy lacks book pp. 57–60, plates 26–27: the dressing gown and pyjama jackets) |
 | Women's peacoat / field jacket | Merz, *Ladies' Jackets and Cloaks* (1911) `merzspracticalcu00merz`; Sheifer (above) | Women's jacket and cloak drafts |
 | Field jacket, pea jacket | Vincent, *British Military Uniforms* (1902, 1914) `cutters-guide-brit.-mil.-uniforms.-1`, `militaryuniformsbritish-images` | Pea jacket ("British warm"), tunics, overcoats |
 | Children's (graded) | Rosenfeld, *Practical Designer* (1911, 1918) `practicaldesigne01rose`, `practicaldesigne02rose` | Children's size tables, grading nests |
 | Women's | Schorr, *The Expert Designer* (1917) `expertdesignerpr00scho`; Ratner (1908) `ratnersuptodatem00ratn`; Weiler (1915) `weilerladiestail00weil` | Drafting; Ratner grades ladies' and children's; Weiler's riding habit coat is drafted |
 | Men's tailored, trousers | Simons, *Science of Grading* (1924) `scienceofgrading00simo`, *Sack Coats* (1918) `designingsackcoa00simo`, *Pants and Overalls* (1916) `draftingpantsove00simo`; Vincent, *Systems of Cutting* (1903) `b1108865`; Regal (1904–17) `americangarmentc01rega`, `americanpatterng00rega`; Rude (1906) `gb_rude1906_nycuttingschool`; Croonborg, Gordon | Men's systems; Simons is the reference system |
 
-Downloaded 2026-10-27 and not yet in MANIFEST.yaml or on Cloudbox: the round-11 books
+Downloaded 2026-10-27 and not in MANIFEST.yaml at the time: the round-11 books
 above (Sheifer, d'Alessio, Vincent jacket and military, Merz, Schorr, Ratner, Weiler) and
 the government documents below.
 

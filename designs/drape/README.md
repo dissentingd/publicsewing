@@ -125,7 +125,7 @@ and a large size set on their matched bodies (men's 34 and 46, women's 30 and 42
   `proposals.yaml` (settings that draped for designs not in runs.yaml; review the renders, then
   copy them in). It never changes the repo.
 
-[`tools/drape-pipeline.sh`](../tools/drape-pipeline.sh) runs it on Cloudbox from its own clone
+[`tools/drape-pipeline.sh`](../tools/drape-pipeline.sh) runs it on the GPU host from its own clone
 of this repo (reset to `origin/main` before each run), with a pinned Node, under `~/drape-pipeline`:
 ```bash
 ssh <gpu host> 'sh ~/drape-pipeline/run.sh --background --mode regress --all'   # one run, detached

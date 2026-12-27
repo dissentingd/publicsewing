@@ -1,7 +1,7 @@
 # Women's peacoat
 
 **Source:** Merz, *Merz's Practical Cutting System for Ladies' Jackets and Cloaks* (New York,
-1911), corpus `merzspracticalcu00merz` (laptop). Diagram XXI, "Double-Breasted Jacket, Storm
+1911), corpus `merzspracticalcu00merz` (not tracked). Diagram XXI, "Double-Breasted Jacket, Storm
 Collar, Tight Back, Semi-Fitted Front", pp. 52–53 (PDF p. 55). US 1911, public domain. Inches
 below are Merz's.
 

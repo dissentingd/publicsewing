@@ -1,7 +1,7 @@
 # Girls' coat
 
 **Source:** N. S. Sheifer, *System of Designing and Grading Ladies', Misses' & Children's
-Garments* (New York, 1908), corpus `nssheiferssystem00shei` (laptop; PDF pp. 32–33 box coat,
+Garments* (New York, 1908), corpus `nssheiferssystem00shei` (not tracked; PDF pp. 32–33 box coat,
 84–85 children's garments, 96 grading children's patterns). US 1908, public domain. Inches
 below are Sheifer's.
 

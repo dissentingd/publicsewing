@@ -1,8 +1,8 @@
 # Women's trousers
 
 **Source:** Simons, *Drafting Trousers for Men, Boys, Women* (The Garment Technical Institute,
-Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not tracked; a copy on the laptop and
-on the home server). Ladies' regular trousers, Diagram 39, text pp. 116–119, plate p. 117 (PDF pp.
+Morris Plains, N.J., 1945), corpus `simonsdraftingtrousers1945` (not
+tracked). Ladies' regular trousers, Diagram 39, text pp. 116–119, plate p. 117 (PDF pp.
 124–127); ladies' pleated slacks, Diagram 40, text p. 119, plate p. 120 (PDF pp. 127–128). US 1945, not
 renewed (NYPL renewal records for 1972–73, checked 2026-11-11): public domain in the US. Inches below
 are Simons', for waist 28, seat 38, rise 13 including the waistband, inseam 28, knee 21, bottom 22:

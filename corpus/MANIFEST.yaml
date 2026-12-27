@@ -214,8 +214,8 @@ sources:
     rights: derived text of the listed archive.org items
     cited_by:
     - archive/PIPELINE.md
-    - RESEARCH.digest.md
-    - RESEARCH.md
+    - archive/RESEARCH.digest.md
+    - archive/RESEARCH.md
     - SOURCING.md
     - scripts/corpus_fetch.py
     - scripts/corpus_manifest.py
@@ -1920,7 +1920,7 @@ sources:
       ua_tu_k_sh.pdf: https://mod.gov.ua/assets/tu_k_sh_88419e9b3f.pdf
     rights: US government work (public domain); Ukrainian official documents are excluded from copyright
     cited_by:
-    - RESEARCH.digest.md
+    - archive/RESEARCH.digest.md
     - SOURCING.digest.md
     - SOURCING.md
     - scripts/corpus_manifest.py
@@ -2181,7 +2181,7 @@ sources:
     rights: 'published 1914: public domain in the US (before 1931); archive.org: The Library of Congress is unaware
       of any copyright restrictions for this item.'
     cited_by:
-    - RESEARCH.md
+    - archive/RESEARCH.md
     files:
       manualofappareld00kunz.pdf:
         bytes: 3160221
@@ -2553,7 +2553,7 @@ sources:
     creator: Various
     rights: 'published 1930: public domain in the US (before 1931)'
     cited_by:
-    - RESEARCH.md
+    - archive/RESEARCH.md
     files:
       Coates sewing and dress making manual .. by Coates, Lydia Trattles.pdf:
         bytes: 5938157
@@ -2971,7 +2971,7 @@ sources:
     publisher: Morris Plains, N. J., The Garment technical institute
     rights: 'published 1945, not renewed (NYPL renewal records 1972-73, checked 2026-11-11): public domain in the US'
     cited_by:
-    - RESEARCH.md
+    - archive/RESEARCH.md
     - SOURCING.md
     files:
       simonsdraftingtrousers1945.pdf:
@@ -3167,7 +3167,7 @@ sources:
     rights: 'published 1907: public domain in the US (before 1931); M. Prince Browne died 1921: public domain wherever
       the term is life + 70 or shorter'
     cited_by:
-    - RESEARCH.md
+    - archive/RESEARCH.md
     - archive/pilot/FINDINGS.md
     - archive/pilot/browne1907_bodice.yaml
     files:
@@ -3195,7 +3195,7 @@ sources:
     creator: Browne, M. Prince
     rights: 'published 1907: public domain in the US (before 1931)'
     cited_by:
-    - RESEARCH.md
+    - archive/RESEARCH.md
     files:
       uptodatedresscuttingpartthree.pdf:
         bytes: 16621884

@@ -1,3 +1,8 @@
+> **Archived 2026-12-27; superseded.** This is the project's first research and plan (October 2026). Its
+> policies on tracing patterns and on contributions no longer apply: sources in copyright are used for
+> their methods only ([SOURCING.md](../SOURCING.md), "Rights"), and contributions are welcome
+> ([CONTRIBUTING.md](../CONTRIBUTING.md)).
+
 # custom-clothing — research & plan (round 1, 2026-10-16)
 
 ## Thesis

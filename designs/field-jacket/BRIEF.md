@@ -1,8 +1,8 @@
 # Field jacket
 
 **Source:** Merz, *Merz's Practical Cutting System for Ladies' Jackets and Cloaks* (New York,
-1911), corpus `merzspracticalcu00merz` (laptop). Diagram XX, "Hunting Jacketâ€”Turn Collar, Fly
-Front", pp. 50â€“51 (PDF pp. 52â€“53). US 1911, public domain. Inches below are Merz's.
+1911), corpus `merzspracticalcu00merz` (not tracked). Diagram XX, "Hunting Jacket—Turn Collar, Fly
+Front", pp. 50–51 (PDF pp. 52–53). US 1911, public domain. Inches below are Merz's.
 
 **Block:** FreeSewing's Breanna, through Mitchell's box coat (`extends: ../womens-box-coat/spec.yaml`,
 `lib/jacket.mjs`): its straight body, side seams from the armhole, neck dart, lapel, collar and
@@ -14,9 +14,9 @@ two-piece sleeve. Added for this jacket: patch pockets on the box layout (`boxLa
 ## What the source shows
 - **Semi-fitted**, hip length; the front's dart line put "as far back as possible", under the
   arm.
-- **Fly front:** an overlap of 1Â¾ in (9â€“49, Mâ€“48, 46â€“47), the buttons hidden in a fly.
+- **Fly front:** an overlap of 1¾ in (9–49, M–48, 46–47), the buttons hidden in a fly.
 - **Turn collar and lapels:** the crease from D, at the bust line; the lapels and collar drawn
-  to taste and traced through; the collar 1Â¾ in to the crease and 1Â¾ in more to its edge.
+  to taste and traced through; the collar 1¾ in to the crease and 1¾ in more to its edge.
 - No pockets are drawn. A hunting or field jacket of the time had patch pockets, usually four.
 
 ## How it maps onto the block
@@ -24,7 +24,7 @@ two-piece sleeve. Added for this jacket: patch pockets on the box layout (`boxLa
 |---|---|---|
 | Fit | Semi-fitted | The box coat's straight body (`chestEase` 18%), `flare` 2% of the seat each side of the side seam |
 | Length | Hip | `lengthBelowWaist` 28% of waist to floor (about 11 in below the waist) |
-| Front | Fly front, 1Â¾ in overlap | `buttonExtension` 4.9% of the chest, `buttonInset` 100% (buttons on CF), `buttons` 5; `flyFront` on: a fly strip `flyLap` 150% of the lap wide, from half the lap above the top button to half below the last, its buttonholes on CF |
+| Front | Fly front, 1¾ in overlap | `buttonExtension` 4.9% of the chest, `buttonInset` 100% (buttons on CF), `buttons` 5; `flyFront` on: a fly strip `flyLap` 150% of the lap wide, from half the lap above the top button to half below the last, its buttonholes on CF |
 | Lapel and collar | Turn collar, crease from the bust line | `breakBelowBust` 0, `lapelStyle` notch, `lapelWidth` and `collarWidth` 20% of the neck |
 | Pockets | Not drawn | Four flapped patch pockets: `breastPockets` (13% of the chest wide, the top 36% of HPS-to-waist above the waist) and `lowerPockets` (17% wide, the top 15% of waist-to-seat below the waist), each `patchDepth` 115% of its width deep, `patchFromCF` 3.5% of the chest behind CF, flaps `flapRatio` 38% of the width; `pocketShape` square |
 

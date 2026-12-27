@@ -1,7 +1,7 @@
 # Culottes
 
 **Source:** Esther Pivnick, *How to Design Beautiful Clothes* (1949), corpus
-`pivnickdesignclothes1949` (laptop, Cloudbox). Chapter XVIII, "Divided Skirt", pp. 248–252,
+`pivnickdesignclothes1949` (not tracked). Chapter XVIII, "Divided Skirt", pp. 248–252,
 Figures 1–8. US 1949, copyright not renewed: public domain. Inches are Pivnick's.
 
 **Block:** FreeSewing's Sarah, through the two-piece skirt (`extends:
