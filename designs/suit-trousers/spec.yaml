@@ -21,7 +21,10 @@ options:
   waistEase: { pct: 7, min: 0, max: 10, of: waist, menu: fit }
   kneeEase: { pct: 25, min: 5, max: 25, of: knee, menu: fit }
   legBalance: { pct: 55, min: 52.5, max: 62.5, menu: advanced }
-  fitKnee: { bool: true, menu: style }
+  fitKnee: { bool: true, menu: false } # `trouserLeg` draws the fitted knee only: off, the inseams wouldn't match
+  # Room for a large thigh, ours: off, the leg follows the seat as Titan drafts it
+  fitThigh: { bool: false, menu: fit }
+  thighEase: { pct: 10, min: 4, max: 20, of: upperLeg, menu: fit } # the least room, when `fitThigh` is on
   legStance: { pct: 0, min: -3, max: 3, of: waistToFloor, menu: fit } # the hem moved out (feet apart) or in, the leg slanted from the crotch
   # Style
   lengthBonus: { pct: -4, min: -20, max: 5, menu: style } # x waistToFloor: the hem clear of the floor
@@ -48,6 +51,7 @@ pieces:
     hide: tree
     options: all
     measurements: [waistToSeat]
+    optionalMeasurements: [upperLeg]
     let:
       d: (seat * (1 + seatEase) - waist * (1 + waistEase)) / 2
     ops:
@@ -56,6 +60,8 @@ pieces:
           dart: d * frontDart
           dartAt: 0.55
           legStance: waistToFloor * legStance
+          fitThigh: fitThigh
+          thighEase: thighEase
           dartLength: waistToSeat * frontDartLength
           hemWidth: hemWidth
           hemSag: waistToFloor * hemShaping
@@ -72,6 +78,7 @@ pieces:
     hide: tree
     options: all
     measurements: [waistToSeat]
+    optionalMeasurements: [upperLeg]
     let:
       d: (seat * (1 + seatEase) - waist * (1 + waistEase)) / 2
     ops:
@@ -79,6 +86,8 @@ pieces:
           which: back
           matchOutseam: trousers.front.outseam
           legStance: waistToFloor * legStance
+          fitThigh: fitThigh
+          thighEase: thighEase
           dart: d * backDart
           dartAt: 0.4
           dartFrom: centre

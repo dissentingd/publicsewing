@@ -15,12 +15,16 @@ about:
   preview: cisMaleAdult38
 
 options:
+  # Room for a large thigh, as on the suit trousers. Off
+  fitThigh: { bool: false, menu: fit }
+  thighEase: { pct: 10, min: 4, max: 20, of: upperLeg, menu: fit }
   legStance: { pct: 0, min: -3, max: 3, of: waistToFloor, menu: fit } # the hem moved out (feet apart) or in, the leg slanted from the crotch
   chestEase: { pct: 18, min: 10, max: 30, menu: fit } # outerwear starting fit, ours
   seatEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
   waistEase: { pct: 15, min: 5, max: 25, menu: fit } # outerwear starting fit, ours
   waistShaping: { bool: true, menu: false } # taper jacket sides toward the trouser waist
   kneeEase: { pct: 31, min: 15, max: 45, menu: fit } # full trouser leg
+  fitKnee: { bool: true, menu: false } # `trouserLeg` draws Titan's fitted knee; without it Titan matches the seams along another shape
   lengthBelowWaist: { pct: 28, min: 15, max: 45, menu: style } # ours
   frontDrop: { pct: 0, menu: false }
   hemCurve: { pct: 0, menu: false }
@@ -77,12 +81,15 @@ pieces:
       - markPocket: { id: breastPocket, pocket: coat.pockets.breast, if: breastPocket }
   trouserFront:
     from: titan.front
+    optionalMeasurements: [upperLeg]
     hide: tree
     options: all
     measurements: [waistToSeat]
     ops:
       - trouserLeg:
           which: front
+          fitThigh: fitThigh
+          thighEase: thighEase
           legStance: waistToFloor * legStance
           nr: 12
           dart: 0
@@ -97,12 +104,15 @@ pieces:
           pocketDepth: waistToSeat * 0.45
   trouserBack:
     from: titan.back
+    optionalMeasurements: [upperLeg]
     after: trouserFront
     hide: tree
     options: all
     ops:
       - trouserLeg:
           which: back
+          fitThigh: fitThigh
+          thighEase: thighEase
           legStance: waistToFloor * legStance
           nr: 13
           matchOutseam: trousers.front.outseam

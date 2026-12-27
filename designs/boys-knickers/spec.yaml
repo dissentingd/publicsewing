@@ -18,6 +18,8 @@ about:
   preview: usdaBoyC6 # the size of the pattern-pieces preview on its page (tools/preview.mjs)
 
 options:
+  fitThigh: { bool: false, menu: false } # tried on the suit trousers first
+  thighEase: { menu: false }
   legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false } # not on these legs
   turnUpDepth: { menu: false }

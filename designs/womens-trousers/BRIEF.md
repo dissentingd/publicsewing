@@ -62,6 +62,8 @@ measurements wasn't checked.
 
 ## Changes and what isn't modelled
 - **The band's top is at the waist** (2026-12-27): the leg leaves the band's height, as on the suit trousers. Before, the band stood about 17 to 35 mm above the waist.
+- **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
+  trousers, whose brief explains it.
 - **Leg stance** (`legStance`, 0 by default; 2026-12-25): the hem moved out or in for feet set apart or close together, the leg slanted
   from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **The sewn waist is Titan's**, with the suit trousers' waist ease. Simons' front and back waists add

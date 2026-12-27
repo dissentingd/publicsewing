@@ -36,7 +36,6 @@ options:
   bellows: { pct: 4, min: 0, max: 6, of: seat, menu: style }
   hemShaping: { pct: 0, menu: false }
   hemWidth: { menu: false }
-  fitKnee: { menu: false }
   kneeEase: { menu: false }
   lengthBonus: { menu: false }
 
@@ -44,6 +43,7 @@ pieces:
   front:
     prefix: trousers # named like the inherited pieces
     from: titan.front
+    optionalMeasurements: [upperLeg]
     hide: tree
     options: all
     measurements: [waistToSeat, inseam]
@@ -52,6 +52,8 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          fitThigh: fitThigh
+          thighEase: thighEase
           dart: d * frontDart
           dartAt: 0.55
           dartLength: waistToSeat * frontDartLength
@@ -83,6 +85,7 @@ pieces:
   back:
     prefix: trousers
     from: titan.back
+    optionalMeasurements: [upperLeg]
     after: front
     hide: tree
     options: all
@@ -92,6 +95,8 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          fitThigh: fitThigh
+          thighEase: thighEase
           matchOutseam: trousers.front.outseam
           matchInseam: trousers.front.inseam
           dart: d * backDart

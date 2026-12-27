@@ -27,6 +27,23 @@ const wrapped = new Map([back, front].map((part) => [part, withBandRoom(part)]))
 const swap = (list) => (Array.isArray(list) ? list.map((p) => wrapped.get(p) ?? p) : (wrapped.get(list) ?? list))
 for (const part of wrapped.values()) for (const key of ['from', 'after']) if (part[key]) part[key] = swap(part[key])
 
+/** How wide a drafted leg is level with the crotch point: its share of the thigh (`titan.thigh`, for `trouserLeg`'s `fitThigh`) */
+const measureThigh = (part, side) => {
+  const { draft } = part
+  part.draft = (sh) => {
+    const out = draft(sh)
+    const { points, Path, store } = sh
+    const seam = new Path().move(points.seatOut)
+    if (side === 'back') seam.curve(points.seatOutCp1, points.kneeOutCp2, points.kneeOut)
+    else seam.curve(points.seatOutCp2, points.kneeOutCp1, points.kneeOut)
+    const at = seam.intersectsY(points.fork.y)[0]
+    if (at) store.set(['titan', 'thigh', side], Math.abs(at.x - points.fork.x))
+    return out
+  }
+}
+measureThigh(wrapped.get(back), 'back')
+measureThigh(wrapped.get(front), 'front')
+
 export const titan = {
   parts: { back: wrapped.get(back), front: wrapped.get(front) },
   landmarks: {
