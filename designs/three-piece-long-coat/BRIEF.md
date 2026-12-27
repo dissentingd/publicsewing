@@ -70,3 +70,6 @@ sleeves, front and back lining.
 ## Collar and sleeve (2026-12-26)
 With lapels, the collar takes the tailored jacket's curve and front end; closed to the neck it's drafted as before. The
 tailored sleeve (`sleeveCut`) is optional: see [the tailored jacket's brief](../tailored-jacket/BRIEF.md).
+
+## Fitting the figure (2026-12-27)
+`fitStance`, `fitBack` and `fitChest`, all 0 by default, are the tailored-jacket's: see [its brief](../tailored-jacket/BRIEF.md). Not draped or sewn.

@@ -95,3 +95,15 @@ the arm. It suits wool. Simple stays the default; the tailored cut hasn't been d
 
 The collar's curve is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), and the
 tailored sleeve by her *Metric Pattern Cutting for Menswear* (2006); both in copyright, the maintainer's own copies: the methods only.
+
+## Fitting the figure (2026-12-27)
+Three settings for figures the measurements don't describe, ours (`blocks/fit.mjs`), all 0 by default. Each is a share of the
+back length to the waist and changes the pattern only above the middle of the armhole:
+- `fitStance`: up for a stoop or a rounded upper back, which opens the back at the centre, tapering to nothing at the armhole;
+  down for a very upright stance, which opens the front the same way.
+- `fitBack`, `fitChest`: the back or the front longer or shorter, level across. A hollow chest wants a shorter front.
+
+The block already takes the wearer's front and back lengths, bust and shoulder slope: measure those first. The bust, waist, side
+seams and lower armhole don't move, the shoulders keep their length, and the collar and sleeve follow. Not draped or sewn: judge
+them on a muslin. A sway back isn't covered. The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
+Wear*, 6th ed. (Wiley, 2015), in copyright, the maintainer's own copy: the idea only.
