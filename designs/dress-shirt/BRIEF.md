@@ -58,6 +58,9 @@ shirt still opens all the way down; a pullover with a half placket would be anot
 **Threadloop (2026-12-24):** "grandad collar shirt" finds no free pattern.
 
 ## Changes and what isn't modelled
+- **Front band** (`shirtBand`, off; 2026-12-26): a separate strip down the buttonhole front in place of its facing, `shirtBandWidth` 3.6% of the
+  chest wide (about 36 mm on a man's 38). CF runs down its middle, so the button stand becomes half its width. The width and the way it's sewn are ours; the idea of an
+  applied strap set out from a fixed centre front is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 - **Button-through, not fronted.** Vincent's yoked shirt is a pullover with an inserted front;
   the classic shirt opens all the way down.
 - **The yoke is straight**, not pointed at CB, and **the back isn't gathered into it**: the
@@ -71,17 +74,18 @@ shirt still opens all the way down; a pullover with a half placket would be anot
 ## Pieces
 Front (cut 2), back yoke and back body (on the fold), facing (cut 2), collar stand and collar
 (on the fold, cut 2 each, interfaced), sleeve (cut 2), cuff (cut 2, interfaced), sleeve
-placket (cut 2), breast pocket (cut 1).
+placket (cut 2), breast pocket (cut 1). With `shirtBand`: the facing cut 1, for the button side, and the front band (cut 1, interfaced).
 
 ## Construction
 1. Attach the left breast pocket at P7.
-2. Sew the Y back yoke seam; join the A shoulders. Finish the E front edge with its facings.
+2. Sew the Y back yoke seam; join the A shoulders. Finish the E front edge with its facings. With a front band, face only the button side; on the other front sew the band at E, its right side to the shirt's wrong side,
+   turn it out over the front, press in its long edge and topstitch both sides.
 3. Collar: make the fall, sew it between the two stand pieces, then attach the stand at D to the neckline. For a band collar, sew the two stand pieces together
    along the top and front ends, turn, and attach at D.
 4. Sleeves: bind each slit with the placket strip; set the sleeves at C; close the F underarm and B side seams in
    one, felled.
 5. Pleat each sleeve's hem into its cuff, the cuff lapping past the opening.
-6. Finish the H shirt hem; work BH buttonholes on the right front (men's) and the cuffs, buttons opposite.
+6. Finish the H shirt hem; work BH buttonholes on the wearer's left front (men's; right for women's), down the band if there is one, and the cuffs, buttons opposite.
 
 ## Checks
 `test/dress-shirt.test.mjs`: the coat checks at every size, plus the stand against the neckline, the

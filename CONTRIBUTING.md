@@ -584,7 +584,7 @@ must do it through `only()` (`test/only.mjs`) and be listed in that tool; `test/
 - [ ] You looked at the renders at an adult, a child and a stout size, and beside the source's
       diagram.
 - [ ] The page check passes.
-- [ ] The preview PNG is committed, the prompt added and the docs updated.
+- [ ] The preview PNG is committed and the docs updated.
 - [ ] The status says `draft`.
 
 Contributions are under the repository's licences: MIT for code, CC BY 4.0 terms for content,
@@ -719,4 +719,4 @@ is [designs/button-middy/BRIEF.md](designs/button-middy/BRIEF.md).
 | Test | Added: the belt fits the waist plus both stands, the hem is fuller than the waist, the buttons clear the hem, the sleeve is fuller than the cuff. A `longer` variant with no front drop caught the last button on the hem |
 | Look | Beside the plate at C6, then adult and stout. The adult's 3 in belt was kept, as an option, and noted |
 | Brief | Lists what's ours (the sleeve opening, the buttoned cuff) and what's less than the source (the sleeve's fullness, an even collar depth), so a reviewer starts there |
-| Finish | Preview, prompt, docs, queue status with an "As built" note, page check, one commit |
+| Finish | Preview, docs, queue status with an "As built" note, page check, one commit |

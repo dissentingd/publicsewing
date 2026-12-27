@@ -65,7 +65,7 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 6. Join the collar **6** along its outer edge **G**, turn it and set it to the neckline **D** of the fronts **1** and yoke **2**; sew the facings **7** to the front edges **E**, all with **SS**.
 7. Close each sleeve **3** at the underarm **F** and set it into the armhole **C** of the front **1**, yoke **2** and middle back **4** with **SS**.
 8. Turn up the hems of the fronts **1**, lower back **5** and sleeves **3** and topstitch them along **H** with **TS**.
-9. Work the **BH** buttonholes on the right front **1** and sew the buttons at the marked centres.
+9. Work the **BH** buttonholes on the wearer's left front **1** (men's; right for women's) and sew the buttons at the marked centres.
 
 ## Checks the tests run
 `test/hunting-coat.test.mjs` runs two option sets (default; no belt, flaps or pleats, with

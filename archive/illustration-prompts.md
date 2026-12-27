@@ -1,8 +1,8 @@
 # Illustration prompts
 
-**Kept for reference: nothing on the site uses these prompts since 2026-12-24.** Every design and variant
-now shows a line drawing made from its pattern (`site/drawings/`), and the paintings have left
-this repo. New designs and variants need no prompt.
+**Archived 2026-12-26. Don't add to this file or work from it.** These prompts were for the painted illustrations the site
+showed until 2026-12-24. Every design and variant now has a front and back line drawing instead, made from its pattern
+(`site/drawings/`; CONTRIBUTING.md, Step 10), so new ones need no prompt. The text below is as it was.
 
 One finished-garment illustration per design, for the top of its page and the Designs table.
 Each prompt describes the design **at its default options**, which is what the pattern drafts

@@ -30,7 +30,7 @@ Follow [AGENTS.md](AGENTS.md), with [CONTRIBUTING.md](CONTRIBUTING.md) Steps 2â€
 source's pages (render the diagrams and read them as images, not only the OCR), map every
 source number to an option default, extend the "start from" design, make every size pass,
 snapshot every design whose shared `lib/` file you change, look at the renders, write the
-brief, then the preview, illustration prompt and docs of Step 10. Also:
+brief, then the preview and docs of Step 10 (its line drawing is made later, from the pattern). Also:
 - **Threadloop:** note in the brief whether a free equivalent exists and whether any is drafted
   from measurements (SOURCING.md, "Free modern patterns").
 - **Labels and variants:** every new menu option needs a label in `designs/labels.yaml`; add the
@@ -68,7 +68,7 @@ Each lane is the shared code its items are likely to touch. One agent per lane a
 | H | `designs/freesewing.yaml`, `site/` | FreeSewing designs listed as theirs |
 | I | `designs/blocks/`, a new checks module | new blocks (Bella, Bibi) |
 
-`lib/spec.mjs`, `labels.yaml`, `tools/variants.json`, the READMEs and `PROMPTS.md` are touched
+`lib/spec.mjs`, `labels.yaml`, `tools/variants.json` and the READMEs are touched
 by every item; their changes are additions, so pull and rebase before committing and expect
 small merge conflicts there.
 
@@ -106,8 +106,8 @@ for any of them: do that first.
 
 M41â€“M51 were added 2026-12-26 from Joseph-Armstrong's *Patternmaking for Fashion Design*, after the same
 comparison, and come after them in suggested order. Again the plates of most were looked at, not drafted
-from, and Threadloop hasn't been searched. Its cap and bell sleeves (`shift-dress`) and M41,
-the peasant blouse, are done.
+from, and Threadloop hasn't been searched. Its cap and bell sleeves (`shift-dress`),
+M41, the peasant blouse, and M42, the kaftan, are done.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
@@ -123,7 +123,6 @@ the peasant blouse, are done.
 | M35 | `yoked-duster` | Full-backed coat with over-yokes | Aldrich 2006 menswear | `overcoat` | D | Back gathered into a yoke under a loose cape yoke, back vent, strap front, tie belt | open |
 | M30 | `baby-dungarees`; `sleepsuit` (`footed` variant) | Baby dungarees, footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | Snap opening along the inner legs. Needs the infant safety review (`designs/safety`) before baby sizes are offered | open |
 | M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
-| M42 | `kaftan` | Kaftan, open down the front | Joseph-Armstrong 2010 | `kimono-dress` | C | Long and wide, the sleeve cut in one with the body, V neck, sash. The front opening does without the tree's `neck-split`; a pull-on one with a split neck is a separate question. A Western garment after a widely worn one: name and mark it so (`design-traditions.yaml`), and look for a source from one of its own traditions first | open |
 | M43 | `circular-skirt` (`handkerchief`, `high-low` variants) | Pointed and high-low hems | Joseph-Armstrong 2010 | `circular-skirt` | B | Hem options only. The high-low hem comes from setting the waist off centre | open |
 | M44 | `fitted-dress` (`blouson` variant) | Blouson dress | Joseph-Armstrong 2010 | `fitted-dress` | I | On the tree, buildable now: the bodice lengthened and left loose, gathered onto elastic at the waist | open |
 | M45 | `fitted-dress` (`one-shoulder` variant) | One-shoulder dress | Joseph-Armstrong 2010 | `fitted-dress` or `strapless-dress` | I | Fills `neck-off-shoulder`. Left and right differ, so the front and back are each one whole piece, cut right side up: a first for us. The upper edge needs fitting on cloth | open |

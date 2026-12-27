@@ -1,0 +1,15 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: kaftan
+steps:
+  - { order: 1, action: make slots for the sash, pieces: [1], placements: [L], stitches: [BD] }
+  - { order: 2, action: join shoulders and overarms, pieces: [1, 2, 3, 4], seams: [A], stitches: [SS] }
+  - { order: 3, action: sew wedges to front panels, pieces: [8], seams: [W], stitches: [SS] }
+  - { order: 4, action: sew sleeves to panels, pieces: [5], seams: [SL], stitches: [SS] }
+  - { order: 5, action: sew gores to panels, pieces: [6], seams: [K], stitches: [SS] }
+  - { order: 6, action: set in gussets, pieces: [7], seams: [G], stitches: [SS] }
+  - { order: 7, action: close underarms and sides, seams: [B, U], stitches: [SS] }
+  - { order: 8, action: bind or face neck and front edges, seams: [E], stitches: [BD] }
+  - { order: 9, action: hem kaftan and sleeves, seams: [H], stitches: [HS] }
+  - { order: 10, action: make sash, pieces: [9], seams: [S], stitches: [SS] }
+  - { order: 11, action: sew on buttons and loops }

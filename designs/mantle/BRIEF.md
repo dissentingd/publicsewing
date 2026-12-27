@@ -61,6 +61,6 @@ The following order is a proposed method for this unsewn draft.
    underarm, then fold the sleeve and sew its upper edge (A) to its lower edge (F).
 3. B: close the coat side seams from underarm to hem.
 4. G, D and E: make the collar, attach it to the neck and join the facings to the front edges.
-5. H, SH and BH: turn the coat and sleeve hems, work right-front buttonholes, and attach
-   left-front buttons.
+5. H, SH and BH: turn the coat and sleeve hems, work the buttonholes on
+   the wearer's left front (men's; right for women's), and attach buttons opposite.
 

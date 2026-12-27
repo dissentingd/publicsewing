@@ -9,6 +9,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadDesign, measurementSet } from '../tools/render.mjs'
 import { pieces } from '../lib/export/pieces.mjs'
+import { readSpec } from '../lib/load-spec.mjs'
 import { only } from './only.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -58,5 +59,32 @@ for (const name of only(designs)) {
         assert.ok(along < 1, `${size} ${p.name}: ${along.toFixed(0)} mm of cut line runs ${at ? ((x - at[0]) * side).toFixed(1) : 0} mm beyond the fold`)
       }
     }
+  })
+}
+
+// A piece cut on the fold says which edge that is, and a piece cut flat has no fold mark: as designed, in each
+// variant, and at a small child's and a stout man's size
+for (const name of only(designs)) {
+  test(`the fold is marked where a piece has one: ${name}`, async () => {
+    const Design = await loadDesign(name)
+    const variants = readSpec(join(root, name, 'spec.yaml')).variants ?? {}
+    const wrong = []
+    for (const [label, options, size] of [['', {}], ...Object.entries(variants).map(([k, v]) => [`${k}: `, v.options]), ['usdaGirlC4: ', {}, 'usdaGirlC4'], ['stoutMale48: ', {}, 'stoutMale48']]) {
+      const pattern = new Design({ measurements: measurementSet(size ?? Design.designConfig.data?.preview ?? 'cisFemaleAdult34'), options, sa: SA }).draft()
+      const cutlist = pattern.setStores[0].get('cutlist') ?? {}
+      for (const [id, part] of Object.entries(pattern.parts[0])) {
+        if (part.hidden || !part.paths.seam || !cutlist[id]?.materials) continue
+        const mark = Object.entries(part.paths).find(([k, p]) => k.includes('cutonfold') && !p.hidden)?.[1]
+        const onFold = Object.values(cutlist[id].materials).flat().some((c) => c.onFold)
+        if (onFold !== Boolean(mark)) wrong.push(`${label}${id} is cut ${onFold ? 'on the fold, with no mark' : 'flat, with a fold mark'}`)
+        if (!onFold || !mark) continue
+        // On the piece's own edge, its bracket within the piece's box or just outside it
+        const seam = pieces(pattern).find((p) => p.id === id)?.seam
+        const [a, b] = cutlist[id].cutOnFold
+        const m = mid([a.x, a.y], [b.x, b.y])
+        if (seam && toLine(m, seam) > 1) wrong.push(`${label}${id}'s fold is ${toLine(m, seam).toFixed(0)} mm off its edge`)
+      }
+    }
+    assert.deepEqual(wrong, [])
   })
 }
