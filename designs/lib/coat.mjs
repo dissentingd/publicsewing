@@ -6,6 +6,7 @@ import { hidePresets } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { lapelLines } from './lapel.mjs'
 import { allowanceOffFold } from './fold.mjs'
+import { trimmedOffset } from './outline.mjs'
 
 export const BRAND = 'PublicSewing'
 
@@ -1343,13 +1344,55 @@ export function sleeveGrain({ macro, Point, cap, from, side, hem }) {
 }
 
 /**
+ * Room to raise the arm: `by` mm more in a sleeve's underarm seam. The cap's lowest `share` on each side swings out and
+ * up about its upper end, so the cap keeps its length and still fits the armhole. Bella's and Brian's front and back
+ * underarm points swing to one seam length. Ours, after the idea of easing a sleeve at the underarm
+ */
+function liftUnderarm({ points, paths, Path, Point }, by, share = 0.17) {
+  const cap = paths.sleevecap // front underarm -> top -> back underarm
+  const reach = cap.length() * share
+  const side = (path, wrist, x) => {
+    const [low, rest] = path.split(path.shiftAlong(reach))
+    const c = low.end()
+    const about = (a) => (p) => new Point(c.x + (p.x - c.x) * Math.cos(a) - (p.y - c.y) * Math.sin(a), c.y + (p.x - c.x) * Math.sin(a) + (p.y - c.y) * Math.cos(a))
+    return { low, rest, wrist, at: (a) => about(-x * a) }
+  }
+  const back = cap.reverse()
+  const [R, L] = [side(cap, points.wristRight, 1), side(back, points.wristLeft, -1)]
+  const seam = (s, a) => s.wrist.dist(s.at(a)(s.low.start()))
+  const MOST = 0.8 // radians: a short cap can't swing further
+  const want = Math.min(Math.max(seam(R, 0), seam(L, 0)) + by, seam(R, MOST), seam(L, MOST))
+  const swung = (s) => {
+    let [lo, hi] = [-0.2, MOST]
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2
+      if (seam(s, mid) < want) lo = mid
+      else hi = mid
+    }
+    const f = s.at(lo)
+    const out = new Path()
+    for (const op of s.low.ops) {
+      if (op.type === 'move') out.move(f(op.to))
+      else if (op.type === 'line') out.line(f(op.to))
+      else if (op.type === 'curve') out.curve(f(op.cp1), f(op.cp2), f(op.to))
+    }
+    return out
+  }
+  const [r, l] = [swung(R), swung(L)]
+  const middle = R.rest.split(L.low.end())[0]
+  paths.sleevecap = r.clone().join(middle).join(l.reverse()).hide()
+  points.bicepsRight = r.start().clone()
+  points.bicepsLeft = l.start().clone()
+}
+
+/**
  * One-piece sleeve: FreeSewing's sleeve fitted to the armhole, straight to a hem. `slit(sh)`:
  * a cuffed sleeve's opening, this long up from the hem in the middle of the back half (0:
  * none, a turned hem); with one the hem takes a plain seam allowance, for the cuff. `strap(sh)`:
  * { above, width }, a strap's place round the sleeve, that far above the hem, caught in the underarm
  * seam; store `coat.sleeveStrap` { round, width }.
  */
-export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0, strap = () => null }) {
+export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0, strap = () => null, lift = () => 0 }) {
   return {
     name,
     from: librarySleeve,
@@ -1376,6 +1419,8 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         points.wristRight.x = half
         points.wristLeft = points.wristRight.rotate(180, points.centerWrist)
       }
+      const raised = lift(sh)
+      if (raised > 0) liftUnderarm(sh, raised)
       paths.hemBase = new Path().move(points.wristLeft).line(points.wristRight).hide()
       paths.saBase = new Path()
         .move(points.wristRight)
@@ -1386,6 +1431,12 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
       paths.seam = paths.hemBase.join(paths.saBase).close().addClass('fabric')
       const hemSa = cut > 0 ? 1 : 3
       if (sa) paths.sa = allowance(paths, Path, sa, null, hemSa).line(paths.hemBase.offset(sa * hemSa).start()).addClass('fabric sa')
+      if (sa && raised > 0) {
+        // (the cap turns inward where it was swung: trim the allowance there)
+        const hem = paths.hemBase.offset(sa * hemSa)
+        const rest = trimmedOffset(paths.saBase, sa)
+        paths.sa = hem.line(rest.start()).join(rest).line(hem.start()).addClass('fabric sa')
+      }
       // Cut again from lining (a lined coat's sleeves)
       if (lining && lining(o)) store.cutlist.addCut({ cut: 2, from: 'lining' })
       if (cut > 0) {

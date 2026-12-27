@@ -319,6 +319,8 @@ const factories = {
       enabled: enabledBy(p.if),
       lining: p.lining === undefined ? false : enabledBy(p.lining),
       ...(p.slit === undefined ? {} : { slit: (sh) => evaluate(p.slit, lookupIn(sh, ctx.block, {})) }),
+      // `lift`: mm more in the underarm seam, for raising the arm
+      ...(p.lift === undefined ? {} : { lift: (sh) => evaluate(p.lift, lookupIn(sh, ctx.block, {})) }),
       // `strap: { if, above, width }`: a strap's place round the sleeve
       ...(p.strap === undefined ? {} : { strap: (sh) => evalValue(p.strap, lookupIn(sh, ctx.block, {}), {}) }),
     }),

@@ -1,0 +1,159 @@
+# Shirt jacket (shacket): a heavy shirt cut to go over other clothes: hip length with a level hem, yokes front
+# and back, a collar on a stand, buttoned cuffs, and chest pockets hung from the front yoke's seam. After
+# Aldrich's yoked overjacket, with our dress shirt's collar and cuffs, on FreeSewing's Brian. See BRIEF.md.
+about:
+  id: shirt-jacket
+  name: Shirt jacket
+  category: jackets
+  description: "A heavy overshirt with front and back yokes, a shirt collar, buttoned cuffs and flapped chest pockets"
+  difficulty: 3
+  tags: [jackets, workwear]
+  techniques: [yoke, patch-pocket, flap, collar, cuff, placket, button, topstitching]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: front and back yokes, patch pockets, and sleeve eased under the arm # the design page: "its ... follow" the book
+  preview: cisMaleAdult40
+
+block: brian
+
+options:
+  collarEase: { pct: 12, min: 5, max: 30, of: neck, menu: fit } # ours: worn open, over a T-shirt or a jumper
+  # Fit: over other clothes
+  chestEase: { pct: 21, min: 10, max: 35, of: chest, menu: fit } # ours
+  bicepsEase: { pct: 27, min: 12, max: 50, of: biceps, menu: fit } # ours
+  cuffEase: { pct: 85, min: 60, max: 140, of: wrist, menu: fit } # ours: the sleeve at the hand, pleated into the cuff
+  seatEase: { pct: 13, min: 5, max: 30, of: seat, menu: fit } # ours
+  armLift: { pct: 6, min: 0, max: 14, of: biceps, menu: fit, title: Arm lift, description: "Length added to the sleeve's underarm seam, as a share of the upper arm. More makes the arm easier to raise and leaves more folds under it." } # guided by the source
+  # The wearer's figure (blocks/fit.mjs), as the other jackets. 0 changes nothing
+  fitMeasured: { bool: true, menu: fit }
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # Style
+  lengthBelowWaist: { pct: 118, min: 60, max: 220, menu: style } # x waistToSeat, ours: just past the seat
+  sleeveLengthBonus: { pct: -7, min: -20, max: 15, menu: style } # ours: the cuff adds about 11%, so the sleeve blouses a little over it
+  yokeDepth: { pct: 42, min: 20, max: 65, menu: style } # x CB neck to the chest line; guided by the source
+  frontYokeDepth: { pct: 46, min: 25, max: 70, menu: style } # x CF neck to the chest line; guided by the source
+  buttonExtension: { pct: 2.6, min: 1.8, max: 5, of: chest, menu: style } # ours
+  buttons: { count: 6, min: 4, max: 9, menu: style } # ours
+  # The collar and its stand, as the dress shirt's, a little bigger
+  standHeight: { pct: 8.5, min: 5, max: 14, of: neck, menu: style } # ours
+  collarWidth: { pct: 18, min: 12, max: 28, of: neck, menu: style } # ours
+  collarPoint: { pct: 8, min: 0, max: 16, of: neck, menu: style } # ours
+  standCurve: { deg: 6, min: 0, max: 16, menu: style } # ours
+  fallCurve: { deg: 18, min: 0, max: 30, menu: style } # ours
+  # Cuffs, as the dress shirt's, with room to push the sleeve up
+  sleeveSlit: { pct: 85, min: 40, max: 130, of: wrist, menu: style } # ours
+  cuffFit: { pct: 42, min: 20, max: 75, of: wrist, menu: fit } # ours
+  cuffDepth: { pct: 38, min: 20, max: 60, of: wrist, menu: style } # ours
+  cuffLap: { pct: 15, min: 8, max: 25, of: wrist, menu: style } # ours
+  # Pockets
+  chestPockets: { bool: true, menu: style, title: Chest pockets, description: "A flapped patch pocket on each side of the chest, its flap sewn into the yoke's seam." }
+  hipPockets: { bool: false, menu: style, title: Hip pockets, description: "A large patch pocket on each side, near the hem." }
+  pocketShape: { dflt: pointed, list: [pointed, square], menu: style }
+  # Construction
+  facingWidth: { pct: 7.5, min: 5, max: 12, of: chest, menu: construction } # ours
+
+pieces:
+  backBase:
+    from: brian.back
+    hide: { self: true, from: true, inherited: true }
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, yokeDepth]
+    ops:
+      - coatBack: {}
+      - backYokeCut: { depth: yokeDepth }
+  backYoke: { part: backPanel, from: backBase, panel: yoke, nr: 4, label: backYoke }
+  back: { part: backPanel, from: backBase, panel: body, nr: 5, label: back }
+
+  frontBase:
+    from: brian.front
+    hide: { self: true, from: true, inherited: true }
+    measurements: [seat, waist, waistToSeat]
+    options: [buttonExtension, buttons, facingWidth, frontYokeDepth, chestPockets, hipPockets, pocketShape]
+    let:
+      ext: chest * buttonExtension
+      q: underarm.x # the front's width at the chest, CF to side seam
+    ops:
+      - coatFront:
+          ext: ext
+          r: 0
+          facing: chest * facingWidth
+      # A level seam, so that the flaps can hang from it
+      - frontYokeCut: { depth: frontYokeDepth }
+      - buttons:
+          count: buttons
+          buttonholes: true
+          top: cfNeck.y + ext * 1.1
+          bottom: cfWaist.y + waistToSeat * 0.72
+          rows: [0]
+      # Ours: the flap's top edge in the yoke seam, the pocket's mouth under it; the hip pockets stand just above the hem's
+      # turn-up, and stay below the chest pockets
+      - store:
+          if: chestPockets
+          key: coat.pockets.breast
+          value:
+            x: q * 0.2
+            w: min(q * 0.44, armYoke.x - q * 0.09 - x)
+            h: w * 1.12
+            flap: { h: w * 0.4, gap: w * 0.07 }
+            y: edgeYoke.y + flap.gap
+            shape: pocketShape
+            topHem: w * 0.16
+      - store:
+          if: hipPockets
+          key: coat.pockets.hip
+          value:
+            x: q * 0.27
+            w: min(q * 0.58, sideHem.x - q * 0.1 - x)
+            _foot: cfHem.y - waistToSeat * 0.13
+            _top: if(chestPockets, coat.pockets.breast.y + coat.pockets.breast.h + q * 0.06, cfWaist.y - waistToSeat * 0.1)
+            h: min(w * 1.12, _foot - _top)
+            y: _foot - h
+            shape: pocketShape
+            topHem: w * 0.15
+      - markPocket: { id: breastPocket, pocket: coat.pockets.breast, if: chestPockets }
+      - markPocket: { id: hipPocket, pocket: coat.pockets.hip, if: hipPockets }
+  frontYoke: { part: frontPanel, from: frontBase, panel: yoke, nr: 2, label: frontYoke }
+  front: { part: frontPanel, from: frontBase, panel: lower, nr: 1, label: front, keep: [breastPocket, breastPocketFlap, hipPocket] }
+  facing: { part: facing, from: frontBase, nr: 6 }
+
+  collar:
+    after: [backBase, frontBase]
+    measurements: [neck]
+    options: [standHeight, standCurve]
+    ops:
+      - collar:
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
+          spring: -target * 0.03
+          turn: if(standCurve > 0, -standCurve, null)
+          width: neck * standHeight
+          point: 0
+          key: coat.collarStand
+          title: collarStand
+          nr: 7
+  collarFall:
+    after: [collar]
+    measurements: [neck]
+    options: [collarWidth, collarPoint, fallCurve]
+    ops:
+      - collar:
+          target: coat.collarStand.outer - coat.frontEdge.ext
+          spring: target * 0.13
+          turn: if(fallCurve > 0, fallCurve, null)
+          width: neck * collarWidth
+          point: neck * collarPoint
+          nr: 8
+
+  sleeve:
+    part: sleeve
+    after: frontBase
+    options: [sleeveLengthBonus, sleeveSlit, cuffFit, cuffDepth, cuffLap, armLift]
+    measurements: [biceps]
+    slit: wrist * sleeveSlit
+    lift: biceps * armLift
+  cuff: { part: cuff, after: sleeve, nr: 9, length: wrist * (1 + cuffFit), depth: wrist * cuffDepth, lap: wrist * cuffLap }
+  sleevePlacket: { part: sleevePlacket, after: sleeve, nr: 10, store: coat.sleeve, width: 0.15 }
+
+  breastPocket: { part: pocket, after: frontBase, key: breast, nr: 11, label: breastPocket, cut: 2, if: chestPockets }
+  breastFlap: { part: flap, after: frontBase, key: breast, nr: 12, label: breastFlap, cut: 2, if: chestPockets }
+  hipPocket: { part: pocket, after: frontBase, key: hip, nr: 13, label: hipPocket, cut: 2, if: hipPockets }
