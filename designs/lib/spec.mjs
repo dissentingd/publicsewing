@@ -77,6 +77,7 @@ import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
 import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAllowance, draftNeckOverHead, zipFacingPart } from './knit.mjs'
+import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
@@ -138,6 +139,8 @@ export const operations = {
   zipFront: { run: draftZipFront },
   // Allowance at the neck of a Bibi piece on the fold, for a collar sewn to it (Bibi's edge is bound)
   neckOverHead: { run: draftNeckOverHead },
+  knitRaglan: { run: draftKnitRaglan, literal: ['which'] },
+  knitRaglanSleeve: { run: draftKnitRaglanSleeve },
   neckAllowance: { run: draftNeckAllowance, literal: ['which'] },
   // Bella bodices (lib/bodice.mjs): reshape the neckline (`which`, `widen`, `style`, `depth`), and
   // record the waist seam for the skirt (`bodice.waist.<which>`)

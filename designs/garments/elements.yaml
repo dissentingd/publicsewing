@@ -65,7 +65,7 @@ elements:
   sleeve-two-piece:
     { name: Two-piece tailored sleeve, group: sleeve, status: covered, lib: [library], seen: [suit-jacket, tailored-jacket] }
   sleeve-raglan:
-    { name: Raglan sleeve, group: sleeve, status: covered, lib: [raglan, raglanSleeve], seen: [balmacaan, raincoat] }
+    { name: Raglan sleeve, group: sleeve, status: covered, lib: [raglan, raglanSleeve, knitRaglan, knitRaglanSleeve], seen: [balmacaan, raincoat, fleece-jacket] }
   sleeve-kimono:
     { name: Kimono sleeve, cut in one with the body, group: sleeve, status: covered, lib: [yokeSide, jacketLayout.kimono, robeBack, robeFront], seen: [kimono-dress, kimono-jacket, bathrobe, kaftan] }
   sleeve-dolman:

@@ -22,7 +22,7 @@ for (const d of only(designs)) {
       test(`${d} ${v}: allowance at the neck, ${name}`, () => {
         const parts = new Design({ measurements, sa, options }).draft().parts[0]
         for (const [side, edge] of [['back', 'backNeck'], ['front', 'frontNeck']]) {
-          const { paths } = parts[`${spec.about.id}.${side}`]
+          const { paths } = Object.values(parts).find((p) => p.name.endsWith(`.${side}`) && !p.hidden && p.paths[edge]) // (named for the design it extends)
           assert.ok(!paths.neckBinding, `${side}: no binding line`)
           // The allowance runs `sa` outside the neck: it passes the point that far out from its middle
           const out = paths[edge].offset(sa).shiftFractionAlong(0.5)

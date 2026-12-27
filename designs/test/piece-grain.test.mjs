@@ -40,6 +40,7 @@ for (const design of only(designs)) {
         const on = (p) => p.x >= box.topLeft.x && p.x <= box.bottomRight.x && p.y >= box.topLeft.y && p.y <= box.bottomRight.y
         if (![line.start(), line.end()].every(on)) wrong.push(`${variant}${id}'s runs off the piece`)
         else if (line.length() < 8) wrong.push(`${variant}${id}'s is ${line.length().toFixed(0)} mm long`)
+        else if (/sleeve$/i.test(id) && Math.abs(line.end().x - line.start().x) > Math.abs(line.end().y - line.start().y)) wrong.push(`${variant}${id}'s runs round the arm, not down it`)
       }
     }
     assert.deepEqual(wrong, [])
