@@ -18,7 +18,7 @@ little from the knee to a hem curved at the creases. Our defaults are guided by 
 |---|---|
 | Seat ease | `seatEase` 5% of the seat |
 | Waist ease | `waistEase` 7% of the waist |
-| Knee | `fitKnee` on, `kneeEase` 25%, `legBalance` 55% |
+| Knee | `fitKnee` on (fixed: the leg is only drawn this way), `kneeEase` 25%, `legBalance` 55% |
 | Hem width | `hemWidth` 93% of the knee's width |
 | Hem shape | `hemShaping` 1% of waist to floor |
 | Length | `lengthBonus` -4% of waist to floor |

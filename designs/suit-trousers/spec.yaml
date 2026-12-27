@@ -21,7 +21,7 @@ options:
   waistEase: { pct: 7, min: 0, max: 10, of: waist, menu: fit }
   kneeEase: { pct: 25, min: 5, max: 25, of: knee, menu: fit }
   legBalance: { pct: 55, min: 52.5, max: 62.5, menu: advanced }
-  fitKnee: { bool: true, menu: style }
+  fitKnee: { bool: true, menu: false } # `trouserLeg` draws the fitted knee only: off, the inseams wouldn't match
   legStance: { pct: 0, min: -3, max: 3, of: waistToFloor, menu: fit } # the hem moved out (feet apart) or in, the leg slanted from the crotch
   # Style
   lengthBonus: { pct: -4, min: -20, max: 5, menu: style } # x waistToFloor: the hem clear of the floor

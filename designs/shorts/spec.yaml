@@ -36,7 +36,6 @@ options:
   bellows: { pct: 4, min: 0, max: 6, of: seat, menu: style }
   hemShaping: { pct: 0, menu: false }
   hemWidth: { menu: false }
-  fitKnee: { menu: false }
   kneeEase: { menu: false }
   lengthBonus: { menu: false }
 
