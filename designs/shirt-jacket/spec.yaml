@@ -157,3 +157,51 @@ pieces:
   breastPocket: { part: pocket, after: frontBase, key: breast, nr: 11, label: breastPocket, cut: 2, if: chestPockets }
   breastFlap: { part: flap, after: frontBase, key: breast, nr: 12, label: breastFlap, cut: 2, if: chestPockets }
   hipPocket: { part: pocket, after: frontBase, key: hip, nr: 13, label: hipPocket, cut: 2, if: hipPockets }
+
+variants:
+  hip-pockets:
+    name: Hip pockets
+    description: "Plain above, with a large patch pocket at each hip in place of the chest pockets."
+    options: { chestPockets: false, hipPockets: true }
+
+patternMap:
+  pieces: { front: 1, frontYoke: 2, sleeve: 3, backYoke: 4, back: 5, facing: 6, collar: 7, collarFall: 8, cuff: 9, sleevePlacket: 10, breastPocket: 11, breastFlap: 12, hipPocket: 13 }
+  stitches:
+    FF: { name: flat-felled seam, key: "flat-fell the allowances, or finish them and topstitch" }
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    TS: { name: topstitch, key: topstitch beside the seam or turned edge }
+    BH: { name: buttonhole, key: machine buttonhole }
+  codes:
+    X: { name: back yoke seam, stitch: FF, at: [{ part: backYoke, between: [cbYoke, armYoke] }, { part: back, between: [cbYoke, armYoke] }] }
+    Y: { name: front yoke seam, stitch: FF, at: [{ part: frontYoke, between: [cfYoke, armYoke] }, { part: front, between: [cfYoke, armYoke] }] }
+    A: { name: shoulder, stitch: FF, at: [{ part: frontYoke, between: [hps, shoulder] }, { part: backYoke, between: [hps, shoulder] }] }
+    B: { name: side seam, stitch: FF, at: [{ part: front, between: [armhole, hem] }, { part: back, between: [armhole, hem] }] }
+    C:
+      name: armhole and sleeve cap
+      stitch: SS
+      at:
+        - { part: frontYoke, between: [shoulder, armYoke] }
+        - { part: front, between: [armYoke, armhole] }
+        - { part: backYoke, between: [shoulder, armYoke] }
+        - { part: back, between: [armYoke, armhole] }
+        - { part: sleeve, path: sleevecap, along: 0.5 }
+    D:
+      name: neckline and collar stand
+      stitch: SS
+      at:
+        - { part: frontYoke, between: [hps, edgeNeck] }
+        - { part: backYoke, path: backCollar, along: 0.5 }
+        - { part: collar, path: neck, along: 0.5 }
+    G: { name: collar to its stand, stitch: SS, at: [{ part: collar, between: [cbOuter, tip] }, { part: collarFall, path: neck, along: 0.5 }] }
+    E:
+      name: front edge and facing
+      stitch: SS
+      at:
+        - { part: frontYoke, between: [edgeNeck, edgeYoke] }
+        - { part: front, between: [edgeYoke, edgeHem] }
+        - { part: facing, path: edge, along: 0.5 }
+    F: { name: sleeve underarm, stitch: FF, at: [{ part: sleeve, between: [bicepsLeft, wristLeft] }, { part: sleeve, between: [bicepsRight, wristRight] }] }
+    K: { name: sleeve pleated into cuff, stitch: SS, at: [{ part: sleeve, path: hemBase, along: 0.6 }, { part: cuff, path: seam, along: 0.15 }] }
+    H: { name: hem, stitch: TS, at: [{ part: front, path: hemBase, along: 0.5 }, { part: back, between: [cbHem, hem] }] }
+    P: { name: chest pocket and flap, stitch: TS, kind: placement, at: [{ part: front, path: breastPocket, along: 0.5, optional: true }] }
+    Q: { name: hip pocket, stitch: TS, kind: placement, at: [{ part: front, path: hipPocket, along: 0.5, optional: true }] }

@@ -547,6 +547,17 @@ designs:
 
   # ===== Shirts and loose tops =====
   dress-shirt: { family: shirt }
+  shirt-jacket:
+    family: shirt
+    noun: jacket
+    cloth: "A thick, soft woven such as wool flannel, brushed cotton, corduroy or a light denim. If the seams get too bulky for your machine, cut the inside of the cuffs and collar from a thin cotton."
+    stiffener: iron-on interfacing
+    needle: a denim needle
+    closures: ["{buttons} for the front", two for the cuffs, small ones for the pocket flaps]
+    interface: [facing, cuff, breastFlap]
+    trial: "**Make a muslin** of the body and one sleeve, and try it over a jumper. Reach forward and up: if it pulls, add ease or arm lift."
+    mark: "Copy the notches, centre front, the pocket marks and the buttonholes. Mark each sleeve's slit."
+    scrap: "Sew a felled seam and a buttonhole through as many layers as the yoke and front edge will have."
   formal-shirt:
     family: shirt
     cloth: "A fine, smooth white cotton. The tucked bib shows every wobble, so pick one that takes a sharp crease."
