@@ -17,6 +17,7 @@ page + offset.** Confirm the offset once by looking at a printed page number: so
 | Vincent, *Cutter's Practical Guide… Shirts, Undergarments* (1890) `vincentmakingshirts18xx` | 4 | yes |
 | Pivnick, *How to Design Beautiful Clothes* (1949, not renewed) `pivnickdesignclothes1949` | 8 | no |
 | Merz, *Practical Cutting System for Ladies' Jackets and Cloaks* (1911) `merzspracticalcu00merz` | 2 | no |
+| Tilke, *Oriental Costumes* (1922) `orientalcostumes00tilk` | plate N is PDF page 2N + 39 (checked at 21 and 24) | no |
 | d'Alessio, *Designing, Cutting and Grading Gentlemen and Boys Clothes* (1906) `artofdesigningcu00ales` | 6 | no |
 | Weiler, *Ladies' Tailor* (1915) `weilerladiestail00weil` | 4 | no |
 | Schorr, *The Expert Designer* (1917) `expertdesignerpr00scho` | not established | no |

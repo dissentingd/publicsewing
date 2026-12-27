@@ -89,6 +89,7 @@ the tradition.
 | `pyjama-trousers` | South Asian paijama | The word and the trousers came through [British India](https://www.nationalgeographic.com/history/article/origin-pajamas-pjs). The matching jacket is the British sleeping suit's, so `pyjama-jacket` keeps its British marker only. |
 | `henley` | English Henley rowing shirt | [Named for the rowers' shirts of Henley-on-Thames](https://en.wikipedia.org/wiki/Henley_shirt). A better reference is wanted. |
 | `jeans` | American blue jeans | [Smithsonian](https://www.si.edu/object/nmah_371609): Davis and Strauss's riveted trousers, patented in 1873. |
+| `kaftan` | Egyptian kaftan and yelek | Its two variants follow single garments drawn by Tilke (1922), plates 21 and 24, which he places in Egypt and the Near East. The default is a modern Western garment that borrows the name. Kaftans are also Turkish, Moroccan, Persian and Central Asian, among others, and none of those cuts is claimed. |
 | FreeSewing's `holmes` | British deerstalker | [V&A](https://collections.vam.ac.uk/item/O98247/deerstalker-ss-wilson). Sources differ between Scotland and England, so it has the UK flag. The other FreeSewing listings still need a review. |
 
 **Changed:** `choli` had the Punjab marker. It's worn [across India and in Nepal](https://en.wikipedia.org/wiki/Choli),

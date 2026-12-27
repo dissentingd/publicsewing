@@ -669,6 +669,15 @@ designs:
 
   # ===== Fitted tops =====
   shell-top: { family: fitted-top }
+  kaftan:
+    family: easy-dress
+    noun: kaftan
+    cloth: "Something light that falls softly: cotton lawn or voile, viscose, silk or fine linen. A striped cotton or silk mix suits the panel cuts, whose stripes run straight down the body."
+    closures: ["bias tape for the neck and front edges, and small buttons with cord for loops if you add them"]
+    interface: []
+    cut+: "The flowing cut is wide: check that its back fits across your cloth on the fold, or add a seam at the centre back."
+    mark: "Copy the notches and, on the flowing cut, the slot for the sash in each front. On the panel cuts the notches show where the sleeve, the gusset and the gores begin. The gores and wedges look alike, so label each one."
+    scrap: "Sew a gusset into a corner: mark the seam line, and stop exactly at the point."
   peasant-blouse:
     family: gathered-dress
     noun: blouse
