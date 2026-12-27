@@ -11,9 +11,8 @@ the research section adds candidates that those tables did not cover.
 build, with sources, pages, the design each starts from, and how agents claim them in parallel.
 
 ## Where expansion stands (2026-11-15)
-[designs/garments/COVERAGE.md](designs/garments/COVERAGE.md) counts 229 garment types: 119 built,
-35 listed from FreeSewing, 25 buildable from our library, 7 partly buildable, 8 blocked and 35
-research candidates. Its "What to build next" table names the queue item for each missing element.
+[designs/garments/COVERAGE.md](designs/garments/COVERAGE.md) has the current count of garment types built,
+listed from FreeSewing, buildable and blocked. Its "What to build next" table names the queue item for each missing element.
 - **The modern books** (SOURCING.md: Joseph-Armstrong 2010 and Aldrich 2015 women's wear and 2006 menswear in use; Aldrich's
   children's wear and Cole's knits next) cover most of what's left that a Western
   drafting book can: jeans (built 2026-11-15, `designs/jeans`), empire and dropped waists (built 2026-12-01 as `fitted-dress` variants), bias cutting, tucks and French cuffs, cowls,
@@ -36,8 +35,9 @@ Status codes:
 `@freesewing/models` ships measurement sets for adults (women 28–46, men 32–50), dolls and
 giants, but no children's sets. The project added 75 sets from the USDA O'Brien surveys in
 `designs/sizes/` (39 boys', 36 girls', roughly ages 4–14). Designs draft against those sets;
-adult ease and proportions still need checking through sewn tests at child sizes. Infant and
-toddler measurements and garment-specific requirements remain separate research gaps.
+adult ease and proportions still need checking through sewn tests at child sizes. Baby and toddler
+sets (3 months to 3 years, `designs/sizes/babies.mjs`) came later, only for designs offered at those
+sizes, each with an infant safety review (`designs/safety/`).
 
 Source: USDA, Ruth O'Brien et al.
 - *Children's Body Measurements for Sizing Garments and Patterns* (1939,
@@ -244,7 +244,7 @@ research candidates):
 - 2026-11-19: Vincent's footman's pantry jacket drafted on the existing three-piece Eton jacket (`designs/pantry-jacket`); four buttons and two welts, not sewn.
 - 2026-10-23: children's measurement sets (USDA 1939 Tables 8–9, heights 40–69 in, roughly
   ages 4–14) and the chore coat (Simons 1918), both in `designs/`. The survey has no
-  sizes under 40 in (about age 4), so toddlers and babies are still a gap.
+  sizes under 40 in (about age 4); `designs/sizes/babies.mjs` has since added those from other data.
 - 2026-10-23: **Simons 1918 done.** Every garment in *Drafting Cotton Garments and Mackinaws*
   is now a design or an option. Each was tested at 20 adult, 3 stout and 75 children's sizes;
   none has been sewn.
@@ -333,7 +333,7 @@ cuff (pp. 24–42). It has no jacket, shift dress or skirt, so it covers only th
 
 ## ЕМКО СЭВ vol. 3 (1988): done (2026-10-27)
 Corpus `emko`, a private copy, untracked: still in copyright, used only for its methods,
-proportions and construction (CLAUDE.md, Copyright). All seven of its men's garments are
+proportions and construction (SOURCING.md, "Rights"). All seven of its men's garments are
 drafted. The archived pipeline had read six of them (no longer published), which guided
 most of the defaults. The briefs give our own numbers only. Seven designs, each tested at 20 adult, 3 stout and 75 children's sizes; none
 sewn, none draped yet:

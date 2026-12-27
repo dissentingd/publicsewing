@@ -1,7 +1,7 @@
 # Shift dress
 
 **Source:** Esther Pivnick, *How to Design Beautiful Clothes* (Wm. H. Wise, New York, 1949),
-corpus `pivnickdesignclothes1949` (laptop, Cloudbox). Chapter XXI, "One-Piece Dress Foundation
+corpus `pivnickdesignclothes1949` (not tracked). Chapter XXI, "One-Piece Dress Foundation
 Pattern for Children's Sizes", pp. 269–273, Figures 1–8. US 1949, copyright not renewed
 (HathiTrust-cleared): public domain. Inches are Pivnick's.
 

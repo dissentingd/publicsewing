@@ -1,7 +1,7 @@
 # Child's dress
 
 **Source:** Pivnick, *How to Design Beautiful Clothes* (1949), corpus `pivnickdesignclothes1949`
-(not tracked; a copy on the laptop and on the home server). Chapter XXII, "Designing an Entire Dress":
+(not tracked). Chapter XXII, "Designing an Entire Dress":
 Pattern 105, "A Child's Dress", book pp. 296–299 (PDF pp. 304–307; PDF = book + 8), Figures 29–39;
 Pattern 106, pp. 300–302 (PDF pp. 308–310), Figures 40–48. Both are drafted on her children's
 foundation, chapter XXI, which is the shift dress here. US 1949, not renewed: public domain in the US.
