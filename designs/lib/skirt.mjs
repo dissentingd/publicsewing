@@ -291,7 +291,7 @@ export function through(Path, Point, pts, t0, t1) {
 const waistOf = (Path, Point, c) => through(Path, Point, c.waist, leftward(c.right), leftward(c.left))
 const hemOf = (Path, Point, c) => through(Path, Point, c.hem, rightward(c.left), rightward(c.right))
 /** One smooth curve through all of `pts`, running level (across the piece) at both ends' own slopes */
-function smoothThrough(Path, Point, pts) {
+export function smoothThrough(Path, Point, pts) {
   const slope = pts.map((p, i) => {
     const [a, b] = [pts[Math.max(i - 1, 0)], pts[Math.min(i + 1, pts.length - 1)]]
     return { x: (b.x - a.x) / (i && i < pts.length - 1 ? 6 : 3), y: (b.y - a.y) / (i && i < pts.length - 1 ? 6 : 3) }

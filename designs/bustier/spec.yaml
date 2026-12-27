@@ -1,0 +1,142 @@
+# Bustier: a boned, lined, strapless top in eight shaped panels, laced through eyelets down the back or the
+# front, with or without straps. Joseph-Armstrong's bustier is the idea (panels, facing, lacing), method only;
+# the panels are drafted from the wearer's girths (lib/corset.mjs), not from a block. For adults. See BRIEF.md.
+block: brian
+
+about:
+  id: bustier
+  name: Bustier
+  category: tops
+  sizes: adults
+  description: "A strapless, boned and lined top in shaped panels, laced down the back"
+  difficulty: 4
+  tags: [tops, underwear]
+  techniques: [princess seams, boning, eyelets, lining]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: panelled shape and faced lacing # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  # Fit, all ours. No ease at the bust; a little taken in at the waist, half as much under the bust
+  bustEase: { pct: 0, min: -4, max: 6, of: chest, menu: fit }
+  waistReduction: { pct: 4, min: 0, max: 10, of: waist, menu: fit }
+  hipRoom: { pct: 2, min: 0, max: 8, of: hips, menu: fit }
+  lacingGap: { pct: 5, min: 2, max: 10, of: waist, menu: fit }
+  # Edges
+  bustTopRise: { pct: 3.3, min: 1.5, max: 5, of: chest, menu: style }
+  centreDip: { pct: 1.5, min: 0, max: 5, of: chest, menu: style }
+  sideTop: { pct: 88, min: 70, max: 94, of: waistToArmpit, menu: style }
+  backTop: { pct: 76, min: 55, max: 92, of: waistToArmpit, menu: style }
+  frontLength: { pct: 85, min: 40, max: 110, of: waistToHips, menu: style }
+  sideLength: { pct: 55, min: 25, max: 95, of: waistToHips, menu: style }
+  backLength: { pct: 65, min: 25, max: 100, of: waistToHips, menu: style }
+  # Lacing and straps
+  lacing: { dflt: back, list: [back, front], menu: style }
+  eyeletSpacing: { pct: 7, min: 5, max: 12, of: hpsToWaistBack, menu: style }
+  straps: { bool: false, menu: style }
+  strapWidth: { pct: 3.5, min: 1.5, max: 6, of: chest, menu: style, description: "Finished width of each strap, as a share of the chest." }
+
+pieces:
+  layout:
+    from: brian.back
+    hide: { self: true, from: true, inherited: true }
+    options: all
+    measurements: [chest, highBust, underbust, waist, hips, hpsToBust, hpsToWaistFront, hpsToWaistBack, waistToUnderbust, bustSpan, waistToHips, waistToArmpit]
+    let:
+      bust: hpsToWaistFront - hpsToBust
+      rise: chest * bustTopRise
+      peak: bust + rise
+      side: waistToArmpit * sideTop
+      under: min(waistToUnderbust, bust - 20)
+      # the girth where the top edge crosses the breast: part of the way from the bust to the high bust
+      topGirth: chest + (highBust - chest) * min(1, rise / max(waistToArmpit - bust, 40))
+    ops:
+      - corsetLayout:
+          # what's taken in, shared between the princess, side and back seams
+          levels:
+            - { y: -peak, girth: topGirth * (1 + bustEase), take: [6, 2, 2] }
+            - { y: -bust, girth: chest * (1 + bustEase), take: [2, 4, 4] }
+            - { y: -under, girth: underbust * (1 - waistReduction / 2), take: [5, 2, 3] }
+            - { y: 0, girth: waist * (1 - waistReduction), take: [4, 3, 3] }
+            - { y: waistToHips, girth: hips * (1 + hipRoom), take: [3, 3.5, 3.5] }
+          widths: [0.18, 0.35, 0.235, 0.235]
+          frontWidth: bustSpan / 2 # the princess seam runs over the bust point
+          frontAt: 1
+          top: [chest * centreDip - peak, -peak, -side, -(side + waistToArmpit * backTop) / 2, -waistToArmpit * backTop]
+          bottom: [waistToHips * frontLength, waistToHips * (frontLength * 0.8 + sideLength * 0.2), waistToHips * sideLength, waistToHips * (sideLength + backLength) / 2, waistToHips * backLength]
+          lacing: lacing
+          gap: waist * lacingGap
+  front: { part: corsetPanel, index: 0, after: layout, nr: 1, label: front, spacing: hpsToWaistBack * eyeletSpacing }
+  sideFront: { part: corsetPanel, index: 1, after: layout, nr: 2, label: sideFront, spacing: hpsToWaistBack * eyeletSpacing }
+  sideBack: { part: corsetPanel, index: 2, after: layout, nr: 3, label: sideBack, spacing: hpsToWaistBack * eyeletSpacing }
+  back: { part: corsetPanel, index: 3, after: layout, nr: 4, label: back, spacing: hpsToWaistBack * eyeletSpacing }
+  lacingFacing: { part: corsetFacing, after: [front, back], nr: 5, label: lacingFacing }
+  lacingPanel:
+    part: polygon
+    after: [front, back]
+    nr: 6
+    label: lacingPanel
+    cut: 2
+    let: { w: corset.gap + 80, h: corset.lacedEdge - 6 }
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+  strap:
+    part: polygon
+    after: [front, back]
+    if: straps
+    nr: 7
+    label: strap
+    cut: 2
+    lengthwise: true
+    measurements: [chest, hpsToBust, hpsToWaistBack, waistToArmpit]
+    let:
+      # over the shoulder, from the princess seam's top to the back seam's, and 4 cm to fit
+      l: hpsToBust - chest * bustTopRise + hpsToWaistBack - waistToArmpit * (sideTop + backTop) / 2 + 40
+      v: chest * strapWidth
+    points: [[0, 0], [l, 0], [l, 2 * v], [0, 2 * v]]
+    lines: [[[0, v], [l, v]]] # the fold
+
+variants:
+  straps:
+    name: With shoulder straps
+    description: "The same bustier with wide straps from the top of the front seams over the shoulders to the back seams."
+    options: { straps: true }
+  front-laced:
+    name: Laced in front
+    description: "The lacing and eyelets down the centre front, easier to do up alone, with the back in one piece."
+    options: { lacing: front }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { front: 1, sideFront: 2, sideBack: 3, back: 4, lacingFacing: 5, lacingPanel: 6, strap: 7 }
+  stitches:
+    SS: { name: straight seam, key: stitch twice; press as a casing }
+    CH: { name: boning channel, key: stitch a boning channel }
+    FE: { name: faced edge, key: "sew, turn and topstitch" }
+    EY: { name: eyelets, key: set metal eyelets }
+  codes:
+    P: { name: front seam, stitch: SS, at: [{ part: front, between: [topRight, waistRight] }, { part: sideFront, between: [topLeft, waistLeft] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: sideFront, between: [topRight, waistRight] }, { part: sideBack, between: [topLeft, waistLeft] }] }
+    C: { name: back seam, stitch: SS, at: [{ part: sideBack, between: [topRight, waistRight] }, { part: back, between: [topLeft, waistLeft] }] }
+    BC:
+      name: boning channels
+      stitch: CH
+      kind: placement
+      at:
+        - { part: front, path: boningChannel, along: 0.7, optional: true }
+        - { part: sideFront, path: boningChannel, along: 0.7 }
+        - { part: sideBack, path: boningChannel, along: 0.7 }
+        - { part: back, path: boningChannel, along: 0.7, optional: true }
+    L: { name: laced edge and eyelets, stitch: EY, at: [{ part: lacingFacing, between: [edgeTop, edgeBottom] }] }
+    T:
+      name: top and bottom edges
+      stitch: FE
+      at:
+        - { part: front, between: [topLeft, topRight] }
+        - { part: sideFront, between: [topLeft, topRight] }
+        - { part: sideBack, between: [topLeft, topRight] }
+        - { part: back, between: [topLeft, topRight] }
+        - { part: front, between: [bottomLeft, bottomRight] }
+        - { part: sideFront, between: [bottomLeft, bottomRight] }
+        - { part: sideBack, between: [bottomLeft, bottomRight] }
+        - { part: back, between: [bottomLeft, bottomRight] }

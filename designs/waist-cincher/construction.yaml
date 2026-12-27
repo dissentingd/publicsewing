@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: waist-cincher
+steps:
+  - { order: 1, action: "join the panels, then the lining", pieces: [1, 2, 3, 4, 5], seams: [P, B, D, C], stitches: [SS] }
+  - { order: 2, action: stitch boning channels, stitches: [CH] }
+  - { order: 3, action: face the laced edges, pieces: [6] }
+  - { order: 4, action: join the lining at the top edge, seams: [T], stitches: [FE] }
+  - { order: 5, action: put in the bones }
+  - { order: 6, action: close the lower edge, seams: [T], stitches: [FE] }
+  - { order: 7, action: set eyelets and add the panel behind, pieces: [7], seams: [L], stitches: [EY] }

@@ -302,7 +302,7 @@ nodes:
   baby-one-piece: { name: Baby one-piece, parent: one-pieces, traits: [body-knit, leg-knit, closure-snaps], knit: true, freesewing: [onyx], note: "Listed at baby sizes; safety reviewed (designs/safety)" }
   boxer-briefs: { name: Boxer briefs, parent: underwear, traits: [underwear-knit], knit: true, freesewing: [bruce] }
   briefs: { name: Briefs, parent: underwear, traits: [underwear-knit], knit: true, freesewing: [uma, umbra] }
-  corset: { name: Corset, parent: underwear, traits: [corsetry, closure-lacing], freesewing: [cathrin], note: "Queue M46, a bustier and a waist cincher" }
+  corset: { name: Corset, bustier and waist cincher, parent: underwear, traits: [corsetry, closure-lacing], designs: [bustier, waist-cincher], variants: [bustier.straps, bustier.front-laced, waist-cincher.front-laced, waist-cincher.straight], freesewing: [cathrin], note: "Adults only" }
   active: { name: Swim and activewear, parent: sleep }
   leggings: { name: Leggings, parent: active, traits: [leg-knit, waist-elastic], knit: true, designs: [leggings], variants: [leggings.capri, leggings.roomier, leggings.close], freesewing: [lily, lumina, lumira] }
   swim-trunks: { name: Swim trunks, parent: active, traits: [leg-gathered, leg-shorts, waist-drawstring], freesewing: [shin] }
