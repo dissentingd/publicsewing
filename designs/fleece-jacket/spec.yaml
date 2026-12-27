@@ -1,0 +1,61 @@
+# Fleece jacket: the track jacket (its zip, facing, pockets and rib) made roomier, with one-piece raglan
+# sleeves that run up to a taller collar. Aldrich's fleece jacket supplies the idea; the body is
+# FreeSewing's Bibi. For any size. See BRIEF.md.
+extends: ../track-jacket/spec.yaml
+
+about:
+  id: fleece-jacket
+  name: Fleece jacket
+  category: jackets
+  description: "A roomy zipped fleece jacket with raglan sleeves, a tall rib collar, rib cuffs and hem band, and front pockets"
+  difficulty: 3
+  tags: [jackets, knits, activewear, children]
+  techniques: [knit, zip, raglan, ribbing, facing, welt-pocket]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: one-piece raglan sleeve, zip front and shortened rib collar # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  # Roomier than the track jacket: fleece is thick, and goes over a jumper
+  chestEase: { pct: 22, min: 12, max: 25 } # ours
+  hipsEase: { pct: 18 } # ours
+  seatEase: { pct: 14 } # ours
+  bicepsEase: { pct: 30, min: 15 } # ours
+  collarHeight: { pct: 18 } # ours: about 6.5 cm
+  pocketSlant: { pct: 12 } # ours
+  # The raglan line
+  raglanNeck: { pct: 32, min: 15, max: 50, menu: style, title: Raglan at the neck, description: "Where the sleeve's seam leaves the neckline, as a share of the way from the side of the neck to the centre." } # ours
+  raglanDepth: { pct: 34, min: 20, max: 50, menu: style, title: Raglan depth, description: "Where the raglan seam joins the armhole's curve, as a share of the way up from the underarm." } # guided by the source
+  armLift: { pct: 8, min: 0, max: 16, of: biceps, menu: fit, title: Arm lift, description: "Length added to the sleeve at the underarm, as a share of the upper arm. More makes the arm easier to raise and leaves more folds under it." } # guided by the source
+
+pieces:
+  back:
+    addOps:
+      - knitRaglan: { which: back, neckShare: raglanNeck, depth: raglanDepth }
+    options: [raglanNeck, raglanDepth]
+  front:
+    addOps:
+      - knitRaglan: { which: front, neckShare: raglanNeck, depth: raglanDepth }
+    options: [raglanNeck, raglanDepth]
+  sleeve:
+    from: bibi.sleeve
+    after: [back, front]
+    hide: tree
+    options: [sleeveLength, useCuffRibbing, bicepsEase, armLift]
+    measurements: [biceps]
+    ops:
+      - knitRaglanSleeve: { lift: biceps * armLift }
+      - brand: { nr: 3, title: sleeve }
+  # Sewn to the fronts, the sleeves' tops and the back
+  collar:
+    part: rib
+    after: sleeve
+    options: [collarHeight, collarStretch]
+    measurements: [neck]
+    edge: 2 * knit.neck.half
+    stretch: collarStretch
+    height: neck * collarHeight
+    round: false
+    nr: 4
+    label: collar
