@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: bustier
+steps:
+  - { order: 1, action: "join the panels, then the lining", pieces: [1, 2, 3, 4], seams: [P, B, C], stitches: [SS] }
+  - { order: 2, action: stitch boning channels, placements: [BC], stitches: [CH] }
+  - { order: 3, action: face the laced edges, pieces: [5] }
+  - { order: 4, action: "join lining and straps at the top edge", pieces: [7], seams: [T], stitches: [FE] }
+  - { order: 5, action: put in the bones }
+  - { order: 6, action: close the lower edge, seams: [T], stitches: [FE] }
+  - { order: 7, action: set eyelets and add the panel behind, pieces: [6], seams: [L], stitches: [EY] }

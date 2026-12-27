@@ -669,7 +669,7 @@ ${variants.join('\n')}
           : { text: info.source.replace(/[*_]/g, ''), href: `/designs/${id}#the-brief` },
       licence: original[id] ? { text: 'Source: CC BY 4.0', href: CC_BY } : null,
       traditions: traditionKeys(id, about).map((key) => ({ key, ...traditions[key] })),
-      sizing: 'Drafted to your measurements',
+      sizing: about.sizes === 'adults' ? 'Drafted to your measurements, adults only' : 'Drafted to your measurements',
       patternParts: Object.keys(spec.pieces ?? {}).length,
       techniques: about.techniques ?? [],
       variants: Object.entries(spec.variants ?? {}).map(([key, v]) => ({ name: v.name, href: `/designs/${id}#${key}` })),
@@ -741,7 +741,7 @@ measurements](/measure?for=${id}), change options, then download an A4 or Letter
 ([how to print it](/how-to-use#print)). Your measurements stay in this browser. New to sewing? Read
 [Sew & Test](/sew-and-test) first.
 
-<PatternEditor design="${about.id}" />
+<PatternEditor design="${about.id}"${about.sizes === 'adults' ? ' sizes="adults"' : ''} />
 
 ${variantsSection}
 ${patternMap}

@@ -1,0 +1,114 @@
+# Waist cincher (waspie): a wide laced belt in ten shaped, boned panels, from under the bust to the top of the
+# hips, pointed at the centre front and back. Joseph-Armstrong's waspie is the idea, method only; the panels are
+# drafted from the wearer's girths (lib/corset.mjs). For adults, worn over other clothes. See BRIEF.md.
+block: brian
+
+about:
+  id: waist-cincher
+  name: Waist cincher
+  category: accessories
+  sizes: adults
+  description: "A wide, boned belt in shaped panels, pointed at the centres and laced down the back, to wear over a dress or blouse"
+  difficulty: 3
+  tags: [accessories, underwear]
+  techniques: [boning, eyelets, lining]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: panelled, pointed shape and faced lacing # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  # Fit, all ours: worn over clothes, so what it takes in at the waist is modest
+  waistReduction: { pct: 4, min: 0, max: 10, of: waist, menu: fit }
+  underbustRoom: { pct: 1, min: 0, max: 6, of: underbust, menu: fit }
+  hipRoom: { pct: 3, min: 0, max: 8, of: hips, menu: fit }
+  lacingGap: { pct: 6, min: 2, max: 12, of: waist, menu: fit }
+  # Edges: the points, and the narrowest part at the sides
+  frontPointTop: { pct: 105, min: 40, max: 125, of: waistToUnderbust, menu: style }
+  sideTop: { pct: 60, min: 30, max: 100, of: waistToUnderbust, menu: style }
+  backPointTop: { pct: 90, min: 40, max: 125, of: waistToUnderbust, menu: style }
+  frontPointBottom: { pct: 80, min: 25, max: 100, of: waistToHips, menu: style }
+  sideLength: { pct: 32, min: 20, max: 80, of: waistToHips, menu: style }
+  backPointBottom: { pct: 55, min: 25, max: 90, of: waistToHips, menu: style }
+  lacing: { dflt: back, list: [back, front], menu: style }
+  eyeletSpacing: { pct: 6, min: 4, max: 10, of: hpsToWaistBack, menu: style }
+
+pieces:
+  layout:
+    from: brian.back
+    hide: { self: true, from: true, inherited: true }
+    options: all
+    measurements: [underbust, waist, hips, hpsToWaistBack, waistToUnderbust, waistToHips]
+    let:
+      tf: waistToUnderbust * frontPointTop
+      ts: waistToUnderbust * sideTop
+      tb: waistToUnderbust * backPointTop
+      bf: waistToHips * frontPointBottom
+      bs: waistToHips * sideLength
+      bb: waistToHips * backPointBottom
+    ops:
+      - corsetLayout:
+          levels:
+            - { y: -waistToUnderbust, girth: underbust * (1 + underbustRoom), take: [1, 1, 1, 1] }
+            - { y: 0, girth: waist * (1 - waistReduction), take: [1, 1.1, 1.1, 1] }
+            - { y: waistToHips, girth: hips * (1 + hipRoom), take: [1, 1, 1, 1] }
+          widths: [0.2, 0.2, 0.2, 0.2, 0.2]
+          # from each point, the edge falls to the sides, fastest near the point
+          top: [-tf, -(ts + (tf - ts) * 0.45), -(ts + (tf - ts) * 0.06), -(ts + (tb - ts) * 0.06), -(ts + (tb - ts) * 0.45), -tb]
+          bottom: [bf, bs + (bf - bs) * 0.45, bs + (bf - bs) * 0.06, bs + (bb - bs) * 0.06, bs + (bb - bs) * 0.45, bb]
+          lacing: lacing
+          gap: waist * lacingGap
+          pointed: 1 == 1
+  front: { part: corsetPanel, index: 0, after: layout, nr: 1, label: front, spacing: hpsToWaistBack * eyeletSpacing }
+  sideFront: { part: corsetPanel, index: 1, after: layout, nr: 2, label: sideFront, spacing: hpsToWaistBack * eyeletSpacing }
+  side: { part: corsetPanel, index: 2, after: layout, nr: 3, label: sidePanel, spacing: hpsToWaistBack * eyeletSpacing }
+  sideBack: { part: corsetPanel, index: 3, after: layout, nr: 4, label: sideBack, spacing: hpsToWaistBack * eyeletSpacing }
+  back: { part: corsetPanel, index: 4, after: layout, nr: 5, label: back, spacing: hpsToWaistBack * eyeletSpacing }
+  lacingFacing: { part: corsetFacing, after: [front, back], nr: 6, label: lacingFacing }
+  lacingPanel:
+    part: polygon
+    after: [front, back]
+    nr: 7
+    label: lacingPanel
+    cut: 2
+    let: { w: corset.gap + 80, h: corset.lacedEdge - 6 }
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+
+variants:
+  front-laced:
+    name: Laced in front
+    description: "The lacing on show down the centre front, with the back in one piece."
+    options: { lacing: front }
+  straight:
+    name: Straight edges
+    description: "The same height all round, with no points: a plain wide corset belt."
+    options: { frontPointTop: 0.7, sideTop: 0.7, backPointTop: 0.7, frontPointBottom: 0.4, sideLength: 0.4, backPointBottom: 0.4 }
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { front: 1, sideFront: 2, side: 3, sideBack: 4, back: 5, lacingFacing: 6, lacingPanel: 7 }
+  stitches:
+    SS: { name: straight seam, key: stitch twice; press as a casing }
+    CH: { name: boning channel, key: stitch a boning channel }
+    FE: { name: faced edge, key: "sew, turn and topstitch" }
+    EY: { name: eyelets, key: set metal eyelets }
+  codes:
+    P: { name: front seam, stitch: SS, at: [{ part: front, between: [waistRight, bottomRight] }, { part: sideFront, between: [waistLeft, bottomLeft] }] }
+    B: { name: seam before the side, stitch: SS, at: [{ part: sideFront, between: [waistRight, bottomRight] }, { part: side, between: [waistLeft, bottomLeft] }] }
+    D: { name: seam behind the side, stitch: SS, at: [{ part: side, between: [waistRight, bottomRight] }, { part: sideBack, between: [waistLeft, bottomLeft] }] }
+    C: { name: back seam, stitch: SS, at: [{ part: sideBack, between: [waistRight, bottomRight] }, { part: back, between: [waistLeft, bottomLeft] }] }
+    L: { name: laced edge and eyelets, stitch: EY, at: [{ part: lacingFacing, between: [edgeTop, edgeBottom] }] }
+    T:
+      name: top and bottom edges
+      stitch: FE
+      at:
+        - { part: front, between: [topLeft, topRight] }
+        - { part: sideFront, between: [topLeft, topRight] }
+        - { part: side, between: [topLeft, topRight] }
+        - { part: sideBack, between: [topLeft, topRight] }
+        - { part: back, between: [topLeft, topRight] }
+        - { part: front, between: [bottomLeft, bottomRight] }
+        - { part: sideFront, between: [bottomLeft, bottomRight] }
+        - { part: side, between: [bottomLeft, bottomRight] }
+        - { part: sideBack, between: [bottomLeft, bottomRight] }
+        - { part: back, between: [bottomLeft, bottomRight] }

@@ -1115,6 +1115,26 @@ designs:
     trial: "**Make a muslin** with the boning in it. Nothing holds this dress up but its fit, so sit, bend and lift your arms."
     mark: "Copy the notches, the waistline, the end of the zip and every boning line. The panels look alike, so label each with its number."
     scrap: "Sew a short piece of boning into a channel. Cap or round its ends so they can't poke through."
+  bustier:
+    family: fitted-top
+    noun: bustier
+    cloth: "A strong, firm woven that doesn't stretch, such as coutil, drill or canvas, with a smooth cotton lining. Put a prettier cloth over the strong one if you like, and treat the two as one."
+    closures: ["metal eyelets, and about 5 m of strong lace or ribbon"]
+    interface: [lacing facing]
+    tools: ["boning (thin strips that keep the shape) and tape to make channels for it", eyelet setter and hammer, twill tape for the top edge]
+    trial: "**Make a muslin** and lace it, or pin it closed over a strip of cloth. Breathe in deeply, sit and bend before you cut the good cloth."
+    mark: "Copy the waist notches, every boning guide and the eyelets. The panels look alike, so label each with its number and which way is up."
+    scrap: "Set two or three eyelets through all your layers, then pull hard on them."
+  waist-cincher:
+    family: fitted-top
+    noun: waist cincher
+    cloth: "A strong, firm woven that doesn't stretch, such as coutil, drill or canvas, with a smooth cotton lining. Put a prettier cloth over the strong one if you like, and treat the two as one."
+    closures: ["metal eyelets, and about 5 m of strong lace or ribbon"]
+    interface: [lacing facing]
+    tools: ["boning (thin strips that keep the shape) and tape to make channels for it", eyelet setter and hammer, pliers for bending bone ends if yours are metal]
+    trial: "**Make a muslin** and lace it, or pin it closed over a strip of cloth. Breathe in deeply, sit and bend before you cut the good cloth."
+    mark: "Copy the waist notches, every boning guide and the eyelets. The panels look alike, so label each with its number and which way is up."
+    scrap: "Set two or three eyelets through all your layers, then pull hard on them."
   halter-dress:
     family: fitted-dress
     trial: "**Make a muslin.** The ties hold up the front and the back is low, so check that the bodice lies flat when you lean forward."
