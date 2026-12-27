@@ -34,6 +34,10 @@ for (const [variant, options] of Object.entries({
     const casing = p.frontWaist.y
     const hem = wide(p.frontHem.y - 0.5)
     near(2 * wide(p.frontHip.y + 0.2), m.seat * (1 + o.seatEase), m.seat * 0.02, 'round the seat')
+    // The waist pulls on over the wearer's own seat, not the smaller one the leggings are cut to
+    const waist = 2 * p.frontWaist.dist(p.backWaist)
+    assert.ok(m.seat / waist - 1 <= 0.501, `waist stretches ${(100 * (m.seat / waist - 1)).toFixed(0)}% over the seat`)
+    near(p.frontTop.dist(p.backTop), p.frontWaist.dist(p.backWaist), 0.1, 'casing as wide as the waist it folds to')
     near(wide(casing + m.waistToKnee + 0.5), m.knee * (1 + o.kneeEase), 2, 'round the knee')
     assert.ok(m.upperLeg / (p.backFork.x - p.frontFork.x) - 1 <= 0.35, `thigh stretches ${(100 * (m.upperLeg / (p.backFork.x - p.frontFork.x) - 1)).toFixed(0)}%`)
     assert.ok(m.heel / hem - 1 <= 0.71, `hem stretches ${(100 * (m.heel / hem - 1)).toFixed(0)}% over the heel`)

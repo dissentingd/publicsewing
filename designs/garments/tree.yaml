@@ -198,7 +198,7 @@ nodes:
   pencil: { name: Pencil skirt, parent: skirts, traits: [skirt-pencil, darts, waistband, closure-zip-back, vent-back], designs: [straight-skirt], variants: [straight-skirt.godet], freesewing: [penelope] }
   yoke-skirt: { name: Yoke skirt, parent: skirts, traits: [skirt-gored, yoke-skirt-hip, waistband], designs: [yoke-skirt] }
   tiered: { name: Tiered skirt, parent: skirts, traits: [skirt-tiered, gathers, waistband], designs: [tiered-skirt] }
-  knit-skirt: { name: Knit skirt, parent: skirts, traits: [skirt-pencil, waist-elastic], knit: true, note: "No knit lower-body element yet. Queue M31, after M26" }
+  knit-skirt: { name: Knit skirt, parent: skirts, traits: [skirt-circular, waist-elastic], knit: true, designs: [sports-skirt], variants: [sports-skirt.skater, sports-skirt.skirt-only] }
 
   hakama: { name: Hakama, parent: trousers, research: true }
   chima: { name: Chima, parent: skirts, research: true }
@@ -228,6 +228,7 @@ nodes:
   maternity-dress: { name: Maternity dress, parent: dresses, research: true, note: "Specify stage and fit requirements" }
   qipao: { name: Qipao / cheongsam, parent: dresses, research: true }
   t-shirt-dress: { name: T-shirt dress, parent: dresses, traits: [body-knit, neck-round, sleeve-set-in], knit: true, designs: [t-shirt-dress], variants: [t-shirt-dress.straight, t-shirt-dress.sleeveless], note: "Queue M7" }
+  knit-dress-t: { name: Panelled knit dress, parent: dresses, traits: [body-knit, body-princess, sleeveless, neck-scoop], knit: true, designs: [knit-dress], variants: [knit-dress.midi, knit-dress.long-sleeves, knit-dress.short-sleeves], note: "Queue M32" }
   halter-dress: { name: Halter dress, parent: dresses, traits: [body-darted-bodice, neck-halter, waist-seam, closure-zip-back], designs: [halter-dress], variants: [halter-dress.plain], note: "Woven adaptation of a knit source; unsewn" }
   strapless-dress: { name: Strapless dress, parent: dresses, traits: [body-princess, corsetry, closure-zip-back], designs: [strapless-dress], variants: [strapless-dress.plain], note: "Lined continuous panels with boning guides; unsewn" }
   blouson-dress: { name: Blouson dress, parent: dresses, traits: [body-darted-bodice, waist-seam, waist-elastic, gathers], note: "Queue M44" }

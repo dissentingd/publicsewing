@@ -745,6 +745,12 @@ designs:
     cloth: "Light cotton jersey, or another knit that springs back. Fold a scrap and pull it across the width: 10 cm should reach at least 12.5 cm without a struggle, or the neck won't go over the head."
     gather: "The rib has to stretch further than the jersey: 10 cm should reach 15 cm."
     mark: "Copy the notches on the sleeve caps and armholes, and mark the front with a pin: once cut, it's easy to mix up with the back."
+  knit-dress:
+    family: knit
+    noun: dress
+    cloth: "Medium-weight jersey with some spandex, or a ponte knit. It should stretch by half across and spring back; thin jersey shows every seam and clings."
+    mark: "Copy the notches, and mark each piece's name and top on the wrong side: the panels look alike once cut."
+    scrap: "Sew two long strips together and stretch the seam. If the stitches pop, use a wider zigzag or an overlocker."
   t-shirt-dress:
     family: knit
     noun: dress
@@ -817,6 +823,14 @@ designs:
     closures: [wide elastic for the waist]
     mark: "Copy the notches, the pocket openings and the fold line for the elastic. Label the fronts and backs: they look alike."
     scrap: "Stretch a piece of rib onto a scrap of the cloth and sew it. It should pull the cloth in evenly, without tucks."
+  sports-skirt:
+    family: stretch
+    noun: skirt
+    cloth: "A light knit with spandex that stretches both ways and springs back, for the skirt and shorts both. Pull it over your fist: the shorts shouldn't show skin through it."
+    closures: [wide elastic for the waistband]
+    gather: "Cut the elastic after you've tried it round your waist: it should hold when you jump, without pinching."
+    mark: "Copy the notches, and mark the hem fold on both shorts legs. Mark each leg's back edge: the longer of the two points."
+    scrap: "Turn up a narrow hem on a curved edge with a twin needle. If it ripples, lower the presser foot's pressure or use a longer stitch."
   leggings:
     family: stretch
     noun: pair of leggings

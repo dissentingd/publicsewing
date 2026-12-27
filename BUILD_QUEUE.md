@@ -111,8 +111,6 @@ M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bust
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M31 | `sports-skirt` | Sports skirt with attached shorts | Aldrich 2015 women's wear | `leggings` | I | Flared knit skirt over fitted pants. After M18, which supplies the knit leg edges, and M26 | open |
-| M32 | `t-shirt-dress` (`panelled` variant) or `knit-dress` | Fitted panelled knit dress | Aldrich 2015 women's wear | `t-shirt-dress` | I | Front side panels shape the waist without darts | open |
 | M33 | `pleated-dress` | Pleated dress with a low waistband | Aldrich 2015 women's wear | `shift-dress` | C | Square neck, pleats from a yoke, a band at the hip, pleated skirt. Compare with `childs-dress` and `fitted-dress.dropped` | open |
 | M35 | `yoked-duster` | Full-backed coat with over-yokes | Aldrich 2006 menswear | `overcoat` | D | Back gathered into a yoke under a loose cape yoke, back vent, strap front, tie belt | open |
 | M30 | `baby-dungarees`; `sleepsuit` (`footed` variant) | Baby dungarees, footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | Snap opening along the inner legs. Needs the infant safety review (`designs/safety`) before baby sizes are offered | open |
@@ -121,7 +119,7 @@ M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bust
 | M45 | `fitted-dress` (`one-shoulder` variant) | One-shoulder dress | Joseph-Armstrong 2010 | `fitted-dress` or `strapless-dress` | I | Fills `neck-off-shoulder`. Left and right differ, so the front and back are each one whole piece, cut right side up: a first for us. The upper edge needs fitting on cloth | open |
 | M47 | `shift-dress` (`tent` variant) | Tent dress | Joseph-Armstrong 2010 | `shift-dress`, or Bella for the bust | C | A wide sweep from the bust. The source moves the bust dart into the hem; Brian has no bust dart, so compare a flared `shift-dress` first | open |
 | M48 | `pegged-skirt`; `draped-wrap-skirt` | Pegged skirt with waist pleats; wrap skirt with a draped front | Joseph-Armstrong 2010 | Sarah, as `yoke-skirt` | B | Sarah's darts opened into pleats, the hem narrow. The draped one adds a cascade at the wrap; build it second | open |
-| M49 | `swimsuit` (`lined`, `short-leg`, `skirted` variants) | Swimsuit with bust support, short legs or a skirt | Joseph-Armstrong 2010 | `swimsuit` | I | `swimsuit` has no bust shaping, so the lining comes first. Compare the skirted one with M31 | open |
+| M49 | `swimsuit` (`lined`, `short-leg`, `skirted` variants) | Swimsuit with bust support, short legs or a skirt | Joseph-Armstrong 2010 | `swimsuit` | I | `swimsuit` has no bust shaping, so the lining comes first. Compare the skirted one with `sports-skirt` | open |
 | M50 | `shell-top` (`raised-neck` variant) | Neckline raised above the neck, cut on | Joseph-Armstrong 2010 | `shell-top`; `collarless-jacket` after it | I | Completes `neck-raised`, partial now. The edge must stand clear of the neck and still pass the head, or open | open |
 | M51 | `twist-dress` | Bias dress with a twisted front | Joseph-Armstrong 2010 | `slip` | I | Last: the twist can't be checked without cloth, and `slip` hasn't been sewn | open |
 | M19 | — | Kim and Kim, *Patternmaking for Menswear* | On hold until the maintainer's print copy arrives | — | — | — | held |

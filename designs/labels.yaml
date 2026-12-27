@@ -1684,6 +1684,7 @@ parts:
   patchPocket: Patch pocket
   skirtBack: Skirt back
   skirtFront: Skirt front
+  skirtPanel: Skirt front and back
   skirtBand: Skirt band
   frontBand: Front band
   hemBand: Hem band

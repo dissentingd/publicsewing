@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: sports-skirt
+steps:
+  - { order: 1, action: sew skirt side seams, pieces: [1], seams: [B], stitches: [SS] }
+  - { order: 2, action: sew shorts, pieces: [2], seams: [I, X], stitches: [SS], whenAny: [shorts] }
+  - { order: 3, action: hem shorts and skirt, seams: [H], stitches: [TN] }
+  - { order: 4, action: make waistband with elastic }
+  - { order: 5, action: sew skirt and shorts to waistband, pieces: [3], seams: [W], stitches: [SS] }

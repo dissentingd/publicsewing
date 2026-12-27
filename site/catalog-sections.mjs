@@ -41,11 +41,11 @@ export const designGroups = [
       part('draped-trousers', 'Loose & wrap', `churidar salwar waralee`),
       part('breeches', 'Knee-length', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs knee-pants`)),
     list('shorts-leggings', 'Shorts & leggings', `ashley lily lumina lumira percy shale shorts`, 'shorts active-bottoms'),
-    list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy straight-skirt tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
+    list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy sports-skirt straight-skirt tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
   ] },
   { id: 'dresses-one-pieces', label: 'Dresses & one-pieces', image: 'shirtwaist-dress', was: ['one-piece'], sections: [
     section('dresses', 'Dresses',
-      part('shaped-dresses', 'Fitted', `fitted-dress fitted-kameez halter-dress princess-dress sasha sophie strapless-dress wrap-dress`),
+      part('shaped-dresses', 'Fitted', `fitted-dress fitted-kameez halter-dress knit-dress princess-dress sasha sophie strapless-dress wrap-dress`),
       part('relaxed-dresses', 'Loose', `childs-dress dungaree-dress frock kaftan kalidar-kurta kameez kimono-dress pinafore shift-dress smocked-dress t-shirt-dress`),
       part('shirt-dresses', 'Shirt dresses', `shirt-dress shirtwaist-dress`)),
     list('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal openpattern-tuta-jumpsuit-thayaht-1920 overall-pants`),
