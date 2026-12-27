@@ -1,0 +1,225 @@
+# Safari jacket: a light, unlined, semi-fitted jacket to the hip, with four pleated and flapped patch pockets,
+# shoulder straps, a turn-down collar on a hidden stand, a back vent and a belt. After Aldrich's semi-fitted
+# casual jacket; the full belt, pocket pleats and vent are ours. On FreeSewing's Brian. See BRIEF.md.
+about:
+  id: safari-jacket
+  name: Safari jacket
+  category: jackets
+  description: "A light belted jacket with four flapped, pleated patch pockets, shoulder straps and a turn-down collar"
+  difficulty: 4
+  tags: [jackets]
+  techniques: [patch-pocket, box-pleat, flap, collar, facing, button, belt, vent, topstitching]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: semi-fitted body, flapped patch pockets, shoulder straps and hidden collar stand # the design page: "its ... follow" the book
+  preview: cisMaleAdult40
+
+block: brian
+
+options:
+  collarEase: { pct: 12, min: 5, max: 30, of: neck, menu: fit } # ours
+  # Fit: light, over a shirt, shaped at the side seams
+  chestEase: { pct: 16, min: 8, max: 30, of: chest, menu: fit } # ours
+  waistShaping: { bool: true, menu: fit }
+  waistEase: { pct: 22, min: 12, max: 45, of: waist, menu: fit } # ours: the belt takes in the rest
+  seatEase: { pct: 10, min: 4, max: 25, of: seat, menu: fit } # ours
+  bicepsEase: { pct: 22, min: 10, max: 45, of: biceps, menu: fit } # ours
+  cuffEase: { pct: 70, min: 40, max: 140, of: wrist, menu: fit } # ours
+  # The wearer's figure (blocks/fit.mjs), as the other jackets. 0 changes nothing
+  fitMeasured: { bool: true, menu: fit }
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # Style
+  lengthBelowWaist: { pct: 140, min: 105, max: 220, menu: style } # x waistToSeat, ours: covers the seat
+  hemFlare: { pct: 1, min: 0, max: 6, menu: style } # x seat, ours
+  sleeveLengthBonus: { pct: 2, min: -70, max: 15, menu: style.sleeves } # ours; well below 0% for short sleeves
+  buttonExtension: { pct: 2.8, min: 2, max: 5, of: chest, menu: style } # ours
+  buttons: { count: 5, min: 4, max: 8, menu: style } # guided by the source
+  vent: { bool: true, menu: style } # ours, at the foot of the source's centre back seam
+  ventLength: { pct: 55, min: 25, max: 90, menu: style } # x the back below the waist, ours
+  ventWidth: { pct: 4.5, min: 3, max: 7, of: chest, menu: style } # ours
+  # The collar, cut in two under its fold: a stand, and the fall sewn to it
+  collarWidth: { pct: 22, min: 15, max: 32, of: neck, menu: style } # ours
+  collarPoint: { pct: 7, min: 0, max: 15, of: neck, menu: style } # ours
+  hiddenStandHeight: { pct: 36, min: 25, max: 42, menu: advanced } # x the collar's width at CB, as the winter coat's
+  standCurve: { deg: 8, min: 0, max: 16, menu: advanced }
+  fallCurve: { deg: 20, min: 0, max: 30, menu: advanced }
+  # Belt
+  beltStyle: { dflt: full, list: [full, back, none], menu: style, title: Belt, description: "A buckled belt all the way round, held by loops; a half belt sewn across the back only; or none." }
+  beltWidth: { pct: 4.4, min: 3, max: 7, of: chest, menu: style } # ours: about 45 mm
+  backBeltPull: { pct: 8, min: 0, max: 20, menu: style, title: Back belt pull, description: "How much shorter the half belt is than the back it lies on. It gathers the back in by that much." } # guided by the source
+  # Pockets and straps
+  breastPockets: { bool: true, menu: style }
+  lowerPockets: { bool: true, menu: style }
+  pocketShape: { dflt: rounded, list: [rounded, pointed, square], menu: style } # guided by the source
+  pocketPleat: { pct: 7, min: 0, max: 12, menu: style } # box pleat depth x pocket width, ours
+  shoulderStraps: { bool: true, menu: style }
+  strapSize: { pct: 20, min: 14, max: 30, of: wrist, menu: style, title: Strap width, description: "Finished width of the shoulder straps, as a share of the wrist." } # ours
+  # Construction
+  facingWidth: { pct: 7.5, min: 5, max: 12, of: chest, menu: construction } # ours
+
+pieces:
+  back:
+    from: brian.back
+    hide: tree
+    options: [collarEase, chestEase, waistShaping, waistEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, hemFlare, vent, ventLength, ventWidth, beltStyle, beltWidth]
+    let:
+      beltW: chest * beltWidth
+      beltY: cbWaist.y - beltW * 0.5
+    ops:
+      - coatBack: {}
+      - backVent: { if: vent, length: (cbHem.y - cbWaist.y) * ventLength, width: chest * ventWidth }
+      - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: beltStyle != 'none' }
+      - markLine: { id: beltTop, from: [0, beltY], to: [sideWaist.x, beltY], class: mark dashed, if: beltStyle != 'none' }
+      - markLine: { id: beltBottom, from: [0, beltY + beltW], to: [sideWaist.x, beltY + beltW], class: mark dashed, if: beltStyle != 'none' }
+
+  front:
+    from: brian.front
+    hide: tree
+    measurements: [seat, waist, waistToSeat]
+    options: [buttonExtension, buttons, facingWidth, beltStyle, beltWidth, breastPockets, lowerPockets, pocketShape, pocketPleat]
+    let:
+      ext: chest * buttonExtension
+      q: underarm.x # the front's width at the chest, CF to side seam
+      beltW: chest * beltWidth
+      beltY: cfWaist.y - beltW * 0.5
+      # The buttons are spaced from the waist, so that the belt falls midway between two: one of four below it, or
+      # the last two of more
+      topButton: cfNeck.y + ext * 1.2
+      below: if(buttons < 5, 1, 2)
+      apart: (cfWaist.y - topButton) / (buttons - below - 0.5)
+    ops:
+      - coatFront:
+          ext: ext
+          r: 0
+          facing: chest * facingWidth
+      - buttons:
+          count: buttons
+          buttonholes: true
+          top: topButton
+          bottom: min(topButton + apart * (buttons - 1), cfHem.y - waistToSeat * 0.18)
+          rows: [0]
+          belt: { if: beltStyle == 'full', y: beltY, w: beltW, clear: 14 }
+      - markLine: { id: beltTop, from: [-ext, beltY], to: [sideWaist.x, beltY], class: mark dashed, if: beltStyle == 'full' }
+      - markLine: { id: beltBottom, from: [-ext, beltY + beltW], to: [sideWaist.x, beltY + beltW], class: mark dashed, if: beltStyle == 'full' }
+      # Pleated patch pockets under flaps, ours: the breast ones end above the belt, the lower ones start below it
+      - store:
+          key: coat.pockets
+          value:
+            breast:
+              x: q * 0.21
+              w: min(q * 0.45, armholeHollow.x - q * 0.07 - x)
+              flap: { h: w * 0.36, gap: w * 0.08 }
+              y: underarm.y - q * 0.1 + flap.gap
+              h: min(w * 1.15, beltY - q * 0.05 - y)
+              shape: pocketShape
+              topHem: w * 0.16
+              pleat: w * pocketPleat
+            lower:
+              x: q * 0.24
+              w: min(q * 0.62, sideWaist.x - q * 0.08 - x)
+              flap: { h: w * 0.3, gap: w * 0.07 }
+              y: beltY + beltW + waistToSeat * 0.1 + flap.gap
+              h: min(w * 1.1, cfHem.y - waistToSeat * 0.12 - y)
+              shape: pocketShape
+              topHem: w * 0.15
+              pleat: w * pocketPleat
+      - markPocket: { id: breastPocket, pocket: coat.pockets.breast, if: breastPockets }
+      - markPocket: { id: lowerPocket, pocket: coat.pockets.lower, if: lowerPockets }
+
+  facing: { part: facing, from: front, nr: 4 }
+
+  collar:
+    after: [back, front]
+    measurements: [neck]
+    options: [collarWidth, collarPoint, hiddenStandHeight, standCurve, fallCurve]
+    ops:
+      - hiddenStand:
+          piece: fall
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * 0.9
+          width: neck * collarWidth
+          height: width * hiddenStandHeight
+          reach: 0.78
+          standTurn: standCurve
+          fallTurn: fallCurve
+          point: neck * collarPoint
+          nr: 5
+          title: collar
+  hiddenStand:
+    after: [back, front]
+    measurements: [neck]
+    options: [collarWidth, hiddenStandHeight, standCurve, fallCurve]
+    ops:
+      - hiddenStand:
+          piece: stand
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext * 0.9
+          width: neck * collarWidth
+          height: width * hiddenStandHeight
+          reach: 0.78
+          standTurn: standCurve
+          fallTurn: fallCurve
+          point: 0
+          nr: 6
+          title: hiddenStand
+
+  sleeve: { part: sleeve, after: front, options: [sleeveLengthBonus] }
+
+  breastPocket: { part: pocket, after: front, key: breast, nr: 7, label: breastPocket, cut: 2, if: breastPockets }
+  breastFlap: { part: flap, after: front, key: breast, nr: 8, label: breastFlap, cut: 2, if: breastPockets }
+  lowerPocket: { part: pocket, after: front, key: lower, nr: 9, label: lowerPocket, cut: 2, if: lowerPockets }
+  lowerFlap: { part: flap, after: front, key: lower, nr: 10, label: lowerFlap, cut: 2, if: lowerPockets }
+
+  # Into the armhole seam, buttoned near the neck; two layers each
+  shoulderStrap:
+    part: polygon
+    lengthwise: true
+    after: front
+    nr: 11
+    label: shoulderStrap
+    cut: 4
+    if: shoulderStraps
+    options: [shoulderStraps, strapSize]
+    measurements: [wrist]
+    let:
+      l: coat.front.shoulder * 0.84
+      w: wrist * strapSize
+    points: [[0, 0], [l, 0], [l, w], [0, w], [-w * 0.4, w / 2]]
+    allowance: [1, 1, 1, 1, 1]
+    buttonholes: [[w * 0.15, w / 2]]
+
+  # The full belt, in two halves joined at the back, and a strip to cut its loops from
+  beltHalf:
+    part: strip
+    after: [back, front]
+    nr: 12
+    label: beltHalf
+    cut: 2
+    fold: true
+    if: beltStyle == 'full'
+    options: [beltStyle, beltWidth]
+    measurements: [waist, chest]
+    length: waist * 0.6 + chest * 0.26
+    width: chest * beltWidth
+  beltLoops:
+    part: strip
+    after: [back, front]
+    nr: 13
+    label: beltLoops
+    if: beltStyle == 'full'
+    options: [beltStyle, beltWidth]
+    measurements: [chest]
+    length: (chest * beltWidth + 40) * 4
+    width: 32
+  # The half belt, its ends in the side seams
+  halfBelt:
+    part: strip
+    after: [back, front]
+    nr: 14
+    label: halfBelt
+    fold: true
+    if: beltStyle == 'back'
+    options: [beltStyle, beltWidth, backBeltPull]
+    measurements: [chest]
+    length: 2 * coat.back.waist * (1 - backBeltPull)
+    width: chest * beltWidth
