@@ -149,3 +149,71 @@ export const fittedBella = ({ back, front }) => {
   })
   return { back: wrap(back, 'back'), front: wrap(front, 'front') }
 }
+
+/**
+ * The women's jackets' half (`jacketBase`'s `raw`, read from Breanna), adjusted. Its neck, its shoulder and its
+ * armhole above the middle (`pitch`) turn and rise as Bella's do; the bust, the waist, the side seam and the
+ * armhole below stay. A front's shoulder dart keeps its size, and its legs stay equal, so the seam cut through it
+ * still matches. Returns the half with those parts replaced.
+ */
+export function fitJacket(sh, raw, side, pitch) {
+  const { options, measurements, store } = sh
+  const back = side === 'back'
+  const scale = measurements.hpsToWaistBack
+  const longer = scale * value(options, back ? 'fitBack' : 'fitChest')
+  const open = Math.max(0, scale * value(options, 'fitStance') * (back ? 1 : -1))
+  if (Math.abs(longer) < 0.01 && open < 0.01) return raw
+  store.set(['fit', 'added', side], { longer, open })
+
+  // The shoulder dart shut: the part outside it swung about its tip until its leg lies on the inner one. There
+  // the two parts move as one; then the outer is swung open again
+  const { c, s, tip } = raw.upper ?? {}
+  const dart = back || !raw.upper ? 0 : tip.angle(s) - tip.angle(c)
+  const shut = (p) => (dart ? p.rotate(-dart, tip) : p.clone())
+  const reopen = (p) => (dart ? p.rotate(dart, tip) : p)
+  const B = shut(pitch)
+  const t = Math.atan2(open, B.x - raw.centerNeck.x)
+  const turn = (p) => ({ x: B.x + (p.x - B.x) * Math.cos(t) - (p.y - B.y) * Math.sin(t), y: B.y + (p.x - B.x) * Math.sin(t) + (p.y - B.y) * Math.cos(t) })
+  const neck = turn(raw.centerNeck)
+  const inn = (p) => {
+    const q = p.clone()
+    const r = turn(p)
+    q.x = r.x + raw.centerNeck.x - neck.x
+    // The neckline stays square to the centre
+    q.y = (Math.abs(p.y - raw.centerNeck.y) < 0.01 ? neck.y : r.y) - longer
+    return q
+  }
+  const out = (p) => reopen(inn(shut(p)))
+  const through = (path) => {
+    const q = path.clone()
+    for (const op of q.ops) for (const k of ['to', 'cp1', 'cp2']) if (op[k]) op[k] = inn(op[k])
+    return q
+  }
+  // The armhole: as it is up to its middle, then moved, the handle above in line with the one below
+  let past = false
+  let below
+  const scye = raw.scye.clone()
+  for (const op of scye.ops) {
+    if (past) {
+      const first = below && op.cp1 && inLine(op.cp1)
+      for (const k of ['cp1', 'cp2', 'to']) if (op[k]) op[k] = k === 'cp1' && first ? first : out(op[k])
+      below = null
+    } else if (op.to?.dist(pitch) < 0.1) {
+      past = true
+      below = op.cp2
+    }
+  }
+  function inLine(cp) {
+    return pitch.shift(below.angle(pitch), out(cp).dist(pitch))
+  }
+  if (!past) throw new Error(`jacket: the ${side} armhole doesn't pass its middle`)
+  return {
+    ...raw,
+    hps: inn(raw.hps),
+    shoulder: out(raw.shoulder),
+    centerNeck: inn(raw.centerNeck),
+    neck: through(raw.neck),
+    scye,
+    ...(raw.upper ? { upper: { ...raw.upper, c: inn(c), s: out(s) } } : {}),
+  }
+}

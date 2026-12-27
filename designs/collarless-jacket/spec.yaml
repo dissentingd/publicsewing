@@ -30,6 +30,10 @@ options:
   waistDart: { bool: true, menu: false }
   frontSeamClear: { pct: 3.5, min: 1.5, max: 8, of: chest, menu: false } # ours: the seam clear of the buttons
   cbShape: { pct: 1, min: 0, max: 2, of: chest, menu: fit, title: Centre-back shaping, description: "How far the centre-back seam comes in at the waist, as a share of the chest." } # guided by the source
+  # For figures the measurements don't describe (blocks/fit.mjs), as the tailored jacket; 0 leaves the block as drafted
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # Style
   lengthBelowWaist: { pct: 21, min: 12, max: 45, menu: style, title: Length below the waist, description: "Hem length below the waist, as a share of the height from waist to floor." } # ours
   neckWiden: { pct: 3, min: 0, max: 10, of: neck, menu: style, title: Neck width, description: "How far the neckline is widened along each shoulder, as a share of the neck." } # ours

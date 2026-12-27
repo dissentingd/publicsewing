@@ -69,3 +69,6 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 
 ## Collar and sleeve (2026-12-26)
 The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md).
+
+## Fitting the figure (2026-12-27)
+`fitStance`, `fitBack` and `fitChest`, all 0 by default, are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md). Not draped or sewn.
