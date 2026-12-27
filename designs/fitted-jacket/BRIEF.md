@@ -85,5 +85,19 @@ back length to the waist and changes the pattern only above the middle of the ar
 
 The block already takes the wearer's front and back lengths, bust and shoulder slope: measure those first. The bust, waist, side
 seams and lower armhole don't move, the shoulders keep their length, and the collar and sleeve follow. Not draped or sewn: judge
-them on a muslin. A sway back isn't covered. The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
+them on a muslin. For a hollow lower back, see below. The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
 Wear*, 6th ed. (Wiley, 2015), in copyright, the maintainer's own copy: the idea only.
+
+## Sway back (2026-12-27)
+
+`fitSway`, 0 by default, is for a hollow lower back, where the jacket folds across the back of the waist. It's a share of the back
+length to the waist (`sway`, `lib/jacket.mjs`):
+
+- It takes a wedge out of the back and side back at the waist, that deep at the centre back and nothing at the under-arm panel. What
+  is below turns up to close it, so the centre back seam bends into the hollow. Below 0 it lets length in.
+- The two panels lose the same amount where they meet. The under-arm panel, the front, and the hem's width don't change.
+- The back lining bends the same way, so it's cut as a pair with a centre back seam, its ease pleat kept.
+- With no centre back shaping (`cbSuppression` 0) the back is on the fold; any sway back gives it a seam.
+
+Not draped or sewn: pin the fold out on a muslin and measure it. The idea of taking the excess out at the waist is from the same book
+as the figure settings; how ours turns the panels, and its limits, are our own.

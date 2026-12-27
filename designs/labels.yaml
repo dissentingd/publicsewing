@@ -935,8 +935,8 @@ options:
     title: Sway back
     description: >
       For a hollow lower back, where spare cloth folds across the back of the waist. Raise it to take length out at the
-      centre back, tapering to nothing at the side seams; below 0 lets length in. As a share of the back length to the
-      waist; 1% is about half a centimetre.
+      centre back, tapering to nothing toward the sides; below 0 lets length in. As a share of the back length to the
+      waist; 1% is about half a centimetre. A back cut on the fold gets a centre back seam.
   collarEnd:
     title: Collar end
     description: >

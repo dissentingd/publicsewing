@@ -72,3 +72,6 @@ The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the f
 
 ## Fitting the figure (2026-12-27)
 `fitStance`, `fitBack` and `fitChest`, all 0 by default, are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md). Not draped or sewn.
+
+`fitSway`, 0 by default, is a sway back, also the fitted jacket's. The back here is on the fold, and any sway back gives it, and its
+lining, a centre back seam. Not draped or sewn.

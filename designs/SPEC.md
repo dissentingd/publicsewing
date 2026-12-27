@@ -142,7 +142,7 @@ A design on Bella can offer `fitStance`, `fitBack` and `fitChest` too (not `fitM
 The darts, side seams and waist stay as drafted. `test/fit-bodice.test.mjs` finds and checks each design that does.
 So can a jacket on Breanna: `jacketBase` makes the changes to what it reads from the block (`test/fit-jacket.test.mjs`).
 
-`fitSway`, a sway back, is `princessDress`'s `sway` (mm) on its back panels: a wedge out at the waist, deepest at the centre back seam.
+`fitSway`, a sway back, is `princessDress`'s `sway` (mm) on its back panels, and `jacketLayout`'s on jackets with an under-arm panel: a wedge out at the waist, deepest at the centre back seam.
 
 A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the
 front its own measured length, only by defining them: its front takes them, and with `fitMeasured` the optional measurement

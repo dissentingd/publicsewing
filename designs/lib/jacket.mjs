@@ -174,6 +174,10 @@ function letOutWaist(bk, fr, girth = 0) {
  * at the back seam; ventWaist, ventHem: a CB vent on the back; spread: more at the hem, per skirt
  * seam }. Store: `jacket.seams.waist` [bodice, skirt] and `.pleat` [back, skirt].
  *
+ * `sway`: a hollow back, this deep a wedge taken out of the back panels across the waist at the CB, nothing
+ * at the under-arm seam (negative: let in). The CB, and its lining's, is then a seam even if it was on a fold.
+ * Store: `jacket.sway` { centre, princess: the lengths lost, angle }.
+ *
  * `hemFlare` (Pivnick's fitted coat): each seam edge's width past its waist point at the hem, if more
  * than the seat needs. Every edge is then `length` long and the hem rises at the seams, so it hangs
  * level once they're sewn. `cb: { waist: 0, hip: 0, flare: true }`: a CB seam flaring the same way,
@@ -304,16 +308,44 @@ export function draftJacketLayout(sh, a) {
   // ---- back ----
   let backCentre // the back panel's princess seam and hem, for the lining
   {
-    const r = bk
+    let r = bk
+    const cut = ua ? underarmCut(r, ua.back, ua.backSuppression) : null
     // A shaped CB: straight down to the armhole level, in to the waist, then out along the same
     // line by `cbIn - cbHip` at the seat line, on to the hem
     const cbx = r.centerWaist.x
-    const cbWaist = new Point(cbx + cbIn, r.centerWaist.y)
-    const hemC = a.cb?.flare ? hemAt(cbWaist, -1) : new Point(cbx + cbIn - ((cbIn - cbHip) / a.hipDepth) * a.length, r.centerWaist.y + a.length)
-    const cbLine = cbIn ? [new Point(cbx, r.armhole.y), cbWaist] : a.waistSeam || a.cb?.flare ? [cbWaist] : []
-    const hemCs = a.backHemFlare === undefined ? hemAt(r.lower.c, 1) : new Point(r.lower.c.x + a.backHemFlare, r.lower.c.y + Math.sqrt(a.length ** 2 - a.backHemFlare ** 2))
-    const hemSc = hemAt(r.lower.s, -1)
-    const hemS = hemAt(r.waist, 1)
+    let cbWaist = new Point(cbx + cbIn, r.centerWaist.y)
+    let hemC = a.cb?.flare ? hemAt(cbWaist, -1) : new Point(cbx + cbIn - ((cbIn - cbHip) / a.hipDepth) * a.length, r.centerWaist.y + a.length)
+    let hemCs = a.backHemFlare === undefined ? hemAt(r.lower.c, 1) : new Point(r.lower.c.x + a.backHemFlare, r.lower.c.y + Math.sqrt(a.length ** 2 - a.backHemFlare ** 2))
+    let hemSc = hemAt(r.lower.s, -1)
+    let hemS = hemAt(r.waist, 1)
+    // The CB's waist and hem as the lining has them: straight down, before any sway back
+    let liningCB = a.liningPleat ? [new Point(cbx - a.liningPleat, r.centerWaist.y), new Point(cbx - a.liningPleat, hemC.y)] : null
+    // A hollow back (`sway`): a wedge out across the waist, that deep at the CB and nothing at the under-arm
+    // seam (or the side). What is below turns up to close it, the two panels as one with the dart between
+    // them shut, so the CB bends at the waist and the panels lose the same where they meet
+    const hollow = Math.abs(a.sway ?? 0) > 0.01
+    if (hollow) {
+      const { c, s } = r.lower
+      const end = cut ? cut.Wc : r.waist
+      const endC = new Point(end.x - (s.x - c.x), end.y - (s.y - c.y))
+      const angle = (Math.atan2(a.sway, endC.x - cbWaist.x) * 180) / Math.PI
+      // Turning moves both of the dart's legs a little sideways too, one toward its tip and one away: the
+      // back gives up the difference, so the two still sew together (a seam into the armhole has no dart tip)
+      const { tip } = r.lower
+      const [dx, dy] = ((p) => [p.x - s.x, p.y - s.y])(s.rotate(-angle, end))
+      const longer = (p) => Math.hypot(p.x + dx - tip.x, p.y + dy - tip.y) - p.dist(tip)
+      const trim = ba ? 0 : longer(c) - longer(s)
+      const upC = (p) => p.rotate(-angle, endC).shift(90, trim)
+      const upS = (p) => p.rotate(-angle, end)
+      const was = cbWaist
+      ;[cbWaist, hemC, hemCs] = [cbWaist, hemC, hemCs].map(upC)
+      ;[hemSc, hemS] = [hemSc, hemS].map(upS)
+      if (cut) cut.hemC = upS(cut.hemC)
+      if (liningCB) liningCB = liningCB.map(upC)
+      r = { ...r, lower: { ...r.lower, c: upC(c), s: upS(s) } }
+      store.set('jacket.sway', { centre: was.y - cbWaist.y, princess: c.y - r.lower.c.y, angle })
+    }
+    const cbLine = cbIn ? [new Point(cbx, r.armhole.y), cbWaist] : a.waistSeam || a.cb?.flare || hollow ? [cbWaist] : []
     // The seam passes through the waist dart's tip, heading for the middle of the dart
     let M = r.lower.tip
     // (let out, the dart's legs cross: straight down between them, so both edges curve alike)
@@ -324,7 +356,7 @@ export function draftJacketLayout(sh, a) {
     let toZ
     let fromZ
     if (ba) {
-      const u = underarmCut(r, ua.back, ua.backSuppression)
+      const u = cut
       Z = u.fromS.intersectsY(u.S.y - ba.rise * (u.S.y - r.shoulder.y))[0]
       if (!Z) throw new Error(`jacket: the back seam misses the armhole`)
       ;[toZ, fromZ] = u.fromS.split(Z)
@@ -347,7 +379,7 @@ export function draftJacketLayout(sh, a) {
     const side = seam.side.clone().line(hemSc).line(hemS).line(r.waist.clone()).join(r.sideAbove.clone())
     panels.back = {
       outline: centre,
-      fold: !cbIn && !ws && !a.cb?.flare, // (a vent's or a flared CB can't be on a fold)
+      fold: !cbIn && !ws && !a.cb?.flare && !hollow, // (a vent's, a flared or a bent CB can't be on a fold)
       marks: { hps: r.hps, cbNeck: r.centerNeck, cbHem: hemC, hemSeam: hemCs, seamWaist: r.lower.c, seamBust: M, seamTop: ba ? Z : r.upper.c },
     }
     panels.sideBack = {
@@ -356,7 +388,7 @@ export function draftJacketLayout(sh, a) {
       marks: { seamTop: r.upper.s, seamBust: M, seamWaist: r.lower.s, hemSeam: hemSc, hemSide: hemS, waist: r.waist, armhole: r.armhole, shoulder: r.shoulder },
     }
     if (ua) {
-      const u = underarmCut(r, ua.back, ua.backSuppression)
+      const u = cut
       panels.sideBack.outline = ws || ba
         ? lineTo(seam.side.clone(), ...(ws ? [] : [hemSc, u.hemC]), u.Wc, u.S).join(ba ? toZ.clone() : u.fromS.clone().line(r.upper.s.clone()))
         : seam.side.clone().line(hemSc).line(u.hemC).line(u.Wc).line(u.S).join(u.fromS).line(r.upper.s.clone())
@@ -368,7 +400,7 @@ export function draftJacketLayout(sh, a) {
       under.back.pleat = pleat
       under.back.out = out
     }
-    backCentre = { seam: seam.centre, hemC, hemCs, fromZ }
+    backCentre = { seam: seam.centre, hemC, hemCs, waist: r.lower.c, liningCB: hollow ? liningCB : null, fromZ }
     outer.back = { r, body: () => seam.side.clone().line(hemSc).line(hemS).line(r.waist.clone()), hemS, seamLen: r.waist.dist(hemS) }
     seams.backPrincess = ws ? [seam.centre.length(), seam.side.length()] : [seam.centre.length() + r.lower.c.dist(hemCs), seam.side.length() + r.lower.s.dist(hemSc)]
     if (!ua) seams.sideBack = r.sideAbove.length() + r.waist.dist(hemS)
@@ -703,14 +735,14 @@ export function draftJacketLayout(sh, a) {
         const flared = a.cb?.flare
         const cbLining = flared
           ? [new Point(pleatX, bk.centerWaist.y), new Point(b.hemC.x - a.liningPleat, b.hemC.y)]
-          : [new Point(pleatX, b.hemC.y)]
+          : b.liningCB ?? [new Point(pleatX, b.hemC.y)]
         const seamUp = lineTo(new Path().move(bS.clone()).join(edge.clone()).line(new Point(pleatX, C.y)), ...cbLining)
           .line(b.hemCs.clone())
-          .line(bk.lower.c.clone())
+          .line(b.waist.clone())
           .join(b.seam.clone().reverse())
         panels.backLining = {
           outline: (b.fromZ ? seamUp.join(b.fromZ.clone()) : seamUp).line(bS.clone()),
-          fold: !flared,
+          fold: !flared && !b.liningCB,
           foldX: pleatX,
         }
         // Front lining: from the facing's inner edge back to the princess seam
