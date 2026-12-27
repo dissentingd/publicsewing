@@ -41,7 +41,7 @@ export const designGroups = [
       part('draped-trousers', 'Loose & wrap', `churidar salwar waralee`),
       part('breeches', 'Knee-length', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs knee-pants`)),
     list('shorts-leggings', 'Shorts & leggings', `ashley lily lumina lumira percy shale shorts`, 'shorts active-bottoms'),
-    list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy straight-skirt tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
+    list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy sports-skirt straight-skirt tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
   ] },
   { id: 'dresses-one-pieces', label: 'Dresses & one-pieces', image: 'shirtwaist-dress', was: ['one-piece'], sections: [
     section('dresses', 'Dresses',

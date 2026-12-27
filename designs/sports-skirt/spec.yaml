@@ -1,0 +1,90 @@
+# Sports skirt: a short flared knit skirt with close-fitting shorts underneath, both sewn to one elastic
+# waistband; the shorts can be left out. After Aldrich's sports skirt with pants, with our leggings' leg
+# for the shorts. For any size. See BRIEF.md.
+about:
+  id: sports-skirt
+  name: Sports skirt
+  category: skirts
+  description: "A short flared knit skirt over attached close-fitting shorts, on an elastic waistband"
+  difficulty: 2
+  tags: [skirts, bottoms, activewear, knits]
+  techniques: [knit, elastic, crotch-seam, waistband, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: flared knit skirt, alike front and back, over fitted pants # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: flat
+
+options:
+  # The waist: one size for the skirt, the shorts and the band, wide enough to stretch over the seat
+  waistEase: { pct: 0, min: -12, max: 15, of: waist, menu: fit, title: Waist ease, description: "Width of the waist before the elastic, as a share of the wearer's own. It is kept wide enough to stretch over the seat." } # ours
+  bandDepth: { pct: 18, min: 10, max: 32, of: waistToSeat, menu: style, title: Waistband depth, description: "Finished depth of the waistband, as a share of waist to seat. Match it to your elastic." } # ours: about 35 mm
+  # The skirt
+  skirtEase: { pct: 3, min: -6, max: 20, of: seat, menu: fit, title: Skirt ease, description: "Room over the seat in the skirt, as a share of the seat." } # guided by the source
+  skirtLength: { pct: 76, min: 62, max: 135, of: waistToKnee, menu: style, title: Skirt length, description: "Length below the waistband, as a share of waist to knee." } # ours: mid thigh
+  skirtFlare: { pct: 32, min: 5, max: 140, of: seat, menu: style, title: Hem flare, description: "How much bigger round the hem is than the seat. The skirt is also flared enough to clear the seat." } # ours
+  # The shorts
+  shorts: { bool: true, menu: style, title: Shorts, description: "Close-fitting shorts under the skirt, sewn into the same waistband." }
+  shortsInseam: { pct: 30, min: 14, max: 75, menu: style, title: Shorts length, description: "Length of the shorts' inside leg, as a share of the way from the crotch to the knee." } # ours
+  seatEase: { pct: -8, min: -20, max: 5, of: seat, menu: fit, title: Shorts ease, description: "How much smaller than the seat the shorts are. The knit stretches to fit." } # as our leggings
+  kneeEase: { pct: 2, min: -10, max: 15, of: knee, menu: fit, title: Shorts leg ease, description: "How much bigger or smaller than the knee the leg is drawn to be there. The shorts end above it, so it sets how close they lie on the thigh." } # ours
+  leggingFrontExtension: { pct: 3, min: 2, max: 10, menu: advanced } # as our leggings
+  leggingBackExtension: { pct: 8, min: 5, max: 18, menu: advanced } # as our leggings
+  hemDepth: { pct: 2, min: 1, max: 4, menu: construction } # x waist to floor: the shorts' hem
+
+pieces:
+  skirt:
+    part: knitSkirt
+    nr: 1
+    label: skirtPanel
+    options: [waistEase, skirtEase, skirtLength, skirtFlare]
+    measurements: [waist, seat, waistToSeat, waistToKnee]
+    let:
+      # (`hem` first: once `seat` is set here it is the quarter, not the wearer's)
+      hem: seat * (1 + skirtFlare) / 4
+      waist: max(waist * (1 + waistEase), seat / 1.5) / 4 # as the shorts' (lib/knit-leg.mjs)
+      seat: seat * (1 + skirtEase) / 4
+      depth: waistToSeat
+      length: waistToKnee * skirtLength
+  leg:
+    part: knitLeg
+    shorts: true
+    material: fabric
+    nr: 2
+    if: shorts
+    options: [waistEase, seatEase, kneeEase, shorts, shortsInseam, leggingFrontExtension, leggingBackExtension, hemDepth]
+  waistband:
+    part: rib
+    after: skirt
+    nr: 3
+    label: waistband
+    material: fabric
+    options: [bandDepth]
+    measurements: [waistToSeat]
+    edge: 4 * knit.skirt.waist
+    stretch: 0
+    height: waistToSeat * bandDepth
+    round: true
+
+variants:
+  skater:
+    name: Skater skirt
+    description: "A much fuller skirt that flies out as you turn, over the same shorts."
+    options: { skirtFlare: 0.95 }
+  skirt-only:
+    name: Skirt only
+    description: "No shorts, and longer, to just above the knee: a simple pull-on knit skirt."
+    options: { shorts: false, skirtLength: 0.95 }
+
+patternMap:
+  pieces: { skirt: 1, leg: 2, waistband: 3 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    B: { name: skirt side seam, stitch: SS, at: [{ part: skirt, between: [waistSide, hemSide] }] }
+    I: { name: shorts inseam, stitch: SS, at: [{ part: leg, between: [frontFork, frontHem], optional: true }, { part: leg, between: [backFork, backHem], optional: true }] }
+    X: { name: shorts crotch seam, stitch: SS, at: [{ part: leg, path: crotchFront, along: 0.4, optional: true }, { part: leg, path: crotchBack, along: 0.6, optional: true }] }
+    W: { name: "waist: skirt and shorts to the band", stitch: SS, at: [{ part: skirt, path: waist, along: 0.5 }, { part: leg, between: [frontWaist, backWaist], optional: true }, { part: waistband, path: seam, along: 0.15 }] }
+    H: { name: hems, stitch: TN, at: [{ part: skirt, path: hem, along: 0.5 }, { part: leg, between: [frontHem, backHem], optional: true }] }

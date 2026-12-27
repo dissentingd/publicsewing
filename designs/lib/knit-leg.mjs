@@ -3,27 +3,30 @@
 // ends above the knee is cut off on the lines from the fork to it, both inseams the same length; the
 // knee points are then the hem's. Cut once a side, the piece goes the whole way round the knee and ankle. One that
 // ends between them is cut off on the taper. `heelStretch`: how far the ankle may stretch over the heel
-// (0-1); it's drawn wider where that isn't enough. `material`: what it's cut from.
+// (0-1); it's drawn wider where that isn't enough. `material`: what it's cut from. `shorts`: a leg that always ends
+// above the knee, `shortsInseam` (an option) of the way there from the fork, its waist edge plain for a band.
 import { title } from './coat.mjs'
 
-export const knitLegPart = ({ name, nr, options, heelStretch = 0.7, material = 'four-way stretch knit' }) => ({
+export const knitLegPart = ({ name, nr, options, heelStretch = 0.7, material = 'four-way stretch knit', shorts = false, enabled = () => true }) => ({
   name,
   options,
-  measurements: ['waist', 'seat', 'knee', 'ankle', 'waistToSeat', 'waistToUpperLeg', 'waistToKnee', 'waistToFloor', 'heel'],
+  measurements: ['waist', 'seat', 'knee', ...(shorts ? [] : ['ankle', 'heel']), 'waistToSeat', 'waistToUpperLeg', 'waistToKnee', 'waistToFloor'],
   draft: ({ points: p, paths, Path, Point, measurements: m, options: o, store, sa, macro, part }) => {
+    if (!enabled(o)) return part.hide()
     const P = (x, y) => new Point(x, y)
     const seat = m.seat * (1 + o.seatEase)
     const [front, back] = [0.48, 0.52]
     const knee = m.knee * (1 + o.kneeEase)
-    const ankle = Math.max(m.ankle * (1 + o.leggingAnkleEase), m.heel / (1 + heelStretch))
+    const ankle = shorts ? knee : Math.max(m.ankle * (1 + o.leggingAnkleEase), m.heel / (1 + heelStretch))
     // The elastic edge must stretch over the seat to pull on. Limit the required extension to
     // 50% even when the fabric itself stretches further.
-    const waist = Math.max(m.waist * (1 + o.waistEase), seat / 1.5)
-    const casing = m.waistToUpperLeg * o.leggingCasingDepth
+    // (the shorts' waist is a skirt's too: over the wearer's own seat)
+    const waist = Math.max(m.waist * (1 + o.waistEase), (shorts ? m.seat : seat) / 1.5)
+    const casing = shorts ? 0 : m.waistToUpperLeg * o.leggingCasingDepth
     const hipY = casing + m.waistToSeat
     const crotchY = casing + m.waistToUpperLeg
     const kneeY = casing + m.waistToKnee
-    const hemY = casing + m.waistToFloor * o.legLength
+    const hemY = shorts ? crotchY + Math.max(38, (kneeY - crotchY) * o.shortsInseam) : casing + m.waistToFloor * o.legLength
     const fForkX = -seat * (0.23 + o.leggingFrontExtension)
     const bForkX = seat * (0.27 + o.leggingBackExtension)
     const fKneeX = -knee * front
@@ -34,7 +37,7 @@ export const knitLegPart = ({ name, nr, options, heelStretch = 0.7, material = '
     // The leg reaches the ankle's width at the ankle, not at a cropped hem above it
     const ankleY = casing + m.waistToFloor * 0.95
     const hem = hemY < ankleY ? ankle + ((knee - ankle) * (ankleY - hemY)) / (ankleY - kneeY) : ankle
-    const short = hemY < kneeY + 60
+    const short = shorts || hemY < kneeY + 60
     // The back fork sits where the whole back inseam, fork to hem, is as long as the front's
     const lower = (share) => (short ? 0 : Math.hypot((knee - hem) * share, hemY - kneeY))
     const legToKnee = Math.hypot(fDx, frontRise) + lower(front) - lower(back)
@@ -65,15 +68,21 @@ export const knitLegPart = ({ name, nr, options, heelStretch = 0.7, material = '
     const backCrotch = new Path().move(p.backFork)
       .curve(P(p.backFork.x + 8, backForkY - 15), P(p.backHip.x + 10, hipY + 20), p.backHip)
       .curve(P(p.backHip.x - 10, hipY - 20), P(p.backWaist.x + seat * 0.02, casing + (hipY - casing) * 0.5), p.backWaist)
-    paths.seam = new Path().move(p.frontTop).line(p.frontWaist).join(frontCrotch)
+    if (shorts) {
+      paths.crotchFront = frontCrotch.clone().hide()
+      paths.crotchBack = backCrotch.clone().hide()
+    }
+    paths.seam = (shorts ? frontCrotch.clone() : new Path().move(p.frontTop).line(p.frontWaist).join(frontCrotch))
       .line(short ? p.frontHem : p.frontKnee)
     if (!short) paths.seam.line(p.frontHem)
     paths.seam.line(p.backHem)
     if (!short) paths.seam.line(p.backKnee)
     paths.seam = paths.seam
-      .line(p.backFork).join(backCrotch).line(p.backTop).close().addClass('fabric')
+      .line(p.backFork).join(backCrotch)
+    if (!shorts) paths.seam.line(p.backTop)
+    paths.seam = paths.seam.close().addClass('fabric')
     if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
-    paths.waistFold = new Path().move(p.frontWaist).line(p.backWaist).addClass('help dashed')
+    if (!shorts) paths.waistFold = new Path().move(p.frontWaist).line(p.backWaist).addClass('help dashed')
     const hemDepth = m.waistToFloor * o.hemDepth
     paths.hemFold = new Path().move(P(p.frontHem.x, p.frontHem.y - hemDepth)).line(P(p.backHem.x, p.backHem.y - hemDepth)).addClass('help dashed')
     paths.hipLine = new Path().move(p.frontHip).line(p.backHip).addClass('help dashed')

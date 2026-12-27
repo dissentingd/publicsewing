@@ -198,7 +198,7 @@ nodes:
   pencil: { name: Pencil skirt, parent: skirts, traits: [skirt-pencil, darts, waistband, closure-zip-back, vent-back], designs: [straight-skirt], variants: [straight-skirt.godet], freesewing: [penelope] }
   yoke-skirt: { name: Yoke skirt, parent: skirts, traits: [skirt-gored, yoke-skirt-hip, waistband], designs: [yoke-skirt] }
   tiered: { name: Tiered skirt, parent: skirts, traits: [skirt-tiered, gathers, waistband], designs: [tiered-skirt] }
-  knit-skirt: { name: Knit skirt, parent: skirts, traits: [skirt-pencil, waist-elastic], knit: true, note: "No knit lower-body element yet. Queue M31, after M26" }
+  knit-skirt: { name: Knit skirt, parent: skirts, traits: [skirt-circular, waist-elastic], knit: true, designs: [sports-skirt], variants: [sports-skirt.skater, sports-skirt.skirt-only] }
 
   hakama: { name: Hakama, parent: trousers, research: true }
   chima: { name: Chima, parent: skirts, research: true }
