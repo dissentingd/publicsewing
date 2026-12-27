@@ -35,6 +35,7 @@ options:
   sidePockets: { bool: false, menu: false } # the jean pocket instead
   backPocket: { bool: false, menu: false } # patch pockets instead
   waistbandHeight: { pct: 3.8, min: 2.5, max: 6 }
+  bandRoom: { bool: false, menu: false } # the band is cut from the leg's own top
   flyWidth: { pct: 5.6 }
   beltLoops: { count: 5 } # ours
   # Yoke seam, measured from the waist

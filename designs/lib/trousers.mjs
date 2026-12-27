@@ -184,10 +184,13 @@ export const legBandPart = ({ name, after, nr = 3, size, enabled = () => true })
  *   pieces' paths go to `trousers.paths.<which>`, the waist Titan's own as `fit` in its store.
  */
 export function draftTrouserLeg(sh, args) {
-  const { which, dart = 0, dartAt = 0.4, dartLength = 0, dartFrom = 'side', hemWidth = 1, hemSag = 0, hemSa = 4, nr } = args
+  const { which, dart = 0, dartAt = 0.4, dartFrom = 'side', hemWidth = 1, hemSag = 0, hemSa = 4, nr } = args
   const { points, paths, Path, Point, store, sa, macro, part, snippets, Snippet } = sh
   cleanup(sh)
   macro('rmscalebox')
+  // Darts, fly and side zip end at a place on the body: under a deeper band they start lower, and are that much shorter
+  const lowered = store.get('trousers.lowered', 0)
+  const dartLength = args.dartLength > 0 ? Math.max(args.dartLength - lowered, 20) : 0
   const back = which === 'back'
   const out = back ? 1 : -1 // the outseam's side
 
@@ -538,7 +541,7 @@ export function draftTrouserLeg(sh, args) {
 
   // Side opening (Simons 1945, Diagram 39): a zip in the left outseam, its end notched `sideZip`
   // down the outseam from its top (the band's top when the band is cut on)
-  const { sideZip = 0 } = args
+  const sideZip = args.sideZip > 0 ? args.sideZip - lowered : 0
   if (sideZip > 0 && !straight) {
     points.sideZip = outseam.shiftAlong(Math.min(sideZip, outseam.length() * 0.6))
     snippets.sideZip = new Snippet('notch', points.sideZip)
@@ -569,7 +572,7 @@ export function draftTrouserLeg(sh, args) {
   // Fly: the stitching line, `fly` in from CF, curving into the crotch seam at `flyLength`
   const { fly = 0, flyLength = 0 } = args
   if (!back && fly > 0 && flyLength > 0) {
-    const L = Math.min(flyLength, crotch.length() * 0.9)
+    const L = Math.min(flyLength - lowered, crotch.length() * 0.9)
     const inward = wIn.angle(points.wOut)
     points.flyBottom = crotch.shiftAlong(L)
     points.flyTop = bandRise > 0 ? topIn.shift(inward, fly) : wIn.shift(inward, fly)

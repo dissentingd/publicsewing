@@ -57,6 +57,7 @@ Bermuda shorts, Tiana's Closet's elastic-waist Bermudas). Whether any is drafted
 checked.
 
 ## Changes and what isn't modelled
+- **The band's top is at the waist** (2026-12-27): the leg leaves the band's height, as on the suit trousers. Before, the band stood 10 to 25 mm above the waist.
 - **One length rule:** the leg is a share of the wearer's inseam, not Simons' ¼ in per inch of inseam.
   At his size they agree; on a child the shorts come out a little longer than his age-6 draft's 5 in.
 - **The back's flare:** Simons flares the back ⅝ in more than the front. Here the back's cut height
