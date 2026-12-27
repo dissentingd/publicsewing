@@ -1343,6 +1343,12 @@ export function sleeveGrain({ macro, Point, cap, from, side, hem }) {
   macro('grainline', { from: at(0.92), to: at(0.12) })
 }
 
+/** Take `depth` mm, a cuff's, off the hand end of a long sleeve, which keeps its width there. Never up to the underarm */
+export function shortenForCuff(points, depth) {
+  const by = Math.min(depth, (points.wristLeft.y - points.bicepsLeft.y) * 0.5)
+  for (const k of ['wristLeft', 'wristRight', 'centerWrist']) if (points[k]) points[k] = points[k].shift(90, by)
+}
+
 /**
  * Room to raise the arm: `by` mm more in a sleeve's underarm seam. The cap's lowest `share` on each side swings out and
  * up about its upper end, so the cap keeps its length and still fits the armhole. Bella's and Brian's front and back
@@ -1392,7 +1398,7 @@ function liftUnderarm({ points, paths, Path, Point }, by, share = 0.17) {
  * { above, width }, a strap's place round the sleeve, that far above the hem, caught in the underarm
  * seam; store `coat.sleeveStrap` { round, width }.
  */
-export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0, strap = () => null, lift = () => 0 }) {
+export function sleevePart({ name, after, options, enabled = () => true, lining = false, slit = () => 0, strap = () => null, lift = () => 0, cuff = () => 0 }) {
   return {
     name,
     from: librarySleeve,
@@ -1408,11 +1414,14 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         return part.hide()
       }
       const cut = slit(sh)
+      // A cuff's depth comes off the sleeve, so that the two together are the sleeve's length
+      const cuffed = cuff(sh)
+      if (cuffed > 0) shortenForCuff(points, cuffed)
       // A shortened sleeve's hem sits on the taper from the biceps to the full-length wrist, not at
       // the wrist's width (a short sleeve would not go over the arm). A cuffed one keeps the
       // wrist's: its cuff sets the size.
       const fullY = points.sleeveTop.y + sh.measurements.shoulderToWrist
-      if (cut <= 0 && points.wristRight.y < fullY && fullY > points.bicepsRight.y) {
+      if (cut <= 0 && cuffed <= 0 && points.wristRight.y < fullY && fullY > points.bicepsRight.y) {
         const t = (points.wristRight.y - points.bicepsRight.y) / (fullY - points.bicepsRight.y)
         const half = points.bicepsRight.x + (points.wristRight.x - points.bicepsRight.x) * Math.max(0, t)
         points.wristRight = points.wristRight.clone()
@@ -1429,7 +1438,7 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
         .line(points.wristLeft)
         .hide()
       paths.seam = paths.hemBase.join(paths.saBase).close().addClass('fabric')
-      const hemSa = cut > 0 ? 1 : 3
+      const hemSa = cut > 0 || cuffed > 0 ? 1 : 3
       if (sa) paths.sa = allowance(paths, Path, sa, null, hemSa).line(paths.hemBase.offset(sa * hemSa).start()).addClass('fabric sa')
       if (sa && raised > 0) {
         // (the cap turns inward where it was swung: trim the allowance there)

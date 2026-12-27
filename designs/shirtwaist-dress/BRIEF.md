@@ -22,6 +22,8 @@ work dress (WARDROBE_GAPS.md, "Shirtwaist / work dress").
 | Shirtwaist sleeve, Fig. 48 | 40–41 | fullness at the hand, cuff, opening |
 | Regulating the fullness of sleeves | 41–42 | cap ease |
 
+**Corrected 2026-12-27:** earlier versions made the sleeve too long, because the cuff's depth wasn't taken off it. The sleeve and cuff together are now about 3% longer than the arm. If you have an older pattern, draft it again or shorten the sleeve by the cuff's finished depth.
+
 ## Pieces
 - **Bodice** back (on the fold) and two fronts, opening down CF with buttons: to the waist.
 - **Skirt** back and front, each on the fold, gathered into the bodice at the waist.

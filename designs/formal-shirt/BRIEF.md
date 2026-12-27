@@ -57,6 +57,8 @@ blouse collar with large wings; ours is cut down to an evening shirt's (about 4 
   interfacing and links, but those are not separate drafted pieces. No button is sewn to it.
 - The shirt's existing ordinary front buttons remain; a separate stud front is not modelled.
 
+**Corrected 2026-12-27:** earlier versions made the sleeve too long, because the cuff's depth wasn't taken off it. The sleeve and cuff together are now about 3% longer than the arm. If you have an older pattern, draft it again or shorten the sleeve by the cuff's finished depth.
+
 ## Pieces
 
 The parent shirt's two fronts, back body and yoke, facings, two sleeves, collar stand and

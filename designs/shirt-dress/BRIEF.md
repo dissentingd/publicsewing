@@ -47,6 +47,8 @@ Values not marked as ours were set with the source as a guide.
 - **The waist seam sits below the waist** by the blousing, and the skirt's length runs from the seam, so the dress is that much longer than `skirtLength` alone.
 - The skirt's four buttonholes stop at two thirds of its length. Their number is fixed.
 
+**Corrected 2026-12-27:** earlier versions made the sleeve too long, because the cuff's depth wasn't taken off it. The sleeve and cuff together are now about 3% longer than the arm. If you have an older pattern, draft it again or shorten the sleeve by the cuff's finished depth.
+
 ## Pieces
 
 The dress shirt's front (cut 2), back yoke and back (on the fold), facing, collar stand and collar, sleeve, cuff, sleeve placket and optional breast pocket; skirt front (cut 2), skirt back (on the fold), skirt facing (cut 2) and tie belt (cut 2, joined at the back). With `shirtBand`: the two facings cut 1 each, for the button side, and the front band and skirt band (cut 1 each, interfaced).

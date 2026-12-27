@@ -71,6 +71,8 @@ shirt still opens all the way down; a pullover with a half placket would be anot
 - **The pocket mark is on both fronts** (the front is cut 2); the pocket is cut once, for the
   left.
 
+**Corrected 2026-12-27:** earlier versions made the sleeve too long, because the cuff's depth wasn't taken off it. The sleeve and cuff together are now about 3% longer than the arm. If you have an older pattern, draft it again or shorten the sleeve by the cuff's finished depth.
+
 ## Pieces
 Front (cut 2), back yoke and back body (on the fold), facing (cut 2), collar stand and collar
 (on the fold, cut 2 each, interfaced), sleeve (cut 2), cuff (cut 2, interfaced), sleeve
