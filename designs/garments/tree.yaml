@@ -46,7 +46,7 @@ nodes:
   shirtwaist-blouse: { name: Shirtwaist blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-turndown, sleeve-gathered, cuff-barrel], note: "The shirtwaist dress's bodice" }
   peasant-blouse: { name: Peasant blouse, parent: blouses, traits: [body-boxy, neck-gathered, gathers, sleeve-raglan], designs: [peasant-blouse], variants: [peasant-blouse.short-sleeves, peasant-blouse.drawstring] }
   bow-blouse: { name: Tie-neck blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-tie, sleeve-gathered, cuff-barrel] }
-  wrap-blouse: { name: Wrap blouse, parent: blouses, traits: [body-darted-bodice, neck-surplice, closure-wrap, sleeve-set-in], freesewing: [tina], note: "Queue M38" }
+  wrap-blouse: { name: Wrap blouse, parent: blouses, traits: [body-darted-bodice, neck-surplice, closure-wrap, gathers, waist-seam, sleeve-set-in], designs: [wrap-top], variants: [wrap-top.cropped, wrap-top.sleeveless], freesewing: [tina] }
   shell-top: { name: Shell top, parent: blouses, traits: [body-darted-bodice, neck-round, sleeveless], designs: [shell-top], variants: [shell-top.square] }
   smock-top: { name: Smock, parent: blouses, traits: [body-yoke, yoke-front, gathers, sleeve-gathered, cuff-band], designs: [childrens-smock] }
   choli-t: { name: Choli (saree blouse), parent: blouses, traits: [body-darted-bodice, sleeve-short, closure-buttons], designs: [choli], variants: [choli.square, choli.sleeveless], note: "Bella blouse interpretation inspired by CBSE" }
@@ -54,7 +54,7 @@ nodes:
   jeogori: { name: Jeogori, parent: blouses, research: true }
   huipil: { name: Community-specific huipil, parent: blouses, research: true, note: "Identify community and region; document weaving and assembly separately" }
   unku: { name: Community-specific unku, parent: blouses, research: true }
-  tunic-top: { name: Tunic top, parent: blouses, traits: [body-yoke, neck-split, hem-side-slits], note: "Queue M27 is a knit one" }
+  tunic-top: { name: Tunic top, parent: blouses, traits: [body-yoke, neck-split, hem-side-slits], note: "Woven; the knit one is built (`knit-tunic`)" }
 
   knit-tops: { name: Knit tops, parent: upper }
   t-shirt-t: { name: T-shirt, parent: knit-tops, traits: [body-knit, neck-round, sleeve-set-in], designs: [t-shirt], knit: true, note: "Built by another agent; to be reviewed", freesewing: [teagan] }
@@ -66,6 +66,7 @@ nodes:
   turtleneck-top: { name: Turtleneck, parent: knit-tops, traits: [body-knit, neck-raised], knit: true, designs: [turtleneck], variants: [turtleneck.mockNeck] }
   tank-top: { name: Tank top, parent: knit-tops, traits: [body-knit, sleeveless, neck-scoop], knit: true, freesewing: [aaron] }
   cardigan: { name: Cardigan, parent: knit-tops, traits: [body-knit, closure-buttons, neck-v, cuff-rib], knit: true, designs: [cardigan], variants: [cardigan.plain] }
+  knit-tunic: { name: Yoked knit tunic, parent: knit-tops, traits: [body-knit, body-yoke, neck-square, gathers, waist-elastic, sleeveless], knit: true, designs: [tunic-top], variants: [tunic-top.smock] }
   track-jacket: { name: Track jacket, parent: knit-tops, traits: [body-knit, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], knit: true, designs: [track-jacket], variants: [track-jacket.high-collar, track-jacket.hemmed] }
   fleece-jacket: { name: Fleece jacket, parent: knit-tops, traits: [body-knit, sleeve-raglan, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], knit: true, designs: [fleece-jacket], variants: [fleece-jacket.midlayer] }
 

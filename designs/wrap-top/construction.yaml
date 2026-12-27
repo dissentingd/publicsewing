@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: wrap-top
+steps:
+  - { order: 1, action: gather fronts onto midriffs, pieces: [1, 3], seams: [G], stitches: [GS] }
+  - { order: 2, action: sew darts and centre back, pieces: [2], seams: [D], stitches: [SS] }
+  - { order: 3, action: join shoulders, seams: [A], stitches: [SS] }
+  - { order: 4, action: join peplum to fronts and back, pieces: [4, 5], seams: [W], stitches: [SS], whenAny: [peplum] }
+  - { order: 5, action: side seams with opening for tie, seams: [B], stitches: [SS] }
+  - { order: 6, action: set sleeves or bind armholes, pieces: [6], seams: [C, F], stitches: [SS] }
+  - { order: 7, action: hem peplum and sleeves, or face waist, seams: [H], stitches: [HS] }
+  - { order: 8, action: bind front edges and neck, and attach ties, pieces: [7], seams: [N, T], stitches: [BD, SS] }

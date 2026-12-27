@@ -33,8 +33,11 @@ for (const id of only(readdirSync(root).filter(offers))) {
     const named = (end) => Object.keys(parts).find((k) => k.endsWith(end) && !parts[k].hidden)
     const names = { back: named('.back'), front: named('.front'), sleeve: named('.sleeve') }
     const store = checkClean(pattern)
-    checkBodice(pattern, names)
-    return { b: parts[names.back], f: parts[names.front], store }
+    // A front cut over a midriff has given it the side seam's foot, and its darts to the gathers: its own test checks
+    // the seams with these settings (the wrap top's)
+    const midriff = Boolean(named('.midriff'))
+    if (!midriff) checkBodice(pattern, names)
+    return { b: parts[names.back], f: parts[names.front], store, midriff }
   }
   for (const [set, measurements] of Object.entries(sets)) {
     test(`${id}: figure settings at ${set}`, () => {
@@ -51,7 +54,7 @@ for (const id of only(readdirSync(root).filter(offers))) {
         near(plain.f.points.cfNeck.y - d.f.points.cfNeck.y, scale * (fitChest + Math.max(0, -fitStance)), scale * 0.004, at('CF neck'))
         // Below the armhole's middle nothing moves
         for (const p of ['armhole', 'armholePitch', 'dartTip', 'waistSide', 'waistCenter']) near(d.b.points[p].dist(plain.b.points[p]), 0, 0.01, at(`back ${p}`))
-        for (const p of ['armhole', 'armholePitch', 'bust', 'bustDartTop', 'bustDartBottom', 'sideHem']) near(d.f.points[p].dist(plain.f.points[p]), 0, 0.01, at(`front ${p}`))
+        for (const p of ['armhole', 'armholePitch', 'bust', ...(d.midriff ? ['midriffSide'] : ['bustDartTop', 'bustDartBottom', 'sideHem'])]) near(d.f.points[p].dist(plain.f.points[p]), 0, 0.01, at(`front ${p}`))
         // The armhole runs smoothly through its middle
         for (const { points: q } of [d.b, d.f]) near(Math.abs(((q.armholePitchCp1.angle(q.armholePitch) - q.armholePitch.angle(q.armholePitchCp2) + 540) % 360) - 180), 0, 0.5, at('armhole curve'))
         for (const which of ['back', 'front']) {
