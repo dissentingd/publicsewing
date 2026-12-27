@@ -964,7 +964,7 @@ designs:
     family: skirt
     cloth: "A soft woven that drapes, such as crêpe, light wool or viscose. The hem is very wide, so it takes a lot of cloth: check the width before you buy."
     mark: "Copy the notches and the end of the zip."
-    scrap: "Turn a narrow hem on a curved edge. A wide hem won't lie flat on this skirt."
+    scrap: "Turn a narrow hem on a curved edge, and round a point if your hem has them. A wide hem won't lie flat on this skirt."
   tunic-skirt:
     family: skirt
     noun: overskirt
