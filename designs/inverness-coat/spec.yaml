@@ -30,6 +30,10 @@ options:
   collarWidth: { pct: 24 } # text: 3 1/4 in high, on approximately 13.5 in neck
   collarSpring: { pct: 2 } # text: 1/4 in spring at the outer edge
   collarPoint: { pct: 0 } # closed turn collar
+  # The box coat's figure settings, not tried under the shoulder cape
+  fitStance: { menu: false }
+  fitBack: { menu: false }
+  fitChest: { menu: false }
   fallCurve: { deg: 0, menu: false } # it closes at the neck, with the source's spring
   collarEnd: { pct: 0, menu: false }
   sleeveCut: { dflt: simple, list: [simple], menu: false }

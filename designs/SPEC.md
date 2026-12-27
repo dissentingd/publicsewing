@@ -8,7 +8,7 @@ by named operations. [chore-coat/spec.yaml](chore-coat/spec.yaml) is the plaines
 
 | Key | What |
 |---|---|
-| `about` | The design's data: `id` (prefixes its piece names), `name`, `category` (its section on the site's Designs page and sidebar: one of `lib/categories.mjs`), `description`, `difficulty`, `tags`, `techniques`, `version`, `source` (book, figure, corpus folder id), `preview` (the measurement set of the pattern-pieces preview on its site page, default `cisMaleAdult38`; `tools/preview.mjs`). `sizes: babies` or `adults` limits who it is for: `adults` leaves the children's sets out of the pattern tool and the variants test. |
+| `about` | The design's data: `id` (prefixes its piece names), `name`, `category` (its section on the site's Designs page and sidebar: one of `lib/categories.mjs`), `description`, `difficulty`, `tags`, `techniques`, `version`, `source` (book, figure, corpus folder id), `preview` (the measurement set of the pattern-pieces preview on its site page, default `cisMaleAdult38`; `tools/preview.mjs`). `sizes: babies` or `adults` limits who it is for: `babies` offers only the baby and toddler sets in the pattern tool, and `adults` leaves the children's out; the variants test follows them. |
 | `block` | The FreeSewing block it starts from: `brian`, `bent`, `titan`, `breanna`, `sarah`, `bella`, `bibi`, `noble` (`blocks/`). A flat-cut design (the jumpsuit) names one but drafts no piece from it. |
 | `options` | Every option, with the source's number as its default. An option with a block option's name replaces it (the gored skirt sets Sarah's `length`, and hides Sarah's unused options by leaving out `menu`). `{ pct, min, max, of: chest, menu }` is a percentage (of a measurement with `of`); `{ count, min, max }`, `{ bool }` and `{ dflt, list }` as in FreeSewing. The pattern tool labels options from [labels.yaml](labels.yaml) by name (`npm test` checks every shown option has one); `title:` and `description:` on an option override that label for this design. |
 | `pieces` | The pattern pieces, in order (below). |
@@ -142,6 +142,7 @@ type's `if:` is an expression over options; when it is false the piece is left o
 
 A design on Bella can offer `fitStance`, `fitBack` and `fitChest` too (not `fitMeasured`: Bella's front is always its own length).
 The darts, side seams and waist stay as drafted. `test/fit-bodice.test.mjs` finds and checks each design that does.
+So can a jacket on Breanna: `jacketBase` makes the changes to what it reads from the block (`test/fit-jacket.test.mjs`).
 
 A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the
 front its own measured length, only by defining them: its front takes them, and with `fitMeasured` the optional measurement

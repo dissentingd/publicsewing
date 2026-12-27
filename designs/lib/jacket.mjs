@@ -16,6 +16,7 @@
 // FreeSewing's two-part sleeve under `library.*`.
 import { title } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
+import { fitJacket } from '../blocks/fit.mjs'
 import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
@@ -62,7 +63,8 @@ function darts(points, side) {
 }
 
 /**
- * Read one side of Breanna (after its own draft) into the store as `jacket.raw.<side>`.
+ * Read one side of Breanna (after its own draft) into the store as `jacket.raw.<side>`, with the figure
+ * settings (blocks/fit.mjs) a design offers made to it.
  * `style` 'princess' needs a waist dart on both sides and a shoulder dart on the front; 'box'
  * needs only the front's waist dart (pivoted into the neck later) and no back dart.
  * `backWaistWidth` (mm) moves the back dart toward CB, keeping its intake and upper shoulder
@@ -119,7 +121,7 @@ export function draftJacketBase(sh, { side, backSeamAt = 0.5, backWaistWidth = 0
     raw.upper.s = raw.upper.c
   }
   for (const p in paths) delete paths[p]
-  store.set(`jacket.raw.${side}`, raw)
+  store.set(`jacket.raw.${side}`, fitJacket(sh, raw, side, points.armholePitch))
   return part
 }
 
