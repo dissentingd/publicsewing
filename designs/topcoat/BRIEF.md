@@ -35,7 +35,7 @@ welts, a turn-down collar and two-piece sleeves. Our defaults are guided by its 
 5. Attach the under collar at E to the neckline and the top collar to the facings; sew the F facings to the front edges, turn and press.
 6. Sew each sleeve's G front and H back seam, then set it at D into the armhole, easing the cap.
 7. Make the lining: add the inside pocket, join front, side and back linings with a CB ease pleat, make and set sleeve linings, then bag to the coat and finish around the vent.
-8. Finish the J body and sleeve hems; work BH buttonholes on the right front and attach buttons opposite.
+8. Finish the J body and sleeve hems; work BH buttonholes on the wearer's left front (men's; right for women's) and attach buttons opposite.
 
 ## Changes and what isn't modelled
 - **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
