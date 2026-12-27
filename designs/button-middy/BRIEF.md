@@ -67,6 +67,8 @@ Size 6 on USDA `usdaBoyC6`: chest 26 in, seat 26, neck 12¼, wrist 5½, waist to
   about 5½, so the two points meet when the neck is buttoned.
 - **No trim, tie or shield.**
 
+**Corrected 2026-12-27:** earlier versions made the sleeve too long, because the cuff's depth wasn't taken off it. The sleeve and cuff together are now about 3% longer than the arm. If you have an older pattern, draft it again or shorten the sleeve by the cuff's finished depth.
+
 ## Pieces
 Front (cut 2), back (on the fold), facing, collar (on the fold, cut 2), sleeves, cuffs, sleeve
 plackets, belt.

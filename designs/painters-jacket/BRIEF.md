@@ -48,6 +48,8 @@ Reference size `cisMaleAdult38`; Vincent drafts a 36 breast.
   sleeve.
 - The sleeve opening, cuff fit and lap are ours: Vincent gives no dimensions.
 
+**Corrected 2026-12-27:** earlier versions made the sleeve too long, because the cuff's depth wasn't taken off it. The sleeve and cuff together are now about 3% longer than the arm. If you have an older pattern, draft it again or shorten the sleeve by the cuff's finished depth.
+
 ## Pieces
 Back (on the fold), fronts, facing, collar, sleeves, cuffs, sleeve plackets, breast pocket, lower pockets.
 

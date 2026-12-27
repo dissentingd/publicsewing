@@ -20,25 +20,27 @@ options:
   dressLength: { pct: 45, min: 30, max: 80, of: waistToFloor, menu: style }
   princessFlare: { pct: 5, min: 0, max: 15, of: seat, menu: style }
   sideFlare: { pct: 8, min: 0, max: 20, of: seat, menu: style }
+  # A hollow lower back, as the princess dress
+  fitSway: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   zipLength: { pct: 60, min: 30, max: 100, of: waistToSeat, menu: style }
 
 pieces:
   backInside:
     from: noble.backInside
     hide: tree
-    options: [dressLength, princessFlare, zipLength, backTopDrop]
-    measurements: [waistToFloor, waistToSeat, seat, chest]
+    options: [dressLength, princessFlare, zipLength, backTopDrop, fitSway]
+    measurements: [waistToFloor, waistToSeat, seat, chest, hpsToWaistBack]
     ops:
-      - princessDress: { panel: backInside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare, zip: waistToSeat * zipLength }
+      - princessDress: { panel: backInside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare, zip: waistToSeat * zipLength, sway: hpsToWaistBack * fitSway }
       - straplessPanel: { panel: backInside, backTopDrop: chest * backTopDrop }
       - brand: { nr: 1, title: backInside }
   backOutside:
     from: noble.backOutside
     hide: tree
-    options: [dressLength, princessFlare, sideFlare, backTopDrop]
-    measurements: [waistToFloor, seat, chest]
+    options: [dressLength, princessFlare, sideFlare, backTopDrop, fitSway]
+    measurements: [waistToFloor, seat, chest, hpsToWaistBack]
     ops:
-      - princessDress: { panel: backOutside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare, sideFlare: seat * sideFlare }
+      - princessDress: { panel: backOutside, length: waistToFloor * dressLength, princessFlare: seat * princessFlare, sideFlare: seat * sideFlare, sway: hpsToWaistBack * fitSway }
       - straplessPanel: { panel: backOutside, backTopDrop: chest * backTopDrop }
       - brand: { nr: 2, title: backOutside }
   frontInside:

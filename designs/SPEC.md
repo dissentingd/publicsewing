@@ -55,7 +55,9 @@ waistband or fly shield, its grain along its length; its size goes to `trousers.
 `tunic` (Schorr's radial half panel from `tunicLayout`, cut twice with a central dart and matched front and back seams; store `skirt.tunic.seams`),
 `frontLining` and `backLining` (a Brian coat's lining, `from` the front or the back; the back
 takes `width:`, its back-neck facing's, and `pleat:`; `sleeve` takes `lining:` too, and
-`slit:` (a cuffed sleeve's opening, its length; store `coat.sleeve.slit` and `.hem`)),
+`slit:` (a cuffed sleeve's opening, its length; store `coat.sleeve.slit` and `.hem`),
+`cuff:` (the finished depth of the cuff sewn to it, taken off its length, so that the two together are the sleeve's length; `yokeSleeve` takes it too),
+and `lift:` (mm more in the underarm seam, for raising the arm; the cap keeps its length)),
 `body3FrontLining` and `body3BackLining` (the same on a three-piece body, `from` its front or
 back; the front takes `pocket:`, an inside breast pocket's opening length, its welt and bag the
 `welt`/`weltBag` pieces with `store: blouse.insideWelts`; `sideBody` and `library` take
@@ -143,6 +145,8 @@ type's `if:` is an expression over options; when it is false the piece is left o
 A design on Bella can offer `fitStance`, `fitBack` and `fitChest` too (not `fitMeasured`: Bella's front is always its own length).
 The darts, side seams and waist stay as drafted. `test/fit-bodice.test.mjs` finds and checks each design that does.
 So can a jacket on Breanna: `jacketBase` makes the changes to what it reads from the block (`test/fit-jacket.test.mjs`).
+
+`fitSway`, a sway back, is `princessDress`'s `sway` (mm) on its back panels, and `jacketLayout`'s on jackets with an under-arm panel: a wedge out at the waist, deepest at the centre back seam.
 
 A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the
 front its own measured length, only by defining them: its front takes them, and with `fitMeasured` the optional measurement

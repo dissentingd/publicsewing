@@ -9,7 +9,7 @@
 import { stripGrain } from './grain.mjs'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
-import { cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
+import { shortenForCuff, cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
 import { bellSleeve, capSleeve, capSleeveStart } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
@@ -556,20 +556,23 @@ export function neckBandPart({ name, after, nr }) {
 }
 
 /** Sleeve: FreeSewing's fitted sleeve, long or short, its hem gathered into a band */
-export function yokeSleevePart({ name, after, nr }) {
+export function yokeSleevePart({ name, after, nr, cuff = () => 0 }) {
   return {
     name,
     from: librarySleeve,
     after,
     hide: hidePresets.HIDE_TREE,
     options: { libraryFitSleeve: true },
-    draft: ({ points, paths, Path, Point, store, sa, snippets, Snippet, macro, options, measurements, part }) => {
+    draft: (sh) => {
+      const { points, paths, Path, Point, store, sa, snippets, Snippet, macro, options, measurements, part } = sh
       for (const p in paths) if (p !== 'sleevecap') delete paths[p]
       for (const s in snippets) if (!s.toLowerCase().includes('notch')) delete snippets[s]
       if (options.sleeves === 'none') {
         macro('rmtitle')
         return part.hide()
       }
+      // A deep cuff's depth comes off a long sleeve (`cuff`, mm)
+      if (options.sleeves === 'long' && cuff(sh) > 0) shortenForCuff(points, cuff(sh))
       if (options.sleeves === 'short') {
         // Cut across at the short length, keeping the underarm lines
         // ...but always below the cap (a big cap can be deeper than the short length)

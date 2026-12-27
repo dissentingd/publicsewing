@@ -71,6 +71,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `bodysuit` | Close jersey bodysuit with sleeves and a snapped crotch; leotard variant | Aldrich 2015 (method inspired) |
 | `wrap-top` | Crossing top gathered under the bust over a shaped midriff, with a peplum and ties | Aldrich 2015 (method inspired) |
 | `tunic-top` | Jersey top gathered into a square yoke, with elastic below the waist; flared smock variant with sleeves | Aldrich 2015 (method inspired) |
+| `shirt-jacket` | Hip-length overshirt with yokes, a shirt collar, buttoned cuffs and flapped chest pockets | Aldrich 2006 (method inspired) |
 | `boxer-shorts` | Loose woven boxers with an elastic casing, curved hem and optional front patch pockets; no fly | Aldrich 2006 (inspired by) |
 | `leggings` | Four-way stretch leggings with a one-piece leg and folded elastic waist | Cole 2016 (method inspired) |
 | `sleepsuit` | Cuffed infant sleepsuit with gusset and snap openings | Aldrich 2009 (method inspired) |

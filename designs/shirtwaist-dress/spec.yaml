@@ -47,6 +47,8 @@ pieces:
   backBody: { name: backSkirt, part: yokePiece, after: [backBase, frontBase], side: back, piece: body, nr: 2, label: backSkirt, cut: 1 }
   frontYoke: { name: frontBodice, part: yokePiece, after: [backBase, frontBase], side: front, piece: yoke, nr: 3, label: frontBodice, cut: 1 }
   backYoke: { name: backBodice, part: yokePiece, after: [backBase, frontBase], side: back, piece: yoke, nr: 4, label: backBodice, cut: 1 }
+  # Less its deep cuff, all but a little blousing
+  sleeve: { part: yokeSleeve, after: [backBase, frontBase], nr: 5, cuff: wrist * sleeveBand - shoulderToWrist * 0.03 }
   sleeveBand: { name: cuff, part: sleeveBand, after: sleeve, nr: 6 }
   neckBand: { name: collar, part: neckBand, after: [backBase, frontBase], nr: 8 }
   sleevePlacket: { part: sleevePlacket, after: sleeve, nr: 9, width: 0.2 }

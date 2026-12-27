@@ -940,6 +940,12 @@ options:
       Makes the front longer or shorter between the neck and the middle of the armhole. Lower it if spare cloth lies in a
       fold across the upper chest, and raise it if the front pulls up. Measure your front length first: the pattern
       follows it when it's entered.
+  fitSway:
+    title: Sway back
+    description: >
+      For a hollow lower back, where spare cloth folds across the back of the waist. Raise it to take length out at the
+      centre back, tapering to nothing toward the sides; below 0 lets length in. As a share of the back length to the
+      waist; 1% is about half a centimetre. A back cut on the fold gets a centre back seam.
   collarEnd:
     title: Collar end
     description: >
@@ -1776,6 +1782,7 @@ parts:
   lowerPocket: Lower pocket
   pencilPocket: Pencil pocket
   breastFlap: Breast pocket flap
+  hipPocket: Hip pocket
   lowerFlap: Lower pocket flap
   breastWelt: Breast welt
   insideWelt: Inside pocket welt

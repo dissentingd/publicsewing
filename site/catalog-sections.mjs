@@ -12,7 +12,7 @@ const list = (id, label, designs, was) => section(id, label, part(id, null, desi
 
 export const designGroups = [
   { id: 'coats-jackets', label: 'Coats & jackets', image: 'balmacaan', was: ['outer-layers'], sections: [
-    list('everyday-outerwear', 'Everyday', `barbers-coat boys-work-coat chore-coat devon field-jacket hunting-coat jett painters-jacket pantry-jacket scout-coat shop-coat`, 'everyday-jackets'),
+    list('everyday-outerwear', 'Everyday', `barbers-coat boys-work-coat chore-coat devon field-jacket hunting-coat jett painters-jacket pantry-jacket scout-coat shirt-jacket shop-coat`, 'everyday-jackets'),
     section('weather-outerwear', 'Cold & wet weather',
       part('winter-coats', 'Warm', `carlita carlton duffle-coat mackinaw peacoat quilted-jacket reefer ulster winter-coat womens-peacoat`),
       part('rain-wind-jackets', 'Rain & wind', `anorak harrington-jacket raincoat trench-coat windbreaker`, 'protective-coats'),

@@ -51,6 +51,8 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # A hollow lower back, taken out across the back panels at the waist (lib/jacket.mjs, `sway`); ours
+  fitSway: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # Style
   lengthBelowWaist: { pct: 42, min: 20, max: 70, menu: style } # x waistToFloor; 17" of ~40"
   buttonExtension: { pct: 3.2, min: 2, max: 6, of: chest, menu: style } # the 1 1/4" lap
@@ -101,7 +103,7 @@ pieces:
     after: [backBase]
     hide: { self: true, from: true, inherited: true }
     options: all
-    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
+    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront, hpsToWaistBack]
     let:
       # Half the seat less half the waist, with ease; the CB and under-arm seams take their
       # shares of it, scaled down where that would leave less than about 6% ease round the waist (Breanna's waist comes out a few % under its waistEase)
@@ -128,6 +130,7 @@ pieces:
           cb:
             waist: d * cbSuppression * k
             hip: waist * cbSeat # (`waist` here is the entry above: the CB suppression)
+          sway: hpsToWaistBack * fitSway
           facing: chest * facingWidth
           backFacing: chest * backFacingDepth
           lining: lining

@@ -103,6 +103,7 @@ pieces:
     after: front
     options: [sleeveLengthBonus, sleeveSlit, cuffFit, cuffDepth, cuffLap]
     slit: wrist * sleeveSlit
+    cuff: wrist * cuffDepth # the sleeve and cuff together are the sleeve's length
   cuff: { part: cuff, after: sleeve, nr: 13, length: wrist * (1 + cuffFit), depth: wrist * cuffDepth, lap: wrist * cuffLap }
   sleevePlacket: { part: sleevePlacket, after: sleeve, nr: 14, store: coat.sleeve, width: 0.15 }
 

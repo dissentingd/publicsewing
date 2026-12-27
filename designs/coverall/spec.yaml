@@ -122,6 +122,8 @@ pieces:
   sidePocketBag: { part: weltBag, after: trouserFront, key: side, store: trousers.pockets, nr: 14, if: sidePockets }
   flyShield: { part: strip, after: trouserFront, nr: 15, fold: true, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
   flyFacing: { part: strip, after: trouserFront, nr: 16, length: trousers.front.fly + 20, width: trousers.front.flyWidth * 1.3 }
+  # The shirt's sleeve, less the cuff's depth
+  sleeve: { prefix: barberscoat, part: sleeve, after: front, options: [sleeveLengthBonus, cuffDepth], cuff: wrist * cuffDepth }
   cuff: { part: cuff, after: sleeve, nr: 17, length: wrist * (1 + cuffFit), depth: wrist * cuffDepth, lap: wrist * cuffLap }
 
 variants:
