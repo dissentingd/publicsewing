@@ -15,6 +15,8 @@ about:
   preview: cisMaleAdult32 # nearest available waist to Simons' 28 in size 14; its seat is larger
 
 options:
+  fitThigh: { bool: false, menu: false } # tried on the suit trousers first
+  thighEase: { menu: false }
   legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false }
   turnUpDepth: { menu: false }

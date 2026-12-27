@@ -19,6 +19,8 @@ about:
   preview: cisFemaleAdult30
 
 options:
+  fitThigh: { bool: false, menu: false } # tried on the suit trousers first
+  thighEase: { menu: false }
   # The contour fit: very little ease at the seat
   seatEase: { pct: 1.5 }
   waistEase: { pct: 4 }

@@ -646,6 +646,15 @@ options:
   turnUpDepth:
     title: Turn-up depth
     description: Depth of the cuff when finished, as a share of waist to floor.
+  fitThigh:
+    title: Fit my thigh
+    description: >
+      Adds room at the top of the leg if it's too close for your thigh measurement: some at the crotch point and some at the
+      side. Without it the leg follows your seat, and a note in the Flags menu says if it looks tight. If there's already enough
+      room, or no thigh measurement, nothing changes.
+  thighEase:
+    title: Least thigh room
+    description: The least room round the thigh when "Fit my thigh" is on, as a share of the thigh.
   legStance:
     title: Leg stance
     description: >
