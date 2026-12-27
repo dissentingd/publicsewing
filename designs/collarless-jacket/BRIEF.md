@@ -57,7 +57,7 @@ Proposed making-up order for this unsewn draft. Letters are the seam and placeme
 2. Sew the M centre-back seam. Join the side panels (3) to the back (2) at PB and to the fronts (1) at PF, easing over the bust. Clip the curves and press the seams open.
 3. Sew the A shoulder seams.
 4. For a peplum, join its fronts (11) and back (12) at the S side seams, in fabric and again in lining. Sew the two layers together round the hem and front edges, and turn them out. Sew the peplum to the jacket at W.
-5. Sew the F seams of the sleeves (4). Ease the caps between the notches and set the sleeves at C: the single notch meets the front seam, the double notch the back seam, and the top notch the shoulder.
+5. Sew the F seams of the sleeves (4). Ease the caps between the notches and set the sleeves at C: the plain notch meets the front seam, the one drawn as a crossed circle the back seam, and the top notch the shoulder.
 6. Make up the lining (7, 8 and the lining side panels and sleeves), with the pleat at its centre back. Join it to the facings (5) and the back-neck facing (6).
 7. Sew the facings to the jacket at E, round the neck, down the fronts and round the lower corners. Trim, clip and turn.
 8. Finish the H hems with the lining over them. On a peplum jacket, turn in the lining at the waist and stitch it over the W seam. Work the BH buttonholes on the right front and sew on the buttons.
