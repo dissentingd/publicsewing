@@ -79,4 +79,4 @@ plackets, belt.
 5. Bind the sleeve openings. Set sleeves at C, then close the F underarm and B side seams in one.
 6. Pleat the sleeve fullness into the cuffs and attach the cuff buttons and buttonholes.
 7. Button the front. Tuck or gather the H hem evenly into the belt, front and back alike; sew the belt on and finish it inside.
-8. Work the BH buttonholes down the right front and at the belt end; attach buttons on the left.
+8. Work the BH buttonholes down the wearer's left front (boys'; right for girls') and at the belt end; attach buttons opposite.

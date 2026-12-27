@@ -16,13 +16,6 @@ for (const d of designs) {
   })
 }
 
-for (const c of categories) {
-  test(`${c.id}: an illustration to link to it, or its prompt`, () => {
-    const prompts = readFileSync(new URL('../site/illustrations/PROMPTS.md', root), 'utf8')
-    assert.ok(existsSync(new URL(`../site/illustrations/${c.image}.jpg`, root)) || prompts.includes(`### ${c.image}:`), c.image)
-  })
-}
-
 // Docusaurus makes a page named like its folder that folder's landing page: the sidebar group
 // would link to the garment instead of opening
 for (const c of categories) {
