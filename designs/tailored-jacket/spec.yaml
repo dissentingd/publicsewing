@@ -37,6 +37,8 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # A hollow lower back, taken out across the back panels at the waist (lib/jacket.mjs, `sway`); ours. The back then has a CB seam
+  fitSway: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # Style
   lengthBelowWaist: { pct: 42, min: 20, max: 70, menu: style } # x waistToFloor; 17" of ~40"
   buttonExtension: { pct: 3.2, min: 2, max: 6, of: chest, menu: style } # the 1 1/4" lap
@@ -94,7 +96,7 @@ pieces:
     after: [backBase]
     hide: { self: true, from: true, inherited: true }
     options: all
-    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront]
+    measurements: [chest, waist, seat, waistToSeat, waistToFloor, neck, hpsToWaistFront, hpsToWaistBack]
     ops:
       - jacketBase: { side: front }
       - jacketLayout:
@@ -109,6 +111,7 @@ pieces:
           lapelWidth: neck * lapelWidth
           gorgeAt: gorgeAt
           peak: lapelStyle == 'peak'
+          sway: hpsToWaistBack * fitSway
           facing: chest * facingWidth
           backFacing: chest * backFacingDepth
           lining: lining
@@ -221,6 +224,10 @@ patternMap:
         - { part: sideFront, between: [seamTop, shoulder] }
         - { part: back, between: [hps, seamTop] }
         - { part: sideBack, between: [seamTop, shoulder] }
+    CB:
+      name: centre back seam (with a sway back)
+      stitch: SS
+      at: [{ part: back, between: [cbNeck, cbWaist], optional: true }] # cbWaist is only there when the back is a pair
     B:
       name: side seam
       stitch: SS

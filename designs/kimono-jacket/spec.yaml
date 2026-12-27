@@ -16,6 +16,7 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  fitSway: { menu: false } # the tailored jacket's only
   # The overarm's angle, below level, measured off p. 41: back 29 to 37, front 43 to 46
   kimonoAngleBack: { deg: 21.5, min: 10, max: 40, menu: style }
   kimonoAngle: { deg: 33, min: 15, max: 50, menu: style, title: Sleeve angle at the front, description: "How far the front's sleeve line falls below level, in degrees." }
@@ -127,6 +128,7 @@ patternMap:
         - { part: sideBack, between: [underarm, hemSide] }
         - { part: sideFront, between: [underarm, wristUnder] }
         - { part: sideBack, between: [underarm, wristUnder] }
+    CB: null
     C: null
     F: null
     G: null

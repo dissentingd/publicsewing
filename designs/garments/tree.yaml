@@ -113,7 +113,7 @@ nodes:
   quilted: { name: Quilted jacket, parent: casual-jackets, traits: [body-boxy, quilting, hood, closure-buttons, pocket-welt], designs: [quilted-jacket] }
   bomber: { name: Bomber (flight) jacket, parent: casual-jackets, traits: [body-boxy, closure-zip-front, sleeve-set-in, cuff-rib, waistband-jacket, pocket-welt, lining], note: "Rib parts are knit. Usually zipped; Jett closes with buttons or snaps (a letterman front)", freesewing: [jett] }
   harrington: { name: Harrington jacket, parent: casual-jackets, traits: [body-boxy, sleeve-raglan, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], designs: [harrington-jacket], variants: [harrington-jacket.relaxed] }
-  safari: { name: Safari jacket, parent: casual-jackets, traits: [body-boxy, collar-convertible, pocket-cargo, belt, closure-buttons], note: "Queue M40" }
+  safari: { name: Safari jacket, parent: casual-jackets, traits: [body-boxy, collar-convertible, pocket-cargo, belt, closure-buttons, vent-back], designs: [safari-jacket], variants: [safari-jacket.short-sleeves, safari-jacket.back-belt] }
   shacket: { name: Shirt jacket (shacket or overshirt), parent: casual-jackets, traits: [body-boxy, yoke-shirt-back, collar-shirt, closure-buttons, pocket-patch-flap, cuff-barrel], designs: [shirt-jacket], variants: [shirt-jacket.hip-pockets] }
   haori: { name: Haori, parent: casual-jackets, research: true }
 
@@ -125,6 +125,7 @@ nodes:
   mackinaw-t: { name: Mackinaw, parent: peacoats, traits: [body-boxy, closure-double-breasted, collar-shawl, pocket-patch-flap, belt], designs: [mackinaw] }
   overcoats: { name: Overcoats, parent: coats }
   overcoat-t: { name: Overcoat, parent: overcoats, traits: [body-boxy, closure-buttons, collar-notched, vent-back, lining], designs: [overcoat, box-overcoat, topcoat], freesewing: [carlita] }
+  swing-coat-t: { name: Swing coat, parent: overcoats, traits: [body-flat, sleeve-raglan, collar-turndown, closure-buttons, pocket-on-seam], designs: [swing-coat], variants: [swing-coat.jacket, swing-coat.bracelet-sleeves] }
   fitted-overcoat-t: { name: Fitted (Chesterfield) overcoat, parent: overcoats, traits: [body-three-piece, closure-buttons, collar-notched, vent-back, lining], designs: [fitted-overcoat] }
   ulster-t: { name: Ulster, parent: overcoats, traits: [body-boxy, closure-double-breasted, collar-notched, belt], designs: [ulster] }
   balmacaan-t: { name: Balmacaan, parent: overcoats, traits: [body-boxy, sleeve-raglan, collar-stand, closure-buttons], designs: [balmacaan, mantle] }

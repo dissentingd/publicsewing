@@ -12,14 +12,14 @@ const list = (id, label, designs, was) => section(id, label, part(id, null, desi
 
 export const designGroups = [
   { id: 'coats-jackets', label: 'Coats & jackets', image: 'balmacaan', was: ['outer-layers'], sections: [
-    list('everyday-outerwear', 'Everyday', `barbers-coat boys-work-coat chore-coat devon field-jacket hunting-coat jett painters-jacket pantry-jacket scout-coat shirt-jacket shop-coat`, 'everyday-jackets'),
+    list('everyday-outerwear', 'Everyday', `barbers-coat boys-work-coat chore-coat devon field-jacket hunting-coat jett painters-jacket pantry-jacket safari-jacket scout-coat shirt-jacket shop-coat`, 'everyday-jackets'),
     section('weather-outerwear', 'Cold & wet weather',
       part('winter-coats', 'Warm', `carlita carlton duffle-coat mackinaw peacoat quilted-jacket reefer ulster winter-coat womens-peacoat`),
       part('rain-wind-jackets', 'Rain & wind', `anorak harrington-jacket raincoat trench-coat windbreaker`, 'protective-coats'),
       part('capes-wraps', 'Capes', `cape cape-overcoat dolman-cape inverness-coat mantle`)),
     section('smart-outerwear', 'Smart & formal',
       part('suit-jackets', 'Suits', `boys-suit-jacket collarless-jacket double-dart-jacket fitted-jacket jaeger kimono-jacket norfolk-jacket sack-coat suit-jacket tailored-jacket`, 'dress-jackets'),
-      part('overcoats', 'Overcoats', `balmacaan box-overcoat fitted-overcoat girls-coat overcoat princess-coat skirt-coat surtout three-piece-long-coat topcoat womens-box-coat`, 'everyday-coats tailored-coats'),
+      part('overcoats', 'Overcoats', `balmacaan box-overcoat fitted-overcoat girls-coat overcoat princess-coat skirt-coat surtout swing-coat three-piece-long-coat topcoat womens-box-coat`, 'everyday-coats tailored-coats'),
       part('evening-wear', 'Evening', `dinner-jacket eton-jacket frock-coat prince-albert-jacket smoking-jacket tailcoat`),
       part('riding-coats', 'Riding', `riding-frock-coat riding-habit-coat`)),
     list('military-outerwear', 'Military', `military-tunic openpattern-british-army-combat-rain-jacket-pattern openpattern-british-army-cs95-field-combat-smock openpattern-bundeswehr-reversible-jacket-snow openpattern-finnish-m62-reversible-jacket openpattern-ma-1-bomber-jacket-1971 openpattern-swedish-army-m90-air-combat-jacket openpattern-swedish-army-motorcycle-jacket-ordonnansjacka-m-1954 openpattern-swiss-m70-field-jacket openpattern-us-army-acu-jacket-2014 openpattern-us-army-bdu-jacket-1981 openpattern-us-army-m65-jacket openpattern-us-army-tropical-combat-jacket openpattern-us-m1951-fishtail-parka-pattern openpattern-us-pt-windbreaker-jacket openpattern-us-tactical-smock`, 'cold-weather-jackets utility-jackets'),

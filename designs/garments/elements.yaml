@@ -65,7 +65,7 @@ elements:
   sleeve-two-piece:
     { name: Two-piece tailored sleeve, group: sleeve, status: covered, lib: [library], seen: [suit-jacket, tailored-jacket] }
   sleeve-raglan:
-    { name: Raglan sleeve, group: sleeve, status: covered, lib: [raglan, raglanSleeve, knitRaglan, knitRaglanSleeve], seen: [balmacaan, raincoat, fleece-jacket] }
+    { name: Raglan sleeve, group: sleeve, status: covered, lib: [raglan, raglanSleeve, knitRaglan, knitRaglanSleeve, swingPiece], seen: [balmacaan, raincoat, fleece-jacket, swing-coat] }
   sleeve-kimono:
     { name: Kimono sleeve, cut in one with the body, group: sleeve, status: covered, lib: [yokeSide, jacketLayout.kimono, robeBack, robeFront], seen: [kimono-dress, kimono-jacket, bathrobe, kaftan] }
   sleeve-dolman:
@@ -203,7 +203,7 @@ elements:
   pocket-on-seam:
     { name: In-seam side pocket, group: pocket, status: covered, lib: [gatheredLeg, polygon], seen: [joggers], freesewing: [sasha] }
   pocket-cargo:
-    { name: Bellows (cargo) pocket, group: pocket, status: covered, lib: [pocket, flap], seen: [field-trousers, hunting-coat] }
+    { name: Bellows (cargo) pocket, group: pocket, status: covered, lib: [pocket, flap], seen: [field-trousers, hunting-coat, safari-jacket] }
   pocket-kangaroo:
     { name: Kangaroo pocket, group: pocket, status: covered, lib: [polygon, yokeSide], seen: [anorak], freesewing: [hugo] }
 

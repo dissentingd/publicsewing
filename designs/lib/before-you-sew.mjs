@@ -46,7 +46,7 @@ export function patternFacts(Design, pattern, partLabels) {
     pieces.push({ key, name, nr: numbers[part] ?? store.get(['partNumbers', part]), cuts })
     // The closing edge's buttons, both rows of a double-breasted front; a placket marks its holes
     const marks = (def) => Object.values(p.snippets).filter((s) => def.test(s.def)).length
-    if (/^(front|frontYoke|frontMiddle|frontLower|frontBody|frontBand|frontBodice|backBody|backYoke|backBodice|body)$/.test(key)) buttons += marks(/^button$/)
+    if (/^(front|frontCentre|frontYoke|frontMiddle|frontLower|frontBody|frontBand|frontBodice|backBody|backYoke|backBodice|body)$/.test(key)) buttons += marks(/^button$/)
     if (key === 'placket' || key === 'skirtFront') buttons += marks(/^buttonhole$/)
   }
   pieces.sort((a, b) => a.nr - b.nr)

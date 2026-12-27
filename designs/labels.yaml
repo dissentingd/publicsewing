@@ -1112,6 +1112,10 @@ options:
   belt:
     title: Belt
     description: A belt at the waist.
+  beltStyle:
+    title: Belt
+    description: A buckled belt all the way round, held by loops; a half belt sewn across the back only; or none.
+    choices: { full: Full belt, back: Back belt, none: No belt }
   halfBelt:
     title: Half belt
     description: A short belt sewn across the back at the waist.
@@ -1747,6 +1751,8 @@ parts:
   frontLining: Front lining
   backLining: Back lining
   halfBelt: Half belt
+  beltLoops: Belt loop strip
+  beltHalf: Belt half
   backBelt: Back belt
   frontBelt: Front belt
   backBodice: Back bodice
@@ -1762,6 +1768,9 @@ parts:
   backLower: Back lower
   sideBody: Side body
   sideBack: Side back
+  pocketBag: Pocket bag
+  frontCentre: Centre front
+  backCentre: Centre back
   sidePanel: Side panel
   backPanel: Back panel
   godet: Godet

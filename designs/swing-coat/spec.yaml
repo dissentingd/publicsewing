@@ -1,0 +1,139 @@
+# Swing coat: a short, wide coat that flares from the shoulders: raglan sleeves in one piece with no seam over
+# the arm, a panel seam under each raglan with pockets in it, a small shaped collar and buttons at the top
+# only. After Aldrich's swing coat; drafted from measurements, with no block. For any size. See BRIEF.md.
+about:
+  id: swing-coat
+  name: Swing coat
+  category: coats
+  description: "A short, wide coat flared from one-piece raglan sleeves, buttoned at the top, with pockets in the panel seams"
+  difficulty: 3
+  tags: [coats]
+  techniques: [raglan, collar, facing, button, in-seam-pocket, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: raglan seams cut through a sleeve in one with the body, and flared panels # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: flat
+
+options:
+  # Fit: easy at the chest, over other clothes; everything below swings clear
+  chestEase: { pct: 18, min: 10, max: 35, of: chest, menu: fit, title: Body ease, description: "Room round the body at the underarm, as a share of the chest. The waist and seat get at least as much from the flare." } # ours
+  bicepsEase: { pct: 42, min: 25, max: 80, of: biceps, menu: fit, title: Sleeve ease, description: "Room round the upper arm." } # ours
+  underarmDrop: { pct: 5, min: 2, max: 12, of: chest, menu: fit, title: Underarm depth, description: "How far the underarm sits below the armpit, as a share of the chest." } # ours
+  armLift: { pct: 12, min: 0, max: 22, of: biceps, menu: fit, title: Arm lift, description: "Length added to the sleeve at the underarm, as a share of the upper arm. More makes the arm easier to raise and leaves more folds under it." } # guided by the source
+  neckRoom: { pct: 14, min: 6, max: 30, of: neck, menu: fit, title: Neck ease, description: "Room round the neck, as a share of it, for the collar to lie over other clothes." } # ours
+  # Style
+  coatLength: { pct: 42, min: 15, max: 85, of: waistToFloor, menu: style, title: Length below the waist, description: "How far the coat hangs below the waist, as a share of waist to floor." } # ours: above the knee
+  swing: { pct: 13, min: 4, max: 24, menu: style, title: Swing, description: "How far each panel's edge runs out at the hem, as a share of the seam's length. Six edges on each side add up to a wide hem." } # ours
+  panelPlace: { pct: 58, min: 40, max: 75, menu: style, title: Panel seam, description: "Where the panel seam leaves the raglan, as a share of the way from the neck to the underarm." } # guided by the source
+  raglanNeck: { pct: 34, min: 15, max: 55, menu: style, title: Raglan at the neck, description: "Where the raglan seam leaves the neckline, as a share of the way from the side of the neck to the centre." } # guided by the source
+  sleeveLength: { pct: 98, min: 55, max: 110, menu: style.sleeves, title: Sleeve length, description: "Length from the shoulder point, as a share of shoulder to wrist." } # ours
+  sleeveWidth: { pct: 72, min: 55, max: 105, menu: style.sleeves, title: Sleeve end width, description: "Width of the sleeve at its end, as a share of its width at the upper arm." } # ours
+  buttonStand: { pct: 3.2, min: 2, max: 6, of: chest, menu: style, title: Button stand, description: "How far each front runs past the centre, as a share of the chest." } # ours
+  buttons: { count: 3, min: 1, max: 6, menu: style } # ours
+  buttonFoot: { pct: 72, min: 45, max: 130, menu: style, title: Last button, description: "How far down the lowest button sits, as a share of the way from the neck to the waist." } # guided by the source: the top only
+  collarWidth: { pct: 21, min: 12, max: 32, of: neck, menu: style } # ours
+  collarPoint: { pct: 3, min: 0, max: 14, of: neck, menu: style } # ours
+  collarTurn: { deg: 24, min: 6, max: 45, menu: style, title: Collar curve, description: "How much the collar curves, in degrees. More makes its outer edge longer, so it lies flatter on the shoulders." } # guided by the source
+  pockets: { bool: true, menu: style, title: Pockets, description: "A pocket in each front panel seam." }
+  facingWidth: { pct: 9, min: 6, max: 13, of: chest, menu: construction } # ours
+
+pieces:
+  backCentre:
+    part: swingPiece
+    piece: backCentre
+    nr: 1
+    label: backCentre
+    options: &opts [chestEase, bicepsEase, underarmDrop, armLift, neckRoom, coatLength, swing, panelPlace, raglanNeck, sleeveLength, sleeveWidth, buttonStand, buttons, buttonFoot, pockets, facingWidth]
+    measurements: &body [chest, waist, seat, neck, biceps, shoulderToShoulder, shoulderSlope, shoulderToWrist, wrist, hpsToWaistBack, waistToArmpit, waistToSeat, waistToFloor]
+    let: &coat
+      neckW: neck * (1 + neckRoom) * 0.18
+      backNeck: neck * 0.055
+      frontNeck: neckW * 1.12
+      slope: shoulderSlope
+      reach: shoulderToShoulder / 2 - neckW + shoulderToWrist * sleeveLength
+      arm: biceps * (1 + bicepsEase) / 2
+      # Never narrower than the arm where the sleeve ends, with room for the hand to pass
+      _there: wrist + (biceps - wrist) * min(1, max(0, 1 - sleeveLength) * 1.4)
+      cuff: max(arm * sleeveWidth, _there * 1.25 / 2)
+      half: max(chest * (1 + chestEase), waist * 1.1, seat * 0.98) / 4
+      armpit: hpsToWaistBack - waistToArmpit + chest * underarmDrop
+      round: chest * 0.11
+      waistY: hpsToWaistBack
+      length: waistToFloor * coatLength
+      flare: swing
+      raglanBack: raglanNeck
+      raglanFront: raglanNeck
+      panel: panelPlace
+      lift: biceps * armLift
+      ext: chest * buttonStand
+      facing: chest * facingWidth
+      pocket: { if: pockets, top: waistToSeat * 0.12, long: chest * 0.16 }
+      buttons: { count: buttons, from: frontNeck + ext * 1.1, to: "max(frontNeck + ext * 1.1, frontNeck + (waistY - frontNeck) * buttonFoot)" }
+  sideBack: { part: swingPiece, piece: sideBack, after: backCentre, nr: 2, label: sideBack, options: *opts, measurements: *body, let: *coat }
+  frontCentre: { part: swingPiece, piece: frontCentre, after: backCentre, nr: 3, label: frontCentre, options: *opts, measurements: *body, let: *coat }
+  sideFront: { part: swingPiece, piece: sideFront, after: frontCentre, nr: 4, label: sideFront, options: *opts, measurements: *body, let: *coat }
+  sleeve: { part: swingPiece, piece: sleeve, after: backCentre, nr: 5, label: sleeve, options: *opts, measurements: *body, let: *coat }
+  facing: { part: swingPiece, piece: facing, after: frontCentre, nr: 6, label: facing, options: *opts, measurements: *body, let: *coat }
+  collar:
+    after: sleeve
+    measurements: [neck, chest]
+    options: [collarWidth, collarPoint, collarTurn, buttonStand]
+    ops:
+      - collar:
+          target: coat.swing.neck - chest * buttonStand / 2
+          turn: collarTurn
+          width: neck * collarWidth
+          point: neck * collarPoint
+          nr: 7
+  # In the front panel seams: two layers a side, longer than the opening, hanging toward the front
+  pocketBag:
+    part: polygon
+    after: frontCentre
+    nr: 8
+    label: pocketBag
+    cut: 4
+    if: pockets
+    options: [pockets]
+    measurements: [chest]
+    let: { l: chest * 0.16 }
+    points: [[0, 0], [0, l], [l * 0.35, l * 1.6], [l * 1.05, l * 1.6], [l * 1.2, l * 1.2], [l * 1.05, l * 0.25], [l * 0.5, 0]]
+    allowance: [1, 1, 1, 1, 1, 1, 1]
+
+variants:
+  jacket:
+    name: Swing jacket
+    description: "The same shape cut short, to the hip."
+    options: { coatLength: 0.22 }
+  bracelet-sleeves:
+    name: Bracelet sleeves
+    description: "Wide sleeves that stop above the wrist, with a little more swing at the hem."
+    options: { sleeveLength: 0.8, sleeveWidth: 0.9, swing: 0.16 }
+
+patternMap:
+  pieces: { backCentre: 1, sideBack: 2, frontCentre: 3, sideFront: 4, sleeve: 5, facing: 6, collar: 7, pocketBag: 8 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; bind or fell the allowances" }
+    TS: { name: topstitch, key: topstitch beside the seam or turned edge }
+    HS: { name: hem, key: turn up and hem by hand or machine }
+    BH: { name: buttonhole, key: machine or bound buttonhole }
+  codes:
+    P: { name: panel seam, stitch: SS, at: [{ part: backCentre, path: panel, along: 0.5 }, { part: sideBack, path: panel, along: 0.5 }, { part: frontCentre, path: panel, along: 0.25 }, { part: sideFront, path: panel, along: 0.75 }] }
+    R:
+      name: raglan seam
+      stitch: SS
+      at:
+        - { part: backCentre, path: raglan, along: 0.5 }
+        - { part: sideBack, path: raglan, along: 0.5 }
+        - { part: frontCentre, path: raglan, along: 0.5 }
+        - { part: sideFront, path: raglan, along: 0.5 }
+        - { part: sleeve, path: raglanFront, along: 0.4 }
+        - { part: sleeve, path: raglanBack, along: 0.4 }
+    B: { name: side seam, stitch: SS, at: [{ part: sideBack, path: side, along: 0.4 }, { part: sideFront, path: side, along: 0.4 }] }
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, path: underFront, along: 0.5 }, { part: sleeve, path: underBack, along: 0.5 }] }
+    D: { name: neckline and collar, stitch: SS, at: [{ part: backCentre, path: neck, along: 0.5 }, { part: frontCentre, path: neck, along: 0.4 }, { part: sleeve, path: neck, along: 0.25 }, { part: collar, path: neck, along: 0.5 }] }
+    E: { name: front edge and facing, stitch: SS, at: [{ part: frontCentre, between: [edgeNeck, centreHem] }, { part: facing, between: [edgeNeck, centreHem] }] }
+    K: { name: pocket bag to its opening in the panel seam, stitch: SS, kind: placement, at: [{ part: frontCentre, point: pocketTop, optional: true }, { part: sideFront, point: pocketTop, optional: true }, { part: pocketBag, between: [c0, c1], optional: true }] }
+    H: { name: hems, stitch: HS, at: [{ part: backCentre, path: hem, along: 0.5 }, { part: sideBack, path: hem, along: 0.5 }, { part: frontCentre, path: hem, along: 0.5 }, { part: sideFront, path: hem, along: 0.5 }, { part: sleeve, path: hem, along: 0.5 }] }
+    BH: { name: buttonhole marks, stitch: BH, kind: closure, at: [{ part: frontCentre, snippet: buttonhole0 }] }

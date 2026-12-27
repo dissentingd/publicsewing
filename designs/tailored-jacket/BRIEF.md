@@ -59,19 +59,19 @@ shoulder and the waist, so the princess seams follow the darts.
 ## Construction order
 Letters are the seam and placement codes on the pattern map; numbers are printed on the pieces. **SS** straight seam pressed open, **HS** hem stitch, **BH** machine buttonhole.
 
-1. Sew the princess seams: the back **2** to the side backs **3** at **PB**, the fronts **1** to the side fronts **4** at **PF**. The back is cut on the fold.
+1. Sew the princess seams: the back **2** to the side backs **3** at **PB**, the fronts **1** to the side fronts **4** at **PF**. The back is cut on the fold; with `fitSway` it's a pair, so sew its centre back seam **CB** first.
 2. Pockets, at the marked mouths: the breast welt **P12** across the seam between front **1** and side front (welt **12**, bag **13**): interface the welt, fold it lengthwise, lay it below the mouth line with a bag piece above, stitch both, cut between, turn the bag through, press the welt up and sew its ends down, then the bags together. The hip and ticket pockets on the side fronts **4** at **P14** and **P17** (flaps **14**, **17**, jets **15**, **18**, bags **16**, **19**): make up each flap, lay it above the mouth line and the folded jet below; stitch, cut, turn the jet to a single piping and the flap down; a bag piece to each, then the bags together.
 3. Sew the shoulders **A** across the front **1**, side front **4**, back **2** and side back **3**, then the side seams **B**.
 4. Sew the collar **6** to the neckline **D** of the fronts **1** and back **2** up to the gorge. Join the front facings **5** and back-neck facing **9** at the shoulders, then sew them to the front edges and lapels **E** and the back neck, the collar's under side to the facings' gorge.
 5. Sleeves: join the top sleeve **7** and under sleeve **8** at **F** and **G**, then set them into the armhole at **C**, easing the cap.
-6. Lining: front linings **10** and back lining **11** together with the side panels cut from them (the back's CB pleat folded and tacked at the neck and waist); make up the sleeve linings and set them in; sew the lining to the facings' **5** inner edges.
+6. Lining: front linings **10** and back lining **11** together with the side panels cut from them (the back's CB pleat folded and tacked at the neck and waist; with `fitSway`, sew the back lining's CB seam first); make up the sleeve linings and set them in; sew the lining to the facings' **5** inner edges.
 7. Turn up the hems **H** of the jacket (**1**, **2**, **3**, **4**) and sleeves **7**, **8** with **HS**; hem the lining to the jacket's hem allowance, leaving an ease fold. Work the buttonholes **BH** on the right front and sew the buttons on the left.
 
 ## Changes and what isn't modelled
 - **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **CB on the fold.** Mitchell's CB is a seam, shaped 1" at the waist. The waist shaping here
-  comes from the princess and side seams; the CB is straight.
+  comes from the princess and side seams; the CB is straight. A sway back (below) bends it, and makes it a seam.
 - **Princess seams** are smooth curves from the shoulder through the bust (half way between
   the two dart tips, on the back through the waist dart's tip) to the waist, each pair the
   same length; they turn at the waist into the straight flare below. (Before 2026-10-26 they
@@ -116,5 +116,18 @@ back length to the waist and changes the pattern only above the middle of the ar
 
 The block already takes the wearer's front and back lengths, bust and shoulder slope: measure those first. The bust, waist, side
 seams and lower armhole don't move, the shoulders keep their length, and the collar and sleeve follow. Not draped or sewn: judge
-them on a muslin. A sway back isn't covered. The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
+them on a muslin. For a hollow lower back, see below. The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
 Wear*, 6th ed. (Wiley, 2015), in copyright, the maintainer's own copy: the idea only.
+
+## Sway back (2026-12-27)
+
+`fitSway`, 0 by default, is for a hollow lower back, where the jacket folds across the back of the waist. It's a share of the back
+length to the waist (`sway`, `lib/jacket.mjs`, as on the [fitted jacket](../fitted-jacket/BRIEF.md)):
+
+- It takes a wedge out of the back and side back at the waist, that deep at the centre back and nothing at the side seam. Below 0 it
+  lets length in. The side seam, the front and the hem's width don't change.
+- A bent edge can't be on a fold, so the back and its lining are then each cut as a pair, with a centre back seam and its allowance.
+  At 0 both stay on the fold.
+
+Not draped or sewn: pin the fold out on a muslin and measure it. The idea of taking the excess out at the waist is from the same book
+as the figure settings; how ours turns the panels, and its limits, are our own.
