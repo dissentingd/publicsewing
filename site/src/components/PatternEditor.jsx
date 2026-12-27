@@ -10,9 +10,10 @@ import sizes from '@site/src/generated/sizes.json'
 export const MY_KEY = 'publicsewing-my-measurements'
 const allGroups = { women: 'Women', men: 'Men', stout: 'Stout figures', girls: 'Girls (USDA 1939)', boys: 'Boys (USDA 1939)', babies: 'Babies and toddlers (CS151-50)' }
 // Which groups a design offers: `sizes` from its freesewing.yaml entry. The baby and toddler sets
-// only where it says so: most designs aren't made for babies
+// only where it says so: most designs aren't made for babies. `adults`, from a spec's about.sizes, leaves the
+// children's sets out (the laced corsetry)
 const groupsFor = (which) =>
-  which === 'babies' ? { babies: allGroups.babies } : which === 'all' ? allGroups : Object.fromEntries(Object.entries(allGroups).filter(([g]) => g !== 'babies'))
+  which === 'babies' ? { babies: allGroups.babies } : which === 'adults' ? Object.fromEntries(Object.entries(allGroups).filter(([g]) => ['women', 'men', 'stout'].includes(g))) : which === 'all' ? allGroups : Object.fromEntries(Object.entries(allGroups).filter(([g]) => g !== 'babies'))
 
 // A design with a pattern map: its annotated downloads replace the stock export, which lacks the map
 const hasMap = (Design) => Boolean(Design?.designConfig?.data?.patternMap)

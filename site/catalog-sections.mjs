@@ -25,11 +25,11 @@ export const designGroups = [
     list('military-outerwear', 'Military', `military-tunic openpattern-british-army-combat-rain-jacket-pattern openpattern-british-army-cs95-field-combat-smock openpattern-bundeswehr-reversible-jacket-snow openpattern-finnish-m62-reversible-jacket openpattern-ma-1-bomber-jacket-1971 openpattern-swedish-army-m90-air-combat-jacket openpattern-swedish-army-motorcycle-jacket-ordonnansjacka-m-1954 openpattern-swiss-m70-field-jacket openpattern-us-army-acu-jacket-2014 openpattern-us-army-bdu-jacket-1981 openpattern-us-army-m65-jacket openpattern-us-army-tropical-combat-jacket openpattern-us-m1951-fishtail-parka-pattern openpattern-us-pt-windbreaker-jacket openpattern-us-tactical-smock`, 'cold-weather-jackets utility-jackets'),
   ] },
   { id: 'tops', label: 'Tops', image: 'dress-shirt', was: ['upper-layers'], sections: [
-    list('shirts-blouses', 'Shirts & blouses', `button-middy childrens-smock choli cowl-top dress-shirt formal-shirt middy-blouse peasant-blouse service-shirt shell-top simon simone tamiko tristan work-shirt openpattern-british-95-combat-shirt-pattern openpattern-british-army-cs95-ubacs-shirt openpattern-m83-swiss-overshirt openpattern-swiss-m59-field-shirt`, 'shirts-overshirts blouses-smocks'),
+    list('shirts-blouses', 'Shirts & blouses', `bustier button-middy childrens-smock choli cowl-top dress-shirt formal-shirt middy-blouse peasant-blouse service-shirt shell-top simon simone tamiko tristan work-shirt openpattern-british-95-combat-shirt-pattern openpattern-british-army-cs95-ubacs-shirt openpattern-m83-swiss-overshirt openpattern-swiss-m59-field-shirt`, 'shirts-overshirts blouses-smocks'),
     section('t-shirts-knitwear', 'T-shirts & knitwear',
       part('tshirts-tanks', 'T-shirts', `aaron openpattern-loose-fit-t-shirt openpattern-slim-fit-t-shirt openpattern-standard-fit-t-shirt t-shirt teagan`),
       part('knit-tops', 'Other knit tops', `bibi bodysuit diana`, 'simple-tops'),
-      part('sweaters-hoodies', 'Sweaters & hoodies', `cardigan hannah henley huey hugo openpattern-us-navy-sweater sven track-jacket turtleneck yuri`)),
+      part('sweaters-hoodies', 'Sweaters & hoodies', `cardigan fleece-jacket hannah henley huey hugo openpattern-us-navy-sweater sven track-jacket turtleneck yuri`)),
     list('vests-waistcoats', 'Vests', `bar-vest db-waistcoat openpattern-british-high-vis-vest wahid waistcoat`),
   ] },
   { id: 'trousers-skirts', label: 'Trousers & skirts', image: 'work-pants', was: ['lower-layers'], sections: [
@@ -55,6 +55,6 @@ export const designGroups = [
   ] },
   // One short list: the group is its own only section
   { id: 'accessories', label: 'Accessories', image: 'brimmed-hat', was: ['accessory-group'], sections: [
-    list('accessories', 'Accessories', `albert aprons benjamin bob brimmed-hat florent holmes hortensia trayvon`, 'hats aprons-bibs neckwear-bags'),
+    list('accessories', 'Accessories', `albert aprons benjamin bob brimmed-hat florent holmes hortensia trayvon waist-cincher`, 'hats aprons-bibs neckwear-bags'),
   ] },
 ]

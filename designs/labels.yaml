@@ -916,7 +916,7 @@ options:
   fitStance:
     title: Stance
     description: >
-      For a figure that stoops or stands very upright. Raise it if the coat's back rides up and its hem swings out
+      For a figure that stoops or stands very upright. Raise it if the garment's back rides up and its hem swings out
       behind (a rounded upper back); lower it if the front does (a chest held up and back). As a share of the back length to
       the waist; 1% is about half a centimetre.
   fitBack:
@@ -1569,6 +1569,19 @@ options:
   sashSlotAt:
     title: Sash slots
     description: "How far each sash slot is from the centre front, as a share of the waist. The sash goes in at one and out at the other, round the back inside. Flowing cut only."
+  hemStyle:
+    title: Hem shape
+    description: "Level; pointed, with four points hanging below it like a handkerchief's corners; or high in front and low behind."
+    choices: { level: Level, pointed: "Pointed (handkerchief)", highLow: High-low }
+  hemPoint:
+    title: Hem points
+    description: "How far the points hang below the hem, as a share of the skirt's length. Pointed hem only."
+  hemLift:
+    title: Shorter in front
+    description: "How much shorter the skirt is at the centre front, as a share of its length. High-low hem only."
+  hemDrop:
+    title: Longer behind
+    description: "How much longer the skirt is at the centre back, as a share of its length. It stops just clear of the floor. High-low hem only."
   gussetSize:
     title: Underarm gusset
     description: "Length of the gusset's longer sides, as a share of the chest. Straight-panel cut only."
@@ -1588,8 +1601,65 @@ options:
   loopButtons:
     title: Buttons and loops
     description: "Small buttons from the neck to the waist, with loops on the other front (0 for none). Straight-panel cut only."
+  bustEase:
+    title: "Bust ease"
+    description: "Room at the fullest part of the bust, as a share of the chest. Below 0% is tighter than the body."
+  waistReduction:
+    title: "Waist taken in"
+    description: "How much smaller the garment is than the waist, as a share of the waist. A little holds it up; more presses on the ribs and stomach."
+  hipRoom:
+    title: "Room at the hips"
+    description: "Room at the hips, as a share of the hips."
+  lacingGap:
+    title: "Lacing gap"
+    description: "The space left between the two laced edges when it is done up, as a share of the waist. It lets the fit be adjusted."
+  centreDip:
+    title: "Dip at the centre"
+    description: "How much lower the top edge is at the centre front than at the front seams, as a share of the chest."
+  sideTop:
+    title: "Height at the sides"
+    description: "How high it comes at the side, as a share of the waist to the armpit (bustier) or to under the bust (waist cincher)."
+  backTop:
+    title: "Height at the back"
+    description: "How high it comes at the centre back, as a share of the waist to the armpit."
+  frontLength:
+    title: "Front length"
+    description: "How far the centre front runs below the waist, as a share of the waist to the hips."
+  sideLength:
+    title: "Side length"
+    description: "How far the sides run below the waist, as a share of the waist to the hips."
+  backLength:
+    title: "Back length"
+    description: "How far the centre back runs below the waist, as a share of the waist to the hips."
+  lacing:
+    title: "Lacing"
+    description: "Which centre laces up. The other is one piece."
+    choices: { back: Down the back, front: Down the front }
+  eyeletSpacing:
+    title: "Eyelet spacing"
+    description: "The most space between two eyelets, as a share of the back neck to the waist."
+  straps:
+    title: "Shoulder straps"
+    description: "Add straps from the front seams over the shoulders to the back seams."
+  underbustRoom:
+    title: "Room under the bust"
+    description: "Room at the ribs, as a share of the underbust."
+  frontPointTop:
+    title: "Front point, above"
+    description: "How high the centre front comes above the waist, as a share of the waist to under the bust."
+  backPointTop:
+    title: "Back point, above"
+    description: "How high the centre back comes above the waist, as a share of the waist to under the bust."
+  frontPointBottom:
+    title: "Front point, below"
+    description: "How far the centre front runs below the waist, as a share of the waist to the hips."
+  backPointBottom:
+    title: "Back point, below"
+    description: "How far the centre back runs below the waist, as a share of the waist to the hips."
 
 parts:
+  lacingFacing: Lacing facing
+  lacingPanel: Panel behind the lacing
   sideGore: Side gore
   frontWedge: Front wedge
   patchPocket: Patch pocket

@@ -20,6 +20,10 @@ options:
   hipLength: { pct: 85, min: 55, max: 120, of: waistToSeat, menu: style }
   hipFlare: { pct: 5, min: 0, max: 15, of: seat, menu: fit }
   zipLength: { pct: 60, min: 40, max: 80, of: waistToSeat, menu: style, description: 'How far the back zip ends below the waist, as a share of waist to seat. It stops short of the hem.' }
+  # For figures the measurements don't describe (blocks/fit.mjs), as the fitted dress; 0 leaves the block as drafted
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
 
 pieces:
   back:

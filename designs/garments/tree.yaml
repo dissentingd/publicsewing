@@ -66,7 +66,8 @@ nodes:
   turtleneck-top: { name: Turtleneck, parent: knit-tops, traits: [body-knit, neck-raised], knit: true, designs: [turtleneck], variants: [turtleneck.mockNeck] }
   tank-top: { name: Tank top, parent: knit-tops, traits: [body-knit, sleeveless, neck-scoop], knit: true, freesewing: [aaron] }
   cardigan: { name: Cardigan, parent: knit-tops, traits: [body-knit, closure-buttons, neck-v, cuff-rib], knit: true, designs: [cardigan], variants: [cardigan.plain] }
-  track-jacket: { name: Track jacket, parent: knit-tops, traits: [body-knit, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], knit: true, designs: [track-jacket], variants: [track-jacket.high-collar, track-jacket.hemmed], note: "The raglan fleece jacket is queue M21b" }
+  track-jacket: { name: Track jacket, parent: knit-tops, traits: [body-knit, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], knit: true, designs: [track-jacket], variants: [track-jacket.high-collar, track-jacket.hemmed] }
+  fleece-jacket: { name: Fleece jacket, parent: knit-tops, traits: [body-knit, sleeve-raglan, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], knit: true, designs: [fleece-jacket], variants: [fleece-jacket.midlayer] }
 
   waistcoats: { name: Waistcoats and vests, parent: upper }
   waistcoat-sb: { name: Single-breasted waistcoat, parent: waistcoats, traits: [body-boxy, sleeveless, neck-v, closure-buttons, front-cutaway, pocket-welt, lining], designs: [waistcoat], freesewing: [wahid] }
@@ -187,7 +188,7 @@ nodes:
   skirts: { name: Skirts, parent: lower }
   gored-t: { name: Gored skirt, parent: skirts, traits: [skirt-gored, waistband, closure-zip-back], designs: [gored-skirt, four-gore-skirt] }
   a-line: { name: A-line skirt, parent: skirts, traits: [skirt-two-piece, waist-faced, closure-zip-back], designs: [two-piece-skirt] }
-  circle: { name: Circle skirt, parent: skirts, traits: [skirt-circular, waistband, closure-zip-back], designs: [circular-skirt], freesewing: [sandy] }
+  circle: { name: Circle skirt, parent: skirts, traits: [skirt-circular, waistband, closure-zip-back], designs: [circular-skirt], variants: [circular-skirt.wide, circular-skirt.handkerchief, circular-skirt.high-low], freesewing: [sandy] }
   pleated: { name: Pleated skirt, parent: skirts, traits: [skirt-gored, pleats-skirt, waistband], designs: [pleated-skirt] }
   kilt-t: { name: Kilt and wrap skirt, parent: skirts, traits: [skirt-wrap, pleats-skirt, closure-wrap], designs: [kilt] }
   dirndl: { name: Gathered (dirndl) skirt, parent: skirts, traits: [skirt-gathered, waistband], designs: [gathered-skirt] }
@@ -301,7 +302,7 @@ nodes:
   baby-one-piece: { name: Baby one-piece, parent: one-pieces, traits: [body-knit, leg-knit, closure-snaps], knit: true, freesewing: [onyx], note: "Listed at baby sizes; safety reviewed (designs/safety)" }
   boxer-briefs: { name: Boxer briefs, parent: underwear, traits: [underwear-knit], knit: true, freesewing: [bruce] }
   briefs: { name: Briefs, parent: underwear, traits: [underwear-knit], knit: true, freesewing: [uma, umbra] }
-  corset: { name: Corset, parent: underwear, traits: [corsetry, closure-lacing], freesewing: [cathrin], note: "Queue M46, a bustier and a waist cincher" }
+  corset: { name: Corset, bustier and waist cincher, parent: underwear, traits: [corsetry, closure-lacing], designs: [bustier, waist-cincher], variants: [bustier.straps, bustier.front-laced, waist-cincher.front-laced, waist-cincher.straight], freesewing: [cathrin], note: "Adults only" }
   active: { name: Swim and activewear, parent: sleep }
   leggings: { name: Leggings, parent: active, traits: [leg-knit, waist-elastic], knit: true, designs: [leggings], variants: [leggings.capri, leggings.roomier, leggings.close], freesewing: [lily, lumina, lumira] }
   swim-trunks: { name: Swim trunks, parent: active, traits: [leg-gathered, leg-shorts, waist-drawstring], freesewing: [shin] }

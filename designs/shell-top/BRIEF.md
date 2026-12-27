@@ -18,6 +18,12 @@
 | Flare | 5% of seat added at each side below waist | `hipFlare` | Room over the hip |
 | Back zip | from the neck to 60% of waist to seat below the waist | `zipLength` | The neck is smaller than the head and the waist smaller than the bust, so the top can't be pulled on closed |
 
+## Fitting the figure
+
+`fitStance`, `fitBack` and `fitChest` (2026-12-26) are the fitted dress's settings for a rounded back, an upright stance, and a long
+or short upper back or chest: see [its brief](../fitted-dress/BRIEF.md). All 0 by default; not draped or sewn. The method is inspired
+by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear* (2015), in copyright: the idea only.
+
 ## Variants
 
 - **Square neck:** a wider square opening on the same body.

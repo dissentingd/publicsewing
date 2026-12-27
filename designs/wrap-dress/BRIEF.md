@@ -18,6 +18,12 @@
 | Skirt | A-line, 50% of waist-to-floor, 6% seat ease, 8% seat flare at the side | `skirtLength`, `seatEase`, `hemFlare` | Knee area length and walking room |
 | Ties | 120% of waist long, 20% of waist-to-seat wide, folded in half | `tieLength`, `tieWidth` | Enough length to wrap and tie |
 
+## Fitting the figure
+
+`fitStance`, `fitBack` and `fitChest` (2026-12-26) are the fitted dress's settings for a rounded back, an upright stance, and a long
+or short upper back or chest: see [its brief](../fitted-dress/BRIEF.md). All 0 by default; not draped or sewn. The method is inspired
+by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear* (2015), in copyright: the idea only.
+
 ## Variants
 
 - **Sleeveless:** omit the sleeve and bind the armhole.

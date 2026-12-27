@@ -8,7 +8,7 @@ by named operations. [chore-coat/spec.yaml](chore-coat/spec.yaml) is the plaines
 
 | Key | What |
 |---|---|
-| `about` | The design's data: `id` (prefixes its piece names), `name`, `category` (its section on the site's Designs page and sidebar: one of `lib/categories.mjs`), `description`, `difficulty`, `tags`, `techniques`, `version`, `source` (book, figure, corpus folder id), `preview` (the measurement set of the pattern-pieces preview on its site page, default `cisMaleAdult38`; `tools/preview.mjs`). |
+| `about` | The design's data: `id` (prefixes its piece names), `name`, `category` (its section on the site's Designs page and sidebar: one of `lib/categories.mjs`), `description`, `difficulty`, `tags`, `techniques`, `version`, `source` (book, figure, corpus folder id), `preview` (the measurement set of the pattern-pieces preview on its site page, default `cisMaleAdult38`; `tools/preview.mjs`). `sizes: babies` or `adults` limits who it is for: `adults` leaves the children's sets out of the pattern tool and the variants test. |
 | `block` | The FreeSewing block it starts from: `brian`, `bent`, `titan`, `breanna`, `sarah`, `bella`, `bibi`, `noble` (`blocks/`). A flat-cut design (the jumpsuit) names one but drafts no piece from it. |
 | `options` | Every option, with the source's number as its default. An option with a block option's name replaces it (the gored skirt sets Sarah's `length`, and hides Sarah's unused options by leaving out `menu`). `{ pct, min, max, of: chest, menu }` is a percentage (of a measurement with `of`); `{ count, min, max }`, `{ bool }` and `{ dflt, list }` as in FreeSewing. The pattern tool labels options from [labels.yaml](labels.yaml) by name (`npm test` checks every shown option has one); `title:` and `description:` on an option override that label for this design. |
 | `pieces` | The pattern pieces, in order (below). |
@@ -124,9 +124,12 @@ type's `if:` is an expression over options; when it is false the piece is left o
 | (piece types) `bodysuitPanel`, `bodysuitGusset`, `bodysuitSleeve` | A close one-piece in stretch knit, with no block: a front or back (`which`), the gusset between them, and a sleeve fitted to the armhole. Their sizes go in `let`, listed in the file. Store: `suit.<which>`, `suit.gusset`, `suit.sleeve`. | `lib/bodysuit.mjs` |
 | (piece types) `robeBack`, `robeFront` | A wrapped robe with no block, sleeves in one with the body and a roll collar in one with the front; `robeFront` with `facing: true` is its facing. The same sizes go in each one's `let`, listed in the file. Store: `coat.robe`, `coat.collar`, `coat.facing`. | `lib/robe.mjs` |
 | (piece types) `straightSkirt`, `godet` | A straight skirt's front or back (`which`), whole or as a `panel` (centre, side) for a panelled one, and its godets (`cut`); no block. Their sizes go in `let`, listed in the file. Store: `skirt.straight`, `skirt.band` { front, back } (half the finished waist each, for the band), `skirt.godet`. | `lib/straight-skirt.mjs` |
+| `corsetLayout`; (piece types) `corsetPanel`, `corsetFacing` | Laced, boned panels with no block, for adults: the body's `levels` (height, girth and how what's taken in is shared between the seams), the panels' `widths`, the edges' heights at each seam (`top`, `bottom`), which centre has the `lacing` and its `gap`. A panel by its `index` from the centre front, with eyelets at most `spacing` apart on the laced one; and that edge's facing. | `lib/corset.mjs`; store `corset` |
 | `zipFront` | Open Bibi's front, cut on the fold, for a zip: each edge `gap` mm in from centre front, cut 2, with allowance all round and a facing `facing` mm wide (cut by the `zipFacing` piece type). Store: `knit.front`, `knit.zipFacing`. | `lib/knit.mjs` |
 | `neckOverHead` | Deepens a Bibi pullover's front neck until the whole neckline stretches no more than `stretch` over the `head`. On a front drafted after its back, before `neckAllowance`. | `lib/knit.mjs` |
 | `neckAllowance` | Seam allowance at the neck of a Bibi `back` or `front` (`which`) on the fold, for a collar sewn to it; Bibi's neck edge is bound, so has none. | `lib/knit.mjs` |
+| `knitRaglan` | Cuts a Bibi `back` or `front` (`which`) for a raglan sleeve, after its neck is finished (`neckAllowance` or `zipFront`): from `neckShare` of the way round the neckline to `depth` of the way up the armhole. A zip facing is recut to end on the seam. Store: `knit.raglan.<which>`. | `lib/knit-raglan.mjs` |
+| `knitRaglanSleeve` | Bibi's sleeve, drafted after both of those, made to match them in one piece with no dart; `lift` mm added to the underarm seam. Store: `knit.sleeve`, `knit.neck.half` (half the whole neckline, for a collar). | `lib/knit-raglan.mjs` |
 | `stormFlap` | Mark a trench coat's storm flap on its back or front (`which`), after `coatBack` / `coatFront`: `depth` (x shoulder to chest line), `drop` mm, the front's `inner` edge (x the neck point's distance from CF). Cut by the `stormFlapPiece` piece type (`which`). Store: `coat.stormFlap.<which>`. | `lib/storm-flap.mjs` |
 | `markLine` | Draw a marked line (a belt's place). | |
 | `snippetRow` | `count` marks of one `type` (notch, button, buttonhole, eyelet), evenly spaced `from` one point `to` another (half a step in, or with `ends: true` from end to end) |
@@ -134,6 +137,9 @@ type's `if:` is an expression over options; when it is false the piece is left o
 | `hidePiece` | Leave the piece out (with `if:`); its later operations don't run. | |
 
 ## Figure settings
+
+A design on Bella can offer `fitStance`, `fitBack` and `fitChest` too (not `fitMeasured`: Bella's front is always its own length).
+The darts, side seams and waist stay as drafted. `test/fit-bodice.test.mjs` finds and checks each design that does.
 
 A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the
 front its own measured length, only by defining them: its front takes them, and with `fitMeasured` the optional measurement

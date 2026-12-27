@@ -77,6 +77,7 @@ import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
 import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAllowance, draftNeckOverHead, zipFacingPart } from './knit.mjs'
+import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
@@ -90,6 +91,7 @@ import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftApronWaist } from './apron-skirt.mjs'
 import { straightSkirtPart, godetPart } from './straight-skirt.mjs'
+import { draftCorsetLayout, corsetPanelPart, corsetFacingPart } from './corset.mjs'
 import { robeBackPart, robeFrontPart } from './robe.mjs'
 import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
@@ -138,6 +140,8 @@ export const operations = {
   zipFront: { run: draftZipFront },
   // Allowance at the neck of a Bibi piece on the fold, for a collar sewn to it (Bibi's edge is bound)
   neckOverHead: { run: draftNeckOverHead },
+  knitRaglan: { run: draftKnitRaglan, literal: ['which'] },
+  knitRaglanSleeve: { run: draftKnitRaglanSleeve },
   neckAllowance: { run: draftNeckAllowance, literal: ['which'] },
   // Bella bodices (lib/bodice.mjs): reshape the neckline (`which`, `widen`, `style`, `depth`), and
   // record the waist seam for the skirt (`bodice.waist.<which>`)
@@ -152,6 +156,8 @@ export const operations = {
   wrapFront: { run: draftWrapFront },
   princessDress: { run: draftPrincessDress, literal: ['panel'] },
   straplessPanel: { run: draftStraplessPanel, literal: ['panel'] },
+  // Laced, boned panels from the body's girths (lib/corset.mjs), into `corset`
+  corsetLayout: { run: draftCorsetLayout },
   halterBodice: { run: draftHalterBodice, literal: ['which'] },
   // Cut the back or front along its raglan line (after coatBack / coatFront)
   raglan: { run: (sh, { which, ...rest }) => applyRaglan(sh, which, rest), literal: ['which'] },
@@ -271,6 +277,9 @@ const factories = {
   robeFront: (p, ctx) => robeFrontPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, facing: p.facing ?? false, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A straight skirt's front or back (`which`), whole or as a `panel` (centre, side), and the godets for a
   // panelled one (lib/straight-skirt.mjs); sizes in `let`
+  // A panel of corsetLayout: `index` from the centre front, `spacing` between a laced centre's eyelets; and that edge's facing
+  corsetPanel: (p, ctx) => corsetPanelPart({ name: p.name, after: ctx.after(p), index: p.index, nr: p.nr, label: p.label, spacing: (sh) => evaluate(p.spacing, lookupIn(sh, ctx.block, {})) }),
+  corsetFacing: (p, ctx) => corsetFacingPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label }),
   straightSkirt: (p, ctx) => straightSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   godet: (p, ctx) => godetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A dungaree dress's skirt quarter and bib (`which: front` or `back`), on the fold; their sizes in `let`
@@ -676,7 +685,7 @@ function lookupIn(sh, block, local) {
       // `in` first: reading a missing name logs a FreeSewing warning
       if (head in measurements && measurements[head] !== undefined) return measurements[head]
       if (head in options && options[head] !== undefined) return options[head]
-    } else if (head === 'coat' || head === 'blouse' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans' || head === 'peasant') return store.get(name)
+    } else if (head === 'coat' || head === 'blouse' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'corset' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans' || head === 'peasant') return store.get(name)
     // A value the block stores under its own name (Bibi's `neckSizeBack`): `block.<key>`
     else if (head === 'block') return store.get(rest.join('.'))
     else {
@@ -776,9 +785,9 @@ export function designFromSpec(spec) {
       for (const m of operations[name].measurements ?? []) if (!measurements.includes(m)) measurements.push(m)
     }
     options = { ...options, ...ctx.options(p) }
-    // The men's blocks read the figure settings themselves (blocks/fit.mjs): a design that defines them gets
-    // them on its front, with the front measurement they can use
-    const fits = /^(brian|bent)\.front$/.test(p.from ?? '') ? FIT_OPTIONS.filter((k) => k in allOptions) : []
+    // The men's blocks and Bella read the figure settings themselves (blocks/fit.mjs): a design that defines them
+    // gets them on its front, with the front measurement the men's can use
+    const fits = /^(brian|bent|bella)\.front$/.test(p.from ?? '') ? FIT_OPTIONS.filter((k) => k in allOptions) : []
     for (const k of fits) options[k] ??= allOptions[k]
     if (measurements.length) part.measurements = measurements
     // Used when the wearer has entered them; the design drafts without

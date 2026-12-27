@@ -20,6 +20,10 @@ options:
   neckWiden: { pct: 5, min: 0, max: 15, of: neck, menu: style } # along the shoulder, back and front
   neckDepth: { pct: 25, min: 12, max: 60, of: hpsToWaistFront, menu: style, description: 'How far the front neck runs below the neck point, as a share of the neck point to the front waist.' } # about 11 cm on a 36 in figure
   backNeckDepth: { pct: 5, min: 0, max: 40, of: hpsToWaistBack, menu: style } # lowered at centre back
+  # For figures the measurements don't describe (blocks/fit.mjs), ours; 0 leaves the block as drafted
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   sleeves: { bool: false, menu: style }
   # The long sleeve straight, as the block drafts it, or bent at the elbow (lib/bodice.mjs, elbowSleeve); the numbers are ours
   sleeveShape: { dflt: straight, list: [straight, elbow], menu: style }
