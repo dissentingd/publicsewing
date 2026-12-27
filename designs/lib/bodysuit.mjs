@@ -14,6 +14,22 @@ const bowed = (Path, Point, a, b, bow) => {
   return new Path().move(a).curve(at(0.3), at(0.7), b)
 }
 
+/** The armhole from the underarm `u` up to the shoulder's end `t`, by way of `at`: in from `t` (`armIn` x the way to `u`) */
+export function knitArmhole({ Path, Point }, u, t, armIn) {
+  const P = (x, y) => new Point(x, y)
+  const inX = t.x - (u.x - t.x > 0 ? Math.min((u.x - t.x) * armIn, t.x * 0.1) : t.x * 0.04)
+  const at = P(inX, t.y + (u.y - t.y) * 0.52)
+  const path = new Path()
+    .move(u)
+    .curve(P(inX + (u.x - inX) * 0.45, u.y), P(inX, at.y + (u.y - at.y) * 0.55), at)
+    .curve(P(inX, at.y - (at.y - t.y) * 0.4), P(t.x - (t.x - inX) * 0.4, t.y + (at.y - t.y) * 0.35), t)
+  return { path, at }
+}
+
+/** Half a neck, from the neck point `neck` to `drop` below it at the centre, square to both */
+export const knitNeck = ({ Path, Point }, neck, drop) =>
+  new Path().move(neck).curve(new Point(neck.x * 0.98, drop * 0.55), new Point(neck.x * 0.62, drop), new Point(0, drop))
+
 /**
  * The front or back (`which`), on the fold at the centre. `args(sh)`, in mm unless said:
  * - `waistY`, `armY` (the underarm), down from the neck point; `slope`, the shoulder's drop;
@@ -69,15 +85,10 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
         .curve(P(a.hipW - (a.hipW - a.waistW) * 0.35, a.legY - down), P(a.waistW, a.waistY + down), points.waistSide)
         .curve(P(a.waistW, a.waistY - up), P(a.chestW - (a.chestW - a.waistW) * 0.15, a.armY + up), points.underarm)
       // The armhole: in from the shoulder's end, then down and out to the underarm
-      const [t, u] = [points.shoulder, points.underarm]
-      const inX = t.x - (u.x - t.x > 0 ? Math.min((u.x - t.x) * a.armIn, t.x * 0.1) : t.x * 0.04)
-      points.armIn = P(inX, t.y + (u.y - t.y) * 0.52)
-      const armhole = new Path()
-        .move(u)
-        .curve(P(inX + (u.x - inX) * 0.45, u.y), P(inX, points.armIn.y + (u.y - points.armIn.y) * 0.55), points.armIn)
-        .curve(P(inX, points.armIn.y - (points.armIn.y - t.y) * 0.4), P(t.x - (t.x - inX) * 0.4, t.y + (points.armIn.y - t.y) * 0.35), t)
+      const { path: armhole, at: armIn } = knitArmhole(sh, points.underarm, points.shoulder, a.armIn)
+      points.armIn = armIn
       // The neck, square to the shoulder's line and to the centre
-      const neckAt = (drop) => new Path().move(points.neck).curve(P(a.neckW * 0.98, drop * 0.55), P(a.neckW * 0.62, drop), P(0, drop))
+      const neckAt = (drop) => knitNeck(sh, points.neck, drop)
       // Deepened, on the front, until half the neck (with the back's) is `neckMin` long, to go over the head
       if (which === 'front' && a.neckMin > 0) {
         const back = store.get('suit.back').neck

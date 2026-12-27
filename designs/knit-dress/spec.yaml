@@ -1,0 +1,212 @@
+# Panelled knit dress: a close jersey dress shaped by its seams, with no darts: a seam down the middle of the
+# back, and a side panel each side of the front. A scooped neck and wide straps; sleeves and a longer, flared
+# skirt as variants. After Aldrich's stretch dress; drafted from the measurements with no block. For any
+# size. See BRIEF.md.
+about:
+  id: knit-dress
+  name: Panelled knit dress
+  category: dresses
+  description: "A close jersey dress shaped by panel seams instead of darts, with a scooped neck and wide straps"
+  difficulty: 2
+  tags: [dresses, knits]
+  techniques: [knit, panel-seams, binding, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: side front panels, shaped centre back seam and flared hem # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: flat
+
+options:
+  # Fit: about the body's own size, for a jersey that gives
+  chestEase: { pct: -3, min: -12, max: 8, of: chest, menu: fit, description: "How much bigger or smaller than the body the dress is at the chest. The knit stretches to fit." } # ours
+  waistEase: { pct: 2, min: -8, max: 20, of: waist, menu: fit, description: "How much bigger or smaller than the body the dress is at the waist. It is kept wide enough to stretch over the chest." } # ours
+  seatEase: { pct: -1, min: -10, max: 12, of: seat, menu: fit, description: "How much bigger or smaller than the body the dress is at the seat." } # ours
+  bodyLength: { pct: 0, min: -8, max: 8, menu: fit, title: Body length, description: "Longer or shorter from the shoulder to the waist, as a share of that length." } # ours
+  armholeDrop: { pct: 6, min: 0, max: 30, menu: style, title: Armhole drop, description: "How far the armhole drops below the armpit, as a share of armpit to waist." } # ours
+  # The seams
+  seamShaping: { pct: 35, min: 0, max: 50, menu: fit, title: Seam shaping, description: "How much of the waist's shaping the middle back and panel seams take. The side seams take the rest." } # guided by the source
+  panelPlace: { pct: 58, min: 45, max: 70, menu: style, title: Panel seam at the waist, description: "Where the panel seam crosses the waist, as a share of the way from the centre to the side." } # guided by the source
+  panelStart: { pct: 48, min: 30, max: 70, menu: style, title: Panel seam at the armhole, description: "Where the panel seam leaves the armhole, as a share of the way up it from the underarm." } # guided by the source
+  # The skirt
+  dressLength: { pct: 92, min: 65, max: 170, of: waistToKnee, menu: style, title: Length below the waist, description: "How far the dress hangs below the waist, as a share of waist to knee." } # ours: just above the knee
+  hemFlare: { pct: 12, min: 0, max: 70, menu: style, title: Hem flare, description: "How much bigger round the hem is than the seat, shared between all the seams. Below the knee it is flared enough to walk in." } # guided by the source
+  # Neck and shoulders
+  neckWidth: { pct: 21, min: 19, max: 30, of: neck, menu: style, title: Neck width, description: "How far each side of the neck sits from the centre, as a share of the neck." } # ours
+  frontNeckDepth: { pct: 62, min: 25, max: 100, menu: style, title: Front neck depth, description: "How far the front neckline drops, as a share of the way from the shoulder to the underarm. It is made deeper where the head needs it to pass." } # guided by the source
+  backNeckDepth: { pct: 40, min: 10, max: 100, menu: style, title: Back neck depth, description: "How far the back neckline drops, as a share of the way from the shoulder to the underarm." } # guided by the source
+  strapWidth: { pct: 14, min: 7, max: 26, of: shoulderToShoulder, menu: style, title: Strap width, description: "Width of each shoulder, without sleeves, as a share of the shoulders." } # ours
+  shoulderWidth: { pct: 92, min: 70, max: 100, menu: fit, title: Shoulder width, description: "With sleeves, where the armhole starts, as a share of the way from the centre to the shoulder point." } # ours
+  # Sleeves
+  sleeves: { dflt: none, list: [none, short, long], menu: style.sleeves }
+  sleeveLength: { pct: 100, min: 60, max: 110, menu: style.sleeves, title: Sleeve length, description: "Length of a long sleeve, as a share of shoulder to wrist." }
+  shortSleeve: { pct: 28, min: 14, max: 55, menu: style.sleeves } # x shoulder to wrist, ours
+  bicepsEase: { pct: 2, min: -12, max: 25, of: biceps, menu: fit } # ours
+  wristEase: { pct: 12, min: -5, max: 60, of: wrist, menu: fit, title: Wrist ease, description: "Room at a long sleeve's hem, as a share of the wrist. The hem has to stretch over the hand." } # ours
+  # Finish
+  bindingWidth: { pct: 3, min: 2, max: 6, of: neck, menu: construction, title: Binding width, description: "Finished width of the neck and armhole bindings, as a share of the neck." } # ours: about 11 mm
+  bindingStretch: { pct: 10, min: 0, max: 20, menu: construction, title: Binding stretch, description: "How much shorter each binding is cut than the edge it's sewn to." } # ours
+
+pieces:
+  back:
+    part: knitDressPanel
+    which: back
+    nr: 3
+    label: back
+    options: [chestEase, waistEase, seatEase, bodyLength, armholeDrop, dressLength, hemFlare, neckWidth, strapWidth, shoulderWidth, sleeves, seamShaping, panelPlace, panelStart, backNeckDepth]
+    measurements: [chest, waist, seat, neck, head, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToSeat, waistToKnee]
+    let:
+      waistY: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
+      armY: waistY - waistToArmpit * (1 - armholeDrop)
+      seatY: waistY + waistToSeat
+      length: waistToKnee * dressLength
+      chestW: chest * (1 + chestEase) / 4
+      # Never so close that it can't stretch over the chest and shoulders on the way on
+      waistW: max(waist * (1 + waistEase), chest / 1.4) / 4
+      # (on a figure whose waist is the bigger, the dress hangs from it)
+      seatW: max(seat * (1 + seatEase) / 4, waistW)
+      # A long skirt is flared enough to walk in
+      hemW: seatW * (1 + max(hemFlare, (dressLength - 1) * 0.5))
+      neckW: max(neck * neckWidth, head * 0.125) # wider on a small child, whose head is big for the neck
+      fullTip: shoulderToShoulder / 2
+      slope: (fullTip - neckW) * 0.23 # a 13 degree shoulder
+      # The shoulder's end: a strap's, or a sleeve's, which is never past the underarm
+      _strap: neckW + shoulderToShoulder * strapWidth
+      tipW: if(sleeves == 'none', min(_strap, min(fullTip, chestW * 0.92)), max(min(fullTip * shoulderWidth, chestW * 0.92), neckW + shoulderToShoulder * 0.05))
+      armIn: if(sleeves == 'none', 0.12, 0.45)
+      inner: seamShaping
+      place: panelPlace
+      start: panelStart
+      neckY: max(armY * backNeckDepth, neck * 0.05)
+  front:
+    part: knitDressPanel
+    which: front
+    after: back
+    nr: 1
+    label: frontCentre
+    options: [chestEase, waistEase, seatEase, bodyLength, armholeDrop, dressLength, hemFlare, neckWidth, strapWidth, shoulderWidth, sleeves, seamShaping, panelPlace, panelStart, frontNeckDepth]
+    measurements: [chest, waist, seat, neck, head, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToSeat, waistToKnee]
+    let:
+      waistY: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
+      armY: waistY - waistToArmpit * (1 - armholeDrop)
+      seatY: waistY + waistToSeat
+      length: waistToKnee * dressLength
+      chestW: chest * (1 + chestEase) / 4
+      # Never so close that it can't stretch over the chest and shoulders on the way on
+      waistW: max(waist * (1 + waistEase), chest / 1.4) / 4
+      # (on a figure whose waist is the bigger, the dress hangs from it)
+      seatW: max(seat * (1 + seatEase) / 4, waistW)
+      # A long skirt is flared enough to walk in
+      hemW: seatW * (1 + max(hemFlare, (dressLength - 1) * 0.5))
+      neckW: max(neck * neckWidth, head * 0.125) # wider on a small child, whose head is big for the neck
+      fullTip: shoulderToShoulder / 2
+      slope: (fullTip - neckW) * 0.23 # a 13 degree shoulder
+      # The shoulder's end: a strap's, or a sleeve's, which is never past the underarm
+      _strap: neckW + shoulderToShoulder * strapWidth
+      tipW: if(sleeves == 'none', min(_strap, min(fullTip, chestW * 0.92)), max(min(fullTip * shoulderWidth, chestW * 0.92), neckW + shoulderToShoulder * 0.05))
+      armIn: if(sleeves == 'none', 0.12, 0.45)
+      inner: seamShaping
+      place: panelPlace
+      start: panelStart
+      neckY: armY * frontNeckDepth
+      # Half the neck: stretched by 30% it passes the head, bindings and all
+      neckMin: head / 2.6
+  side:
+    part: knitDressPanel
+    which: side
+    after: front
+    nr: 2
+    label: sideFront
+    options: [chestEase, waistEase, seatEase, bodyLength, armholeDrop, dressLength, hemFlare, neckWidth, strapWidth, shoulderWidth, sleeves, seamShaping, panelPlace, panelStart]
+    measurements: [chest, waist, seat, neck, head, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToSeat, waistToKnee]
+    let:
+      waistY: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
+      armY: waistY - waistToArmpit * (1 - armholeDrop)
+      seatY: waistY + waistToSeat
+      length: waistToKnee * dressLength
+      chestW: chest * (1 + chestEase) / 4
+      # Never so close that it can't stretch over the chest and shoulders on the way on
+      waistW: max(waist * (1 + waistEase), chest / 1.4) / 4
+      # (on a figure whose waist is the bigger, the dress hangs from it)
+      seatW: max(seat * (1 + seatEase) / 4, waistW)
+      # A long skirt is flared enough to walk in
+      hemW: seatW * (1 + max(hemFlare, (dressLength - 1) * 0.5))
+      neckW: max(neck * neckWidth, head * 0.125) # wider on a small child, whose head is big for the neck
+      fullTip: shoulderToShoulder / 2
+      slope: (fullTip - neckW) * 0.23 # a 13 degree shoulder
+      # The shoulder's end: a strap's, or a sleeve's, which is never past the underarm
+      _strap: neckW + shoulderToShoulder * strapWidth
+      tipW: if(sleeves == 'none', min(_strap, min(fullTip, chestW * 0.92)), max(min(fullTip * shoulderWidth, chestW * 0.92), neckW + shoulderToShoulder * 0.05))
+      armIn: if(sleeves == 'none', 0.12, 0.45)
+      inner: seamShaping
+      place: panelPlace
+      start: panelStart
+  sleeve:
+    part: bodysuitSleeve
+    after: [back, front]
+    nr: 4
+    label: sleeve
+    if: sleeves != 'none'
+    options: [sleeves, sleeveLength, shortSleeve, bicepsEase, wristEase]
+    measurements: [biceps, wrist, shoulderToWrist, shoulderToShoulder]
+    let:
+      biceps: biceps * (1 + bicepsEase) / 2
+      # From the shoulder's set-in end to the wrist, or part of the way
+      _in: suit.front.setIn
+      length: _in + shoulderToWrist * if(sleeves == 'short', shortSleeve, sleeveLength)
+      hem: if(sleeves == 'short', biceps * 0.95, wrist * (1 + wristEase) / 2)
+  neckBinding:
+    part: rib
+    after: [back, front]
+    nr: 5
+    label: neckBinding
+    material: fabric
+    options: [bindingWidth, bindingStretch]
+    measurements: [neck]
+    edge: 2 * (suit.front.neck + suit.back.neck)
+    stretch: bindingStretch
+    height: neck * bindingWidth
+    round: true
+  armholeBinding:
+    part: rib
+    after: [back, front]
+    nr: 6
+    label: armholeBinding
+    cut: 2
+    material: fabric
+    if: sleeves == 'none'
+    options: [sleeves, bindingWidth, bindingStretch]
+    measurements: [neck]
+    edge: suit.front.armhole + suit.back.armhole
+    stretch: bindingStretch
+    height: neck * bindingWidth
+    round: true
+
+variants:
+  midi:
+    name: Midi
+    description: "Longer, to the middle of the calf, with more flare to walk in."
+    options: { dressLength: 1.5, hemFlare: 0.42 }
+  long-sleeves:
+    name: Long sleeves
+    description: "Close long sleeves and a higher, rounder neck."
+    options: { sleeves: long, frontNeckDepth: 0.4, backNeckDepth: 0.12, armholeDrop: 0 }
+  short-sleeves:
+    name: Short sleeves
+    description: "Short sleeves, with the same scooped front."
+    options: { sleeves: short, backNeckDepth: 0.2, armholeDrop: 0 }
+
+patternMap:
+  pieces: { front: 1, side: 2, back: 3, sleeve: 4, neckBinding: 5, armholeBinding: 6 }
+  stitches:
+    SS: { name: stretch seam, key: "stretch stitch or overlock; let it give with the knit" }
+    TN: { name: twin-needle hem, key: turn the edge and stitch with a twin needle or coverstitch }
+  codes:
+    P: { name: "panel seam: front to side front", stitch: SS, at: [{ part: front, path: panelSeam, along: 0.6 }, { part: side, path: panelSeam, along: 0.6 }] }
+    K: { name: centre back seam, stitch: SS, at: [{ part: back, path: centreSeam, along: 0.6 }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neck, shoulder] }, { part: back, between: [neck, shoulder] }] }
+    B: { name: side seam, stitch: SS, at: [{ part: side, path: sideSeam, along: 0.4 }, { part: back, path: sideSeam, along: 0.4 }] }
+    N: { name: neck edge and binding, stitch: SS, at: [{ part: front, between: [neck, neckCentre] }, { part: back, between: [neck, neckCentre] }, { part: neckBinding, path: seam, along: 0.15 }] }
+    C: { name: "armhole: binding or sleeve", stitch: SS, at: [{ part: front, path: armhole, along: 0.5 }, { part: side, path: armhole, along: 0.5 }, { part: back, path: armhole, along: 0.5 }, { part: sleeve, between: [capTop, underarm], optional: true }, { part: armholeBinding, path: seam, along: 0.15, optional: true }] }
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, between: [underarm, hemSide], optional: true }] }
+    H: { name: hems, stitch: TN, at: [{ part: front, path: hem, along: 0.5 }, { part: side, path: hem, along: 0.5 }, { part: back, path: hem, along: 0.5 }, { part: sleeve, between: [hemCentre, hemSide], optional: true }] }

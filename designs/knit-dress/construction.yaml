@@ -1,0 +1,9 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: knit-dress
+steps:
+  - { order: 1, action: sew side panels to front, pieces: [1, 2], seams: [P], stitches: [SS] }
+  - { order: 2, action: sew centre back, pieces: [3], seams: [K], stitches: [SS] }
+  - { order: 3, action: sew shoulders and bind neck, pieces: [5], seams: [A, N], stitches: [SS] }
+  - { order: 4, action: bind armholes or set sleeves, pieces: [4, 6], seams: [C, B, F], stitches: [SS] }
+  - { order: 5, action: hem dress and sleeves, seams: [H], stitches: [TN] }

@@ -111,7 +111,6 @@ M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bust
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M32 | `t-shirt-dress` (`panelled` variant) or `knit-dress` | Fitted panelled knit dress | Aldrich 2015 women's wear | `t-shirt-dress` | I | Front side panels shape the waist without darts | open |
 | M33 | `pleated-dress` | Pleated dress with a low waistband | Aldrich 2015 women's wear | `shift-dress` | C | Square neck, pleats from a yoke, a band at the hip, pleated skirt. Compare with `childs-dress` and `fitted-dress.dropped` | open |
 | M35 | `yoked-duster` | Full-backed coat with over-yokes | Aldrich 2006 menswear | `overcoat` | D | Back gathered into a yoke under a loose cape yoke, back vent, strap front, tie belt | open |
 | M30 | `baby-dungarees`; `sleepsuit` (`footed` variant) | Baby dungarees, footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | Snap opening along the inner legs. Needs the infant safety review (`designs/safety`) before baby sizes are offered | open |

@@ -81,6 +81,7 @@ import { draftTunicBody, gatheredHeadSleevePart, squareYokePart } from './square
 import { draftWrapMidriff, midriffPart } from './wrap-top.mjs'
 import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
+import { knitDressPanelPart } from './knit-dress.mjs'
 import { knitSkirtPart } from './knit-skirt.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
@@ -276,6 +277,8 @@ const factories = {
   babySuitFrontFacing: (p, ctx) => babySuitFrontFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitLegFacing: (p, ctx) => babySuitLegFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   knitLeg: (p, ctx) => knitLegPart({ name: p.name, nr: p.nr, options: ctx.options(p), heelStretch: p.heelStretch, material: p.material, shorts: p.shorts, enabled: enabledBy(p.if) }),
+  // A close knit dress's back, front or side panel (`which`), shaped by its seams (lib/knit-dress.mjs); sizes in `let`
+  knitDressPanel: (p, ctx) => knitDressPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A flared knit skirt's quarter, cut twice on the fold (lib/knit-skirt.mjs): `waist`, `seat`, `depth`, `hem`, `length`
   knitSkirt: (p, ctx) => knitSkirtPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A close one-piece in stretch knit (lib/bodysuit.mjs): its front or back (`which`), gusset and sleeve; sizes in `let`

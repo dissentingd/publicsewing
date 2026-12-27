@@ -745,6 +745,12 @@ designs:
     cloth: "Light cotton jersey, or another knit that springs back. Fold a scrap and pull it across the width: 10 cm should reach at least 12.5 cm without a struggle, or the neck won't go over the head."
     gather: "The rib has to stretch further than the jersey: 10 cm should reach 15 cm."
     mark: "Copy the notches on the sleeve caps and armholes, and mark the front with a pin: once cut, it's easy to mix up with the back."
+  knit-dress:
+    family: knit
+    noun: dress
+    cloth: "Medium-weight jersey with some spandex, or a ponte knit. It should stretch by half across and spring back; thin jersey shows every seam and clings."
+    mark: "Copy the notches, and mark each piece's name and top on the wrong side: the panels look alike once cut."
+    scrap: "Sew two long strips together and stretch the seam. If the stitches pop, use a wider zigzag or an overlocker."
   t-shirt-dress:
     family: knit
     noun: dress
