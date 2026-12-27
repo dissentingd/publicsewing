@@ -145,6 +145,8 @@ export function draftWrapFront(sh, { overlap }) {
   paths.saBase = paths.seam.clone().hide()
   if (sa) paths.sa = paths.saBase.offset(sa).attr('class', 'fabric sa')
   else delete paths.sa
+  // Bella's front is on the fold; this one is cut in a pair, so its fold line goes too
+  macro('rmcutonfold')
   if (store.cutlist.getGrainOrigin() === 'cutonfold') store.cutlist.removeGrain()
   store.cutlist.removeCutOnFold()
   store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
