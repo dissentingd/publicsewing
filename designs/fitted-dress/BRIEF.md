@@ -1,6 +1,6 @@
 # Fitted dress
 
-**Source:** none for the dress (the optional bent sleeve is credited below). Our own design (2026-11-11) on the Bella block: a dress with a fitted,
+**Source:** none for the dress (the bent sleeve and the figure settings are credited below). Our own design (2026-11-11) on the Bella block: a dress with a fitted,
 darted bodice joined at the waist to a skirt, closed by a zip down centre back. The neckline, the
 sleeves and the skirt are options, so the sundress, the sheath and the jumper dress are its
 variants. The raised and dropped joining positions added in 2026-12-01 are our proportions and
@@ -37,6 +37,23 @@ to measure or openly licensed. None was used.
 | Gathered skirt | 1.8 times the waist, never narrower than the seat plus 10% | `gathers` | |
 | Zip | from the neck to 60% of waist to seat below the natural waist | `zipLength` | A dropped join keeps at least 20% of waist to seat on the skirt |
 | Bodice fit | Bella's | Bella's | Bella's chest and waist ease |
+
+## Fitting the figure
+
+Three settings for figures the measurements don't describe, ours (2026-12-26, `blocks/fit.mjs`), all 0 by default. Each is a
+share of the back length to the waist and changes the pattern only above the middle of the armhole:
+
+- `fitStance`: up for a stoop or a rounded upper back, which opens the back at the centre, tapering to nothing at the armhole;
+  down for a very upright stance, which opens the front the same way.
+- `fitBack`, `fitChest`: the back or the front longer or shorter, level across, where the measurements don't settle it. A hollow
+  chest wants a shorter front.
+
+The block already takes the wearer's front and back lengths, bust and shoulder slope: measure those first. The darts, side
+seams and waist don't move, the shoulders keep their length, and the sleeve is fitted to the new armhole. Not draped or sewn:
+judge them on a muslin. A sway back isn't covered.
+
+The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the
+idea only. How ours moves the pattern, and its limits, are our own.
 
 ## The bent sleeve
 

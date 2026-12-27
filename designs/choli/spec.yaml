@@ -27,6 +27,10 @@ options:
   hipFlare: { pct: 0, min: 0, max: 10, of: seat, menu: fit } # x seat at side hem
   sleeves: { dflt: short, list: [short, long, none], menu: style }
   shortSleeve: { pct: 32, min: 15, max: 60, menu: style } # x shoulder-to-wrist
+  # For figures the measurements don't describe (blocks/fit.mjs), as the fitted dress; 0 leaves the block as drafted
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
 
 pieces:
   back:

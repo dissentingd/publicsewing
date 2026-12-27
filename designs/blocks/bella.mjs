@@ -3,6 +3,7 @@
 // names (hps, shoulder, armhole, cfNeck, cbNeck, cfHem, waistDart*, bustDart*, ...) are used as
 // they are. test/bodice-checks.mjs measures its seams (BUILD_QUEUE B1, 2026-11-10).
 import { back as bellaBack, frontSideDart, sleeve } from '@freesewing/bella'
+import { fittedBella } from './fit.mjs'
 
 /**
  * How much Bella's front (drafted after the back, from the figures it left in the store) would come up
@@ -82,7 +83,7 @@ const back = {
 }
 
 export const bella = {
-  parts: { back, front: frontSideDart, sleeve },
+  parts: { ...fittedBella({ back, front: frontSideDart }), sleeve },
   landmarks: {
     underarm: 'armhole', // side seam meets the armhole
     neckPoint: 'hps', // shoulder seam meets the neckline
