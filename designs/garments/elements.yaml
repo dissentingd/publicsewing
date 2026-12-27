@@ -302,6 +302,8 @@ elements:
     { name: Curved shirt tails, group: hem, status: covered, lib: [coatFront], seen: [dress-shirt] }
   hem-side-slits:
     { name: Side slits, group: hem, status: covered, lib: [yokeSide], seen: [work-shirt] }
+  hem-uneven:
+    { name: Pointed or high-low hem, group: hem, status: covered, lib: [circularLayout.hem], seen: [circular-skirt], note: "On the circular skirt; a pointed or sloped hem on other skirts would need its own shaping" }
   vent-back:
     { name: Back vent, group: hem, status: covered, lib: [backVent, body3Back, straightSkirt], seen: [suit-jacket, overcoat, straight-skirt] }
   front-cutaway:

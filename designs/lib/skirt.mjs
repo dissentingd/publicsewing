@@ -290,6 +290,58 @@ export function through(Path, Point, pts, t0, t1) {
 
 const waistOf = (Path, Point, c) => through(Path, Point, c.waist, leftward(c.right), leftward(c.left))
 const hemOf = (Path, Point, c) => through(Path, Point, c.hem, rightward(c.left), rightward(c.right))
+/** One smooth curve through all of `pts`, running level (across the piece) at both ends' own slopes */
+function smoothThrough(Path, Point, pts) {
+  const slope = pts.map((p, i) => {
+    const [a, b] = [pts[Math.max(i - 1, 0)], pts[Math.min(i + 1, pts.length - 1)]]
+    return { x: (b.x - a.x) / (i && i < pts.length - 1 ? 6 : 3), y: (b.y - a.y) / (i && i < pts.length - 1 ? 6 : 3) }
+  })
+  const path = new Path().move(new Point(pts[0].x, pts[0].y))
+  pts.slice(1).forEach((p, i) => {
+    const q = pts[i]
+    path.curve(new Point(q.x + slope[i].x, q.y + slope[i].y), new Point(p.x - slope[i + 1].x, p.y - slope[i + 1].y), new Point(p.x, p.y))
+  })
+  return path
+}
+
+/**
+ * Give a circular skirt's two pieces an uneven hem, moved down (or up) along the way the cloth falls:
+ * `style` `pointed`: straight lines from the centres and the side seams to a point `point` (mm) below the
+ * level hem, halfway round each half of the front and of the back; `highLow`: `lift` (mm) shorter at CF and `drop` (mm) longer at CB,
+ * easing from one to the other across the side seam in one curve. Nothing goes more than `room` (mm)
+ * below the level hem. Sets each piece's `shaped` ({ pts, corner }) and moves its edges' hem ends.
+ */
+function shapeHems({ Path, Point }, { front, back }, { style, point, lift, drop }, room) {
+  const level = { front: hemOf(Path, Point, front), back: hemOf(Path, Point, back) }
+  const F = level.front.length()
+  const whole = F + level.back.length()
+  const low = (mm) => Math.min(mm, room)
+  // How far the hem moves, `s` of the way round from CF (0) to CB (1)
+  const move = (s) => (1 - Math.cos(Math.PI * s)) / 2 * (low(drop) + lift) - lift
+  for (const [which, c] of Object.entries({ front, back })) {
+    const path = level[which]
+    const len = path.length()
+    // Each hem runs from its left edge: the front from the side to CF, the back from CB to the side
+    const round = (t) => (which === 'front' ? (F * (1 - t)) / whole : 1 - ((1 - F / whole) * t))
+    const at = (t) => {
+      const near = (u) => path.shiftAlong(Math.min(Math.max(u * len, 0.01), len - 0.01))
+      const [p, a, b] = [t <= 0 ? path.start() : t >= 1 ? path.end() : near(t), near(t - 0.01), near(t + 0.01)]
+      const n = unit(a, b)
+      const e = style === 'pointed' ? (Math.abs(t - 0.5) < 0.01 ? low(point) : 0) : move(round(t))
+      return { x: p.x - n.y * e, y: p.y + n.x * e }
+    }
+    const pts = (style === 'pointed' ? [0, 0.5, 1] : [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => i / 8)).map(at)
+    // The ends stay on the piece's own edges, so the side seams match exactly
+    for (const [edge, i, t] of [[c.left, 0, 0], [c.right, pts.length - 1, 1]]) {
+      const d = unit(edge.G ?? edge.S, edge.H)
+      const e = style === 'pointed' ? 0 : move(round(t))
+      edge.H = { x: edge.H.x + d.x * e, y: edge.H.y + d.y * e }
+      pts[i] = edge.H
+    }
+    c.shaped = { pts, corner: style === 'pointed' }
+  }
+}
+
 /** Square to an edge running down the piece: toward CB, toward CF */
 const leftward = (e) => {
   const d = unit(e.S, e.H)
@@ -311,9 +363,9 @@ const rightward = (e) => {
  * has too much goes in a dart on that seam, leaving the front `waistShift` (mm) less than a quarter
  * waist and the back that much more. Store: `skirt.circular` ({ front, back }: each piece's
  * `waist`, `hem`, `left` and `right` edges), `skirt.waist`, `skirt.count` (two, so the design's
- * other gores are left out).
+ * other gores are left out). `hem` shapes the hem (`shapeHems`).
  */
-export function draftCircularLayout(sh, { frontShare, hinge, spreadFront, spreadSide, spreadBack, flare, frontDrop, waistShift }) {
+export function draftCircularLayout(sh, { frontShare, hinge, spreadFront, spreadSide, spreadBack, flare, frontDrop, waistShift, hem }) {
   const { points, measurements, store, part, Path, Point } = sh
   cleanup(sh)
   const S = points.cfSeat.x - points.cbSeat.x
@@ -393,7 +445,9 @@ export function draftCircularLayout(sh, { frontShare, hinge, spreadFront, spread
   const up = (p) => turn(p, G, Math.atan2(g.x, g.y))
   const upright = (v) => (Array.isArray(v) ? v.map(upright) : 'x' in v ? up(v) : Object.fromEntries(Object.entries(v).map(([k, q]) => [k, k === 'fold' ? q : upright(q)])))
   const backUp = upright(back)
-  store.set('skirt.circular', { front, back: backUp })
+  const pieceMap = { front, back: backUp }
+  if (hem && hem.style !== 'level') shapeHems(sh, pieceMap, hem, Math.max(0, measurements.waistToFloor * 0.97 - L))
+  store.set('skirt.circular', pieceMap)
   store.set('skirt.waist', 2 * (waistLength(front) + waistLength(backUp)))
   store.set('skirt.count', 2)
   return part.hide()
@@ -479,16 +533,33 @@ export function circularPart({ name, after, which, nr, zip = () => 0 }) {
     name,
     after,
     draft: (sh) => {
-      const { points, paths, Path, Point, Snippet, snippets, store, sa, macro, part } = sh
+      const { points, paths, Path, Point, Snippet, snippets, store, sa, macro, utils, part } = sh
       const c = store.get('skirt.circular')[which]
-      const hemDepth = store.get('sarah.hem')
+      // a shaped hem can't be turned up deep: a narrow one
+      const hemDepth = c.shaped ? Math.min(store.get('sarah.hem'), sa * 1.5) : store.get('sarah.hem')
       const L = circularEdge(Path, Point, c.left)
       const R = circularEdge(Path, Point, c.right)
       const waist = waistOf(Path, Point, c)
-      const hem = hemOf(Path, Point, c)
+      const hem = !c.shaped ? hemOf(Path, Point, c)
+        : c.shaped.corner ? c.shaped.pts.slice(1).reduce((p, q) => p.line(new Point(q.x, q.y)), new Path().move(new Point(c.shaped.pts[0].x, c.shaped.pts[0].y)))
+        : smoothThrough(Path, Point, c.shaped.pts)
+      if (c.shaped) {
+        const m = c.shaped.pts[(c.shaped.pts.length - 1) / 2]
+        points.hemMiddle = new Point(m.x, m.y)
+      }
       paths.seam = waist.join(L).join(hem).join(R.reverse()).close().addClass('fabric')
       if (sa) {
-        const parts = [waist.offset(sa), L.offset(sa), hem.offset(hemDepth), c.right.fold ? R.reverse() : R.reverse().offset(sa)]
+        let hemOut = hem.offset(hemDepth)
+        if (c.shaped?.corner && c.right.fold) {
+          // a slanted hem's allowance ends on the fold, not square to the hem past it
+          const [, m, h] = c.shaped.pts
+          const len = Math.hypot(h.x - m.x, h.y - m.y)
+          const first = hem.divide()[0].offset(hemDepth)
+          const second = hem.divide()[1].offset(hemDepth)
+          const corner = utils.beamsIntersect(first.start(), first.end(), second.start(), second.end())
+          hemOut = new Path().move(first.start()).line(corner).line(new Point(h.x, h.y + (hemDepth * len) / Math.abs(h.x - m.x)))
+        }
+        const parts = [waist.offset(sa), L.offset(sa), hemOut, c.right.fold ? R.reverse() : R.reverse().offset(sa)]
         let out = null
         for (const p of parts) out = out ? out.line(p.start()).join(p) : p
         paths.sa = out.close().addClass('fabric sa')

@@ -1569,6 +1569,19 @@ options:
   sashSlotAt:
     title: Sash slots
     description: "How far each sash slot is from the centre front, as a share of the waist. The sash goes in at one and out at the other, round the back inside. Flowing cut only."
+  hemStyle:
+    title: Hem shape
+    description: "Level; pointed, with four points hanging below it like a handkerchief's corners; or high in front and low behind."
+    choices: { level: Level, pointed: "Pointed (handkerchief)", highLow: High-low }
+  hemPoint:
+    title: Hem points
+    description: "How far the points hang below the hem, as a share of the skirt's length. Pointed hem only."
+  hemLift:
+    title: Shorter in front
+    description: "How much shorter the skirt is at the centre front, as a share of its length. High-low hem only."
+  hemDrop:
+    title: Longer behind
+    description: "How much longer the skirt is at the centre back, as a share of its length. It stops just clear of the floor. High-low hem only."
   gussetSize:
     title: Underarm gusset
     description: "Length of the gusset's longer sides, as a share of the chest. Straight-panel cut only."

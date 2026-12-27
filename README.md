@@ -102,7 +102,7 @@ a check that the pieces sew together into the garment, not a fit result.
 | `skirt-coat` | Long coat with a curved, dropped seam joining its bodice and flared skirt | Sheifer 1908 |
 | `gored-skirt` | Flared skirt of five to fifteen gores, shaped in its seams, with a CB zip and waistband | Mitchell 1921 |
 | `pleated-skirt` | Skirt fitted to the hips and pleated below them, side or box pleats, CB zip and waistband | Mitchell 1921 |
-| `circular-skirt` | Skirt close at the waist and hips and very wide at the hem, in two pieces, CB zip and waistband | Mitchell 1921 |
+| `circular-skirt` | Skirt close at the waist and hips and very wide at the hem, in two pieces, CB zip and waistband; extra wide, handkerchief-hem and high-low variants | Mitchell 1921; hems inspired by Joseph-Armstrong 2010 |
 | `tunic-skirt` | Short radial overskirt with a central waist dart and a curved hem | Schorr 1917 |
 | `four-gore-skirt` | Long panel skirt with Schorr's three-part waist shaping | Schorr 1917 |
 | `yoke-skirt` | Long skirt of eight flared gores below a smooth hip yoke, the waist darts closed in the yoke, side zip | Aldrich 2015 (inspired by) |

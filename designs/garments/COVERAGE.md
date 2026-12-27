@@ -164,7 +164,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
   - **Skirts**
     - ● Gored skirt [gored-skirt, four-gore-skirt]
     - ● A-line skirt [two-piece-skirt]
-    - ● Circle skirt [circular-skirt] {FreeSewing: sandy}
+    - ● Circle skirt [circular-skirt, circular-skirt.wide, circular-skirt.handkerchief, circular-skirt.high-low] {FreeSewing: sandy}
     - ● Pleated skirt [pleated-skirt]
     - ● Kilt and wrap skirt [kilt]
     - ● Gathered (dirndl) skirt [gathered-skirt]
@@ -512,6 +512,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Turned hem (`hem-turned`) | covered | `coatBack`, `coatFront` | chore-coat |  |
 | Curved shirt tails (`hem-curved-tail`) | covered | `coatFront` | dress-shirt |  |
 | Side slits (`hem-side-slits`) | covered | `yokeSide` | work-shirt |  |
+| Pointed or high-low hem (`hem-uneven`) | covered: On the circular skirt; a pointed or sloped hem on other skirts would need its own shaping | `circularLayout.hem` | circular-skirt |  |
 | Back vent (`vent-back`) | covered | `backVent`, `body3Back`, `straightSkirt` | suit-jacket, overcoat, straight-skirt |  |
 | Cutaway or pointed front (`front-cutaway`) | covered | `coatFront.chamfer`, `body3Front.cutaway` | waistcoat, db-waistcoat, dinner-jacket |  |
 | Front hem longer than the back (`front-drop`) | covered | `coatFront` | pyjama-jacket |  |

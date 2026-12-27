@@ -184,7 +184,7 @@ new tradition flags without source review.
 | Skirt: pencil, circle, block | 1, 4 | Penelope, Sandy, Sarah | Have | — |
 | A-line / gored skirt | 5 | Sarah | **Drafted 2026-10-27** (`designs/gored-skirt`, 5–15 gores on Sarah, not sewn); **two-piece skirt 2026-10-28** (`designs/two-piece-skirt`) | Mitchell 1921 (gored and two-piece skirts) |
 | Pleated skirt (side or box) | 5 | Sarah | Variant; **drafted 2026-11-02** (`designs/pleated-skirt`: the gored skirt with pleat underlays below the hip; not sewn) | Mitchell 1921 pp. 102–107 |
-| Circular skirt (fitted to the hip, very wide hem) | 5 | Sarah | Variant; **drafted 2026-11-02** (`designs/circular-skirt`: a fan slashed and spread from above the hip; not sewn) | Mitchell 1921 pp. 110-113 |
+| Circular skirt (fitted to the hip, very wide hem) | 5 | Sarah | Variant; **drafted 2026-11-02** (`designs/circular-skirt`: a fan slashed and spread from above the hip; pointed and high-low hems since 2026-12-27; not sewn) | Mitchell 1921 pp. 110-113 |
 | Tunic skirt (short radial overskirt) | 5 | Sarah | **Drafted 2026-11-05** (`designs/tunic-skirt`; not sewn) | Schorr 1917, Diagram 7 |
 | Four-gore panel skirt | 5 | Sarah | **Drafted 2026-11-06** (`designs/four-gore-skirt`; not sewn) | Schorr 1917, Diagram 65 |
 | Yoke skirt (hip yoke, flared gores) | 5 | Sarah | **Drafted 2026-11-15** (`designs/yoke-skirt`; not sewn) | Inspired by Aldrich 2015 |
