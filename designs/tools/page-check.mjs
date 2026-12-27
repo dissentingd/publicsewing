@@ -60,7 +60,7 @@ for (const design of designs) {
     const entry = parse(readFileSync(specFile, 'utf8')).designs[design]
     if (!entry) throw new Error(`${design}: no spec.yaml, and not in freesewing.yaml`)
     const Design = (await import(entry.package))[entry.export]
-    spec = { about: { name: Design.designConfig.data.name }, variants: {} }
+    spec = { about: { name: Design.designConfig.data.name, sizes: entry.sizes }, variants: {} }
   }
   const map = spec.patternMap ?? null
   const built = join(build, 'designs', `${design}.html`)
@@ -103,6 +103,13 @@ for (const design of designs) {
   // A design that needs no measurements (the handbag, the bow tie) has no size to pick: it's drafted at once
   const noSizes = await page.locator('.size-picker').getByText('No measurements needed').count()
   const labels = noSizes ? [] : await select.locator('option').allInnerTexts()
+  if (!noSizes) {
+    // Only the sizes the design is for: about.sizes, or the freesewing.yaml entry's
+    const groups = await select.locator('optgroup').evaluateAll((all) => all.map((g) => g.label.split(' ')[0]))
+    const grown = ['Women', 'Men', 'Stout']
+    const right = { babies: ['Babies'], adults: grown, all: [...grown, 'Girls', 'Boys', 'Babies'] }[spec.about.sizes] ?? [...grown, 'Girls', 'Boys']
+    check(groups.join() === right.join(), `its size sets are ${right.join(', ')}${groups.join() === right.join() ? '' : `, not ${groups.join(', ')}`}`)
+  }
   const size = args.size ?? labels.find((l) => /^Women 36/.test(l)) ?? labels.find((l) => /^Men 38/.test(l)) ?? labels.at(-1)
   if (!noSizes) await select.selectOption({ label: size })
   // With no drawing nothing else on the page can be tested: say why, and go on to the next design
