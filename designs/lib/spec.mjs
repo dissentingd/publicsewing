@@ -77,6 +77,7 @@ import { noble } from '../blocks/noble.mjs'
 import { hat } from '../blocks/hat.mjs'
 import { ribPart } from './rib.mjs'
 import { brandPart, draftPlacketBox, draftOpenFront, draftZipFront, draftNeckAllowance, draftNeckOverHead, zipFacingPart } from './knit.mjs'
+import { draftWrapMidriff, midriffPart } from './wrap-top.mjs'
 import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
@@ -154,6 +155,8 @@ export const operations = {
   elbowSleeve: { run: draftElbowSleeve },
   bodiceSlit: { run: draftBodiceSlit },
   wrapFront: { run: draftWrapFront },
+  // A wrap front gathered over a midriff (lib/wrap-top.mjs), after wrapFront and bodiceWaist
+  wrapMidriff: { run: draftWrapMidriff },
   princessDress: { run: draftPrincessDress, literal: ['panel'] },
   straplessPanel: { run: draftStraplessPanel, literal: ['panel'] },
   // Laced, boned panels from the body's girths (lib/corset.mjs), into `corset`
@@ -631,6 +634,8 @@ const factories = {
           {}
         ),
     }),
+  // The midriff of a front gathered under the bust (after wrapMidriff)
+  midriff: (p, ctx) => midriffPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label }),
   // A zip front's facing (after zipFront)
   zipFacing: (p, ctx) => zipFacingPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label }),
   // A cardigan's front band (after openFront): `buttons`, `height`, `stretch` round the neck, `below`

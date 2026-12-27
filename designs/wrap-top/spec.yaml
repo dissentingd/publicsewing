@@ -1,0 +1,79 @@
+# Wrap top: two crossing fronts gathered under the bust over a shaped midriff, with a short peplum to the
+# hip, sleeves and waist ties. The gathers and midriff are Aldrich's idea, on our wrap dress's bodice
+# (FreeSewing's Bella). For any size. See BRIEF.md.
+extends: ../wrap-dress/spec.yaml
+
+about:
+  id: wrap-top
+  name: Wrap top
+  category: tops
+  description: "A crossing top gathered under the bust over a shaped midriff, with a short peplum, sleeves and waist ties"
+  difficulty: 3
+  tags: [tops]
+  techniques: [darts, gathers, set-in-sleeve, ties]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: bust dart turned into gathers over a crossing midriff # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  midriffHeight: { pct: 52, min: 35, max: 70, menu: style, title: Midriff height, description: "How high the midriff climbs at the front edge, as a share of the way from the waist to just under the bust." } # ours
+  midriffSide: { pct: 60, min: 40, max: 100, menu: style, title: Midriff at the side, description: "Height of the midriff at the side seam, as a share of its height at the front edge." } # guided by the source
+  neckSnug: { pct: 3, min: 0, max: 6, menu: fit, title: Snug front edge, description: "How much shorter the front edge is made, so that it lies against the body. The cloth taken out goes into the gathers." } # ours
+  peplum: { bool: true, menu: style, title: Peplum, description: "A short flared section from the waist to the hip. Without it the top ends at the waist." }
+  peplumLength: { pct: 12, min: 5, max: 60, menu: style, title: Peplum length, description: "How far the peplum hangs below the fullest part of the seat, as a share of waist to seat." } # ours
+  peplumFlare: { pct: 18, min: 0, max: 50, menu: style, title: Peplum flare, description: "How far the peplum's side runs out below the seat, as a share of its length there." } # ours
+  hemFlare: { menu: false } # the wrap dress's skirt
+  skirtLength: { menu: false } # the wrap dress's
+
+pieces:
+  front:
+    from: bella.front
+    hide: tree
+    options: [neckShape, neckWiden, wrapOverlap, midriffHeight, midriffSide, neckSnug]
+    measurements: [neck, waist, hpsToWaistFront]
+    ops:
+      - bodiceNeck: { which: front, widen: neck * neckWiden, style: neckShape, depth: hpsToWaistFront * 0.45 }
+      - wrapFront: { overlap: waist * wrapOverlap }
+      - bodiceWaist: { which: front, overlap: waist * wrapOverlap }
+      - wrapMidriff: { height: midriffHeight, side: midriffSide, snug: neckSnug }
+      - brand: { nr: 1, title: front }
+  midriff: { part: midriff, after: front, nr: 3, label: midriff }
+  # The peplum, in place of the wrap dress's skirt
+  skirtFront:
+    part: dressSkirt
+    which: front
+    after: front
+    if: peplum
+    nr: 4
+    label: frontPeplum
+    options: [skirtStyle, seatEase, wrapOverlap, peplum, peplumLength, peplumFlare]
+    measurements: [seat, waist, waistToSeat]
+    style: skirtStyle
+    gathers: 1
+    seat: seat
+    waistToSeat: waistToSeat
+    seatEase: seatEase
+    flare: waistToSeat * peplumLength * peplumFlare
+    length: waistToSeat * (1 + peplumLength)
+    wrap: waist * wrapOverlap
+    dartDepth: 0.55
+  skirtBack:
+    part: dressSkirt
+    which: back
+    after: back
+    if: peplum
+    nr: 5
+    label: backPeplum
+    options: [skirtStyle, seatEase, peplum, peplumLength, peplumFlare]
+    measurements: [seat, waistToSeat]
+    style: skirtStyle
+    gathers: 1
+    seat: seat
+    waistToSeat: waistToSeat
+    seatEase: seatEase
+    flare: waistToSeat * peplumLength * peplumFlare
+    length: waistToSeat * (1 + peplumLength)
+    dartDepth: 0.7
+
+patternMap: false
