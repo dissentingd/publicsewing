@@ -111,7 +111,6 @@ M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bust
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M38 | `wrap-top` | Wrap top with a midriff band | Aldrich 2015 women's wear | `wrap-dress` | I | FreeSewing's Tina, the only one listed, is held. Gathers at the midriff from the bust dart; a variant of `wrap-dress` if the skirt can be dropped | open |
 | M27 | `tunic-top` (`smock` variant) | Square-yoked jersey tunic | Aldrich 2015 women's wear | `shift-dress` or Bibi | I | Gathered body below a yoke, elastic waist casing; the variant has a flared body and gathered sleeves. Knit, unlike the tree's woven tunic with a split neck | open |
 | M39 | `shirt-jacket` | Shirt jacket (shacket) | Aldrich 2006 menswear (easy overjacket) | `chore-coat` or `service-shirt` | D | Front and back yokes, patch pockets, underarm ease in the sleeve. Must differ from `chore-coat` in more than its yoke, or be its variant | open |
 | M40 | `safari-jacket` | Safari jacket | Aldrich 2006 menswear (semi-fitted jacket) | `hunting-coat` | D | Four flapped patch pockets, shoulder straps, belt. The source's belt spans the back only; a full belt is our choice | open |

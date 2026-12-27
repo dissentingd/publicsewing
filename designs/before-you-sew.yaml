@@ -669,6 +669,14 @@ designs:
 
   # ===== Fitted tops =====
   shell-top: { family: fitted-top }
+  wrap-top:
+    family: fitted-top
+    cloth: "A soft, light woven that gathers and drapes, such as viscose, crêpe, cotton lawn or fine wool. Stiff cloth stands out under the bust."
+    closures: []
+    tools: [bias tape for the front edges and neck]
+    trial: "**Make a muslin.** Check that the midriff sits just under your bust, and that the fronts stay shut when you bend and raise your arms."
+    mark: "Copy the notches: the gathers go between them. Copy the back's darts, and mark which end of each midriff is the front."
+    scrap: "Gather a strip and sew it to a flat one, keeping the gathers even. Then bind a slanted edge without stretching it."
   kaftan:
     family: easy-dress
     noun: kaftan

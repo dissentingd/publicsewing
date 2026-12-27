@@ -46,7 +46,7 @@ nodes:
   shirtwaist-blouse: { name: Shirtwaist blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-turndown, sleeve-gathered, cuff-barrel], note: "The shirtwaist dress's bodice" }
   peasant-blouse: { name: Peasant blouse, parent: blouses, traits: [body-boxy, neck-gathered, gathers, sleeve-raglan], designs: [peasant-blouse], variants: [peasant-blouse.short-sleeves, peasant-blouse.drawstring] }
   bow-blouse: { name: Tie-neck blouse, parent: blouses, traits: [body-yoke, closure-buttons, collar-tie, sleeve-gathered, cuff-barrel] }
-  wrap-blouse: { name: Wrap blouse, parent: blouses, traits: [body-darted-bodice, neck-surplice, closure-wrap, sleeve-set-in], freesewing: [tina], note: "Queue M38" }
+  wrap-blouse: { name: Wrap blouse, parent: blouses, traits: [body-darted-bodice, neck-surplice, closure-wrap, gathers, waist-seam, sleeve-set-in], designs: [wrap-top], variants: [wrap-top.cropped, wrap-top.sleeveless], freesewing: [tina] }
   shell-top: { name: Shell top, parent: blouses, traits: [body-darted-bodice, neck-round, sleeveless], designs: [shell-top], variants: [shell-top.square] }
   smock-top: { name: Smock, parent: blouses, traits: [body-yoke, yoke-front, gathers, sleeve-gathered, cuff-band], designs: [childrens-smock] }
   choli-t: { name: Choli (saree blouse), parent: blouses, traits: [body-darted-bodice, sleeve-short, closure-buttons], designs: [choli], variants: [choli.square, choli.sleeveless], note: "Bella blouse interpretation inspired by CBSE" }

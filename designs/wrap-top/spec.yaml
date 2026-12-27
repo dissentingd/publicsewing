@@ -38,6 +38,18 @@ pieces:
       - bodiceWaist: { which: front, overlap: waist * wrapOverlap }
       - wrapMidriff: { height: midriffHeight, side: midriffSide, snug: neckSnug }
       - brand: { nr: 1, title: front }
+  # The wrap dress's tie, numbered after the sleeve here
+  tie:
+    part: polygon
+    lengthwise: true
+    nr: 7
+    label: tie
+    options: [tieLength, tieWidth]
+    measurements: [waist, waistToSeat]
+    points: [[0, 0], [waist * tieLength, 0], [waist * tieLength, waistToSeat * tieWidth], [0, waistToSeat * tieWidth]]
+    allowance: [1, 1, 1, 1]
+    lines: [[[0, waistToSeat * tieWidth / 2], [waist * tieLength, waistToSeat * tieWidth / 2]]] # the fold
+    cut: 2
   midriff: { part: midriff, after: front, nr: 3, label: midriff }
   # The peplum, in place of the wrap dress's skirt
   skirtFront:
@@ -76,4 +88,31 @@ pieces:
     length: waistToSeat * (1 + peplumLength)
     dartDepth: 0.7
 
-patternMap: false
+variants:
+  cropped:
+    name: Cropped
+    description: "Ends at the waist, with no peplum, to wear over high-waisted trousers or a skirt."
+    options: { peplum: false }
+  sleeveless:
+    name: Sleeveless
+    description: The same top with bound armholes.
+    options: { sleeves: false }
+
+patternMap:
+  pieces: { front: 1, back: 2, midriff: 3, skirtFront: 4, skirtBack: 5, sleeve: 6, tie: 7 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    GS: { name: gathered seam, key: "gather between the notches, then a straight seam" }
+    HS: { name: hem, key: turn and stitch the hem }
+    BD: { name: binding, key: bind the edge }
+  codes:
+    G: { name: gathers to midriff, stitch: GS, at: [{ part: front, path: gathers, along: 0.5 }, { part: midriff, path: top, along: 0.6 }] }
+    D: { name: darts, stitch: SS, kind: dart, at: [{ part: back, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
+    W: { name: peplum to midriff and back, stitch: SS, at: [{ part: midriff, path: foot, along: 0.3 }, { part: back, between: [cbWaist, waistSide] }, { part: skirtFront, between: [waistCentre, waistSide], optional: true }, { part: skirtBack, between: [waistCentre, waistSide], optional: true }] }
+    B: { name: side seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: midriff, between: [midriffSide, midriffTop] }, { part: back, between: [armhole, waistSide] }, { part: skirtFront, between: [waistSide, hemSide], optional: true }, { part: skirtBack, between: [waistSide, hemSide], optional: true }] }
+    N: { name: front edge and back neck, stitch: BD, at: [{ part: front, path: frontEdge, along: 0.5 }, { part: midriff, between: [midriffFront, midriffTip] }, { part: back, between: [neckPoint, neckCb] }, { part: skirtFront, between: [r1, c0], optional: true }] }
+    C: { name: "armhole: sleeve or binding", stitch: SS, at: [{ part: front, path: armhole, along: 0.25 }, { part: back, path: armhole, along: 0.25 }, { part: sleeve, path: sleevecap, along: 0.5, optional: true }] }
+    F: { name: sleeve underarm, stitch: SS, at: [{ part: sleeve, between: [bicepsLeft, wristLeft], optional: true }] }
+    T: { name: ties, stitch: SS, at: [{ part: tie, between: [c1, c2] }] }
+    H: { name: hem, stitch: HS, at: [{ part: skirtFront, between: [hemSide, hemCentre], optional: true }, { part: skirtBack, between: [hemSide, hemCentre], optional: true }] }

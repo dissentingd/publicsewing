@@ -121,7 +121,7 @@ elements:
   neck-off-shoulder:
     { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: gap, queue: "M45" }
   neck-surplice:
-    { name: Surplice (crossed wrap) neck, group: neckline, status: covered, lib: [wrapFront], seen: [wrap-dress], freesewing: [tina] }
+    { name: Surplice (crossed wrap) neck, group: neckline, status: covered, lib: [wrapFront], seen: [wrap-dress, wrap-top], freesewing: [tina] }
   neck-cowl:
     { name: Cowl neck, group: neckline, status: covered, lib: [polygon], seen: [cowl-top], note: "A separate bias-cut inset; a one-piece cowl with transferred dart excess remains unmodelled", freesewing: [diana], queue: "M14" }
   neck-raised:
@@ -221,7 +221,7 @@ elements:
   darts:
     { name: Waist darts, group: shaping, status: covered, lib: [coatFront.dart, trouserLeg.dart, skirtLayout], seen: [suit-trousers, gored-skirt] }
   gathers:
-    { name: Gathers, group: shaping, status: covered, lib: [yokePiece, gatheredLeg], seen: [nightgown, bloomers] }
+    { name: Gathers, group: shaping, status: covered, lib: [yokePiece, gatheredLeg, wrapMidriff], seen: [nightgown, bloomers, wrap-top] }
   pleats-skirt:
     { name: Knife or box pleats in a skirt, group: shaping, status: covered, lib: [gore.pleat, kiltPleats], seen: [pleated-skirt, kilt] }
   pleats-trouser:

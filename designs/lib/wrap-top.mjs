@@ -95,7 +95,7 @@ export function draftWrapMidriff(sh, { height, side, snug }) {
 
   for (const [k, path] of Object.entries(paths)) if (k !== 'armhole' && !k.startsWith('__') && !/grain/i.test(k)) delete paths[k]
   paths.gathers = gathers.clone().hide()
-  paths.sideSeam = moved(Path, upSide, out).hide()
+  paths.sideSeam = moved(Path, upSide, out).join(stretch(seam, p.bustSide, p.armhole)).hide()
   paths.frontEdge = new Path().move(N).line(M2).hide()
   paths.seam = upper.clone().line(M2).close().attr('class', 'fabric', true)
   paths.saBase = upper.clone().line(M2).hide()
@@ -111,6 +111,7 @@ export function draftWrapMidriff(sh, { height, side, snug }) {
   p.gatherSide = gathers.shiftAlong(g - plain)
   snippets.gatherFront = new Snippet('notch', p.gatherFront)
   snippets.gatherSide = new Snippet('notch', p.gatherSide)
+  macro('rmscalebox') // Bella's, on a piece now cut shorter; every pattern has its own test square
   macro('rmgrainline')
   const x = T.x * 0.75
   macro('grainline', { from: new Point(x, gathers.bbox().topLeft.y - 25), to: new Point(x, T.y - (T.y - N.y) * 0.45) })
@@ -120,7 +121,7 @@ export function draftWrapMidriff(sh, { height, side, snug }) {
     gathered: g,
     midriff: m,
     plain,
-    side: { upper: upSide.length(), midriff: lowSide.length() },
+    side: { upper: paths.sideSeam.length(), midriff: lowSide.length() },
     edge: { upper: N.dist(M2), midriff: M.dist(tip) },
     waist: foot.length(),
     outline: midriff,
