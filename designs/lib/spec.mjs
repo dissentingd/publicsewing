@@ -822,7 +822,7 @@ export function designFromSpec(spec) {
     options = { ...options, ...ctx.options(p) }
     // The blocks (Breanna's jackets in jacketBase) read the figure settings themselves (blocks/fit.mjs): a design that defines them
     // gets them on its front, with the front measurement the men's can use
-    const fits = /^(brian|bent|bella|breanna)\.front$/.test(p.from ?? '') ? FIT_OPTIONS.filter((k) => k in allOptions) : []
+    const fits = /^((brian|bent|bella|breanna)\.front|noble\.frontInside)$/.test(p.from ?? '') ? FIT_OPTIONS.filter((k) => k in allOptions) : []
     for (const k of fits) options[k] ??= allOptions[k]
     if (measurements.length) part.measurements = measurements
     // Used when the wearer has entered them; the design drafts without

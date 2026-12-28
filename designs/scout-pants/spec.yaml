@@ -15,8 +15,6 @@ about:
   preview: cisMaleAdult32 # nearest available waist to Simons' 28 in size 14; its seat is larger
 
 options:
-  fitThigh: { bool: false, menu: false } # tried on the suit trousers first
-  thighEase: { menu: false }
   legStance: { pct: 0, menu: false } # tried on the suit trousers first
   turnUps: { menu: false }
   turnUpDepth: { menu: false }
@@ -40,6 +38,7 @@ pieces:
   front:
     prefix: trousers
     from: titan.front
+    optionalMeasurements: [upperLeg]
     hide: tree
     options: all
     measurements: [waistToSeat]
@@ -49,6 +48,8 @@ pieces:
     ops:
       - trouserLeg:
           which: front
+          fitThigh: fitThigh
+          thighEase: thighEase
           dart: d * frontDart
           dartAt: 0.55
           dartLength: waistToSeat * frontDartLength
@@ -68,6 +69,7 @@ pieces:
   back:
     prefix: trousers
     from: titan.back
+    optionalMeasurements: [upperLeg]
     after: front
     hide: tree
     options: all
@@ -78,6 +80,8 @@ pieces:
     ops:
       - trouserLeg:
           which: back
+          fitThigh: fitThigh
+          thighEase: thighEase
           matchOutseam: trousers.front.outseam
           dart: d * backDart
           dartAt: 0.4

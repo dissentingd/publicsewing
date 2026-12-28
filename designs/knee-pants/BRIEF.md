@@ -21,6 +21,8 @@ the bottom (S, T a quarter each side), the back ⅝ in wider each side, a 1¼ in
 | Waist, fly, pockets | Waistband | The trousers' |
 
 ## Changes and what isn't modelled
+- **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
+  trousers, whose brief explains it.
 - The trousers' darts, fly and pockets; Simons' Vees and pocket details aren't read.
 
 ## Pieces

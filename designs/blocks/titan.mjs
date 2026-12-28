@@ -27,7 +27,7 @@ const wrapped = new Map([back, front].map((part) => [part, withBandRoom(part)]))
 const swap = (list) => (Array.isArray(list) ? list.map((p) => wrapped.get(p) ?? p) : (wrapped.get(list) ?? list))
 for (const part of wrapped.values()) for (const key of ['from', 'after']) if (part[key]) part[key] = swap(part[key])
 
-/** How wide a drafted leg is level with the crotch point: its share of the thigh (`titan.thigh`, for `trouserLeg`'s `fitThigh`) */
+/** How wide a drafted leg is level with the crotch point: its share of the thigh (`titan.thigh`, and `titan.leg`, the curve it's measured on, for `trouserLeg`'s `fitThigh`) */
 const measureThigh = (part, side) => {
   const { draft } = part
   part.draft = (sh) => {
@@ -38,6 +38,8 @@ const measureThigh = (part, side) => {
     else seam.curve(points.seatOutCp2, points.kneeOutCp1, points.kneeOut)
     const at = seam.intersectsY(points.fork.y)[0]
     if (at) store.set(['titan', 'thigh', side], Math.abs(at.x - points.fork.x))
+    const cps = side === 'back' ? ['seatOutCp1', 'kneeOutCp2'] : ['seatOutCp2', 'kneeOutCp1']
+    store.set(['titan', 'leg', side], Object.fromEntries(Object.entries({ seatOut: 'seatOut', seatCp: cps[0], kneeCp: cps[1], kneeOut: 'kneeOut', knee: 'knee', fork: 'fork' }).map(([k, p]) => [k, points[p].clone()])))
     return out
   }
 }

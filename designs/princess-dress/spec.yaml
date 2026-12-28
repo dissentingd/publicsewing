@@ -19,6 +19,10 @@ options:
   sideFlare: { pct: 8, min: 0, max: 20, of: seat, menu: style }
   # A hollow lower back, taken out across the waist (lib/bodice.mjs, princessDress); ours
   fitSway: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # For figures the measurements don't describe (blocks/fit.mjs), as the fitted dress; 0 leaves the block as drafted
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   zipLength: { pct: 60, min: 30, max: 100, of: waistToSeat, menu: style }
 
 pieces:
