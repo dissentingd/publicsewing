@@ -865,6 +865,18 @@ designs:
     tools: [narrow elastic, twill tape for the shoulders]
     mark: "Copy the notches, the snap positions, and quarter each opening and its elastic."
     scrap: "Set one snap through the layers it will have and pull it hard."
+  baby-dungarees:
+    family: overalls
+    noun: dungarees
+    cloth: "Soft, closely woven cotton: fine corduroy, light denim, chambray or brushed twill. Nothing stiff or scratchy, and nothing with loose trimmings."
+    closures: [snaps made for baby clothes]
+    interface: [legFacing, legBand]
+    stiffener: light iron-on interfacing
+    needle: a universal needle
+    wash: "**Wash and dry the cloth** at the temperature you'll wash the dungarees, before cutting. Rinse out any finish."
+    trial: "**Make a muslin** if you can, and try it on the baby sitting down, over a nappy. The straps shouldn't pull."
+    mark: "Copy the notches, the pocket's place and every snap position, so the two edges match."
+    scrap: "Set a snap through the interfaced layers and pull it as hard as you can. A loose snap could choke a baby."
   sleepsuit:
     family: stretch
     noun: sleepsuit

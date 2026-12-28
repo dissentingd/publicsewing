@@ -32,6 +32,24 @@ sleepsuit:
     threads-and-openings: Secure and trim every thread end. Check inside sleeves, cuffs and legs before wear; a cuff should not leave pressure marks. With feet, turn them inside out and check for loose threads before every wear, since one can wind round a toe. Stop using the suit once the toes reach the end. Bare or gripping soles are safer than these once a baby stands, so use a non-slip cloth for them, or make the cuffed suit.
     sleep: This unsewn draft has not been checked against regulatory tight-fit dimensions. For sizes above 9 months, use fabric that meets the applicable sleepwear flammability requirements unless a finished garment is independently verified and labeled as tight-fitting. Avoid overheating, feet included, and keep the head uncovered.
 
+baby-dungarees:
+  checklist: 1
+  date: 2026-12-28
+  by: Claude (desk review)
+  method: Read the design's code; drafted the default, short and roomy variants and every option's extremes at all six baby and toddler sets; measured the hem, crotch, straps, lap and snap positions
+  result: conditions
+  options: [armholeRoom, backHeight, bibHeight, bibPocket, bibWidth, bodyRoom, hemRoom, lapWidth, nappyRoom, seatRoom, strapWidth, trouserLength]
+  findings:
+    cords: No cords, drawstrings or ties. The two straps are fixed at the back and snap to the bib; none goes round the neck.
+    neck-and-head: Nothing goes over the head. They go on over the feet with the straps undone. No hood.
+    fasteners: Snaps at the straps and down the inner legs, marked at least 8 mm from every edge and seam. The sewer selects and sets them.
+    threads-and-openings: No elastic or cuffs. The hem is at least 1.2 × the measurement round the heel at every set, the smallest setting included.
+    changing: The inner legs open from hem to hem, through the crotch.
+  instructions:
+    fasteners: Use snaps sold for baby clothing. Set each through every layer and interfacing with the proper tool, then pull-test it. Sew no buttons, badges or loose trims on in their place.
+    threads-and-openings: Flat-fell or enclose the seams, trim every thread end, and check inside the legs before each wear.
+    sleep: For play, not sleep. They are loose and woven, and the straps are thick at the shoulder. Take them off before a nap.
+
 otis:
   checklist: 1
   freesewing: 4.10.2

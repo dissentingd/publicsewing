@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: baby-dungarees
+steps:
+  - { order: 1, action: sew centre front and back, pieces: [1, 2], seams: [M], stitches: [FF] }
+  - { order: 2, action: add bib pocket, pieces: [7], seams: [P], stitches: [TS], whenAny: [bibPocket] }
+  - { order: 3, action: sew sides, seams: [B], stitches: [FF] }
+  - { order: 4, action: face top edge and straps, pieces: [3, 4], seams: [M, B, E], stitches: [FF, SS] }
+  - { order: 5, action: face and band inner legs, pieces: [5, 6], seams: [L], stitches: [SS] }
+  - { order: 6, action: hem, seams: [H], stitches: [TS] }
+  - { order: 7, action: set and test snaps, seams: [S], stitches: [SN] }
