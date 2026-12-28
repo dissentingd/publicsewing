@@ -266,9 +266,11 @@ export function draftTrouserLeg(sh, args) {
     points.seatOutCpD = points.seatOut.shift(-90, (ty - points.seatOut.y) / 3)
     // Front buttoning: from the knee down, `openingShift` taken off the forepart's outseam side
     // and added to the back's, so the seam (and the opening) runs down the front of the shin
+    // (`kneeShift`: less than that at the knee, and in proportion between)
     const s = args.openingShift ?? 0
     if (s) {
-      for (const k of ['kneeOut', 'calfOut', 'hemOut']) points[k] = points[k].shift(0, s)
+      const atKnee = args.kneeShift ?? s
+      for (const [k, by] of [['kneeOut', atKnee], ['calfOut', atKnee + (s - atKnee) * (calfBelow / cuffBelow)], ['hemOut', s]]) points[k] = points[k].shift(0, by)
       points.hemCp1 = points.hemIn.shiftFractionTowards(points.hemOut, 1 / 3)
       points.hemCp2 = points.hemIn.shiftFractionTowards(points.hemOut, 2 / 3)
     }

@@ -149,7 +149,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
   - **Breeches and knee trousers**
     - ● Riding breeches [breeches]
     - ● Jodhpurs [jodhpurs, jodhpurs.ladies]
-    - ● Knickerbockers [boys-knickers, golf-pants, cycling-breeches] {FreeSewing: cornelius}
+    - ● Knickerbockers [boys-knickers, golf-pants, cycling-breeches, khaki-knickerbockers, khaki-knickerbockers.side-seam, khaki-knickerbockers.narrow-band] {FreeSewing: cornelius}
     - ● Knee pants [knee-pants, scout-pants]
   - **Shorts**
     - ● Tailored shorts [shorts]

@@ -160,7 +160,6 @@ option change; take them after the open catalog and modern-book rows above.
 |---|---|---|---|---|---|---|---|
 | X1 | `corset-coat-17` | Seventeen-piece corset coat | Sheifer 1908 `nssheiferssystem00shei`, text PDF p. 48, plate p. 49 | `princess-coat` | E | Curved full-length gores from shoulder/bust to hem; the 18-piece is a center-back-seam variant | open |
 | X2 | `corset-coat-22` | Twenty-two-piece corset coat | Sheifer 1908, text PDF p. 52, plate p. 53 | X1 | E | Additional shaped gores; compare against X1 before making a separate design | open |
-| X3 | `khaki-knickerbockers` | Officer's khaki knickerbockers | Vincent, *British Military Uniforms* `militaryuniformsbritish-images`, text PDF p. 9, plate p. 10 | `cycling-breeches` | A | Forward-shifted lapped side opening, calf vee and two-button 4 in lower bands | open |
 
 Vincent's *Jacket Cutting* scan is image-only and skips printed pp. 57–60. Its seamless lounge
 (printed pp. 63–64/PDF pp. 58–59, Plate 29/PDF p. 60) is a seam-construction experiment rather

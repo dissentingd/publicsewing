@@ -40,6 +40,7 @@ import { draftGatheredRaglan, draftScoopedNeck, gatheredSleevePart } from './gat
 import { backYokeCut, backPanelPart, frontYokeCut, frontPanelPart } from './panels.mjs'
 import { hoodPart } from './hood.mjs'
 import { serviceFrontPart, serviceLiningPart, bellowsPocketPart, serviceFlapPart } from './service-front.mjs'
+import { kneeBandPart } from './knee-band.mjs'
 import {
   draftBody3Back,
   draftBody3Front,
@@ -597,6 +598,8 @@ const factories = {
   serviceLining: (p, ctx) => serviceLiningPart({ name: p.name, from: ctx.parts[p.from], after: ctx.after(p), panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bellowsPocket: (p, ctx) => bellowsPocketPart({ name: p.name, after: ctx.after(p), key: p.key, nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if) }),
   serviceFlap: (p, ctx) => serviceFlapPart({ name: p.name, after: ctx.after(p), key: p.key, nr: p.nr, label: p.label, cut: p.cut, pointed: p.pointed, enabled: enabledBy(p.if) }),
+  // Knickerbockers' shaped band below the knee (lib/knee-band.mjs); sizes in `let`
+  kneeBand: (p, ctx) => kneeBandPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A three-piece body's lining (lib/body3.mjs): as frontLining and backLining; the front's
   // `pocket` is an inside breast pocket's opening length (0: none)
   body3FrontLining: (p, ctx) =>
