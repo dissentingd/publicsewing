@@ -212,6 +212,7 @@ nodes:
   # ======================= Whole body =======================
   dresses: { name: Dresses, parent: whole }
   shift: { name: Shift dress, parent: dresses, traits: [body-yoke, neck-round, sleeve-short], designs: [shift-dress], variants: [shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.cap-sleeves, shift-dress.bell-sleeves] }
+  tent-dress: { name: Tent dress, parent: dresses, traits: [body-yoke, neck-round, sleeveless], variants: [shift-dress.tent] }
   shirtwaist: { name: Shirtwaist dress, parent: dresses, traits: [body-yoke, waist-seam, closure-buttons, collar-turndown, skirt-gathered, cuff-barrel], designs: [shirtwaist-dress] }
   kimono-dress-t: { name: Kimono-sleeve dress, parent: dresses, traits: [body-yoke, sleeve-kimono, waist-seam], designs: [kimono-dress] }
   frock-t: { name: Child's frock, parent: dresses, traits: [body-yoke, waist-seam, skirt-gathered, closure-buttons], designs: [frock] }
@@ -233,7 +234,7 @@ nodes:
   knit-dress-t: { name: Panelled knit dress, parent: dresses, traits: [body-knit, body-princess, sleeveless, neck-scoop], knit: true, designs: [knit-dress], variants: [knit-dress.midi, knit-dress.long-sleeves, knit-dress.short-sleeves], note: "Queue M32" }
   halter-dress: { name: Halter dress, parent: dresses, traits: [body-darted-bodice, neck-halter, waist-seam, closure-zip-back], designs: [halter-dress], variants: [halter-dress.plain], note: "Woven adaptation of a knit source; unsewn" }
   strapless-dress: { name: Strapless dress, parent: dresses, traits: [body-princess, corsetry, closure-zip-back], designs: [strapless-dress], variants: [strapless-dress.plain], note: "Lined continuous panels with boning guides; unsewn" }
-  blouson-dress: { name: Blouson dress, parent: dresses, traits: [body-darted-bodice, waist-seam, waist-elastic, gathers], note: "Queue M44" }
+  blouson-dress: { name: Blouson dress, parent: dresses, traits: [body-darted-bodice, waist-seam, waist-elastic, gathers], variants: [fitted-dress.blouson] }
   pinafores: { name: Pinafores and jumpers, parent: whole }
   pinafore-t: { name: Pinafore, parent: pinafores, traits: [body-yoke, sleeveless, skirt-gathered, closure-buttons], designs: [pinafore] }
   jumper-dress: { name: Jumper (pinafore dress), parent: pinafores, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gored], variants: [fitted-dress.jumper], note: "Ours has an A-line skirt, not gores" }

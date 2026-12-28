@@ -1,6 +1,6 @@
 # Fitted dress
 
-**Source:** none for the dress (the bent sleeve and the figure settings are credited below). Our own design (2026-11-11) on the Bella block: a dress with a fitted,
+**Source:** none for the dress (the bent sleeve, the blouson and the figure settings are credited below). Our own design (2026-11-11) on the Bella block: a dress with a fitted,
 darted bodice joined at the waist to a skirt, closed by a zip down centre back. The neckline, the
 sleeves and the skirt are options, so the sundress, the sheath and the jumper dress are its
 variants. The raised and dropped joining positions added in 2026-12-01 are our proportions and
@@ -17,7 +17,8 @@ included.
 **Threadloop (2026-11-11):** 19 free patterns for "sheath dress" (Tiana's Closet's Staple and V-neck
 sheaths, Shkatulka, Mood Sewciety's Ginger and others) and 29 for "sundress" (Modern Sewing
 Patterns, The Sewing Birdie, Peppermint, Oliver + S and others): graded and copyrighted, none made
-to measure or openly licensed. None was used.
+to measure or openly licensed. None was used. "Blouson dress" (2026-12-28) finds 16, mostly
+jackets, with Mood's Baratti Blouson Dress the nearest; whether any is made to measure wasn't checked.
 
 ## The design
 
@@ -32,6 +33,7 @@ to measure or openly licensed. None was used.
 | Skirt | A-line | `skirtStyle` (`gathered`, `straight`, `aline`) | |
 | Skirt length | 45% of waist to floor (to the knee) | `skirtLength` | |
 | Skirt join | Natural waist | `dressJoinShift` (-12% to +70% of waist to seat) | Negative raises the join below the bust; positive extends the bodice toward the seat |
+| Waist | fitted | `waistStyle` (`fitted`, `blouson`) | Loose, it blouses over the waist: see "The blouson" |
 | Straight and A-line skirts | the seat's quarter plus 4% at the hip line; the waist taken in to the bodice's by a dart under the bodice's dart and up to 2 cm at the side | `seatEase` | |
 | A-line flare | 6% of the seat more at each side of the hem | `hemFlare` | |
 | Gathered skirt | 1.8 times the waist, never narrower than the seat plus 10% | `gathers` | |
@@ -72,6 +74,25 @@ Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed.
 the repository; in copyright. From it comes the idea of swinging the forearm forward and taking the fullness at the back
 edge into an elbow dart. The way ours turns, where the elbow falls and every number are our own.
 
+## The blouson
+
+Added 2026-12-28 (`dressWaist` with `blouson`, `lib/bodice.mjs`). With `waistStyle: blouson` the bodice hangs softly over the waist:
+
+- **Loose:** the waist darts aren't sewn. The bust dart is. Each side runs straight from the underarm to the lower edge, out by
+  `blousonWidth`, 2% of the chest, or as much more as the hips need, so that the edge goes over them.
+- **Longer** by twice the overhang, since the cloth goes down and comes back up. `blousonDrop`, the overhang, is 6% of the back length to the
+  waist, about 2.5 cm on a women's 36.
+- **On a gathered skirt,** the bodice and skirt are sewn together at their full width, and an elastic in a casing on the inside of the seam draws both in to the
+  waist: `waistElastic`, 94% of it. Where `gathers` makes the skirt wider than the bodice, gather it to the bodice first.
+- **On a straight or A-line skirt,** which keeps its fitted waist, gather the bodice to the skirt. There is no elastic.
+- The join stays at the natural waist: `dressJoinShift` does nothing here.
+- The back zip stays, because the neck may not pass over the head. The elastic is caught in the seam at each side of it.
+- Not draped or sewn. A soft cloth blouses; a stiff one stands out at the waist.
+
+Inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the maintainer's own copy, not in the
+repository; in copyright. From it come leaving the waist dart unsewn, squaring the sides, adding twice the overhang, and the elastic casing. The
+numbers, and how ours keeps the side seams equal and clears the hips, are our own.
+
 ## Variants
 
 - **Sundress:** a wide square neck front and back, no sleeves, a gathered skirt below the knee.
@@ -84,6 +105,7 @@ edge into an elbow dart. The way ours turns, where the elbow falls and every num
   `dressJoinShift` is -12% of waist to seat. There is no separate midriff.
 - **Drop-waist dress:** the darted bodice extends to a join 65% of waist to seat below the natural
   waist, with a gathered skirt below.
+- **Blouson dress** (`blouson`, 2026-12-28): the loose bodice over an elasticated waist and a gathered skirt.
 
 ## Changes and what isn't modelled
 
@@ -108,6 +130,8 @@ edge into an elbow dart. The way ours turns, where the elbow falls and every num
 3. Skirt front, on the fold.
 4. Skirt back, cut 2, the zip's end notched on centre back.
 5. Sleeve, cut 2 (with `sleeves`).
+6. Waist casing, cut 1 (blouson on a gathered skirt).
+7. Waist elastic, cut 1 (the same).
 
 ## Construction
 
@@ -115,6 +139,7 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 1. D: sew the bodice darts, the waist darts on the front (1) and back (2) and the bust dart at the side; sew the skirt's waist darts.
 2. A and N: sew the shoulder seams, then finish the neck with bias binding or a lining.
 3. B: sew the bodice side seams and the side seams of the skirt front (3) and back (4). Gather a gathered skirt's waist to the bodice's.
-4. W: sew the skirt to the bodice at the selected join, matching side seams and darts where present.
+4. W: sew the skirt to the bodice at the selected join, matching side seams and darts where present. For a blouson on a gathered skirt, sew them together at their full width.
 5. Z: sew the centre back seam below the zip's notch, and put in the zip from the neck to the notch.
-6. C, F and H: bind the armholes of a sleeveless dress, or make the sleeves (5) and set them in: on a bent sleeve sew the elbow dart (D) first and press it toward the hem, then close the underarm F with the front edge's notch at the dart. Then hem.
+6. E: for the blouson, turn in the casing's (6) long edges and stitch it over the inside of the waist seam, leaving the ends open at the zip. Thread the elastic (7) through, and stitch its ends down at each side of the zip.
+7. C, F and H: bind the armholes of a sleeveless dress, or make the sleeves (5) and set them in: on a bent sleeve sew the elbow dart (D) first and press it toward the hem, then close the underarm F with the front edge's notch at the dart. Then hem.

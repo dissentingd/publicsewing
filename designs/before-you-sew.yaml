@@ -1101,6 +1101,7 @@ designs:
   # ===== Loose dresses and smocks =====
   shift-dress:
     family: easy-dress
+    cut: "Lay the front and back on the fold. A tent's pieces are wide at the hem: check they fit your folded cloth before you buy it."
     closures: ["{buttons}"]
     interface: [placket]
   kameez:
@@ -1176,7 +1177,10 @@ designs:
     scrap: "Work a buttonhole through every layer it will have at the bib."
 
   # ===== Fitted dresses =====
-  fitted-dress: { family: fitted-dress }
+  fitted-dress:
+    family: fitted-dress
+    closures: ["a zip for the back, and elastic about 1.5 cm wide for a blouson's waist"]
+    trial: "**Make a muslin.** This {noun} fits closely, so check the bust, the waist, and that you can sit down. For a blouson, choose a soft cloth that falls, and try the elastic round you before you cut it."
   princess-dress:
     family: fitted-dress
     trial: "**Make a muslin.** Long seams shape this dress, and each one can be let out or taken in. Fit them in cheap cloth, then copy the changes onto the paper."

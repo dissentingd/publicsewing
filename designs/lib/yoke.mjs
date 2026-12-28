@@ -221,20 +221,47 @@ export function draftYokeSide(sh, side) {
   const flare = measurements.seat * options.hemFlare
   const sh2 = (p) => p.translate(spread, 0)
   const hemOut = new Point((smocked ? S * gathers : S + spread) + flare, hemY)
-  const armTop = whole ? points.armhole : lowerArm ? points.armhole : armYoke
+  // A tent (`tentFlare`, a design option: degrees): on a body in one piece the armhole and side swing out
+  // together about the shoulder's tip, as if slashed from the hem and opened, so the flare hangs from the
+  // shoulders all round. The shoulder and neck stay put, and the armhole still leaves the shoulder square
+  const tent = whole ? optional('tentFlare') : 0
+  const tip = points.s3ArmholeSplit
+  const swing = (p) => p.rotate(tent, tip)
+  let side1 = arm
+  if (tent > 0) {
+    side1 = new Path().move(swing(arm.start()))
+    arm.ops.slice(1).forEach((op, i, all) => {
+      const last = i === all.length - 1
+      if (op.type === 'curve') side1.curve(swing(op.cp1), last ? op.cp2 : swing(op.cp2), last ? tip : swing(op.to))
+      else if (op.type === 'line') side1.line(last ? tip : swing(op.to))
+    })
+  }
+  const armTop = tent > 0 ? side1.start() : whole ? points.armhole : lowerArm ? points.armhole : armYoke
   // A back cut at another level has its own side seams' lengths: the front's is trued to them
   const backSide = side === 'front' && 'backYokeAt' in options ? store.get('yoke.back') : null
   if (backSide && lowerArm) hemOut.y = points.armhole.y + Math.sqrt((backSide.yokeSide + backSide.side) ** 2 - flare ** 2)
   // Side slit and a rounded corner at the foot of the side seam
+  if (tent > 0) {
+    // The side keeps its length, so the hem, square to the side and to the fold, hangs level
+    const drop = hemY - points.armhole.y
+    const out = armTop.shiftTowards(swing(hemOut), drop)
+    hemOut.x = out.x
+    hemOut.y = out.y
+  }
   const slitLen = (hemY - waistY) * options.sideSlit
-  const r = Math.min(slitLen * options.hemCorner, (S + spread) * 0.5)
+  const r = tent > 0 ? 0 : Math.min(slitLen * options.hemCorner, (S + spread) * 0.5)
   let body = new Path().move(new Point(0, hemY))
-  if (r > 1) {
+  if (tent > 0) {
+    // Flat from the fold, then an arc up to the side, only as wide as its climb needs: a longer one would dip
+    const turn = Math.atan2(hemOut.x - armTop.x, hemOut.y - armTop.y)
+    const w = Math.min(hemOut.x, (hemY - hemOut.y) / Math.tan(turn / 2))
+    body = body.curve(new Point(hemOut.x - w * 0.65, hemY), hemOut.shift(180 + (turn * 180) / Math.PI, w * 0.35), hemOut)
+  } else if (r > 1) {
     const up = hemOut.shiftTowards(sh2(armTop), r)
     const k = 0.55 * r
     body = body.line(hemOut.shift(180, r)).curve(hemOut.shift(180, r - k), hemOut.shiftTowards(sh2(armTop), r - k), up)
   } else body = body.line(hemOut)
-  if (whole) body = body.line(points.armhole).join(arm).line(points.s3CollarSplit).join(neck)
+  if (whole) body = body.line(armTop).join(side1).line(points.s3CollarSplit).join(neck)
   else if (smocked) {
     body = body.line(widen(points.armhole))
     for (const op of lowerArm.ops.slice(1)) body = op.type === 'curve' ? body.curve(widen(op.cp1), widen(op.cp2), widen(op.to)) : op.type === 'line' ? body.line(widen(op.to)) : body
@@ -288,7 +315,7 @@ export function draftYokeSide(sh, side) {
     body: {
       hemFold: new Point(0, hemY),
       hemSide: r > 1 ? hemOut.shiftTowards(sh2(armTop), r) : hemOut,
-      sideTop: whole ? points.armhole : smocked ? widen(armTop) : sh2(armTop),
+      sideTop: whole ? armTop : smocked ? widen(armTop) : sh2(armTop),
       ...(whole
         ? { shoulder: points.s3ArmholeSplit, hps: points.s3CollarSplit, neckFold: neckAtFold }
         : { yokeSide: smocked ? widen(lowerArm.end()) : lowerArm ? lowerArm.end().translate(spread, 0) : sh2(armYoke), topFold: new Point(0, yokeY) }),

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { FittedDress } from '../fitted-dress/src/index.mjs'
 import { testDress, along, onSeam } from './bodice-checks.mjs'
@@ -76,6 +77,44 @@ for (const [name, dressJoinShift] of [['empire', -0.12], ['dropped', 0.65]]) {
         assert.ok(k.side > 0 && w.seam > 0, `${which} positive seams`)
       }
       near(store.get('bodice.skirt.front').side, store.get('bodice.skirt.back').side, 1, 'skirt side seams')
+      zip(pattern)
+    })
+  }
+}
+
+// The blousing bodice: loose, longer, its waist dart unsewn, on a skirt and casing that match its edge
+const blousons = JSON.parse(readFileSync(new URL('../tools/variants.json', import.meta.url)))['fitted-dress']
+for (const name of ['blouson', 'blousonLeast', 'blousonMost', 'blousonSkirt']) {
+  const options = blousons[name]
+  for (const [set, measurements] of Object.entries(sets)) {
+    test(`fitted dress ${name}: ${set}`, () => {
+      const pattern = new FittedDress({ measurements, options, sa: 10 }).draft()
+      const store = checkClean(pattern)
+      const o = pattern.settings[0].options
+      const plain = new FittedDress({ measurements, options: { ...options, waistStyle: 'fitted', dressJoinShift: 0 }, sa: 10 }).draft()
+      const parts = pattern.parts[0]
+      const [f, b, f0, b0] = [parts['fitted-dress.front'], parts['fitted-dress.back'], plain.parts[0]['fitted-dress.front'], plain.parts[0]['fitted-dress.back']]
+      const extra = 2 * measurements.hpsToWaistBack * o.blousonDrop
+      near(f.points.cfHem.y - f0.points.cfHem.y, extra, 0.1, 'centre front longer by twice the overhang')
+      near(b.points.waistCenter.y - b0.points.waistCenter.y, extra, 0.1, 'centre back too')
+      const backSide = along(b, 'waistSide', 'armhole')
+      const frontSide = along(f, 'sideHem', 'bustDartBottom') + f.points.bustDartTop.dist(f.points.armhole)
+      near(backSide, frontSide, 0.5, 'side seams, the bust dart sewn')
+      assert.ok(!f.points.waistDartLeft && !b.points.dartBottomLeft, 'no waist darts')
+      near(f.paths.armhole?.length() ?? 0, f0.paths.armhole?.length() ?? 0, 0.1, 'the front armhole is unchanged')
+      const [wf, wb] = ['front', 'back'].map((w) => store.get(`bodice.waist.${w}`))
+      const loose = 2 * (wf.loose + wb.loose)
+      assert.ok(loose >= measurements.seat * 1.05 && loose > measurements.waist * 1.05, `it goes over the hips: ${loose.toFixed(0)} on ${measurements.seat}`)
+      const [kf, kb] = ['front', 'back'].map((w) => store.get(`bodice.skirt.${w}`))
+      near(kf.side, kb.side, 1, 'skirt side seams')
+      if (o.skirtStyle === 'gathered') {
+        assert.ok(kf.waist >= wf.loose - 0.1 && kb.waist >= wb.loose - 0.1, 'the skirt is as wide as the bodice, or gathers to it')
+        near(store.get('polygon.waistCasing').edges[0], loose, 0.5, 'the casing goes round the seam')
+        near(store.get('polygon.elastic').edges[0], measurements.waist * o.waistElastic, 0.5, 'elastic')
+      } else {
+        near(kf.waist, plain.setStores[0].get('bodice.skirt.front').waist, 0.1, "a shaped skirt keeps the fitted waist")
+        assert.ok(parts['fitted-dress.waistCasing'].hidden && parts['fitted-dress.elastic'].hidden, 'no elastic on a fitted skirt')
+      }
       zip(pattern)
     })
   }

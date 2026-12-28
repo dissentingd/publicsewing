@@ -91,6 +91,32 @@ Not draped or sewn. The two layers are cut alike: for a thick cloth, trim the fa
 The idea of shaping the cuff to the sleeve is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley,
 2015), in copyright: the idea only. How ours is drawn, and its numbers, are our own.
 
+## Variant: `tent`
+Added 2026-12-28. Sleeveless, close at the shoulders and widening all the way down. `hemFlare` alone could give the shift as wide a
+hem, but only at the side seams: it would stand out at the sides and hang flat in front.
+
+| Feature | Here (option default) |
+|---|---|
+| Flare from the shoulder | `tentFlare` 10 degrees (0 to 14): the armhole and side swing out together about the point of the shoulder, front and back alike |
+| Extra at the sides | `hemFlare` 6% of the seat |
+| Ease | `chestEase` 6%, half the shift's, because the swing itself loosens the bust |
+| Sleeves | none; any of the shift's sleeves still fits |
+
+- **What stays put:** the neck, the shoulder seam and the armhole's length (within 1 mm on a women's 36). The armhole still leaves the
+  shoulder square, so front and back meet there without a point.
+- **Hem:** the side seam keeps the length it would have had hanging straight, and the hem curves up to meet it square, so it should
+  hang level.
+- **On a women's 36** the bust has about 21% ease and the hem is 1.8 times the hips.
+- `hemCorner` isn't used with a tent flare.
+
+### What we took from Joseph-Armstrong
+Inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the maintainer's own copy, in
+copyright: the idea that a tent's sweep comes from opening the dress from the hem up, with more added at the side seams. The book
+closes the bust and shoulder darts to open it. Brian has neither dart, so ours turns about the shoulder instead, which leaves the
+bust looser than the book's would be. The angle, the proportions and the hem are ours. Not draped or sewn.
+
+Threadloop's free patterns (searched 2026-12-28) show one tent dress, Sew Guide's; whether it's made to measure wasn't checked.
+
 ## Changes and what isn't modelled
 - **No waist darts**: the shift is the foundation without its optional darts.
 - **The CB is straight**, on the fold, not swung out below the waist; the flare is at the sides.
@@ -121,4 +147,4 @@ in interfacing) take the bands' place.
 1. Finish the Z placket at the CB slit and join the A shoulder seams.
 2. Bind the D neckline or attach the selected band or collar. A half collar goes on before step 1's shoulder seams: sew each half to its under collar round the outer edge, turn and press, tack it to the front at the neck and shoulder with the ends meeting at CF, then sew the shoulders and bind the whole neckline over it.
 3. Set sleeves at C, attach the W sleeve bands, then close the F underarm and B body side seams in one. Bell sleeves have no band: hem them narrowly at W last. For turn-back cuffs, close F and B first. Join each cuff's ends into a ring, and its facing's; sew the two together round the free edge, right sides together, turn and press. Slip the cuff inside the sleeve, its outer side to the sleeve's wrong side and its seam at the underarm, sew all layers at W, finish the edge, and turn the cuff out and up over the sleeve. For cap sleeves, sew each pair of layers together along the W hem, turn and press; close the B side seams first, then sew each sleeve into its armhole at C between the front and back notches and bind the whole armhole, over the sleeve's edge and round the bare underarm.
-4. Finish the H hem; work the placket buttonholes and attach buttons opposite.
+4. Finish the H hem (a tent's is curved: turn it narrowly, or ease the extra in with a gathering thread); work the placket buttonholes and attach buttons opposite.

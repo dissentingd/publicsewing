@@ -45,6 +45,7 @@ options:
   frontYoke: { bool: false, menu: style }
   backYoke: { bool: false, menu: style }
   hemFlare: { pct: 4, min: 0, max: 15, menu: style } # x seat: the hem 1 1/4 in (back), 1 1/2 (front) past the half hip
+  tentFlare: { deg: 0, min: 0, max: 14, menu: style } # ours, after Joseph-Armstrong's tent: the armhole and side swung out about the shoulder's tip
   skirtLength: { pct: 45, min: 20, max: 85, menu: style } # x waist to floor below the waist: to the knee (the dress length, to measure)
   opening: { dflt: back, list: [back, front], menu: style }
   placketDepth: { pct: 40, min: 20, max: 80, menu: style } # x HPS to waist: a neck opening down the CB
@@ -140,3 +141,7 @@ variants:
     name: V neck
     description: "Straight lines from a slightly widened neck point down to a point at the centre front."
     options: { neckline: v, neckWiden: 0.04, neckDrop: 0.6 }
+  tent:
+    name: Tent dress
+    description: "Sleeveless, close at the shoulders and widening all the way down to a full, swinging hem, with no waist."
+    options: { tentFlare: 10, chestEase: 0.06, hemFlare: 0.06, sleeves: none }

@@ -281,7 +281,7 @@ elements:
   belt:
     { name: Belt or half belt, group: waist, status: covered, lib: [belt, polygon], seen: [norfolk-jacket, button-middy] }
   waist-elastic:
-    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg, knitLeg], seen: [pyjama-trousers, boxer-shorts, leggings] }
+    { name: Elastic waist, group: waist, status: covered, lib: [gatheredLeg, knitLeg, dressWaist.blouson], seen: [pyjama-trousers, boxer-shorts, leggings, fitted-dress] }
   waist-drawstring:
     { name: Drawstring waist, group: waist, status: partial, lib: [gatheredLeg, polygon], seen: [salwar], note: "The salwar drafts a belt casing and fold line; drawstring-exit marks and a cord piece are not drafted" }
   waist-faced:

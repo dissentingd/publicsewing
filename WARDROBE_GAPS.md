@@ -198,7 +198,7 @@ new tradition flags without source review.
 | Coat | 1 | Carlita | Have | — |
 | **Loose coat** (box coat) | 1 | — (Carlita is fitted) | **Drafted 2026-10-25** (`designs/womens-box-coat`, on Breanna, not sewn) | Mitchell 1921 `newstandardworko00mitc` |
 | **Shirtwaist / work dress** | 2, 5 | — | **Drafted 2026-10-25** (`designs/shirtwaist-dress`, not sewn) | WI *Pattern Drafting* §2 |
-| **Shift dress** | 4 | — (Sasha is fitted) | **Drafted 2026-10-29** (`designs/shift-dress`: front and back in one piece, no waist seam; not sewn) | Pivnick 1949 `pivnickdesignclothes1949` |
+| **Shift dress** | 4 | — (Sasha is fitted) | **Drafted 2026-10-29** (`designs/shift-dress`: front and back in one piece, no waist seam; a tent variant since 2026-12-28; not sewn) | Pivnick 1949 `pivnickdesignclothes1949` |
 | Kimono-sleeve dress | 4 | — | Variant; **drafted 2026-11-02** (`designs/kimono-dress`: short sleeve cut in one with the bodice, no gusset, collar, gathered skirt; not sewn) | Pivnick 1949 `pivnickdesignclothes1949` |
 | **Smock** (any size) | 4 | — | **Drafted 2026-10-23** (`designs/childrens-smock`, not sewn) | Walker 1909 (child's overall) |
 | Apron / pinafore apron | 2 | Albert | Have / Variant | Goldsberry 1888 (aprons) |
@@ -319,7 +319,7 @@ cuff (pp. 24–42). It has no jacket, shift dress or skirt, so it covers only th
 - **Built 2026-11-11:** a turtleneck (`designs/turtleneck`), our own design and the first on the Bibi knit block, with a rib collar (`lib/rib.mjs`). Drafted, not sewn.
 - **Built 2026-11-11:** a henley (`designs/henley`), our own design on Bibi, with a buttoned box placket (`lib/knit.mjs`, `lib/placket.mjs`) and polo and rugby-shirt variants. Drafted, not sewn.
 - **Built 2026-11-11:** a cardigan (`designs/cardigan`), our own design on Bibi, its front opened with a V neck (`openFront`) and a buttoned front band (`frontBand`). Drafted, not sewn.
-- **Built 2026-11-11:** a fitted dress (`designs/fitted-dress`), our own design and the first on the Bella block (`lib/bodice.mjs`), with sundress, sheath and jumper-dress variants. Drafted, not sewn.
+- **Built 2026-11-11:** a fitted dress (`designs/fitted-dress`), our own design and the first on the Bella block (`lib/bodice.mjs`), with sundress, sheath and jumper-dress variants, and a blouson since 2026-12-28. Drafted, not sewn.
 - **Extended 2026-12-01:** the fitted dress now has a raised direct underbust join and a dropped join above the seat, each with a gathered skirt. The classic empire midriff was intentionally omitted. Drafted, not sewn.
 - **Built 2026-11-12:** a shell top and a wrap dress (`designs/shell-top`, `designs/wrap-dress`), our own Bella-based designs. The shell continues its darts below the waist; the dress crosses at the front and ties. Drafted, not sewn.
 - **Built 2026-12-02:** woven boxer shorts (`designs/boxer-shorts`) on Titan's pull-on pyjama trouser construction, informed by Aldrich's 2006 menswear method. Elastic casing, shallow curved hems and front patch pockets; no fly. Drafted, not sewn.

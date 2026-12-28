@@ -272,6 +272,11 @@ options:
   hemFlare:
     title: Hem flare
     description: Extra width at each side seam at the hem, as a share of the seat.
+  tentFlare:
+    title: Tent flare
+    description: >-
+      Swings each side out from the point of the shoulder, so the dress widens all the way down, front and back as well
+      as at the sides. In degrees; 0 is a plain shift. It also loosens the bust, so use less chest ease with it.
   flare:
     title: Side flare
     description: Extra width at the hem on each side of the side seam, as a share of the seat.
@@ -1684,8 +1689,22 @@ options:
   backPointBottom:
     title: "Back point, below"
     description: "How far the centre back runs below the waist, as a share of the waist to the hips."
+  waistStyle:
+    title: Waist
+    description: "Fitted, with waist darts; or loose, hanging over a drawn-in waist like a blouson. A blouson always sits at the natural waist."
+    choices: { fitted: Fitted, blouson: "Loose, blousing" }
+  blousonDrop:
+    title: Overhang
+    description: "How far the loose bodice hangs over the waist, as a share of the back neck to the waist. The bodice is cut longer by twice this. Loose waist only."
+  blousonWidth:
+    title: Bodice fullness
+    description: "How far each side of the bodice runs out at its lower edge, as a share of the chest, or more where the hips need it. Loose waist only."
+  waistElastic:
+    title: Waist elastic
+    description: "Length of the waist elastic, as a share of the waist. Loose waist on a gathered skirt only."
 
 parts:
+  waistElastic: Waist elastic
   lacingFacing: Lacing facing
   lacingPanel: Panel behind the lacing
   sideGore: Side gore
