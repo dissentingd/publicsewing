@@ -91,7 +91,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
       - ● Smoking jacket [smoking-jacket]
       - ● Blazer [sack-coat.blazer] _(Also the school blazer, at a child's size)_
     - Women's tailored jackets
-      - ● Semi-fitted tailored jacket [tailored-jacket, double-dart-jacket, corset-coat, corset-coat.eighteen-piece, corset-coat.long]
+      - ● Semi-fitted tailored jacket [tailored-jacket, double-dart-jacket, corset-coat, corset-coat.eighteen-piece, corset-coat.twenty-two-piece, corset-coat.long]
       - ● Collarless jacket [collarless-jacket, collarless-jacket.peplum]
       - ● Tight-fitted jacket [fitted-jacket]
       - ● Prince Albert jacket [prince-albert-jacket]

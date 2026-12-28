@@ -534,7 +534,7 @@ export function draftJacketLayout(sh, a) {
       sideEdge = [u.Wc, u.hemC]
       under.front = u
       // A second front seam (Mitchell's double dart): from `sec.at` (0-1) along the side front's
-      // shoulder, princess seam to shoulder point, down to the waist half way (or `sec.waist`) between
+      // shoulder, princess seam to shoulder point, down to the waist half way (or `sec.waist`, and never nearer than `sec.waistLeast`) between
       // the princess and under-arm seams, opened `sec.suppression` there square to the seam, then
       // both edges flaring to the hem. Splits the side front into a middle front and a side front.
       if (sec) {
@@ -555,7 +555,7 @@ export function draftJacketLayout(sh, a) {
         if (drawn.arm < least) {
           const beside = Math.min(least, drawn.bust)
           const score = (c) => Math.min(c.arm, least) + Math.min(c.bust, beside)
-          for (let share = sec.waist ?? 0.5; share > 0.2; share -= 0.02)
+          for (let share = sec.waist ?? 0.5; share > (sec.waistLeast ?? 0.2); share -= 0.02)
             for (let at = sec.at; at > 0.05; at -= 0.01) {
               const c = place(at, share)
               if (Math.min(c.arm, c.bust) > 0 === Math.min(best.arm, best.bust) > 0 ? score(c) > score(best) + 0.01 : Math.min(c.arm, c.bust) > 0) best = c

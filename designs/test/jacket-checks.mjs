@@ -14,7 +14,7 @@ function finishedWaist(store) {
   const { seamWaist } = p.back.marks
   const left = Math.min(...p.back.outline.clone().close().intersectsY(seamWaist.y - 1).map((q) => q.x))
   const side = p.middleFront ? across('middleFront', 'seamWaist', 'secondWaist') + across('sideFront', 'secondWaist', 'waist') : across('sideFront', 'seamWaist', 'waist')
-  return 2 * (p.front.marks.seamWaist.x - store.get('jacket.front').cfx + side + across('underArm', 'frontWaist', 'backWaist') + across('sideBack', 'waist', 'seamWaist') + across('armFront', 'goreWaist', 'waist') + across('underArmBack', 'goreWaist', 'backWaist') + across('goreBack', 'goreWaist', 'seamWaist') + seamWaist.x - Math.max(cb, left))
+  return 2 * (p.front.marks.seamWaist.x - store.get('jacket.front').cfx + side + across('underArm', 'frontWaist', 'backWaist') + across('sideBack', 'waist', 'seamWaist') + across('armFront', 'goreWaist', 'waist') + across('underArmBack', 'goreWaist', 'backWaist') + across('goreBack', 'goreWaist', 'seamWaist') + across('outerMiddle', 'goreWaist', 'secondWaist') + across('outerBack', 'goreWaist', 'seamWaist') + seamWaist.x - Math.max(cb, left))
 }
 
 export function checkJacket(pattern) {

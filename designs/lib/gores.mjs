@@ -2,7 +2,9 @@
 // corset coat of 1908. Three more seams on each side, each run from the top of a panel to its hem and taking in a little
 // at the waist: down the back from the shoulder, down the side from the underarm, and down the front from the armhole
 // past the bust. Run after `jacketLayout`, whose `extra` counts these seams' suppression and flare in.
-// Store: `jacket.panels` gains goreBack, underArmBack and armFront (and goreBackLining); `jacket.seams.gores`.
+// With `third`, his 22-piece coat: one more seam from the shoulder in the front and one in the back.
+// Store: `jacket.panels` gains goreBack, underArmBack and armFront (and goreBackLining), and with `third` outerMiddle and
+// outerBack (and outerBackLining); `jacket.seams.gores`.
 import { segments, stretch } from './jacket.mjs'
 
 const unit = (a, b) => {
@@ -12,7 +14,8 @@ const unit = (a, b) => {
 
 /**
  * { hipDepth, length, front: { rise (0-1 up the armhole), suppression }, side: { suppression },
- *   back: { at (0-1 of the back panel's shoulder), waist (0-1 of its waist), suppression } }, mm
+ *   back: { at (0-1 of the back panel's shoulder), waist (0-1 of its waist), suppression },
+ *   third: { front, back: the suppression of each of the two further seams } or nothing }, mm
  */
 export function draftJacketGores(sh, a) {
   const { Path, Point, store } = sh
@@ -97,6 +100,21 @@ export function draftJacketGores(sh, a) {
     }
     gores.front = pair(s)
   }
+  // Front, `third`: from the shoulder over the bust, down the middle of the middle front. (Not beside the armhole: on a
+  // narrow chest its hollow leaves no room there for two gores)
+  if (a.third) {
+    const p = panels.middleFront
+    const m = p.marks
+    const xs = p.outline.clone().close().intersectsY(raw.front.bustY).map((q) => q.x)
+    const via = new Point((Math.min(...xs) + Math.max(...xs)) / 2, raw.front.bustY)
+    const top = m.seamTop.shiftFractionTowards(m.secondTop, 0.5)
+    const below = mean(unit(m.seamWaist, m.hemSeam), unit(m.secondWaist, m.hemSecond))
+    const s = seam({ top, via, W: m.seamWaist.shiftFractionTowards(m.secondWaist, 0.5), sup: a.third.front * k, below, toward: 1 })
+    const [first, second] = cut(p.outline, m.hemSecond, top, s)
+    panels.outerMiddle = { outline: second, fold: false, ...down(second, s.second.w, m.secondWaist, below), marks: { goreTop: top, goreBust: via, goreWaist: s.second.w, goreHem: s.second.h, secondTop: m.secondTop, secondWaist: m.secondWaist, hemSecond: m.hemSecond, joinWaist: m.secondWaist, joinHem: m.hemSecond } }
+    panels.middleFront = { ...p, outline: first, ...down(first, m.seamWaist, s.first.w, below), marks: { ...m, secondTop: top, secondWaist: s.first.w, hemSecond: s.first.h, thirdWaist: s.first.w, thirdHem: s.first.h } }
+    gores.thirdFront = pair(s)
+  } else Object.assign(panels.middleFront.marks, { joinWaist: panels.middleFront.marks.secondWaist, joinHem: panels.middleFront.marks.hemSecond })
   // Side: from the underarm, where the back and front armholes meet, down the middle of the under-arm panel
   {
     const p = panels.underArm
@@ -119,22 +137,36 @@ export function draftJacketGores(sh, a) {
     const W = cb.shiftFractionTowards(m.seamWaist, a.back.waist)
     const s = seam({ top, W, sup: a.back.suppression * k, below: unit(cb, m.cbHem), toward: 1 })
     const [first, second] = cut(p.outline, m.hemSeam, top, s)
-    panels.goreBack = { outline: second, fold: false, marks: { goreTop: top, goreWaist: s.second.w, goreHem: s.second.h, seamTop: m.seamTop, seamBust: m.seamBust, seamWaist: m.seamWaist, hemSeam: m.hemSeam } }
+    panels.goreBack = { outline: second, fold: false, marks: { goreTop: top, goreWaist: s.second.w, goreHem: s.second.h, seamTop: m.seamTop, seamBust: m.seamBust, seamWaist: m.seamWaist, hemSeam: m.hemSeam, outerTop: m.seamTop, outerHem: m.hemSeam } }
     panels.back = { ...p, outline: first, marks: { ...m, seamBust: undefined, seamTop: top, seamWaist: s.first.w, hemSeam: s.first.h, ...(p.fold ? {} : { cbSeam: m.cbNeck.shiftFractionTowards(cb, 0.5) }) } }
     delete panels.back.marks.seamBust
     gores.back = pair(s)
-    // The lining under it, from the back-neck facing down
-    const l = panels.backLining
-    if (l) {
+    // The lining under a back seam, from the back-neck facing down, cut the same way
+    const cutLining = (from, to, name, s, top, W) => {
+      const l = panels[from]
+      if (!l) return
       const line = new Path().move(top.clone()).line(W.clone())
-      const from = l.outline.intersects(line).sort((q, r) => r.y - q.y)[0]
-      if (!from) throw new Error('gores: the seam misses the back lining')
+      const start = l.outline.intersects(line).sort((q, r) => r.y - q.y)[0]
+      if (!start) throw new Error('gores: the seam misses the back lining')
       const t = { first: { ...s.first }, second: { ...s.second } }
-      for (const e of [t.first, t.second]) e.path = new Path().move(from.clone()).line(e.w.clone()).line(e.h.clone())
-      const [centre, gore] = cut(l.outline, m.hemSeam, from, t)
-      panels.backLining = { ...l, outline: centre }
-      panels.goreBackLining = { outline: gore, fold: false }
-      gores.backLining = pair(t)
+      for (const e of [t.first, t.second]) e.path = new Path().move(start.clone()).line(e.w.clone()).line(e.h.clone())
+      const [inner, outer] = cut(l.outline, m.hemSeam, start, t)
+      panels[from] = { ...l, outline: inner }
+      panels[to] = { outline: outer, fold: false }
+      gores[name] = pair(t)
+    }
+    cutLining('backLining', 'goreBackLining', 'backLining', s, top, W)
+    if (a.third) {
+      const g = panels.goreBack
+      const q = g.marks
+      const thirdTop = q.goreTop.shiftFractionTowards(q.seamTop, 0.5)
+      const W = q.goreWaist.shiftFractionTowards(q.seamWaist, 0.5)
+      const s = seam({ top: thirdTop, W, sup: a.third.back * k, below: mean(unit(q.goreWaist, q.goreHem), unit(q.seamWaist, q.hemSeam)), toward: 1 })
+      const [first, second] = cut(g.outline, q.hemSeam, thirdTop, s)
+      panels.outerBack = { outline: second, fold: false, marks: { goreTop: thirdTop, goreWaist: s.second.w, goreHem: s.second.h, seamTop: q.seamTop, seamBust: q.seamBust, seamWaist: q.seamWaist, hemSeam: q.hemSeam, outerTop: q.seamTop, outerHem: q.hemSeam } }
+      panels.goreBack = { outline: first, fold: false, marks: { goreTop: q.goreTop, goreWaist: q.goreWaist, goreHem: q.goreHem, seamTop: thirdTop, seamWaist: s.first.w, hemSeam: s.first.h, thirdTop, thirdHem: s.first.h } }
+      gores.thirdBack = pair(s)
+      cutLining('goreBackLining', 'outerBackLining', 'outerBackLining', s, thirdTop, W)
     }
   }
   store.set('jacket.panels', panels)

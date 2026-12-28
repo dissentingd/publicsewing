@@ -2,11 +2,12 @@
 # Codes and piece numbers are defined in spec.yaml (patternMap, merged with the double-dart jacket's).
 design: corset-coat
 steps:
-  - { order: 1, action: join the front gores, pieces: [1, 21, 4, 22], seams: [PF, SD, GF], stitches: [SS] }
-  - { order: 2, action: join the back gores, pieces: [2, 24, 3], seams: [GB, PB], stitches: [SS] }
-  - { order: 3, action: centre back seam, seams: [CB], stitches: [SS], whenAny: [cbSeam] }
-  - { order: 4, action: join front to back with the under-arm gores, pieces: [20, 23], seams: [SF, GS, SB], stitches: [SS] }
-  - { order: 5, action: shoulders and shawl collar to back neck, pieces: [9], seams: [A, D], stitches: [SS] }
-  - { order: 6, action: facings, pieces: [5], seams: [E], stitches: [SS] }
-  - { order: 7, action: make and set sleeves, pieces: [7, 8], seams: [F, G, C], stitches: [SS] }
-  - { order: 8, action: "lining, hems and fastening", pieces: [10, 11, 25], seams: [H], placements: [BH], stitches: [HS, BH] }
+  - { order: 1, action: join the third seams, pieces: [26, 27], seams: [TF, TB], stitches: [SS], whenAny: [moreGores] }
+  - { order: 2, action: join the front gores, pieces: [1, 21, 4, 22], seams: [PF, SD, GF], stitches: [SS] }
+  - { order: 3, action: join the back gores, pieces: [2, 24, 3], seams: [GB, PB], stitches: [SS] }
+  - { order: 4, action: centre back seam, seams: [CB], stitches: [SS], whenAny: [cbSeam] }
+  - { order: 5, action: join front to back with the under-arm gores, pieces: [20, 23], seams: [SF, GS, SB], stitches: [SS] }
+  - { order: 6, action: shoulders and shawl collar to back neck, pieces: [9], seams: [A, D], stitches: [SS] }
+  - { order: 7, action: facings, pieces: [5], seams: [E], stitches: [SS] }
+  - { order: 8, action: make and set sleeves, pieces: [7, 8], seams: [F, G, C], stitches: [SS] }
+  - { order: 9, action: "lining, hems and fastening", pieces: [10, 11, 25, 28], seams: [H], placements: [BH], stitches: [HS, BH] }

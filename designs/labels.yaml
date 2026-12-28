@@ -1821,6 +1821,9 @@ parts:
   backYoke: Back yoke
   hood: Hood
   frontYoke: Front yoke
+  outerBackLining: Outer back gore lining
+  outerBack: Outer back gore
+  outerMiddle: Outer middle front
   armFront: Armhole gore
   underArmBack: Back under-arm gore
   goreBack: Back gore

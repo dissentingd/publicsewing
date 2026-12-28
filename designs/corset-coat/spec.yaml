@@ -22,6 +22,7 @@ options:
   # The seams' shares of what is taken in. The princess seams take in Breanna's own darts besides
   cbSeam: { bool: false, menu: style, title: Centre back seam, description: "A seam down the centre back, shaped to the waist: eighteen pieces in place of seventeen." }
   cbSuppression: { pct: 12 }
+  moreGores: { bool: false, menu: style, title: More gores, description: "One more seam from the shoulder on each side, front and back. With the centre back seam, twenty-two pieces." }
   underarmSuppression: { pct: 15 } # D: 1/4 in toward the front, 1/2 toward the back
   underarmBack: { pct: 85 }
   underarmFront: { pct: 50 }
@@ -57,7 +58,10 @@ pieces:
     let:
       # The seams' shares, in mm; `fitWaist` scales them together
       take: waist * 0.1
-      gores: take * (goreFrontSuppression + goreSideSuppression + goreBackSuppression)
+      # The third seams: in front a little less than the second (his 3/4 in to 1 in), behind as the inner back seam
+      thirdFront: if(moreGores, take * secondSuppression * 0.6, 0)
+      thirdBack: if(moreGores, take * goreBackSuppression, 0)
+      gores: take * (goreFrontSuppression + goreSideSuppression + goreBackSuppression) + thirdFront + thirdBack
     ops:
       - jacketBase: { side: front }
       - jacketLayout:
@@ -80,13 +84,14 @@ pieces:
           # The second "dart": a seam from the side front's shoulder to the hem 
           second:
             at: secondAt
-            waist: secondWaist
+            waist: if(moreGores, min(0.6, max(0.48, secondWaist * 1.35)), secondWaist) # wide enough for two gores
+            waistLeast: if(moreGores, 0.32, 0.2)
             suppression: take * secondSuppression
           cb:
             seam: cbSeam
             waist: if(cbSeam, take * cbSuppression, 0)
             hip: waist * cbSeat # (`waist` here is the entry above: the CB suppression)
-          extra: { seams: 3, suppression: gores }
+          extra: { seams: "if(moreGores, 5, 3)", suppression: gores }
           sway: hpsToWaistBack * fitSway
           facing: chest * facingWidth
           backFacing: chest * backFacingDepth
@@ -98,13 +103,17 @@ pieces:
           length: waistToFloor * lengthBelowWaist
           front: { rise: goreFrontAt, suppression: take * goreFrontSuppression }
           side: { suppression: take * goreSideSuppression }
-          back: { at: goreBackAt, waist: goreBackWaist, suppression: take * goreBackSuppression }
+          back: { at: "goreBackAt * if(moreGores, 0.7, 1)", waist: "if(moreGores, max(0.25, goreBackWaist * 0.72), goreBackWaist)", suppression: take * goreBackSuppression }
+          third: { if: moreGores, front: thirdFront, back: thirdBack }
       - store: { key: library.topsleeve.title, value: { nr: 7, brand: "'PublicSewing'" } }
       - store: { key: library.undersleeve.title, value: { nr: 8, brand: "'PublicSewing'" } }
 
   armFront: { part: jacketPanel, after: [backBase, frontBase], panel: armFront, nr: 22, label: armFront, cut: 2, lining: lining }
   underArmBack: { part: jacketPanel, after: [backBase, frontBase], panel: underArmBack, nr: 23, label: underArmBack, cut: 2, lining: lining }
   goreBack: { part: jacketPanel, after: [backBase, frontBase], panel: goreBack, nr: 24, label: goreBack, cut: 2 }
+  outerMiddle: { part: jacketPanel, after: [backBase, frontBase], panel: outerMiddle, nr: 26, label: outerMiddle, cut: 2, lining: lining, if: moreGores }
+  outerBack: { part: jacketPanel, after: [backBase, frontBase], panel: outerBack, nr: 27, label: outerBack, cut: 2, if: moreGores }
+  outerBackLining: { part: jacketPanel, after: [backBase, frontBase], panel: outerBackLining, nr: 28, label: outerBackLining, cut: 2, material: lining, if: lining and moreGores }
   goreBackLining: { part: jacketPanel, after: [backBase, frontBase], panel: goreBackLining, nr: 25, label: goreBackLining, cut: 2, material: lining, if: lining }
 
 variants:
@@ -112,6 +121,10 @@ variants:
     name: Eighteen pieces
     description: "A seam down the centre back, shaped to the waist, as the book describes for its eighteen-piece coat."
     options: { cbSeam: true }
+  twenty-two-piece:
+    name: Twenty-two pieces
+    description: "The book's other corset coat: one more seam from each shoulder, front and back, and a seam down the centre back."
+    options: { moreGores: true, cbSeam: true }
   long:
     name: Long coat
     description: "The same gores carried on to below the knee, each a little wider at the hem. The length is ours."
@@ -120,14 +133,17 @@ variants:
 patternMap:
   # merged with the double-dart jacket's map
   merge: true
-  pieces: { armFront: 22, underArmBack: 23, goreBack: 24, goreBackLining: 25 }
+  pieces: { armFront: 22, underArmBack: 23, goreBack: 24, goreBackLining: 25, outerMiddle: 26, outerBack: 27, outerBackLining: 28 }
   codes:
     CB: { name: centre back seam, stitch: SS, at: [{ part: back, point: cbSeam, optional: true }] }
+    SD: { name: middle front to side front, stitch: SS, at: [{ part: middleFront, between: [joinWaist, joinHem], optional: true }, { part: outerMiddle, between: [joinWaist, joinHem], optional: true }, { part: sideFront, between: [secondTop, hemSecond] }] }
+    TF: { name: middle front to outer middle front, stitch: SS, at: [{ part: middleFront, between: [thirdWaist, thirdHem], optional: true }, { part: outerMiddle, between: [goreWaist, goreHem], optional: true }] }
+    TB: { name: back gore to outer back gore, stitch: SS, at: [{ part: goreBack, between: [thirdTop, thirdHem], optional: true }, { part: outerBack, between: [goreTop, goreHem], optional: true }] }
     GF: { name: side front to armhole gore, stitch: SS, at: [{ part: sideFront, between: [waist, hemSide] }, { part: armFront, between: [goreWaist, goreHem] }] }
     SF: { name: armhole gore to front under-arm gore, stitch: SS, at: [{ part: armFront, between: [waist, hemSide] }, { part: underArm, between: [frontTop, frontHem] }] }
     GS: { name: "side seam, between the under-arm gores", stitch: SS, at: [{ part: underArm, between: [backTop, backHem] }, { part: underArmBack, between: [goreTop, goreHem] }] }
     SB: { name: side back to back under-arm gore, stitch: SS, at: [{ part: sideBack, between: [waist, hemSide] }, { part: underArmBack, between: [backTop, backHem] }] }
-    PB: { name: back gore to side back, stitch: SS, at: [{ part: goreBack, between: [seamTop, hemSeam] }, { part: sideBack, between: [seamTop, hemSeam] }] }
+    PB: { name: back gore to side back, stitch: SS, at: [{ part: goreBack, between: [outerTop, outerHem], optional: true }, { part: outerBack, between: [outerTop, outerHem], optional: true }, { part: sideBack, between: [seamTop, hemSeam] }] }
     GB: { name: back to back gore, stitch: SS, at: [{ part: back, between: [seamTop, hemSeam] }, { part: goreBack, between: [goreTop, goreHem] }] }
     A:
       name: shoulder
@@ -135,9 +151,11 @@ patternMap:
       at:
         - { part: front, between: [hps, seamTop] }
         - { part: middleFront, between: [seamTop, secondTop] }
+        - { part: outerMiddle, between: [goreTop, secondTop], optional: true }
         - { part: sideFront, between: [secondTop, shoulder] }
         - { part: back, between: [hps, seamTop] }
         - { part: goreBack, between: [goreTop, seamTop] }
+        - { part: outerBack, between: [goreTop, seamTop], optional: true }
         - { part: sideBack, between: [seamTop, shoulder] }
     H:
       name: jacket and sleeve hems
@@ -145,12 +163,14 @@ patternMap:
       at:
         - { part: front, between: [hemEdge, hemSeam] }
         - { part: middleFront, between: [hemSeam, hemSecond] }
+        - { part: outerMiddle, between: [goreHem, hemSecond], optional: true }
         - { part: sideFront, between: [hemSecond, hemSide] }
         - { part: armFront, between: [goreHem, hemSide] }
         - { part: underArm, between: [frontHem, backHem] }
         - { part: underArmBack, between: [goreHem, backHem] }
         - { part: sideBack, between: [hemSeam, hemSide] }
         - { part: goreBack, between: [goreHem, hemSeam] }
+        - { part: outerBack, between: [goreHem, hemSeam], optional: true }
         - { part: back, between: [cbHem, hemSeam] }
         - { part: topsleeve, between: [tsWristLeft, tsWristRight] }
         - { part: undersleeve, between: [usWristLeft, usWristRight] }
