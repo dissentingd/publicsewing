@@ -37,7 +37,7 @@ options:
   backPocket: { bool: false, menu: false } # patch pockets instead
   waistbandHeight: { pct: 3.8, min: 2.5, max: 6 }
   bandRoom: { bool: false, menu: false } # the band is cut from the leg's own top
-  # Where the top sits. Joseph-Armstrong's three placements: at the waist, an inch below it, and low with the front dipped
+  # Where the top sits. After Joseph-Armstrong's three placements: at the waist, a little below it, and low with the front dipped; the shares are ours
   waistDrop: { pct: 12, min: 0, max: 30, of: waistToSeat, menu: style, title: Waist level, description: "How far below the natural waist the jeans sit at the side, as a share of waist to seat. 0 is at the waist." }
   waistDip: { pct: 0, min: 0, max: 15, of: waistToSeat, menu: style, title: Front dip, description: "How much lower the top is at the centre front than at the centre back, as a share of waist to seat." }
   flyWidth: { pct: 5.6 }

@@ -42,9 +42,9 @@ pockets on the seat, at comparable proportions. The bootcut's flare was checked 
 | Waist level | `waistDrop` 12% of waist to seat, `waistDip` 0; the `high-waist` and `low-rise` variants |
 
 ## Where the waist sits
-Jeans are cut to sit at the waist or below it. Joseph-Armstrong shows three places for the band: at the waist, about an
-inch below it, and low, with the front dipped. Aldrich drafts women's jeans to a low waist about 5 cm below the natural
-one, and sizes the band to the body there.
+Jeans are cut to sit at the waist or below it. Joseph-Armstrong shows three places for the band: at the waist, a little
+below it, and low, with the front dipped. Aldrich drafts women's jeans to a low waist and sizes the band to the body
+there. We took the three levels and that way of sizing; the shares below are ours, set with the sources as a guide.
 
 | Level | Options | Top of the band, men's 38 |
 |---|---|---|
