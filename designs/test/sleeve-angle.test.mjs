@@ -13,6 +13,11 @@ for (const id of only(readdirSync(root).filter((d) => existsSync(new URL(`${d}/s
   const Design = await loadDesign(id)
   const sleeved = Design.patternConfig.parts && Object.keys(Design.patternConfig.parts).some((k) => k.endsWith('.topsleeve') && !k.startsWith('library.'))
   if (!sleeved) continue
+  test(`${id}: the sleeve starts a little forward`, () => {
+    // At 0 an empty sleeve hangs straight down; most arms hang a little in front of that
+    const { deg, menu } = Design.patternConfig.options.sleeveAngle ?? {}
+    assert.equal(deg ?? 0, menu ? 5 : 0)
+  })
   test(`${id}: the sleeve angle moves the marks`, () => {
     const offered = Boolean(Design.patternConfig.options.sleeveAngle?.menu)
     for (const name of ['cisMaleAdult34', 'cisFemaleAdult36', 'stoutMale48', 'usdaBoyC4', 'usdaGirlC12']) {

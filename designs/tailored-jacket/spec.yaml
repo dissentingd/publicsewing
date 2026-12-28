@@ -17,7 +17,7 @@ about:
 block: breanna
 
 options:
-  sleeveAngle: { deg: 0, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks
+  sleeveAngle: { deg: 5, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks. Ours: at 0 an empty sleeve hangs straight down, and most arms a little forward
   # Fit (Breanna's own options, with a jacket's ease)
   chestEase: { pct: 14, min: 5, max: 25, of: chest, menu: fit }
   waistEase: { pct: 14, min: 5, max: 25, of: waist, menu: fit }
