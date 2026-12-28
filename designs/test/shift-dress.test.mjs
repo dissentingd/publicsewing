@@ -30,6 +30,47 @@ function shapedSleeve(pattern, store) {
   }
 }
 
+// The bust dart: the front longer by what the dart takes out of its side, and nothing above it moved
+function dartedFront(pattern, store) {
+  const { measurements, options } = pattern.settings[0]
+  const y = store.get('yoke.front')
+  const close = (a, b, by, msg) => assert.ok(Math.abs(a - b) <= by, `${msg}: ${a.toFixed(1)} vs ${b.toFixed(1)}`)
+  const due = (measurements.chest - measurements.highBust) * (options.bustDartSize ?? 0.6)
+  assert.equal(Boolean(y.bustDart), Boolean(options.bustDart) && !options.tentFlare && due >= 10, 'a dart when chosen, where there is a bust to shape')
+  if (!y.bustDart) return
+  const part = pattern.parts[0]['shift-dress.frontBody']
+  const back = pattern.parts[0]['shift-dress.backBody'].points
+  const p = part.points
+  const plain = new ShiftDress({ measurements, options: { ...options, bustDart: false }, sa: 10 }).draft().parts[0]['shift-dress.frontBody'].points
+  close(p.sideTop.dist(p.bustDartUpper) + p.bustDartLower.dist(p.hemSide), back.sideTop.dist(back.hemSide), 0.2, 'side seam, dart sewn, vs the back')
+  close(...y.bustDart.legs, 0.1, 'dart sides')
+  const size = Math.min(due, y.bustDart.legs[0] * 0.3)
+  close(p.bustDartUpper.dist(p.bustDartLower), size, 0.5, 'the dart as big as asked, up to 30% of its length')
+  close(p.hemFold.y - plain.hemFold.y, size, size * 0.06, 'the centre front longer by about as much')
+  for (const k of ['hps', 'shoulder', 'neckFold', 'sideTop']) close(p[k].dist(plain[k]), 0, 0.01, `${k} stays`)
+  // Clear of the armhole, pointing at the bust and short of it
+  assert.ok(p.bustDartUpper.y > p.sideTop.y + 14, 'below the armhole')
+  close(p.bustDartTip.y, measurements.hpsToBust, measurements.hpsToBust * 0.08, 'level with the bust')
+  assert.ok(p.bustDartTip.x > measurements.chest * 0.085 + 10 && p.bustDartTip.x < p.sideTop.x * 0.6, 'short of its point')
+  assert.ok(part.paths.seam.divide().some((s) => s.end().sitsRoughlyOn(p.bustDartLower)), 'on the outline')
+}
+
+// The frill: as long as the neck where it's sewn, and longer at its edge than the flat collar this neck would take
+function frilled(pattern, store) {
+  const { measurements, options } = pattern.settings[0]
+  const frill = store.get('yoke.frill', null)
+  assert.equal(Boolean(frill), options.neckFinish === 'frill', 'a frill when chosen')
+  if (!frill) return
+  const part = pattern.parts[0]['shift-dress.frill']
+  assert.ok(Math.abs(part.paths.neck.length() * (frill.pieces / 2) - frill.target) < 0.5, 'its slices go round the neck')
+  const flat = new ShiftDress({ measurements, options: { ...options, neckFinish: 'flat', flatCollarWidth: options.frillWidth, flatCollarLap: 0 } }).draft().setStores[0].get('yoke.flatCollar')
+  assert.ok(Math.abs(flat.outer / frill.flat - 1) < 0.04, `lying flat: ${flat.outer.toFixed(0)} drafted, ${frill.flat.toFixed(0)} worked out`)
+  assert.ok(Math.abs(part.paths.free.length() * (frill.pieces / 2) - frill.flat * (1 + options.frillRipple)) < 1, 'its edge is longer by the ripple')
+  // A slice's two ends leave room between them for their seam allowances
+  assert.ok(part.points.sewnLeft.dist(part.points.sewnRight) > 20, 'room to cut between its ends')
+  assert.equal(store.cutlist['shift-dress.frill'].materials.fabric[0].cut, frill.pieces, 'how many to cut')
+}
+
 // The turn-back cuff against the sleeve it lies on, measured on the drafted sleeve itself
 function turnedBack(pattern, store) {
   const { turnBackCuffs, turnBackDepth, turnBackStand, sleeves } = pattern.settings[0].options
@@ -114,6 +155,15 @@ testYoke(
     bell: { sleeves: 'bell' },
     bellShort: { sleeves: 'bell', bellLength: 0.3, bellFlare: 1.6 },
     bellLong: { sleeves: 'bell', bellLength: 1.05, bellFlare: 0.2 },
+    darted: { bustDart: true },
+    dartedMost: { bustDart: true, bustDartSize: 1, chestEase: 0.04, hemFlare: 0 },
+    dartedSlit: { bustDart: true, sideSlit: 0.3, hemCorner: 1, neckFinish: 'flat', opening: 'front', sleeves: 'cap' },
+    dartedTent: { bustDart: true, tentFlare: 10 },
+    frill: { neckFinish: 'frill' },
+    frillFront: { neckFinish: 'frill', opening: 'front', frillRipple: 1, frillWidth: 0.1 },
+    frillWide: { neckFinish: 'frill', frillRipple: 0.1, frillWidth: 0.28, neckWiden: 0.08, neckDrop: 0.45 },
+    frillV: { neckFinish: 'frill', neckline: 'v', neckWiden: 0.04, neckDrop: 0.6 },
+    frillSquare: { neckFinish: 'frill', neckline: 'square', neckWiden: 0.1, neckDrop: 0.4 },
     cuffs: { turnBackCuffs: true },
     cuffsLong: { turnBackCuffs: true, sleeves: 'long', turnBackDepth: 0.13, turnBackStand: 0.1 },
     cuffsBell: { turnBackCuffs: true, sleeves: 'bell' },
@@ -136,6 +186,8 @@ testYoke(
     shapedSleeve(pattern, store)
     tent(pattern, store)
     turnedBack(pattern, store)
+    frilled(pattern, store)
+    dartedFront(pattern, store)
     const flat = store.get('yoke.flatCollar', null)
     assert.equal(Boolean(flat), pattern.settings[0].options.neckFinish === 'flat', 'flat collar when chosen')
     if (flat) {

@@ -20,6 +20,10 @@ about:
 
 options:
   turnBackCuffs: { menu: false } # the shift dress's only
+  bustDart: { menu: false }
+  bustDartSize: { menu: false }
+  frillWidth: { menu: false }
+  frillRipple: { menu: false }
   turnBackDepth: { menu: false }
   turnBackStand: { menu: false }
   # Figures 30-32: "The position of the pleats is marked on the basic front foundation pattern":
@@ -106,6 +110,7 @@ patternMap:
   merge: true
   pieces: { flatCollar: 11 }
   codes:
+    BD: null # no bust darts
     D:
       name: neckline and band
       stitch: SS

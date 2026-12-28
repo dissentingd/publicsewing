@@ -93,6 +93,21 @@ Inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. 
 repository; in copyright. From it come leaving the waist dart unsewn, squaring the sides, adding twice the overhang, and the elastic casing. The
 numbers, and how ours keeps the side seams equal and clears the hips, are our own.
 
+## The darted sleeve head
+`sleeveHead: darted` (2026-12-28, `sleeveHead`, `lib/bodice.mjs`), off by default: a sleeve that stands up at the shoulder with a
+tailored, structured look, unlike a gathered puff. It works on the straight and the bent sleeve.
+
+- The cap is raised between its two notches until it's `headFullness` longer, 9% of the cap. Below the notches nothing moves.
+- `headDarts`, 5, take exactly that length out again over the crown, so the sewn cap fits the same armhole. The middle one is at
+  the top of the sleeve.
+- They're `headDartLength` long at most, 8% of shoulder to wrist (about 5 cm), and shorter where their points would crowd together on a
+  round crown.
+- On a small child's sleeve five darts are only about 4 mm wide each: choose three.
+
+Not draped or sewn. The head holds its shape best in a firm cloth, or with a strip of wadding or stiff net inside it, and the shoulder
+seam may want setting in a centimetre: neither is drafted. The idea of a raised, darted head is inspired by Winifred Aldrich, *Metric
+Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only. How ours is raised, and its numbers, are our own.
+
 ## Variants
 
 - **Sundress:** a wide square neck front and back, no sleeves, a gathered skirt below the knee.
@@ -100,6 +115,7 @@ numbers, and how ours keeps the side seams equal and clears the hips, are our ow
   has no waist seam; ours keeps it.
 - **Jumper dress:** a deep square neck to wear over a blouse, and a flared A-line skirt (a jumper is
   often gored; ours isn't).
+- **Darted sleeve heads** (`darted-sleeve-head`, 2026-12-28): the bent long sleeve with a raised, darted head (see above).
 - **Long sleeves** (`long-sleeves`, 2026-12-26): close sleeves to the wrist, bent at the elbow (see "The bent sleeve").
 - **Empire-waist dress:** the gathered skirt joins the short bodice directly below the bust;
   `dressJoinShift` is -12% of waist to seat. There is no separate midriff.
@@ -142,4 +158,4 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 4. W: sew the skirt to the bodice at the selected join, matching side seams and darts where present. For a blouson on a gathered skirt, sew them together at their full width.
 5. Z: sew the centre back seam below the zip's notch, and put in the zip from the neck to the notch.
 6. E: for the blouson, turn in the casing's (6) long edges and stitch it over the inside of the waist seam, leaving the ends open at the zip. Thread the elastic (7) through, and stitch its ends down at each side of the zip.
-7. C, F and H: bind the armholes of a sleeveless dress, or make the sleeves (5) and set them in: on a bent sleeve sew the elbow dart (D) first and press it toward the hem, then close the underarm F with the front edge's notch at the dart. Then hem.
+7. C, F and H: bind the armholes of a sleeveless dress, or make the sleeves (5) and set them in: on a darted sleeve head sew its darts (D) first, from the edge to the point, and press them toward the front and back away from the middle one; on a bent sleeve sew the elbow dart (D) and press it toward the hem, then close the underarm F with the front edge's notch at the dart. Then hem.

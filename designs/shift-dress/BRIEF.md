@@ -76,6 +76,35 @@ point of the shoulder and leaves the underarm bare; its edge stands a little awa
 from the shoulder and, in linen, stands out more than it folds: use a softer cloth, or less `bellFlare`, for a quieter
 sleeve. With the arms lowered both press at the underarm, as this dress does with its plain sleeves.
 
+## Variant: `darted`
+`bustDart` (2026-12-28, `lib/yoke.mjs`), ours, off by default. A front with no dart is lifted by a full bust: the hem rises at the centre and
+the sides swing forward. Here everything below the bust is moved down, so the front has the length to go over it, and a dart from the
+side seam takes the same length out again.
+
+- `bustDartSize`: the dart is 60% of the difference between the chest and the high bust, about 4 cm on a women's 36 (30 to 100%), and
+  at most 30% of its own length, so that it can be sewn. That's a moderate dart, for an easy dress. With no high bust measurement the difference is taken as 6.5% of the chest.
+- It starts a little below the armhole and points level at the bust (`hpsToBust`), ending about 2 cm short of it. How far apart the two
+  points are isn't asked for: it's taken as 17% of the chest. Move the dart's point if yours is well off.
+- The side seam, dart sewn, is exactly the back's; the hem at centre front is longer by about the dart's width, and hangs level over the
+  bust. The neck, shoulders, armholes and sleeves don't change, so every collar, neckline and sleeve still goes with it.
+- Under a centimetre no dart is drafted: most children's and men's sizes come out plain. It isn't used with the tent's flare.
+
+Not draped or sewn. The idea that a shift keeps a bust dart, and a smaller one when it's easy, is inspired by Winifred Aldrich, *Metric
+Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only. How ours is drafted, and its numbers, are our own.
+
+## Variant: `frill`
+`neckFinish: frill` (2026-12-28), ours: a soft frill round the neck, cut in a curve. It's smooth at the seam and ripples at its edge, with
+no gathers and no bulk in the neck seam.
+
+- A flat collar's outer edge is as long as it needs to be to lie on the shoulders. The frill's is `frillRipple` 40% longer than that
+  (10 to 100%), so the extra falls in waves. It's worked out from this dress's own neck, round, square, boat or V.
+- `frillWidth` 17% of the neck, about 6 cm on a women's 36 (10 to 28%).
+- It's cut as slices of a ring, one to each half of the neck; a fuller or narrower frill needs two or three to a half. The pattern
+  gives the number to cut. One layer, narrowly hemmed.
+
+Not draped or sewn. A light cloth that falls well suits it. The idea of a frill cut in a curve is inspired by Winifred Aldrich, *Metric
+Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only; the drafting and numbers are ours.
+
 ## Variant: `turn-back-cuffs`
 `turnBackCuffs` (2026-12-28), ours, off by default: a cuff on the short, long or bell sleeve that turns up over it, in place of the
 band (`turnBackCuff`, `lib/sleeve-shapes.mjs`). Not on a cap sleeve, which has no underarm seam.
@@ -120,7 +149,7 @@ Threadloop's free patterns (searched 2026-12-28) show one tent dress, Sew Guide'
 ## Changes and what isn't modelled
 - **No waist darts**: the shift is the foundation without its optional darts.
 - **The CB is straight**, on the fold, not swung out below the waist; the flare is at the sides.
-- **Brian has no bust dart**, so the front isn't shaped over the bust; with the ease and flare
+- **Brian has no bust dart**, so by default the front isn't shaped over the bust (the `darted` variant is); with the ease and flare
   the dress hangs straight from the shoulders, as a shift does.
 - **Underarm ease** (2026-12-17): the armhole is Brian's, unchanged. At `cisFemaleAdult36` its
   base sits 26 mm below the armpit and each quarter is 29 mm wider than a quarter chest (12% ease),
@@ -139,12 +168,12 @@ Threadloop's free patterns (searched 2026-12-28) show one tent dress, Sew Guide'
 
 ## Pieces
 Front (on the fold), back (on the fold, with the placket slit), sleeves and sleeve bands, placket,
-neck binding (or band or collar; or a half collar, two halves, each with its under collar). Cap sleeves
+neck binding (or band or collar; or a half collar, two halves, each with its under collar; or a frill, two or more slices). Cap sleeves
 (two, each double) or bell sleeves have no bands. Turn-back cuffs (cut four: two outer, two facing; two
 in interfacing) take the bands' place.
 
 ## Construction
-1. Finish the Z placket at the CB slit and join the A shoulder seams.
-2. Bind the D neckline or attach the selected band or collar. A half collar goes on before step 1's shoulder seams: sew each half to its under collar round the outer edge, turn and press, tack it to the front at the neck and shoulder with the ends meeting at CF, then sew the shoulders and bind the whole neckline over it.
+1. With bust darts, sew them (BD) first and press them down. Finish the Z placket at the CB slit and join the A shoulder seams.
+2. Bind the D neckline or attach the selected band or collar. A half collar goes on before step 1's shoulder seams: sew each half to its under collar round the outer edge, turn and press, tack it to the front at the neck and shoulder with the ends meeting at CF, then sew the shoulders and bind the whole neckline over it. For a frill, join the slices end to end, leaving the ends at the opening free; hem the ends and the outer edge narrowly, clip the neck edge, tack it to the neck right side up, and bind over it.
 3. Set sleeves at C, attach the W sleeve bands, then close the F underarm and B body side seams in one. Bell sleeves have no band: hem them narrowly at W last. For turn-back cuffs, close F and B first. Join each cuff's ends into a ring, and its facing's; sew the two together round the free edge, right sides together, turn and press. Slip the cuff inside the sleeve, its outer side to the sleeve's wrong side and its seam at the underarm, sew all layers at W, finish the edge, and turn the cuff out and up over the sleeve. For cap sleeves, sew each pair of layers together along the W hem, turn and press; close the B side seams first, then sew each sleeve into its armhole at C between the front and back notches and bind the whole armhole, over the sleeve's edge and round the bare underarm.
 4. Finish the H hem (a tent's is curved: turn it narrowly, or ease the extra in with a gathering thread); work the placket buttonholes and attach buttons opposite.

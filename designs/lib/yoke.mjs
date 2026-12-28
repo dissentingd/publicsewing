@@ -10,7 +10,7 @@ import { stripGrain } from './grain.mjs'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { shortenForCuff, cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
-import { bellSleeve, capSleeve, capSleeveStart, turnBackCuff } from './sleeve-shapes.mjs'
+import { bellSleeve, capSleeve, capSleeveStart, ringSlice, turnBackCuff } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
 export const yokeOptions = {
@@ -115,6 +115,39 @@ function kimonoSleeve({ points, Path, options, measurements, store }, side, foot
     over: before + P.dist(Over),
     hem: Hu.dist(Over),
   }
+}
+
+/** The least a bust dart (mm across its mouth) is worth sewing */
+const LEAST_DART = 10
+
+/**
+ * A side bust dart in a front cut in one piece (`bustDart`, a design option). All of the front below the bust is moved
+ * down, so there's length enough to go over it, and a dart from the side seam to short of the bust takes that length
+ * out again: the side stays as long as the back's, and the centre front is longer. Its mouth is `bustDartSize` of the
+ * chest less the high bust, at most 30% of its length; under LEAST_DART there's none. The bust's point is `hpsToBust` down and 17% of the
+ * chest between the two (no measurement is asked for that). `foot`: the side seam's lower end.
+ * Returns { drop, upper, lower, edge (the mouth's fold), tip, size } or null
+ */
+function sideBustDart({ points, utils, Point, options, measurements }, armTop, foot) {
+  const bust = 'highBust' in measurements ? measurements.chest - measurements.highBust : measurements.chest * 0.065
+  const level = (points.hps?.y ?? 0) + measurements.hpsToBust
+  // Clear of the armhole, and no lower than the bust there needs
+  const y = armTop.y + Math.max(measurements.hpsToBust * 0.1, 15)
+  const along = (d) => armTop.shiftTowards(foot, d)
+  const upper = along(armTop.dist(foot) * ((y - armTop.y) / (foot.y - armTop.y)))
+  const tip = new Point(measurements.chest * 0.085 + measurements.hpsToBust * 0.09, Math.max(level, upper.y + 2))
+  const leg = upper.dist(tip)
+  const size = Math.min(bust * options.bustDartSize, leg * 0.3)
+  if (size < LEAST_DART) return null
+  // The lower side as long as the upper; the seam below it then runs straight to the foot, moved down until the
+  // side seam, dart sewn, is as long as it was
+  const lower = upper.rotate(-2 * utils.rad2deg(Math.asin(size / 2 / leg)), tip)
+  const left = armTop.dist(foot) - armTop.dist(upper)
+  const drop = lower.y + Math.sqrt(left ** 2 - (foot.x - lower.x) ** 2) - foot.y
+  const mid = upper.shiftFractionTowards(lower, 0.5)
+  const down = lower.angle(foot.shift(-90, drop))
+  const edge = utils.beamsIntersect(tip, mid, lower, lower.shift(2 * lower.angle(tip) - down, 100))
+  return { drop, upper, lower, edge, tip, size }
 }
 
 /**
@@ -270,6 +303,25 @@ export function draftYokeSide(sh, side) {
   else body = body.line(sh2(armYoke)).line(new Point(0, yokeY))
   if (whole) yoke = null
 
+  // A side bust dart: what is below it moved down
+  const footAt = r > 1 ? hemOut.shiftTowards(sh2(armTop), r) : hemOut
+  const dart = side === 'front' && whole && !tent && !optional('frontPleats') && optional('bustDart') ? sideBustDart(sh, armTop, footAt) : null
+  const hemLow = hemY + (dart?.drop ?? 0)
+  if (dart) {
+    const low = (p) => p.shift(-90, dart.drop)
+    let lowered = new Path().move(new Point(0, hemLow))
+    let past = false
+    for (const op of body.ops.slice(1)) {
+      if (!past && op.type === 'line' && op.to.sitsOn(armTop)) {
+        lowered = lowered.line(dart.lower).line(dart.edge).line(dart.upper).line(armTop)
+        past = true
+      } else if (op.type === 'line') lowered = lowered.line(past ? op.to : low(op.to))
+      else if (op.type === 'curve') lowered = past ? lowered.curve(op.cp1, op.cp2, op.to) : lowered.curve(low(op.cp1), low(op.cp2), low(op.to))
+    }
+    if (!past) throw new Error('bust dart: the side seam was not found')
+    body = lowered
+  }
+
   // Front pleats (`frontPleats`, a design option: how many each side of CF; `pleatDepth` x chest,
   // each pleat's fold, so it takes up twice that; `pleatSpacing` x chest, between them on the
   // finished front), on a front in one piece: the width they take is added at the fold, the neck
@@ -313,8 +365,9 @@ export function draftYokeSide(sh, side) {
       ...(open ? { openTop: new Point(-ext, neckAtFold.y) } : {}),
     },
     body: {
-      hemFold: new Point(0, hemY),
-      hemSide: r > 1 ? hemOut.shiftTowards(sh2(armTop), r) : hemOut,
+      hemFold: new Point(0, hemLow),
+      hemSide: dart ? footAt.shift(-90, dart.drop) : footAt,
+      ...(dart ? { bustDartUpper: dart.upper, bustDartLower: dart.lower, bustDartTip: dart.tip } : {}),
       sideTop: whole ? armTop : smocked ? widen(armTop) : sh2(armTop),
       ...(whole
         ? { shoulder: points.s3ArmholeSplit, hps: points.s3CollarSplit, neckFold: neckAtFold }
@@ -366,8 +419,9 @@ export function draftYokeSide(sh, side) {
     shoulderTip: points.s3ArmholeSplit.clone(),
     neckY: neckAtFold.y,
     yokeY,
-    hemY,
+    hemY: hemLow,
     waistY,
+    ...(dart ? { bustDart: { size: dart.size, drop: dart.drop, legs: [dart.upper.dist(dart.tip), dart.lower.dist(dart.tip)] } } : {}),
   })
   // A full opening's length, neck to hem, for its facing strip (`yoke.openFull`)
   if (full) store.set('yoke.openFull', { length: hemY - neckAtFold.y, ext })
@@ -429,6 +483,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
           points.gatherB = new Point(y.bodyTop - 10, y.yokeY)
           paths.gathers = new Path().move(points.gatherA).line(points.gatherB).addClass('mark dotted').addText('gathers', 'center text-sm')
         }
+        if (y.bustDart) paths.bustDart = new Path().move(points.bustDartUpper).line(points.bustDartTip).line(points.bustDartLower).addClass('fabric help')
         if (y.slit) {
           paths.slit = new Path().move(new Point(0, y.slitTop)).line(new Point(0, y.slitTop + y.slit)).addClass('mark')
           snippets.slitEnd = new Snippet('notch', new Point(0, y.slitTop + y.slit))
@@ -1037,6 +1092,53 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
         store.cutlist.setCut([{ cut: 2, from: 'fabric', onFold: true }, { cut: 1, from: 'interfacing', onFold: true }])
       }
       title(macro, { at: points.shoulderNeck.shiftFractionTowards(points.shoulderOuter, 0.5), nr, title: 'flatCollar', scale: 0.25 })
+      return part
+    },
+  }
+}
+
+/**
+ * A frilled collar on a yoke garment's neck, cut in a curve: smooth where it's sewn, rippling at its free edge, with
+ * no gathers. A flat collar's outer edge is longer than the neck by its width times the neck's own turn; the frill's
+ * is longer than that by `ripple` (a share). It's cut as rings' slices, each half of the neck in as many equal
+ * pieces as keep a slice under `most` of a turn, and joined end to end. `size(sh)` gives { width, ripple }. One layer.
+ * Store: `yoke.frill` { neck, target, flat, free (the whole frill's), pieces, angle }.
+ */
+export function frillPart({ name, after, nr, size, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: (sh) => {
+      const { paths, Path, Point, points, snippets, Snippet, store, sa, macro, options, part } = sh
+      if (!enabled(options)) return part.hide()
+      const { width, ripple } = size(sh)
+      const [b, f] = [store.get('yoke.back'), store.get('yoke.front')]
+      const half = b.neck + f.neck
+      // How far the half neck turns, CB to CF, with the shoulders sewn: from square to CB to square to CF, less the
+      // slope of the two shoulders, and less what a V falls short of square at CF
+      const slope = (y) => Math.abs((Math.atan2(y.shoulderTip.y - y.neckPath.start().y, y.shoulderTip.x - y.neckPath.start().x) * 180) / Math.PI)
+      const end = f.neckPath.end()
+      const before = f.neckPath.shiftAlong(f.neckPath.length() - 1)
+      const short = Math.abs((Math.atan2(end.y - before.y, before.x - end.x) * 180) / Math.PI)
+      const turn = ((180 - slope(b) - slope(f) - short) * Math.PI) / 180
+      const flat = half + width * turn
+      const free = flat * (1 + ripple)
+      const most = 0.8 * 2 * Math.PI
+      const n = Math.max(1, Math.ceil((free - half) / width / most))
+      const c = ringSlice({ sewn: half / n, free: free / n, depth: width }, { Path, Point })
+      paths.seam = c.outline.clone().close().addClass('fabric')
+      paths.neck = c.sewn.clone().hide()
+      paths.free = c.free.clone().hide()
+      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+      Object.assign(points, { sewnLeft: c.sewn.start(), sewnRight: c.sewn.end(), freeLeft: c.free.start(), freeRight: c.free.end() })
+      // The shoulder seam, on the slice it falls in when there is only one to a half
+      if (n === 1) snippets.shoulder = new Snippet('notch', c.sewn.shiftAlong(b.neck))
+      const [low, high] = [c.sewn.shiftFractionAlong(0.5), c.free.shiftFractionAlong(0.5)]
+      macro('grainline', { from: new Point(0, low.y - width * 0.12), to: new Point(0, high.y + width * 0.12) })
+      points.titleAt = c.sewn.shiftFractionAlong(0.3).shiftFractionTowards(c.free.shiftFractionAlong(0.3), 0.5)
+      title(macro, { at: points.titleAt, nr, title: 'frill', scale: 0.25 })
+      store.set('yoke.frill', { neck: c.sewn.length() * n, target: half, flat, free: c.free.length() * n, pieces: 2 * n, angle: c.angle })
+      store.cutlist.setCut({ cut: 2 * n, from: 'fabric' })
       return part
     },
   }

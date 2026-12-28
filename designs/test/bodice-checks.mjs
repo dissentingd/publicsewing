@@ -46,7 +46,8 @@ export function bellaSeams(pattern, { back, front, sleeve }) {
     // (closed on a full waist too: blocks/bella.mjs)
     backWaistDart: onSeam(b, 'dartTip') ? [along(b, 'dartBottomLeft', 'dartTip'), along(b, 'dartTip', 'dartBottomRight')] : null,
     armhole: b.paths.armhole.length() + f.paths.armhole.length(),
-    cap: sleeve ? parts[sleeve].paths.sleevecap.length() : undefined,
+    // (a darted head's cap is measured with its darts sewn)
+    cap: sleeve ? parts[sleeve].paths.sleevecap.length() - (pattern.setStores[0].get('bodice.sleeveHead', null)?.intake ?? 0) : undefined,
   }
 }
 
