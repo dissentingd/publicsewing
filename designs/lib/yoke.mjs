@@ -117,6 +117,39 @@ function kimonoSleeve({ points, Path, options, measurements, store }, side, foot
   }
 }
 
+/** The least a bust dart (mm across its mouth) is worth sewing */
+const LEAST_DART = 10
+
+/**
+ * A side bust dart in a front cut in one piece (`bustDart`, a design option). All of the front below the bust is moved
+ * down, so there's length enough to go over it, and a dart from the side seam to short of the bust takes that length
+ * out again: the side stays as long as the back's, and the centre front is longer. Its mouth is `bustDartSize` of the
+ * chest less the high bust, at most 30% of its length; under LEAST_DART there's none. The bust's point is `hpsToBust` down and 17% of the
+ * chest between the two (no measurement is asked for that). `foot`: the side seam's lower end.
+ * Returns { drop, upper, lower, edge (the mouth's fold), tip, size } or null
+ */
+function sideBustDart({ points, utils, Point, options, measurements }, armTop, foot) {
+  const bust = 'highBust' in measurements ? measurements.chest - measurements.highBust : measurements.chest * 0.065
+  const level = (points.hps?.y ?? 0) + measurements.hpsToBust
+  // Clear of the armhole, and no lower than the bust there needs
+  const y = armTop.y + Math.max(measurements.hpsToBust * 0.1, 15)
+  const along = (d) => armTop.shiftTowards(foot, d)
+  const upper = along(armTop.dist(foot) * ((y - armTop.y) / (foot.y - armTop.y)))
+  const tip = new Point(measurements.chest * 0.085 + measurements.hpsToBust * 0.09, Math.max(level, upper.y + 2))
+  const leg = upper.dist(tip)
+  const size = Math.min(bust * options.bustDartSize, leg * 0.3)
+  if (size < LEAST_DART) return null
+  // The lower side as long as the upper; the seam below it then runs straight to the foot, moved down until the
+  // side seam, dart sewn, is as long as it was
+  const lower = upper.rotate(-2 * utils.rad2deg(Math.asin(size / 2 / leg)), tip)
+  const left = armTop.dist(foot) - armTop.dist(upper)
+  const drop = lower.y + Math.sqrt(left ** 2 - (foot.x - lower.x) ** 2) - foot.y
+  const mid = upper.shiftFractionTowards(lower, 0.5)
+  const down = lower.angle(foot.shift(-90, drop))
+  const edge = utils.beamsIntersect(tip, mid, lower, lower.shift(2 * lower.angle(tip) - down, 100))
+  return { drop, upper, lower, edge, tip, size }
+}
+
 /**
  * Draft the yoke and body for one side ('back' or 'front') into `yoke.<side>` in the store,
  * as paths in that side's coordinates (x from CB/CF, the fold).
@@ -270,6 +303,25 @@ export function draftYokeSide(sh, side) {
   else body = body.line(sh2(armYoke)).line(new Point(0, yokeY))
   if (whole) yoke = null
 
+  // A side bust dart: what is below it moved down
+  const footAt = r > 1 ? hemOut.shiftTowards(sh2(armTop), r) : hemOut
+  const dart = side === 'front' && whole && !tent && !optional('frontPleats') && optional('bustDart') ? sideBustDart(sh, armTop, footAt) : null
+  const hemLow = hemY + (dart?.drop ?? 0)
+  if (dart) {
+    const low = (p) => p.shift(-90, dart.drop)
+    let lowered = new Path().move(new Point(0, hemLow))
+    let past = false
+    for (const op of body.ops.slice(1)) {
+      if (!past && op.type === 'line' && op.to.sitsOn(armTop)) {
+        lowered = lowered.line(dart.lower).line(dart.edge).line(dart.upper).line(armTop)
+        past = true
+      } else if (op.type === 'line') lowered = lowered.line(past ? op.to : low(op.to))
+      else if (op.type === 'curve') lowered = past ? lowered.curve(op.cp1, op.cp2, op.to) : lowered.curve(low(op.cp1), low(op.cp2), low(op.to))
+    }
+    if (!past) throw new Error('bust dart: the side seam was not found')
+    body = lowered
+  }
+
   // Front pleats (`frontPleats`, a design option: how many each side of CF; `pleatDepth` x chest,
   // each pleat's fold, so it takes up twice that; `pleatSpacing` x chest, between them on the
   // finished front), on a front in one piece: the width they take is added at the fold, the neck
@@ -313,8 +365,9 @@ export function draftYokeSide(sh, side) {
       ...(open ? { openTop: new Point(-ext, neckAtFold.y) } : {}),
     },
     body: {
-      hemFold: new Point(0, hemY),
-      hemSide: r > 1 ? hemOut.shiftTowards(sh2(armTop), r) : hemOut,
+      hemFold: new Point(0, hemLow),
+      hemSide: dart ? footAt.shift(-90, dart.drop) : footAt,
+      ...(dart ? { bustDartUpper: dart.upper, bustDartLower: dart.lower, bustDartTip: dart.tip } : {}),
       sideTop: whole ? armTop : smocked ? widen(armTop) : sh2(armTop),
       ...(whole
         ? { shoulder: points.s3ArmholeSplit, hps: points.s3CollarSplit, neckFold: neckAtFold }
@@ -366,8 +419,9 @@ export function draftYokeSide(sh, side) {
     shoulderTip: points.s3ArmholeSplit.clone(),
     neckY: neckAtFold.y,
     yokeY,
-    hemY,
+    hemY: hemLow,
     waistY,
+    ...(dart ? { bustDart: { size: dart.size, drop: dart.drop, legs: [dart.upper.dist(dart.tip), dart.lower.dist(dart.tip)] } } : {}),
   })
   // A full opening's length, neck to hem, for its facing strip (`yoke.openFull`)
   if (full) store.set('yoke.openFull', { length: hemY - neckAtFold.y, ext })
@@ -429,6 +483,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
           points.gatherB = new Point(y.bodyTop - 10, y.yokeY)
           paths.gathers = new Path().move(points.gatherA).line(points.gatherB).addClass('mark dotted').addText('gathers', 'center text-sm')
         }
+        if (y.bustDart) paths.bustDart = new Path().move(points.bustDartUpper).line(points.bustDartTip).line(points.bustDartLower).addClass('fabric help')
         if (y.slit) {
           paths.slit = new Path().move(new Point(0, y.slitTop)).line(new Point(0, y.slitTop + y.slit)).addClass('mark')
           snippets.slitEnd = new Snippet('notch', new Point(0, y.slitTop + y.slit))

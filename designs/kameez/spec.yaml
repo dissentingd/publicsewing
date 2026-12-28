@@ -6,7 +6,7 @@ extends: ../shift-dress/spec.yaml
 # This tunic has no yoke seam; retain the other inherited body and opening marks.
 patternMap:
   merge: true
-  codes: { Y: null }
+  codes: { Y: null, BD: null } # no yoke seam, no bust darts
 
 about:
   id: kameez
@@ -24,6 +24,8 @@ about:
 
 options:
   turnBackCuffs: { menu: false } # the shift dress's only
+  bustDart: { menu: false }
+  bustDartSize: { menu: false }
   frillWidth: { menu: false }
   frillRipple: { menu: false }
   turnBackDepth: { menu: false }

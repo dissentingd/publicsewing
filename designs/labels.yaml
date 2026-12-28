@@ -911,6 +911,12 @@ options:
   turnBackStand:
     title: Turn-back cuff looseness
     description: How much bigger round the cuff's free edge is than the sleeve under it. More lets it stand away.
+  bustDart:
+    title: Bust darts
+    description: A dart from each side seam that gives the front enough length to go over the bust. Enter your high bust measurement for the best fit. It isn't used with a tent flare, or drafted where the bust is little bigger than the high bust.
+  bustDartSize:
+    title: Bust dart size
+    description: How much length the bust dart takes in, as a share of the difference between the chest and the high bust. More shapes a fuller bust.
   frillWidth:
     title: Frill width
     description: Width of the frill around the neck, as a share of the neck.

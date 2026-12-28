@@ -12,6 +12,7 @@ patternMap:
   pieces: { flatCollar: 11, halfCollar: 12, turnBackCuff: 13, frill: 14 }
   codes:
     Y: null
+    BD: { name: bust dart, stitch: SS, kind: dart, at: [{ part: frontBody, path: bustDart, along: 0.25, optional: true }] }
     W:
       name: sleeve hem or band
       stitch: SS
@@ -47,6 +48,9 @@ options:
   backYoke: { bool: false, menu: style }
   hemFlare: { pct: 4, min: 0, max: 15, menu: style } # x seat: the hem 1 1/4 in (back), 1 1/2 (front) past the half hip
   tentFlare: { deg: 0, min: 0, max: 14, menu: style } # ours, after Joseph-Armstrong's tent: the armhole and side swung out about the shoulder's tip
+  # A side bust dart (lib/yoke.mjs, sideBustDart), ours: the front lengthened over the bust and the dart taking it out
+  bustDart: { bool: false, menu: fit }
+  bustDartSize: { pct: 60, min: 30, max: 100, menu: fit } # x chest less high bust: about 4 cm on a women's 36
   skirtLength: { pct: 45, min: 20, max: 85, menu: style } # x waist to floor below the waist: to the knee (the dress length, to measure)
   opening: { dflt: back, list: [back, front], menu: style }
   placketDepth: { pct: 40, min: 20, max: 80, menu: style } # x HPS to waist: a neck opening down the CB
@@ -138,6 +142,10 @@ variants:
     name: Bell sleeves
     description: "Sleeves smooth over the shoulder that flare evenly to a wide, loose hem at about the elbow, with no band."
     options: { sleeves: bell }
+  darted:
+    name: With bust darts
+    description: "The same easy dress shaped over the bust: a dart from each side seam gives the front the length it needs, so it hangs level instead of lifting."
+    options: { bustDart: true }
   turn-back-cuffs:
     name: Turn-back cuffs
     description: "Short sleeves finished with a cuff that turns up over them, cut to the sleeve's own shape so it lies flat all round."
