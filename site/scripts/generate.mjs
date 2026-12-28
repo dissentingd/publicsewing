@@ -9,6 +9,7 @@
 // - docs/designs/<category>/<id>.mdx: a page per design from its BRIEF.md, with its drape renders
 //   and the editor, at /designs/<id> (its slug); static/img/drape/<id>/: those renders. A folder
 //   is a sidebar group, from the design's about.category (lib/categories.mjs)
+// - src/generated/counts.json: how many designs and variants we have, for the home page
 // - docs/designs/index.mdx: one Designs page, browsed by the sections in catalog-sections.mjs
 // - inspired.yaml still identifies the designs based on recent sources; external.yaml's linked
 //   patterns appear alongside ours in the index. Design pages keep /designs/<id>.
@@ -800,6 +801,9 @@ for (const section of designGroups.flatMap((group) => group.sections)) {
 const addresses = designGroups.flatMap((g) => [g.id, ...g.was, ...g.sections.flatMap((s) => [...(s.id === g.id ? [] : [s.id]), ...s.parts.flatMap((p) => [...(p.id === s.id ? [] : [p.id]), ...p.was])])])
 if (new Set(addresses).size !== addresses.length) throw new Error(`Catalog address used twice: ${addresses.filter((a, i) => addresses.indexOf(a) !== i).join(', ')}`)
 writeFileSync(out('src', 'generated', 'catalog.json'), JSON.stringify(catalog))
+// The home page's count: our own designs and their variants, not FreeSewing's or Open+Pattern's
+const counts = { designs: ids.length, variants: ids.reduce((n, id) => n + Object.keys(specs[id].variants ?? {}).length, 0) }
+writeFileSync(out('src', 'generated', 'counts.json'), JSON.stringify(counts))
 
 // A section's former addresses, so that links to them still land on its designs
 const oldLinks = (was) => was.length ? `${was.map((id) => `<span id="${id}" className="old-link" />`).join('')}\n\n` : ''
@@ -866,6 +870,7 @@ function addSearchPages(dir) {
     const title = meta.title ?? relative.split('/').at(-1).replace(/\.(md|mdx)$/, '')
     const body = raw.slice(front?.[0].length ?? 0)
       .replace(/^import .*$/gm, '')
+      .replace('{counts.designs + counts.variants}', counts.designs + counts.variants)
       .replace(/<[^>]*>/g, ' ')
       .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
