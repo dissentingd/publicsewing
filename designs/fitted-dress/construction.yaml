@@ -7,4 +7,5 @@ steps:
   - { order: 3, action: close bodice and skirt sides, pieces: [3, 4], seams: [B], stitches: [SS] }
   - { order: 4, action: join skirt to bodice, seams: [W], stitches: [SS] }
   - { order: 5, action: sew centre back and insert zip, seams: [Z], stitches: [SS] }
-  - { order: 6, action: finish armholes or set sleeves, and hem, pieces: [5], seams: [C, F, H], stitches: [SS, HS] }
+  - { order: 6, action: "blouson: casing and elastic", pieces: [6, 7], seams: [E], stitches: [SS] }
+  - { order: 7, action: finish armholes or set sleeves, and hem, pieces: [5], seams: [C, F, H], stitches: [SS, HS] }
