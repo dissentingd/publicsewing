@@ -23,6 +23,8 @@ strap 10 in long, ¾ in wide, with a 3 in tongue to buckle or button.
 | Opening | (for the strap) | The side seam open the last quarter-knee, notched |
 
 ## Changes and what isn't modelled
+- **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
+  trousers, whose brief explains it.
 - The trousers' waist, fly and pockets.
 - The gathers are marked along the bottom; the slit is hemmed, not faced.
 
