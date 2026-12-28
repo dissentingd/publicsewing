@@ -39,6 +39,7 @@ import { applyRaglan, raglanSleevePart, raglanBackSleevePart } from './raglan.mj
 import { draftGatheredRaglan, draftScoopedNeck, gatheredSleevePart } from './gathered-raglan.mjs'
 import { backYokeCut, backPanelPart, frontYokeCut, frontPanelPart } from './panels.mjs'
 import { hoodPart } from './hood.mjs'
+import { kneeBandPart } from './knee-band.mjs'
 import {
   draftBody3Back,
   draftBody3Front,
@@ -585,6 +586,8 @@ const factories = {
   fly: (p, ctx) => flyPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, width: (sh) => evaluate(p.width ?? 1.5, lookupIn(sh, ctx.block, {})), enabled: enabledBy(p.if) }),
   sideBody: (p, ctx) =>
     sideBodyPart({ name: p.name, after: ctx.after(p), nr: p.nr, lining: p.lining === undefined ? false : enabledBy(p.lining) }),
+  // Knickerbockers' shaped band below the knee (lib/knee-band.mjs); sizes in `let`
+  kneeBand: (p, ctx) => kneeBandPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A three-piece body's lining (lib/body3.mjs): as frontLining and backLining; the front's
   // `pocket` is an inside breast pocket's opening length (0: none)
   body3FrontLining: (p, ctx) =>

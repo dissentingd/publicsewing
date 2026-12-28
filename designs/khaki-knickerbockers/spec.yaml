@@ -1,0 +1,168 @@
+# Khaki knickerbockers: a British officer's of 1914 (The Gentleman's Tailor, October 1914, in Vincent's Cutting and
+# Making British Military Uniforms): on the boys' knickers' legs, cut full at the thigh and knee, the side seam carried
+# forward below the knee, and the bottoms eased into a shaped, two-button band on the calf. For any size. See BRIEF.md.
+extends: ../boys-knickers/spec.yaml
+
+about:
+  id: khaki-knickerbockers
+  name: Khaki knickerbockers
+  category: trousers
+  description: "Full knickerbockers with a side seam that runs forward below the knee, eased into a deep, shaped band buttoned at the shin"
+  difficulty: 4
+  tags: [bottoms]
+  techniques: [dart, zip, waistband, buttonhole, gathering]
+  version: 0.1.0
+  source: "The Gentleman's Tailor, October 1914, pp. 242-243, in Vincent, Cutting and Making British Military Uniforms (militaryuniformsbritish-images)"
+  preview: cisMaleAdult36
+
+options:
+  # The example: waist 31, seat 37, knee "easy, 19", "small tightly, 12 1/2; calf 13 1/2". Our set of that seat
+  # (cisMaleAdult34, 37.6 in) has a 15 in knee, and 20.2 in from the knee to the floor
+  seatEase: { pct: 11, min: 6, max: 18 } # "add from 3 to 5 inches for ease and bagginess": 4 on 37
+  kneeEase: { pct: 27, min: 15, max: 45, menu: fit } # 19 on 15
+  legBalance: { pct: 52.5 } # front and back alike at the knee, before the seam is moved
+  thighFlare: { pct: 1.5, min: 0, max: 5, of: seat, menu: style } # "cut rather fuller than trousers at the knees and thighs", ours
+  # Round the bottom before it's eased into the band: 8 in for the front, as drawn from J to L, and as much behind
+  knickerFullness: { pct: 107, min: 102, max: 140 } # 16 on 15
+  # 3 in to the small, and "surplus length over the leg ... about 3 inches" to blouse over the band
+  knickerDrop: { pct: 30, min: 18, max: 45 } # 6 of 20.2
+  # The side seam: "to meet the need of this style we take off 1 inch at K and 2 at L", and add them to the back
+  seamForward: { pct: 13.3, min: 0, max: 20, of: knee, menu: style, title: Seam forward, description: "How far the side seam is carried forward at the bottom of the leg, as a share of the knee. At the knee it moves half as far. More puts the band's buttons nearer the shin." }
+  openingLength: { pct: 22, min: 14, max: 32, of: knee, menu: style, title: Opening length, description: "How far the side seam is left open above the band, as a share of the knee." } # the stand in Diagram 1: about 3 1/2 in
+  # The band, Diagram 2: the small, "4 inches, the length", the calf, "1 inch for button-stand", a 1/2 in vee
+  bandTop: { pct: 84, min: 74, max: 92, of: knee, menu: fit, title: Band round the leg, description: "The band's size just below the knee, as a share of the knee. Measure there, and set this to match." } # 12 1/2 on 15
+  bandCalf: { pct: 90, min: 78, max: 108, of: knee, menu: fit, title: Band round the calf, description: "The band's size at its lower edge, on the calf, as a share of the knee." } # 13 1/2 on 15
+  bandDepth: { pct: 20, min: 10, max: 26, menu: style, title: Band depth, description: "Depth of the band, as a share of knee to floor." } # 4 of 20.2
+  bandStand: { pct: 6.7, min: 4.5, max: 9, of: knee, menu: construction, title: Button stand, description: "How far the band runs on past its buttons, as a share of the knee." } # 1 on 15
+  bandVee: { pct: 3.3, min: 0, max: 5, of: knee, menu: construction, title: Band vee, description: "The small dart taken out of the band's top edge at the back of the leg, as a share of the knee." } # 1/2 on 15
+  bandButtons: { count: 2, min: 1, max: 3, menu: style, title: Band buttons, description: "Buttons on each band, all in its upper half." } # "two buttons only"
+  backPocket: { bool: false } # "Side pockets"; none named behind
+
+pieces:
+  front:
+    prefix: trousers # named like the inherited pieces
+    from: titan.front
+    optionalMeasurements: [upperLeg]
+    hide: tree
+    options: all
+    measurements: [waistToSeat]
+    let:
+      d: (seat * (1 + seatEase) - waist * (1 + waistEase)) / 2
+      below: waistToFloor - waistToKnee
+      bottom: below * knickerDrop
+    ops:
+      - trouserLeg:
+          which: front
+          fitThigh: fitThigh
+          thighEase: thighEase
+          dart: d * frontDart
+          dartAt: 0.55
+          dartLength: waistToSeat * frontDartLength
+          fly: waist * flyWidth
+          flyLength: waistToSeat * 1.05
+          pocketTop: if(sidePockets, waistToSeat * 0.18, 0)
+          pocketLength: if(sidePockets, waistToSeat * 0.85, 0)
+          pocketWidth: seat * 0.08
+          pocketDepth: waistToSeat * 0.45
+          share: 1 - legBalance
+          thighFlare: seat * thighFlare
+          thighAt: 0.3
+          calfBelow: bottom * 0.5
+          calfW: knee * (1 + kneeEase + knickerFullness) / 2
+          cuffBelow: bottom
+          cuffW: knee * knickerFullness
+          openingBelow: bottom - knee * openingLength
+          openingShift: knee * seamForward
+          kneeShift: knee * seamForward / 2
+          hemSa: 1 # sewn into the band
+      - markLine: { id: gathers, from: [hemIn.x, hemIn.y - 12], to: [hemOut.x, hemOut.y - 12], class: mark dotted }
+  back:
+    prefix: trousers # named like the inherited pieces
+    from: titan.back
+    optionalMeasurements: [upperLeg]
+    after: front
+    hide: tree
+    options: all
+    measurements: [waistToSeat]
+    let:
+      d: (seat * (1 + seatEase) - waist * (1 + waistEase)) / 2
+      below: waistToFloor - waistToKnee
+      bottom: below * knickerDrop
+    ops:
+      - trouserLeg:
+          which: back
+          fitThigh: fitThigh
+          thighEase: thighEase
+          matchOutseam: trousers.front.outseam
+          dart: d * backDart
+          dartAt: 0.4
+          dartFrom: centre
+          dartLength: waistToSeat * backDartLength
+          pocketTop: if(sidePockets, waistToSeat * 0.18, 0)
+          pocketLength: if(sidePockets, waistToSeat * 0.85, 0)
+          backPocket: if(backPocket, seat * 0.13, 0)
+          backPocketBelow: waistToSeat * 0.4
+          backPocketWelt: seat * 0.006
+          share: legBalance
+          thighFlare: seat * thighFlare
+          thighAt: 0.3
+          calfBelow: bottom * 0.5
+          calfW: knee * (1 + kneeEase + knickerFullness) / 2
+          cuffBelow: bottom
+          cuffW: knee * knickerFullness
+          openingBelow: bottom - knee * openingLength
+          openingShift: knee * seamForward
+          kneeShift: knee * seamForward / 2
+          hemSa: 1 # sewn into the band
+      - markLine: { id: gathers, from: [hemIn.x, hemIn.y - 12], to: [hemOut.x, hemOut.y - 12], class: mark dotted }
+  strap:
+    name: kneeBand
+    part: kneeBand
+    after: back
+    nr: 10
+    label: kneeBand
+    options: [bandTop, bandCalf, bandDepth, bandStand, bandVee, bandButtons]
+    measurements: [knee, waistToFloor, waistToKnee]
+    let:
+      top: knee * bandTop
+      bottom: knee * bandCalf
+      depth: (waistToFloor - waistToKnee) * bandDepth
+      vee: knee * bandVee
+      stand: knee * bandStand
+      buttons: bandButtons
+  # The thin lap of the side seam above the band: a stand on the back's edge and a facing on the front's
+  openingStand:
+    part: strip
+    after: back
+    nr: 11
+    label: buttonStand
+    cut: 2
+    fold: true
+    length: trousers.back.opening + 20
+    width: 20
+  openingFacing:
+    part: strip
+    after: front
+    nr: 12
+    cut: 2
+    length: trousers.front.opening + 20
+    width: 30
+
+variants:
+  side-seam:
+    name: Side buttoning
+    description: "The side seam left at the side, so that the bands button on the outside of the leg."
+    options: { seamForward: 0 }
+  narrow-band:
+    name: Narrow band
+    description: "A two-inch band with one button, and a little less leg to blouse over it: plainer, for walking."
+    options: { bandDepth: 0.11, bandButtons: 1, bandCalf: 0.87, knickerDrop: 0.24 }
+
+patternMap:
+  merge: true
+  pieces: { strap: 10, openingStand: 11, openingFacing: 12 }
+  codes:
+    H: { name: leg eased into its band, stitch: SS, at: [{ part: front, between: [hemOut, hemIn] }, { part: back, between: [hemOut, hemIn] }, { part: strap, path: top, along: 0.25 }] }
+    N: { name: "side opening: facing in front, stand behind", stitch: TS, at: [{ part: front, between: [calfOut, hemOut] }, { part: back, between: [calfOut, hemOut] }, { part: openingStand, path: seam, along: 0.3 }, { part: openingFacing, path: seam, along: 0.3 }] }
+    V: { name: "band's vee, over the calf", stitch: SS, at: [{ part: strap, path: vee, along: 0.3 }] }
+    K: { name: band buttons and buttonholes, stitch: TS, kind: closure, at: [{ part: strap, path: buttonLine, along: 0.35 }] }

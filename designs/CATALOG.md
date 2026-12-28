@@ -147,6 +147,7 @@ none has been sewn yet.
 | `knee-pants` | Short trousers to the knee, fly, pockets, waistband | Simons 1922 |
 | `boys-knickers` | Full trousers to below the knee, gathered into a buckled strap | Simons 1922 |
 | `cycling-breeches` | Full cycling breeches gathered into a buttoned band below the knee | d'Alessio 1906 |
+| `khaki-knickerbockers` | 1914 officer's knickerbockers, buttoned toward the shin in a deep shaped band | Vincent 1914 (*The Gentleman's Tailor*, October 1914) |
 | `breeches` | Riding breeches, full and flared at the thigh, fitted from the knee to a buttoned cuff | Simons 1916 |
 | `jodhpurs` | Riding trousers full and flared at the thigh, close from the knee down to the ankle, with turn-up cuffs; a ladies' variant with a side zip | Simons 1945 |
 | `salwar` | Full gathered trousers cut from straight panels, with tapering side panels (kalis), a belt with a drawstring and a narrow bottom; a Patiala variant | CBSE 2014 (inspired by) |

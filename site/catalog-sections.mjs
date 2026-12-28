@@ -39,7 +39,7 @@ export const designGroups = [
       part('everyday-trousers', 'Everyday', `charlie crux jeans joggers paco peg-pants sailor-pants slacks suit-trousers womens-trousers`),
       part('utility-trousers', 'Work', `field-trousers openpattern-british-army-cs95-field-combat-trouser openpattern-swiss-m70-field-pant openpattern-us-army-combat-uniform-acu-pant scout-pants work-pants`),
       part('draped-trousers', 'Loose & wrap', `churidar salwar waralee`),
-      part('breeches', 'Knee-length', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs knee-pants`)),
+      part('breeches', 'Knee-length', `boys-knickers breeches cornelius cycling-breeches golf-pants jodhpurs khaki-knickerbockers knee-pants`)),
     list('shorts-leggings', 'Shorts & leggings', `ashley lily lumina lumira percy shale shorts`, 'shorts active-bottoms'),
     list('skirts', 'Skirts', `apron-riding-skirt circular-skirt culottes four-gore-skirt gathered-skirt gored-skirt kilt penelope pleated-skirt riding-skirt sandy sports-skirt straight-skirt tiered-skirt tunic-skirt two-piece-skirt yoke-skirt`, 'full-skirts fitted-skirts divided-skirts'),
   ] },

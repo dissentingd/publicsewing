@@ -1,0 +1,13 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in the inherited patternMap and spec.yaml.
+design: khaki-knickerbockers
+steps:
+  - { order: 1, action: sew darts and side pockets, seams: [M], placements: [SP], stitches: [SS] }
+  - { order: 2, action: set back pocket, placements: [BP], stitches: [SS], whenAny: [backPocket] }
+  - { order: 3, action: make side openings, pieces: [11, 12], seams: [N], stitches: [TS] }
+  - { order: 4, action: sew side seams and inseams, seams: [O, I], stitches: [SS] }
+  - { order: 5, action: set fly and sew crotch, seams: [X], placements: [Z], stitches: [TS, SS] }
+  - { order: 6, action: attach waistband, pieces: [3], seams: [W], stitches: [SS] }
+  - { order: 7, action: make bands, pieces: [10], seams: [V], stitches: [SS] }
+  - { order: 8, action: ease legs into bands, seams: [H], stitches: [SS] }
+  - { order: 9, action: band buttons and buttonholes, placements: [K], stitches: [TS] }

@@ -180,7 +180,7 @@ nodes:
   breeches-family: { name: Breeches and knee trousers, parent: lower }
   breeches-t: { name: Riding breeches, parent: breeches-family, traits: [leg-breeches, closure-side-opening, closure-fly, waistband], designs: [breeches] }
   jodhpurs-t: { name: Jodhpurs, parent: breeches-family, traits: [leg-breeches, turn-ups, closure-fly, waistband], designs: [jodhpurs], variants: [jodhpurs.ladies] }
-  knickers-t: { name: Knickerbockers, parent: breeches-family, traits: [leg-gathered, leg-breeches, waistband], designs: [boys-knickers, golf-pants, cycling-breeches], freesewing: [cornelius] }
+  knickers-t: { name: Knickerbockers, parent: breeches-family, traits: [leg-gathered, leg-breeches, waistband], designs: [boys-knickers, golf-pants, cycling-breeches, khaki-knickerbockers], variants: [khaki-knickerbockers.side-seam, khaki-knickerbockers.narrow-band], freesewing: [cornelius] }
   knee-pants-t: { name: Knee pants, parent: breeches-family, traits: [leg-tailored, leg-shorts, closure-fly], designs: [knee-pants, scout-pants] }
   shorts-family: { name: Shorts, parent: lower }
   shorts-t: { name: Tailored shorts, parent: shorts-family, traits: [leg-tailored, leg-shorts, closure-fly, waistband], designs: [shorts] }

@@ -922,6 +922,14 @@ designs:
     closures: [a zip for the fly, a button for the waistband, two buttons for the knee bands]
     trial: "**Make a muslin.** Try it on a bicycle if you can, with both knees bent. Place the band buttons then: the pattern doesn't mark them."
     scrap: "Gather a strip into a folded band. If it's too bulky, choose a thinner cloth."
+  khaki-knickerbockers:
+    family: trousers
+    noun: pair of knickerbockers
+    cloth: "A firm wool serge or cotton drill, or any hard-wearing trouser cloth that isn't too thick to ease into the bands."
+    closures: [a zip for the fly, a button for the waistband, four buttons for the knee bands]
+    trial: "**Make a muslin** of one leg and its band. Measure just below your knee and round your calf first. Then crouch: the leg should blouse over the band, and the band shouldn't slip or pinch."
+    mark: "Copy the notches, the darts, the easing lines, and each band's vee and button line."
+    scrap: "Ease a strip into a faced band, and work a buttonhole through every layer the band will have."
   golf-pants:
     family: trousers
     cloth: "Tweed, or a firm woven wool or cotton twill."
