@@ -50,6 +50,25 @@ baby-dungarees:
     threads-and-openings: Flat-fell or enclose the seams, trim every thread end, and check inside the legs before each wear.
     sleep: For play, not sleep. They are loose and woven, and the straps are thick at the shoulder. Take them off before a nap.
 
+snowsuit:
+  checklist: 1
+  date: 2026-12-28
+  by: Claude (desk review)
+  method: Read the design's code; drafted the default, collar and fleece variants and every option's extremes at all six baby and toddler sets; measured the hood, neck, cuffs, crotch, length and zip
+  result: conditions
+  options: [ankleCuffEase, ankleCuffHeight, armholeRoom, bodyRoom, collarHeight, dropShoulder, hemRoom, hood, hoodDepth, hoodHeight, lengthRoom, lining, nappyRoom, neckRoom, seatRoom, sleeveRoom, wristCuffEase, wristCuffHeight, wristHem, zipBack, zipGuardWidth, zipWidth]
+  findings:
+    cords: No cords, drawstrings, ties or toggles. The hood has none and no casing for one.
+    neck-and-head: Opens right out, from the neck to behind the crotch, so nothing goes over the head. The hood is attached, and its face edge is at least 1.05 x the head round at every set, so it can slip forward on a small baby. It can be left off.
+    fasteners: One zip, with a guard behind it that folds over the pull at the chin.
+    threads-and-openings: Rib cuffs are cut at least 10% bigger than the wrist and ankle at every set. A lining could catch fingers or toes at a gap.
+    changing: The zip runs on through the crotch and up the back.
+  instructions:
+    neck-and-head: The hood is for outdoors, with someone watching. Keep it clear of the mouth and nose, and never use it for sleep.
+    fasteners: Use a zip sold for children's wear. Stitch across its cut end several times, so that the slider can't come off, and sew the guard so that it covers the pull at the chin.
+    threads-and-openings: Trim every thread, close the lining all the way round, and check inside the sleeves and legs before each wear. The cuffs shouldn't leave marks.
+    sleep: Never for sleep, indoors or out in a pram without watching. Take it off indoors, since a baby in it soon overheats. Never put a baby in a car seat wearing it. Its bulk squashes flat in a crash and leaves the harness loose. Buckle the baby in without it, and lay it or a blanket over the top.
+
 otis:
   checklist: 1
   freesewing: 4.10.2

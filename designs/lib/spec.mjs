@@ -83,6 +83,7 @@ import { draftTunicBody, gatheredHeadSleevePart, squareYokePart } from './square
 import { draftWrapMidriff, midriffPart } from './wrap-top.mjs'
 import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
+import { snowsuitBodyPart, snowsuitSleevePart, snowsuitZipFacingPart } from './snowsuit.mjs'
 import { babyDungareeBodyPart, babyDungareeFacingPart } from './baby-dungarees.mjs'
 import { pleatedPanelPart } from './pleated-dress.mjs'
 import { knitDressPanelPart } from './knit-dress.mjs'
@@ -293,6 +294,10 @@ const factories = {
   // Baby dungarees' front or back (`side`), bib or straps and all, and its facing (lib/baby-dungarees.mjs); sizes in `let`
   babyDungareeBody: (p, ctx) => babyDungareeBodyPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   babyDungareeFacing: (p, ctx) => babyDungareeFacingPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A baby's snowsuit: its front or back (`side`), shoulder to ankle, and its sleeve (lib/snowsuit.mjs); sizes in `let`
+  snowsuitBody: (p, ctx) => snowsuitBodyPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  snowsuitZipFacing: (p, ctx) => snowsuitZipFacingPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  snowsuitSleeve: (p, ctx) => snowsuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A close one-piece in stretch knit (lib/bodysuit.mjs): its front or back (`which`), gusset and sleeve; sizes in `let`
   bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),

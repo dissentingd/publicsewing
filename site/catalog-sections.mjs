@@ -49,7 +49,7 @@ export const designGroups = [
       part('relaxed-dresses', 'Loose', `childs-dress dungaree-dress frock kaftan kalidar-kurta kameez kimono-dress pinafore pleated-dress shift-dress smocked-dress t-shirt-dress`),
       part('shirt-dresses', 'Shirt dresses', `shirt-dress shirtwaist-dress`)),
     list('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal openpattern-tuta-jumpsuit-thayaht-1920 overall-pants`),
-    list('baby-one-pieces', 'Baby', `baby-dungarees onyx otis sleepsuit`),
+    list('baby-one-pieces', 'Baby', `baby-dungarees onyx otis sleepsuit snowsuit`),
   ] },
   { id: 'underwear-sleep-swim', label: 'Underwear, sleep & swim', image: 'nightshirt', was: ['close-to-body'], sections: [
     list('underwear-sleepwear', 'Underwear & sleepwear', `bathrobe bloomers boxer-shorts bruce cathrin drawers dressing-gown jersey-pyjamas nightgown nightshirt pyjama-jacket pyjama-trousers slip uma umbra undershirt`, 'underwear sleepwear'),

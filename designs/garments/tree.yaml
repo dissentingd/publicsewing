@@ -246,7 +246,7 @@ nodes:
   romper: { name: Romper, parent: one-pieces, traits: [body-yoke, leg-gathered, leg-shorts, closure-buttons], freesewing: [otis], note: "Listed at baby sizes; safety reviewed (designs/safety)" }
   infant-sleepsuit: { name: Infant sleepsuit, parent: one-pieces, traits: [body-knit, leg-rib-cuff, crotch-gusset], knit: true, designs: [sleepsuit], variants: [sleepsuit.roomy, sleepsuit.footed], note: "Cuffed, or with feet; infant safety review in designs/safety" }
   baby-dungarees-t: { name: Baby dungarees, parent: one-pieces, traits: [bib, closure-snaps, pocket-patch], designs: [baby-dungarees], variants: [baby-dungarees.short, baby-dungarees.roomy], note: "Infant safety review in designs/safety" }
-  snowsuit: { name: Snowsuit, parent: one-pieces, research: true, note: "Lead: Aldrich 2009 snowsuits, after queue M10; at baby sizes, an infant safety review. Queue M29" }
+  snowsuit: { name: Snowsuit, parent: one-pieces, traits: [body-boxy, sleeve-set-in, closure-zip-front, hood, cuff-rib, leg-rib-cuff, lining], designs: [snowsuit], variants: [snowsuit.collar, snowsuit.fleece], note: "Infant safety review in designs/safety" }
   dungarees: { name: Dungarees, parent: one-pieces, traits: [leg-tailored, bib, pocket-patch, closure-side-opening], designs: [dungarees], variants: [dungarees.simple], note: "Queue M13; independent raised-back construction" }
   robes: { name: Robes and gowns, parent: whole }
   dressing-gown-t: { name: Dressing gown, parent: robes, traits: [body-boxy, collar-shawl, closure-wrap, belt, pocket-patch], designs: [dressing-gown] }

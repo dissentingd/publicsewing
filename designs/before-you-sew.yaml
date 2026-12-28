@@ -865,6 +865,17 @@ designs:
     tools: [narrow elastic, twill tape for the shoulders]
     mark: "Copy the notches, the snap positions, and quarter each opening and its elastic."
     scrap: "Set one snap through the layers it will have and pull it hard."
+  snowsuit:
+    family: shell-jacket
+    noun: snowsuit
+    cloth: "A windproof, soft-surfaced cloth such as a light nylon or closely woven cotton for the outside, or thick fleece for the unlined one. Line it with cotton jersey or thin fleece."
+    rib: stretch rib for the cuffs, and for the collar if there's no hood
+    closures: ["a children's zip, longer than you need"]
+    interface: [zipGuard]
+    wash: "**Wash and dry the cloth** the way you'll wash the snowsuit, before cutting. Check the label first: some coatings can't take heat."
+    trial: "**Make a muslin,** or tack it together. Try it on the baby over clothes and a nappy, and sit them down: it shouldn't pull at the shoulders or crotch."
+    mark: "Copy the notches and the zip's end on the back."
+    scrap: "Sew a short length of zip round a curve like the crotch's, and stitch across a cut end until the slider can't pass."
   baby-dungarees:
     family: overalls
     noun: dungarees

@@ -62,6 +62,7 @@ none has been sewn yet.
 | `leggings` | Four-way stretch leggings with a one-piece leg and folded elastic waist | Cole 2016 (method inspired) |
 | `sleepsuit` | Infant sleepsuit with a gusset and snap openings, cuffed or with feet | Aldrich 2009 (method inspired) |
 | `baby-dungarees` | Loose woven bib and trousers in one, straps that let out and inner legs that snap open | Aldrich 2009 (method inspired) |
+| `snowsuit` | Baby's roomy hooded one-piece for cold weather, zipped from the chin through the crotch | Aldrich 2009 (method inspired) |
 | `dungaree-dress` | Bib-and-brace dress with a flared skirt and buttoned sides | Aldrich 2009 (method inspired) |
 | `dungarees` | Work dungarees with integral raised back, bib and fly | Aldrich 2006 (method inspired) |
 | `coverall` | Waist-seamed work coverall with yoked body and two-piece trousers | Aldrich 2006 (method inspired) |
