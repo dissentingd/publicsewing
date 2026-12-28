@@ -64,6 +64,7 @@ import {
   sailorCollarPart,
   flatCollarPart,
   halfCollarPart,
+  frillPart,
 } from './yoke.mjs'
 import { brian } from '../blocks/brian.mjs'
 import { FIT_OPTIONS } from '../blocks/fit.mjs'
@@ -87,7 +88,7 @@ import { knitDressPanelPart } from './knit-dress.mjs'
 import { knitSkirtPart } from './knit-skirt.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
-import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftElbowSleeve, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, draftHalterBodice, dressSkirtPart } from './bodice.mjs'
+import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftElbowSleeve, draftSleeveHead, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, draftHalterBodice, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
@@ -162,6 +163,7 @@ export const operations = {
   bodiceSleeve: { run: draftBodiceSleeve },
   // Bella's long sleeve bent at the elbow, with a dart at the back edge (`bend`, `dart`, `elbowAt`)
   elbowSleeve: { run: draftElbowSleeve },
+  sleeveHead: { run: draftSleeveHead },
   bodiceSlit: { run: draftBodiceSlit },
   wrapFront: { run: draftWrapFront },
   // A wrap front gathered over a midriff (lib/wrap-top.mjs), after wrapFront and bodiceWaist
@@ -430,6 +432,8 @@ const factories = {
   flatCollar: (p, ctx) =>
     flatCollarPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ width: p.width, lap: p.lap, round: p.round }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),
   // A half collar, on the front only, shoulder seam to CF: `width`, `round` expressions in mm
+  frill: (p, ctx) =>
+    frillPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ width: p.width, ripple: p.ripple }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),
   halfCollar: (p, ctx) =>
     halfCollarPart({ name: p.name, after: ctx.after(p), nr: p.nr, size: (sh) => evalMap({ width: p.width, round: p.round }, lookupIn(sh, ctx.block, {}), {}), enabled: enabledBy(p.if) }),
   // A sailor collar on a yoke garment's V neck: `depth` below the CB neck, `width` out from CB

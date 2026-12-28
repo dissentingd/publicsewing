@@ -30,6 +30,44 @@ const bentSleeve = (pattern) => {
   near(s.cap, paths.sleevecap.length(), 0.1, 'the cap is the block’s')
 }
 
+/** Whether the lines a-b and c-d cross */
+const cross = (a, b, c, d) => {
+  const side = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x))
+  return side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)
+}
+
+// The darted head: raised above the notches only, its darts take back what it was raised by, and none runs into another
+const dartedHead = (pattern) => {
+  const o = pattern.settings[0].options
+  const head = pattern.setStores[0].get('bodice.sleeveHead', null)
+  assert.equal(Boolean(head), Boolean(o.sleeves) && o.sleeveHead === 'darted', 'a darted head when chosen')
+  if (!head) return
+  const { points: p, paths, snippets } = pattern.parts[0]['fitted-dress.sleeve']
+  const plain = new FittedDress({ measurements: pattern.settings[0].measurements, options: { ...o, sleeveHead: 'smooth' }, sa: 10 }).draft().parts[0]['fitted-dress.sleeve']
+  const count = o.headDarts ?? 5
+  const cap = paths.sleevecap
+  let taken = 0
+  for (let i = 0; i < count; i++) {
+    const [r, l, t] = ['Right', 'Left', 'Tip'].map((k) => p[`headDart${i}${k}`])
+    near(r.dist(t), l.dist(t), 0.1, 'dart sides')
+    const [a, b] = [r, l].map((q) => cap.split(q)?.[0]?.length())
+    taken += b - a
+    assert.ok(r.dist(l) > 3 && r.dist(l) < r.dist(t) * 1.3, `a dart that can be sewn: ${r.dist(l).toFixed(1)} wide, ${r.dist(t).toFixed(1)} long`)
+    assert.ok(t.y > Math.min(r.y, l.y), 'points into the sleeve')
+    if (i) {
+      const [was, last] = [p[`headDart${i - 1}Left`], p[`headDart${i - 1}Tip`]]
+      assert.ok(t.dist(last) > 3, `dart points apart: ${t.dist(last).toFixed(1)} mm`)
+      assert.ok(!cross(r, t, was, last), 'no dart runs into the next')
+    }
+  }
+  near(cap.length() - taken, plain.paths.sleevecap.length(), 1, 'the cap, darts sewn, against the smooth one')
+  assert.ok(cap.bbox().topLeft.y < plain.paths.sleevecap.bbox().topLeft.y - 8, 'it stands higher')
+  for (const k of ['frontNotch', 'backNotch']) {
+    assert.ok(snippets[k].anchor.dist(plain.snippets[k].anchor) < 0.01 && cap.divide().some((s) => s.intersectsX(snippets[k].anchor.x)?.length), `${k} stays`)
+  }
+  for (const k of ['bicepsLeft', 'bicepsRight', 'wristLeft', 'wristRight']) near(p[k].dist(plain.points[k]), 0, 0.01, `${k} stays`)
+}
+
 testDress(
   'fitted dress',
   FittedDress,
@@ -40,6 +78,9 @@ testDress(
     sheath: { neckDepth: 0.17, skirtStyle: 'straight', skirtLength: 0.4 },
     sleeved: { sleeves: true, neckShape: 'v', neckDepth: 0.4 },
     bent: { sleeves: true, sleeveShape: 'elbow' },
+    head: { sleeves: true, sleeveShape: 'elbow', sleeveHead: 'darted' },
+    headStraight: { sleeves: true, sleeveHead: 'darted', headDarts: 3, headFullness: 0.05 },
+    headMost: { sleeves: true, sleeveHead: 'darted', headDarts: 7, headFullness: 0.14, headDartLength: 0.11 },
     bentLeast: { sleeves: true, sleeveShape: 'elbow', elbowBend: 2, elbowDart: 0.25 },
     bentMost: { sleeves: true, sleeveShape: 'elbow', elbowBend: 10, elbowDart: 0.42, cuffEase: 0.05 },
     apart: { neckShape: 'square', neckWiden: 0.15, neckDepth: 0.6, backNeckDepth: 0.4, hemFlare: 0.2, skirtLength: 0.85, seatEase: 0.15, zipLength: 1, gathers: 3 },
@@ -47,6 +88,7 @@ testDress(
   (pattern) => {
     zip(pattern)
     bentSleeve(pattern)
+    dartedHead(pattern)
   }
 )
 

@@ -848,7 +848,7 @@ options:
   neckFinish:
     title: Neck finish
     description: "How the neck is finished: a binding, a band, a collar, or gathered onto elastic or a drawstring."
-    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only), elastic: Elastic, drawstring: Drawstring }
+    choices: { binding: Binding, band: Band, collar: Turn-down collar, wing: Wing collar, flat: Flat (Peter Pan) collar, half: Half collar (front only), frill: Frill, elastic: Elastic, drawstring: Drawstring }
   bandHeight:
     title: Neck band height
     description: Height of the band collar, as a share of the neck.
@@ -911,6 +911,12 @@ options:
   turnBackStand:
     title: Turn-back cuff looseness
     description: How much bigger round the cuff's free edge is than the sleeve under it. More lets it stand away.
+  frillWidth:
+    title: Frill width
+    description: Width of the frill around the neck, as a share of the neck.
+  frillRipple:
+    title: Frill ripple
+    description: How much longer the frill's edge is than it would need to be to lie flat. More makes deeper waves, and may cut it in more pieces.
   hiddenStand:
     title: Hidden stand
     description: >
@@ -1546,6 +1552,19 @@ options:
   elbowDart:
     title: Elbow dart length
     description: With a bent sleeve, how far the elbow dart reaches in, as a share of the sleeve's width there.
+  sleeveHead:
+    title: Sleeve head
+    description: Smooth fits the shoulder. Darted stands up from it, shaped by small darts over the crown.
+    choices: { smooth: Smooth, darted: Darted }
+  headFullness:
+    title: Sleeve head fullness
+    description: With a darted head, how much length the darts take in, as a share of the sleeve's cap. More stands higher.
+  headDarts:
+    title: Sleeve head darts
+    description: How many darts shape a darted sleeve head. Fewer are wider; three suit a small child's sleeve.
+  headDartLength:
+    title: Sleeve head dart length
+    description: How long the sleeve head's darts are at most, as a share of the shoulder-to-wrist length. They're shortened where they would crowd together.
   sleeveCut:
     title: Sleeve cut
     description: >
@@ -1770,6 +1789,7 @@ parts:
   collar: Collar
   flatCollar: Flat collar
   halfCollar: Half collar
+  frill: Frill
   turnBackCuff: Turn-back cuff
   hiddenStand: Hidden stand
   sleeve: Sleeve

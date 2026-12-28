@@ -151,7 +151,7 @@ elements:
   collar-tie:
     { name: Tie or bow collar, group: collar, status: gap }
   collar-ruffle:
-    { name: Ruffled collar or jabot, group: collar, status: gap }
+    { name: Ruffled collar or jabot, group: collar, status: covered, lib: [frill], seen: [shift-dress], note: "A frill cut in a curve; no gathered ruffle or jabot" }
   hood:
     { name: Hood, group: collar, status: covered, lib: [hood], seen: [anorak, windbreaker] }
 
