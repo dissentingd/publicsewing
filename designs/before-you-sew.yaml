@@ -1132,6 +1132,13 @@ designs:
     interface: [openingFacing]
     mark: "Copy the notches, the pleats on the front, and every button and buttonhole."
     scrap: "Press and stitch one pleat, then work a small buttonhole."
+  pleated-dress:
+    family: easy-dress
+    cloth: "A light or medium cotton, linen blend or fine wool that takes a sharp crease. Avoid stretch and anything springy: the pleats won't stay."
+    closures: ["{buttons} for the back yoke"]
+    interface: [frontYoke, backYoke, hipBand]
+    mark: "Copy the notches, and mark every pleat line at both ends and in the middle, solid and dashed in different colours."
+    scrap: "Fold and press one pleat from the pattern in your cloth, then work a small buttonhole."
   smocked-dress:
     family: gathered-dress
     cloth: "A light, smooth cotton such as lawn or gingham. Gingham's checks give you ready-made lines for smocking."

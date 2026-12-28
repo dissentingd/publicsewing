@@ -111,7 +111,6 @@ M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, and M46, the bust
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M33 | `pleated-dress` | Pleated dress with a low waistband | Aldrich 2015 women's wear | `shift-dress` | C | Square neck, pleats from a yoke, a band at the hip, pleated skirt. Compare with `childs-dress` and `fitted-dress.dropped` | open |
 | M30 | `baby-dungarees`; `sleepsuit` (`footed` variant) | Baby dungarees, footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | Snap opening along the inner legs. Needs the infant safety review (`designs/safety`) before baby sizes are offered | open |
 | M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
 | M44 | `fitted-dress` (`blouson` variant) | Blouson dress | Joseph-Armstrong 2010 | `fitted-dress` | I | On the tree, buildable now: the bodice lengthened and left loose, gathered onto elastic at the waist | open |

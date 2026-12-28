@@ -1,5 +1,6 @@
 // Sleeve shapes cut from a fitted one-piece sleeve: the bell (spread evenly from the cap down) and the
-// cap sleeve (a crescent over the shoulder). Both keep the edge sewn to the armhole at its own length.
+// cap sleeve (a crescent over the shoulder). Both keep the edge sewn to the armhole at its own length. And the
+// turn-back cuff, shaped to the sleeve it lies on.
 
 /** A path's cubic curves and lines as a fine run of points, `steps` to each */
 function sample(path, steps = 48) {
@@ -88,6 +89,8 @@ export function bellSleeve(cap, { y, flare }, { Path, Point }) {
     },
     width: 2 * half,
     sweep: hem.length(),
+    // How much wider the sleeve gets for each mm down, at the hem
+    widening: 2 * spread,
   }
 }
 
@@ -108,4 +111,35 @@ export function capSleeve(cap, { start, length, tip }, { Path, Point }) {
   const [a1, a2] = side(to)
   const [b1, b2] = side(from)
   return { cap: top, hem: new Path().move(to).curve(a1, a2, low).curve(b2, b1, from), from, to }
+}
+
+/**
+ * A turn-back cuff: turned up, it lies on the bottom of the sleeve, so it's cut to that band of it. A slice of a
+ * ring, square at its ends: the sewn edge as long as the sleeve's hem (`hem`), the free edge as the sleeve is
+ * round there, `hem - widening * depth`, and looser by `stand` (a share) to lie over the sleeve's own thickness. It
+ * bends one way on a sleeve that tapers to its hem, the other on one that flares, and is a straight strip on
+ * neither. Sewn edge below, its middle at 0,0. Returns { outline, sewn, free (paths, left to right), top, angle }
+ */
+export function turnBackCuff({ hem, widening, depth, stand = 0 }, { Path, Point }) {
+  const top = (hem - widening * depth) * (1 + stand)
+  const angle = (top - hem) / depth // radians, + when the free edge is the longer
+  const edge = (up, length) => {
+    if (Math.abs(angle) < 1e-3) return new Path().move(new Point(-length / 2, -up)).line(new Point(length / 2, -up))
+    const r = hem / angle
+    const at = (t) => new Point((r + up) * Math.sin(t), r - (r + up) * Math.cos(t))
+    const n = Math.ceil(Math.abs(angle) / 0.6)
+    const step = angle / n
+    const k = (4 / 3) * Math.tan(step / 4) * (r + up)
+    const path = new Path().move(at(-angle / 2))
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [-angle / 2 + i * step, -angle / 2 + (i + 1) * step]
+      const [p, q] = [at(a), at(b)]
+      path.curve(new Point(p.x + k * Math.cos(a), p.y + k * Math.sin(a)), new Point(q.x - k * Math.cos(b), q.y - k * Math.sin(b)), q)
+    }
+    return path
+  }
+  const [sewn, free] = [edge(0, hem), edge(depth, top)]
+  // The free edge back to its start, down the end, along the sewn edge, up the other end
+  const outline = free.reverse().line(sewn.start()).join(sewn).line(free.end())
+  return { outline, sewn, free, top, angle }
 }

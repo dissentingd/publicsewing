@@ -57,7 +57,7 @@ elements:
   waist-raised:
     { name: Raised (empire) waist seam, group: body, status: covered, lib: [dressWaist], seen: [fitted-dress], note: "Empire variant" }
   waist-dropped:
-    { name: Dropped waist seam, group: body, status: covered, lib: [yokeSide, dressWaist], seen: [fitted-dress], note: "Dropped variant" }
+    { name: Dropped waist seam, group: body, status: covered, lib: [yokeSide, dressWaist, pleatedPanel], seen: [fitted-dress, pleated-dress], note: "Dropped variant" }
 
   # --- Sleeves ---
   sleeve-set-in:
@@ -89,7 +89,7 @@ elements:
   cuff-barrel:
     { name: Buttoned barrel cuff over a sleeve placket, group: cuff, status: covered, lib: [cuff, sleevePlacket, sleeve.slit], seen: [dress-shirt, button-middy, shirt-jacket] }
   cuff-turnback:
-    { name: Turned-back or gauntlet cuff, group: cuff, status: partial, lib: [polygon], seen: [smoking-jacket], note: "A flat piece; no shaped cuff" }
+    { name: Turned-back or gauntlet cuff, group: cuff, status: covered, lib: [turnBackCuff, polygon], seen: [shift-dress, smoking-jacket], note: "Shaped to a one-piece sleeve (turnBackCuff); the smoking jacket's is a flat piece" }
   cuff-french:
     { name: French (double) cuff, group: cuff, status: covered, lib: [polygon], seen: [formal-shirt], note: "One-piece cuff opens to four finished depths, folds twice and marks paired link holes" }
   cuff-rib:
@@ -223,7 +223,7 @@ elements:
   gathers:
     { name: Gathers, group: shaping, status: covered, lib: [yokePiece, gatheredLeg, wrapMidriff, tunicBody], seen: [nightgown, bloomers, wrap-top, tunic-top] }
   pleats-skirt:
-    { name: Knife or box pleats in a skirt, group: shaping, status: covered, lib: [gore.pleat, kiltPleats], seen: [pleated-skirt, kilt] }
+    { name: Knife or box pleats in a skirt, group: shaping, status: covered, lib: [gore.pleat, kiltPleats, pleatedPanel], seen: [pleated-skirt, kilt, pleated-dress] }
   pleats-trouser:
     { name: Trouser front pleats, group: shaping, status: covered, lib: [trouserLeg.pleats], seen: [peg-pants, slacks] }
   pleat-action:

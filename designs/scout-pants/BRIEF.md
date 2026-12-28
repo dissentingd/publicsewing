@@ -54,6 +54,8 @@ Proposed making-up order for this unsewn draft:
 
 ## Changes and limits
 
+- **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
+  trousers, whose brief explains it.
 - The back V and hem pleat are marked for sewing, leaving their intake in the
   cut piece. The two legs of the V start at the inseam and meet at the outseam.
   Simons' plate shows the V removed by slashing and closing before

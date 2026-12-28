@@ -14,6 +14,8 @@ about:
   preview: cisMaleAdult40
 
 options:
+  fitThigh: { bool: false, menu: false } # flared at the thigh by its own rule
+  thighEase: { menu: false }
   # 21 1/2 in knee circumference including seams at proportion 40: 21.5 / 16.69 in model knee.
   kneeEase: { pct: 29, min: 15, max: 50, menu: fit }
   # The lower leg retains the full knee width before it gathers into the band: 21.5 / 16.69.

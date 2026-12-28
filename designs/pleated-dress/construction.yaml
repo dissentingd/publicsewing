@@ -1,0 +1,11 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: pleated-dress
+steps:
+  - { order: 1, action: fold and baste pleats, pieces: [3, 4, 6, 7], seams: [P], stitches: [TS] }
+  - { order: 2, action: make faced yokes, pieces: [1, 2], seams: [A, D, Z], stitches: [SS] }
+  - { order: 3, action: join bodices to yokes, seams: [Y], stitches: [TS] }
+  - { order: 4, action: set sleeves and sew bodice sides, pieces: [5], seams: [C, B, F, W], stitches: [SS, TS] }
+  - { order: 5, action: sew skirt and band sides, pieces: [8], seams: [B], stitches: [SS] }
+  - { order: 6, action: join skirt and bodice to band, seams: [K, T], stitches: [TS] }
+  - { order: 7, action: hem and buttons, seams: [H], stitches: [TS] }
