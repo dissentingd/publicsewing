@@ -37,6 +37,9 @@ options:
   backPocket: { bool: false, menu: false } # patch pockets instead
   waistbandHeight: { pct: 3.8, min: 2.5, max: 6 }
   bandRoom: { bool: false, menu: false } # the band is cut from the leg's own top
+  # Where the top sits. Joseph-Armstrong's three placements: at the waist, an inch below it, and low with the front dipped
+  waistDrop: { pct: 12, min: 0, max: 30, of: waistToSeat, menu: style, title: Waist level, description: "How far below the natural waist the jeans sit at the side, as a share of waist to seat. 0 is at the waist." }
+  waistDip: { pct: 0, min: 0, max: 15, of: waistToSeat, menu: style, title: Front dip, description: "How much lower the top is at the centre front than at the centre back, as a share of waist to seat." }
   flyWidth: { pct: 5.6 }
   beltLoops: { count: 5 } # ours
   # Yoke seam, measured from the waist
@@ -61,7 +64,7 @@ pieces:
   front:
     prefix: trousers
     from: titan.front
-    optionalMeasurements: [upperLeg]
+    optionalMeasurements: [upperLeg, hips]
     hide: tree
     options: all
     measurements: [waistToSeat]
@@ -73,6 +76,9 @@ pieces:
           fitThigh: fitThigh
           thighEase: thighEase
           legStance: waistToFloor * legStance
+          bandBelow: waistToSeat * waistDrop
+          bandDeep: waistToFloor * waistbandHeight
+          dartTo: waistToSeat * yokeDepth
           dart: d * frontDart
           dartAt: 0.55
           dartLength: waistToSeat * frontDartLength
@@ -98,7 +104,7 @@ pieces:
   back:
     prefix: trousers
     from: titan.back
-    optionalMeasurements: [upperLeg]
+    optionalMeasurements: [upperLeg, hips]
     after: front
     hide: tree
     options: all
@@ -111,6 +117,9 @@ pieces:
           fitThigh: fitThigh
           thighEase: thighEase
           legStance: waistToFloor * legStance
+          bandBelow: waistToSeat * waistDrop
+          bandDeep: waistToFloor * waistbandHeight
+          dartTo: waistToSeat * yokeDepth
           matchOutseam: trousers.front.outseam
           dart: d * backDart
           dartAt: 0.4
@@ -129,6 +138,7 @@ pieces:
           pocketD: seat * backPocketDepth
           pocketPoint: seat * backPocketDepth * backPocketPoint
           pocketBelow: waistToSeat * 0.124
+          pocketClear: seat * 0.015
           rivets: rivets
   # The contour waistband, CB to CF; the left side's runs on past CF over the fly shield: cut two of
   # each side (band and facing)
@@ -204,6 +214,14 @@ variants:
     name: Bootcut
     description: "A flared legline: the leg a little closer at the knee and flaring out to the hem."
     options: { kneeEase: 0.1, hemWidth: 1.15 }
+  high-waist:
+    name: High waist
+    description: "The waistband comes up to the natural waist, with a deeper back yoke."
+    options: { waistDrop: 0, yokeDepth: 0.43, yokeSide: 0.37 }
+  low-rise:
+    name: Low rise
+    description: "The waistband sits well below the waist, lower in front than behind."
+    options: { waistDrop: 0.25, waistDip: 0.12, yokeDepth: 0.31, yokeSide: 0.25, pocketEntryDepth: 0.3 }
 
 # The parent's pattern map, with this design's own pieces numbered (SPEC.md, "Pattern map").
 patternMap:

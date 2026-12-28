@@ -39,6 +39,27 @@ pockets on the seat, at comparable proportions. The bootcut's flare was checked 
 | Fly | `flyWidth` 5.6% of the waist |
 | Tapered leg | The `tapered` variant: `hemWidth` 60% |
 | Bootcut leg | The `bootcut` variant: `kneeEase` 10%, `hemWidth` 115% |
+| Waist level | `waistDrop` 12% of waist to seat, `waistDip` 0; the `high-waist` and `low-rise` variants |
+
+## Where the waist sits
+Jeans are cut to sit at the waist or below it. Joseph-Armstrong shows three places for the band: at the waist, about an
+inch below it, and low, with the front dipped. Aldrich drafts women's jeans to a low waist about 5 cm below the natural
+one, and sizes the band to the body there.
+
+| Level | Options | Top of the band, men's 38 |
+|---|---|---|
+| High waist (variant) | `waistDrop` 0, `yokeDepth` 43%, `yokeSide` 37% | at the waist |
+| Regular (default) | `waistDrop` 12% of waist to seat | 32 mm below it |
+| Low rise (variant) | `waistDrop` 25%, `waistDip` 12%, `yokeDepth` 31%, `yokeSide` 25%, `pocketEntryDepth` 30% | 68 mm below it at the side, 84 in front, 51 behind |
+
+- **`waistDrop`** is measured at the side seam. **`waistDip`** tips the top edge: half of it down at the centre front, half up at the
+  centre back.
+- **The band is never cut smaller than the body where it lies** (ours). The body between the waist, the hips and the seat is
+  taken as straight lines; without a hip measurement, straight from waist to seat. What's missing is added at the
+  side seams, just below the top. On most sizes nothing is.
+- **The fly** ends at the same place on the body at every level.
+- Until 2026-12-28 the top sat 20 to 40 mm below the waist, by FreeSewing's allowance for a sewn-on band, in steps that made some
+  neighbouring sizes jump.
 
 ## Changes and what isn't modelled
 - **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
@@ -47,12 +68,14 @@ pockets on the seat, at comparable proportions. The bootcut's flare was checked 
   from the crotch with it. As on the suit trousers, whose brief explains and credits it.
 - **Pocket depths** are measured down from the waistband's lower edge.
 - **The back dart** ends on the yoke seam, so it closes entirely inside the yoke.
-- **The yoke seam** is straight. The back pocket sits centred on the dart and square to that seam.
+- **The yoke seam** is straight. The back pocket sits centred on the dart and square to that seam, or a little further out where
+  it would crowd the seat seam.
 - **The waistband** is a curved band whose edges follow the band lines on the legs. Where the waist is
   wider than the hips, it curves the other way.
 - **The front pocket's opening** is our own curve.
 - **Five belt loops** and the rivet positions are our choices.
-- **Not modelled:** a roomier seat, lower-rise bands, topstitching lines and stitched pocket designs.
+- **Low rise on a slim figure** can stand away at the top: up to 10% over the body on men's 32. Wear a belt, or take in the back.
+- **Not modelled:** a roomier seat, a hipster lower than the low rise, topstitching lines and stitched pocket designs.
 
 ## Pieces
 Front and back legs, contour waistband (cut four: two with the lap, two ending at centre front), back
