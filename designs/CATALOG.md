@@ -84,6 +84,7 @@ none has been sewn yet.
 | `kimono-jacket` | Semi-fitted jacket with princess seams and sleeves cut in one with the side panels | Mitchell 1921 |
 | `fitted-jacket` | Women's tight-fitted jacket with an under-arm panel and a shawl collar | Mitchell 1921 |
 | `double-dart-jacket` | Tight-fitted jacket shaped by two front seams over the shoulder | Mitchell 1921 |
+| `corset-coat` | Close-fitting coat of seventeen narrow gores, shaped at every seam | Sheifer 1908 |
 | `riding-habit-coat` | Long six-panel riding coat with a narrow back and full skirt | Weiler 1915 |
 | `riding-frock-coat` | Fitted riding coat with a separate swept skirt and turned lapels | Merz 1911 |
 | `three-piece-long-coat` | Semi-fitted long coat with shaped continuous panels | Merz 1911 |

@@ -1834,6 +1834,13 @@ parts:
   frontBodyLining: Front body lining
   buttonStand: Button stand
   kneeBand: Knee band
+  outerBackLining: Outer back gore lining
+  outerBack: Outer back gore
+  outerMiddle: Outer middle front
+  armFront: Armhole gore
+  underArmBack: Back under-arm gore
+  goreBack: Back gore
+  goreBackLining: Back gore lining
   frontOverYoke: Front over-yoke
   backOverYoke: Back over-yoke
   frontStrap: Front strap

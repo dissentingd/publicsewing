@@ -97,6 +97,7 @@ import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularL
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
 import { draftDungareeBack } from './dungarees.mjs'
+import { draftJacketGores } from './gores.mjs'
 import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout, jacketPanelPart, flyPart } from './jacket.mjs'
 import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
@@ -211,6 +212,7 @@ export const operations = {
   boxLayout: { run: draftBoxLayout, literal: ['sleeveStore'] },
   boxSkirtLayout: { run: draftBoxSkirtLayout },
   jacketLayout: { run: draftJacketLayout, literal: ['sleeveStore'] },
+  jacketGores: { run: draftJacketGores },
   // The apron riding skirt's waist from the wearer's own (lib/apron-skirt.mjs)
   apronWaist: { run: draftApronWaist },
   // A collarless jacket with one side panel between armhole seams (lib/side-panel.mjs)
