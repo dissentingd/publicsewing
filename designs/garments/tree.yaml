@@ -198,6 +198,7 @@ nodes:
   divided: { name: Divided skirt and culottes, parent: skirts, traits: [skirt-divided, waistband, closure-zip-back], designs: [culottes, riding-skirt, apron-riding-skirt] }
   pencil: { name: Pencil skirt, parent: skirts, traits: [skirt-pencil, darts, waistband, closure-zip-back, vent-back], designs: [straight-skirt], variants: [straight-skirt.godet], freesewing: [penelope] }
   pegged: { name: Pegged skirt, parent: skirts, traits: [skirt-pencil, pleats-waist, waistband, closure-zip-back, vent-back], designs: [pegged-skirt] }
+  draped-skirt: { name: Draped wrap skirt, parent: skirts, traits: [skirt-pencil, pleats-waist, drape-cascade, darts, waistband, closure-zip-back, vent-back], designs: [draped-wrap-skirt] }
   yoke-skirt: { name: Yoke skirt, parent: skirts, traits: [skirt-gored, yoke-skirt-hip, waistband], designs: [yoke-skirt] }
   tiered: { name: Tiered skirt, parent: skirts, traits: [skirt-tiered, gathers, waistband], designs: [tiered-skirt] }
   knit-skirt: { name: Knit skirt, parent: skirts, traits: [skirt-circular, waist-elastic], knit: true, designs: [sports-skirt], variants: [sports-skirt.skater, sports-skirt.skirt-only] }

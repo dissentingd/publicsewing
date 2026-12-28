@@ -1869,6 +1869,8 @@ parts:
   backPeplum: Back peplum
   waistCasing: Waist casing
   backRightShoulder: Right back
+  drapedFront: Draped front
+  underFront: Front, beneath the drape
   backBare: Left back, bare side
   sideFront: Side front
   placket: Placket

@@ -1028,6 +1028,14 @@ designs:
     family: skirt
     mark: "Copy the notches at the seat line and the zip. Label each panel on the wrong side with chalk or tape, top and number: they look alike once the paper is off."
   two-piece-skirt: { family: skirt }
+  draped-wrap-skirt:
+    family: skirt
+    cloth: "A soft woven that falls and looks good on both sides, such as crepe, satin-backed crepe, light wool or viscose. A stiff cloth won't drape."
+    closures: [a zip for the back, a button for the waistband]
+    trial: "**Make a muslin** in a cloth as soft as the real one. Look at how the pleats and cascade fall, then walk and sit in it."
+    cut: "Cut the draped front once, from a single layer, right side of the cloth up. It has no matching half."
+    mark: "Copy the notches, both lines of every drapery pleat, where the drape stops at the waist, the darts, the end of the zip and the vent's lines."
+    scrap: "Try the narrow hem on a curved scrap: it's what shows on the cascade."
   pegged-skirt:
     family: skirt
     cloth: "A woven with some body that still falls, such as light wool, crepe or cotton sateen. A stiff cloth makes the pleats stand out at the hips."

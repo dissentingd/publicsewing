@@ -113,7 +113,6 @@ dress, and M46, the bustier and waist cincher, are done.
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
 | M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
-| M48b | `draped-wrap-skirt` | Wrap skirt with a draped front | Joseph-Armstrong 2010 | `pegged-skirt` | B | Adds a cascade at the wrap. After M48 | claimed (one-shoulder-dress, 2026-12-28) |
 | M49 | `swimsuit` (`lined`, `short-leg`, `skirted` variants) | Swimsuit with bust support, short legs or a skirt | Joseph-Armstrong 2010 | `swimsuit` | I | `swimsuit` has no bust shaping, so the lining comes first. Compare the skirted one with `sports-skirt` | open |
 | M50 | `shell-top` (`raised-neck` variant) | Neckline raised above the neck, cut on | Joseph-Armstrong 2010 | `shell-top`; `collarless-jacket` after it | I | Completes `neck-raised`, partial now. The edge must stand clear of the neck and still pass the head, or open | open |
 | M51 | `twist-dress` | Bias dress with a twisted front | Joseph-Armstrong 2010 | `slip` | I | Last: the twist can't be checked without cloth, and `slip` hasn't been sewn | open |

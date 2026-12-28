@@ -1,0 +1,13 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: draped-wrap-skirt
+steps:
+  - { order: 1, action: free edge of the draped front, pieces: [1], seams: [E], stitches: [NH] }
+  - { order: 2, action: fold the drapery pleats and gather the cascade, seams: [G], placements: [P], stitches: [SS, GS] }
+  - { order: 3, action: waist darts, pieces: [2, 3], seams: [D], stitches: [SS] }
+  - { order: 4, action: centre back with its zip, seams: [CB], stitches: [SS] }
+  - { order: 5, action: vent, placements: [V], stitches: [SS], whenAny: [vent] }
+  - { order: 6, action: hem the skirt beneath and lay the drape on it, seams: [H], stitches: [HS] }
+  - { order: 7, action: side seams, seams: [S], stitches: [SS] }
+  - { order: 8, action: waistband, pieces: [4], seams: [W], stitches: [SS] }
+  - { order: 9, action: button, placements: [BH], stitches: [BH] }

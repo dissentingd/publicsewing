@@ -1,0 +1,156 @@
+# Draped wrap skirt: a front laid over a plain one, its pleats fanning across the body from one side of the
+# waist to the other side seam, where it's sewn in, and its free edge falling in a cascade. A darted
+# underskirt with a zip and a vent, and a waistband. The draped front's idea is Joseph-Armstrong's; the
+# underskirt is our straight skirt's. Drafted from the measurements with no block, for any size. See BRIEF.md.
+about:
+  id: draped-wrap-skirt
+  name: Draped wrap skirt
+  category: skirts
+  description: "A fitted skirt with a draped front laid over it, pleated across the body and falling in a cascade at one side, with a back zip and vent and a waistband"
+  difficulty: 3
+  tags: [bottoms]
+  techniques: [pleats, gathering, dart, zip, vent, waistband, hem]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: fanned drapery pleats and cut-on cascade # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: flat
+
+options:
+  waistEase: { pct: 2, min: 0, max: 8, of: waist, menu: fit, title: Waist ease, description: "Room at the finished waist, as a share of the wearer's own." }
+  seatEase: { pct: 4, min: 1, max: 15, of: seat, menu: fit, title: Seat ease, description: "Room over the seat, as a share of the wearer's own. Sitting down needs some." }
+  sideShaping: { pct: 50, min: 25, max: 80, menu: fit, title: Side shaping, description: "How much of the waist's shaping is in the side seams; the darts and pleats take the rest." }
+  frontDart: { pct: 48, min: 35, max: 75, menu: fit, title: Front dart length, description: "Length of the under front's darts, as a share of waist to seat." }
+  backDart: { pct: 66, min: 45, max: 85, menu: fit, title: Back dart length, description: "Length of the back darts nearer the centre, as a share of waist to seat; the outer ones are a little shorter." }
+  drapePleats: { count: 5, min: 3, max: 6, menu: style, title: Drapery pleats, description: "How many pleats fan across the draped front." }
+  pleatOpening: { pct: 5, min: 2, max: 7, of: waist, menu: style, title: Pleat fullness, description: "How much cloth each pleat adds at the waist, as a share of the waist. More drapes in deeper folds." }
+  wrapTo: { pct: 45, min: 25, max: 48, menu: style, title: Wrap past the centre, description: "How far past the centre front the drape stops and the cascade begins, as a share of the half front waist." }
+  cascadeWidth: { pct: 18, min: 8, max: 26, of: waist, menu: style, title: Cascade width, description: "How much waist is gathered up to hang as the cascade, as a share of the waist. More falls in deeper folds." }
+  cascadeCurve: { pct: 15, min: -20, max: 40, menu: style, title: Cascade curve, description: "Where the free edge starts to climb from the hem, past the centre front, as a share of the half front. Lower shows more of the skirt beneath." }
+  skirtLength: { pct: 52, min: 35, max: 90, of: waistToFloor, menu: style }
+  peg: { pct: 1, min: 0, max: 3, of: seat, menu: style, title: Narrowing at the hem, description: "How far each side seam comes in at the hem, front and back, as a share of the seat." }
+  vent: { bool: true, menu: style, title: Back vent, description: "A lapped vent at the foot of the centre-back seam, for walking." }
+  ventLength: { pct: 32, min: 20, max: 50, menu: style, title: Vent length, description: "Height of the vent, as a share of the skirt's length." }
+  ventWidth: { pct: 5, min: 3, max: 8, of: seat, menu: style }
+  zipLength: { pct: 88, min: 60, max: 120, menu: construction } # x waist to seat
+  waistbandHeight: { pct: 3, min: 2, max: 6, of: waistToFloor, menu: style } # finished
+
+pieces:
+  draped:
+    part: drapedFront
+    after: front
+    nr: 1
+    label: drapedFront
+    options: [waistEase, seatEase, sideShaping, drapePleats, pleatOpening, wrapTo, cascadeWidth, cascadeCurve, skirtLength, peg]
+    measurements: &body [waist, seat, waistToSeat, waistToFloor]
+    let:
+      waist: waist * (1 + waistEase)
+      seat: seat * (1 + seatEase)
+      hipDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      sideShare: sideShaping
+      most: hipDepth * 0.11
+      flare: -1 * seat * peg
+      rise: 0.35
+      pleats: drapePleats
+      opening: waist * pleatOpening
+      wrapTo: wrapTo
+      cascade: waist * cascadeWidth
+      curveFrom: cascadeCurve
+      reach: 0.9
+  front:
+    part: straightSkirt
+    which: front
+    nr: 2
+    label: underFront
+    options: [waistEase, seatEase, sideShaping, frontDart, skirtLength, peg]
+    measurements: *body
+    let:
+      waist: waist * (1 + waistEase)
+      seat: seat * (1 + seatEase)
+      hipDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      sideShare: sideShaping
+      darts: [{ at: 0.5, depth: frontDart }]
+      most: hipDepth * 0.11 # a wider single dart pokes; the rest goes to the side
+      flare: -1 * seat * peg
+      rise: 0.35
+      hemSa: 3
+  back:
+    part: straightSkirt
+    which: back
+    after: front
+    nr: 3
+    label: back
+    options: [waistEase, seatEase, sideShaping, backDart, skirtLength, peg, vent, ventLength, ventWidth, zipLength]
+    measurements: *body
+    let:
+      waist: waist * (1 + waistEase)
+      seat: seat * (1 + seatEase)
+      hipDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      sideShare: sideShaping
+      darts: [{ at: 0.36, depth: backDart }, { at: 0.68, depth: backDart * 0.9 }]
+      most: hipDepth * 0.2
+      match: skirt.straight.front.right # the front's side seam
+      flare: -1 * seat * peg
+      rise: 0.35
+      hemSa: 3
+      zip: waistToSeat * zipLength
+      vent: { if: vent, length: length * ventLength, width: seat * ventWidth }
+  waistband:
+    part: polygon
+    after: [draped, front, back]
+    nr: 4
+    label: waistband
+    options: [waistbandHeight]
+    measurements: [waistToFloor]
+    let:
+      h: waistToFloor * waistbandHeight
+      f: skirt.band.front
+      b: skirt.band.back
+      w: skirt.draped.wrap # where the drape stops, each side of the centre front: only one side is used
+      g: skirt.draped.cascade * 0.3 # what the cascade gathers up to
+      l: 2 * (f + b) + h # and an underlap its own height
+    points: [[0, 0], [0, 2 * h], [l, 2 * h], [l, 0]]
+    notches: [[b, 2 * h], [b + f, 2 * h], [b + 2 * f, 2 * h], [2 * (b + f), 2 * h], [b + f - w, 2 * h], [b + f - w - g, 2 * h], [b + f + w, 2 * h], [b + f + w + g, 2 * h]] # side, CF, side, CB; the drape's end and the cascade's, on either side
+    buttons: [[2 * (b + f) + h / 2, 1.5 * h]]
+    buttonholes: [[h / 2, 1.5 * h, 90]]
+    lines: [[[0, h], [l, h]]]
+    grain: [[l * 0.55, h * 0.6], [l * 0.85, h * 0.6]]
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { draped: 1, front: 2, back: 3, waistband: 4 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam, pressed open" }
+    HS: { name: hem stitch, key: turn the hem and stitch it by hand or blind-hem }
+    NH: { name: narrow hem, key: "turn a narrow double hem, or roll it by hand" }
+    GS: { name: gathering, key: gather with two rows of long stitches }
+    BH: { name: buttonhole, key: reinforced machine buttonhole }
+  codes:
+    P:
+      name: "drapery pleats: fold each solid line onto its dashed line, and tack across the waist"
+      stitch: SS
+      kind: placement
+      at:
+        - { part: draped, path: pleat0Fold, along: 0.7 }
+        - { part: draped, path: pleat1Fold, along: 0.7 }
+        - { part: draped, path: pleat2Fold, along: 0.7 }
+        - { part: draped, path: pleat3Fold, along: 0.7, optional: true }
+        - { part: draped, path: pleat4Fold, along: 0.7, optional: true }
+        - { part: draped, path: pleat5Fold, along: 0.7, optional: true }
+    G: { name: "cascade, gathered at the waist", stitch: GS, at: [{ part: draped, between: [wrapStop, cascadeEnd] }] }
+    E: { name: free edge and hem of the draped front, stitch: NH, at: [{ part: draped, between: [cascadeEnd, hemLeft] }] }
+    D:
+      name: waist darts
+      stitch: SS
+      kind: dart
+      at: [{ part: front, path: dart0, along: 0.4, optional: true }, { part: back, path: dart0, along: 0.4, optional: true }, { part: back, path: dart1, along: 0.4, optional: true }]
+    CB: { name: "centre-back seam, below the zip and above any vent", stitch: SS, at: [{ part: back, point: zipEnd }] }
+    V: { name: vent, stitch: SS, kind: placement, at: [{ part: back, between: [ventTop, ventOut], optional: true }] }
+    S: { name: "side seams; the draped front goes into one", stitch: SS, at: [{ part: draped, between: [pleat0Hinge, hemRight] }, { part: front, between: [hipSide, hemRight] }, { part: back, between: [hipSide, hemRight] }] }
+    W: { name: waist to waistband, stitch: SS, at: [{ part: draped, point: waistRight }, { part: front, between: [waistLeft, waistRight] }, { part: back, between: [waistLeft, waistRight] }, { part: waistband, between: [c1, c2] }] }
+    H: { name: hem of the skirt beneath, stitch: HS, at: [{ part: front, between: [hemLeft, hemRight] }, { part: back, between: [hemLeft, hemRight] }] }
+    BH: { name: waistband button and buttonhole, stitch: BH, kind: closure, at: [{ part: waistband, snippet: buttonhole0 }] }
