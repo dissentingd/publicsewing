@@ -43,8 +43,15 @@ front, notched lapel and collar, vent, pockets and lining, cut looser and flared
 3. If lower patch pockets are selected, prepare them and stitch them at P8 with their flaps.
 4. Sew the centre-back seam and vent, then the A shoulder and B side seams. The box shape comes from the side flare; do not add waist shaping.
 5. Sew the G collar outer edge, turn it, and attach it at D to the neckline. Attach the E front facings to the lapel and front edge. With a fly front, stitch its strip at FL as below.
-6. Close the F sleeve underarm seams and set the sleeves at C, easing their caps. Make the lining and attach it to the facings.
+6. Close the F sleeve underarm seams and set the sleeves at C, easing their caps. Make the lining (cut the sleeves again by the green dashed line) and attach it to the facings.
 7. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 8. Finish the vent and H coat and sleeve hems with room for the lining to move. Work the BH front buttonholes and sew on the buttons. This follows the overcoat and peacoat construction in this collection.
 
 **With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the front buttonholes in step 8.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

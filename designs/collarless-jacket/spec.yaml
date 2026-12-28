@@ -63,6 +63,8 @@ options:
   backFacingDepth: { pct: 7, min: 4, max: 14, of: chest, menu: construction }
   lining: { bool: true, menu: construction }
   liningPleat: { pct: 1.4, min: 0, max: 3, of: chest, menu: construction }
+  # Room in the lining under the arm and at the sides (lib/lining-ease.mjs); ours
+  liningEase: { pct: 1, min: 0, max: 2, of: chest, menu: construction }
 
 pieces:
   backBase:
@@ -97,6 +99,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           buttonBottom: waistToSeat * 0.32
           peplum: peplum
           pocket:

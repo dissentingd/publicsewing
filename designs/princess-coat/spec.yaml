@@ -85,6 +85,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           # Neither drawn by Pivnick, off by default, but on the menu as on the peacoat
           welts:
             breast:

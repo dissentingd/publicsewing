@@ -18,7 +18,6 @@ about:
   preview: cisMaleAdult36 # Simons drafts size 36
 
 options:
-  liningEase: { pct: 0, menu: false } # so far on the suit jacket only
   shoulderPad: { menu: false } # the suit jacket's only
   # The simple sleeve only: the suit jacket's tailored cut hasn't been tried on this body
   sleeveCut: { dflt: simple, list: [simple], menu: false }

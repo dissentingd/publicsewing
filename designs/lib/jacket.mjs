@@ -20,7 +20,7 @@ import { fitJacket, padJacket } from '../blocks/fit.mjs'
 import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
-import { SIDE, eased, liningLine } from './lining-ease.mjs'
+import { SIDE, eased, levelsOf, liningLine, sideways } from './lining-ease.mjs'
 
 const near = (a, b) => Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6
 
@@ -602,6 +602,7 @@ export function draftJacketLayout(sh, a) {
           ? { backTop: ub.S, backWaist: ub.Wu, frontWaist: Wf, frontTop: T(u.S), armhole: bk.armhole }
           : { backTop: ub.S, backWaist: ub.Wu, backHem: H1, frontHem: H2, frontWaist: Wf, frontTop: T(u.S), armhole: bk.armhole },
       }
+      Object.assign(under, { T, H1, H2 }) // for the lining
       const edge = (S, W, H) => S.dist(W) + (ws ? 0 : W.dist(H))
       seams.underarmBack = [edge(ub.S, ub.Wc, ub.hemC), edge(ub.S, ub.Wu, H1)]
       seams.underarmFront = [edge(u.S, u.Wc, u.hemC), edge(T(u.S), Wf, H2)]
@@ -818,17 +819,54 @@ export function draftJacketLayout(sh, a) {
   }
 
   // The side panels' lining (lib/lining-ease.mjs), higher under the arm and wider at the side seam: where it leaves
-  // their outline, from the hem up the side and over the armhole to its middle
-  if (a.lining && a.liningEase > 0 && !ua && !a.kimono) {
+  // their outline
+  if (a.lining && a.liningEase > 0 && !a.kimono) {
     const raise = a.liningEase
-    for (const [key, name, r, hemS] of [['back', 'sideBack', outer.back.r, outer.back.hemS], ['front', 'sideFront', outer.front.r, outer.front.hemS]]) {
-      const levels = { under: r.armhole.y, pitch: r.shoulder.y + 0.45 * (r.armhole.y - r.shoulder.y), foot: r.waist.y }
-      const seam = eased(new Path().move(hemS).line(r.waist).join(r.sideAbove), levels, raise, Path, () => raise * SIDE)
-      const scye = eased(r.scye, levels, raise, Path, (p) => raise * SIDE * Math.max(0, Math.min(1, (p.y - levels.pitch) / (levels.under - levels.pitch))))
-      const middle = scye.intersectsY(levels.pitch)[0]
-      panels[name].lining = seam.join(middle ? scye.split(middle)[0] : scye)
-      store.set(`lining.${key}`, { side: seam.length(), armhole: scye.length() })
+    const L = { back: levelsOf(bk.scye, bk.waist.y), front: levelsOf(fr.scye, fr.waist.y) }
+    // (a back seam into the armhole: the back, which isn't cut again, meets it there)
+    if (ba) L.back.pitch = Math.max(L.back.pitch, panels.sideBack.marks.seamTop.y)
+    const upTo = (path, levels) => {
+      const middle = path.intersectsY(levels.pitch)[0]
+      return middle ? path.split(middle)[0] : path
     }
+    let lined = 0
+    if (!ua) {
+      // From the hem up the side and over the armhole to its middle
+      for (const [key, name] of [['back', 'sideBack'], ['front', 'sideFront']]) {
+        const { r, hemS } = outer[key]
+        const seam = eased(new Path().move(hemS).line(r.waist).join(r.sideAbove), L[key], raise, Path, () => raise * SIDE)
+        const scye = eased(r.scye, L[key], raise, Path, sideways(L[key], raise))
+        panels[name].lining = seam.join(upTo(scye, L[key]))
+        store.set(`lining.${key}`, { side: seam.length(), armhole: scye.length() })
+        lined += scye.length()
+      }
+    } else {
+      // The under-arm panel takes the width, at both its seams (none at a waist seam, for the skirt); the panels
+      // beside it only rise with it, from the waist up
+      const wide = (levels, sign) => (p) => sign * raise * SIDE * (ws ? Math.max(0, Math.min(1, (levels.foot - p.y) / (levels.foot - levels.under))) : 1)
+      const edges = {}
+      for (const [key, name] of [['back', 'sideBack'], ['front', 'sideFront']]) {
+        const u = under[key]
+        const levels = L[key]
+        const seam = eased(new Path().move(u.Wc).line(u.S), levels, raise, Path)
+        const arm = eased(u.fromS, levels, raise, Path)
+        panels[name].lining = seam.join(upTo(arm, levels))
+        // The panel's own edge and its part of the armhole, in this half's frame, where its middle is toward +x
+        const A = u.toS.start().x
+        const over = (p) => (-raise * SIDE * (A - p.x)) / Math.abs(A - u.S.x)
+        edges[key] = { seam: eased(new Path().move(u.Wu).line(u.S), levels, raise, Path, wide(levels, -1)), arm: eased(u.toS, levels, raise, Path, over) }
+        store.set(`lining.${key}`, { seam: seam.length(), armhole: arm.length() })
+        lined += arm.length() + edges[key].arm.length()
+      }
+      const { T, H1, H2 } = under
+      const f = { seam: mapPath(edges.front.seam, Path, T), arm: mapPath(edges.front.arm, Path, T) }
+      const across = raise * SIDE
+      let line = ws ? f.seam.clone() : new Path().move(H2.shift(0, across)).line(f.seam.start()).join(f.seam)
+      line = line.join(f.arm.reverse()).join(edges.back.arm).join(edges.back.seam.reverse())
+      panels.underArm.lining = ws ? line : line.line(H1.shift(180, across))
+      store.set('lining.underArm', { back: edges.back.seam.length(), front: edges.front.seam.length() })
+    }
+    store.set('lining.change', lined - bk.scye.length() - fr.scye.length())
   }
 
   // The marks that match the sleeve to the armhole, on whichever panel each falls

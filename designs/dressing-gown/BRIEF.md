@@ -57,3 +57,10 @@ Front, back (fold), sleeve, facing, patch pocket, girdle, girdle loop (cut 2). T
 ## Checks
 `test/dressing-gown.test.mjs`: every size, the gown, the bath robe, and a plain version. The coat checks, and the girdle
 round the waist with ends to tie, no sewn belt, the pockets below the waist.
+
+## Lining ease (2026-12-28)
+
+With `lining` on, `liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

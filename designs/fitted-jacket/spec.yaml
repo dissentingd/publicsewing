@@ -92,6 +92,8 @@ options:
   backFacingDepth: { pct: 9, min: 5, max: 15, of: chest, menu: construction } # back-neck facing, down the CB
   lining: { bool: true, menu: construction }
   liningPleat: { pct: 1.4, min: 0, max: 3, of: chest, menu: construction } # extra at the back lining's CB fold (1/2")
+  # Room in the lining under the arm and at the sides (lib/lining-ease.mjs); ours
+  liningEase: { pct: 1, min: 0, max: 2, of: chest, menu: construction }
 
 pieces:
   backBase:
@@ -137,6 +139,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           welts:
             breast:
               if: breastPocket

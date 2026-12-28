@@ -9,7 +9,7 @@ import { openingSlope, pocketGrain, stripGrain } from './grain.mjs'
 import { hidePresets } from '@freesewing/core'
 import { cleanup, armhole, title, placeButtons, draftNotchLapel, frontLiningPart, backLiningPart, BRAND } from './coat.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
-import { SIDE, eased, liningLine, liningRaise, sleeveRaise } from './lining-ease.mjs'
+import { SIDE, armholeChange, eased, liningLine, liningRaise, sleeveRaise } from './lining-ease.mjs'
 
 /** Hem and the body's half widths (mm) at chest, waist and seat */
 function bodyTargets({ points, measurements, options }) {
@@ -305,8 +305,10 @@ export function sideBodyPart({ name, after, nr = 3, lining = false }) {
         // Higher under the arm, and wider at both seams
         const wide = raise * SIDE
         const over = (p) => (p.x < S ? (wide * (p.x - S)) / (S - backSeam.start().x) : (wide * (p.x - S)) / (frontSeam.start().x - S))
-        const up = eased(frontSeam, bk.levels, raise, Path, () => wide).reverse()
-        const down = eased(backSeam, bk.levels, raise, Path, () => -wide)
+        // (a coat with a waist seam: none there, so its skirt's lining still fits)
+        const at = (p) => wide * (bk.bottom === undefined ? 1 : Math.max(0, Math.min(1, (bk.levels.foot - p.y) / (bk.levels.foot - bk.levels.under))))
+        const up = eased(frontSeam, bk.levels, raise, Path, at).reverse()
+        const down = eased(backSeam, bk.levels, raise, Path, (p) => -at(p))
         const arm = eased(frontArm, bk.levels, raise, Path, over).reverse().join(eased(backArm, bk.levels, raise, Path, over))
         liningLine({ paths, sa }, up.join(arm).join(down))
         store.set('lining.sideBody', { backSeam: down.length(), frontSeam: up.length(), armhole: arm.length() })
@@ -483,7 +485,7 @@ function liningBase(sh, which) {
  * the seam; its welt `welt` and bag `bag` x the length, in store `blouse.insideWelts.inside`.
  */
 export function body3FrontLiningPart({ name, from, after, nr, pocket = () => 0, welt = 0.18, bag = 1.3, clear = 0, enabled = () => true }) {
-  const lining = frontLiningPart({ name, from, after, nr, enabled })
+  const lining = frontLiningPart({ name, from, after, nr, enabled, ease: false })
   return {
     ...lining,
     draft: (sh) => {
@@ -514,7 +516,7 @@ export function body3FrontLiningPart({ name, from, after, nr, pocket = () => 0, 
 
 /** The back lining of a three-piece body (`from` the back): coat.mjs's, CB to the back seam */
 export function body3BackLiningPart(args) {
-  const lining = backLiningPart(args)
+  const lining = backLiningPart({ ...args, ease: false })
   const enabled = args.enabled ?? (() => true)
   return {
     ...lining,
@@ -552,10 +554,12 @@ export function libraryPart({ name, from, after, options, lining = false, vent =
         const { levels } = e
         const top = from.name === 'library.topsleeve'
         const [cap, inner] = top ? [e.capFront, e.tsInner] : [e.capUnder, e.usInner]
-        const arm = ['back', 'front'].map((half) => store.get(['sleeveArmhole', half]))
+        // A jacket's layout has worked out how its armhole changes; a three-piece body's is worked out here
         const bk = store.get('blouse.back', null)
-        const side = bk?.levels ? { levels: bk.levels, ends: [bk.lowerArm.end(), store.get('blouse.front').lowerArm.end()] } : null
-        const up = sleeveRaise({ arm, raise, caps: [e.capFront, e.capUnder], levels, side }, Path)
+        const change = bk?.levels
+          ? armholeChange({ arm: ['back', 'front'].map((half) => store.get(['sleeveArmhole', half])), raise, side: { levels: bk.levels, ends: [bk.lowerArm.end(), store.get('blouse.front').lowerArm.end()] } }, Path)
+          : store.get('lining.change')
+        const up = sleeveRaise({ change, raise, caps: [e.capFront, e.capUnder], levels }, Path)
         const [capL, innerL] = [eased(cap, levels, up, Path), eased(inner, levels, up, Path)]
         const elbow = points[top ? 'tsInnerMark' : 'usInnerMark']
         liningLine({ paths, sa }, capL.join(innerL.split(elbow)[0]))

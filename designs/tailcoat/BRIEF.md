@@ -82,5 +82,12 @@ Proposed making-up order; Simons gives no making-up sequence:
 3. Join the C back-body and B front-body seams, then sew the A shoulders.
 4. Sew each tail to the waist seam from its front end to centre back. Join the tails at centre back from the waist to the chosen opening; the source shows a slight overlap there.
 5. Sew the collar at E to the neckline. Attach the F front facings, turn and press the lapels and front edges, and face the leading tail edges with lining. The lapel facings may use silk.
-6. Join each sleeve at its G front and H back seams and set it at D. Make the body, tail and sleeve linings and attach them to the facings and cuffs.
+6. Join each sleeve at its G front and H back seams and set it at D. Make the body, tail and sleeve linings (cut the side body and sleeves again by the green dashed line) and attach them to the facings and cuffs.
 7. Finish the J body, tail and sleeve hems. Work the BH front buttonholes and sew on the buttons.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

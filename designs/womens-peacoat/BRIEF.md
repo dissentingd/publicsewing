@@ -66,7 +66,7 @@ Proposed making-up order for this unsewn draft:
 4. Join the PF front and PB back princess seams, then sew the A shoulder and B side seams.
 5. Make the storm collar and attach it at D to the neckline; join the E front and back-neck facings and turn the front edges, lapels and collar.
 6. Join each sleeve at its F front and G back seams, then set it at C into the armhole, easing the cap.
-7. Make the body and sleeve linings with a back ease pleat. Attach them to the facings and finish the H body and sleeve hems with lining ease.
+7. Make the body and sleeve linings (cut the side panels and sleeves again by the green dashed line) with a back ease pleat. Attach them to the facings and finish the H body and sleeve hems with lining ease.
 8. Work BH buttonholes on the overlapping right front. Sew buttons on its inner row and on the left front beneath the holes, securing the inner row through interfacing where needed.
 
 ## Collar and sleeve (2026-12-26)
@@ -75,3 +75,10 @@ tailored sleeve (`sleeveCut`) is optional: see [the tailored jacket's brief](../
 
 ## Fitting the figure (2026-12-27)
 `fitStance`, `fitBack` and `fitChest`, all 0 by default, are the tailored-jacket's: see [its brief](../tailored-jacket/BRIEF.md). Not draped or sewn.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

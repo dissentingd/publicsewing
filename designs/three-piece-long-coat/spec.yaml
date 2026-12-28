@@ -15,7 +15,6 @@ about:
   preview: cisFemaleAdult36
 
 options:
-  liningEase: { pct: 0, menu: false } # so far on the tailored jacket only
   fitSway: { menu: false } # the tailored jacket's only
   # The plate's waist-to-hem distance is about 1.15 times neck-to-waist;
   # 70% of waist-to-floor gives that long proportion on the reference model.
@@ -61,6 +60,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           sleeveStore: [library.twoPartSleeve, library.topsleeve, library.undersleeve, three-piece-long-coat.topsleeve, three-piece-long-coat.undersleeve]
       - store: { key: library.topsleeve.title, value: { nr: 7, brand: "'PublicSewing'" } }
       - store: { key: library.undersleeve.title, value: { nr: 8, brand: "'PublicSewing'" } }

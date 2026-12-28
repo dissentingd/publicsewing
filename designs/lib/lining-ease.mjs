@@ -37,25 +37,38 @@ export function eased(path, levels, raise, Path, across = () => 0) {
   return out
 }
 
+/** The levels of a half of an armhole given as a path from the underarm to the shoulder: eased from just below its middle */
+export const levelsOf = (half, foot = Infinity) => ({ under: half.start().y, pitch: half.end().y + 0.45 * (half.start().y - half.end().y), foot })
+
+/** The widening at a side seam and, fading to nothing at its middle, up the armhole above it */
+export const sideways = (levels, raise) => (p) => raise * SIDE * Math.max(0, Math.min(1, (p.y - levels.pitch) / (levels.under - levels.pitch)))
+
+const length = (paths) => paths.reduce((sum, p) => sum + p.length(), 0)
+
 /**
- * How much higher the sleeve's lining is cut (mm) so that its cap changes in length by as much as the armhole's does.
- * `arm`: the armhole's halves, underarm to shoulder, `raise` as on the body; `caps`: the cap's edges, `levels` the sleeve's.
- * `side`: a side body's part of each half ({ ends: where its seams start, levels }), which alone is wider, at its seams
+ * How much the armhole changes in length (mm) in a lining cut `raise` higher. `arm`: its halves, underarm to shoulder.
+ * `side`: a side body's part of each ({ ends: where its seams start, levels }), which alone is wider, at its seams
  */
-export function sleeveRaise({ arm, raise, caps, levels, side = null }, Path) {
-  const length = (paths) => paths.reduce((sum, p) => sum + p.length(), 0)
+export function armholeChange({ arm, raise, side = null }, Path) {
   const lined = arm.flatMap((half, i) => {
+    const start = half.start().x
     if (side) {
       const [low, high] = half.split(side.ends[i])
-      const start = half.start().x
-      const wide = (p) => (raise * SIDE * (start - p.x)) / Math.abs(start - side.ends[i].x) * -1
+      const wide = (p) => (-raise * SIDE * (start - p.x)) / Math.abs(start - side.ends[i].x)
       return [eased(low, side.levels, raise, Path, wide), eased(high, side.levels, raise, Path)]
     }
-    const at = { under: half.start().y, pitch: half.end().y + 0.45 * (half.start().y - half.end().y), foot: Infinity }
-    const out = raise * SIDE * Math.sign(half.start().x - half.end().x)
-    return eased(half, at, raise, Path, (p) => out * Math.max(0, Math.min(1, (p.y - at.pitch) / (at.under - at.pitch))))
+    const levels = levelsOf(half)
+    const across = sideways(levels, raise)
+    return [eased(half, levels, raise, Path, (p) => Math.sign(start - half.end().x) * across(p))]
   })
-  const change = length(lined) - length(arm)
+  return length(lined) - length(arm)
+}
+
+/**
+ * How much higher the sleeve's lining is cut (mm) so that its cap changes in length by `change`, as the armhole does.
+ * `raise`: the body's; `caps`: the cap's edges, `levels` the sleeve's
+ */
+export function sleeveRaise({ change, raise, caps, levels }, Path) {
   const was = length(caps)
   let [lo, hi] = [0, 2.5 * raise]
   for (let i = 0; i < 30; i++) {

@@ -58,7 +58,7 @@ Proposed making-up order for this unsewn draft. Letters are the seam and placeme
 3. Sew the A shoulder seams.
 4. For a peplum, join its fronts (11) and back (12) at the S side seams, in fabric and again in lining. Sew the two layers together round the hem and front edges, and turn them out. Sew the peplum to the jacket at W.
 5. Sew the F seams of the sleeves (4). Ease the caps between the notches and set the sleeves at C: the plain notch meets the front seam, the one drawn as a crossed circle the back seam, and the top notch the shoulder.
-6. Make up the lining (7, 8 and the lining side panels and sleeves), with the pleat at its centre back. Join it to the facings (5) and the back-neck facing (6).
+6. Make up the lining (7, 8 and the lining side panels and sleeves; cut the side panels and sleeves again by the green dashed line), with the pleat at its centre back. Join it to the facings (5) and the back-neck facing (6).
 7. Sew the facings to the jacket at E, round the neck, down the fronts and round the lower corners. Trim, clip and turn.
 8. Finish the H hems with the lining over them. On a peplum jacket, turn in the lining at the waist and stitch it over the W seam. Work the BH buttonholes on the right front and sew on the buttons.
 
@@ -83,3 +83,10 @@ Wear*, 6th ed. (Wiley, 2015), in copyright, the maintainer's own copy: the idea 
 `shoulderPad`, 0 by default, makes room for a pad, as on the [tailored jacket](../tailored-jacket/BRIEF.md): the shoulder and the upper armhole
 rise, and the sleeve follows. Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in copyright); the
 drafting is ours.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

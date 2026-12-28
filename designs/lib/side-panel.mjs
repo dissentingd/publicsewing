@@ -12,6 +12,7 @@
 // Store: `jacket.*`, as lib/jacket.mjs's.
 import { mapPath } from './jacket.mjs'
 import { title } from './coat.mjs'
+import { SIDE, eased, liningLine, sleeveRaise } from './lining-ease.mjs'
 
 const go = (Point, p, d, k) => new Point(p.x + d.x * k, p.y + d.y * k)
 const dir = (a, b) => {
@@ -178,6 +179,23 @@ export function draftSidePanelLayout(sh, a) {
       underarm: A,
       ...(a.peplum ? { sideWaist: V(sideWaist) } : { backHem: V(Hb), frontHem: V(Hf) }),
     },
+  }
+  if (a.lining && a.liningEase > 0) {
+    // The lining (lib/lining-ease.mjs): higher under the arm, none of it at the seams' tops, so the front and back
+    // linings still meet it there, and wider at both seams (fading to none at a peplum's waist seam)
+    const raise = a.liningEase
+    const wide = (sign, w) => (p) => sign * raise * SIDE * (a.peplum ? Math.max(0, Math.min(1, (w.y - p.y) / (w.y - A.y))) : 1)
+    const arm = (path, sign) => {
+      const Z = path.end()
+      return eased(path, { under: A.y, pitch: Z.y, foot: Infinity }, raise, Path, (p) => (sign * raise * SIDE * Math.abs(p.x - A.x)) / Math.abs(Z.x - A.x))
+    }
+    const none = { under: A.y, pitch: Infinity, foot: Infinity }
+    const [upFront, downBack] = [mapPath(frontS, Path, T).reverse(), backS.clone()].map((p, i) => eased(p, none, raise, Path, wide(i ? -1 : 1, i ? Wb : Wf)))
+    const [front, back] = [arm(armFront, 1), arm(armBack, -1)]
+    let line = a.peplum ? upFront : new Path().move(Hf.shift(0, raise * SIDE)).join(upFront)
+    line = line.join(front.reverse()).join(back).join(downBack)
+    panels.sidePanel.lining = mapPath(a.peplum ? line : line.line(Hb.shift(180, raise * SIDE)), Path, V)
+    store.set('lining.change', front.length() + back.length() - armFront.length() - armBack.length())
   }
   const welts = {}
   if (a.pocket && !a.peplum) {
@@ -414,7 +432,7 @@ export function setInSleevePart({ name, after, nr, label, args, lining = () => f
     name,
     after,
     draft: (sh) => {
-      const { points, paths, Path, Point, snippets, Snippet, store, sa, macro, options, part } = sh
+      const { points, paths, Path, Point, snippets, Snippet, store, sa, macro, options, measurements, part } = sh
       const { biceps, length: asked, hem, ease, hemSa = 3 } = args(sh)
       const length = asked + store.get(['fit', 'pad'], 0) // up over a shoulder pad (blocks/fit.mjs)
       const arm = store.get('jacket.armhole')
@@ -450,6 +468,14 @@ export function setInSleevePart({ name, after, nr, label, args, lining = () => f
       snippets.front = new Snippet('notch', points.frontNotch)
       const outline = new Path().move(points.hemFront).line(points.underarmFront).join(top.reverse()).line(points.hemBack)
       paths.seam = outline.clone().close().addClass('fabric')
+      const raise = store.get('lining.change', null) !== null && lining(options) && 'liningEase' in options ? measurements.chest * options.liningEase : 0
+      if (raise > 0) {
+        const levels = { under: h, pitch: h * 0.45, foot: (h + L) / 2 }
+        const up = sleeveRaise({ change: store.get('lining.change'), raise, caps: [top], levels }, Path)
+        const cut = eased(top, levels, up, Path)
+        liningLine({ paths, sa }, new Path().move(points.hemFront).join(cut.reverse()).line(points.hemBack))
+        store.set('lining.sleeve', { cap: cut.length(), was: top.length(), change: store.get('lining.change') })
+      }
       paths.bicepsLine = new Path().move(points.underarmBack).line(points.underarmFront).addClass('help dashed')
       if (sa) {
         // The hem allowance follows the taper back up, so it turns up flat

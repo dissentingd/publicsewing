@@ -64,7 +64,7 @@ pieces:
     prefix: mackinaw # named like the inherited pieces
     from: brian.back
     hide: tree
-    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, belt, beltWidth, sleeveStyle, collarStyle, vent, ventLength, ventWidth, hemFlare, stormFlaps, backFlapDepth, backPleat, backPleatWidth, backPleatTop]
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, liningEase, belt, beltWidth, sleeveStyle, collarStyle, vent, ventLength, ventWidth, hemFlare, stormFlaps, backFlapDepth, backPleat, backPleatWidth, backPleatTop]
     let:
       beltW: chest * beltWidth
       beltY: cbWaist.y - beltW * 0.5
