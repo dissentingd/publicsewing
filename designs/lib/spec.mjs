@@ -83,6 +83,7 @@ import { draftTunicBody, gatheredHeadSleevePart, squareYokePart } from './square
 import { draftWrapMidriff, midriffPart } from './wrap-top.mjs'
 import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
+import { babyDungareeBodyPart, babyDungareeFacingPart } from './baby-dungarees.mjs'
 import { pleatedPanelPart } from './pleated-dress.mjs'
 import { knitDressPanelPart } from './knit-dress.mjs'
 import { knitSkirtPart } from './knit-skirt.mjs'
@@ -288,6 +289,9 @@ const factories = {
   knitDressPanel: (p, ctx) => knitDressPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A flared knit skirt's quarter, cut twice on the fold (lib/knit-skirt.mjs): `waist`, `seat`, `depth`, `hem`, `length`
   knitSkirt: (p, ctx) => knitSkirtPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // Baby dungarees' front or back (`side`), bib or straps and all, and its facing (lib/baby-dungarees.mjs); sizes in `let`
+  babyDungareeBody: (p, ctx) => babyDungareeBodyPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  babyDungareeFacing: (p, ctx) => babyDungareeFacingPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A close one-piece in stretch knit (lib/bodysuit.mjs): its front or back (`which`), gusset and sleeve; sizes in `let`
   bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),

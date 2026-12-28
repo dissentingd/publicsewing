@@ -1824,6 +1824,9 @@ parts:
   frontOverYoke: Front over-yoke
   backOverYoke: Back over-yoke
   frontStrap: Front strap
+  bibPocket: Bib pocket
+  legFacing: Inner leg facing
+  bibFacing: Bib facing
   backMiddle: Back middle
   backLower: Back lower
   sideBody: Side body
