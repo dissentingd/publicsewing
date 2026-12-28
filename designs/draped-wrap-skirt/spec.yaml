@@ -1,18 +1,18 @@
 # Draped wrap skirt: a front laid over a plain one, its pleats fanning across the body from one side of the
-# waist to the other side seam, where it's sewn in, and its free edge falling in a cascade. A darted
+# waist to the other side seam, where it's sewn in, and its free edge sweeping across to the hem. A darted
 # underskirt with a zip and a vent, and a waistband. The draped front's idea is Joseph-Armstrong's; the
 # underskirt is our straight skirt's. Drafted from the measurements with no block, for any size. See BRIEF.md.
 about:
   id: draped-wrap-skirt
   name: Draped wrap skirt
   category: skirts
-  description: "A fitted skirt with a draped front laid over it, pleated across the body and falling in a cascade at one side, with a back zip and vent and a waistband"
+  description: "A fitted skirt with a draped front laid over it, pleated across the body, its free edge sweeping from one side of the waist to the hem at the other, with a back zip and vent and a waistband"
   difficulty: 3
   tags: [bottoms]
   techniques: [pleats, gathering, dart, zip, vent, waistband, hem]
   version: 0.1.0
   source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
-  taken: fanned drapery pleats and cut-on cascade # the design page: "its ... follow" the book
+  taken: fanned drapery pleats and a curved free edge # the design page: "its ... follow" the book
   preview: cisFemaleAdult36
 
 block: flat
@@ -25,9 +25,9 @@ options:
   backDart: { pct: 66, min: 45, max: 85, menu: fit, title: Back dart length, description: "Length of the back darts nearer the centre, as a share of waist to seat; the outer ones are a little shorter." }
   drapePleats: { count: 5, min: 3, max: 6, menu: style, title: Drapery pleats, description: "How many pleats fan across the draped front." }
   pleatOpening: { pct: 5, min: 2, max: 7, of: waist, menu: style, title: Pleat fullness, description: "How much cloth each pleat adds at the waist, as a share of the waist. More drapes in deeper folds." }
-  wrapTo: { pct: 45, min: 25, max: 48, menu: style, title: Wrap past the centre, description: "How far past the centre front the drape stops and the cascade begins, as a share of the half front waist." }
-  cascadeWidth: { pct: 18, min: 8, max: 26, of: waist, menu: style, title: Cascade width, description: "How much waist is gathered up to hang as the cascade, as a share of the waist. More falls in deeper folds." }
-  cascadeCurve: { pct: 15, min: -20, max: 40, menu: style, title: Cascade curve, description: "Where the free edge starts to climb from the hem, past the centre front, as a share of the half front. Lower shows more of the skirt beneath." }
+  wrapTo: { pct: 45, min: 25, max: 48, menu: style, title: Wrap past the centre, description: "How far past the centre front the drape stops and its free edge begins, as a share of the half front waist." }
+  cascadeWidth: { pct: 18, min: 8, max: 26, of: waist, menu: style, title: Gathers at the free edge, description: "How much waist is gathered up where the drape stops, as a share of the waist. More gives deeper folds along the free edge." }
+  cascadeCurve: { pct: 15, min: -20, max: 40, menu: style, title: Free edge from the hem, description: "Where the free edge leaves the hem on the flat piece, past the centre front, as a share of the half front. Lower shows more of the skirt beneath." }
   skirtLength: { pct: 52, min: 35, max: 90, of: waistToFloor, menu: style }
   peg: { pct: 1, min: 0, max: 3, of: seat, menu: style, title: Narrowing at the hem, description: "How far each side seam comes in at the hem, front and back, as a share of the seat." }
   vent: { bool: true, menu: style, title: Back vent, description: "A lapped vent at the foot of the centre-back seam, for walking." }
@@ -141,7 +141,7 @@ patternMap:
         - { part: draped, path: pleat3Fold, along: 0.7, optional: true }
         - { part: draped, path: pleat4Fold, along: 0.7, optional: true }
         - { part: draped, path: pleat5Fold, along: 0.7, optional: true }
-    G: { name: "cascade, gathered at the waist", stitch: GS, at: [{ part: draped, between: [wrapStop, cascadeEnd] }] }
+    G: { name: "the end of the drape, gathered at the waist", stitch: GS, at: [{ part: draped, between: [wrapStop, cascadeEnd] }] }
     E: { name: free edge and hem of the draped front, stitch: NH, at: [{ part: draped, between: [cascadeEnd, hemLeft] }] }
     D:
       name: waist darts

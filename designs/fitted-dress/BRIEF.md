@@ -119,7 +119,7 @@ wearer's right shoulder, over the front and over the back, down to the side seam
 | Feature | Option (default) |
 |---|---|
 | Width at the shoulder | `oneShoulderWidth`, 50% of the shoulder's length, its outer half |
-| Where the edge ends | `edgeDrop`, 2% of the chest below the armhole |
+| Where the edge ends | `edgeDrop`, 2% of the chest below the armhole, or below the wearer's own armpit where that's higher, as on sloping shoulders |
 | Held in at the bare side | `edgeSnug`, 1% of the chest at the top of that side seam, front and back alike |
 | Shape of the edge | `edgeCurve`, 22%: how much it's hollowed |
 
@@ -131,8 +131,13 @@ wearer's right shoulder, over the front and over the back, down to the side seam
   about 13 cm above the bust point.
 - **Seams:** the bare side's front and back are the same length with the bust dart sewn. The back waist dart on that side is shortened to end below the edge.
 - `neckShape`, `neckWiden`, `neckDepth`, `backNeckDepth` and `sleeves` do nothing here. The skirts, the raised and dropped joins and the blouson all work with it.
-- **Not draped or sewn.** The upper edge crosses the cloth on the slant, so it can stretch, and only the fit holds up the bare side. Stay the
-  edge with tape and fit it on a muslin. If it stands away, pinch it out at the edge and move that into the bust dart; ours has no step for it.
+- **The stay (9) isn't optional.** The edge crosses the cloth on the slant, so it stretches. The strip is on the straight grain and exactly as
+  long as the edge, from the zip round to the zip.
+- **Draped in 3D (2026-12-28),** in cotton on a women's 36 with sloping shoulders (27 degrees). At first the dress slid down: on sloping
+  shoulders the block's armhole is about 5 cm lower, and the edge, measured from it, ended level with the bust. It's now measured from the armpit too. After
+  that the shoulder held, but as its own weight came on, the edge stretched and slid under the bust on the bare side. With the edge
+  held to its length by a strip it stayed up, covered the bust and lay flat, arms out and down. A strip 5% shorter was no better.
+- **Not sewn.** Fit it on a muslin with the stay in. If the edge stands away, pinch it out and move that into the bust dart; ours has no step for it.
 
 Inspired by Helen Joseph-Armstrong, *Patternmaking for Fashion Design*, 5th ed. (Pearson, 2010), the maintainer's own copy, not in the
 repository; in copyright. From it come one edge from a shoulder to the other side seam, front and back cut whole and marked right side up,
@@ -181,13 +186,14 @@ back and every number are our own.
 6. Waist casing, cut 1 (blouson on a gathered skirt).
 7. Waist elastic, cut 1 (the same).
 8. Left back bodice, cut 1 (one shoulder). The front (1) and right back (2) are then cut once too, whole, all three right side up.
+9. Edge stay, cut 1 (one shoulder), on the straight grain, or the same length of twill tape.
 
 ## Construction
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. D: sew the bodice darts, the waist darts on the front (1) and back (2) and the bust dart at the side; sew the skirt's waist darts.
-2. A and N: sew the shoulder seams, then finish the neck with bias binding or a lining. For one shoulder, sew only the right shoulder, tape the long slanting edge so it can't stretch, and finish it after step 3, front and back in one.
-3. B: sew the bodice side seams (on one shoulder, the left back (8) to the front's bare side) and the side seams of the skirt front (3) and back (4). Gather a gathered skirt's waist to the bodice's.
+2. A and N: sew the shoulder seams, then finish the neck with bias binding or a lining. For one shoulder, sew only the right shoulder; the slanting edge waits for step 3.
+3. B: sew the bodice side seams (on one shoulder, the left back (8) to the front's bare side; then sew the stay (9) flat along the inside of the whole slanting edge, its notches at the shoulder and side seams, easing the edge to it if it has stretched, and bind them together) and the side seams of the skirt front (3) and back (4). Gather a gathered skirt's waist to the bodice's.
 4. W: sew the skirt to the bodice at the selected join, matching side seams and darts where present. For a blouson on a gathered skirt, sew them together at their full width.
 5. Z: sew the centre back seam below the zip's notch, and put in the zip from the neck, or a one-shoulder dress's edge, to the notch.
 6. E: for the blouson, turn in the casing's (6) long edges and stitch it over the inside of the waist seam, leaving the ends open at the zip. Thread the elastic (7) through, and stitch its ends down at each side of the zip.

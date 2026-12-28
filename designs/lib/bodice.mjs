@@ -798,11 +798,11 @@ function outlineRun(Path, outline, a, b) {
  * the back, from the shoulder kept down to the side seam under the other arm, in place of the neck. The front becomes one
  * whole piece, seen from its right side, so the shoulder kept is the wearer's right. The back stays two halves, for the
  * zip between them, but they differ: `side` 'kept' has the shoulder, 'bare' (the wearer's left) doesn't, and is drawn mirrored.
- * `strap`: the shoulder's width there, x the back's shoulder. `drop` (mm): how far below the armhole the edge ends;
+ * `strap`: the shoulder's width there, x the back's shoulder. `drop` (mm): how far below the armhole, or the wearer's `armpit` where that's higher, the edge ends;
  * `snug` (mm): how far the bare side comes in there. `curve` (x the edge's length): how much the edge is hollowed.
  * Stores `bodice.oneShoulder.<which>` { edge, strap, side }.
  */
-export function draftOneShoulder(sh, { which, side = 'kept', strap, drop, snug, curve }) {
+export function draftOneShoulder(sh, { which, side = 'kept', strap, drop, snug, curve, armpit = Infinity }) {
   const { points: p, paths, snippets, store, Path, Point, Snippet, macro } = sh
   const front = which === 'front'
   const outline = paths.seam
@@ -828,7 +828,11 @@ export function draftOneShoulder(sh, { which, side = 'kept', strap, drop, snug, 
   } else {
     const foot = [p.waistSide, p.joinSide].find(onOutline)
     const at = run(foot, p.armhole)
-    top = at.shiftAlong(at.length() - drop).shift(180, snug)
+    // Below the wearer's own armpit (`armpit`, its height on the block): on sloping shoulders the block's armhole is lower
+    // than that, and an edge measured from it ends at the bust, where nothing holds it up (a 3D drape showed it)
+    const rise = Math.max(0, p.armhole.y - armpit)
+    const line = foot.dist(p.armhole)
+    top = rise > drop ? foot.shiftOutwards(p.armhole, rise - drop).shift(180, snug) : at.shiftAlong(at.length() - (drop - rise)).shift(180, snug)
     bareSide = run(centre, foot).line(top)
     sideLength = foot.dist(top)
   }

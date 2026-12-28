@@ -227,7 +227,7 @@ elements:
   pleats-waist:
     { name: "Pleats at a skirt's waist, fanning to the side", group: shaping, status: covered, lib: [peggedFront, drapedFront], seen: [pegged-skirt, draped-wrap-skirt] }
   drape-cascade:
-    { name: Cascade cut in one with a drape, group: shaping, status: covered, lib: [drapedFront], seen: [draped-wrap-skirt] }
+    { name: "Draped front with a free, swept edge", group: shaping, status: covered, lib: [drapedFront], seen: [draped-wrap-skirt] }
   pleats-trouser:
     { name: Trouser front pleats, group: shaping, status: covered, lib: [trouserLeg.pleats], seen: [peg-pants, slacks] }
   pleat-action:

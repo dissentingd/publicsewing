@@ -197,6 +197,12 @@ for (const [name, options] of oneShoulders) {
       assert.ok(b.points.edgeCentre.y > b.points.cbNeck.y + 5, 'and at centre back')
       near(b.points.edgeCentre.x, -bare.points.edgeCentre.x, 0.01, 'the backs meet at centre back')
       near(b.points.edgeCentre.y, bare.points.edgeCentre.y, 0.01, 'level')
+      // The stay is as long as the edge as drawn, zip round to zip, its notches at the shoulder and the bare side
+      const stay = pattern.parts[0]['fitted-dress.edgeStay']
+      const lengths = [along(b, 'edgeTop', 'edgeCentre'), along(f, 'bareTop', 'edgeTop'), along(bare, 'edgeCentre', 'bareTop')]
+      near(store.get('polygon.edgeStay').edges[0], lengths[0] + lengths[1] + lengths[2], 0.5, 'the stay round the edge')
+      near(stay.snippets.notch0.anchor.x, lengths[0], 0.5, 'its shoulder notch')
+      near(stay.snippets.notch1.anchor.x, lengths[0] + lengths[1], 0.5, 'its side notch')
       // The back waist dart ends short of the edge, cut into the waist or (a dropped join) drawn inside the piece
       const legs = options.dressJoinShift < 0 ? ['joinDartRight', 'joinDartLeft'] : ['dartBottomRight', 'dartBottomLeft']
       const drawn = bare.paths.waistDart ? 'waistDart' : 'seam'
@@ -222,4 +228,17 @@ for (const [name, options] of oneShoulders) {
       zip(pattern)
     })
   }
+}
+
+// On sloping shoulders Bella's armhole drops below the armpit; the bare side's edge mustn't (a 3D drape slid down)
+for (const [set, measurements] of Object.entries(sets).filter((_, i) => i % 7 === 0)) {
+  test(`fitted dress, one shoulder, sloping shoulders: ${set}`, () => {
+    const m = { ...measurements, shoulderSlope: 27 }
+    const pattern = new FittedDress({ measurements: m, options: oneShoulders[0][1], sa: 10 }).draft()
+    checkClean(pattern)
+    const { bareTop } = pattern.parts[0]['fitted-dress.backBare'].points
+    const armpit = m.hpsToWaistBack - m.waistToArmpit
+    const drop = m.chest * pattern.settings[0].options.edgeDrop
+    assert.ok(bareTop.y <= armpit + drop + 1, `the edge ends ${(bareTop.y - armpit).toFixed(0)} mm below the armpit`)
+  })
 }

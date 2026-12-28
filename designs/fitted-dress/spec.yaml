@@ -58,7 +58,7 @@ pieces:
     from: bella.back
     hide: tree
     options: [neckWiden, backNeckDepth, dressJoinShift, waistStyle, blousonDrop, blousonWidth, shoulders, oneShoulderWidth, edgeDrop, edgeSnug, edgeCurve]
-    measurements: [neck, hpsToWaistBack, waistToSeat, chest, seat]
+    measurements: [neck, hpsToWaistBack, waistToSeat, waistToArmpit, chest, seat]
     ops:
       - brand: { nr: 2, title: back }
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
@@ -67,7 +67,7 @@ pieces:
           shift: "waistToSeat * if(waistStyle == 'blouson', 0, dressJoinShift)"
           blouson: { if: waistStyle == 'blouson', drop: hpsToWaistBack * blousonDrop, width: chest * blousonWidth, hips: seat * 1.06 }
       - cutlist: { cut: 2, from: fabric, onFold: false } # a centre-back seam, for the zip
-      - oneShoulder: { if: shoulders == 'one', which: back, side: kept, strap: oneShoulderWidth, drop: chest * edgeDrop, snug: chest * edgeSnug, curve: edgeCurve }
+      - oneShoulder: { if: shoulders == 'one', which: back, side: kept, strap: oneShoulderWidth, drop: chest * edgeDrop, snug: chest * edgeSnug, curve: edgeCurve, armpit: hpsToWaistBack - waistToArmpit }
       - brand: { if: shoulders == 'one', nr: 2, title: backRightShoulder }
   # A one-shoulder dress's other back half, without a shoulder: the two aren't a pair
   backBare:
@@ -75,21 +75,21 @@ pieces:
     hide: tree
     if: shoulders == 'one'
     options: [neckWiden, backNeckDepth, dressJoinShift, waistStyle, blousonDrop, blousonWidth, shoulders, oneShoulderWidth, edgeDrop, edgeSnug, edgeCurve]
-    measurements: [neck, hpsToWaistBack, waistToSeat, chest, seat]
+    measurements: [neck, hpsToWaistBack, waistToSeat, waistToArmpit, chest, seat]
     ops:
       - bodiceNeck: { which: back, widen: neck * neckWiden, depth: hpsToWaistBack * backNeckDepth }
       - dressWaist:
           which: back
           shift: "waistToSeat * if(waistStyle == 'blouson', 0, dressJoinShift)"
           blouson: { if: waistStyle == 'blouson', drop: hpsToWaistBack * blousonDrop, width: chest * blousonWidth, hips: seat * 1.06 }
-      - oneShoulder: { if: shoulders == 'one', which: back, side: bare, strap: oneShoulderWidth, drop: chest * edgeDrop, snug: chest * edgeSnug, curve: edgeCurve }
+      - oneShoulder: { if: shoulders == 'one', which: back, side: bare, strap: oneShoulderWidth, drop: chest * edgeDrop, snug: chest * edgeSnug, curve: edgeCurve, armpit: hpsToWaistBack - waistToArmpit }
       - brand: { nr: 8, title: backBare }
   front:
     from: bella.front
     hide: tree
     after: [back] # a blousing front's side seam is as long as the back's
     options: [neckShape, neckWiden, neckDepth, dressJoinShift, waistStyle, blousonDrop, blousonWidth, shoulders, oneShoulderWidth, edgeDrop, edgeSnug, edgeCurve]
-    measurements: [neck, hpsToWaistFront, hpsToWaistBack, waistToSeat, chest, seat]
+    measurements: [neck, hpsToWaistFront, hpsToWaistBack, waistToSeat, waistToArmpit, chest, seat]
     ops:
       - brand: { nr: 1, title: front }
       - bodiceNeck: { which: front, widen: neck * neckWiden, style: neckShape, depth: hpsToWaistFront * neckDepth }
@@ -97,7 +97,7 @@ pieces:
           which: front
           shift: "waistToSeat * if(waistStyle == 'blouson', 0, dressJoinShift)"
           blouson: { if: waistStyle == 'blouson', drop: hpsToWaistBack * blousonDrop, width: chest * blousonWidth, hips: seat * 1.06 }
-      - oneShoulder: { if: shoulders == 'one', which: front, side: kept, strap: oneShoulderWidth, drop: chest * edgeDrop, snug: chest * edgeSnug, curve: edgeCurve }
+      - oneShoulder: { if: shoulders == 'one', which: front, side: kept, strap: oneShoulderWidth, drop: chest * edgeDrop, snug: chest * edgeSnug, curve: edgeCurve, armpit: hpsToWaistBack - waistToArmpit }
       - brand: { if: shoulders == 'one', nr: 1, title: front }
   sleeve:
     from: bella.sleeve
@@ -167,6 +167,21 @@ pieces:
     measurements: [waist]
     let: { l: waist * waistElastic, h: 15 }
     points: [[0, 0], [l, 0], [l, h], [0, h]]
+  # A one-shoulder dress's stay: a strip on the straight grain, exactly as long as the edge, from the zip round to the zip.
+  # In a 3D drape the edge stretched and slid under the bust without it, and held with it
+  edgeStay:
+    part: polygon
+    after: [front, back, backBare]
+    if: shoulders == 'one'
+    nr: 9
+    label: edgeStay
+    cut: 1
+    lengthwise: true
+    options: [shoulders]
+    let: { b: bodice.oneShoulder.back.edge, f: bodice.oneShoulder.front.edge, l: b + f + bodice.oneShoulder.bare.edge, h: 12 }
+    points: [[0, 0], [l, 0], [l, h], [0, h]]
+    allowance: [0, 1, 0, 1]
+    notches: [[b, 0], [b + f, 0]] # the shoulder seam, the bare side seam
 
 variants:
   sundress:
@@ -207,7 +222,7 @@ variants:
     options: { shoulders: one, skirtStyle: gathered }
 
 patternMap:
-  pieces: { front: 1, back: 2, skirtFront: 3, skirtBack: 4, sleeve: 5, waistCasing: 6, elastic: 7, backBare: 8 }
+  pieces: { front: 1, back: 2, skirtFront: 3, skirtBack: 4, sleeve: 5, waistCasing: 6, elastic: 7, backBare: 8, edgeStay: 9 }
   stitches:
     SS: { name: straight seam, key: "straight seam; finish raw edges" }
     HS: { name: hem, key: turn and stitch the hem }
@@ -216,7 +231,7 @@ patternMap:
   codes:
     D: { name: darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }, { part: front, path: bareDart, along: 0.85, optional: true }, { part: front, point: bareWaistDart, optional: true }, { part: backBare, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }, { part: sleeve, point: elbowDartLegMid, optional: true }, { part: sleeve, point: headDart0Tip, optional: true }] }
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder], optional: true }, { part: back, between: [neckPoint, shoulder], optional: true }, { part: front, between: [edgeTop, shoulder], optional: true }, { part: back, between: [edgeTop, shoulder], optional: true }] }
-    N: { name: neckline or one-shoulder edge binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf], optional: true }, { part: back, between: [neckPoint, neckCb], optional: true }, { part: front, point: edgeCentre, optional: true }, { part: back, between: [edgeTop, edgeCentre], optional: true }, { part: backBare, between: [edgeCentre, bareTop], optional: true }] }
+    N: { name: neckline or one-shoulder edge binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf], optional: true }, { part: back, between: [neckPoint, neckCb], optional: true }, { part: front, point: edgeCentre, optional: true }, { part: back, between: [edgeTop, edgeCentre], optional: true }, { part: backBare, between: [edgeCentre, bareTop], optional: true }, { part: edgeStay, between: [c0, c1], optional: true }] }
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, sideHem] }, { part: back, between: [armhole, waistSide] }, { part: front, between: [bareTop, bareSide], optional: true }, { part: backBare, between: [bareTop, bareSide], optional: true }, { part: skirtFront, between: [waistSide, hemSide] }, { part: skirtBack, between: [waistSide, hemSide] }] }
     W: { name: skirt to bodice, stitch: SS, at: [{ part: front, between: [cfHem, sideHem] }, { part: back, between: [cbWaist, waistSide] }, { part: backBare, between: [cbWaist, waistSide], optional: true }, { part: skirtFront, between: [waistCentre, waistSide] }, { part: skirtBack, between: [waistCentre, waistSide] }] }
     E: { name: waist casing for the elastic, stitch: SS, at: [{ part: waistCasing, between: [c0, c1], optional: true }] }

@@ -4,7 +4,7 @@
 
 **Block:** none. Drafted from the waist, seat, waist to seat and waist to floor (`lib/pegged-skirt.mjs`). The back is our [straight skirt](../straight-skirt/BRIEF.md)'s, drawn in at the hem.
 
-**Status:** draft. Not sewn or draped.
+**Status:** draft. Draped in 3D once; not sewn.
 
 **Threadloop (2026-12-28):** the two free results for "pegged skirt" aren't skirts. "Tulip skirt" finds 17 free patterns; Sew Different's Spring Tulip Skirt is the nearest. Whether it's drafted from measurements wasn't checked.
 
@@ -43,6 +43,14 @@ All the numbers are ours.
 - **A waist as big as the seat** gets no darts and straight sides; the pleats then add fullness only.
 - **The pleats are held only at the waist.** How far they stand out depends on the cloth.
 - **Children's sizes** draft, but an elastic waist suits the youngest better than a zip and band.
+
+## Draped (2026-12-28)
+
+One 3D drape on a women's 36, in cotton, standing. The skirt stays up at the waist, the front is full from the pleats down over the hips, and
+the hem hangs level and narrow, just above the knee. The pleats' fullness doesn't stay in
+straight lines to the side seams: below the hips it falls into soft folds that sweep round the front of the thighs from side to side. A crisper cloth may hold the fan further down;
+that wasn't tried. The pleats were only closed at the waist edge, not folded flat and pressed, so they gaped by up to 2 cm at the top. The drape had
+no zip, vent or hem, and didn't walk or sit: room to step is still for a muslin to show.
 
 ## Pieces
 

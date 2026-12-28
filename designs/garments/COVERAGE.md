@@ -464,7 +464,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Gathers (`gathers`) | covered | `yokePiece`, `gatheredLeg`, `wrapMidriff`, `tunicBody` | nightgown, bloomers, wrap-top, tunic-top |  |
 | Knife or box pleats in a skirt (`pleats-skirt`) | covered | `gore.pleat`, `kiltPleats`, `pleatedPanel` | pleated-skirt, kilt, pleated-dress |  |
 | Pleats at a skirt's waist, fanning to the side (`pleats-waist`) | covered | `peggedFront`, `drapedFront` | pegged-skirt, draped-wrap-skirt |  |
-| Cascade cut in one with a drape (`drape-cascade`) | covered | `drapedFront` | draped-wrap-skirt |  |
+| Draped front with a free, swept edge (`drape-cascade`) | covered | `drapedFront` | draped-wrap-skirt |  |
 | Trouser front pleats (`pleats-trouser`) | covered | `trouserLeg.pleats` | peg-pants, slacks |  |
 | Back action pleat (`pleat-action`) | covered | `backPanel` | hunting-coat |  |
 | Box pleats down a body (Norfolk) (`pleats-box-body`) | covered | `backPanel`, `frontPanel` | norfolk-jacket |  |

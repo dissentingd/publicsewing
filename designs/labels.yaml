@@ -1738,8 +1738,8 @@ options:
     title: Width at the shoulder
     description: "How wide the dress is on its one shoulder, as a share of the shoulder's length. One shoulder only."
   edgeDrop:
-    title: Edge below the armhole
-    description: "How far below the armhole the edge ends under the bare arm, as a share of the chest. One shoulder only."
+    title: Edge below the armpit
+    description: "How far below the armpit the edge ends under the bare arm, as a share of the chest. One shoulder only."
   edgeSnug:
     title: Close under the bare arm
     description: "How far the side seam comes in at its top under the bare arm, as a share of the chest. More holds the edge closer. One shoulder only."
@@ -1872,6 +1872,7 @@ parts:
   drapedFront: Draped front
   underFront: Front, beneath the drape
   backBare: Left back, bare side
+  edgeStay: Stay for the slanting edge
   sideFront: Side front
   placket: Placket
   neckBand: Neck band

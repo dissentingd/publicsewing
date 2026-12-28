@@ -131,7 +131,7 @@ none has been sewn yet.
 | `two-piece-skirt` | Plain skirt fitted at hips and waist, shaped in its side seams | Mitchell 1921 |
 | `straight-skirt` | Darted straight skirt with a back zip and vent; panelled variant with godets | Aldrich 2015 (method inspired) |
 | `pegged-skirt` | Skirt with pleats fanning from the front waist, full hips and a narrow hem, with a back zip and vent | Joseph-Armstrong 2010 (method inspired) |
-| `draped-wrap-skirt` | Fitted skirt with a pleated drape laid over the front and a cascade at one side | Joseph-Armstrong 2010 (method inspired) |
+| `draped-wrap-skirt` | Fitted skirt with a pleated drape laid over the front, its free edge sweeping across | Joseph-Armstrong 2010 (method inspired) |
 | `middy-blouse` | Loose pullover with a deep V neck, square sailor collar and shield | Simons 1922 |
 | `button-middy` | Loose blouse buttoned to the neck under a deep pointed collar, its fullness taken into a snug belt | Simons 1922 |
 | `shift-dress` | Simple unfitted dress, front and back each in one piece, a little flared; tent variant | Pivnick 1949; tent informed by Joseph-Armstrong 2010 |
