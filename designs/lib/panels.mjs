@@ -10,11 +10,13 @@ import { trimmedOffset } from './outline.mjs'
 import { cleanup, armhole, sideAt, sidePath, title } from './coat.mjs'
 
 /** Mark the yoke line `depth` (share of CB neck to chest line) down; split the armhole there */
-export function backYokeCut(sh, { depth }) {
+export function backYokeCut(sh, { depth, snap = false }) {
   const { points, paths, Path, Point, store } = sh
   points.cbYoke = new Point(0, points.cbNeck.y + (points.armhole.y - points.cbNeck.y) * depth)
   paths.armhole = armhole(points, Path, paths.backArmhole).hide()
   points.armYoke = paths.armhole.intersectsY(points.cbYoke.y)[0]
+  // `snap`: next to one of the armhole's joints, on it, as frontYokeCut (splitting a hair from a joint leaves a sliver)
+  if (snap) for (const j of [points.armholeHollow, points.armholePitch]) if (points.armYoke.dist(j) < 3) points.armYoke = j.clone()
   points.sideWaist = sideAt(points, Point, points.cbWaist.y)
   const [below, above] = paths.armhole.split(points.armYoke)
   store.set('coat.backArmhole', { below: below.length(), above: above.length() })
@@ -85,8 +87,9 @@ const outlines = {
       .line(points.cbWaist)
   },
   // Everything below the yoke in one piece, yoke line to hem (no waist seam). `gather` (mm): cloth
-  // added at the fold, gathered into the yoke (and at the hem, into what it is sewn to)
-  body: ({ points, paths, Path, Point, store }, { gather = 0 }) => {
+  // added at the fold, gathered into the yoke (and at the hem, into what it is sewn to). `vent` (mm): a CB
+  // seam, open for `ventLength` up from the hem and lapping that far past CB there; cut in pairs
+  body: ({ points, paths, Path, Point, store }, { gather = 0, vent = 0, ventLength = 0 }) => {
     let [below] = paths.armhole.split(points.armYoke)
     points.titleAt = new Point(points.hem.x * 0.4, points.cbWaist.y)
     if (gather > 0) {
@@ -95,7 +98,14 @@ const outlines = {
       below = below.translate(gather, 0)
       store.set('coat.backGather', { gather, yoke: points.armYoke.x })
     }
-    return new Path().move(points.cbHem).line(points.hem).join(sidePath(points, Path)).join(below).line(points.cbYoke)
+    const rest = sidePath(points, Path).join(below).line(points.cbYoke)
+    if (vent > 0) {
+      points.ventHem = new Point(-vent, points.cbHem.y)
+      points.ventTop = new Point(0, points.cbHem.y - ventLength)
+      points.ventCorner = new Point(-vent, points.ventTop.y + vent)
+      return new Path().move(points.ventHem).line(points.hem).join(rest).line(points.ventTop).line(points.ventCorner)
+    }
+    return new Path().move(points.cbHem).line(points.hem).join(rest)
   },
 }
 
@@ -121,6 +131,13 @@ export function backPanelPart({ name, from, panel, nr, label, args = () => ({}),
         macro('grainline', { from: new Point(gx, points.cbHem.y - 30), to: new Point(gx, points.cbWaist.y + 30) })
         store.cutlist.setCut({ cut: 2, from: 'fabric' })
         store.set('coat.backVent', { width: a.vent, length: points.ventTop.dist(points.ventHem) })
+      } else if (a.vent > 0 && panel === 'body') {
+        const at = outline.split(points.hem)
+        if (sa) paths.sa = outlineSa(Path, [[at[0], 3], [at[1].line(points.ventHem), 1]], sa).addClass('fabric sa')
+        const gx = points.hem.x * 0.4
+        macro('grainline', { from: new Point(gx, points.cbHem.y - 30), to: new Point(gx, points.cbYoke.y + 30) })
+        store.cutlist.setCut({ cut: 2, from: 'fabric' })
+        store.set('coat.backVent', { width: a.vent, length: points.cbHem.y - points.ventTop.y })
       } else {
         if (sa) {
           const off = outline.offset(sa)

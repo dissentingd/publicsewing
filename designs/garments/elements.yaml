@@ -325,7 +325,7 @@ elements:
   cape-circle:
     { name: Circular cape, group: cape, status: covered, lib: [capeBase, capeLayout, cape], seen: [cape, mantle] }
   cape-shoulder:
-    { name: Shoulder cape over a coat, group: cape, status: covered, lib: [jacketCapeBase, capeLayout], seen: [inverness-coat, cape-overcoat] }
+    { name: Shoulder cape over a coat, group: cape, status: covered, lib: [jacketCapeBase, capeLayout, overYoke], seen: [inverness-coat, cape-overcoat, yoked-duster] }
 
   # --- Flat pieces ---
   flat-polygon:

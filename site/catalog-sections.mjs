@@ -15,7 +15,7 @@ export const designGroups = [
     list('everyday-outerwear', 'Everyday', `barbers-coat boys-work-coat chore-coat devon field-jacket hunting-coat jett painters-jacket pantry-jacket safari-jacket scout-coat shirt-jacket shop-coat`, 'everyday-jackets'),
     section('weather-outerwear', 'Cold & wet weather',
       part('winter-coats', 'Warm', `carlita carlton duffle-coat mackinaw peacoat quilted-jacket reefer ulster winter-coat womens-peacoat`),
-      part('rain-wind-jackets', 'Rain & wind', `anorak harrington-jacket raincoat trench-coat windbreaker`, 'protective-coats'),
+      part('rain-wind-jackets', 'Rain & wind', `anorak harrington-jacket raincoat trench-coat windbreaker yoked-duster`, 'protective-coats'),
       part('capes-wraps', 'Capes', `cape cape-overcoat dolman-cape inverness-coat mantle`)),
     section('smart-outerwear', 'Smart & formal',
       part('suit-jackets', 'Suits', `boys-suit-jacket collarless-jacket double-dart-jacket fitted-jacket jaeger kimono-jacket norfolk-jacket sack-coat suit-jacket tailored-jacket`, 'dress-jackets'),

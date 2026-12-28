@@ -1,0 +1,241 @@
+# Yoked duster: a long, light, unlined coat with a full back gathered into a yoke, loose over-yokes covering the
+# shoulders like a short cape, a strap down each front, a collar on a stand, a back vent and a tie belt. After
+# Aldrich's full-backed coat, on FreeSewing's Brian. For any size. See BRIEF.md.
+about:
+  id: yoked-duster
+  name: Yoked duster
+  category: coats
+  description: "A long light coat with a full, gathered back, loose yokes over the shoulders, a shirt collar and a tie belt"
+  difficulty: 4
+  tags: [coats]
+  techniques: [yoke, gathers, collar, facing, welt-pocket, vent, belt, button, topstitching]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Menswear, 4th ed. (Blackwell, 2006)
+  taken: loose over-yokes, full gathered back, strapped front and tie belt # the design page: "its ... follow" the book
+  preview: cisMaleAdult40
+
+block: brian
+
+options:
+  collarEase: { pct: 14, min: 6, max: 30, of: neck, menu: fit } # ours: over a shirt or a jumper
+  # Fit: over other clothes
+  chestEase: { pct: 25, min: 14, max: 40, of: chest, menu: fit } # ours
+  bicepsEase: { pct: 34, min: 18, max: 60, of: biceps, menu: fit } # ours
+  cuffEase: { pct: 95, min: 60, max: 150, of: wrist, menu: fit } # ours: drawn in by the strap
+  seatEase: { pct: 18, min: 8, max: 35, of: seat, menu: fit } # ours
+  # The wearer's figure (blocks/fit.mjs), as the other jackets. 0 changes nothing
+  fitMeasured: { bool: true, menu: fit }
+  fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
+  fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # Style
+  lengthBelowWaist: { pct: 290, min: 170, max: 390, menu: style } # x waistToSeat, ours: to mid calf
+  sleeveLengthBonus: { pct: 4, min: -10, max: 15, menu: style } # ours
+  hemFlare: { pct: 4.5, min: 0, max: 10, menu: style } # x seat; guided by the source
+  frontDrop: { pct: 7, min: 0, max: 15, menu: style } # x waistToSeat; guided by the source
+  # The back: a yoke, hidden by the over-yoke, and cloth gathered into it
+  yokeDepth: { pct: 42, min: 25, max: 50, menu: style } # x CB neck to the chest line; guided by the source
+  backFullness: { pct: 9, min: 3, max: 16, of: chest, menu: style, title: Back fullness, description: "Cloth gathered into the back yoke, each side of the centre, as a share of the chest." } # guided by the source
+  ventLength: { pct: 175, min: 80, max: 260, menu: style } # x waistToSeat, ours
+  ventWidth: { pct: 4.5, min: 3, max: 6, menu: construction } # x chest; guided by the source
+  # The over-yokes
+  overYokeDepth: { pct: 62, min: 55, max: 78, menu: style, title: Over-yoke depth, description: "How far down the armhole the loose yokes reach, as a share of the way from the shoulder to the chest line." } # guided by the source
+  overYokePoint: { pct: 96, min: 85, max: 125, menu: style, title: Over-yoke point, description: "How low the loose yokes' points reach, as a share of the way from the shoulder to the chest line." } # guided by the source
+  overYokeReach: { pct: 7, min: 3, max: 14, of: biceps, menu: style, title: Over-yoke reach, description: "How far the loose yokes hang out past the shoulder and armhole, as a share of the upper arm." } # guided by the source
+  # Front: a strap down each edge, CF down its middle
+  strapWidth: { pct: 5, min: 3.6, max: 7, of: chest, menu: style, title: Front strap width, description: "Finished width of the strap down each front, as a share of the chest. The fronts lap by the same amount." } # guided by the source
+  facingWidth: { pct: 9.5, min: 7, max: 13, of: chest, menu: construction } # ours
+  buttons: { count: 6, min: 4, max: 9, menu: style } # ours
+  # The collar and its stand
+  standHeight: { pct: 9, min: 6, max: 14, of: neck, menu: style } # ours
+  collarWidth: { pct: 20, min: 13, max: 28, of: neck, menu: style } # ours
+  collarPoint: { pct: 9, min: 0, max: 16, of: neck, menu: style } # ours
+  standCurve: { deg: 6, min: 0, max: 16, menu: style } # ours
+  fallCurve: { deg: 18, min: 0, max: 30, menu: style } # ours
+  # Slanted welt pockets below the belt
+  handPocketTop: { pct: 24, min: 12, max: 60, menu: style } # x waistToSeat below the waist; guided by the source
+  handPocketLength: { pct: 17, min: 13, max: 21, of: chest, menu: style } # guided by the source
+  handPocketWelt: { pct: 20, min: 12, max: 28, menu: style } # x its length, ours
+  # Straps and belt
+  sleeveStraps: { bool: true, menu: style, title: Sleeve straps, description: "A strap round each sleeve above the hem, caught in the underarm seam and buttoned to draw the sleeve in." }
+  strapSize: { pct: 21, min: 14, max: 30, of: wrist, menu: style, title: Strap width, description: "Finished width of the sleeve straps, as a share of the wrist." } # ours
+  belt: { bool: true, menu: style, title: Belt, description: "A tie belt, held by loops at the side seams." }
+  beltLength: { pct: 220, min: 180, max: 300, of: waist, menu: style, title: Belt length, description: "Length of the belt, as a share of the waist. It goes round once and ties." } # ours
+  beltWidth: { pct: 4.5, min: 2.5, max: 7, of: chest, menu: style } # ours
+
+pieces:
+  backBase:
+    from: brian.back
+    hide: { self: true, from: true, inherited: true }
+    options: [collarEase, chestEase, bicepsEase, cuffEase, seatEase, lengthBelowWaist, hemFlare, yokeDepth, overYokeDepth, overYokePoint, overYokeReach]
+    measurements: [biceps]
+    ops:
+      - coatBack: {}
+      - backYokeCut: { depth: yokeDepth, snap: "true" }
+      - overYoke: { which: back, armDepth: overYokeDepth, pointDepth: overYokePoint, over: biceps * overYokeReach, rise: chest * 0.004, least: cbYoke.y + chest * 0.02 }
+  backYoke: { part: backPanel, from: backBase, panel: yoke, nr: 4, label: backYoke }
+  back:
+    part: backPanel
+    from: backBase
+    panel: body
+    nr: 2
+    label: back
+    options: [backFullness, ventLength, ventWidth]
+    gather: chest * backFullness
+    vent: chest * ventWidth
+    ventLength: min(waistToSeat * ventLength, (cbHem.y - cbWaist.y) * 0.75)
+
+  front:
+    from: brian.front
+    hide: tree
+    after: backBase
+    measurements: [seat, waist, waistToSeat, biceps]
+    options: [strapWidth, buttons, frontDrop, facingWidth, hemFlare, handPocketTop, handPocketLength, handPocketWelt, overYokeDepth, overYokePoint, overYokeReach]
+    let:
+      ext: chest * strapWidth / 2
+      q: underarm.x # the front's width at the chest, CF to side seam
+    ops:
+      - coatFront: { ext: ext, r: 0, drop: waistToSeat * frontDrop, facing: chest * facingWidth }
+      - overYoke: { which: front, armDepth: overYokeDepth, pointDepth: overYokePoint, over: biceps * overYokeReach, rise: chest * 0.004, inner: ext }
+      - buttons: { count: buttons, buttonholes: true, top: cfNeck.y + ext * 0.9, bottom: cfWaist.y + waistToSeat * 1.15, rows: [0] }
+      - store:
+          key: coat.welts
+          value:
+            hand:
+              _len: min(chest * handPocketLength, waistToSeat * 1.1)
+              _x0: q * 0.62
+              # (higher on a short coat, to stay clear of the hem)
+              _y0: max(cfWaist.y + waistToSeat * 0.1, min(cfWaist.y + waistToSeat * handPocketTop, cfHem.y - _len - waistToSeat * 0.3))
+              _dx: min(_len * 0.24, sideSeat.x - q * 0.1 - _x0)
+              x0: _x0
+              y0: _y0
+              x1: _x0 + _dx
+              y1: _y0 + sqrt(_len * _len - _dx * _dx)
+              len: _len
+              welt: len * handPocketWelt
+              bag: len * 0.9
+      - markLine: { id: handPocket, from: [coat.welts.hand.x0, coat.welts.hand.y0], to: [coat.welts.hand.x1, coat.welts.hand.y1], class: mark }
+  strap: { part: shirtBand, from: front, nr: 6, label: frontStrap, cut: 2 }
+  facing: { part: facing, from: front, nr: 5 }
+
+  backOverYoke: { part: overYokePiece, which: back, after: backBase, nr: 7, label: backOverYoke }
+  frontOverYoke: { part: overYokePiece, which: front, after: front, nr: 8, label: frontOverYoke }
+
+  collar:
+    after: [backBase, front]
+    measurements: [neck]
+    options: [standHeight, standCurve]
+    ops:
+      - collar:
+          target: coat.back.neck + coat.front.neck + coat.frontEdge.ext
+          spring: -target * 0.03
+          turn: if(standCurve > 0, -standCurve, null)
+          width: neck * standHeight
+          point: 0
+          key: coat.collarStand
+          title: collarStand
+          nr: 9
+  collarFall:
+    after: [collar]
+    measurements: [neck]
+    options: [collarWidth, collarPoint, fallCurve]
+    ops:
+      - collar:
+          target: coat.collarStand.outer - coat.frontEdge.ext
+          spring: target * 0.13
+          turn: if(fallCurve > 0, fallCurve, null)
+          width: neck * collarWidth
+          point: neck * collarPoint
+          nr: 10
+
+  sleeve:
+    part: sleeve
+    after: front
+    options: [sleeveLengthBonus, sleeveStraps, strapSize]
+    measurements: [wrist]
+    strap: { if: sleeveStraps, above: shoulderToWrist * 0.1, width: wrist * strapSize }
+  # One end in the underarm seam, round the sleeve and lapping past it
+  sleeveStrap:
+    part: polygon
+    lengthwise: true
+    after: sleeve
+    nr: 11
+    label: sleeveStrap
+    cut: 4
+    if: sleeveStraps
+    let:
+      w: coat.sleeveStrap.width
+      l: coat.sleeveStrap.round + w * 0.8
+    points: [[0, 0], [l, 0], [l, w], [0, w], [-w * 0.4, w / 2]]
+    buttonholes: [[w * 0.15, w / 2]]
+
+  handWelt: { part: welt, after: front, key: hand, store: coat.welts, nr: 12 }
+  handBag: { part: weltBag, after: front, key: hand, store: coat.welts, nr: 13 }
+  belt:
+    part: strip
+    after: front
+    nr: 14
+    fold: true
+    if: belt
+    options: [belt, beltLength, beltWidth]
+    measurements: [waist]
+    length: waist * beltLength
+    width: chest * beltWidth
+  beltLoops:
+    part: strip
+    after: front
+    nr: 15
+    if: belt
+    length: (chest * beltWidth + 40) * 2
+    width: 35
+
+variants:
+  mid-length:
+    name: Mid-length
+    description: "To just above the knee, with less cloth in the back, a shorter vent and no sleeve straps."
+    options: { lengthBelowWaist: 1.95, backFullness: 0.06, ventLength: 0.95, sleeveStraps: false, buttons: 5 }
+  unbelted:
+    name: Unbelted
+    description: "No belt, so the full back swings loose from the yoke."
+    options: { belt: false, backFullness: 0.11 }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, backYoke: 4, facing: 5, strap: 6, backOverYoke: 7, frontOverYoke: 8, collar: 9, collarFall: 10, sleeveStrap: 11, handWelt: 12, handBag: 13, belt: 14, beltLoops: 15 }
+  stitches:
+    FF: { name: flat-felled seam, key: "flat-fell the allowances, or finish them and topstitch" }
+    SS: { name: straight seam, key: "straight seam; finish raw edges" }
+    GS: { name: gathered seam, key: "gather with two rows of long stitches, then a straight seam; finish raw edges" }
+    TS: { name: topstitch, key: topstitch beside the seam or turned edge }
+    BH: { name: buttonhole, key: machine buttonhole }
+  codes:
+    K: { name: centre back seam and vent, stitch: SS, at: [{ part: back, between: [cbYoke, ventTop] }] }
+    X: { name: back gathered to its yoke, stitch: GS, at: [{ part: back, between: [cbYoke, armYoke] }, { part: backYoke, between: [cbYoke, armYoke] }] }
+    A: { name: shoulder, stitch: FF, at: [{ part: front, between: [neck, shoulder] }, { part: backYoke, between: [hps, shoulder] }] }
+    Y: { name: over-yoke shoulders, stitch: SS, at: [{ part: backOverYoke, between: [hps, end] }, { part: frontOverYoke, between: [hps, end] }] }
+    L: { name: "over-yokes' free edges, to their lining", stitch: TS, at: [{ part: backOverYoke, path: lower, along: 0.6 }, { part: backOverYoke, path: outer, along: 0.5 }, { part: frontOverYoke, path: lower, along: 0.2 }, { part: frontOverYoke, path: outer, along: 0.5 }] }
+    E: { name: "front edge: strap to facing, the front between", stitch: SS, at: [{ part: front, path: edge, along: 0.6 }, { part: strap, path: edge, along: 0.6 }, { part: facing, path: edge, along: 0.6 }] }
+    M: { name: "strap's inner edge, over the over-yoke's front", stitch: TS, at: [{ part: strap, path: stitching, along: 0.4 }, { part: frontOverYoke, between: [foot, top] }] }
+    D:
+      name: neckline and collar stand
+      stitch: SS
+      at:
+        - { part: front, path: frontCollar, along: 0.5 }
+        - { part: backYoke, path: backCollar, along: 0.5 }
+        - { part: backOverYoke, between: [top, hps] }
+        - { part: frontOverYoke, between: [top, hps] }
+        - { part: collar, path: neck, along: 0.5 }
+    G: { name: collar to its stand, stitch: SS, at: [{ part: collar, between: [cbOuter, tip] }, { part: collarFall, path: neck, along: 0.5 }] }
+    C:
+      name: armhole and sleeve cap
+      stitch: SS
+      at:
+        - { part: front, path: frontArmhole, along: 0.5 }
+        - { part: backYoke, between: [shoulder, armYoke] }
+        - { part: back, between: [armYoke, armhole] }
+        - { part: sleeve, path: sleevecap, along: 0.5 }
+    B: { name: side seam, stitch: FF, at: [{ part: front, between: [armhole, hem] }, { part: back, between: [armhole, hem] }] }
+    F: { name: sleeve underarm, stitch: FF, at: [{ part: sleeve, between: [bicepsLeft, wristLeft] }, { part: sleeve, between: [bicepsRight, wristRight] }] }
+    H: { name: coat and sleeve hems, stitch: TS, at: [{ part: front, path: hemBase, along: 0.5 }, { part: back, between: [ventHem, hem] }, { part: sleeve, path: hemBase, along: 0.5 }] }
+    P: { name: welt pocket, stitch: TS, kind: placement, at: [{ part: front, path: handPocket, along: 0.5 }] }
+    T: { name: sleeve strap, stitch: TS, kind: placement, at: [{ part: sleeve, path: strapTop, along: 0.3, optional: true }] }
+    Z: { name: buttons, stitch: BH, kind: closure, at: [{ part: front, point: button0_0 }] }

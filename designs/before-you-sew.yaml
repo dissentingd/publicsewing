@@ -333,6 +333,17 @@ designs:
     scrap: "Make one whole pocket in spare cloth and lining before you cut into the fronts."
     wash: "**Test how the cloth takes water and heat.** Wash plain cotton and press it before cutting. Treated cloth may lose its finish, so follow the maker's care label."
     mark: "Copy the notches, centre front, the pocket openings, both rows of buttons and the places for the straps and flaps. There are many small pieces, so label each with its number."
+  yoked-duster:
+    family: shirt
+    noun: coat
+    cloth: "A closely woven cotton with some weight that still hangs: gabardine, twill, waxed cotton or a heavy linen. Light cotton or lining cloth will do inside the loose yokes."
+    stiffener: iron-on interfacing
+    needle: a sharp or denim needle
+    closures: ["{buttons} for the front", "three for the loose yokes, two for the sleeve straps"]
+    interface: [strap, collar]
+    trial: "**Make a muslin** of the body, one sleeve and the loose yokes. Try it over what you'll wear under it, and lift your arms: the yokes should slide over the sleeves."
+    mark: "Copy the notches, centre front, the pocket openings and the sleeve strap lines. Mark the back's gathering line and the top of its vent."
+    scrap: "Make one whole pocket in spare cloth, and turn and press one point of a loose yoke."
 
   # ===== Wool coats =====
   topcoat: { family: lined-coat }

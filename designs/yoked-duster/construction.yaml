@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: yoked-duster
+steps:
+  - { order: 1, action: make welt pockets, pieces: [1, 12, 13], seams: [P], stitches: [TS] }
+  - { order: 2, action: sew centre back and gather to yoke, pieces: [2, 4], seams: [K, X], stitches: [SS, GS] }
+  - { order: 3, action: make over-yokes, pieces: [7, 8], seams: [Y, L], stitches: [SS, TS] }
+  - { order: 4, action: sew shoulders and lay over-yokes on, seams: [A], stitches: [FF] }
+  - { order: 5, action: sew straps and facings to fronts, pieces: [5, 6], seams: [E, M], stitches: [SS, TS] }
+  - { order: 6, action: make and set collar, pieces: [9, 10], seams: [G, D], stitches: [SS] }
+  - { order: 7, action: set sleeves and close sides, pieces: [3, 11, 15], seams: [T, C, B, F], stitches: [TS, SS, FF] }
+  - { order: 8, action: "hems, belt and buttons", pieces: [14], seams: [H, Z], stitches: [TS, BH] }
