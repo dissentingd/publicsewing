@@ -1,0 +1,127 @@
+# Pegged skirt: full over the hips and narrow at the hem, with pleats that fan from the front waist toward the
+# side seams; a darted back with a zip and a vent, and a waistband. The front's idea is
+# Joseph-Armstrong's; the back is our straight skirt's, drawn in at the hem. Drafted from the
+# measurements with no block, for any size. See BRIEF.md.
+about:
+  id: pegged-skirt
+  name: Pegged skirt
+  category: skirts
+  description: "A skirt with pleats fanning from the front waist, full over the hips and narrow at the hem, with a back zip and vent and a waistband"
+  difficulty: 2
+  tags: [bottoms]
+  techniques: [pleats, dart, zip, vent, waistband, hem]
+  version: 0.1.0
+  source: Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed. (Pearson, 2010)
+  taken: slanting pleats and tapered sides # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+block: flat
+
+options:
+  waistEase: { pct: 2, min: 0, max: 8, of: waist, menu: fit, title: Waist ease, description: "Room at the finished waist, as a share of the wearer's own." }
+  seatEase: { pct: 4, min: 1, max: 15, of: seat, menu: fit, title: Seat ease, description: "Room over the seat before the pleats add theirs, as a share of the wearer's own." }
+  sideShaping: { pct: 45, min: 25, max: 80, menu: fit, title: Side shaping, description: "How much of the waist's shaping is in the side seams; the front pleats and back darts take the rest." }
+  backDart: { pct: 66, min: 45, max: 85, menu: fit, title: Back dart length, description: "Length of the back darts nearer the centre, as a share of waist to seat; the outer ones are a little shorter." }
+  pleats: { count: 3, min: 2, max: 4, menu: style, title: Front pleats, description: "How many pleats on each side of the front." }
+  pleatOpening: { pct: 6, min: 2, max: 9, of: waist, menu: style, title: Pleat fullness, description: "How much cloth each pleat adds at the waist, as a share of the waist. More is fuller over the hips." }
+  pleatStart: { pct: 38, min: 15, max: 55, menu: style, title: Pleats start, description: "Where the first pleat sits, as a share of the half front waist from its centre." }
+  pleatReach: { pct: 78, min: 55, max: 92, menu: style, title: Pleats reach, description: "How far down the side seam the lowest pleat points, as a share of the skirt's length." }
+  skirtLength: { pct: 56, min: 35, max: 90, of: waistToFloor, menu: style }
+  peg: { pct: 2.5, min: 0, max: 5, of: seat, menu: style, title: Narrowing at the hem, description: "How far each side seam comes in at the hem, front and back, as a share of the seat." }
+  vent: { bool: true, menu: style, title: Back vent, description: "A lapped vent at the foot of the centre-back seam. A narrow hem needs one for walking." }
+  ventLength: { pct: 34, min: 20, max: 50, menu: style, title: Vent length, description: "Height of the vent, as a share of the skirt's length." }
+  ventWidth: { pct: 5, min: 3, max: 8, of: seat, menu: style }
+  zipLength: { pct: 88, min: 60, max: 120, menu: construction } # x waist to seat
+  waistbandHeight: { pct: 3, min: 2, max: 6, of: waistToFloor, menu: style } # finished
+
+pieces:
+  front:
+    part: peggedFront
+    nr: 1
+    label: front
+    options: [waistEase, seatEase, sideShaping, pleats, pleatOpening, pleatStart, pleatReach, skirtLength, peg]
+    measurements: &body [waist, seat, waistToSeat, waistToFloor]
+    let:
+      waist: waist * (1 + waistEase)
+      seat: seat * (1 + seatEase)
+      hipDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      sideShare: sideShaping
+      most: hipDepth * 0.2 # shared between the pleats, so more than one dart's
+      flare: -1 * seat * peg
+      rise: 0.35
+      pleats: pleats
+      opening: waist * pleatOpening
+      from: pleatStart
+      to: 0.86
+      reach: pleatReach
+      hemSa: 3
+  back:
+    part: straightSkirt
+    which: back
+    after: front
+    nr: 2
+    label: back
+    options: [waistEase, seatEase, sideShaping, backDart, skirtLength, peg, vent, ventLength, ventWidth, zipLength]
+    measurements: *body
+    let:
+      waist: waist * (1 + waistEase)
+      seat: seat * (1 + seatEase)
+      hipDepth: waistToSeat
+      length: waistToFloor * skirtLength
+      sideShare: sideShaping
+      darts: [{ at: 0.36, depth: backDart }, { at: 0.68, depth: backDart * 0.9 }]
+      most: hipDepth * 0.2
+      match: skirt.straight.front.right # the front's side seam
+      flare: -1 * seat * peg
+      rise: 0.35
+      hemSa: 3
+      zip: waistToSeat * zipLength
+      vent: { if: vent, length: length * ventLength, width: seat * ventWidth }
+  waistband:
+    part: polygon
+    after: [front, back]
+    nr: 3
+    label: waistband
+    options: [waistbandHeight]
+    measurements: [waistToFloor]
+    let:
+      h: waistToFloor * waistbandHeight
+      f: skirt.band.front
+      b: skirt.band.back
+      l: 2 * (f + b) + h # and an underlap its own height
+    points: [[0, 0], [0, 2 * h], [l, 2 * h], [l, 0]]
+    notches: [[b, 2 * h], [b + f, 2 * h], [b + 2 * f, 2 * h], [2 * (b + f), 2 * h]] # side, CF, side, CB
+    buttons: [[2 * (b + f) + h / 2, 1.5 * h]]
+    buttonholes: [[h / 2, 1.5 * h, 90]]
+    lines: [[[0, h], [l, h]]]
+    grain: [[l * 0.55, h * 0.6], [l * 0.85, h * 0.6]]
+
+# The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
+patternMap:
+  pieces: { front: 1, back: 2, waistband: 3 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam, pressed open" }
+    HS: { name: hem stitch, key: turn the hem and stitch it by hand or blind-hem }
+    BH: { name: buttonhole, key: reinforced machine buttonhole }
+  codes:
+    P:
+      name: "pleats: fold each solid line onto its dashed line, and tack across the waist"
+      stitch: SS
+      kind: placement
+      at:
+        - { part: front, path: pleat0Fold, along: 0.7 }
+        - { part: front, path: pleat1Fold, along: 0.7 }
+        - { part: front, path: pleat2Fold, along: 0.7, optional: true }
+        - { part: front, path: pleat3Fold, along: 0.7, optional: true }
+    D:
+      name: back waist darts
+      stitch: SS
+      kind: dart
+      at: [{ part: back, path: dart0, along: 0.4, optional: true }, { part: back, path: dart1, along: 0.4, optional: true }]
+    CB: { name: "centre-back seam, below the zip and above any vent", stitch: SS, at: [{ part: back, point: zipEnd }] }
+    V: { name: vent, stitch: SS, kind: placement, at: [{ part: back, between: [ventTop, ventOut], optional: true }] }
+    S: { name: side seam, stitch: SS, at: [{ part: front, between: [pleat0Hinge, hemRight] }, { part: back, between: [hipSide, hemRight] }] }
+    W: { name: waist to waistband, stitch: SS, at: [{ part: front, between: [waistLeft, pleat0A] }, { part: back, between: [waistLeft, waistRight] }, { part: waistband, between: [c1, c2] }] }
+    H: { name: hem, stitch: HS, at: [{ part: front, between: [hemLeft, hemRight] }, { part: back, between: [hemLeft, hemRight] }] }
+    BH: { name: waistband button and buttonhole, stitch: BH, kind: closure, at: [{ part: waistband, snippet: buttonhole0 }] }

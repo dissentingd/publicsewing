@@ -99,6 +99,7 @@ import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
 import { draftApronWaist } from './apron-skirt.mjs'
 import { straightSkirtPart, godetPart } from './straight-skirt.mjs'
+import { peggedFrontPart } from './pegged-skirt.mjs'
 import { draftCorsetLayout, corsetPanelPart, corsetFacingPart } from './corset.mjs'
 import { robeBackPart, robeFrontPart } from './robe.mjs'
 import { swingPiecePart } from './swing.mjs'
@@ -310,6 +311,8 @@ const factories = {
   corsetPanel: (p, ctx) => corsetPanelPart({ name: p.name, after: ctx.after(p), index: p.index, nr: p.nr, label: p.label, spacing: (sh) => evaluate(p.spacing, lookupIn(sh, ctx.block, {})) }),
   corsetFacing: (p, ctx) => corsetFacingPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label }),
   straightSkirt: (p, ctx) => straightSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A pegged skirt's front, its waist pleats hinged at the side seam (lib/pegged-skirt.mjs); with straightSkirt's back; sizes in `let`
+  peggedFront: (p, ctx) => peggedFrontPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   godet: (p, ctx) => godetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A dungaree dress's skirt quarter and bib (`which: front` or `back`), on the fold; their sizes in `let`
   dungareeSkirt: (p, ctx) => dungareeSkirtPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),

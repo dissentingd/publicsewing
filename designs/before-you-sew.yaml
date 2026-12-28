@@ -1028,6 +1028,13 @@ designs:
     family: skirt
     mark: "Copy the notches at the seat line and the zip. Label each panel on the wrong side with chalk or tape, top and number: they look alike once the paper is off."
   two-piece-skirt: { family: skirt }
+  pegged-skirt:
+    family: skirt
+    cloth: "A woven with some body that still falls, such as light wool, crepe or cotton sateen. A stiff cloth makes the pleats stand out at the hips."
+    closures: [a zip for the back, a button for the waistband]
+    trial: "**Make a muslin.** The hem is narrow, so walk, climb a stair and sit down in it. Fold the pleats and look at the fullness over your hips before you cut your cloth."
+    mark: "Copy the notches, both lines of every front pleat, the back darts, the end of the zip and the vent's lines."
+    scrap: "Fold a slanting pleat in a scrap and press it, and sew a zip into a seam."
   straight-skirt:
     family: skirt
     cloth: "A firm woven that doesn't stretch, such as wool suiting, cotton sateen or light denim. A soft or loose weave bags at the seat."
