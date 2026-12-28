@@ -545,6 +545,11 @@ designs:
     scrap: "Press a scrap before you press the jacket. Steam velvet from the back, face down on a towel."
   tailored-jacket: { family: womens-jacket }
   fitted-jacket: { family: womens-jacket }
+  corset-coat:
+    family: womens-jacket
+    trial: "**Make a muslin.** It fits closely at the waist. There are eight seams a side, so a small change at each makes a big one: letting out 2 mm on every edge adds over 6 cm round. Sit and raise your arms in it."
+    mark: "Copy the notches, centre front, waistline and button positions. The gores look alike, so mark each with its number and an arrow to its top. Use thread or chalk on wool, not a pen."
+    scrap: "Sew one long curved seam, clip it where it curves in, and press it over a tailor's ham. Check that the cloth presses flat: there are many seams."
   double-dart-jacket:
     family: womens-jacket
     scrap: "Sew one long curved seam, clip it where it curves in, and press it over a tailor's ham."

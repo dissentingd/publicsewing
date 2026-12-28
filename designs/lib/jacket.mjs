@@ -24,7 +24,7 @@ import { storeArmhole } from './two-part-sleeve.mjs'
 const near = (a, b) => Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6
 
 /** A path's drawing segments (no zero-length steps): [{ from, op }] */
-function segments(path) {
+export function segments(path) {
   const out = []
   let at
   for (const op of path.ops) {
@@ -38,7 +38,7 @@ function segments(path) {
 }
 
 /** The stretch of a closed outline from point a forward to point b, as a new Path */
-function stretch(Path, segs, a, b) {
+export function stretch(Path, segs, a, b) {
   const i = segs.findIndex((s) => near(s.from, a))
   if (i < 0) throw new Error('jacket: outline has no segment starting at the given point')
   let p = new Path().move(a.clone())
@@ -181,10 +181,15 @@ function letOutWaist(bk, fr, girth = 0) {
  * `hemFlare` (Pivnick's fitted coat): each seam edge's width past its waist point at the hem, if more
  * than the seat needs. Every edge is then `length` long and the hem rises at the seams, so it hangs
  * level once they're sewn. `cb: { waist: 0, hip: 0, flare: true }`: a CB seam flaring the same way,
- * cut in pairs, the back lining too. `buttonBottom`: the last button this far below the waist.
+ * cut in pairs, the back lining too; `cb.seam`: a seam there even where nothing is taken in. `buttonBottom`: the last button this far below the waist.
  * `frontSeamMin`: the front seam at least this far from CF at the waist, moved toward the side with
  * the dart's width unchanged, its tip following; kept off the side seam by leaving half the side
  * front. Moved by `jacket.front.seamShift`.
+ *
+ * `extra`: { seams, suppression } more seams on each side, cut afterwards (`jacketGores`, lib/gores.mjs), and what they
+ * take in at the waist between them: the flare is shared with them.
+ * `fitWaist` (with `underarm`): the waist's girth once sewn. The suppressions are then only shares of what's taken in to
+ * reach it, whatever Breanna's own waist came to.
  */
 export function draftJacketLayout(sh, a) {
   const { Path, Point, store } = sh
@@ -196,14 +201,27 @@ export function draftJacketLayout(sh, a) {
   // An under-arm panel (`underarm`) puts two seams in place of the side seam, each with its own
   // waist suppression; a shaped CB (`cb`) comes in `waist` at the waist and out to `hip` at
   // the seat line. Both take width out at the waist, which the flare gives back at the seat.
+  // `fitWaist`: what every seam takes in is scaled together, so that the waist comes to this girth
+  if (a.fitWaist) {
+    const asked = (a.underarm?.backSuppression ?? 0) + (a.underarm?.frontSuppression ?? 0) + (a.second?.suppression ?? 0) + (a.extra?.suppression ?? 0) + (a.cb?.waist ?? 0)
+    const k = asked > 0 ? Math.max(0, waistW - a.fitWaist / 2) / asked : 0
+    store.set('jacket.fitWaist', k)
+    a = {
+      ...a,
+      underarm: { ...a.underarm, backSuppression: a.underarm.backSuppression * k, frontSuppression: a.underarm.frontSuppression * k },
+      ...(a.second ? { second: { ...a.second, suppression: a.second.suppression * k } } : {}),
+      ...(a.extra ? { extra: { ...a.extra, suppression: a.extra.suppression * k } } : {}),
+      ...(a.cb ? { cb: { ...a.cb, waist: a.cb.waist * k, hip: a.cb.hip * k } } : {}),
+    }
+  }
   const ua = a.underarm
   const cbIn = a.cb?.waist ?? 0
   const cbHip = a.cb?.hip ?? 0
   // A second front seam (`second`, with an under-arm panel only) adds its suppression and two
   // more flaring edges
   const sec = ua && a.second ? a.second : null
-  const supp = (ua ? ua.backSuppression + ua.frontSuppression : 0) + (sec ? sec.suppression : 0)
-  const e = Math.max(0, (a.seat / 2 - waistW + supp + cbHip) / ((ua ? 8 : 6) + (sec ? 2 : 0)))
+  const supp = (ua ? ua.backSuppression + ua.frontSuppression : 0) + (sec ? sec.suppression : 0) + (a.extra?.suppression ?? 0)
+  const e = Math.max(0, (a.seat / 2 - waistW + supp + cbHip) / ((ua ? 8 : 6) + (sec ? 2 : 0) + 2 * (a.extra?.seams ?? 0)))
   const slope = e / a.hipDepth
   /** Where an edge from waist point w, flaring by `dir` (+1 out to +x), meets the hem */
   const hemAt = (w, dir) => {
@@ -379,7 +397,7 @@ export function draftJacketLayout(sh, a) {
     const side = seam.side.clone().line(hemSc).line(hemS).line(r.waist.clone()).join(r.sideAbove.clone())
     panels.back = {
       outline: centre,
-      fold: !cbIn && !ws && !a.cb?.flare && !hollow, // (a vent's, a flared or a bent CB can't be on a fold)
+      fold: !cbIn && !ws && !a.cb?.flare && !a.cb?.seam && !hollow, // (a vent's, a flared or a bent CB can't be on a fold)
       marks: { hps: r.hps, cbNeck: r.centerNeck, cbHem: hemC, ...(hollow ? { cbWaist } : {}), hemSeam: hemCs, seamWaist: r.lower.c, seamBust: M, seamTop: ba ? Z : r.upper.c },
     }
     panels.sideBack = {
@@ -516,8 +534,8 @@ export function draftJacketLayout(sh, a) {
       sideEdge = [u.Wc, u.hemC]
       under.front = u
       // A second front seam (Mitchell's double dart): from `sec.at` (0-1) along the side front's
-      // shoulder, princess seam to shoulder point, down to the waist half way between the
-      // princess and under-arm seams, opened `sec.suppression` there square to the seam, then
+      // shoulder, princess seam to shoulder point, down to the waist half way (or `sec.waist`) between
+      // the princess and under-arm seams, opened `sec.suppression` there square to the seam, then
       // both edges flaring to the hem. Splits the side front into a middle front and a side front.
       if (sec) {
         // Moved in along the shoulder, then at the waist, where the armhole would cut across it: the side
@@ -532,21 +550,21 @@ export function draftJacketLayout(sh, a) {
             Math.min(...points.filter((p) => p.y > q.y + 1 && p.y < w.y).map((p) => side * (p.x - (q.x + ((w.x + (side * sec.suppression) / 2 - q.x) * (p.y - q.y)) / (w.y - q.y)))))
           return { q, w, arm: room(hollow, 1), bust: room(bust.slice(8), -1) }
         }
-        const drawn = place(sec.at, 0.5)
+        const drawn = place(sec.at, sec.waist ?? 0.5)
         let best = drawn
         if (drawn.arm < least) {
           const beside = Math.min(least, drawn.bust)
           const score = (c) => Math.min(c.arm, least) + Math.min(c.bust, beside)
-          for (let share = 0.5; share > 0.2; share -= 0.02)
+          for (let share = sec.waist ?? 0.5; share > 0.2; share -= 0.02)
             for (let at = sec.at; at > 0.05; at -= 0.01) {
               const c = place(at, share)
               if (Math.min(c.arm, c.bust) > 0 === Math.min(best.arm, best.bust) > 0 ? score(c) > score(best) + 0.01 : Math.min(c.arm, c.bust) > 0) best = c
             }
         }
         const [Q, Wm] = [best.q, best.w]
-        // Below the waist it goes straight on, or, where it was moved, straight down
+        // Below the waist it goes straight on, or, where it was moved or `sec.waist` places it, straight down
         const d = dir(Q, Wm)
-        const below = best === drawn ? d : { x: 0, y: 1 }
+        const below = best === drawn && sec.waist === undefined ? d : { x: 0, y: 1 }
         const n = { x: -d.y, y: d.x }
         const nn = n.x > 0 ? n : { x: -n.x, y: -n.y } // toward the side (+x)
         const go = (p, v, k) => new Point(p.x + v.x * k, p.y + v.y * k)

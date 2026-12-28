@@ -18,7 +18,7 @@ export const designGroups = [
       part('rain-wind-jackets', 'Rain & wind', `anorak harrington-jacket raincoat trench-coat windbreaker yoked-duster`, 'protective-coats'),
       part('capes-wraps', 'Capes', `cape cape-overcoat dolman-cape inverness-coat mantle`)),
     section('smart-outerwear', 'Smart & formal',
-      part('suit-jackets', 'Suits', `boys-suit-jacket collarless-jacket double-dart-jacket fitted-jacket jaeger kimono-jacket norfolk-jacket sack-coat suit-jacket tailored-jacket`, 'dress-jackets'),
+      part('suit-jackets', 'Suits', `boys-suit-jacket collarless-jacket corset-coat double-dart-jacket fitted-jacket jaeger kimono-jacket norfolk-jacket sack-coat suit-jacket tailored-jacket`, 'dress-jackets'),
       part('overcoats', 'Overcoats', `balmacaan box-overcoat fitted-overcoat girls-coat overcoat princess-coat skirt-coat surtout swing-coat three-piece-long-coat topcoat womens-box-coat`, 'everyday-coats tailored-coats'),
       part('evening-wear', 'Evening', `dinner-jacket eton-jacket frock-coat prince-albert-jacket smoking-jacket tailcoat`),
       part('riding-coats', 'Riding', `riding-frock-coat riding-habit-coat`)),

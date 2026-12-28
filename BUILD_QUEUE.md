@@ -159,8 +159,7 @@ option change; take them after the open catalog and modern-book rows above.
 
 | # | Design id | Garment | Source and pages | Start from | Lane | Needed construction | Status |
 |---|---|---|---|---|---|---|---|
-| X1 | `corset-coat-17` | Seventeen-piece corset coat | Sheifer 1908 `nssheiferssystem00shei`, text PDF p. 48, plate p. 49 | `princess-coat` | E | Curved full-length gores from shoulder/bust to hem; the 18-piece is a center-back-seam variant | open |
-| X2 | `corset-coat-22` | Twenty-two-piece corset coat | Sheifer 1908, text PDF p. 52, plate p. 53 | X1 | E | Additional shaped gores; compare against X1 before making a separate design | open |
+| X2 | `corset-coat` (a variant, or `corset-coat-22`) | Twenty-two-piece corset coat | Sheifer 1908, text PDF p. 52, plate p. 53 | `corset-coat` | E | One more shoulder seam a side in the front and one in the back than `corset-coat`, and a centre back seam. The narrowest gores are thin on small sizes already | open |
 | X3 | `khaki-knickerbockers` | Officer's khaki knickerbockers | Vincent, *British Military Uniforms* `militaryuniformsbritish-images`, text PDF p. 9, plate p. 10 | `cycling-breeches` | A | Forward-shifted lapped side opening, calf vee and two-button 4 in lower bands | open |
 | X4 | `service-frock` | Universal service frock | Vincent, *British Military Uniforms*, text PDF p. 11, plate p. 12 | `military-tunic` or `prince-albert-jacket` | D | Waist seam, box-pleated breast patches, bellows skirt pockets, back vent, turned lapels, sleeve slash and shoulder straps | open |
 
