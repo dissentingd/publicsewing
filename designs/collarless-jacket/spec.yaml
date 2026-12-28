@@ -34,6 +34,8 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # Room for a shoulder pad (blocks/fit.mjs), its depth at the armhole; ours
+  shoulderPad: { pct: 0, min: 0, max: 5, of: shoulderToShoulder, menu: fit }
   # Style
   lengthBelowWaist: { pct: 21, min: 12, max: 45, menu: style, title: Length below the waist, description: "Hem length below the waist, as a share of the height from waist to floor." } # ours
   neckWiden: { pct: 3, min: 0, max: 10, of: neck, menu: style, title: Neck width, description: "How far the neckline is widened along each shoulder, as a share of the neck." } # ours
@@ -61,6 +63,8 @@ options:
   backFacingDepth: { pct: 7, min: 4, max: 14, of: chest, menu: construction }
   lining: { bool: true, menu: construction }
   liningPleat: { pct: 1.4, min: 0, max: 3, of: chest, menu: construction }
+  # Room in the lining under the arm and at the sides (lib/lining-ease.mjs); ours
+  liningEase: { pct: 1, min: 0, max: 2, of: chest, menu: construction }
 
 pieces:
   backBase:
@@ -95,6 +99,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           buttonBottom: waistToSeat * 0.32
           peplum: peplum
           pocket:

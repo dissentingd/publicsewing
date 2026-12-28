@@ -16,6 +16,8 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  liningEase: { pct: 0, menu: false } # its sleeves are cut with the side panels
+  shoulderPad: { menu: false } # no set-in sleeve
   fitSway: { menu: false } # the tailored jacket's only
   # The overarm's angle, below level, measured off p. 41: back 29 to 37, front 43 to 46
   kimonoAngleBack: { deg: 21.5, min: 10, max: 40, menu: style }

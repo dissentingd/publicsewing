@@ -47,7 +47,7 @@ of the side seam, a shaped CB seam, and a shawl collar cut in one with the front
 4. If a ticket pocket is selected, make its P17 welt and bag while the front is flat.
 5. Sew the A shoulders and the shawl collars' CB join, attach them at D to the back neck, then sew the E facings to the fronts and shawl.
 6. Join each two-piece sleeve at its F front and G back seams, then set it at C into the armhole, including the under-arm panel.
-7. Make the body and sleeve linings with a centre-back ease pleat and attach them to the facings.
+7. Make the body and sleeve linings (cut the side panels, under-arm panel and sleeves again by the green dashed line) with a centre-back ease pleat and attach them to the facings.
 8. Finish the H jacket and sleeve hems with lining ease; work the BH front buttonholes and attach buttons.
 
 ## Changes and what isn't modelled
@@ -101,3 +101,16 @@ length to the waist (`sway`, `lib/jacket.mjs`):
 
 Not draped or sewn: pin the fold out on a muslin and measure it. The idea of taking the excess out at the waist is from the same book
 as the figure settings; how ours turns the panels, and its limits, are our own.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad, as on the [tailored jacket](../tailored-jacket/BRIEF.md): the shoulder and the upper armhole
+rise, and the sleeve follows. Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in copyright); the
+drafting is ours.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.
