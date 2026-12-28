@@ -41,6 +41,8 @@ options:
   # a back-neck facing, with an ease pleat at CB; an inside breast pocket on the left lining
   lining: { bool: true, menu: construction }
   liningPleat: { pct: 2.5, min: 0, max: 5, of: chest, menu: construction } # extra at the back lining's CB
+  # Room in the lining under the arm and at the sides (lib/lining-ease.mjs); ours
+  liningEase: { pct: 1, min: 0, max: 2, of: chest, menu: construction }
   neckFacingWidth: { pct: 14, min: 8, max: 25, of: neck, menu: construction } # the back-neck facing's depth and shoulder width
   insidePockets: { bool: true, menu: construction }
 
@@ -103,7 +105,7 @@ pieces:
   # sleeves are cut again from lining (military-blouse/spec.yaml)
   backNeckFacing: { part: backNeckFacing, from: back, nr: 13, width: neck * neckFacingWidth, if: lining }
   frontLining: { part: body3FrontLining, from: front, nr: 14, pocket: "if(insidePockets, underarm.x * 0.5, 0)", if: lining }
-  backLining: { part: body3BackLining, from: back, nr: 15, width: neck * neckFacingWidth, pleat: chest * liningPleat, if: lining }
+  backLining: { part: body3BackLining, from: back, nr: 15, options: [liningEase], width: neck * neckFacingWidth, pleat: chest * liningPleat, if: lining }
   insideWelt: { part: welt, after: frontLining, key: inside, store: blouse.insideWelts, nr: 16, if: lining and insidePockets }
   insideBag: { part: weltBag, after: frontLining, key: inside, store: blouse.insideWelts, nr: 17, if: lining and insidePockets }
 

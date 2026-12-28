@@ -48,3 +48,10 @@ Proposed making-up order for this unsewn draft; Simons gives no sewing sequence:
 4. Sew the G collar outer edge, turn it and attach it at D to the neckline; apply the E front facings and turn the lapels.
 5. Close the F sleeve underarm seams and set the sleeves at C into the armholes.
 6. Finish the H coat and sleeve hems, then work the BH front buttonholes and attach buttons opposite.
+
+## Lining ease (2026-12-28)
+
+With `lining` on, `liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

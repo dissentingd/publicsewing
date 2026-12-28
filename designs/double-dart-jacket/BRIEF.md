@@ -53,7 +53,7 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 2. A and D: close the shoulder seams, join the shawl collar at centre back, and sew its neck edge to the back neckline.
 3. E: join the facings (5) and their shawl collar at centre back, sew them to the front edges and outer collar, turn and press.
 4. F, G and C: sew each top sleeve (7) and under sleeve (8) together, then set the sleeves into the armholes, including the under-arm panels at their lower edges.
-5. H and BH: assemble the lining (10, 11) and attach it to the facings, finish the jacket and sleeve hems, then work the front buttonholes and sew on the buttons. This draft has no pockets.
+5. H and BH: assemble the lining (10, 11; cut the side panels, under-arm panel and sleeves again by the green dashed line) and attach it to the facings, finish the jacket and sleeve hems, then work the front buttonholes and sew on the buttons. This draft has no pockets.
 
 ## Collar and sleeve (2026-12-26)
 The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md).
@@ -62,3 +62,10 @@ The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the f
 `fitStance`, `fitBack` and `fitChest`, all 0 by default, are the fitted-jacket's: see [its brief](../fitted-jacket/BRIEF.md). Not draped or sewn.
 
 `fitSway`, 0 by default, is a sway back, also the fitted jacket's. Not draped or sewn.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

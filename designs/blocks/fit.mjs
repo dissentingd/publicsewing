@@ -10,11 +10,15 @@
 //   difference between the two measurements is taken up across the same line, before `fitChest`. The front
 //   measurement is optional: without it the front keeps the back's length. Not for Bella, whose front is
 //   always drafted to its own length.
+// - `shoulderPad` (x shoulderToShoulder; Brian, Bent and the women's jackets): room for a shoulder pad that deep at
+//   the armhole. The shoulder line turns up about the neck point; the armhole above its middle follows, and the
+//   underarm stays. The sleeve's cap follows the armhole, and the sleeve is made that much longer (`fit.pad`, mm).
+//   (FreeSewing's `shoulderSlopeReduction` lifts Breanna's underarm too, which closes the armhole.)
 //
 // The centre stays straight and the shoulder and neckline keep their lengths. The armhole changes where it
 // must, and its new length is stored for the sleeve.
 
-export const FIT_OPTIONS = ['fitMeasured', 'fitStance', 'fitBack', 'fitChest']
+export const FIT_OPTIONS = ['fitMeasured', 'fitStance', 'fitBack', 'fitChest', 'shoulderPad']
 
 const value = (options, name) => (name in options ? options[name] : 0)
 
@@ -70,7 +74,11 @@ function adjust(sh, side) {
     for (const op of paths[id].ops) for (const k of ['to', 'cp1', 'cp2']) if (op[k]) op[k] = move(op[k])
   }
 
-  // The armhole the sleeve must fit
+  measureArmhole(sh, side)
+}
+
+/** Store the armhole the sleeve must fit, after it has moved */
+function measureArmhole({ points, paths, Path, store }, side) {
   const half = paths[`${side}Armhole`]
   const upper = half.length()
   const lower = new Path()
@@ -79,6 +87,42 @@ function adjust(sh, side) {
     .curve(points.armholeHollowCp2, points.armholePitchCp1, points.armholePitch)
     .length()
   for (const type of ['sleeve', 'twoPartSleeve', 'topsleeve', 'undersleeve']) store.set(`library.${type}.${side}ArmholeLength`, lower + upper)
+}
+
+/** The deepest pad (mm) a shoulder has room for: it never rises level with the neck point */
+const padDepth = ({ options, measurements }, hps, shoulder) =>
+  Math.min(value(options, 'shoulderPad') * measurements.shoulderToShoulder, 0.8 * Math.max(0, shoulder.y - hps.y))
+
+/** How far the shoulder's tip moves when its line turns up by `pad` about the neck point, its length kept */
+function lift(hps, shoulder, pad) {
+  const long = hps.dist(shoulder)
+  const y = shoulder.y - pad - hps.y
+  return { x: hps.x + Math.sqrt(long ** 2 - y ** 2) - shoulder.x, y: -pad }
+}
+
+const share = (v) => Math.min(1, Math.max(0, v))
+
+/** Brian's or Bent's half with room for a pad: along the shoulder all of it, down the armhole fading to its middle */
+function padBlock(sh, side) {
+  const { points, paths, store } = sh
+  const [H, S, B] = [points.hps, points.shoulder, points.armholePitch].map((p) => p.clone())
+  const pad = padDepth(sh, H, S)
+  if (pad < 0.01) return
+  const by = lift(H, S, pad)
+  if (side === 'back' && !store.get(KEPT, null)) store.set(KEPT, Object.fromEntries(Object.entries(points).map(([id, p]) => [id, p.clone()])))
+  store.set(['fit', 'pad'], pad)
+  const move = (p) => {
+    const across = share((p.x - H.x) / (S.x - H.x))
+    const line = H.y + (S.y - H.y) * across
+    const k = across * share((B.y - p.y) / (B.y - line))
+    const q = p.clone()
+    q.x += by.x * k
+    q.y += by.y * k
+    return q
+  }
+  for (const id in points) points[id] = move(points[id])
+  for (const id in paths) for (const op of paths[id].ops) for (const k of ['to', 'cp1', 'cp2']) if (op[k]) op[k] = move(op[k])
+  measureArmhole(sh, side)
 }
 
 /** A block's back and front with the adjustments made after they're drafted */
@@ -90,6 +134,7 @@ export const fitted = ({ back, front }) => {
       if (kept) for (const id in kept) sh.points[id] = kept[id].clone()
       const out = part.draft(sh)
       adjust(sh, side)
+      padBlock(sh, side)
       return out
     },
   })
@@ -215,5 +260,47 @@ export function fitJacket(sh, raw, side, pitch) {
     neck: through(raw.neck),
     scye,
     ...(raw.upper ? { upper: { ...raw.upper, c: inn(c), s: out(s) } } : {}),
+  }
+}
+
+/**
+ * The women's jackets' half (as `fitJacket`'s) with room for a shoulder pad. The front's shoulder dart is shut while
+ * the shoulder turns, so its legs stay equal. The bust, the underarm and everything below stay.
+ */
+export function padJacket(sh, raw, pitch) {
+  const { c, s, tip } = raw.upper ?? {}
+  const dart = raw.upper ? tip.angle(s) - tip.angle(c) : 0
+  const shut = (p) => (dart ? p.rotate(-dart, tip) : p.clone())
+  const reopen = (p) => (dart ? p.rotate(dart, tip) : p)
+  const [H, S, B] = [raw.hps, shut(raw.shoulder), shut(pitch)]
+  const pad = padDepth(sh, H, S)
+  if (pad < 0.01) return raw
+  sh.store.set(['fit', 'pad'], pad)
+  const by = lift(H, S, pad)
+  const moved = (p, k) => {
+    const q = p.clone()
+    q.x += by.x * k
+    q.y += by.y * k
+    return q
+  }
+  const along = (p) => moved(p, share(H.dist(p) / H.dist(S)))
+  const down = (p) => {
+    const q = shut(p)
+    return reopen(moved(q, share((B.y - q.y) / (B.y - S.y))))
+  }
+  let past = false
+  const scye = raw.scye.clone()
+  for (const op of scye.ops) {
+    if (past) for (const k of ['cp1', 'cp2', 'to']) if (op[k]) op[k] = down(op[k])
+    if (op.to?.dist(pitch) < 0.1) past = true
+  }
+  if (!past) throw new Error("jacket: the armhole doesn't pass its middle")
+  scye.ops.at(-1).to = reopen(along(S))
+  const top = c ? along(c) : null
+  return {
+    ...raw,
+    shoulder: reopen(along(S)),
+    scye,
+    ...(raw.upper ? { upper: { ...raw.upper, c: top, s: dart ? reopen(top) : top } } : {}),
   }
 }

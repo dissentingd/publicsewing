@@ -42,6 +42,13 @@ As the peacoat's brief. The higher nape isn't modelled.
 4. Sew the centre-back seam and vent, then the A shoulder and B side seams.
 5. Close the F sleeve underarm seams and set the sleeves at C, easing their caps.
 6. Sew the G deep ulster collar outer edge, turn it, and attach it at D to the neckline. Sew the E facings to the long fronts and lapels and finish the gorge.
-7. Make and attach the lining around the vent.
+7. Make and attach the lining (cut the sleeves again by the green dashed line) around the vent.
 8. If a belt is selected, prepare it and attach it at BT before finishing the hem.
 9. Finish the H coat and sleeve hems, then work the two rows of BH buttonholes and attach buttons. Follow the peacoat's detailed pocket and lining method; this proposed sequence changes its length and ease, not those operations.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

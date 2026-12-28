@@ -17,6 +17,7 @@ about:
   source: "Simons, Designing Overcoat Patterns (1916), Balmacaans, pp. 32-35 (designingovercoa00simo)"
 
 options:
+  liningEase: { pct: 0, menu: false } # raglan sleeves: no lining pattern
   # "This draft is made 4 sizes larger than the sack breast measurement, so that the garment
   # will be full" (p. 33)
   chestEase: { pct: 29 }

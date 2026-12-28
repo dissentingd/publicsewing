@@ -61,9 +61,16 @@ Front, back (fold), side body (cut 2 each but the back), skirt (cut 2), facing, 
 4. Join the C back-body and B front-body seams, then close the skirt's CB seam and attach the skirt at the waist, matching each panel seam and the front edge.
 5. Sew the A shoulders; attach the collar at E and the F front facings, turn the lapels and fold the skirt facing back.
 6. Join each sleeve at its G front and H back seams, then set it at D into the armhole.
-7. Make the lining the same way, skirt to body at the waist, and attach it around the facings and cuffs.
+7. Make the lining (cut the side body and sleeves again by the green dashed line) the same way, skirt to body at the waist, and attach it around the facings and cuffs.
 8. Finish the J body, skirt and sleeve hems; work the BH buttonholes and attach buttons.
 
 ## Checks
 `test/surtout.test.mjs`: every size, the default, long, plain, and a wider stand and skirt. Seams between the panels, shoulders, collar, sleeve cap, the skirt's
 top against the body's bottom, the buttons and the break, the pocket on the skirt with its bag above the hem, the lining's pieces.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

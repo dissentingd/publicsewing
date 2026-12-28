@@ -44,7 +44,7 @@ hip. Two of his drafts give its details:
 4. Sew the CB seam and vent, folding the left vent lap as its facing; join the A shoulders and B side seams.
 5. Sew the G collar outer edge, turn it, then attach it at D to the neckline and gorge. Sew the E front facings around the fronts and lapels.
 6. Sew the F sleeve underarm seams, then set the sleeves at C, easing the caps.
-7. Make the lining: join its back and fronts with an ease pleat at CB, make and set the sleeve linings, finish around the vent, and attach it to the facings.
+7. Make the lining (cut the sleeves again by the green dashed line): join its back and fronts with an ease pleat at CB, make and set the sleeve linings, finish around the vent, and attach it to the facings.
 8. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 9. Finish the H coat and sleeve hems, leaving ease in the lining hem.
 10. Work the BH buttonholes in two rows on the overlapping front (the wearer's left for men's, right for women's) and sew buttons opposite.
@@ -63,3 +63,10 @@ hip. Two of his drafts give its details:
   naval peacoat often has neither (heavy melton, unlined); turn both off for that.
 - **Both rows of buttons** are marked on the front, which is cut in pairs; only the outer row
   of the overlapping front shows.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

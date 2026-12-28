@@ -966,6 +966,12 @@ options:
       Makes the front longer or shorter between the neck and the middle of the armhole. Lower it if spare cloth lies in a
       fold across the upper chest, and raise it if the front pulls up. Measure your front length first: the pattern
       follows it when it's entered.
+  shoulderPad:
+    title: Shoulder pads
+    description: >
+      Room for a shoulder pad, as deep as the pad is at the armhole. The shoulder rises, the armhole opens, and the sleeve
+      gets a higher cap and more length to go over it. Use the pad's thickness when it's pressed by hand; most are 0.5 to
+      1.5 cm. Leave it at 0 for no pads. As a share of the width across the shoulders.
   fitSway:
     title: Sway back
     description: >
@@ -1369,6 +1375,12 @@ options:
   quilted:
     title: Quilted lining
     description: Cut the body, yokes, sleeves and hood again in quilted lining.
+  liningEase:
+    title: Lining ease
+    description: >
+      Extra room in the lining, so it doesn't pull when you reach. How much higher it's cut under the arm, on the body and
+      sleeves, with about a third of that added at each side seam. Cut the lining by the green dashed line on the pieces
+      it shares with the cloth. The jacket itself doesn't change. As a share of the chest; 1% is about 1 cm.
   liningPleat:
     title: Lining pleat
     description: Extra width at the back lining's centre back, folded into a pleat for movement.

@@ -67,9 +67,16 @@ Proposed making-up order for this unsewn draft. Letters are the seam and placeme
 5. Lay the storm flaps on the fronts and back, right sides up, and baste them at S. Join the A shoulders and B side seams, catching the flaps in the shoulders.
 6. Sew the G edges of the collar fall (21), set it between the two stand pieces (4), and attach the stand at D from gorge to gorge. Sew the E facings to the fronts and lapels.
 7. Lay each sleeve strap at T with its square end in the F underarm seam, and sew the seam. Set the sleeves at C, catching in the flaps and the square ends of the shoulder straps.
-8. Make up the lining and attach it to the facings and the back-neck facing.
+8. Make up the lining (cut the sleeves again by the green dashed line) and attach it to the facings and the back-neck facing.
 9. Cut the loops (11) and sew them at BT on the side seams and back. Finish the H hems. Work the BH buttonholes on the outer row and on the flap and straps, and sew on the buttons.
 
 ## Checks
 
 `test/trench-coat.test.mjs`: the coat checks at every size, plus the stand and fall, the storm flaps against the coat's shoulders and armholes, the pleat and its facing, the belt clear of every button, the straps, the pockets below the belt, and the lining's shoulders.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

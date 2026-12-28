@@ -37,6 +37,8 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # Room for a shoulder pad (blocks/fit.mjs), its depth at the armhole; ours
+  shoulderPad: { pct: 0, min: 0, max: 5, of: shoulderToShoulder, menu: fit }
   # A hollow lower back, taken out across the back panels at the waist (lib/jacket.mjs, `sway`); ours. The back then has a CB seam
   fitSway: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   # Style
@@ -83,6 +85,8 @@ options:
   backFacingDepth: { pct: 9, min: 5, max: 15, of: chest, menu: construction } # back-neck facing, down the CB
   lining: { bool: true, menu: construction }
   liningPleat: { pct: 1.4, min: 0, max: 3, of: chest, menu: construction } # extra at the back lining's CB fold (1/2")
+  # Room in the lining under the arm and at the sides (lib/lining-ease.mjs); ours
+  liningEase: { pct: 1, min: 0, max: 2, of: chest, menu: construction }
 
 pieces:
   backBase:
@@ -116,6 +120,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           welts:
             breast:
               if: breastPocket

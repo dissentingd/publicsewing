@@ -61,3 +61,10 @@ its front edge a little back from the coat's between the edge notches, and stitc
 - **The two sides' flare is equal,** not 5½ and 2½ in, and the panels don't cross on the pattern. The hem's total width is what's kept.
 - **The back is cut on the fold,** without Simons' slight CB slant.
 - **A very full coat on a stout figure:** the flare scales with the seat. Reduce `hemFlare` if it's more cloth than wanted.
+
+## Lining ease (2026-12-28)
+
+With `lining` on, `liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.
