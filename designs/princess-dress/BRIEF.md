@@ -17,6 +17,13 @@
 | Side flare | 8% of seat | `sideFlare` | Walking room and a balanced skirt |
 | Centre back zip | from neck to 60% of waist to seat below waist | `zipLength` | Opens the fitted dress for dressing |
 
+## Fitting the figure
+
+`fitStance`, `fitBack` and `fitChest` (2026-12-27) are the fitted dress's settings for a rounded back, an upright stance, and a long
+or short upper back or chest: see [its brief](../fitted-dress/BRIEF.md). All 0 by default. They're made on Bella's back and front before
+Noble cuts them into panels (`blocks/noble.mjs`), so the princess seams, to the shoulder or the armhole, still match. The skirt doesn't
+change. Not draped or sewn. The method is inspired by the same book as the sway back's: the idea only.
+
 ## Sway back
 
 `fitSway` (2026-12-27, `lib/bodice.mjs`), 0 by default, is for a hollow lower back. A dress with no waist seam can't take up the
