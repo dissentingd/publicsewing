@@ -147,7 +147,7 @@ type's `if:` is an expression over options; when it is false the piece is left o
 
 A design on Bella can offer `fitStance`, `fitBack` and `fitChest` too (not `fitMeasured`: Bella's front is always its own length).
 The darts, side seams and waist stay as drafted. `test/fit-bodice.test.mjs` finds and checks each design that does.
-So can a jacket on Breanna: `jacketBase` makes the changes to what it reads from the block (`test/fit-jacket.test.mjs`).
+So can one on Noble, whose panels are cut from Bella's adjusted back and front (`test/fit-princess.test.mjs`), and a jacket on Breanna: `jacketBase` makes the changes to what it reads from the block (`test/fit-jacket.test.mjs`).
 
 `fitSway`, a sway back, is `princessDress`'s `sway` (mm) on its back panels, `jacketLayout`'s on princess jackets, and `bodiceHip`'s on a tunic's back (`fold` false): a wedge out at the waist, deepest at the centre back seam.
 
