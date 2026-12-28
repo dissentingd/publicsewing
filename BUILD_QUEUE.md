@@ -152,12 +152,8 @@ knit tops, leotards and leggings (built). Its kimono sleeve gusset may help the 
 
 ### Source-backed follow-ups
 
-The four scans have been inspected. Sheifer's skirt coat and Vincent's pantry jacket are drafted:
-[BUILT_QUEUE.md](BUILT_QUEUE.md). The remaining distinct garments need construction beyond an
-option change; take them after the open catalog and modern-book rows above.
-
-| # | Design id | Garment | Source and pages | Start from | Lane | Needed construction | Status |
-|---|---|---|---|---|---|---|---|
+The four scans have been inspected, and every garment taken from them is drafted (X1–X4, the skirt
+coat and the pantry jacket): [BUILT_QUEUE.md](BUILT_QUEUE.md).
 
 Vincent's *Jacket Cutting* scan is image-only and skips printed pp. 57–60. Its seamless lounge
 (printed pp. 63–64/PDF pp. 58–59, Plate 29/PDF p. 60) is a seam-construction experiment rather
