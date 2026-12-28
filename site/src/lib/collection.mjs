@@ -3,6 +3,8 @@
 // exports the same names, for PublicSewing's designs and the FreeSewing ones we list.
 import specs from '../generated/specs.json'
 import labels from '../generated/labels.json'
+import babyLimits from '../generated/babyLimits.json'
+import { limitAtBabySizes } from '../../../designs/lib/baby-limits.mjs'
 import { designFromSpec } from '../../../designs/lib/spec.mjs'
 import { i18n as brian } from '@freesewing/brian'
 import { i18n as bent } from '@freesewing/bent'
@@ -18,6 +20,8 @@ export const designs = {}
 for (const spec of Object.values(specs)) designs[spec.about.id] = designFromSpec(spec).Design
 // FreeSewing's own designs we list (designs/freesewing.yaml), as they are, with their own labels
 Object.assign(designs, fsDesigns)
+// Safety restrictions at baby sizes: these can't be drafted any other way, here or in the downloads
+for (const [id, restrict] of Object.entries(babyLimits)) if (designs[id]) designs[id] = limitAtBabySizes(designs[id], restrict)
 
 export const collection = Object.keys(designs)
 

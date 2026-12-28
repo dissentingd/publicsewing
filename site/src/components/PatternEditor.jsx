@@ -3,9 +3,10 @@
 // picker for our size sets. State lives in localStorage, one key per design (see
 // patches/@freesewing+react+4.10.2.patch); the visitor's own measurements are kept once, under
 // MY_KEY, so they carry from one design to the next.
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import BrowserOnly from '@docusaurus/BrowserOnly'
 import sizes from '@site/src/generated/sizes.json'
+import babyLimits from '@site/src/generated/babyLimits.json'
 
 export const MY_KEY = 'publicsewing-my-measurements'
 const allGroups = { women: 'Women', men: 'Men', stout: 'Stout figures', girls: 'Girls (USDA 1939)', boys: 'Boys (USDA 1939)', babies: 'Babies and toddlers (CS151-50)' }
@@ -247,6 +248,51 @@ function HashLanding() {
   return null
 }
 
+// FreeSewing's editor. At a baby's or toddler's measurements, a design whose safety review restricts an option (Onyx's
+// zip) has only the allowed choices on its menu, a setting it doesn't allow is changed, and a note says why. The design
+// itself couldn't be drafted otherwise (collection.mjs); this keeps what the menu shows in step with what is drawn
+function LimitedEditor({ design, designs, Editor, useLocalStorageState }) {
+  const { isBaby, disallowed, babyMenu } = require('../../../designs/lib/baby-limits.mjs')
+  const Design = designs[design]
+  const restrict = babyLimits[design]
+  const config = editorConfig(design, Design)
+  const [state, setState] = useLocalStorageState(config.stateKey, { defaultValue: {} })
+  const baby = isBaby(state?.settings?.measurements)
+  const shown = useMemo(() => (baby ? { ...designs, [design]: babyMenu(Design, restrict) } : designs), [baby])
+  const wrong = baby ? Object.keys(disallowed(Design, restrict, state?.settings?.options)) : []
+  useEffect(() => {
+    if (!wrong.length) return
+    setState((cur) => {
+      const options = { ...(cur?.settings?.options ?? {}) }
+      const right = disallowed(Design, restrict, options)
+      for (const [o, v] of Object.entries(right)) {
+        if (v === Design.patternConfig.options[o].dflt) delete options[o]
+        else options[o] = v
+      }
+      return { ...(cur || {}), settings: { ...(cur?.settings || {}), options } }
+    })
+  }, [wrong.join()])
+  const { i18n } = require('@site/src/lib/collection.mjs')
+  const label = (key, plain) => i18n[design]?.en?.o?.[key]?.t || plain
+  return (
+    <>
+      {baby ? (
+        <div className="baby-limits" role="status">
+          {Object.entries(restrict).map(([o, { allow, why }]) => (
+            <p key={o}>
+              <strong>
+                At baby and toddler sizes, {label(o, o)} can only be {allow.map((v) => label(`${o}.${v}`, String(v))).join(' or ')}.
+              </strong>{' '}
+              {why} <a href="#safety-at-baby-sizes">Safety at baby sizes</a>
+            </p>
+          ))}
+        </div>
+      ) : null}
+      <Editor design={design} localDesigns={shown} config={config} />
+    </>
+  )
+}
+
 export default function PatternEditor({ design, sizes: which, skip }) {
   return (
     <BrowserOnly fallback={<div className="pattern-editor">Loading the pattern tool…</div>}>
@@ -260,7 +306,11 @@ export default function PatternEditor({ design, sizes: which, skip }) {
             <style>{patternStyle}</style>
             <HashLanding />
             <SizePicker design={design} Design={designs[design]} useLocalStorageState={useLocalStorageState} which={which} skip={skip} />
-            <Editor design={design} localDesigns={designs} config={editorConfig(design, designs[design])} />
+            {babyLimits[design] ? (
+              <LimitedEditor design={design} designs={designs} Editor={Editor} useLocalStorageState={useLocalStorageState} />
+            ) : (
+              <Editor design={design} localDesigns={designs} config={editorConfig(design, designs[design])} />
+            )}
             <OtherSoftware design={design} Design={designs[design]} useLocalStorageState={useLocalStorageState} />
           </div>
         )

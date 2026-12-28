@@ -203,6 +203,15 @@ html.docs-doc-id-index [class*='docMainContainer'] { max-width: 100%; }
   margin-bottom: 0.5rem;
   border-bottom: 1px solid var(--ifm-color-emphasis-300);
 }
+/* What a safety review allows at baby sizes, above the tool */
+.baby-limits {
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  border-left: 4px solid var(--ifm-color-warning);
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+}
+.baby-limits p { margin: 0; }
 .size-picker select {
   font: inherit;
   padding: 0.25rem;

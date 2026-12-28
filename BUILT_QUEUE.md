@@ -153,12 +153,13 @@ A look Bibi reaches by its own options is a variant of the Bibi listing, not a d
 The checklist is `designs/safety/infant-checklist.yaml` (versioned), the reviews
 `designs/safety/infant-reviews.yaml`, and `test/infant-safety.test.mjs` requires a current review for
 anything offered at baby sizes; a design page shows its review's restrictions
-(`site/scripts/generate.mjs`). S3 (the editor enforcing them) is still in BUILD_QUEUE.md.
+(`site/scripts/generate.mjs`), and the pattern tool enforces them (`designs/lib/baby-limits.mjs`).
 
 | # | Item | Scope | Status |
 |---|---|---|---|
 | S1 | Infant safety review | Review every design or listing offered at baby sizes: FreeSewing's Otis, Onyx and Bob (F10; Onyx and Bob at `all` sizes), and any future sleepsuit, snowsuit or romper. Against published infant-clothing safety requirements (e.g. US CPSC rules and ASTM F1816 on drawstrings, small parts and snap/button attachment, children's sleepwear flammability; UK/EU BS EN 14682 on cords and drawstrings): no drawstrings or long ties at the neck or hood, fasteners that can be pulled off or swallowed (snaps, buttons, decorations), openings and nappy access, neck and leg openings that don't trap, fabric and flammability notes. Record the requirements found, each design's result, and what its instructions must tell the sewer. A design that fails gets fixed or unlisted at baby sizes | done (2026-11-15): Otis and Bob pass; Onyx passes with a condition (a front or back zip at baby sizes: without one its neck hole is 0.70 × head circumference) |
 | S2 | Automatic infant safety check | A test that fails when any spec or `freesewing.yaml` entry offered at baby sizes lacks a current safety review record (e.g. a `safety:` block in the spec or registry: review date, checklist version, result, notes), and when a reviewed design's options allow what the checklist forbids (a drawstring or tie at the neck, a hood cord, small decorative parts). The checklist from S1 becomes a versioned file the test reads; a new checklist version marks older reviews stale. Run in `npm test` | done (2026-11-15): also fails on a new checklist or FreeSewing version, a changed option list, or an option whose name suggests a cord or tie that isn't restricted |
+| S3 | Restrictions enforced in the pattern tool | A review's `restrict` holds wherever a pattern is drafted at a baby's or toddler's measurements, typed in or picked: the drawing, the downloads and the test view. The choices it rules out leave the menu, and a note says why. A baby is told by body lengths, since girths and the head overlap an older child's. Onyx without a zip is the one restriction so far | done (2026-12-28) |
 
 ## Modern pattern-making books (2026-11-15)
 Books still in copyright, used as ЕМКО is: methods and proportions only, credited "inspired by" (one
