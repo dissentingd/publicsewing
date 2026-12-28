@@ -178,7 +178,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◇ Pareu _(Record island, fabric dimensions and wrapping method)_
 - **Whole body (one piece)**
   - **Dresses**
-    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.frill, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
+    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.darted, shift-dress.frill, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
     - ● Tent dress [shift-dress.tent]
     - ● Shirtwaist dress [shirtwaist-dress]
     - ● Kimono-sleeve dress [kimono-dress]
