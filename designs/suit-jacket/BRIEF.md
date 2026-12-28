@@ -42,11 +42,13 @@ share of the back length to the waist and changes the pattern only above the mid
 The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
 adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 
-**Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26), for arms that hang forward (up) or back (down) of where the sleeve does. The
+**Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28), for arms that hang forward (up) or back (down) of where the sleeve does. The
 sleeve is cut the same but set in turned round the armhole, so its four cap marks move round it together, by that angle's share of
 the armhole: about 1.5 mm a degree. The sleeve's seams then no longer sit where they did against the body's. Pin the sleeve at the
 shoulder first and see how it hangs. Draped on a dress form with no arms (2026-12-26, men's 38, sewn mark to mark), the empty sleeve
-hangs straight down at 0, and at 10 forward or back it swings about half that angle, its hem about 5 cm: its own weight takes back the rest. From the same book: turning the sleeve until it hangs right, then marking it again. Every design
+hangs straight down at 0, and at 10 forward or back it swings about half that angle, its hem about 5 cm: its own weight takes back the rest.
+Most arms hang a little forward, so the default is 5 (2026-12-28, ours; it was 0). Draped again, two runs at each setting, the hem hung
+1.0 cm behind the armhole's centre at 0, and 0.6, 1.4 and 3.1 cm in front of it at 3, 5 and 7. For arms that hang straight, set it to 0. From the same book: turning the sleeve until it hangs right, then marking it again. Every design
 with a two-piece sleeve has it.
 
 ## Construction order
