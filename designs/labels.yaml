@@ -897,6 +897,15 @@ options:
   halfCollarWidth:
     title: Half collar width
     description: Width of the front-only collar, as a share of the neck.
+  turnBackCuffs:
+    title: Turn-back cuffs
+    description: Finish long, short or bell sleeves with a cuff that turns up over them, cut to the sleeve's own shape.
+  turnBackDepth:
+    title: Turn-back cuff depth
+    description: How deep the turned-up cuff is, as a share of the shoulder-to-wrist length. A short sleeve is made longer if it needs to be, to keep the cuff below the underarm.
+  turnBackStand:
+    title: Turn-back cuff looseness
+    description: How much bigger round the cuff's free edge is than the sleeve under it. More lets it stand away.
   hiddenStand:
     title: Hidden stand
     description: >
@@ -1742,6 +1751,7 @@ parts:
   collar: Collar
   flatCollar: Flat collar
   halfCollar: Half collar
+  turnBackCuff: Turn-back cuff
   hiddenStand: Hidden stand
   sleeve: Sleeve
   topsleeve: Top sleeve

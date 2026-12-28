@@ -76,6 +76,21 @@ point of the shoulder and leaves the underarm bare; its edge stands a little awa
 from the shoulder and, in linen, stands out more than it folds: use a softer cloth, or less `bellFlare`, for a quieter
 sleeve. With the arms lowered both press at the underarm, as this dress does with its plain sleeves.
 
+## Variant: `turn-back-cuffs`
+`turnBackCuffs` (2026-12-28), ours, off by default: a cuff on the short, long or bell sleeve that turns up over it, in place of the
+band (`turnBackCuff`, `lib/sleeve-shapes.mjs`). Not on a cap sleeve, which has no underarm seam.
+
+- **Its shape is the sleeve's.** Turned up, the cuff lies on the bottom of the sleeve, so it's cut to that band of it: longer at its
+  free edge on a sleeve that tapers, shorter on one that flares. It's a slice of a ring, square at its ends, so it runs smoothly round
+  the arm. The sewn edge is exactly the sleeve's hem.
+- `turnBackDepth` 8% of shoulder to wrist, about 5 cm on a women's 36 (5 to 13%).
+- `turnBackStand` 3%: how much looser the free edge is than the sleeve there, to lie over the cloth (0 to 10%).
+- **The sleeve** isn't gathered. A short one is lengthened if need be, so the turned-up cuff stays below the underarm.
+
+Not draped or sewn. The two layers are cut alike: for a thick cloth, trim the facing a little at the free edge so its seam rolls under.
+The idea of shaping the cuff to the sleeve is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley,
+2015), in copyright: the idea only. How ours is drawn, and its numbers, are our own.
+
 ## Changes and what isn't modelled
 - **No waist darts**: the shift is the foundation without its optional darts.
 - **The CB is straight**, on the fold, not swung out below the waist; the flare is at the sides.
@@ -99,10 +114,11 @@ sleeve. With the arms lowered both press at the underarm, as this dress does wit
 ## Pieces
 Front (on the fold), back (on the fold, with the placket slit), sleeves and sleeve bands, placket,
 neck binding (or band or collar; or a half collar, two halves, each with its under collar). Cap sleeves
-(two, each double) or bell sleeves have no bands.
+(two, each double) or bell sleeves have no bands. Turn-back cuffs (cut four: two outer, two facing; two
+in interfacing) take the bands' place.
 
 ## Construction
 1. Finish the Z placket at the CB slit and join the A shoulder seams.
 2. Bind the D neckline or attach the selected band or collar. A half collar goes on before step 1's shoulder seams: sew each half to its under collar round the outer edge, turn and press, tack it to the front at the neck and shoulder with the ends meeting at CF, then sew the shoulders and bind the whole neckline over it.
-3. Set sleeves at C, attach the W sleeve bands, then close the F underarm and B body side seams in one. Bell sleeves have no band: hem them narrowly at W last. For cap sleeves, sew each pair of layers together along the W hem, turn and press; close the B side seams first, then sew each sleeve into its armhole at C between the front and back notches and bind the whole armhole, over the sleeve's edge and round the bare underarm.
+3. Set sleeves at C, attach the W sleeve bands, then close the F underarm and B body side seams in one. Bell sleeves have no band: hem them narrowly at W last. For turn-back cuffs, close F and B first. Join each cuff's ends into a ring, and its facing's; sew the two together round the free edge, right sides together, turn and press. Slip the cuff inside the sleeve, its outer side to the sleeve's wrong side and its seam at the underarm, sew all layers at W, finish the edge, and turn the cuff out and up over the sleeve. For cap sleeves, sew each pair of layers together along the W hem, turn and press; close the B side seams first, then sew each sleeve into its armhole at C between the front and back notches and bind the whole armhole, over the sleeve's edge and round the bare underarm.
 4. Finish the H hem; work the placket buttonholes and attach buttons opposite.

@@ -89,7 +89,7 @@ elements:
   cuff-barrel:
     { name: Buttoned barrel cuff over a sleeve placket, group: cuff, status: covered, lib: [cuff, sleevePlacket, sleeve.slit], seen: [dress-shirt, button-middy, shirt-jacket] }
   cuff-turnback:
-    { name: Turned-back or gauntlet cuff, group: cuff, status: partial, lib: [polygon], seen: [smoking-jacket], note: "A flat piece; no shaped cuff" }
+    { name: Turned-back or gauntlet cuff, group: cuff, status: covered, lib: [turnBackCuff, polygon], seen: [shift-dress, smoking-jacket], note: "Shaped to a one-piece sleeve (turnBackCuff); the smoking jacket's is a flat piece" }
   cuff-french:
     { name: French (double) cuff, group: cuff, status: covered, lib: [polygon], seen: [formal-shirt], note: "One-piece cuff opens to four finished depths, folds twice and marks paired link holes" }
   cuff-rib:
