@@ -20,6 +20,7 @@ import { fitJacket, padJacket } from '../blocks/fit.mjs'
 import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
+import { SIDE, eased, liningLine } from './lining-ease.mjs'
 
 const near = (a, b) => Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6
 
@@ -816,6 +817,20 @@ export function draftJacketLayout(sh, a) {
     store.set('jacket.kimono', { back: kb, front: kf, share, toWrist: [outer.back.r.hps.dist(outer.back.r.upper.c) + kb.over, outer.front.r.hps.dist(outer.front.r.upper.c) + kf.over] })
   }
 
+  // The side panels' lining (lib/lining-ease.mjs), higher under the arm and wider at the side seam: where it leaves
+  // their outline, from the hem up the side and over the armhole to its middle
+  if (a.lining && a.liningEase > 0 && !ua && !a.kimono) {
+    const raise = a.liningEase
+    for (const [key, name, r, hemS] of [['back', 'sideBack', outer.back.r, outer.back.hemS], ['front', 'sideFront', outer.front.r, outer.front.hemS]]) {
+      const levels = { under: r.armhole.y, pitch: r.shoulder.y + 0.45 * (r.armhole.y - r.shoulder.y), foot: r.waist.y }
+      const seam = eased(new Path().move(hemS).line(r.waist).join(r.sideAbove), levels, raise, Path, () => raise * SIDE)
+      const scye = eased(r.scye, levels, raise, Path, (p) => raise * SIDE * Math.max(0, Math.min(1, (p.y - levels.pitch) / (levels.under - levels.pitch))))
+      const middle = scye.intersectsY(levels.pitch)[0]
+      panels[name].lining = seam.join(middle ? scye.split(middle)[0] : scye)
+      store.set(`lining.${key}`, { side: seam.length(), armhole: scye.length() })
+    }
+  }
+
   // The marks that match the sleeve to the armhole, on whichever panel each falls
   if (!a.kimono) {
     const atBack = storeArmhole(store, 'back', bk.scye)
@@ -1283,6 +1298,7 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
         macro('grainline', { from: from.clone(), to: to.clone() })
         store.cutlist.setCut(cuts({ cut }))
       }
+      if (p.lining && lining && lining(options)) liningLine({ paths, sa }, mapPath(p.lining, Path))
       points.titleAt = p.titleAt?.clone() ?? new Point((bb.topLeft.x + bb.bottomRight.x) / 2, bb.topLeft.y + (bb.bottomRight.y - bb.topLeft.y) * 0.45)
       title(macro, { at: points.titleAt, nr, title: label, scale: 0.5 })
       if (buttons) {

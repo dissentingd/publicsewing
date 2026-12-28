@@ -16,6 +16,7 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  liningEase: { pct: 0, menu: false } # so far on the tailored jacket only
   shoulderPad: { menu: false } # no set-in sleeve
   fitSway: { menu: false } # the tailored jacket's only
   # The overarm's angle, below level, measured off p. 41: back 29 to 37, front 43 to 46

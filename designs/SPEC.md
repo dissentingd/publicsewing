@@ -155,6 +155,9 @@ A design on Bella can offer `fitStance`, `fitBack` and `fitChest` too (not `fitM
 The darts, side seams and waist stay as drafted. `test/fit-bodice.test.mjs` finds and checks each design that does.
 So can one on Noble, whose panels are cut from Bella's adjusted back and front (`test/fit-princess.test.mjs`), and a jacket on Breanna: `jacketBase` makes the changes to what it reads from the block (`test/fit-jacket.test.mjs`).
 
+`liningEase` (x the chest) gives a lining room under the arm and at the sides (`lib/lining-ease.mjs`, `test/lining-ease.test.mjs`): a design with a
+side body and two-piece sleeves by defining it, a princess jacket as `jacketLayout`'s `liningEase` (mm) too. Pieces cut from both carry `paths.liningCut`.
+
 `shoulderPad` (`of: shoulderToShoulder`), on a design cut from Brian, Bent or, through `jacketBase`, Breanna, makes room for a shoulder pad in the
 armhole and the sleeve (`blocks/fit.mjs`, `test/shoulder-pad.test.mjs`).
 

@@ -9,6 +9,7 @@ import { openingSlope, pocketGrain, stripGrain } from './grain.mjs'
 import { hidePresets } from '@freesewing/core'
 import { cleanup, armhole, title, placeButtons, draftNotchLapel, frontLiningPart, backLiningPart, BRAND } from './coat.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
+import { SIDE, eased, liningLine, liningRaise, sleeveRaise } from './lining-ease.mjs'
 
 /** Hem and the body's half widths (mm) at chest, waist and seat */
 function bodyTargets({ points, measurements, options }) {
@@ -82,7 +83,7 @@ export function draftBody3Back(sh, { seamAt = 0.3, vent, nr = 2, flare = 0 } = {
   const [lowerArm, upperArm] = paths.armholeFull.split(points.seamStart)
   const k = options.backShare
   const { left, right } = seamEdges(sh, points.seamStart, points.seamStart.x, Dw * k, Ds * k, waistY, seatY, hemY, flare)
-  store.set('blouse.back', { right, lowerArm, S, hemY, seam: left.length(), ...(hemY <= seatY ? { bottom: left.end().x } : {}) })
+  store.set('blouse.back', { right, lowerArm, S, hemY, levels: { under: points.armhole.y, pitch: points.armholePitch.y, foot: points.waist.y }, seam: left.length(), ...(hemY <= seatY ? { bottom: left.end().x } : {}) })
   points.seamHem = left.end()
   // CB: the fold, or a seam with a vent at the hem
   let cb = null
@@ -275,7 +276,7 @@ export function sideBodyPart({ name, after, nr = 3, lining = false }) {
   return {
     name,
     after,
-    draft: ({ points, paths, Path, Point, store, sa, macro, snippets, Snippet, options, part }) => {
+    draft: ({ points, paths, Path, Point, store, sa, macro, snippets, Snippet, options, measurements, part }) => {
       const bk = store.get('blouse.back')
       const fr = store.get('blouse.front')
       const S = bk.S
@@ -298,6 +299,17 @@ export function sideBodyPart({ name, after, nr = 3, lining = false }) {
         const hem = new Path().move(points.backHem).line(points.frontHem).offset(sa * (bk.bottom === undefined ? 3 : 1))
         const off = rest.offset(sa)
         paths.sa = hem.line(off.start()).join(off).line(hem.start()).addClass('fabric sa')
+      }
+      const raise = lining && lining(options) ? liningRaise({ options, measurements }) : 0
+      if (raise > 0) {
+        // Higher under the arm, and wider at both seams
+        const wide = raise * SIDE
+        const over = (p) => (p.x < S ? (wide * (p.x - S)) / (S - backSeam.start().x) : (wide * (p.x - S)) / (frontSeam.start().x - S))
+        const up = eased(frontSeam, bk.levels, raise, Path, () => wide).reverse()
+        const down = eased(backSeam, bk.levels, raise, Path, () => -wide)
+        const arm = eased(frontArm, bk.levels, raise, Path, over).reverse().join(eased(backArm, bk.levels, raise, Path, over))
+        liningLine({ paths, sa }, up.join(arm).join(down))
+        store.set('lining.sideBody', { backSeam: down.length(), frontSeam: up.length(), armhole: arm.length() })
       }
       store.set('blouse.sideBody', {
         backSeam: backSeam.length(),
@@ -451,6 +463,15 @@ function liningBase(sh, which) {
   const upperArm = paths.armholeFull.split(points.seamStart)[1]
   points.hem = points.seamHem
   paths.bodyBase = left.reverse().join(upperArm).line(points.s3CollarSplit).hide()
+  const raise = liningRaise(sh)
+  if (raise > 0) {
+    // As high at the seam as the side body's lining is there
+    const { levels } = store.get('blouse.back')
+    const seam = eased(left, levels, raise, Path).reverse()
+    const arm = eased(upperArm, levels, raise, Path)
+    paths.bodyBase = seam.join(arm).line(points.s3CollarSplit).hide()
+    store.set(`lining.${which}`, { seam: seam.length(), armhole: arm.length() })
+  }
   if (which === 'back') paths.saBase = paths.bodyBase.clone().join(paths.backCollar).hide()
 }
 
@@ -523,6 +544,23 @@ export function libraryPart({ name, from, after, options, lining = false, vent =
       if (lining && lining(options)) store.cutlist.addCut({ cut: 2, from: 'lining' })
       const v = vent(sh)
       if (v) sleeveVent(sh, from.name === 'library.topsleeve' ? 'ts' : 'us', v)
+      const raise = lining && lining(options) ? liningRaise(sh) : 0
+      if (raise > 0) {
+        // The cap's lower part and the top of the inner seam, up with the armhole's
+        const { Path, points, paths, sa } = sh
+        const e = store.get(['sleeve', 'edges'])
+        const { levels } = e
+        const top = from.name === 'library.topsleeve'
+        const [cap, inner] = top ? [e.capFront, e.tsInner] : [e.capUnder, e.usInner]
+        const arm = ['back', 'front'].map((half) => store.get(['sleeveArmhole', half]))
+        const bk = store.get('blouse.back', null)
+        const side = bk?.levels ? { levels: bk.levels, ends: [bk.lowerArm.end(), store.get('blouse.front').lowerArm.end()] } : null
+        const up = sleeveRaise({ arm, raise, caps: [e.capFront, e.capUnder], levels, side }, Path)
+        const [capL, innerL] = [eased(cap, levels, up, Path), eased(inner, levels, up, Path)]
+        const elbow = points[top ? 'tsInnerMark' : 'usInnerMark']
+        liningLine({ paths, sa }, capL.join(innerL.split(elbow)[0]))
+        store.set(`lining.${top ? 'topsleeve' : 'undersleeve'}`, { cap: capL.length() + (top ? e.capBack.length() : 0), inner: innerL.length() })
+      }
       return part
     },
   }

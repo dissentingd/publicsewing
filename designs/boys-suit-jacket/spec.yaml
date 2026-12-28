@@ -17,6 +17,7 @@ about:
   preview: usdaBoyC6 # the size of the pattern-pieces preview on its page (tools/preview.mjs)
 
 options:
+  liningEase: { pct: 0, menu: false } # so far on the suit jacket only
   shoulderPad: { menu: false } # the suit jacket's only
   # The simple sleeve only: the suit jacket's tailored cut hasn't been tried on this body
   sleeveCut: { dflt: simple, list: [simple], menu: false }

@@ -56,7 +56,7 @@ with a two-piece sleeve has it.
 4. Sew the A shoulder seams.
 5. Attach the collar at E to the gorges and back neck; sew the F facings and under collar, then turn the lapels and front edges.
 6. Sew the G front and H back sleeve seams and vents, then set the sleeves at D into the armholes, matching the top mark to the shoulder seam and the single, double and underarm marks; ease or shrink the fullness between the single and double marks.
-7. Make and attach the lining cut from the body pieces; finish the J body and sleeve hems.
+7. Make and attach the lining (cut the side body and sleeves again by the green dashed line); finish the J body and sleeve hems.
 8. Work the BH front buttonholes and attach buttons, including the sleeve buttons on the vents.
 
 ## Changes and what isn't modelled
@@ -88,6 +88,13 @@ The collar's curve and the tailored sleeve are inspired by Winifred Aldrich, *Me
 of turning the back of a collar so that it lies over its seam, and of an under sleeve that follows the armhole with the ease kept over the crown, and roughly how far the
 inner seam sits from the fold and how much it hollows at the elbow. The curves, the way each length is
 solved and the other proportions are our own.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm), cuts the lining higher under the arm, as on the [tailored
+jacket](../tailored-jacket/BRIEF.md), with about 3 mm more at each side body seam. The side body and sleeves carry a dashed line for it; the
+front and back linings are drafted with it. The jacket itself doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for
+Women's Wear*, 2015, in copyright); the drafting is ours.
 
 ## Shoulder pads (2026-12-28)
 

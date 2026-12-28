@@ -317,6 +317,8 @@ const twoPartSleeve = {
     if (tailored && !arm) throw new Error('two-part sleeve: the tailored cut needs the armhole (storeArmhole)')
     const e = tailored ? tailoredEdges(sh, arm) : simpleEdges(sh)
     marks(sh, e, arm)
+    // For a lining cut higher under the arm (lib/lining-ease.mjs): the edges, the underarm, the back seam's top and the elbow
+    store.set(['sleeve', 'edges'], { ...e, levels: { under: (tailored ? p.underarm : p.armCenter).y, pitch: p.backPitchPoint.y, foot: p.tsInnerMark.y } })
     paths.ts = e.tsOuter.clone().join(e.capBack).join(e.capFront).join(e.tsInner).line(p.tsWristRight).close().hide()
     paths.us = e.usOuter.clone().join(e.capUnder).join(e.usInner).line(p.usWristRight).close().hide()
     return part
