@@ -212,7 +212,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Bib overall [bib-overall] {FreeSewing: opal}
     - ● Coverall (boiler suit) [coverall, coverall.plain] _(Waist-seamed work coverall; queue M13)_
     - ◆ Romper {FreeSewing: otis} _(Listed at baby sizes; safety reviewed (designs/safety))_
-    - ● Infant sleepsuit [sleepsuit, sleepsuit.roomy] _(Cuffed version; infant safety review in designs/safety)_
+    - ● Infant sleepsuit [sleepsuit, sleepsuit.roomy, sleepsuit.footed] _(Cuffed, or with feet; infant safety review in designs/safety)_
     - ● Baby dungarees [baby-dungarees, baby-dungarees.short, baby-dungarees.roomy] _(Infant safety review in designs/safety)_
     - ◇ Snowsuit _(Lead: Aldrich 2009 snowsuits, after queue M10; at baby sizes, an infant safety review. Queue M29)_
     - ● Dungarees [dungarees, dungarees.simple] _(Queue M13; independent raised-back construction)_

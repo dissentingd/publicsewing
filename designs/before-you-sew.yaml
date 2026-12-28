@@ -883,6 +883,7 @@ designs:
     cloth: "Soft cotton jersey that springs back. For sleeping, check your country's safety rules for children's nightwear: some cloths aren't allowed."
     rib: stretch rib for the cuffs
     closures: [snaps made for baby clothes]
+    gather: "For feet, measure the baby's foot from heel to longest toe before you print, and buy a little non-slip cloth for the soles if the baby is standing."
     interface: [frontFacing, legFacing]
     stiffener: light iron-on interfacing
     wash: "**Wash and dry the cloth** at the temperature you'll wash the sleepsuit, before cutting. Rinse out any finish."

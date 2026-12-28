@@ -16,21 +16,21 @@
 
 sleepsuit:
   checklist: 1
-  date: 2026-12-03
-  by: project desk review
-  method: Read the draft and checked its default and roomy variant at all six baby and toddler sets; measured sleeve, side, gusset, cuff and opening lengths
+  date: 2026-12-28
+  by: Claude (desk review)
+  method: Read the design's code; drafted the default, roomy and footed variants and the feet's extremes at all six baby and toddler sets; measured sleeve, side, gusset, cuff, sole and opening lengths, and the soles against the foot sizes in Snyder 1975
   result: conditions
-  options: [babyCuffHeight, babyCuffStretch, babyLegLength, babyPlacketWidth, babySleeveEase, babySleeveLength, babyWristCuffHeight, babyWristCuffStretch, babyWristEase, bodyEase, legHemEase, nappyRoom, openingAboveHem, seatEase]
+  options: [babyCuffHeight, babyCuffStretch, babyFootLength, babyFootRoom, babyFootWidth, babyLegLength, babyPlacketWidth, babySleeveEase, babySleeveLength, babyWristCuffHeight, babyWristCuffStretch, babyWristEase, bodyEase, feet, legHemEase, nappyRoom, openingAboveHem, seatEase]
   findings:
     cords: No cords, drawstrings, ties or toggles.
     neck-and-head: The front snap facing opens from the neckline and continues down the inner leg; this is not a pullover neck. No hood.
-    fasteners: Snap positions are marked along the front and inner leg; the sewer selects and sets the snaps.
-    threads-and-openings: Drafted ankle and wrist ribs are shorter than their edges but at least as long as the measured ankle and wrist at all six baby sets and both variants.
-    changing: The front and inner-leg opening permits nappy changes without pulling the suit over the head.
+    fasteners: Snap positions are marked along the front and inner leg; the sewer selects and sets the snaps. On the footed variant they are no more than 48 mm apart down the leg.
+    threads-and-openings: Drafted ankle and wrist ribs are shorter than their edges but at least as long as the measured ankle and wrist at all six baby sets. With feet, the default sole is at least 13% longer than the median foot at each set, the leg is loose at the ankle, and it reaches the floor with 5% of the chest to spare. The foot's seam runs all round the toes, inside.
+    changing: The front and inner-leg opening permits nappy changes without pulling the suit over the head. It stops above the feet.
   instructions:
     fasteners: Use snaps sold for infant clothing; set through the folded facing and interfacing with the proper tool, then pull-test each snap. Add no loose trim.
-    threads-and-openings: Secure and trim every thread end. Check inside sleeves, cuffs and legs before wear; a cuff should not leave pressure marks.
-    sleep: This unsewn draft has not been checked against regulatory tight-fit dimensions. For sizes above 9 months, use fabric that meets the applicable sleepwear flammability requirements unless a finished garment is independently verified and labeled as tight-fitting. Avoid overheating and keep the head uncovered.
+    threads-and-openings: Secure and trim every thread end. Check inside sleeves, cuffs and legs before wear; a cuff should not leave pressure marks. With feet, turn them inside out and check for loose threads before every wear, since one can wind round a toe. Stop using the suit once the toes reach the end. Bare or gripping soles are safer than these once a baby stands, so use a non-slip cloth for them, or make the cuffed suit.
+    sleep: This unsewn draft has not been checked against regulatory tight-fit dimensions. For sizes above 9 months, use fabric that meets the applicable sleepwear flammability requirements unless a finished garment is independently verified and labeled as tight-fitting. Avoid overheating, feet included, and keep the head uncovered.
 
 baby-dungarees:
   checklist: 1

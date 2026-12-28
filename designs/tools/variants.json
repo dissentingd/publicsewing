@@ -3,7 +3,7 @@
   "cowl-top": {"default": {}, "plain": {"cowlHeight": 0.4, "cowlFullness": 0.15}, "deeper": {"cowlHeight": 0.75, "cowlFullness": 0.45}},
   "coverall": {"default": {}, "thigh": {"fitThigh": true, "thighEase": 0.2}, "plain": {"breastPocket": false}, "roomy": {"chestEase": 0.22, "seatEase": 0.2, "lengthBelowWaist": 0.35}},
   "dungarees": {"default": {}, "plain": {"bibPocket": false, "seatPockets": false}, "simple": {"bibPocket": false, "seatPockets": false}, "roomy": {"seatEase": 0.2, "waistEase": 0.2, "dungareeBackHeight": 0.3}},
-  "sleepsuit": {"default": {}, "plain": {"seatEase": 0, "babyLegLength": 0.8}, "roomy": {"seatEase": 0.1, "babyLegLength": 0.95}},
+  "sleepsuit": {"default": {}, "plain": {"seatEase": 0, "babyLegLength": 0.8}, "roomy": {"seatEase": 0.1, "babyLegLength": 0.95}, "footed": {"feet": true}},
   "baby-dungarees": {"default": {}, "short": {"trouserLength": 0.62, "hemRoom": 0.7}, "roomy": {"bodyRoom": 0.4, "nappyRoom": 0.38, "seatRoom": 0.22, "hemRoom": 0.65}, "plain": {"bibPocket": false, "strapWidth": 0.09}},
   "joggers": {"default": {}, "plain": {"pockets": false}, "apart": {"ankleLength": 0.88, "legTaper": 0.2, "ankleEase": 0.35, "ribStretch": 0.22, "sidePocketTop": 0.15, "sidePocketLength": 0.7}},
   "bar-vest": { "default": {}, "sleeved": { "sleeves": true }, "plain": { "sleeves": true, "pockets": false, "collarHeight": 0, "buttons": 4 } },

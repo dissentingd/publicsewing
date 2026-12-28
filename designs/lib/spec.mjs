@@ -87,7 +87,7 @@ import { babyDungareeBodyPart, babyDungareeFacingPart } from './baby-dungarees.m
 import { pleatedPanelPart } from './pleated-dress.mjs'
 import { knitDressPanelPart } from './knit-dress.mjs'
 import { knitSkirtPart } from './knit-skirt.mjs'
-import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
+import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitSolePart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
 import { knitPlacketPart, frontBandPart } from './placket.mjs'
 import { draftBodiceNeck, draftBodiceWaist, draftDressWaist, draftBodiceHip, draftBodiceSleeve, draftElbowSleeve, draftSleeveHead, draftBodiceSlit, draftWrapFront, draftPrincessDress, draftStraplessPanel, draftHalterBodice, dressSkirtPart } from './bodice.mjs'
 import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularLayout, circularPart, draftTunicLayout, tunicPart } from './skirt.mjs'
@@ -281,6 +281,7 @@ const factories = {
   babySuitSleeve: (p, ctx) => babySuitSleevePart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitGusset: (p, ctx) => babySuitGussetPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitCuff: (p, ctx) => babySuitCuffPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
+  babySuitSole: (p, ctx) => babySuitSolePart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitWristCuff: (p, ctx) => babySuitWristCuffPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitFrontFacing: (p, ctx) => babySuitFrontFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
   babySuitLegFacing: (p, ctx) => babySuitLegFacingPart({ name: p.name, nr: p.nr, options: ctx.options(p), after: ctx.after(p) }),
