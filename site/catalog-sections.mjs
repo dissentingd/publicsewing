@@ -46,7 +46,7 @@ export const designGroups = [
   { id: 'dresses-one-pieces', label: 'Dresses & one-pieces', image: 'shirtwaist-dress', was: ['one-piece'], sections: [
     section('dresses', 'Dresses',
       part('shaped-dresses', 'Fitted', `fitted-dress fitted-kameez halter-dress knit-dress princess-dress sasha sophie strapless-dress wrap-dress`),
-      part('relaxed-dresses', 'Loose', `childs-dress dungaree-dress frock kaftan kalidar-kurta kameez kimono-dress pinafore shift-dress smocked-dress t-shirt-dress`),
+      part('relaxed-dresses', 'Loose', `childs-dress dungaree-dress frock kaftan kalidar-kurta kameez kimono-dress pinafore pleated-dress shift-dress smocked-dress t-shirt-dress`),
       part('shirt-dresses', 'Shirt dresses', `shirt-dress shirtwaist-dress`)),
     list('overalls-jumpsuits', 'Overalls & jumpsuits', `bib-overall coverall dungarees jumpsuit opal openpattern-tuta-jumpsuit-thayaht-1920 overall-pants`),
     list('baby-one-pieces', 'Baby', `onyx otis sleepsuit`),

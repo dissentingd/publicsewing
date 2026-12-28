@@ -169,9 +169,14 @@ export function draftYokeSide(sh, side) {
       if (side === 'front') {
         y = shape === 'boat' ? hps.y + (neckAtFold.y - hps.y) * 0.35 : Math.max(neckAtFold.y, hps.y + points.armhole.y * dropBy)
       }
+      // `backNeckDrop` (a design option, x the neck point to the chest line): a square back neck to go with the front's
+      const squareBack = side === 'back' && shape === 'square' && 'backNeckDrop' in options
+      if (squareBack) y = Math.max(neckAtFold.y, hps.y + points.armhole.y * options.backNeckDrop)
+      // (such a yoke is a band under the neck, back and front: some of its depth is always left)
+      if ('backNeckDrop' in options) y = Math.max(neckAtFold.y, Math.min(y, yokeY * 0.76))
       neckAtFold = new Point(0, y)
       const k = 0.55
-      if (side === 'front' && shape === 'square') neck = new Path().move(hps.clone()).line(new Point(hps.x, y)).line(neckAtFold)
+      if ((side === 'front' && shape === 'square') || squareBack) neck = new Path().move(hps.clone()).line(new Point(hps.x, y)).line(neckAtFold)
       else if (side === 'front' && shape === 'v') neck = new Path().move(hps.clone()).line(neckAtFold)
       else {
         // Leave the neck point square to the shoulder, so a shallow neck doesn't meet it at a spike
