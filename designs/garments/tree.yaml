@@ -105,6 +105,7 @@ nodes:
   painters: { name: Painter's jacket, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch, cuff-barrel], designs: [painters-jacket] }
   field: { name: Field jacket, parent: work-jackets, traits: [body-box-darted, closure-buttons, pocket-patch-flap, belt], designs: [field-jacket, hunting-coat] }
   tunic-military: { name: Military tunic, parent: work-jackets, traits: [body-three-piece, collar-stand, sleeve-two-piece, pocket-welt], designs: [military-tunic] }
+  service-frock-t: { name: Service frock, parent: work-jackets, traits: [body-three-piece, collar-notched, sleeve-two-piece, waist-seam, pocket-patch-flap, vent-back, lining], designs: [service-frock], variants: [service-frock.plain-cuffs, service-frock.long], note: "The front only is cut at the waist" }
   scout: { name: Scout coat, parent: work-jackets, traits: [body-three-piece, collar-turndown, pocket-patch-flap], designs: [scout-coat] }
   denim-jacket-t: { name: Denim (trucker) jacket, parent: work-jackets, traits: [body-boxy, yoke-front, yoke-shirt-back, tucks, pocket-patch-flap, waistband-jacket, cuff-barrel, collar-turndown], note: "Queue 47, our design", freesewing: [devon] }
   casual-jackets: { name: Casual jackets, parent: jackets }

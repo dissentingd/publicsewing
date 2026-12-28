@@ -275,6 +275,13 @@ designs:
     cloth: "A firm cotton twill or drill, or a hard-wearing wool."
     trial: "**Make a muslin.** The body and the two-piece sleeves fit closely, so try them in cheap cloth first."
     scrap: "Make one whole welt pocket in spare cloth before you cut into the fronts."
+  service-frock:
+    family: jacket
+    cloth: "A firm wool serge or barathea, a heavy cotton drill, or a hard-wearing wool blend. It has to hold a pressed pleat."
+    closures: ["{buttons} for the front", "matching ones for the four pockets, the straps and the cuff flaps"]
+    trial: "**Make a muslin** of the body, with the darts and the waist seam sewn, and one sleeve. Check that the waist seam sits at your waist before you cut the cloth."
+    mark: "Copy the notches, the darts, the pockets' places, and every fold line on the pockets. Mark which edge of each front skirt goes to the front."
+    scrap: "Make one bellows pocket in spare cloth: the corners take practice."
   scout-coat:
     family: work-coat
     noun: jacket

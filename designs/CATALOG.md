@@ -31,6 +31,7 @@ none has been sewn yet.
 | `hunting-coat` | Belted field coat with an action-pleated back | Simons 1918 |
 | `norfolk-jacket` | Belted jacket with yokes front and back, pleats from the yokes to the waist, flapped patch pockets and a back vent | Simons 1922 |
 | `military-tunic` | Fitted tunic, two-piece sleeve, standing collar | Simons 1918 |
+| `service-frock` | 1914 officer's jacket with a waist-seamed front, sprung skirt and bellows pockets | Vincent 1914 (*The Gentleman's Tailor*, October 1914) |
 | `scout-coat` | Fitted three-piece jacket buttoned to the neck, a turned-down collar, four large flapped patch pockets | Simons 1922 |
 | `boys-work-coat` | The chore coat for children's sizes | Simons 1918 |
 | `barbers-coat` | White service coat | Simons 1918 |

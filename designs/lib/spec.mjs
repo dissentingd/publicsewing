@@ -39,6 +39,7 @@ import { applyRaglan, raglanSleevePart, raglanBackSleevePart } from './raglan.mj
 import { draftGatheredRaglan, draftScoopedNeck, gatheredSleevePart } from './gathered-raglan.mjs'
 import { backYokeCut, backPanelPart, frontYokeCut, frontPanelPart } from './panels.mjs'
 import { hoodPart } from './hood.mjs'
+import { serviceFrontPart, serviceLiningPart, bellowsPocketPart, serviceFlapPart } from './service-front.mjs'
 import {
   draftBody3Back,
   draftBody3Front,
@@ -584,6 +585,12 @@ const factories = {
   fly: (p, ctx) => flyPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, width: (sh) => evaluate(p.width ?? 1.5, lookupIn(sh, ctx.block, {})), enabled: enabledBy(p.if) }),
   sideBody: (p, ctx) =>
     sideBodyPart({ name: p.name, after: ctx.after(p), nr: p.nr, lining: p.lining === undefined ? false : enabledBy(p.lining) }),
+  // A three-piece front cut at the waist, its lining, and a service frock's pockets (lib/service-front.mjs); `from` is the
+  // hidden whole front, or its whole lining; sizes in `let`
+  serviceFront: (p, ctx) => serviceFrontPart({ name: p.name, from: ctx.parts[p.from], after: ctx.after(p), panel: p.panel, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  serviceLining: (p, ctx) => serviceLiningPart({ name: p.name, from: ctx.parts[p.from], after: ctx.after(p), panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  bellowsPocket: (p, ctx) => bellowsPocketPart({ name: p.name, after: ctx.after(p), key: p.key, nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if) }),
+  serviceFlap: (p, ctx) => serviceFlapPart({ name: p.name, after: ctx.after(p), key: p.key, nr: p.nr, label: p.label, cut: p.cut, pointed: p.pointed, enabled: enabledBy(p.if) }),
   // A three-piece body's lining (lib/body3.mjs): as frontLining and backLining; the front's
   // `pocket` is an inside breast pocket's opening length (0: none)
   body3FrontLining: (p, ctx) =>
@@ -811,6 +818,8 @@ export function designFromSpec(spec) {
       // site's size picker gives a design only those it declares
       if (p.measurements) parts[key].measurements = [...new Set([...(parts[key].measurements ?? []), ...p.measurements])]
       if (p.options) parts[key].options = { ...parts[key].options, ...ctx.options(p) }
+      // Drawn for other pieces to be cut from, and not itself
+      if (p.hide) parts[key].hide = p.hide
       continue
     }
     const ops = (p.ops ?? []).map((entry) => {
