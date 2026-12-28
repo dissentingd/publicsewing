@@ -16,7 +16,6 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Tie or bow collar (`collar-tie`) | gap | 1 |  |  | Tie-neck blouse |
 | Bias-cut tie with interlining (`flat-bias-tie`) | gap | 1 |  | trayvon, benjamin | Ascot and cravat |
 | Split neck (a slit at CF) (`neck-split`) | partial | 1 |  |  | Tunic top |
-| Ruffled collar or jabot (`collar-ruffle`) | gap | 0 |  |  |  |
 | Hat crown (`headwear-panels`) | gap | 0 |  | florent, holmes |  |
 | Keyhole neck (`neck-keyhole`) | gap | 0 |  |  |  |
 | Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap | 0 | M45 |  |  |
@@ -179,7 +178,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◇ Pareu _(Record island, fabric dimensions and wrapping method)_
 - **Whole body (one piece)**
   - **Dresses**
-    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
+    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.frill, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
     - ● Tent dress [shift-dress.tent]
     - ● Shirtwaist dress [shirtwaist-dress]
     - ● Kimono-sleeve dress [kimono-dress]
@@ -187,7 +186,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Child's dress [childs-dress, childs-dress.yoked, childs-dress.flat-collar]
     - ● Sheath dress [fitted-dress.sheath] _(Ours has a waist seam; a true sheath carries its darts through with none)_
     - ◆ Fit-and-flare dress {FreeSewing: sasha}
-    - ● Fitted dress with a waist seam [fitted-dress]
+    - ● Fitted dress with a waist seam [fitted-dress, fitted-dress.darted-sleeve-head]
     - ● Wrap dress [wrap-dress, wrap-dress.sleeveless]
     - ● Empire-waist dress [fitted-dress.empire] _(Direct underbust skirt join; no separate midriff)_
     - ● Drop-waist dress [fitted-dress.dropped] _(Gathered skirt below an extended darted bodice)_
@@ -407,7 +406,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Shawl collar (`collar-shawl`) | covered | `shawl`, `jacketLayout.shawl` | mackinaw, fitted-jacket |  |
 | Storm (funnel) collar (`collar-storm`) | covered | `jacketLayout.closed`, `collar` | womens-peacoat, three-piece-long-coat, winter-coat |  |
 | Tie or bow collar (`collar-tie`) | gap |  |  |  |
-| Ruffled collar or jabot (`collar-ruffle`) | gap |  |  |  |
+| Ruffled collar or jabot (`collar-ruffle`) | covered: A frill cut in a curve; no gathered ruffle or jabot | `frill` | shift-dress |  |
 | Hood (`hood`) | covered | `hood` | anorak, windbreaker |  |
 
 ### Closures

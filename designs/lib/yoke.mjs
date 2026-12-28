@@ -10,7 +10,7 @@ import { stripGrain } from './grain.mjs'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { shortenForCuff, cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
-import { bellSleeve, capSleeve, capSleeveStart, turnBackCuff } from './sleeve-shapes.mjs'
+import { bellSleeve, capSleeve, capSleeveStart, ringSlice, turnBackCuff } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
 export const yokeOptions = {
@@ -1037,6 +1037,53 @@ export function flatCollarPart({ name, after, nr, size, enabled = () => true }) 
         store.cutlist.setCut([{ cut: 2, from: 'fabric', onFold: true }, { cut: 1, from: 'interfacing', onFold: true }])
       }
       title(macro, { at: points.shoulderNeck.shiftFractionTowards(points.shoulderOuter, 0.5), nr, title: 'flatCollar', scale: 0.25 })
+      return part
+    },
+  }
+}
+
+/**
+ * A frilled collar on a yoke garment's neck, cut in a curve: smooth where it's sewn, rippling at its free edge, with
+ * no gathers. A flat collar's outer edge is longer than the neck by its width times the neck's own turn; the frill's
+ * is longer than that by `ripple` (a share). It's cut as rings' slices, each half of the neck in as many equal
+ * pieces as keep a slice under `most` of a turn, and joined end to end. `size(sh)` gives { width, ripple }. One layer.
+ * Store: `yoke.frill` { neck, target, flat, free (the whole frill's), pieces, angle }.
+ */
+export function frillPart({ name, after, nr, size, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: (sh) => {
+      const { paths, Path, Point, points, snippets, Snippet, store, sa, macro, options, part } = sh
+      if (!enabled(options)) return part.hide()
+      const { width, ripple } = size(sh)
+      const [b, f] = [store.get('yoke.back'), store.get('yoke.front')]
+      const half = b.neck + f.neck
+      // How far the half neck turns, CB to CF, with the shoulders sewn: from square to CB to square to CF, less the
+      // slope of the two shoulders, and less what a V falls short of square at CF
+      const slope = (y) => Math.abs((Math.atan2(y.shoulderTip.y - y.neckPath.start().y, y.shoulderTip.x - y.neckPath.start().x) * 180) / Math.PI)
+      const end = f.neckPath.end()
+      const before = f.neckPath.shiftAlong(f.neckPath.length() - 1)
+      const short = Math.abs((Math.atan2(end.y - before.y, before.x - end.x) * 180) / Math.PI)
+      const turn = ((180 - slope(b) - slope(f) - short) * Math.PI) / 180
+      const flat = half + width * turn
+      const free = flat * (1 + ripple)
+      const most = 0.8 * 2 * Math.PI
+      const n = Math.max(1, Math.ceil((free - half) / width / most))
+      const c = ringSlice({ sewn: half / n, free: free / n, depth: width }, { Path, Point })
+      paths.seam = c.outline.clone().close().addClass('fabric')
+      paths.neck = c.sewn.clone().hide()
+      paths.free = c.free.clone().hide()
+      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+      Object.assign(points, { sewnLeft: c.sewn.start(), sewnRight: c.sewn.end(), freeLeft: c.free.start(), freeRight: c.free.end() })
+      // The shoulder seam, on the slice it falls in when there is only one to a half
+      if (n === 1) snippets.shoulder = new Snippet('notch', c.sewn.shiftAlong(b.neck))
+      const [low, high] = [c.sewn.shiftFractionAlong(0.5), c.free.shiftFractionAlong(0.5)]
+      macro('grainline', { from: new Point(0, low.y - width * 0.12), to: new Point(0, high.y + width * 0.12) })
+      points.titleAt = c.sewn.shiftFractionAlong(0.3).shiftFractionTowards(c.free.shiftFractionAlong(0.3), 0.5)
+      title(macro, { at: points.titleAt, nr, title: 'frill', scale: 0.25 })
+      store.set('yoke.frill', { neck: c.sewn.length() * n, target: half, flat, free: c.free.length() * n, pieces: 2 * n, angle: c.angle })
+      store.cutlist.setCut({ cut: 2 * n, from: 'fabric' })
       return part
     },
   }

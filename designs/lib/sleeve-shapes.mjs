@@ -114,18 +114,14 @@ export function capSleeve(cap, { start, length, tip }, { Path, Point }) {
 }
 
 /**
- * A turn-back cuff: turned up, it lies on the bottom of the sleeve, so it's cut to that band of it. A slice of a
- * ring, square at its ends: the sewn edge as long as the sleeve's hem (`hem`), the free edge as the sleeve is
- * round there, `hem - widening * depth`, and looser by `stand` (a share) to lie over the sleeve's own thickness. It
- * bends one way on a sleeve that tapers to its hem, the other on one that flares, and is a straight strip on
- * neither. Sewn edge below, its middle at 0,0. Returns { outline, sewn, free (paths, left to right), top, angle }
+ * A slice of a ring, square at its ends: one edge `sewn` long, the other `free`, `depth` apart. Straight if they're
+ * equal. Sewn edge below, its middle at 0,0. Returns { outline, sewn, free (paths, left to right), angle }
  */
-export function turnBackCuff({ hem, widening, depth, stand = 0 }, { Path, Point }) {
-  const top = (hem - widening * depth) * (1 + stand)
-  const angle = (top - hem) / depth // radians, + when the free edge is the longer
-  const edge = (up, length) => {
-    if (Math.abs(angle) < 1e-3) return new Path().move(new Point(-length / 2, -up)).line(new Point(length / 2, -up))
-    const r = hem / angle
+export function ringSlice({ sewn: length, free: other, depth }, { Path, Point }) {
+  const angle = (other - length) / depth // radians, + when the free edge is the longer
+  const edge = (up, own) => {
+    if (Math.abs(angle) < 1e-3) return new Path().move(new Point(-own / 2, -up)).line(new Point(own / 2, -up))
+    const r = length / angle
     const at = (t) => new Point((r + up) * Math.sin(t), r - (r + up) * Math.cos(t))
     const n = Math.ceil(Math.abs(angle) / 0.6)
     const step = angle / n
@@ -138,8 +134,81 @@ export function turnBackCuff({ hem, widening, depth, stand = 0 }, { Path, Point 
     }
     return path
   }
-  const [sewn, free] = [edge(0, hem), edge(depth, top)]
+  const [sewn, free] = [edge(0, length), edge(depth, other)]
   // The free edge back to its start, down the end, along the sewn edge, up the other end
-  const outline = free.reverse().line(sewn.start()).join(sewn).line(free.end())
-  return { outline, sewn, free, top, angle }
+  return { outline: free.reverse().line(sewn.start()).join(sewn).line(free.end()), sewn, free, angle }
+}
+
+/**
+ * A turn-back cuff: turned up, it lies on the bottom of the sleeve, so it's cut to that band of it. A slice of a
+ * ring: the sewn edge as long as the sleeve's hem (`hem`), the free edge as the sleeve is round there,
+ * `hem - widening * depth`, and looser by `stand` (a share) to lie over the sleeve's own thickness. It bends one way
+ * on a sleeve that tapers to its hem, the other on one that flares, and is a straight strip on neither. As
+ * `ringSlice`, with `top` the free edge's length.
+ */
+export function turnBackCuff({ hem, widening, depth, stand = 0 }, tools) {
+  const top = (hem - widening * depth) * (1 + stand)
+  return { ...ringSlice({ sewn: hem, free: top, depth }, tools), top }
+}
+
+/**
+ * A darted sleeve head: the cap raised between its two notches (`right` and `left`, on the cap, which runs right to
+ * left) until it's `intake` longer, and that length taken out again by `count` darts fanned over the crown. Sewn, the
+ * cap is as long as it was, so it fits the same armhole and stands up at the shoulder. Below the notches nothing
+ * moves. The middle of the fan is where `tip` was. Each dart runs square to the cap, up to `length` deep, its sides equal.
+ * Returns { cap, darts: [{ right, left, mid, tip }], length, raise, spacing (between darts, sewn) }
+ */
+export function dartedHead(cap, { right, left, tip, intake, count, length }, { Path, Point }) {
+  const run = sample(cap)
+  const nearest = (p) => run.reduce((m, q, i) => (Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(run[m].x - p.x, run[m].y - p.y) ? i : m), 0)
+  const [from, to] = [nearest(right), nearest(left)]
+  const measure = (pts, a = 0, b = pts.length - 1) => {
+    let d = 0
+    for (let i = a; i < b; i++) d += Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y)
+    return d
+  }
+  // The crown lifted level, which keeps it broad, and eased down to each notch in the cap's own direction
+  const ramp = 0.45
+  const lifted = (raise) =>
+    run.map((q, i) => {
+      if (i <= from || i >= to) return q
+      const t = Math.min(1, Math.max(0, (run[from].x - q.x) / (run[from].x - run[to].x)))
+      const u = Math.min(1, Math.min(t, 1 - t) / ramp)
+      return { x: q.x, y: q.y - raise * u * u * (3 - 2 * u) }
+    })
+  const was = measure(run)
+  let [lo, hi] = [0, 3 * intake + 50]
+  for (let i = 0; i < 50; i++) {
+    const mid = (lo + hi) / 2
+    if (measure(lifted(mid)) - was < intake) lo = mid
+    else hi = mid
+  }
+  const up = lifted(lo)
+  const at = (d) => {
+    for (let i = 0; i < up.length - 1; i++) {
+      const s = Math.hypot(up[i + 1].x - up[i].x, up[i + 1].y - up[i].y)
+      if (d <= s) return new Point(up[i].x + ((up[i + 1].x - up[i].x) * d) / s, up[i].y + ((up[i + 1].y - up[i].y) * d) / s)
+      d -= s
+    }
+    return new Point(up.at(-1).x, up.at(-1).y)
+  }
+  // Placed along the sewn cap, then with the darts before each one opened
+  const width = intake / count
+  const crown = measure(run, from, to)
+  const spacing = (0.42 * crown) / (count - 1)
+  const middle = measure(run, 0, nearest(tip))
+  const fan = (deep) => Array.from({ length: count }, (_, i) => {
+    const start = middle + (i - (count - 1) / 2) * spacing + i * width
+    const [r, l] = [at(start), at(start + width)]
+    const mid = r.shiftFractionTowards(l, 0.5)
+    return { right: r, left: l, mid, tip: mid.shift(r.angle(l) + 90, deep) }
+  })
+  // Shorter where their points would otherwise crowd together, or pass each other, on a round crown: each stays
+  // ahead of the last, along the cap, by a good part of the space between the darts
+  let deep = length
+  let darts = fan(deep)
+  const ahead = (a, b) => ((b.tip.x - a.tip.x) * (b.mid.x - a.mid.x) + (b.tip.y - a.tip.y) * (b.mid.y - a.mid.y)) / a.mid.dist(b.mid)
+  const crowded = () => darts.some((d, i) => i && ahead(darts[i - 1], d) < 0.4 * spacing)
+  while (crowded() && deep > 0.25 * length) darts = fan((deep *= 0.95))
+  return { cap: smooth(up, directions(up), 6, { Path, Point }), darts, length: deep, raise: lo, spacing }
 }

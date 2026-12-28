@@ -24,6 +24,8 @@ about:
 
 options:
   turnBackCuffs: { menu: false } # the shift dress's only
+  frillWidth: { menu: false }
+  frillRipple: { menu: false }
   turnBackDepth: { menu: false }
   turnBackStand: { menu: false }
   chestEase: { pct: 12 }

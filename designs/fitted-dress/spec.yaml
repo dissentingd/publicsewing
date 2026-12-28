@@ -29,6 +29,11 @@ options:
   sleeveShape: { dflt: straight, list: [straight, elbow], menu: style }
   elbowBend: { deg: 6, min: 2, max: 10, menu: fit }
   elbowDart: { pct: 34, min: 25, max: 42, menu: fit } # x the sleeve's width at the elbow
+  # A darted sleeve head, standing up at the shoulder (lib/bodice.mjs, sleeveHead); the numbers are ours
+  sleeveHead: { dflt: smooth, list: [smooth, darted], menu: style }
+  headFullness: { pct: 9, min: 5, max: 14, menu: style } # x the sleeve's cap: taken in by the darts
+  headDarts: { count: 5, min: 3, max: 7, menu: style }
+  headDartLength: { pct: 8, min: 5, max: 11, of: shoulderToWrist, menu: style } # about 5 cm
   skirtStyle: { dflt: aline, list: [gathered, straight, aline], menu: style }
   skirtLength: { pct: 45, min: 25, max: 85, of: waistToFloor, menu: style } # to the knee
   dressJoinShift: { pct: 0, min: -12, max: 70, of: waistToSeat, menu: style, description: 'Move the skirt join from the natural waist: negative raises it below the bust; positive drops it toward the seat.' }
@@ -73,9 +78,11 @@ pieces:
     from: bella.sleeve
     hide: tree
     if: sleeves
-    options: [sleeves, sleeveShape, elbowBend, elbowDart]
+    options: [sleeves, sleeveShape, elbowBend, elbowDart, sleeveHead, headFullness, headDarts, headDartLength]
+    measurements: [shoulderToWrist]
     optionalMeasurements: [shoulderToElbow]
     ops:
+      - sleeveHead: { if: sleeveHead == 'darted', fullness: headFullness, count: headDarts, length: shoulderToWrist * headDartLength }
       - elbowSleeve: { if: sleeveShape == 'elbow', bend: elbowBend, dart: elbowDart, elbowAt: 0.57 }
       - brand: { nr: 5, title: sleeve }
   skirtFront:
@@ -153,6 +160,10 @@ variants:
     name: Long sleeves
     description: "Close sleeves to the wrist that bend with the arm: a small dart at each elbow brings the forearm forward."
     options: { sleeves: true, sleeveShape: elbow }
+  darted-sleeve-head:
+    name: Darted sleeve heads
+    description: "Long sleeves that stand up at the shoulder, shaped by five small darts fanned over the top of each one."
+    options: { sleeves: true, sleeveShape: elbow, sleeveHead: darted }
   empire:
     name: Empire-waist dress
     description: A gathered skirt joined directly to the bodice below the bust.
@@ -174,7 +185,7 @@ patternMap:
     BD: { name: binding, key: bind the edge with a bias strip, or face it with a lining }
   # skirt corners named by lib/bodice.mjs dressSkirtPart: waistCentre, waistSide, hemSide, hemCentre, dartTip, dartLegMid
   codes:
-    D: { name: darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }, { part: sleeve, point: elbowDartLegMid, optional: true }] }
+    D: { name: darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }, { part: sleeve, point: elbowDartLegMid, optional: true }, { part: sleeve, point: headDart0Tip, optional: true }] }
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
     N: { name: neckline binding, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [armhole, sideHem] }, { part: back, between: [armhole, waistSide] }, { part: skirtFront, between: [waistSide, hemSide] }, { part: skirtBack, between: [waistSide, hemSide] }] }

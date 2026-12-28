@@ -3,6 +3,7 @@
 import { sleeveGrain } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
 import { polygonPart } from './flat.mjs'
+import { dartedHead } from './sleeve-shapes.mjs'
 
 /**
  * Reshape a Bella back or front neckline. The neck is widened along the shoulder by `widen` (mm,
@@ -564,6 +565,29 @@ export function draftBodiceSleeve(sh, { length = 0, hem = 2.5 }) {
     underarm: [points.wristLeft.dist(points.bicepsLeft), points.wristRight.dist(points.bicepsRight)],
     hem: points.wristLeft.dist(points.wristRight),
   })
+}
+
+/**
+ * Bella's sleeve with a darted head (lib/sleeve-shapes.mjs, `dartedHead`): `fullness` (x the cap) more cap, taken in by
+ * `count` darts `length` deep over the crown. Before `elbowSleeve`, which keeps the cap it's given. The sleeve's
+ * length is still measured from the block's own cap. Stores `bodice.sleeveHead` { intake, raise, spacing, legs }.
+ */
+export function draftSleeveHead(sh, { fullness, count, length }) {
+  const { points, paths, snippets, Path, Point, store, macro } = sh
+  const intake = paths.sleevecap.length() * fullness
+  // No deeper than the cap above its notches allows
+  const deep = Math.min(length, 0.75 * (Math.max(snippets.frontNotch.anchor.y, snippets.backNotch.anchor.y) - points.sleeveTip.y))
+  const head = dartedHead(paths.sleevecap, { right: snippets.frontNotch.anchor, left: snippets.backNotch.anchor, tip: points.sleeveTip, intake, count, length: deep }, { Path, Point })
+  paths.sleevecap = head.cap
+  draftBodiceSleeve(sh, { hem: 1 })
+  head.darts.forEach((d, i) => {
+    points[`headDart${i}Right`] = d.right
+    points[`headDart${i}Left`] = d.left
+    points[`headDart${i}Tip`] = d.tip
+    paths[`headDart${i}`] = new Path().move(d.right).line(d.tip).line(d.left).attr('class', 'fabric help')
+  })
+  macro('rmvd', 'hFull') // measured to the block's own cap
+  store.set('bodice.sleeveHead', { intake, raise: head.raise, spacing: head.spacing, length: head.length, legs: head.darts.map((d) => [d.right.dist(d.tip), d.left.dist(d.tip)]) })
 }
 
 /**
