@@ -72,7 +72,7 @@ pieces:
             depth: chest * kimonoDepth
             angleBack: kimonoAngleBack
             angleFront: kimonoAngle
-            gusset: { if: gusset, size: chest * gussetSize, open: gussetOpening }
+            gusset: { if: gusset, size: chest * gussetSize, open: gussetOpening, least: biceps * 1.2 }
           welts:
             breast:
               if: breastPocket

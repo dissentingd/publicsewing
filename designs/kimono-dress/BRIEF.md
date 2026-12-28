@@ -42,8 +42,8 @@ measurements; this one drafts from the wearer's.
 ## Changes and what isn't modelled
 - **Buttoned down the front bodice**, not a CF neck slit with facings: the template's front
   opening, so the dress goes on without pulling over the head.
-- **No gusset.** Pivnick's fitted, gusseted kimono (pp. 183–192) isn't built; `kimonoDepth` and
-  `bicepsEase` give the arm its room.
+- **No gusset by default:** `kimonoDepth` and `bicepsEase` give the arm its room. Pivnick's fitted, gusseted
+  kimono (pp. 183–192) is the "Close sleeves" variant (below).
 - **The back's waist pleats and the front's gathers** are one thing here: the skirt is gathered
   into a plain bodice.
 - **The patch pockets** aren't drafted.
@@ -53,21 +53,40 @@ measurements; this one drafts from the wearer's.
 
 ## Pieces
 Front bodice with sleeve (cut 2), back bodice with sleeve (on the fold), front and back skirt (on
-the fold), collar.
+the fold), collar. With `gusset`, the underarm gusset (**9**, cut 2).
 
 ## Construction
-1. Sew the A shoulder and overarm seams in one, then the B underarm and bodice side seams in one, clipping the rounded corner.
-2. Attach the collar at D to the neckline and face the Z front opening with its stand.
-3. Join the skirt side seams, gather its top and sew it at Y to the bodice waist.
-4. Finish the cut-on sleeve hems and the H skirt hem; work buttons and buttonholes down the front.
+1. Sew the A shoulder and overarm seams in one, then the B underarm and bodice side seams in one, clipping the rounded corner. For the gusset, sew the underarm and the side as two seams instead, each stopping at its notch short of the corner.
+2. For the gusset, press a small square of thin fabric or interfacing over each slit's tip, then cut the slits to the tip. Set gusset **9** in along the G dotted lines, one side at a time: its two sharper corners at the slits' tips, the other two at the side seam and the sleeve's seam. Start and stop at each corner; at a tip the slit's allowance narrows to a thread or two.
+3. Attach the collar at D to the neckline and face the Z front opening with its stand.
+4. Join the skirt side seams, gather its top and sew it at Y to the bodice waist.
+5. Finish the cut-on sleeve hems and the H skirt hem; work buttons and buttonholes down the front.
 
 ## Checks
 `test/kimono-dress.test.mjs`: the yoke checks at every size (shoulder, side and underarm seams,
 collar against neckline), plus the overarm seam, a hem that goes round the arm, and the hem's
-under corner clear of the side seam, on default, long and short back-opening variants.
+under corner clear of the side seam, on default, long and short back-opening variants, and the close sleeves with their gusset at
+its default, largest and smallest.
 
 ## Collar curve (2026-12-26)
 Ours. The collar's outer edge was no longer than its neck edge, so it stood up instead of falling over its seam. It now
 turns `fallCurve` 20 degrees from CB to the front; 0 gives the source's slight curve. Checked by its lengths only: not
 draped or sewn. Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in
 copyright, the maintainer's own copy: the method only.
+
+## Close sleeves with a gusset (2026-12-28)
+
+`gusset`, off by default, is Pivnick's fitted kimono sleeve (Chapter XIV, pp. 183–191, Figures 31–43). The "Close sleeves" variant turns it
+on, with sleeves 72% of the way from shoulder to wrist, at 42° below level, their underarm 4% of the chest below the armhole.
+
+- **What Pivnick gives:** a line slashed from the bodice's underarm point, its two edges running to the side seam and the sleeve's seam at
+  least half an inch apart there for the allowances; a diamond whose sides match them, front and back alike if possible, cut on the bias.
+  A wider diamond doesn't cut under the arm; a longer one lets the arm lift. Too large looks like a patch, too small is uncomfortable.
+- **Ours:** all four sides are equal, `gussetSize` 9% of the chest each. `gussetOpening`, 120% of that, is its length under the arm; more
+  makes it narrower. The slit points up toward the shoulder. `lib/gusset.mjs`, shared with the kimono jacket.
+- **The sleeve** tapers straight from the underarm to its end, `kimonoHem` 105% of the upper arm round, about right for a bent elbow. Under the
+  arm it's at least 115% of the upper arm before the gusset: where a full figure's would be closer, it hangs less steeply (our sizes, 35° at least).
+- **No elbow dart:** Pivnick keeps some fullness there on a long sleeve. Ours stops short of the wrist, and has none.
+- **Shortening it** (Figure 43): lower `kimonoLength`; the gusset stays the same.
+
+Not draped or sewn. Pivnick says to pin the gusset into a muslin and fit it there: wider if it cuts under the arm, longer for more lift.

@@ -72,7 +72,7 @@ The collar's curve and front end are the tailored jacket's: see [its brief](../t
 `gusset`, off by default, sets a diamond under each arm, so a narrower, steeper sleeve still has cloth to lift with. The "Closer sleeves"
 variant turns it on, with the sleeve line at 42° in front and 32° behind (33° and 21½° by default), the underarm at 4.5% of the chest below
 the armhole's place, and the sleeve's end at 85% of the upper arm. Under the arm that takes the sleeve from about 1.8 times the upper arm
-to about 1.35, before the gusset adds its width.
+to about 1.35, before the gusset adds its width. It's kept to at least 1.2 times: where a full figure's would be closer, the sleeves are raised a few degrees.
 
 - **The slits:** each side panel is slit from the underarm's corner up toward the shoulder. The seams stop a little short of the corner, so
   the slit has an allowance there, narrowing to nothing at its tip.
@@ -82,6 +82,7 @@ to about 1.35, before the gusset adds its width.
 - **Cut it** from the jacket's cloth. A slit's tip is the weak point: reinforce it before cutting.
 - **The cutting line** at the underarm's corner, gusset or not, no longer crosses itself.
 
-Not draped or sewn: make a muslin and lift both arms in it. The idea of a slit and a diamond under a close kimono sleeve is inspired by
+Not draped or sewn: make a muslin and lift both arms in it. The slit and the diamond are also in Pivnick, *How to Design
+Beautiful Clothes* (1949, public domain), pp. 183–191; see [the kimono dress](../kimono-dress/BRIEF.md). First inspired by
 Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only. Its place, sizes and
 drafting are ours.

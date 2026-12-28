@@ -10,6 +10,8 @@ import { stripGrain } from './grain.mjs'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { shortenForCuff, cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
+import { drawGussetSlit, gussetSizes, gussetSlits } from './gusset.mjs'
+import { trimmedOffset } from './outline.mjs'
 import { bellSleeve, capSleeve, capSleeveStart, ringSlice, turnBackCuff } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
@@ -61,7 +63,9 @@ function levels({ points, measurements, options }, c) {
  * options; used when `kimonoLength` is set. The back is drafted first: the front's hem width is
  * trued so its underarm seam comes out the same length.
  */
-function kimonoSleeve({ points, Path, options, measurements, store }, side, foot) {
+function kimonoSleeve(sh, side, foot) {
+  if (sh.options.gusset) return gussetedKimono(sh, side, foot)
+  const { points, Path, options, measurements, store } = sh
   const hps = points.s3CollarSplit
   const tip = points.s3ArmholeSplit
   const a = -options.kimonoAngle
@@ -116,6 +120,60 @@ function kimonoSleeve({ points, Path, options, measurements, store }, side, foot
     hem: Hu.dist(Over),
   }
 }
+
+/**
+ * The same sleeve made close (Pivnick 1949, the fitted kimono with a gusset; `gusset`, a design option): the side seam runs
+ * up to a corner `kimonoDepth` below the armhole and the underarm runs straight from there to the sleeve's end, `kimonoHem`
+ * (x biceps) round. A slit from the corner (lib/gusset.mjs) takes the gusset, `gussetSize` (x chest) a side and
+ * `gussetOpening` x that long under the arm. The back is drafted first; the front's side seam and overarm are as long as the
+ * back's, and its angle is trued so its underarm is too. Both hang less steeply where the sleeve would be tight (LEAST_ARM). Store: `yoke.gusset`
+ */
+function gussetedKimono({ points, Path, options, measurements, store }, side, foot) {
+  const hps = points.s3CollarSplit
+  const tip = points.s3ArmholeSplit
+  const M = hps.shiftFractionTowards(tip, 0.5)
+  const back = side === 'front' ? store.get('yoke.back').kimono : null
+  const high = foot.dist(points.armhole)
+  const up = back ? back.side : Math.max(high - measurements.chest * options.kimonoDepth, high * 0.4)
+  const U = foot.shiftTowards(points.armhole, up)
+  const w = (measurements.biceps * options.kimonoHem) / 2
+  const at = (angle) => {
+    const P = tip.shift(-angle, M.dist(tip) * 0.6)
+    const blend = new Path().move(M).curve(M.shiftFractionTowards(tip, 0.6), tip.shift(-angle, M.dist(tip) * 0.2), P)
+    const before = hps.dist(M) + blend.length()
+    const over = back ? back.over : hps.dist(tip) + measurements.shoulderToWrist * options.kimonoLength
+    const Over = P.shift(-angle, over - before)
+    return { P, blend, over, Over, Hu: Over.shift(-angle - 90, w) }
+  }
+  let angle = options.kimonoAngle
+  // Less steep where the sleeve would be too tight under the arm, past the gusset
+  const deep = ({ P, Over }) => Math.abs((Over.x - P.x) * (U.y - P.y) - (Over.y - P.y) * (U.x - P.x)) / P.dist(Over)
+  if (back) angle = back.angle
+  else while (deep(at(angle)) < (measurements.biceps * LEAST_ARM) / 2 && angle > 15) angle -= 0.5
+  if (back) {
+    // Steeper is a shorter underarm
+    let [lo, hi] = [angle - 20, angle + 20]
+    for (let i = 0; i < 40; i++) {
+      angle = (lo + hi) / 2
+      if (U.dist(at(angle).Hu) > back.sleeve) lo = angle
+      else hi = angle
+    }
+  }
+  const { P, blend, over, Over, Hu } = at(angle)
+  points.kimonoUnder = U
+  points.kimonoHem = Hu
+  points.kimonoOver = Over
+  const overarm = new Path().move(Over).line(P).join(blend.reverse()).line(hps)
+  const half = { U, up: new Path().move(foot).line(U), wrist: Hu, clear: [overarm] }
+  if (back) {
+    const { size, slits } = gussetSlits([back.half, half], measurements.chest * options.gussetSize, measurements.chest * options.gussetSize * 0.2)
+    store.set('yoke.gusset', { ...gussetSizes(size, options.gussetOpening), slits: { back: slits[0], front: slits[1] } })
+  }
+  return { path: new Path().move(foot).line(U).line(Hu).join(overarm), under: up + U.dist(Hu), over, hem: w, side: up, sleeve: U.dist(Hu), half, angle }
+}
+
+/** The least a close kimono sleeve is round under the arm, before its gusset (x biceps) */
+const LEAST_ARM = 1.15
 
 /** The least a bust dart (mm across its mouth) is worth sewing */
 const LEAST_DART = 10
@@ -412,7 +470,7 @@ export function draftYokeSide(sh, side) {
     ...(smocked ? { smock: { to: yokeY + points.armhole.y * options.smockDepth, full: S * gathers, finished: S } } : {}),
     ...(backSide && lowerArm ? { waistNotch: backSide.yokeSide } : {}),
     yokeSide: kimono ? kimono.under : lowerArm ? 0 : points.armhole.dist(armYoke),
-    ...(kimono ? { kimono: { over: kimono.over, hem: kimono.hem } } : {}),
+    ...(kimono ? { kimono: (({ path, under, ...rest }) => rest)(kimono) } : {}),
     shoulder: points.s3CollarSplit.dist(points.s3ArmholeSplit),
     neck: neck.length(),
     neckPath: neck,
@@ -442,6 +500,7 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
       }
       const outline = mapPath(y[piece], Path)
       for (const [k, q] of Object.entries(y.marks?.[piece] ?? {})) points[k] = q.clone()
+      const slit = piece === 'yoke' && store.get('yoke.gusset', null)?.slits[side]
       const onFold = !(piece === 'yoke' && y.open) && !(piece === 'body' && y.openFull)
       paths.seam = outline.clone().close().addClass('fabric')
       if (sa) {
@@ -454,11 +513,12 @@ export function yokePiecePart({ name, after, side, piece, nr, label, cut }) {
             const ro = rest.offset(sa)
             paths.sa = new Path().move(outline.start()).line(ho.start()).join(ho).line(ro.start()).join(ro).line(outline.end()).addClass('fabric sa')
           } else {
-            const off = outline.offset(sa)
+            const off = slit ? trimmedOffset(outline, sa) : outline.offset(sa)
             paths.sa = new Path().move(outline.start()).line(off.start()).join(off).line(outline.end()).addClass('fabric sa')
           }
-        } else paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+        } else paths.sa = (slit ? trimmedOffset(paths.seam, sa, true).close() : paths.seam.offset(sa)).addClass('fabric sa')
       }
+      if (slit) drawGussetSlit({ points, paths, Path, snippets, Snippet, sa }, slit)
       const bb = paths.seam.bbox()
       if (onFold) macro('cutonfold', { from: outline.end(), to: outline.start(), grainline: true })
       else macro('grainline', { from: new Point(bb.topLeft.x + 30, bb.bottomRight.y - 20), to: new Point(bb.topLeft.x + 30, bb.topLeft.y + 20) })
