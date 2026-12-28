@@ -36,15 +36,15 @@ tailored jacket with princess seams.
 - **The hem's split isn't half and half.** The two underarm seams must sew together, and the sides differ, so the sleeve's end is
   shared to make them equal. On most sizes that's near the middle; on children and stout figures one part can be far the wider
   (a stout 44 about 52 and 297 mm, a girl's size 8 about 149 and 57), so the seam moves round the arm. Whatever the split, it
-  sews. Angles much steeper than these on a stout figure can leave the seams unequal: the shared range has limits.
+  sews. Where steep angles on a stout figure leave no split that does, the side with the shorter seam is raised a little (2026-12-28).
 - **Shoulder tip:** Mitchell draws no armhole here, and neither does this. The sleeve runs straight from the top of each princess
   seam, without his reshaping at the shoulder (42 to a point ⅜ in above 19).
 - **The underarm corner is sharp**, as p. 41 draws it, not rounded as on the box coat (p. 21). Clip it when sewing, and stay it.
 - **No lining:** the book gives none. No breast or ticket pocket: none drawn.
-- **Arm movement:** a kimono sleeve set at these angles, without a gusset, limits how far the arm lifts. Not checked on a body.
+- **Arm movement:** a kimono sleeve set at these angles, without a gusset, limits how far the arm lifts. Not checked on a body. A gusset is an option (below).
 
 ## Pieces
-Front, back (fold), side back and side front with their sleeves (cut 2 each), facing, back-neck facing, collar, pocket flap, jet and bag.
+Front, back (fold), side back and side front with their sleeves (cut 2 each), facing, back-neck facing, collar, pocket flap, jet and bag. With `gusset`, the underarm gusset (**7**, cut 2).
 
 ## Construction
 1. Join the PF front and PB back princess seams.
@@ -52,12 +52,13 @@ Front, back (fold), side back and side front with their sleeves (cut 2 each), fa
 3. If a breast pocket is selected, make its welt and bag at P12.
 4. If a ticket pocket is selected, make its welt and bag at P17.
 5. Sew the A shoulder and overarm seams from the neck to each sleeve end.
-6. Close the B side and underarm seams in one, clipping at the corner.
-7. Attach the collar at D, then sew the E front facings and turn the lapels.
-8. Finish the H cut-on sleeve and jacket hems; work the BH front buttonholes and attach buttons.
+6. Close the B side and underarm seams in one, clipping at the corner. For the gusset, sew them as two seams instead, each stopping at its notch short of the corner.
+7. For the gusset, press a small square of thin fabric or interfacing over each slit's tip, then cut the slits to the tip. Set gusset **7** in along the G dotted lines, one side at a time: the two corners its grainline points to at the slits' tips, the other two at the side seam and the sleeve's seam. Start and stop at each corner; at a tip the slit's allowance narrows to a thread or two.
+8. Attach the collar at D, then sew the E front facings and turn the lapels.
+9. Finish the H cut-on sleeve and jacket hems; work the BH front buttonholes and attach buttons.
 
 ## Checks
-`test/kimono-jacket.test.mjs`: every size, with peak and notched lapels, a short wide sleeve, and steeper angles. The jacket checks,
+`test/kimono-jacket.test.mjs`: every size, with peak and notched lapels, a short wide sleeve, and steeper angles, and the closer sleeves with their gusset at its default, largest and smallest. The jacket checks,
 and in place of a sleeve cap the underarm seams (within 1 mm) and the neck to the wrist on both sides.
 
 ## Collar (2026-12-26)
@@ -65,3 +66,22 @@ The collar's curve and front end are the tailored jacket's: see [its brief](../t
 
 ## Fitting the figure (2026-12-27)
 `fitStance`, `fitBack` and `fitChest`, all 0 by default, are the tailored-jacket's: see [its brief](../tailored-jacket/BRIEF.md). Not draped or sewn.
+
+## Underarm gusset and closer sleeves (2026-12-28)
+
+`gusset`, off by default, sets a diamond under each arm, so a narrower, steeper sleeve still has cloth to lift with. The "Closer sleeves"
+variant turns it on, with the sleeve line at 42° in front and 32° behind (33° and 21½° by default), the underarm at 4.5% of the chest below
+the armhole's place, and the sleeve's end at 85% of the upper arm. Under the arm that takes the sleeve from about 1.8 times the upper arm
+to about 1.35, before the gusset adds its width.
+
+- **The slits:** each side panel is slit from the underarm's corner up toward the shoulder. The seams stop a little short of the corner, so
+  the slit has an allowance there, narrowing to nothing at its tip.
+- **The diamond** has four equal sides, each as long as a slit's edge: `gussetSize`, 9% of the chest (about 9 cm on a 98 cm chest).
+  `gussetOpening`, 120% of that, is how far it parts the side seam from the sleeve's; a longer one lets the arm lift further and is
+  narrower from front to back. On a panel with no room for the slit both get shorter; none of our sizes needs that.
+- **Cut it** from the jacket's cloth. A slit's tip is the weak point: reinforce it before cutting.
+- **The cutting line** at the underarm's corner, gusset or not, no longer crosses itself.
+
+Not draped or sewn: make a muslin and lift both arms in it. The idea of a slit and a diamond under a close kimono sleeve is inspired by
+Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only. Its place, sizes and
+drafting are ours.

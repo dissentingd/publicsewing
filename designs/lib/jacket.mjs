@@ -21,6 +21,7 @@ import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
 import { SIDE, eased, levelsOf, liningLine, sideways } from './lining-ease.mjs'
+import { trimmedOffset } from './outline.mjs'
 
 const near = (a, b) => Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6
 
@@ -153,6 +154,29 @@ function letOutWaist(bk, fr, girth = 0) {
 }
 
 /**
+ * The slits for a kimono sleeve's underarm gusset, one in each of `halves` ({ U: the underarm's corner, up: the side seam
+ * to it, wrist: the sleeve seam's other end, clear: paths the slit keeps off }). On both, the side and sleeve seams stop
+ * a little short of the corner (`body`, `sleeve`), and the slit's `tip` is `size` from each, so the diamond's four sides
+ * are equal. The allowance runs from that little at the corner to nothing at the tip.
+ */
+function gussetSlits(halves, size, room) {
+  const build = (L) => halves.map(({ U, up, wrist }) => {
+    const short = L * 0.12
+    const body = up.shiftAlong(up.length() - short)
+    const sleeve = U.shiftTowards(wrist, short)
+    const mid = body.shiftFractionTowards(sleeve, 0.5)
+    return { U: U.clone(), body, sleeve, tip: mid.shiftTowards(U, Math.sqrt(L ** 2 - (body.dist(sleeve) / 2) ** 2)) }
+  })
+  const fits = (slits) => slits.every(({ tip }, i) => halves[i].clear.every((path) => {
+    const n = Math.ceil(path.length() / 5)
+    return Array.from({ length: n + 1 }, (_, j) => path.shiftFractionAlong(Math.min(j / n, 0.999))).every((p) => !p || p.dist(tip) >= room)
+  }))
+  let L = size
+  while (!fits(build(L)) && L > size * 0.4) L *= 0.97
+  return { size: L, slits: build(L) }
+}
+
+/**
  * Cut both sides into panels (on the front base, after both bases). Lengths in mm:
  * { waistGirth: waist girth with ease (letOutWaist above), seat: seat girth with ease, hipDepth: waist to seat line, length: waist to hem,
  *   lap, breakBelow (bust line to the break), rollOut, lapelWidth, gorgeAt (0-1 along the
@@ -160,11 +184,14 @@ function letOutWaist(bk, fr, girth = 0) {
  *   of buttons this far either side of CF), closed (bool: no lapel, buttoned to the neck),
  *   kimono (Mitchell's kimona sleeve, cut in one with the side back and side front:
  *   { length: neck point to wrist, hem: round the sleeve's end, depth: the side seam's top below
- *   the armhole, angleBack, angleFront: degrees below level }) }
+ *   the armhole, angleBack, angleFront: degrees below level, gusset: { size, open } }) }
  * With `kimono` there's no armhole: from the top of each princess seam the overarm runs straight out
  * at its angle, the neck point to the wrist `length` on both sides (a shoulder dart's width not
  * counted). Square to it at the wrist, the hem; the hem is shared so the two underarm seams, to the
  * side seam `depth` below the armhole, are the same length. Store: `jacket.kimono`.
+ * Its `gusset` is a diamond under the arm, `size` along each side and `open` x that from the side seam to the sleeve's: each
+ * side panel is slit from the underarm's corner up into the body, and the slit's two edges are sewn to two of its sides
+ * (`gussetSlits`). Shorter where a panel has no room for the slit. Store: `jacket.gusset` { size, open, across }.
  *
  * `backArmhole` (with `underarm`; Mitchell's "Prince Albert"): the back seam leaves the armhole in
  * place of the shoulder, `rise` (0-1) of the way up from the under-arm seam's top to the shoulder
@@ -807,18 +834,31 @@ export function draftJacketLayout(sh, a) {
       const under = (w) => new Point(end.x - d.y * w, end.y + d.x * w)
       return { key, top, end, U, up, under, d, side: up.length() + seamLen }
     }
-    const b = side('back', k.angleBack)
-    const f = side('front', k.angleFront)
-    const diff = (s) => b.under(k.hem * s).dist(b.U) - f.under(k.hem * (1 - s)).dist(f.U)
-    let lo = 0.05
-    let hi = 0.95
-    if (Math.sign(diff(lo)) !== Math.sign(diff(hi))) {
-      for (let i = 0; i < 40; i++) {
-        const m = (lo + hi) / 2
-        if (Math.sign(diff(m)) === Math.sign(diff(lo))) lo = m
-        else hi = m
+    let b, f, lo, hi
+    // Where no share of the hem makes the two seams equal (steep sleeves on a stout figure), the side whose seam is the
+    // shorter is raised until one does
+    const angle = { back: k.angleBack, front: k.angleFront }
+    for (let i = 0; ; i++) {
+      b = side('back', angle.back)
+      f = side('front', angle.front)
+      const diff = (s) => b.under(k.hem * s).dist(b.U) - f.under(k.hem * (1 - s)).dist(f.U)
+      lo = 0.05
+      hi = 0.95
+      if (Math.sign(diff(lo)) !== Math.sign(diff(hi))) {
+        for (let i = 0; i < 40; i++) {
+          const m = (lo + hi) / 2
+          if (Math.sign(diff(m)) === Math.sign(diff(lo))) lo = m
+          else hi = m
+        }
+        break
       }
-    } else lo = hi = Math.abs(diff(lo)) < Math.abs(diff(hi)) ? lo : hi
+      const best = Math.abs(diff(lo)) < Math.abs(diff(hi)) ? lo : hi
+      if (Math.abs(diff(best)) < 0.5 || i > 30) {
+        lo = hi = best
+        break
+      }
+      angle[diff(best) < 0 ? 'back' : 'front'] *= 0.97
+    }
     const share = (lo + hi) / 2
     const build = (o, w) => {
       const wrist = o.under(w)
@@ -831,6 +871,13 @@ export function draftJacketLayout(sh, a) {
     }
     const kb = build(b, k.hem * share)
     const kf = build(f, k.hem * (1 - share))
+    if (k.gusset) {
+      const halves = [b, f].map((o) => ({ U: o.U, up: o.up, wrist: panels[o.key === 'back' ? 'sideBack' : 'sideFront'].marks.wristUnder, clear: [outer[o.key].body(), new Path().move(o.top.clone()).line(o.end)] }))
+      const { size, slits } = gussetSlits(halves, k.gusset.size, k.gusset.size * 0.2)
+      panels.sideBack.slit = slits[0]
+      panels.sideFront.slit = slits[1]
+      store.set('jacket.gusset', { size, open: size * k.gusset.open, across: size * Math.sqrt(4 - k.gusset.open ** 2) })
+    }
     seams.sideBack = b.side
     seams.sideFront = f.side
     store.set('jacket.kimono', { back: kb, front: kf, share, toWrist: [outer.back.r.hps.dist(outer.back.r.upper.c) + kb.over, outer.front.r.hps.dist(outer.front.r.upper.c) + kf.over] })
@@ -1347,7 +1394,8 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
         allowanceOffFold(sh, paths.seam)
         if (paths.sa) paths.sa.addClass('fabric sa')
       } else {
-        if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+        // (a kimono sleeve's underarm is an inside corner, where a plain offset would leave a loop)
+        if (sa) paths.sa = (p.marks?.wristUnder ? trimmedOffset(paths.seam, sa, true).close() : paths.seam.offset(sa)).addClass('fabric sa')
         const x = (bb.topLeft.x + bb.bottomRight.x) / 2
         // (`grain`: [bottom, top], for a panel too narrow or slanted for its box's middle)
         const [from, to] = p.grain ?? [new Point(x, bb.bottomRight.y - 40), new Point(x, bb.topLeft.y + 60)]
@@ -1355,6 +1403,17 @@ export function jacketPanelPart({ name, after, panel, nr, label, cut = 2, button
         store.cutlist.setCut(cuts({ cut }))
       }
       if (p.lining && lining && lining(options)) liningLine({ paths, sa }, mapPath(p.lining, Path))
+      if (p.slit) {
+        // The gusset's slit: cut from the corner's allowance to the tip, sewn along the dotted lines
+        for (const [k, q] of Object.entries({ gussetTip: 'tip', gussetBody: 'body', gussetSleeve: 'sleeve' })) points[k] = p.slit[q].clone()
+        const { U } = p.slit
+        const half = Math.abs(((U.angle(p.slit.body) - U.angle(p.slit.sleeve) + 540) % 360) - 180) / 2
+        const edge = sa ? U.shift(points.gussetTip.angle(U), sa / Math.sin((half * Math.PI) / 180)) : U
+        paths.gussetSlit = new Path().move(edge).line(points.gussetTip).addClass('mark').addText('cut for the gusset', 'text-xs center')
+        paths.gussetSeam = new Path().move(points.gussetBody).line(points.gussetTip).line(points.gussetSleeve).addClass('mark dotted')
+        snippets.gussetBody = new Snippet('notch', points.gussetBody)
+        snippets.gussetSleeve = new Snippet('notch', points.gussetSleeve)
+      }
       points.titleAt = p.titleAt?.clone() ?? new Point((bb.topLeft.x + bb.bottomRight.x) / 2, bb.topLeft.y + (bb.bottomRight.y - bb.topLeft.y) * 0.45)
       title(macro, { at: points.titleAt, nr, title: label, scale: 0.5 })
       if (buttons) {

@@ -28,6 +28,10 @@ options:
   kimonoDepth: { pct: 7.9, min: 3, max: 15, of: chest, menu: fit, title: Underarm depth, description: "How far below the armhole's place the sleeve meets the side seam, as a share of the chest." }
   # About 6 in each part, 12 in round, measured off p. 41, on about a 12 in upper arm
   kimonoHem: { pct: 100, min: 70, max: 150, of: biceps, menu: style }
+  # An underarm gusset, so a narrower, steeper sleeve still lets the arm lift; sizes ours
+  gusset: { bool: false, menu: style, title: Underarm gusset, description: "A diamond set into a slit under each arm, for a closer sleeve that still lets the arm lift." }
+  gussetSize: { pct: 9, min: 5, max: 11, of: chest, menu: fit, title: Gusset size, description: "Each side of the underarm gusset, as a share of the chest. Used with the gusset only." }
+  gussetOpening: { pct: 120, min: 90, max: 150, menu: fit, title: Gusset opening, description: "The gusset from the side seam to the sleeve's seam, as a share of its side. More lets the arm lift further. Used with the gusset only." }
   # A two-part sleeve's settings, and a lining the book doesn't give (no menu: not shown)
   lining: { bool: false, menu: false }
   liningPleat: { menu: false }
@@ -68,6 +72,7 @@ pieces:
             depth: chest * kimonoDepth
             angleBack: kimonoAngleBack
             angleFront: kimonoAngle
+            gusset: { if: gusset, size: chest * gussetSize, open: gussetOpening }
           welts:
             breast:
               if: breastPocket
@@ -100,6 +105,18 @@ pieces:
   # The sleeves are cut with the side panels
   topsleeve: { part: strip, after: [backBase, frontBase], nr: 7, length: 1, width: 1, if: "false" }
   undersleeve: { part: strip, after: [backBase, frontBase], nr: 8, length: 1, width: 1, if: "false" }
+  gusset:
+    part: polygon
+    after: [backBase, frontBase]
+    if: gusset
+    nr: 7
+    label: armGusset
+    cut: 2
+    let:
+      w: jacket.gusset.open / 2
+      h: jacket.gusset.across / 2
+    # the corners at the back's slit, the sleeve's seam, the front's slit and the side seam
+    points: [[0, 0 - h], [w, 0], [0, h], [0 - w, 0]]
 
 # The same pattern with other options, shown on its page after the pattern tool
 variants:
@@ -107,12 +124,16 @@ variants:
     name: Notched lapels
     description: "The more everyday lapel, its top edge meeting the collar in a notch, in place of the peaks."
     options: { lapelStyle: notch }
+  closer:
+    name: Closer sleeves
+    description: "Narrower sleeves that hang closer to the body, with a diamond gusset set in under each arm so it can still lift."
+    options: { gusset: true, kimonoAngle: 42, kimonoAngleBack: 32, kimonoDepth: 0.045, kimonoHem: 0.85 }
 
 # The tailored jacket's pattern map, with kimono sleeves cut on the side panels (SPEC.md,
 # "Pattern map").
 patternMap:
   merge: true
-  pieces: { topsleeve: null, undersleeve: null }
+  pieces: { topsleeve: null, undersleeve: null, gusset: 7 }
   codes:
     A:
       name: shoulder and overarm seam, neck to wrist
@@ -133,7 +154,13 @@ patternMap:
     CB: null
     C: null
     F: null
-    G: null
+    G:
+      name: underarm gusset, set into the slits
+      stitch: SS
+      at:
+        - { part: sideFront, path: gussetSeam, along: 0.25, optional: true }
+        - { part: sideBack, path: gussetSeam, along: 0.25, optional: true }
+        - { part: gusset, between: [c0, c1], optional: true }
     H:
       name: jacket and sleeve hems
       stitch: HS
