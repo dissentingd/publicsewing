@@ -18,7 +18,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Split neck (a slit at CF) (`neck-split`) | partial | 1 |  |  | Tunic top |
 | Hat crown (`headwear-panels`) | gap | 0 |  | florent, holmes |  |
 | Keyhole neck (`neck-keyhole`) | gap | 0 |  |  |  |
-| Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap | 0 | M45 |  |  |
+| Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | partial | 0 |  |  |  |
 | Raised or turtle neck (`neck-raised`) | partial | 0 | M50 |  |  |
 | Sweetheart neck (`neck-sweetheart`) | gap | 0 |  |  |  |
 | Quilted or padded layers (`quilting`) | partial | 0 |  |  |  |
@@ -202,6 +202,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Halter dress [halter-dress, halter-dress.plain] _(Woven adaptation of a knit source; unsewn)_
     - ● Strapless dress [strapless-dress, strapless-dress.plain] _(Lined continuous panels with boning guides; unsewn)_
     - ● Blouson dress [fitted-dress.blouson]
+    - ● One-shoulder dress [fitted-dress.one-shoulder]
     - ● Slip dress [slip, slip.dress] {FreeSewing: sophie}
   - **Pinafores and jumpers**
     - ● Pinafore [pinafore]
@@ -387,7 +388,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Split neck (a slit at CF) (`neck-split`) | partial: The fitted kameez drafts the slit, but its neck, slit and side slits are bound or faced at sewing; separate facing pieces are not drafted | `placket`, `bodiceSlit` | fitted-kameez |  |
 | Sweetheart neck (`neck-sweetheart`) | gap |  |  |  |
 | Halter neck (`neck-halter`) | covered | `halterBodice` | halter-dress |  |
-| Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap |  |  |  |
+| Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | partial: One shoulder only: a neck off both shoulders isn't modelled | `oneShoulder` | fitted-dress |  |
 | Surplice (crossed wrap) neck (`neck-surplice`) | covered | `wrapFront` | wrap-dress, wrap-top | tina |
 | Cowl neck (`neck-cowl`) | covered: A separate bias-cut inset; a one-piece cowl with transferred dart excess remains unmodelled | `polygon` | cowl-top | diana |
 | Raised or turtle neck (`neck-raised`) | partial: As a separate folded rib collar (turtleneck); cut on, as Pivnick 1949 ch. XVI, p. 235, isn't modelled | `rib` | turtleneck |  |

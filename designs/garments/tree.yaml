@@ -235,6 +235,7 @@ nodes:
   halter-dress: { name: Halter dress, parent: dresses, traits: [body-darted-bodice, neck-halter, waist-seam, closure-zip-back], designs: [halter-dress], variants: [halter-dress.plain], note: "Woven adaptation of a knit source; unsewn" }
   strapless-dress: { name: Strapless dress, parent: dresses, traits: [body-princess, corsetry, closure-zip-back], designs: [strapless-dress], variants: [strapless-dress.plain], note: "Lined continuous panels with boning guides; unsewn" }
   blouson-dress: { name: Blouson dress, parent: dresses, traits: [body-darted-bodice, waist-seam, waist-elastic, gathers], variants: [fitted-dress.blouson] }
+  one-shoulder-dress: { name: One-shoulder dress, parent: dresses, traits: [body-darted-bodice, waist-seam, neck-off-shoulder, sleeveless, gathers], variants: [fitted-dress.one-shoulder] }
   pinafores: { name: Pinafores and jumpers, parent: whole }
   pinafore-t: { name: Pinafore, parent: pinafores, traits: [body-yoke, sleeveless, skirt-gathered, closure-buttons], designs: [pinafore] }
   jumper-dress: { name: Jumper (pinafore dress), parent: pinafores, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gored], variants: [fitted-dress.jumper], note: "Ours has an A-line skirt, not gores" }

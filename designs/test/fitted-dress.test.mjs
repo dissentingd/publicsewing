@@ -161,3 +161,65 @@ for (const name of ['blouson', 'blousonLeast', 'blousonMost', 'blousonSkirt']) {
     })
   }
 }
+
+// One shoulder: the front whole and unlike on its two sides, the backs unlike, one edge running round from the shoulder to
+// under the other arm, and every seam meeting its partner
+const oneShoulders = Object.entries(blousons).filter(([name]) => name.startsWith('oneShoulder'))
+for (const [name, options] of oneShoulders) {
+  for (const [set, measurements] of Object.entries(sets)) {
+    test(`fitted dress ${name}: ${set}`, () => {
+      const pattern = new FittedDress({ measurements, options, sa: 10 }).draft()
+      const store = checkClean(pattern)
+      const plain = new FittedDress({ measurements, options: { ...options, shoulders: 'both', sleeves: false }, sa: 10 }).draft()
+      const [f, b, bare, sleeve] = ['front', 'back', 'backBare', 'sleeve'].map((k) => pattern.parts[0][`fitted-dress.${k}`])
+      const [f0, b0] = ['front', 'back'].map((k) => plain.parts[0][`fitted-dress.${k}`])
+      assert.ok(sleeve.hidden && !bare.hidden && plain.parts[0]['fitted-dress.backBare'].hidden, 'no sleeves, and a second back')
+      const one = store.get('bodice.oneShoulder')
+      const { points: p } = f
+      // The shoulder kept: the same width front and back, and its armhole and side seam untouched
+      near(p.edgeTop.dist(p.shoulder), b.points.edgeTop.dist(b.points.shoulder), 0.5, 'shoulder seams')
+      assert.ok(one.front.strap > 8, `a shoulder that can be sewn: ${one.front.strap.toFixed(0)} mm`)
+      near(f.paths.armhole.length(), f0.paths.armhole.length(), 0.1, 'front armhole')
+      near(b.paths.armhole.length(), b0.paths.armhole.length(), 0.1, 'back armhole')
+      assert.ok(p.shoulder.x < 0 && p.bareTop.x > 0 && b.points.shoulder.x > 0 && bare.points.bareTop.x < 0, "right side up: the wearer's right shoulder is kept")
+      // The bare side's seam: the back's is as long as the front's with the bust dart sewn, and the dart's legs match
+      near(one.bare.side, one.back.side, 0.01, 'both backs agree')
+      const corner = f.points.sideHem && onSeam(f, 'sideHem') ? 'sideHem' : 'joinSide'
+      const flip = (q) => new f.points.edgeTop.constructor(-q.x, q.y)
+      const lower = flip(p[corner]).dist(p.bareDartBottom)
+      near(lower + p.bareDartTop.dist(p.bareTop), bare.points.bareSide.dist(bare.points.bareTop), 0.6, 'bare side seam')
+      assert.ok(p.bareTop.dist(p.bareDartTop) > 4, 'the edge clears the bust dart')
+      // The edge covers the bust, stays off the throat, and meets itself on the centre back
+      const over = f.paths.seam.intersectsX(p.bareBust.x).map((q) => q.y).sort((x, y) => x - y)[0]
+      const bustToShoulder = p.bareBust.y - p.shoulder.y
+      assert.ok(p.bareBust.y - over > bustToShoulder * 0.22, `the edge is ${(p.bareBust.y - over).toFixed(0)} mm above the bust point`)
+      assert.ok(p.edgeCentre.y > p.cfNeck.y + 5, 'below the neck at centre front')
+      assert.ok(b.points.edgeCentre.y > b.points.cbNeck.y + 5, 'and at centre back')
+      near(b.points.edgeCentre.x, -bare.points.edgeCentre.x, 0.01, 'the backs meet at centre back')
+      near(b.points.edgeCentre.y, bare.points.edgeCentre.y, 0.01, 'level')
+      // The back waist dart ends short of the edge, cut into the waist or (a dropped join) drawn inside the piece
+      const legs = options.dressJoinShift < 0 ? ['joinDartRight', 'joinDartLeft'] : ['dartBottomRight', 'dartBottomLeft']
+      const drawn = bare.paths.waistDart ? 'waistDart' : 'seam'
+      if (bare.points.dartTip && bare.paths[drawn].divide().some((q) => q.end().sitsRoughlyOn(bare.points.dartTip))) {
+        const [top] = bare.paths.seam.intersectsX(bare.points.dartTip.x + 0.01).map((q) => q.y).sort((x, y) => x - y)
+        assert.ok(bare.points.dartTip.y - top > 8, `dart ends ${(bare.points.dartTip.y - top).toFixed(0)} mm below the edge`)
+        if (drawn === 'seam') near(along(bare, legs[0], 'dartTip'), along(bare, 'dartTip', legs[1]), 0.5, 'its legs match')
+      }
+      // Whatever dart one half of the front has, the other has too
+      for (const [kept, other] of [['dart', 'bareDart'], ['waistDart', 'bareWaistDart']]) {
+        assert.equal(Boolean(f.paths[kept]), Boolean(f.paths[other]), `${kept} on both sides`)
+        if (f.paths[kept]) near(f.paths[kept].bbox().topLeft.x, -f.paths[other].bbox().bottomRight.x, 0.1, `${kept} mirrored`)
+      }
+      // Each is cut once, not on a fold, its allowance outside
+      for (const q of [f, b, bare]) {
+        const cut = store.cutlist[q.name].materials.fabric
+        assert.ok(cut.length === 1 && cut[0].cut === 1 && !cut[0].onFold, `${q.name} is cut once`)
+        assert.ok(q.paths.sa.length() > q.paths.seam.length() + 40, `${q.name}: allowance outside the seam`)
+      }
+      // The whole front's lower edge is twice the half's: the skirt still fits
+      const wide = (q) => q.paths.seam.bbox().bottomRight.x - q.paths.seam.bbox().topLeft.x
+      near(wide(f), 2 * wide(f0), 1, 'the front is two halves wide')
+      zip(pattern)
+    })
+  }
+}
