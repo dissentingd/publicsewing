@@ -7,6 +7,7 @@ hide_table_of_contents: true
 description: Made-to-measure sewing patterns for practical, timeless garments, available free of charge and drawn from documented sources.
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl'
+import counts from '@site/src/generated/counts.json'
 
 <main className="home-shell">
   <section className="home-hero">
@@ -21,7 +22,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
     </div>
     <figure className="home-hero-art">
       <img src={useBaseUrl('/img/drawings/field-jacket-front.svg')} alt="Line drawing of a classic field jacket, front view" />
-      <figcaption>Field jacket · one of over 100 designs in the catalog</figcaption>
+      <figcaption>Field jacket · one of our {counts.designs + counts.variants} designs and variants</figcaption>
     </figure>
   </section>
 
