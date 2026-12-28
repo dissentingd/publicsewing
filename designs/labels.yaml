@@ -272,6 +272,11 @@ options:
   hemFlare:
     title: Hem flare
     description: Extra width at each side seam at the hem, as a share of the seat.
+  tentFlare:
+    title: Tent flare
+    description: >-
+      Swings each side out from the point of the shoulder, so the dress widens all the way down, front and back as well
+      as at the sides. In degrees; 0 is a plain shift. It also loosens the bust, so use less chest ease with it.
   flare:
     title: Side flare
     description: Extra width at the hem on each side of the side seam, as a share of the seat.

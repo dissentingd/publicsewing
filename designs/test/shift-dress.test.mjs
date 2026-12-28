@@ -70,6 +70,29 @@ function turnedBack(pattern, store) {
   assert.deepEqual([list.fabric[0].cut, list.interfacing[0].cut], [4, 2], 'two layers each')
 }
 
+// A tent: the flare hangs from the shoulders, the hem level, the armhole as long as the plain one
+function tent(pattern, store) {
+  const { tentFlare } = pattern.settings[0].options
+  if (!tentFlare) return
+  const parts = pattern.parts[0]
+  for (const side of ['front', 'back']) {
+    const { marks, hemY, side: seam } = store.get(`yoke.${side}`)
+    const { sideTop, hemSide, shoulder } = marks.body
+    const p = parts[`shift-dress.${side}Body`]
+    const turn = Math.atan2(hemSide.x - sideTop.x, hemSide.y - sideTop.y)
+    assert.ok(turn >= (tentFlare * Math.PI) / 180 - 0.001, `${side}: the side swings out ${((turn * 180) / Math.PI).toFixed(1)} degrees`)
+    const armhole = p.paths.seam.split(p.points.sideTop)[1].split(p.points.shoulder)[0].length()
+    const plain = store.get(`library.sleeve.${side}ArmholeLength`)
+    assert.ok(Math.abs(armhole - plain) < Math.max(1.5, plain * 0.012), `${side} armhole ${armhole.toFixed(1)} vs ${plain.toFixed(1)}`)
+    // Level when worn: the hem never dips below the fold, and every length down to it from the shoulder is close
+    const hem = p.paths.seam.split(p.points.hemSide)[0]
+    const reach = (q) => Math.hypot(q.x - shoulder.x, q.y - shoulder.y)
+    const at = [0.25, 0.5, 0.75, 1].map((t) => hem.shiftFractionAlong(Math.min(t, 0.9999)))
+    for (const q of at) assert.ok(q.y <= hemY + 0.5, `${side} hem rises toward the side`)
+    assert.ok(Math.max(...at.map(reach)) - Math.min(...at.map(reach)) < seam * 0.12, `${side} hem is even`)
+  }
+}
+
 testYoke(
   'shift-dress',
   ShiftDress,
@@ -100,12 +123,18 @@ testYoke(
     square: { neckline: 'square', neckWiden: 0.1, neckDrop: 0.4 },
     boat: { neckline: 'boat', neckWiden: 0.2 },
     vNeck: { neckline: 'v', neckWiden: 0.04, neckDrop: 0.6 },
+    tent: { tentFlare: 10, chestEase: 0.06, hemFlare: 0.06, sleeves: 'none' },
+    tentLeast: { tentFlare: 1, chestEase: 0.04, hemFlare: 0, skirtLength: 0.2 },
+    tentMost: { tentFlare: 14, chestEase: 0.3, hemFlare: 0.15, skirtLength: 0.85, sleeves: 'long', sideSlit: 0.3 },
+    tentCap: { tentFlare: 14, sleeves: 'cap', neckWiden: 0.2, neckline: 'boat' },
+    tentCuffs: { tentFlare: 10, turnBackCuffs: true },
     variant: { sleeves: 'none', neckFinish: 'collar', opening: 'front', hemFlare: 0.1, sideSlit: 0.2 },
   },
   (pattern) => {
     // No yokes: back and front are each one piece, neck to hem
     const store = pattern.setStores[0]
     shapedSleeve(pattern, store)
+    tent(pattern, store)
     turnedBack(pattern, store)
     const flat = store.get('yoke.flatCollar', null)
     assert.equal(Boolean(flat), pattern.settings[0].options.neckFinish === 'flat', 'flat collar when chosen')

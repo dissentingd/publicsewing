@@ -1090,6 +1090,7 @@ designs:
   # ===== Loose dresses and smocks =====
   shift-dress:
     family: easy-dress
+    cut: "Lay the front and back on the fold. A tent's pieces are wide at the hem: check they fit your folded cloth before you buy it."
     closures: ["{buttons}"]
     interface: [placket]
   kameez:
