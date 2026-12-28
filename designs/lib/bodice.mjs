@@ -76,8 +76,9 @@ export function draftBodiceWaist(sh, { which, overlap = 0 }) {
 
 /** Move a dress's skirt join above or below Bella's waist. A negative shift cuts the darted
  * bodice below the bust dart; a positive shift continues the bodice and its waist dart below
- * the waist. The two side seams lose or gain the same length. */
-export function draftDressWaist(sh, { which, shift = 0 }) {
+ * the waist. The two side seams lose or gain the same length. `blouson` leaves it loose instead (`draftBlousonWaist`). */
+export function draftDressWaist(sh, { which, shift = 0, blouson }) {
+  if (blouson) return draftBlousonWaist(sh, { which, ...blouson })
   if (Math.abs(shift) < 0.01) return draftBodiceWaist(sh, { which })
   const { points: p, paths, Path, Point, sa, store } = sh
   const front = which === 'front'
@@ -132,6 +133,49 @@ export function draftDressWaist(sh, { which, shift = 0 }) {
   const seam = hasDart ? cutCenter.dist(cutLeft) + cutRight.dist(cutSide) : cutCenter.dist(cutSide)
   store.set(`bodice.waist.${which}`, { seam, dartX: hasDart ? (cutLeft.x + cutRight.x) / 2 - cutCenter.x : seam / 2, dart: hasDart ? cutLeft.dist(cutRight) : 0 })
   store.set(`bodice.join.${which}`, { shift })
+}
+
+/**
+ * A bodice left loose, to blouse over the waist: the waist dart isn't sewn, the side runs from the underarm (or
+ * the bust dart, which is) straight to the lower edge, out by `width` (mm), and the bodice is longer by twice
+ * `drop`, how far it hangs over. Its edge is at least as wide as the hips, `hips` mm round. The side seams still
+ * match. `bodice.waist.<which>` keeps the fitted waist's `seam`, for a skirt shaped to it, and gains `loose`, the edge's length.
+ */
+function draftBlousonWaist(sh, { which, drop, width, hips = 0 }) {
+  const { points: p, paths, Path, Point, store } = sh
+  const front = which === 'front'
+  draftBodiceWaist(sh, { which })
+  const fitted = store.get(`bodice.waist.${which}`)
+  const [center, corner] = front ? [p.cfHem, p.bustDartBottom] : [p.waistCenter, p.armhole]
+  const extra = 2 * drop
+  // The front takes a little more than half the hips, as it does of the chest
+  const out = Math.max(width, (hips / 2) * (front ? 0.54 : 0.46) - (corner.x - center.x))
+  // The back's side seam sets the length; the front's, its bust dart sewn, is as long
+  const backSide = front ? store.get('bodice.blousonSide', null) : Math.hypot(out, p.waistSide.y + extra - corner.y)
+  const top = front ? p.armhole.dist(p.bustDartTop) : 0
+  const down = front ? Math.sqrt(Math.max((backSide - top) ** 2 - out ** 2, 1)) : p.waistSide.y + extra - corner.y
+  if (!front) store.set('bodice.blousonSide', backSide)
+  const side = new Point(corner.x + out, corner.y + down)
+  // Centre back leans a little: carry it on down its own line
+  const lean = front ? 0 : ((center.x - p.neckCb.x) / (center.y - p.neckCb.y)) * extra
+  const middle = new Point(center.x + lean, center.y + extra)
+  const upper = paths.seam.split(corner)[1]
+  const outline = front
+    ? new Path().move(middle).line(side).line(corner).join(upper).line(middle).close()
+    : new Path().move(p.neckCb).line(middle).line(side).line(corner).join(upper).close()
+  paths.seam = outline.attr('class', 'fabric')
+  allowanceOffFold(sh, outline)
+  // The waist's own points move with the edge; the unsewn dart's go
+  if (front) {
+    p.cfHem = middle
+    p.sideHem = side
+  } else {
+    p.waistCenter = middle
+    p.cbWaist = middle
+    p.waistSide = side
+  }
+  for (const k of front ? ['waistDartHem', 'waistDartLeft', 'waistDartRight', 'waistDartLeftMid', 'waistDartRightMid', 'waistDartTip'] : ['dartBottomCenter', 'dartBottomLeft', 'dartBottomRight', 'bustDartLeft', 'bustDartRight', 'dartTip']) delete p[k]
+  store.set(`bodice.waist.${which}`, { ...fitted, loose: middle.dist(side) })
 }
 
 /** A crossing front cut twice: the neckline runs from the shoulder to the other side of the
@@ -624,7 +668,8 @@ export function dressSkirtPart({ name, after, nr, label, which, enabled, shape, 
       let top
       let dartLegs = null
       if (style === 'gathered') {
-        top = Math.max(sewnWaist * gathers, Hq * 1.1)
+        // (onto a loose, blousing bodice: at least as wide as its edge)
+        top = Math.max(sewnWaist * gathers, Hq * 1.1, w.loose ?? 0)
         pts = [[0, 0], [top, 0], [top, L], [0, L]]
       } else {
         top = Math.max(Hq, sewnWaist)

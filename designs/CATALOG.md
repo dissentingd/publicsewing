@@ -109,7 +109,7 @@ none has been sewn yet.
 | `turtleneck` | Close-fitting knit top with a tall folded rib collar and long sleeves | Built on FreeSewing's Bibi |
 | `henley` | Knit top with a buttoned placket at a round neck; polo and rugby-shirt variants with a knit collar | Built on FreeSewing's Bibi |
 | `cardigan` | Buttoned knit cardigan with a V neck, a front band, and rib cuffs and hem | Built on FreeSewing's Bibi |
-| `fitted-dress` | Darted bodice joined to a gathered, straight or A-line skirt, back zip; sundress, sheath, jumper, empire-waist and drop-waist variants | Built on FreeSewing's Bella; raised join informed by Joseph-Armstrong 2010 |
+| `fitted-dress` | Darted bodice joined to a gathered, straight or A-line skirt, back zip; sundress, sheath, jumper, empire-waist, drop-waist and blouson variants | Built on FreeSewing's Bella; raised join and blouson informed by Joseph-Armstrong 2010 |
 | `shell-top` | Sleeveless darted woven top, continuous from shoulder to hip, with round or square neck | Built on FreeSewing's Bella |
 | `choli` | Short darted Bella blouse with short sleeves and a centre-back button opening; square-neck and sleeveless variants | CBSE 2014 (inspired by) |
 | `brimmed-hat` | Oval fabric hat with an adjustable brim and crown; soft bucket-hat and wide-front variants | Ben-Yûsuf 1909 |
@@ -130,7 +130,7 @@ none has been sewn yet.
 | `straight-skirt` | Darted straight skirt with a back zip and vent; panelled variant with godets | Aldrich 2015 (method inspired) |
 | `middy-blouse` | Loose pullover with a deep V neck, square sailor collar and shield | Simons 1922 |
 | `button-middy` | Loose blouse buttoned to the neck under a deep pointed collar, its fullness taken into a snug belt | Simons 1922 |
-| `shift-dress` | Simple unfitted dress, front and back each in one piece, a little flared | Pivnick 1949 |
+| `shift-dress` | Simple unfitted dress, front and back each in one piece, a little flared; tent variant | Pivnick 1949; tent informed by Joseph-Armstrong 2010 |
 | `childs-dress` | Little girl's dress: pleated front, buttoned down the back, flat collar, puffed sleeves and a sash; a yoked variant buttoned in front | Pivnick 1949 |
 | `kameez` | Long A-line tunic slit up the sides, round neck, short plain sleeves; straight and long-sleeved variants | CBSE 2014 (inspired by) |
 | `kaftan` | Long robe open down the front and tied with a sash, the sleeves in one with the body; Egyptian kaftan and women's yelek variants cut from straight panels | Joseph-Armstrong 2010 (method inspired); Tilke 1922, plates 21 and 24 |
