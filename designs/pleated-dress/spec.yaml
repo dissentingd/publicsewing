@@ -1,0 +1,196 @@
+# Pleated dress: a loose dress with a square-necked yoke, pleats falling from it to a band low on the hips, a
+# skirt pleated on the same lines, and short sleeves; the back yoke buttons. After Aldrich's pleated shift dress,
+# on FreeSewing's Brian through the yoke template. For any size. See BRIEF.md.
+extends: ../templates/yoke.yaml
+
+about:
+  id: pleated-dress
+  name: Pleated dress
+  category: dresses
+  description: "A loose, low-waisted dress with a square yoke, pleated above and below a band at the hips, and short sleeves"
+  difficulty: 3
+  tags: [dresses]
+  techniques: [pleat, yoke, facing, button, hem]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Women's Wear, 6th ed. (Wiley, 2015)
+  taken: square yokes, pleats above and below a low band, and the buttoned back yoke # the design page: "its ... follow" the book
+  preview: cisFemaleAdult36
+
+options:
+  chestEase: { pct: 14, min: 8, max: 30, of: chest, menu: fit } # ours
+  hipEase: { pct: 9, min: 5, max: 25, of: seat, menu: fit, title: Hip ease, description: "Room round the hips, at the low band, as a share of the seat (or of the waist, where that's bigger)." } # ours
+  # The yoke
+  yokeAt: { dflt: chest, list: [chest], menu: false }
+  frontYoke: { bool: true, menu: false }
+  backYoke: { bool: true, menu: false }
+  yokeDepth: { pct: 62, min: 58, max: 80, menu: style } # guided by the source
+  gathers: { pct: 100, menu: false } # pleated instead
+  neckline: { dflt: square, list: [square], menu: false }
+  neckWiden: { pct: 7, min: 6, max: 16, of: neck, menu: style } # ours
+  neckDrop: { pct: 40, min: 36, max: 50, menu: style } # guided by the source
+  backNeckDrop: { pct: 18, min: 10, max: 40, menu: style, title: Back neck depth, description: "How far the square back neck drops, as a share of the way from the shoulder to the chest line." } # ours
+  neckFinish: { dflt: binding, list: [binding], menu: false } # the yokes are cut double and face themselves
+  opening: { dflt: back, list: [back], menu: false }
+  placketDepth: { pct: 0, menu: false } # the back yoke opens, and nothing below it
+  buttons: { count: 2, min: 1, max: 4, menu: style }
+  # The pleats
+  pleats: { count: 2, min: 1, max: 3, menu: style, title: Pleats, description: "How many pleats each side of the centre, front and back." } # guided by the source
+  pleatFirst: { pct: 34, min: 20, max: 45, menu: style, title: First pleat, description: "Where the pleat nearest the centre lies on the yoke seam, as a share of its half width." } # guided by the source
+  pleatLast: { pct: 70, min: 60, max: 80, menu: style, title: Last pleat, description: "Where the pleat nearest the armhole lies on the yoke seam, as a share of its half width." } # guided by the source
+  bodicePleat: { pct: 2.5, min: 1, max: 4, of: chest, menu: style, title: Bodice pleat depth, description: "How far each pleat folds under above the band, as a share of the chest. Each takes up twice this." } # guided by the source
+  skirtPleat: { pct: 4, min: 2, max: 6, of: chest, menu: style, title: Skirt pleat depth, description: "How far each pleat folds under below the band, as a share of the chest. Each takes up twice this, and is made no deeper than fits beside the next." } # guided by the source
+  # The band and skirt
+  bandDrop: { pct: 50, min: 10, max: 75, of: waistToSeat, menu: style, title: Band position, description: "How far below the waist the band starts, as a share of waist to seat." } # guided by the source
+  hipBandDepth: { pct: 28, min: 15, max: 45, of: waistToSeat, menu: style, title: Band depth, description: "Finished depth of the low band, as a share of waist to seat." } # ours
+  skirtLength: { pct: 47, min: 36, max: 85, menu: style } # ours: about the knee
+  skirtFlare: { pct: 2, min: 0, max: 8, of: seat, menu: style, title: Side flare, description: "How far each side seam runs out at the hem, as a share of the seat. The pleats open further." } # ours
+  hemFlare: { pct: 0, menu: false }
+  sideSlit: { pct: 0, menu: false }
+  hemCorner: { pct: 0, menu: false }
+  # Sleeves: plain, turned up at the hem
+  sleeves: { dflt: short, list: [short, long, none], menu: style }
+  shortSleeve: { pct: 26, min: 15, max: 60, menu: style }
+  sleeveFinish: { dflt: hem, list: [hem], menu: false }
+
+pieces:
+  frontBody:
+    name: frontBodice
+    part: pleatedPanel
+    after: [backBase, frontBase]
+    side: front
+    panel: bodice
+    nr: 3
+    label: frontBodice
+    options: [hipEase, bandDrop, hipBandDepth, skirtLength, skirtFlare, pleats, pleatFirst, pleatLast, bodicePleat, skirtPleat]
+    measurements: [chest, seat, waist, waistToSeat]
+    let:
+      # Room over the hips and, on a figure where it's the bigger, the waist; never narrower than the chest
+      hip: max(max(seat, waist) * (1 + hipEase) / 4, yoke.front.marks.body.sideTop.x)
+      bandTop: yoke.front.waistY + waistToSeat * bandDrop
+      bandFoot: bandTop + waistToSeat * hipBandDepth
+      # Long enough below a low band to be a skirt
+      hem: max(yoke.front.hemY, bandFoot + waistToSeat * 0.8)
+      count: pleats
+      first: pleatFirst
+      last: pleatLast
+      depth: chest * bodicePleat
+      flare: seat * skirtFlare
+  backBody:
+    name: backBodice
+    part: pleatedPanel
+    after: [backBase, frontBase]
+    side: back
+    panel: bodice
+    nr: 4
+    label: backBodice
+    options: [hipEase, bandDrop, hipBandDepth, skirtLength, skirtFlare, pleats, pleatFirst, pleatLast, bodicePleat, skirtPleat]
+    measurements: [chest, seat, waist, waistToSeat]
+    let:
+      # Room over the hips and, on a figure where it's the bigger, the waist; never narrower than the chest
+      hip: max(max(seat, waist) * (1 + hipEase) / 4, yoke.front.marks.body.sideTop.x)
+      bandTop: yoke.front.waistY + waistToSeat * bandDrop
+      bandFoot: bandTop + waistToSeat * hipBandDepth
+      # Long enough below a low band to be a skirt
+      hem: max(yoke.front.hemY, bandFoot + waistToSeat * 0.8)
+      count: pleats
+      first: pleatFirst
+      last: pleatLast
+      depth: chest * bodicePleat
+      flare: seat * skirtFlare
+  frontSkirt:
+    name: frontSkirt
+    part: pleatedPanel
+    after: [backBase, frontBase]
+    side: front
+    panel: skirt
+    nr: 6
+    label: skirtFront
+    options: [hipEase, bandDrop, hipBandDepth, skirtLength, skirtFlare, pleats, pleatFirst, pleatLast, bodicePleat, skirtPleat]
+    measurements: [chest, seat, waist, waistToSeat]
+    let:
+      # Room over the hips and, on a figure where it's the bigger, the waist; never narrower than the chest
+      hip: max(max(seat, waist) * (1 + hipEase) / 4, yoke.front.marks.body.sideTop.x)
+      bandTop: yoke.front.waistY + waistToSeat * bandDrop
+      bandFoot: bandTop + waistToSeat * hipBandDepth
+      # Long enough below a low band to be a skirt
+      hem: max(yoke.front.hemY, bandFoot + waistToSeat * 0.8)
+      count: pleats
+      first: pleatFirst
+      last: pleatLast
+      depth: chest * skirtPleat
+      flare: seat * skirtFlare
+  backSkirt:
+    name: backSkirt
+    part: pleatedPanel
+    after: [backBase, frontBase]
+    side: back
+    panel: skirt
+    nr: 7
+    label: skirtBack
+    options: [hipEase, bandDrop, hipBandDepth, skirtLength, skirtFlare, pleats, pleatFirst, pleatLast, bodicePleat, skirtPleat]
+    measurements: [chest, seat, waist, waistToSeat]
+    let:
+      # Room over the hips and, on a figure where it's the bigger, the waist; never narrower than the chest
+      hip: max(max(seat, waist) * (1 + hipEase) / 4, yoke.front.marks.body.sideTop.x)
+      bandTop: yoke.front.waistY + waistToSeat * bandDrop
+      bandFoot: bandTop + waistToSeat * hipBandDepth
+      # Long enough below a low band to be a skirt
+      hem: max(yoke.front.hemY, bandFoot + waistToSeat * 0.8)
+      count: pleats
+      first: pleatFirst
+      last: pleatLast
+      depth: chest * skirtPleat
+      flare: seat * skirtFlare
+  frontYoke: { part: yokePiece, after: [backBase, frontBase], side: front, piece: yoke, nr: 1, label: frontYoke, cut: 2 }
+  backYoke: { part: yokePiece, after: [backBase, frontBase], side: back, piece: yoke, nr: 2, label: backYoke, cut: 2 }
+  # Front and back alike, and again to face them
+  hipBand:
+    part: polygon
+    after: [frontBody]
+    nr: 8
+    label: hipBand
+    cut: 4
+    lengthwise: true
+    options: [hipBandDepth]
+    measurements: [waistToSeat]
+    let:
+      w: yoke.frontPleats.bodice.foot * 2
+      h: waistToSeat * hipBandDepth
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+    allowance: [1, 1, 1, 1]
+    notches: [[w / 2, 0], [w / 2, h]]
+  sleeve: { part: yokeSleeve, after: [backBase, frontBase], nr: 5 }
+
+variants:
+  sleeveless:
+    name: Sleeveless
+    description: "No sleeves: the armholes are bound. As a pinafore over a shirt, add a little chest ease."
+    options: { sleeves: none }
+  gymslip:
+    name: Gymslip
+    description: "Sleeveless, with three narrower pleats each side and a deeper, narrower yoke, to wear over a shirt."
+    options: { sleeves: none, pleats: 3, pleatFirst: 0.24, pleatLast: 0.74, skirtPleat: 0.034, neckWiden: 0.13, neckDrop: 0.48, yokeDepth: 0.7, chestEase: 0.2, hipEase: 0.14 }
+
+patternMap:
+  merge: true
+  pieces: { frontYoke: 1, backYoke: 2, frontBody: 3, backBody: 4, sleeve: 5, frontSkirt: 6, backSkirt: 7, hipBand: 8, sleeveBand: null, placket: null, neckBand: null }
+  codes:
+    A: { name: shoulder, stitch: SS, at: [{ part: frontYoke, between: [hps, shoulder] }, { part: backYoke, between: [hps, shoulder] }] }
+    P: { name: "pleats, folded and basted", stitch: TS, kind: placement, at: [{ part: frontBody, path: pleatOut0, along: 0.6 }, { part: backBody, path: pleatOut0, along: 0.6 }, { part: frontSkirt, path: pleatOut0, along: 0.6 }, { part: backSkirt, path: pleatOut0, along: 0.6 }] }
+    D: { name: "neck and back opening: yoke to its facing", stitch: SS, at: [{ part: frontYoke, between: [hps, neckFold] }, { part: backYoke, between: [hps, neckFold] }] }
+    Z: { name: back opening, stitch: SS, kind: closure, at: [{ part: backYoke, between: [seamFold, openTop] }] }
+    Y: { name: yoke seam, stitch: TS, at: [{ part: frontBody, between: [topFold, topSide] }, { part: backBody, between: [topFold, topSide] }, { part: frontYoke, between: [seamFold, seamArm] }, { part: backYoke, between: [seamFold, seamArm] }] }
+    C:
+      name: armhole, and sleeve cap or binding
+      stitch: SS
+      at:
+        - { part: frontBody, path: armhole, along: 0.5 }
+        - { part: backBody, path: armhole, along: 0.5 }
+        - { part: frontYoke, between: [shoulder, seamArm] }
+        - { part: backYoke, between: [shoulder, seamArm] }
+        - { part: sleeve, path: sleevecap, along: 0.5, optional: true }
+    B: { name: side seam, stitch: SS, at: [{ part: frontBody, path: sideSeam, along: 0.5 }, { part: backBody, path: sideSeam, along: 0.5 }, { part: frontSkirt, path: sideSeam, along: 0.5 }, { part: backSkirt, path: sideSeam, along: 0.5 }, { part: hipBand, between: [c1, c2] }] }
+    T: { name: "bodice to the band's top edge", stitch: TS, at: [{ part: frontBody, path: foot, along: 0.15 }, { part: backBody, path: foot, along: 0.15 }, { part: hipBand, path: seam, along: 0.1 }] }
+    K: { name: "skirt to the band's lower edge", stitch: TS, at: [{ part: frontSkirt, between: [topFold, topSide] }, { part: backSkirt, between: [topFold, topSide] }, { part: hipBand, path: seam, along: 0.6 }] }
+    H: { name: hem, stitch: TS, at: [{ part: frontSkirt, path: foot, along: 0.1 }, { part: backSkirt, path: foot, along: 0.1 }] }
+    W: { name: sleeve hem, stitch: TS, at: [{ part: sleeve, path: hemBase, along: 0.5, optional: true }] }
