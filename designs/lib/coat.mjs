@@ -811,9 +811,9 @@ function edgeStrip(sh, x, f) {
 /**
  * A shirt's front band: a strip down the buttonhole front, twice the button stand wide so that CF runs down its
  * middle. It's sewn to the front's edge from the inside, turned out and stitched down, in place of that side's
- * facing; cut 1 and interfaced, with the buttonholes. Store: `coat.shirtBand` { width, edge, neck }.
+ * facing; cut 1 and interfaced, with the buttonholes. `cut` 2: a strap down both fronts, over their facings. Store: `coat.shirtBand` { width, edge, neck }.
  */
-export function shirtBandPart({ name, from, nr, enabled = () => true }) {
+export function shirtBandPart({ name, from, nr, label = 'shirtBand', cut = 1, enabled = () => true }) {
   return {
     name,
     from,
@@ -832,10 +832,10 @@ export function shirtBandPart({ name, from, nr, enabled = () => true }) {
       store.set('coat.shirtBand', { width: 2 * ext, edge: paths.edge.length(), neck: neck.length() })
       macro('grainline', { from: new Point(ext * 0.5 - f, points.cornerTop.y - 20), to: new Point(ext * 0.5, points.facingNeck.y + 60) })
       store.cutlist.setCut([
-        { cut: 1, from: 'fabric' },
-        { cut: 1, from: 'interfacing' },
+        { cut, from: 'fabric' },
+        { cut, from: 'interfacing' },
       ])
-      title(macro, { at: new Point(-ext * 0.2, points.cfWaist.y), nr, title: 'shirtBand', scale: 0.25, rotation: 90 })
+      title(macro, { at: new Point(-ext * 0.2, points.cfWaist.y), nr, title: label, scale: 0.25, rotation: 90 })
       return part
     },
   }

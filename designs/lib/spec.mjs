@@ -106,6 +106,7 @@ import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
 import { hatPart } from './hat.mjs'
 import { bodysuitPanelPart, bodysuitGussetPart, bodysuitSleevePart } from './bodysuit.mjs'
 import { markStormFlap, stormFlapPart } from './storm-flap.mjs'
+import { markOverYoke, overYokePart } from './over-yoke.mjs'
 import { dungareeSkirtPart, dungareeBibPart } from './dungaree-dress.mjs'
 import { prepareMap } from './pattern-map.mjs'
 import { cutLabelPlugin } from './cut-label.mjs'
@@ -183,6 +184,8 @@ export const operations = {
   backVent: { run: draftBackVent },
   // A trench coat's storm flap marked on its back or front (after coatBack / coatFront)
   stormFlap: { run: markStormFlap, literal: ['which'] },
+  // A loose yoke hanging over the shoulders like a short cape (lib/over-yoke.mjs)
+  overYoke: { run: markOverYoke, literal: ['which'] },
   // A yoke garment's back or front (lib/yoke.mjs), drafted into the store on a hidden base
   yokeSide: {
     run: (sh, { side }) => draftYokeSide(sh, side),
@@ -313,7 +316,7 @@ const factories = {
   // A buttoned flap over a zip, `width` wide, after `zip` and `buttons` on the front
   zipFlap: (p, ctx) => zipFlapPart({ name: p.name, after: ctx.after(p), nr: p.nr, enabled: enabledBy(p.if), width: (sh) => evaluate(p.width, lookupIn(sh, ctx.block, {})) }),
   // A shirt's front band, on the buttonhole front
-  shirtBand: (p, ctx) => shirtBandPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr, enabled: enabledBy(p.if) }),
+  shirtBand: (p, ctx) => shirtBandPart({ name: p.name, from: ctx.parts[p.from], nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if) }),
   backNeckFacing: (p, ctx) =>
     backNeckFacingPart({
       name: p.name,
@@ -337,6 +340,7 @@ const factories = {
       // `strap: { if, above, width }`: a strap's place round the sleeve
       ...(p.strap === undefined ? {} : { strap: (sh) => evalValue(p.strap, lookupIn(sh, ctx.block, {}), {}) }),
     }),
+  overYokePiece: (p, ctx) => overYokePart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label }),
   stormFlapPiece: (p, ctx) => stormFlapPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, enabled: enabledBy(p.if) }),
   // A Brian coat's lining: the front (from the front) and the back (from the back, below a
   // back-neck facing `width` deep, the same expression as that facing's), `pleat` extra at CB
@@ -370,7 +374,7 @@ const factories = {
       panel: p.panel,
       nr: p.nr,
       label: p.label,
-      args: (sh) => evalMap({ pleat: p.pleat, pleatAt: p.pleatAt, pleats: p.pleats, spacing: p.spacing, vent: p.vent, gather: p.gather }, lookupIn(sh, ctx.block, {}), {}),
+      args: (sh) => evalMap({ pleat: p.pleat, pleatAt: p.pleatAt, pleats: p.pleats, spacing: p.spacing, vent: p.vent, ventLength: p.ventLength, gather: p.gather }, lookupIn(sh, ctx.block, {}), {}),
       lining: p.lining === undefined ? () => false : enabledBy(p.lining),
     }),
   // One panel of a front cut by frontYokeCut; `from` is the hidden whole front, `keep` names

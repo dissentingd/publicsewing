@@ -21,6 +21,7 @@ none has been sewn yet.
 | `fleece-jacket` | Roomy zipped fleece jacket with raglan sleeves and a tall rib collar | Aldrich 2015 (method inspired) |
 | `swimsuit` | One-piece swimsuit in lined stretch knit | Aldrich 2015 (method inspired) |
 | `trench-coat` | Belted double-breasted coat with storm flaps, straps and a back pleat | Aldrich 2015 (method inspired) |
+| `yoked-duster` | Long light coat with a full gathered back, loose yokes over the shoulders and a tie belt | Aldrich 2006 (method inspired) |
 | `ulster` | Long double-breasted overcoat with a deep collar that buttons up | Simons 1916 |
 | `balmacaan` | Loose raglan-sleeved overcoat, buttoned to the throat under a stand collar | Simons 1916 |
 | `mantle` | Loose overcoat with wide raglan sleeves cut deep under the arm, flapped patch pockets | Simons 1916 |
