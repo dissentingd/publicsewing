@@ -112,7 +112,6 @@ dress, and M46, the bustier and waist cincher, are done.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M35 | `yoked-duster` | Full-backed coat with over-yokes | Aldrich 2006 menswear | `overcoat` | D | Back gathered into a yoke under a loose cape yoke, back vent, strap front, tie belt | open |
 | M30 | `sleepsuit` (`footed` variant) | Footed sleepsuit | Aldrich 2009 children's wear | `sleepsuit` | G | The other half, `baby-dungarees`, is built. Needs a foot length for babies, and the safety review redone: threads round toes, slippery soles | open |
 | M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
 | M45 | `fitted-dress` (`one-shoulder` variant) | One-shoulder dress | Joseph-Armstrong 2010 | `fitted-dress` or `strapless-dress` | I | Fills `neck-off-shoulder`. Left and right differ, so the front and back are each one whole piece, cut right side up: a first for us. The upper edge needs fitting on cloth | open |

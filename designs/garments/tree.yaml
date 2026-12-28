@@ -132,6 +132,7 @@ nodes:
   duster: { name: Duster and shop coat, parent: overcoats, traits: [body-boxy, closure-buttons, collar-notched, pocket-patch], designs: [shop-coat] }
   winter: { name: Winter coat, parent: overcoats, traits: [body-boxy, yoke-front, yoke-shirt-back, pocket-welt, collar-turndown], designs: [winter-coat] }
   trench: { name: Trench coat, parent: overcoats, traits: [body-boxy, sleeve-set-in, closure-double-breasted, collar-notched, belt, cuff-tab, pocket-welt, lining], designs: [trench-coat], variants: [trench-coat.patch-pockets, trench-coat.short], note: "Set-in sleeves, as its source; no raglan" }
+  yoked-duster-t: { name: Yoked duster, parent: overcoats, traits: [body-boxy, sleeve-set-in, collar-shirt, yoke-shirt-back, cape-shoulder, gathers, vent-back, belt, cuff-tab, pocket-welt], designs: [yoked-duster], variants: [yoked-duster.mid-length, yoked-duster.unbelted], note: "Queue M35. The shoulder capes are loose yokes" }
   duffle: { name: Duffle coat, parent: overcoats, traits: [body-boxy, hood, closure-frogs, pocket-patch], designs: [duffle-coat], variants: [duffle-coat.short], note: "One-piece sleeve departure from source; queue M15" }
   chapan: { name: Chapan / chopon, parent: overcoats, research: true }
   womens-coats: { name: Women's coats, parent: coats }
