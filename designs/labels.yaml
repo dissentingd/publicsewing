@@ -966,6 +966,12 @@ options:
       Makes the front longer or shorter between the neck and the middle of the armhole. Lower it if spare cloth lies in a
       fold across the upper chest, and raise it if the front pulls up. Measure your front length first: the pattern
       follows it when it's entered.
+  shoulderPad:
+    title: Shoulder pads
+    description: >
+      Room for a shoulder pad, as deep as the pad is at the armhole. The shoulder rises, the armhole opens, and the sleeve
+      gets a higher cap and more length to go over it. Use the pad's thickness when it's pressed by hand; most are 0.5 to
+      1.5 cm. Leave it at 0 for no pads. As a share of the width across the shoulders.
   fitSway:
     title: Sway back
     description: >

@@ -88,3 +88,10 @@ The collar's curve and the tailored sleeve are inspired by Winifred Aldrich, *Me
 of turning the back of a collar so that it lies over its seam, and of an under sleeve that follows the armhole with the ease kept over the crown, and roughly how far the
 inner seam sits from the fold and how much it hollows at the elbow. The curves, the way each length is
 solved and the other proportions are our own.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad, as on the [tailored jacket](../tailored-jacket/BRIEF.md): the shoulder and the upper armhole
+rise, and the sleeve follows; the under sleeve and side body
+sew in as before. Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in copyright); the
+drafting is ours.

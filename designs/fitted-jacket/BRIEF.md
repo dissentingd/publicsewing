@@ -101,3 +101,9 @@ length to the waist (`sway`, `lib/jacket.mjs`):
 
 Not draped or sewn: pin the fold out on a muslin and measure it. The idea of taking the excess out at the waist is from the same book
 as the figure settings; how ours turns the panels, and its limits, are our own.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad, as on the [tailored jacket](../tailored-jacket/BRIEF.md): the shoulder and the upper armhole
+rise, and the sleeve follows. Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in copyright); the
+drafting is ours.

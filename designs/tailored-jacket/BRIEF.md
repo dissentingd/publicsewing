@@ -131,3 +131,19 @@ length to the waist (`sway`, `lib/jacket.mjs`, as on the [fitted jacket](../fitt
 
 Not draped or sewn: pin the fold out on a muslin and measure it. The idea of taking the excess out at the waist is from the same book
 as the figure settings; how ours turns the panels, and its limits, are our own.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad (`blocks/fit.mjs`). It's the pad's depth at the armhole, as a share of the width
+across the shoulders: 2.5% is about 1 cm.
+
+- The shoulder line turns up about the neck point by that much and keeps its length. The armhole above its middle follows; the
+  underarm, neck, bust and side seams stay. The armhole grows by about twice the pad.
+- The sleeve's cap is raised to fit it, and the sleeve is longer by the pad, so it still reaches the wrist. It isn't wider.
+- FreeSewing's own `shoulderSlopeReduction` is also meant for pads, but on this block it lifts the underarm too, which makes the armhole
+  smaller. Use one or the other.
+- The pads themselves aren't a pattern piece: buy them, or cut them to the armhole.
+
+Not draped or sewn. Pin the pads into a muslin to choose the depth. The idea of opening the armhole and the sleeve's cap by the pad's
+depth is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only.
+How ours is drafted, and its limits, are our own.

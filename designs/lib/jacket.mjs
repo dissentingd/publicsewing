@@ -16,7 +16,7 @@
 // FreeSewing's two-part sleeve under `library.*`.
 import { title } from './coat.mjs'
 import { allowanceOffFold } from './fold.mjs'
-import { fitJacket } from '../blocks/fit.mjs'
+import { fitJacket, padJacket } from '../blocks/fit.mjs'
 import { lapelLines } from './lapel.mjs'
 import { pocketPath, flapSpec } from './pockets.mjs'
 import { storeArmhole } from './two-part-sleeve.mjs'
@@ -121,7 +121,7 @@ export function draftJacketBase(sh, { side, backSeamAt = 0.5, backWaistWidth = 0
     raw.upper.s = raw.upper.c
   }
   for (const p in paths) delete paths[p]
-  store.set(`jacket.raw.${side}`, fitJacket(sh, raw, side, points.armholePitch))
+  store.set(`jacket.raw.${side}`, padJacket(sh, fitJacket(sh, raw, side, points.armholePitch), points.armholePitch))
   return part
 }
 

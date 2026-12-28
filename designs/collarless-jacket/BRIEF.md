@@ -42,7 +42,7 @@ Values not marked as ours were set with the source as a guide.
 - **Very full figures.** Breanna's waist comes out smaller than the body there. The seams are let out until the waist has its ease.
 - **A plain front edge** and a straight back hem. The source's peplum jacket has a scalloped edge.
 - **The peplum is cut in two shapes,** front and back, joined at the side. The front laps with the rest of the jacket and its lower corner is rounded.
-- **Hems** have the ordinary seam allowance, to be faced by the lining; the sleeve's is deeper, to turn up. Shoulder pads and sleeve vents aren't included.
+- **Hems** have the ordinary seam allowance, to be faced by the lining; the sleeve's is deeper, to turn up. Sleeve vents aren't included; room for shoulder pads is an option (below).
 - **Children's and men's sizes** draft, but the shaping is a woman's; on a flat chest the front seam is nearly plain.
 
 ## Pieces
@@ -77,3 +77,9 @@ The block already takes the wearer's front and back lengths, bust and shoulder s
 seams and lower armhole don't move, the shoulders keep their length, and the collar and sleeve follow. Not draped or sewn: judge
 them on a muslin. A sway back isn't covered. The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
 Wear*, 6th ed. (Wiley, 2015), in copyright, the maintainer's own copy: the idea only.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad, as on the [tailored jacket](../tailored-jacket/BRIEF.md): the shoulder and the upper armhole
+rise, and the sleeve follows. Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in copyright); the
+drafting is ours.

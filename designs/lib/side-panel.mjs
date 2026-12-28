@@ -415,7 +415,8 @@ export function setInSleevePart({ name, after, nr, label, args, lining = () => f
     after,
     draft: (sh) => {
       const { points, paths, Path, Point, snippets, Snippet, store, sa, macro, options, part } = sh
-      const { biceps, length, hem, ease, hemSa = 3 } = args(sh)
+      const { biceps, length: asked, hem, ease, hemSa = 3 } = args(sh)
+      const length = asked + store.get(['fit', 'pad'], 0) // up over a shoulder pad (blocks/fit.mjs)
       const arm = store.get('jacket.armhole')
       const target = (arm.front + arm.back) * (1 + ease)
       const w = Math.min(biceps, target * 0.86) / 2 // a cap needs some height

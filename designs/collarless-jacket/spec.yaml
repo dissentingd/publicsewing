@@ -34,6 +34,8 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # Room for a shoulder pad (blocks/fit.mjs), its depth at the armhole; ours
+  shoulderPad: { pct: 0, min: 0, max: 5, of: shoulderToShoulder, menu: fit }
   # Style
   lengthBelowWaist: { pct: 21, min: 12, max: 45, menu: style, title: Length below the waist, description: "Hem length below the waist, as a share of the height from waist to floor." } # ours
   neckWiden: { pct: 3, min: 0, max: 10, of: neck, menu: style, title: Neck width, description: "How far the neckline is widened along each shoulder, as a share of the neck." } # ours
