@@ -57,6 +57,7 @@ import {
   yokePiecePart,
   yokeSleevePart,
   sleeveBandPart,
+  turnBackCuffPart,
   sleevePlacketPart,
   placketPart,
   neckBandPart,
@@ -81,6 +82,7 @@ import { draftTunicBody, gatheredHeadSleevePart, squareYokePart } from './square
 import { draftWrapMidriff, midriffPart } from './wrap-top.mjs'
 import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
+import { pleatedPanelPart } from './pleated-dress.mjs'
 import { knitDressPanelPart } from './knit-dress.mjs'
 import { knitSkirtPart } from './knit-skirt.mjs'
 import { babySuitBodyPart, babySuitSleevePart, babySuitGussetPart, babySuitCuffPart, babySuitWristCuffPart, babySuitFrontFacingPart, babySuitLegFacingPart } from './baby-suit.mjs'
@@ -403,8 +405,11 @@ const factories = {
   // Yoke garments (lib/yoke.mjs): a body or yoke piece cut from a base, sleeve, band, placket
   yokePiece: (p, ctx) =>
     yokePiecePart({ name: p.name, after: ctx.after(p), side: p.side, piece: p.piece, nr: p.nr, label: p.label, cut: p.cut }),
+  // A low-waisted dress's pleated bodice or skirt (`panel`), front or back, below a yoke (lib/pleated-dress.mjs); sizes in `let`
+  pleatedPanel: (p, ctx) => pleatedPanelPart({ name: p.name, after: ctx.after(p), side: p.side, panel: p.panel, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   yokeSleeve: (p, ctx) => yokeSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, ...(p.cuff === undefined ? {} : { cuff: (sh) => evaluate(p.cuff, lookupIn(sh, ctx.block, {})) }) }),
   sleeveBand: (p, ctx) => sleeveBandPart({ name: p.name, after: ctx.after(p), nr: p.nr }),
+  turnBackCuff: (p, ctx) => turnBackCuffPart({ name: p.name, after: ctx.after(p), nr: p.nr }),
   sleevePlacket: (p, ctx) => sleevePlacketPart({ name: p.name, after: ctx.after(p), nr: p.nr, width: p.width, storeKey: p.store }),
   // A shirt's cuff (lib/coat.mjs): { length, depth, lap }
   cuff: (p, ctx) =>
@@ -819,7 +824,7 @@ export function designFromSpec(spec) {
     options = { ...options, ...ctx.options(p) }
     // The blocks (Breanna's jackets in jacketBase) read the figure settings themselves (blocks/fit.mjs): a design that defines them
     // gets them on its front, with the front measurement the men's can use
-    const fits = /^(brian|bent|bella|breanna)\.front$/.test(p.from ?? '') ? FIT_OPTIONS.filter((k) => k in allOptions) : []
+    const fits = /^((brian|bent|bella|breanna)\.front|noble\.frontInside)$/.test(p.from ?? '') ? FIT_OPTIONS.filter((k) => k in allOptions) : []
     for (const k of fits) options[k] ??= allOptions[k]
     if (measurements.length) part.measurements = measurements
     // Used when the wearer has entered them; the design drafts without

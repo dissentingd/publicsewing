@@ -30,6 +30,9 @@ These percentages are our graded starting points, not source measurements.
 [its brief](../princess-dress/BRIEF.md). Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in
 copyright); the construction is ours.
 
+The princess dress's settings for the stance and the upper back and chest aren't offered: they change the neck, the shoulders and the
+upper armhole, all cut away here. At their limits no edge of this dress moves by more than 1.5 mm.
+
 ## Variants
 
 `plain` removes the hem flare for a straighter skirt. The upper edge and lining stay the same.

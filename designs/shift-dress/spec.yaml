@@ -9,9 +9,13 @@ extends: ../templates/yoke.yaml
 # The one-piece body has no yoke seam.
 patternMap:
   merge: true
-  pieces: { flatCollar: 11, halfCollar: 12 }
+  pieces: { flatCollar: 11, halfCollar: 12, turnBackCuff: 13 }
   codes:
     Y: null
+    W:
+      name: sleeve hem or band
+      stitch: SS
+      at: [{ part: sleeve, path: hemBase, along: 0.5, optional: true }, { part: sleeveBand, between: [underarm, overarm], optional: true }, { part: turnBackCuff, path: sewn, along: 0.4, optional: true }]
     D:
       name: neckline and band
       stitch: SS
@@ -62,6 +66,10 @@ options:
   capSleeveStart: { pct: 35, min: 20, max: 50, menu: style } # x the shorter armhole half, up from the underarm
   bellLength: { pct: 62, min: 30, max: 105, of: shoulderToWrist, menu: style } # from the top of the cap: to about the elbow
   bellFlare: { pct: 80, min: 20, max: 160, menu: style } # x the sleeve's width, added at the hem
+  # A turn-back cuff cut to the sleeve it lies on (lib/sleeve-shapes.mjs), ours, on short, long or bell sleeves
+  turnBackCuffs: { bool: false, menu: style }
+  turnBackDepth: { pct: 8, min: 5, max: 13, of: shoulderToWrist, menu: style } # about 5 cm
+  turnBackStand: { pct: 3, min: 0, max: 10, menu: style } # x the sleeve there: the free edge that much looser
   sideSlit: { pct: 0, min: 0, max: 30, menu: style }
   hemCorner: { pct: 0, min: 0, max: 100, menu: style }
 
@@ -87,6 +95,9 @@ pieces:
     width: neck * halfCollarWidth
     round: neck * halfCollarWidth * 0.6
 
+  # Two layers each, sewn inside the sleeve's hem and turned up over it
+  turnBackCuff: { part: turnBackCuff, after: sleeve, nr: 13, options: [turnBackCuffs, turnBackDepth, turnBackStand], measurements: [shoulderToWrist] }
+
 # The same pattern with other options, shown on its page after the pattern tool
 variants:
   sleeveless:
@@ -109,6 +120,10 @@ variants:
     name: Bell sleeves
     description: "Sleeves smooth over the shoulder that flare evenly to a wide, loose hem at about the elbow, with no band."
     options: { sleeves: bell }
+  turn-back-cuffs:
+    name: Turn-back cuffs
+    description: "Short sleeves finished with a cuff that turns up over them, cut to the sleeve's own shape so it lies flat all round."
+    options: { turnBackCuffs: true }
   scoop:
     name: Scoop neck
     description: "A wider, deeper round neck, finished with the same bias binding."

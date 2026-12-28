@@ -210,7 +210,7 @@ nodes:
 
   # ======================= Whole body =======================
   dresses: { name: Dresses, parent: whole }
-  shift: { name: Shift dress, parent: dresses, traits: [body-yoke, neck-round, sleeve-short], designs: [shift-dress], variants: [shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.cap-sleeves, shift-dress.bell-sleeves] }
+  shift: { name: Shift dress, parent: dresses, traits: [body-yoke, neck-round, sleeve-short], designs: [shift-dress], variants: [shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.cap-sleeves, shift-dress.bell-sleeves] }
   shirtwaist: { name: Shirtwaist dress, parent: dresses, traits: [body-yoke, waist-seam, closure-buttons, collar-turndown, skirt-gathered, cuff-barrel], designs: [shirtwaist-dress] }
   kimono-dress-t: { name: Kimono-sleeve dress, parent: dresses, traits: [body-yoke, sleeve-kimono, waist-seam], designs: [kimono-dress] }
   frock-t: { name: Child's frock, parent: dresses, traits: [body-yoke, waist-seam, skirt-gathered, closure-buttons], designs: [frock] }
@@ -225,6 +225,7 @@ nodes:
   shirt-dress: { name: Shirt dress, parent: dresses, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, waist-seam, skirt-gathered, belt], designs: [shirt-dress], variants: [shirt-dress.long, shirt-dress.band-collar] }
   princess-dress: { name: Princess-line dress, parent: dresses, traits: [body-princess, neck-round, closure-zip-back], designs: [princess-dress], variants: [princess-dress.armhole] }
   smock-dress: { name: Smock dress, parent: dresses, traits: [body-yoke, yoke-front, gathers, sleeve-gathered, shirring], designs: [smocked-dress], variants: [smocked-dress.short-sleeves, smocked-dress.gathered] }
+  pleated-dress-t: { name: Pleated low-waisted dress, parent: dresses, traits: [body-yoke, neck-square, pleats-skirt, waist-dropped, sleeve-set-in], designs: [pleated-dress], variants: [pleated-dress.sleeveless, pleated-dress.gymslip], note: "Queue M33" }
   maternity-dress: { name: Maternity dress, parent: dresses, research: true, note: "Specify stage and fit requirements" }
   qipao: { name: Qipao / cheongsam, parent: dresses, research: true }
   t-shirt-dress: { name: T-shirt dress, parent: dresses, traits: [body-knit, neck-round, sleeve-set-in], knit: true, designs: [t-shirt-dress], variants: [t-shirt-dress.straight, t-shirt-dress.sleeveless], note: "Queue M7" }
