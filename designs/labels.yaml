@@ -1826,6 +1826,12 @@ parts:
   wristCuff: Wrist cuff
   ankleCuff: Ankle cuff
   hoodPiece: Hood
+  shoulderStrap: Shoulder strap
+  cuffFlap: Cuff flap
+  frontSkirtLining: Front skirt lining
+  skirtFlap: Skirt flap
+  skirtPocket: Skirt pocket
+  frontBodyLining: Front body lining
   frontOverYoke: Front over-yoke
   backOverYoke: Back over-yoke
   frontStrap: Front strap
