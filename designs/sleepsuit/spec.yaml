@@ -1,4 +1,4 @@
-# Cuffed one-piece sleepsuit on a flat jersey baby body. Aldrich's footed version is not modelled.
+# One-piece sleepsuit on a flat jersey baby body, with ankle cuffs, or with closed feet on a separate sole (`feet`).
 about:
   id: sleepsuit
   name: Infant sleepsuit
@@ -10,7 +10,7 @@ about:
   techniques: [knit, snaps, ribbing, gusset]
   version: 0.1.0
   source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009)
-  taken: one-piece layout, crotch gusset and ankle cuffs # the design page: "its ... follow" the book
+  taken: one-piece layout, crotch gusset, and ankle cuffs or feet # the design page: "its ... follow" the book
   preview: cs151Baby3m
 
 block: flat
@@ -20,6 +20,11 @@ options:
   seatEase: { pct: 5, min: 0, max: 12, menu: fit } # x seat per quarter body
   nappyRoom: { pct: 11, min: 6, max: 16, menu: fit } # x chest below the body crotch depth
   babyLegLength: { pct: 85, min: 70, max: 105, menu: style } # x inseam, allowing room above the cuff
+  # With feet: the leg closed by a sole, in place of the ankle cuffs
+  feet: { bool: false, menu: style, title: Feet, description: "Closed feet with a separate sole, in place of the ankle cuffs." }
+  babyFootLength: { pct: 28, min: 24, max: 33, of: waistToFloor, menu: fit, title: Foot length, description: "The baby's foot, heel to longest toe. Measure it, and set this until the length shown matches." } # ours, from Snyder 1975
+  babyFootRoom: { pct: 14, min: 8, max: 25, menu: fit, title: Toe room, description: "Room for the toes to stretch and grow, as a share of the foot's length." } # guided by the source
+  babyFootWidth: { pct: 45, min: 38, max: 56, of: heel, menu: fit, title: Sole width, description: "Width of the sole and the leg above it, as a share of the measurement round the heel." } # ours
   legHemEase: { pct: 50, min: 20, max: 80, menu: fit } # x ankle, before gathering to rib cuff
   openingAboveHem: { pct: 30, min: 20, max: 60, menu: style } # x ankle, unfastened length above the cuff
   babySleeveEase: { pct: 16, min: 8, max: 25, menu: fit } # x biceps for each sleeve half
@@ -57,6 +62,11 @@ pieces:
     after: [front, back]
     nr: 5
     options: all
+  sole:
+    part: babySuitSole
+    after: [front, back]
+    nr: 9
+    options: all
   wristCuff:
     part: babySuitWristCuff
     after: [sleeve]
@@ -78,9 +88,13 @@ variants:
     name: More growing room
     description: More body and leg space for a baby between sizes; check the sleepwear fabric requirements.
     options: { seatEase: 0.1, babyLegLength: 0.95 }
+  footed:
+    name: With feet
+    description: "Closed feet with a separate sole, in place of the ankle cuffs. Measure the baby's foot first, and use a gripping cloth for the soles once the baby stands."
+    options: { feet: true }
 
 patternMap:
-  pieces: { front: 1, back: 2, sleeve: 3, gusset: 4, ankleCuff: 5, wristCuff: 6, frontFacing: 7, legFacing: 8 }
+  pieces: { front: 1, back: 2, sleeve: 3, gusset: 4, ankleCuff: 5, wristCuff: 6, frontFacing: 7, legFacing: 8, sole: 9 }
   stitches:
     SS: { name: stretch seam, key: "stretch stitch or overlock; secure thread ends" }
     FS: { name: facing, key: fold and stitch the facing, its marked edge left open }
@@ -91,5 +105,6 @@ patternMap:
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [underarm, hip] }, { part: back, between: [underarm, hip] }] }
     C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.5 }, { part: back, path: armhole, along: 0.5 }, { part: sleeve, between: [apex, underarm] }] }
     FC: { name: front and inner-leg facings, stitch: FS, kind: placement, at: [{ part: frontFacing, path: seam, along: 0.3 }, { part: legFacing, path: seam, along: 0.3 }] }
-    R: { name: rib cuffs, stitch: SS, at: [{ part: front, between: [outerHem, innerHem] }, { part: back, between: [outerHem, innerHem] }, { part: ankleCuff, path: seam, along: 0.3 }, { part: wristCuff, path: seam, along: 0.3 }] }
+    R: { name: rib cuffs, stitch: SS, at: [{ part: front, path: cuffEdge, along: 0.5, optional: true }, { part: back, path: cuffEdge, along: 0.5, optional: true }, { part: ankleCuff, path: seam, along: 0.3, optional: true }, { part: wristCuff, path: seam, along: 0.3 }] }
+    T: { name: "foot: legs to the sole", stitch: SS, at: [{ part: front, path: footEdge, along: 0.2, optional: true }, { part: back, path: footEdge, along: 0.2, optional: true }, { part: sole, path: toeEdge, along: 0.2, optional: true }, { part: sole, path: heelEdge, along: 0.2, optional: true }] }
     S: { name: snaps, stitch: SN, kind: closure, at: [{ part: front, snippet: snap3 }] }

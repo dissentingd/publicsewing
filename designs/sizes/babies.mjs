@@ -59,6 +59,10 @@ const snyder = {
   upperArm: [10.8, 13.0, 13.6, 14.0, 14.1, 14.5, 14.9, 15.2, 15.3, 15.5], // p. 201
   midThigh: [17.6, 21.5, 22.2, 23.6, 23.5, 25.2, 25.9, 26.7, 27.4, 27.9], // p. 205
   ankle: [9.7, 11.7, 12.3, 12.8, 13.0, 13.8, 13.9, 13.8, 14.2, 14.2], // p. 213
+  // Not in the sets (FreeSewing has no such measurement): what a footed garment is checked against. Read from NIST's
+  // AnthroKids copy of the report, "Foot length" and "Foot breadth"
+  foot: [8.1, 9.3, 10.3, 11.0, 11.6, 12.8, 13.6, 14.1, 14.7, 15.0],
+  footBreadth: [3.4, 3.9, 4.3, 4.5, 4.7, 5.1, 5.4, 5.4, 5.6, 5.7],
 }
 const mids = groups.map(([a, b]) => (a + b + 1) / 2)
 

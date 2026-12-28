@@ -60,7 +60,7 @@ none has been sewn yet.
 | `safari-jacket` | Light belted jacket with four flapped patch pockets, shoulder straps and a back vent | Aldrich 2006 (method inspired) |
 | `boxer-shorts` | Loose woven boxers with an elastic casing, curved hem and optional front patch pockets; no fly | Aldrich 2006 (inspired by) |
 | `leggings` | Four-way stretch leggings with a one-piece leg and folded elastic waist | Cole 2016 (method inspired) |
-| `sleepsuit` | Cuffed infant sleepsuit with gusset and snap openings | Aldrich 2009 (method inspired) |
+| `sleepsuit` | Infant sleepsuit with a gusset and snap openings, cuffed or with feet | Aldrich 2009 (method inspired) |
 | `dungaree-dress` | Bib-and-brace dress with a flared skirt and buttoned sides | Aldrich 2009 (method inspired) |
 | `dungarees` | Work dungarees with integral raised back, bib and fly | Aldrich 2006 (method inspired) |
 | `coverall` | Waist-seamed work coverall with yoked body and two-piece trousers | Aldrich 2006 (method inspired) |
