@@ -244,6 +244,7 @@ nodes:
   coverall: { name: Coverall (boiler suit), parent: one-pieces, traits: [body-yoke, leg-tailored, closure-buttons, collar-turndown, pocket-patch], designs: [coverall], variants: [coverall.plain], note: "Waist-seamed work coverall; queue M13" }
   romper: { name: Romper, parent: one-pieces, traits: [body-yoke, leg-gathered, leg-shorts, closure-buttons], freesewing: [otis], note: "Listed at baby sizes; safety reviewed (designs/safety)" }
   infant-sleepsuit: { name: Infant sleepsuit, parent: one-pieces, traits: [body-knit, leg-rib-cuff, crotch-gusset], knit: true, designs: [sleepsuit], variants: [sleepsuit.roomy], note: "Cuffed version; infant safety review in designs/safety" }
+  baby-dungarees-t: { name: Baby dungarees, parent: one-pieces, traits: [bib, closure-snaps, pocket-patch], designs: [baby-dungarees], variants: [baby-dungarees.short, baby-dungarees.roomy], note: "Infant safety review in designs/safety" }
   snowsuit: { name: Snowsuit, parent: one-pieces, research: true, note: "Lead: Aldrich 2009 snowsuits, after queue M10; at baby sizes, an infant safety review. Queue M29" }
   dungarees: { name: Dungarees, parent: one-pieces, traits: [leg-tailored, bib, pocket-patch, closure-side-opening], designs: [dungarees], variants: [dungarees.simple], note: "Queue M13; independent raised-back construction" }
   robes: { name: Robes and gowns, parent: whole }

@@ -1,0 +1,224 @@
+# Baby dungarees: a loose woven bib and trousers in one piece, front and back, with straps cut on with the back that
+# snap to the bib, and inner legs that snap open from hem to hem for changing. After Aldrich's baby dungarees, drafted
+# from the measurements with no block. For babies and toddlers only. See BRIEF.md.
+about:
+  id: baby-dungarees
+  name: Baby dungarees
+  category: babies
+  sizes: babies
+  description: "Loose woven dungarees with a bib, straps that let out as the baby grows, and inner legs that snap open for changing"
+  difficulty: 3
+  tags: [babies, bottoms]
+  techniques: [snaps, facing, crotch-seam, patch-pocket, topstitching]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009)
+  taken: bib and trousers in one, straps from the back and opening inner legs # the design page: "its ... follow" the book
+  preview: cs151Baby12m
+
+block: flat
+
+options:
+  # Room, for a nappy and for crawling
+  bodyRoom: { pct: 30, min: 18, max: 45, menu: fit, title: Body room, description: "Room all round, as a share of the baby's biggest measurement: chest, waist or seat." } # guided by the source
+  nappyRoom: { pct: 30, min: 18, max: 45, menu: fit, title: Nappy room, description: "How far the crotch hangs below the body, as a share of the crotch depth." } # guided by the source
+  seatRoom: { pct: 15, min: 5, max: 25, menu: fit, title: Seat room, description: "Extra length down the middle of the back, for sitting and crawling, as a share of the crotch depth." } # guided by the source
+  # The legs
+  trouserLength: { pct: 94, min: 55, max: 100, menu: style, title: Leg length, description: "Where the hem falls, as a share of the way from the waist to the floor." } # ours
+  hemRoom: { pct: 50, min: 25, max: 80, menu: style, title: Hem room, description: "Room at the hem over the foot, as a share of the measurement round the heel." } # ours
+  # The bib and straps
+  bibHeight: { pct: 62, min: 50, max: 72, menu: style, title: Bib height, description: "Height of the bib, as a share of the way from the waist to the shoulder." } # guided by the source
+  bibWidth: { pct: 66, min: 55, max: 78, menu: style, title: Bib width, description: "Width of the bib's top, as a share of the shoulders." } # ours
+  backHeight: { pct: 64, min: 50, max: 76, menu: style, title: Back height, description: "Height of the back at the middle, as a share of the way from the waist to the shoulder." } # guided by the source
+  armholeRoom: { pct: 45, min: 30, max: 65, menu: fit, title: Armhole depth, description: "How far the sides stop below the armpit, as a share of armpit to waist." } # ours
+  strapWidth: { pct: 7, min: 5.5, max: 9, menu: style, title: Strap width, description: "Width of each strap, as a share of the chest." } # ours
+  # Finish
+  lapWidth: { pct: 5, min: 4, max: 6.5, menu: construction, title: Inner leg lap, description: "How far the front's inner leg laps over the back's, as a share of the chest. The snaps run down its middle." } # guided by the source
+  bibPocket: { bool: true, menu: style, title: Bib pocket, description: "A patch pocket on the bib." }
+
+pieces:
+  front:
+    part: babyDungareeBody
+    side: front
+    nr: 1
+    label: front
+    options: [bodyRoom, nappyRoom, seatRoom, trouserLength, hemRoom, armholeRoom, bibHeight, bibWidth, backHeight, strapWidth, lapWidth, bibPocket]
+    measurements: [chest, waist, seat, crossSeam, crotchDepth, inseam, waistToFloor, heel, waistToArmpit, hpsToWaistFront, hpsToWaistBack, shoulderToShoulder]
+    let:
+      wide: max(max(seat, waist), chest) * (1 + bodyRoom) / 4
+      # Low enough for the nappy, and for the whole way from the waist through the legs to the waist
+      sit: crotchDepth * seatRoom
+      crotch: max(crotchDepth * (1 + nappyRoom), (crossSeam * (1 + nappyRoom * 0.35) - wide * 0.4 - sit) / 2)
+      hem: max(waistToFloor * trouserLength, crotch + inseam * 0.22)
+      hemWide: heel * (1 + hemRoom) / 2
+      forkFront: wide * 0.24
+      forkBack: wide * 0.4
+      sideTop: waistToArmpit * (1 - armholeRoom)
+      bibTop: hpsToWaistFront * bibHeight
+      bibHalf: shoulderToShoulder * bibWidth / 2
+      backTop: hpsToWaistBack * backHeight
+      shoulder: hpsToWaistBack
+      strapWide: chest * strapWidth
+      strapAt: bibHalf - strapWide * 0.62 # over the bib's snap
+      grow: chest * 0.055
+      # Over the shoulder and down to the bib's snap, and past it to the end, with room to let out
+      strapOver: hpsToWaistFront - bibTop + strapWide * 1.12 + grow
+      facing: chest * 0.05
+      lap: chest * lapWidth
+      pocket: { if: bibPocket, w: bibHalf * 0.95, h: bibTop * 0.5, y: -bibTop * 0.72 }
+  back:
+    part: babyDungareeBody
+    side: back
+    nr: 2
+    label: back
+    options: [bodyRoom, nappyRoom, seatRoom, trouserLength, hemRoom, armholeRoom, bibHeight, bibWidth, backHeight, strapWidth, lapWidth, bibPocket]
+    measurements: [chest, waist, seat, crossSeam, crotchDepth, inseam, waistToFloor, heel, waistToArmpit, hpsToWaistFront, hpsToWaistBack, shoulderToShoulder]
+    let:
+      wide: max(max(seat, waist), chest) * (1 + bodyRoom) / 4
+      # Low enough for the nappy, and for the whole way from the waist through the legs to the waist
+      sit: crotchDepth * seatRoom
+      crotch: max(crotchDepth * (1 + nappyRoom), (crossSeam * (1 + nappyRoom * 0.35) - wide * 0.4 - sit) / 2)
+      hem: max(waistToFloor * trouserLength, crotch + inseam * 0.22)
+      hemWide: heel * (1 + hemRoom) / 2
+      forkFront: wide * 0.24
+      forkBack: wide * 0.4
+      sideTop: waistToArmpit * (1 - armholeRoom)
+      bibTop: hpsToWaistFront * bibHeight
+      bibHalf: shoulderToShoulder * bibWidth / 2
+      backTop: hpsToWaistBack * backHeight
+      shoulder: hpsToWaistBack
+      strapWide: chest * strapWidth
+      strapAt: bibHalf - strapWide * 0.62 # over the bib's snap
+      grow: chest * 0.055
+      # Over the shoulder and down to the bib's snap, and past it to the end, with room to let out
+      strapOver: hpsToWaistFront - bibTop + strapWide * 1.12 + grow
+      facing: chest * 0.05
+      lap: chest * lapWidth
+  frontFacing:
+    part: babyDungareeFacing
+    side: front
+    nr: 3
+    label: bibFacing
+    options: [bodyRoom, nappyRoom, seatRoom, trouserLength, hemRoom, armholeRoom, bibHeight, bibWidth, backHeight, strapWidth, lapWidth, bibPocket]
+    measurements: [chest, waist, seat, crossSeam, crotchDepth, inseam, waistToFloor, heel, waistToArmpit, hpsToWaistFront, hpsToWaistBack, shoulderToShoulder]
+    let:
+      wide: max(max(seat, waist), chest) * (1 + bodyRoom) / 4
+      # Low enough for the nappy, and for the whole way from the waist through the legs to the waist
+      sit: crotchDepth * seatRoom
+      crotch: max(crotchDepth * (1 + nappyRoom), (crossSeam * (1 + nappyRoom * 0.35) - wide * 0.4 - sit) / 2)
+      hem: max(waistToFloor * trouserLength, crotch + inseam * 0.22)
+      hemWide: heel * (1 + hemRoom) / 2
+      forkFront: wide * 0.24
+      forkBack: wide * 0.4
+      sideTop: waistToArmpit * (1 - armholeRoom)
+      bibTop: hpsToWaistFront * bibHeight
+      bibHalf: shoulderToShoulder * bibWidth / 2
+      backTop: hpsToWaistBack * backHeight
+      shoulder: hpsToWaistBack
+      strapWide: chest * strapWidth
+      strapAt: bibHalf - strapWide * 0.62 # over the bib's snap
+      grow: chest * 0.055
+      # Over the shoulder and down to the bib's snap, and past it to the end, with room to let out
+      strapOver: hpsToWaistFront - bibTop + strapWide * 1.12 + grow
+      facing: chest * 0.05
+      lap: chest * lapWidth
+  backFacing:
+    part: babyDungareeFacing
+    side: back
+    nr: 4
+    label: backFacing
+    options: [bodyRoom, nappyRoom, seatRoom, trouserLength, hemRoom, armholeRoom, bibHeight, bibWidth, backHeight, strapWidth, lapWidth, bibPocket]
+    measurements: [chest, waist, seat, crossSeam, crotchDepth, inseam, waistToFloor, heel, waistToArmpit, hpsToWaistFront, hpsToWaistBack, shoulderToShoulder]
+    let:
+      wide: max(max(seat, waist), chest) * (1 + bodyRoom) / 4
+      # Low enough for the nappy, and for the whole way from the waist through the legs to the waist
+      sit: crotchDepth * seatRoom
+      crotch: max(crotchDepth * (1 + nappyRoom), (crossSeam * (1 + nappyRoom * 0.35) - wide * 0.4 - sit) / 2)
+      hem: max(waistToFloor * trouserLength, crotch + inseam * 0.22)
+      hemWide: heel * (1 + hemRoom) / 2
+      forkFront: wide * 0.24
+      forkBack: wide * 0.4
+      sideTop: waistToArmpit * (1 - armholeRoom)
+      bibTop: hpsToWaistFront * bibHeight
+      bibHalf: shoulderToShoulder * bibWidth / 2
+      backTop: hpsToWaistBack * backHeight
+      shoulder: hpsToWaistBack
+      strapWide: chest * strapWidth
+      strapAt: bibHalf - strapWide * 0.62 # over the bib's snap
+      grow: chest * 0.055
+      # Over the shoulder and down to the bib's snap, and past it to the end, with room to let out
+      strapOver: hpsToWaistFront - bibTop + strapWide * 1.12 + grow
+      facing: chest * 0.05
+      lap: chest * lapWidth
+  # The front's inner leg edges, turned to the inside
+  legFacing:
+    part: polygon
+    after: [front, back]
+    nr: 5
+    label: legFacing
+    cut: 2
+    interfaced: true
+    lengthwise: true
+    options: [lapWidth]
+    measurements: [chest]
+    let: { l: suit.front.inner, w: chest * lapWidth + 6 }
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [1, 1, 1, 1]
+  # The back's, in one from hem to hem: folded along its middle, it laps under the front
+  legBand:
+    part: polygon
+    after: [front, back]
+    nr: 6
+    label: legBand
+    interfaced: true
+    lengthwise: true
+    options: [lapWidth]
+    measurements: [chest]
+    let: { l: suit.back.inner * 2, w: chest * lapWidth * 2 }
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [1, 1, 1, 1]
+    notches: [[l / 2, 0]]
+    lines: [[[0, w / 2], [l, w / 2]]]
+  pocketPiece:
+    part: polygon
+    after: front
+    nr: 7
+    label: bibPocket
+    if: bibPocket
+    options: [bibPocket, bibHeight, bibWidth]
+    measurements: [shoulderToShoulder, hpsToWaistFront]
+    let: { w: shoulderToShoulder * bibWidth / 2 * 0.95, h: hpsToWaistFront * bibHeight * 0.5 }
+    points: [[0, 0], [w, 0], [w, h], [0, h]]
+    allowance: [2.5, 1, 1, 1]
+
+variants:
+  short:
+    name: Shorts
+    description: "Cut off at about the knee, for warm days, with a little more room in the leg."
+    options: { trouserLength: 0.62, hemRoom: 0.7 }
+  roomy:
+    name: Crawling room
+    description: "More room in the body, the nappy and the seat, for a big nappy or a baby on the move."
+    options: { bodyRoom: 0.4, nappyRoom: 0.38, seatRoom: 0.22, hemRoom: 0.65 }
+
+patternMap:
+  pieces: { front: 1, back: 2, frontFacing: 3, backFacing: 4, legFacing: 5, legBand: 6, pocketPiece: 7 }
+  stitches:
+    FF: { name: flat-felled seam, key: "flat-fell the allowances, so that no raw edge or loose thread is left inside" }
+    SS: { name: straight seam, key: "straight seam; enclose or finish the allowances" }
+    TS: { name: topstitch, key: turn the edge in and topstitch }
+    SN: { name: snaps, key: "infant-clothing snaps through every layer and interfacing; pull-test each" }
+  codes:
+    P: { name: bib pocket, stitch: TS, kind: placement, at: [{ part: front, path: pocket, along: 0.5, optional: true }] }
+    M: { name: centre front and back seams, stitch: FF, at: [{ part: front, path: centreSeam, along: 0.45 }, { part: back, path: centreSeam, along: 0.45 }, { part: frontFacing, between: [centreTop, footCentre] }, { part: backFacing, between: [centreTop, footCentre] }] }
+    B: { name: side seam, stitch: FF, at: [{ part: front, path: sideSeam, along: 0.5 }, { part: back, path: sideSeam, along: 0.5 }, { part: frontFacing, between: [sideTop, footSide] }, { part: backFacing, between: [sideTop, footSide] }] }
+    E:
+      name: "top edge to its facing: bib, armholes, straps and back"
+      stitch: SS
+      at:
+        - { part: front, path: armEdge, along: 0.5 }
+        - { part: back, path: armEdge, along: 0.3 }
+        - { part: frontFacing, path: armEdge, along: 0.5 }
+        - { part: backFacing, path: armEdge, along: 0.3 }
+    L: { name: "inner leg edges: facing on the front, band on the back", stitch: SS, at: [{ part: front, path: innerLeg, along: 0.4 }, { part: back, path: innerLeg, along: 0.4 }, { part: legFacing, path: seam, along: 0.1 }, { part: legBand, path: seam, along: 0.1 }] }
+    H: { name: hem, stitch: TS, at: [{ part: front, between: [hemIn, hemOut] }, { part: back, between: [hemIn, hemOut] }] }
+    S: { name: snaps, stitch: SN, kind: closure, at: [{ part: front, snippet: snapLeg1 }, { part: front, snippet: snapBib }, { part: back, snippet: snapStrap }] }
