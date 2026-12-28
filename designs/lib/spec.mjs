@@ -57,6 +57,7 @@ import {
   yokePiecePart,
   yokeSleevePart,
   sleeveBandPart,
+  turnBackCuffPart,
   sleevePlacketPart,
   placketPart,
   neckBandPart,
@@ -408,6 +409,7 @@ const factories = {
   pleatedPanel: (p, ctx) => pleatedPanelPart({ name: p.name, after: ctx.after(p), side: p.side, panel: p.panel, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   yokeSleeve: (p, ctx) => yokeSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, ...(p.cuff === undefined ? {} : { cuff: (sh) => evaluate(p.cuff, lookupIn(sh, ctx.block, {})) }) }),
   sleeveBand: (p, ctx) => sleeveBandPart({ name: p.name, after: ctx.after(p), nr: p.nr }),
+  turnBackCuff: (p, ctx) => turnBackCuffPart({ name: p.name, after: ctx.after(p), nr: p.nr }),
   sleevePlacket: (p, ctx) => sleevePlacketPart({ name: p.name, after: ctx.after(p), nr: p.nr, width: p.width, storeKey: p.store }),
   // A shirt's cuff (lib/coat.mjs): { length, depth, lap }
   cuff: (p, ctx) =>

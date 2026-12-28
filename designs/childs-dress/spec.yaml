@@ -19,6 +19,9 @@ about:
   preview: usdaGirlC5
 
 options:
+  turnBackCuffs: { menu: false } # the shift dress's only
+  turnBackDepth: { menu: false }
+  turnBackStand: { menu: false }
   # Figures 30-32: "The position of the pleats is marked on the basic front foundation pattern":
   # three each side of CF, read from Figure 31 against the front's width
   frontPleats: { count: 3, min: 0, max: 5, menu: style }

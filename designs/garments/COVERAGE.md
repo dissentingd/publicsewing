@@ -17,7 +17,6 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Bias-cut tie with interlining (`flat-bias-tie`) | gap | 1 |  | trayvon, benjamin | Ascot and cravat |
 | Split neck (a slit at CF) (`neck-split`) | partial | 1 |  |  | Tunic top |
 | Ruffled collar or jabot (`collar-ruffle`) | gap | 0 |  |  |  |
-| Turned-back or gauntlet cuff (`cuff-turnback`) | partial | 0 |  |  |  |
 | Hat crown (`headwear-panels`) | gap | 0 |  | florent, holmes |  |
 | Keyhole neck (`neck-keyhole`) | gap | 0 |  |  |  |
 | Off-the-shoulder or one-shoulder neck (`neck-off-shoulder`) | gap | 0 | M45 |  |  |
@@ -180,7 +179,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◇ Pareu _(Record island, fabric dimensions and wrapping method)_
 - **Whole body (one piece)**
   - **Dresses**
-    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
+    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
     - ● Shirtwaist dress [shirtwaist-dress]
     - ● Kimono-sleeve dress [kimono-dress]
     - ● Child's frock [frock]
@@ -367,7 +366,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 |---|---|---|---|---|
 | Sleeve band (`cuff-band`) | covered | `sleeveBand` | shift-dress, middy-blouse |  |
 | Buttoned barrel cuff over a sleeve placket (`cuff-barrel`) | covered | `cuff`, `sleevePlacket`, `sleeve.slit` | dress-shirt, button-middy, shirt-jacket |  |
-| Turned-back or gauntlet cuff (`cuff-turnback`) | partial: A flat piece; no shaped cuff | `polygon` | smoking-jacket |  |
+| Turned-back or gauntlet cuff (`cuff-turnback`) | covered: Shaped to a one-piece sleeve (turnBackCuff); the smoking jacket's is a flat piece | `turnBackCuff`, `polygon` | shift-dress, smoking-jacket |  |
 | French (double) cuff (`cuff-french`) | covered: One-piece cuff opens to four finished depths, folds twice and marks paired link holes | `polygon` | formal-shirt |  |
 | Knit rib cuff (`cuff-rib`) | covered: The rib piece type (lib/rib.mjs), or Bibi's own cuffs (useCuffRibbing) | `rib` | turtleneck | sven, hugo, huey, jett |
 | Strap and button at the wrist (`cuff-tab`) | covered: Placed on one-piece sleeves (`strap`) | `sleeve.strap`, `polygon` | trench-coat |  |

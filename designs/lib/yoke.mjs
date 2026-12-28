@@ -10,7 +10,7 @@ import { stripGrain } from './grain.mjs'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { shortenForCuff, cleanup, armhole, title, BRAND, draftCollar, sleeveGrain } from './coat.mjs'
-import { bellSleeve, capSleeve, capSleeveStart } from './sleeve-shapes.mjs'
+import { bellSleeve, capSleeve, capSleeveStart, turnBackCuff } from './sleeve-shapes.mjs'
 
 /** Options every yoke garment carries; a design overrides defaults by redefining one */
 export const yokeOptions = {
@@ -560,6 +560,10 @@ export function neckBandPart({ name, after, nr }) {
   }
 }
 
+/** The depth (mm) of a turn-back cuff (`turnBackCuffs`, a design option) on any sleeve but a cap; 0 without one */
+const cuffDepth = ({ options, measurements }) =>
+  'turnBackCuffs' in options && options.turnBackCuffs && ['long', 'short', 'bell'].includes(options.sleeves) ? measurements.shoulderToWrist * options.turnBackDepth : 0
+
 /** Sleeve: FreeSewing's fitted sleeve, long or short, its hem gathered into a band */
 export function yokeSleevePart({ name, after, nr, cuff = () => 0 }) {
   return {
@@ -581,7 +585,8 @@ export function yokeSleevePart({ name, after, nr, cuff = () => 0 }) {
       if (options.sleeves === 'short') {
         // Cut across at the short length, keeping the underarm lines
         // ...but always below the cap (a big cap can be deeper than the short length)
-        const y = Math.max(points.sleeveTip.y + measurements.shoulderToWrist * options.shortSleeve, points.bicepsLeft.y + measurements.shoulderToWrist * 0.06)
+        // (and a turned-back cuff stays below the underarm)
+        const y = Math.max(points.sleeveTip.y + measurements.shoulderToWrist * options.shortSleeve, points.bicepsLeft.y + Math.max(measurements.shoulderToWrist * 0.06, cuffDepth(sh) * 1.3))
         const at = (a, b) => new Point(a.x + ((b.x - a.x) * (y - a.y)) / (b.y - a.y), y)
         points.wristLeft = at(points.bicepsLeft, points.wristLeft)
         points.wristRight = at(points.bicepsRight, points.wristRight)
@@ -610,10 +615,12 @@ export function yokeSleevePart({ name, after, nr, cuff = () => 0 }) {
       paths.saBase = new Path().move(points.wristRight).line(points.bicepsRight).join(paths.sleevecap).line(points.wristLeft).hide()
       paths.seam = paths.hemBase.join(paths.saBase).close().addClass('fabric')
       // `sleeveFinish: hem` (a design option): a plain sleeve turned up at the hem, not gathered into a band
-      const plainHem = 'sleeveFinish' in options && options.sleeveFinish === 'hem'
+      // `turnBackCuffs`: the hem's edge goes into the cuff's seam, ungathered
+      const cuffed = cuffDepth(sh)
+      const plainHem = cuffed > 0 || ('sleeveFinish' in options && options.sleeveFinish === 'hem')
       if (sa) {
         const off = paths.saBase.offset(sa)
-        const hem = paths.hemBase.offset(sa * (plainHem ? 2.5 : 1))
+        const hem = paths.hemBase.offset(sa * (plainHem && !cuffed ? 2.5 : 1))
         paths.sa = hem.line(off.start()).join(off).line(hem.start()).addClass('fabric sa')
       }
       if (!plainHem) paths.gathers = new Path().move(points.wristLeft.shift(90, 8)).line(points.wristRight.shift(90, 8)).addClass('mark dotted')
@@ -636,6 +643,7 @@ export function yokeSleevePart({ name, after, nr, cuff = () => 0 }) {
         hem: points.wristLeft.dist(points.wristRight),
         band: plainHem ? points.wristLeft.dist(points.wristRight) : Math.min(round * (1 + options.sleeveBandEase), points.wristLeft.dist(points.wristRight)),
         ...(plainHem ? { plainHem: true } : {}),
+        ...(cuffed ? { cuff: { depth: cuffed, widening: (points.wristLeft.dist(points.wristRight) - points.bicepsLeft.dist(points.bicepsRight)) / (points.wristLeft.y - points.bicepsLeft.y) } } : {}),
         bandWidth: measurements.wrist * options.sleeveBand,
         ...(puff > 0 ? { puff } : {}),
         ...(slit ? { slit } : {}),
@@ -658,10 +666,11 @@ function shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet
   const tip = points.sleeveTip
   const fitted = paths.sleevecap
   const bell = options.sleeves === 'bell'
+  const cuffed = cuffDepth({ options, measurements })
   const start = bell ? 0 : capSleeveStart(store, options)
   let shape
   if (bell) {
-    const y = Math.max(tip.y + measurements.shoulderToWrist * options.bellLength, points.bicepsLeft.y + measurements.shoulderToWrist * 0.06)
+    const y = Math.max(tip.y + measurements.shoulderToWrist * options.bellLength, points.bicepsLeft.y + Math.max(measurements.shoulderToWrist * 0.06, cuffed * 1.3))
     shape = bellSleeve(fitted, { y, flare: options.bellFlare }, { Path, Point })
     for (const k in snippets) snippets[k] = new Snippet(snippets[k].def, shape.turn(snippets[k].anchor))
     Object.assign(points, { bicepsRight: shape.cap.start(), bicepsLeft: shape.cap.end(), wristLeft: shape.hem.start(), wristRight: shape.hem.end() })
@@ -687,6 +696,7 @@ function shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet
     plainHem: true,
     shape: options.sleeves,
     ...(bell ? { width: shape.width } : { start }),
+    ...(cuffed ? { cuff: { depth: cuffed, widening: shape.widening } } : {}),
   })
   store.cutlist.setCut({ cut: bell ? 2 : 4, from: 'fabric' })
   if (bell) sleeveGrain({ macro, Point, cap: shape.cap, from: tip, side: points.bicepsLeft, hem: shape.hem })
@@ -703,6 +713,37 @@ function shapedSleeve({ points, paths, Path, Point, store, sa, snippets, Snippet
 }
 
 /**
+ * A turn-back cuff (`turnBackCuffs`) for the sleeve drafted before it, cut to the band of the sleeve it lies on
+ * (lib/sleeve-shapes.mjs). `stand`: how much looser its free edge is. Each is cut double, outer and facing. Store:
+ * `yoke.turnBackCuff` { sewn, free, depth, under: the sleeve round at the free edge, angle }.
+ */
+export function turnBackCuffPart({ name, after, nr }) {
+  return {
+    name,
+    after,
+    draft: ({ points, paths, Path, Point, store, sa, macro, options, snippets, Snippet, part }) => {
+      const s = store.get('yoke.sleeve', null)
+      if (!s?.cuff) return part.hide()
+      const { depth, widening } = s.cuff
+      const c = turnBackCuff({ hem: s.hem, widening, depth, stand: options.turnBackStand }, { Path, Point })
+      paths.seam = c.outline.clone().close().addClass('fabric')
+      paths.sewn = c.sewn.clone().hide()
+      paths.free = c.free.clone().hide()
+      if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+      Object.assign(points, { sewnLeft: c.sewn.start(), sewnRight: c.sewn.end(), freeLeft: c.free.start(), freeRight: c.free.end(), overarm: c.sewn.shiftFractionAlong(0.5) })
+      snippets.overarm = new Snippet('notch', points.overarm)
+      store.set('yoke.turnBackCuff', { sewn: c.sewn.length(), free: c.free.length(), depth, under: s.hem - widening * depth, angle: c.angle })
+      store.cutlist.setCut([{ cut: 4, from: 'fabric' }, { cut: 2, from: 'interfacing' }])
+      const mid = c.free.shiftFractionAlong(0.5)
+      macro('grainline', { from: new Point(12, points.overarm.y - depth * 0.1), to: new Point(12, mid.y + depth * 0.1) })
+      points.titleAt = new Point(-s.hem * 0.2, (points.overarm.y + mid.y) / 2)
+      title(macro, { at: points.titleAt, nr, title: 'turnBackCuff', scale: 0.25 })
+      return part
+    },
+  }
+}
+
+/**
  * The sleeve band: a straight strip folded in half. With a sleeve opening (`yoke.sleeve.slit`)
  * it laps `cuffLap` (a design option, x wrist) past the opening, buttoned there.
  */
@@ -712,7 +753,7 @@ export function sleeveBandPart({ name, after, nr }) {
     after,
     draft: ({ points, paths, Path, Point, store, sa, macro, options, measurements, snippets, Snippet, part }) => {
       // A plain hemmed sleeve (`sleeveFinish: hem`, a design option) has no band
-      if (['none', 'cap', 'bell'].includes(options.sleeves) || ('sleeveFinish' in options && options.sleeveFinish === 'hem')) {
+      if (['none', 'cap', 'bell'].includes(options.sleeves) || cuffDepth({ options, measurements }) > 0 || ('sleeveFinish' in options && options.sleeveFinish === 'hem')) {
         macro('rmtitle')
         return part.hide()
       }

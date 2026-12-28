@@ -23,6 +23,9 @@ about:
   preview: cisFemaleAdult32
 
 options:
+  turnBackCuffs: { menu: false } # the shift dress's only
+  turnBackDepth: { menu: false }
+  turnBackStand: { menu: false }
   chestEase: { pct: 12 }
   hemFlare: { pct: 8.3 }
   skirtLength: { pct: 50 }
