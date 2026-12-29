@@ -100,7 +100,7 @@ nodes:
   surtout-t: { name: Surtout, parent: frock-coats, traits: [body-three-piece, closure-double-breasted, collar-notched, lining], designs: [surtout] }
   tailcoat-t: { name: Tailcoat (full dress), parent: frock-coats, traits: [body-three-piece, waist-seam, tails, collar-peak, sleeve-two-piece, lining], designs: [tailcoat] }
   work-jackets: { name: Work and utility jackets, parent: jackets }
-  chore: { name: Chore coat, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-turndown, pocket-patch, sleeve-set-in], designs: [chore-coat, boys-work-coat] }
+  chore: { name: Chore coat, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-turndown, pocket-patch, sleeve-set-in], designs: [chore-coat, boys-work-coat], variants: [chore-coat.dropped-shoulder] }
   barbers: { name: Service coat (barber's, chef's), parent: work-jackets, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch], designs: [barbers-coat] }
   painters: { name: Painter's jacket, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch, cuff-barrel], designs: [painters-jacket] }
   field: { name: Field jacket, parent: work-jackets, traits: [body-box-darted, closure-buttons, pocket-patch-flap, belt], designs: [field-jacket, hunting-coat] }

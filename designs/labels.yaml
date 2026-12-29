@@ -911,6 +911,18 @@ options:
   turnBackStand:
     title: Turn-back cuff looseness
     description: How much bigger round the cuff's free edge is than the sleeve under it. More lets it stand away.
+  looseArmhole:
+    title: Lower armhole
+    description: >
+      Lowers the underarm and moves the side seams out in step, for a looser garment with room for thick layers under it. The
+      sleeve gets wider to fit. As a share of the length from the waist to the armpit; 15% is about 3 to 4 cm. The body gets
+      wider too: lower the chest ease if you want only the deeper armhole.
+  droppedShoulder:
+    title: Dropped shoulder
+    description: >
+      Carries the shoulder seam past the point of the shoulder and down over the arm. The sleeve starts lower, with a flatter
+      top, and is shorter by as much, so it still ends at the wrist. As a share of the width across the shoulders; 8% is
+      about 3 to 4 cm.
   bustDart:
     title: Bust darts
     description: A dart from each side seam that gives the front enough length to go over the bust. Enter your high bust measurement for the best fit. It isn't used with a tent flare, or drafted where the bust is little bigger than the high bust.

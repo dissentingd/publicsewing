@@ -18,6 +18,8 @@ about:
 
 options:
   # The figure settings are tried on the chore coat first
+  looseArmhole: { menu: false }
+  droppedShoulder: { menu: false }
   buttons: { count: 5 } # five buttons, neck to below the waist
   breastPocket: { bool: false } # none drawn
   frontDrop: { pct: 10 } # 35-39: the front hem drops about 3/4"

@@ -168,6 +168,10 @@ coat or jacket on Brian or Bent by defining it (in a piece's `options`), a princ
 `shoulderPad` (`of: shoulderToShoulder`), on a design cut from Brian, Bent or, through `jacketBase`, Breanna, makes room for a shoulder pad in the
 armhole and the sleeve (`blocks/fit.mjs`, `test/shoulder-pad.test.mjs`).
 
+`looseArmhole` (`of: waistToArmpit`) and `droppedShoulder` (`of: shoulderToShoulder`), on a design cut from Brian with the one-piece `sleeve`
+piece type, lower the armhole and carry the shoulder past its tip (`blocks/fit.mjs`); the sleeve follows (`lib/easy-sleeve.mjs`,
+`test/easy-armhole.test.mjs`). List them in the `options` of a piece whose sizes use them, and pin them (`menu: false`) in designs that extend yours.
+
 `fitSway`, a sway back, is `princessDress`'s `sway` (mm) on its back panels, `jacketLayout`'s on princess jackets, and `bodiceHip`'s on a tunic's back (`fold` false): a wedge out at the waist, deepest at the centre back seam.
 
 A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the

@@ -75,6 +75,17 @@ share of the back length to the waist and changes the pattern only above the mid
 The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
 adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 
+## A looser shoulder
+Two settings, both 0 by default (2026-12-29). The source has neither. They are inspired by Winifred Aldrich, *Metric Pattern Cutting for
+Menswear* (2006), in copyright: the method and proportions only.
+- `looseArmhole`: the underarm goes down by this share of the length from waist to armpit, and each side seam out by 0.6 of that. The
+  sleeve's underarm goes down by half as much and the sleeve widens until its cap fits. The breast pocket stays on the breast line.
+- `droppedShoulder`: the shoulder seam runs on in its own line by this share of the shoulder width. The change fades out down the armhole,
+  so the underarm keeps its shape. The top of the cap comes down by what the shoulder gained, so shoulder and sleeve together are as long as before.
+
+The **dropped shoulder** variant uses 15% and 8%. The limits (20% and 12%), the way the change fades and the limit on how flat the cap gets (40% of its
+height) are ours. A flatter cap gives more reach and more folds under the arm when it hangs. Not draped or sewn: judge the amount on a muslin.
+
 ## Changes from the source (deliberate)
 - **Side seam at the side.** Simons puts it toward the back (the forepart wraps round under
   the arm). We keep the Brian block's side seam, the usual modern placement.
@@ -103,6 +114,7 @@ At every FreeSewing adult set and all 75 USDA children's sets:
 - the side seams and the shoulders match front to back;
 - the collar's neck edge matches the neckline it sews to;
 - the sleeve cap matches the armhole within 3 mm;
-- the pockets stay clear of the armhole, side seam and hem.
+- the pockets stay clear of the armhole, side seam and hem;
+- with the looser shoulder at its limits, alone and with the figure settings: the seams still match, the cap fits as it did, and the sleeve ends where it did.
 
 The tests don't cover fit. A muslin does that.

@@ -103,7 +103,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
       - ● Surtout [surtout]
       - ● Tailcoat (full dress) [tailcoat]
     - Work and utility jackets
-      - ● Chore coat [chore-coat, boys-work-coat]
+      - ● Chore coat [chore-coat, boys-work-coat, chore-coat.dropped-shoulder]
       - ● Service coat (barber's [barbers-coat]
       - ● Painter's jacket [painters-jacket]
       - ● Field jacket [field-jacket, hunting-coat]
@@ -357,6 +357,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Set-in sleeve (`sleeve-set-in`) | covered | `sleeve`, `yokeSleeve` | barbers-coat, work-shirt |  |
 | Two-piece tailored sleeve (`sleeve-two-piece`) | covered | `library` | suit-jacket, tailored-jacket |  |
 | Raglan sleeve (`sleeve-raglan`) | covered | `raglan`, `raglanSleeve`, `knitRaglan`, `knitRaglanSleeve`, `swingPiece` | balmacaan, raincoat, fleece-jacket, swing-coat |  |
+| Dropped shoulder with a flat-capped sleeve (`sleeve-dropped`) | covered: The `looseArmhole` and `droppedShoulder` settings | `sleeve` | chore-coat |  |
 | Kimono sleeve (`sleeve-kimono`) | covered | `yokeSide`, `jacketLayout.kimono`, `robeBack`, `robeFront` | kimono-dress, kimono-jacket, bathrobe, kaftan |  |
 | Dolman (cape) sleeve (`sleeve-dolman`) | covered | `dolmanLayout` | dolman-cape |  |
 | Short sleeve (`sleeve-short`) | covered | `yokeSleeve` | shift-dress, middy-blouse |  |
