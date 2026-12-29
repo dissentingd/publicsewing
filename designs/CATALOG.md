@@ -19,7 +19,7 @@ none has been sewn yet.
 | `box-overcoat` | Loose, straight overcoat with a full sweep | Simons 1916 |
 | `track-jacket` | Zipped knit jacket with a rib collar, cuffs and hem band | Aldrich 2015 (method inspired) |
 | `fleece-jacket` | Roomy zipped fleece jacket with raglan sleeves and a tall rib collar | Aldrich 2015 (method inspired) |
-| `swimsuit` | One-piece swimsuit in lined stretch knit | Aldrich 2015 (method inspired) |
+| `swimsuit` | One-piece swimsuit in lined stretch knit; variants with bust support, short legs or a skirt | Aldrich 2015; variants informed by Joseph-Armstrong 2010 |
 | `trench-coat` | Belted double-breasted coat with storm flaps, straps and a back pleat | Aldrich 2015 (method inspired) |
 | `yoked-duster` | Long light coat with a full gathered back, loose yokes over the shoulders and a tie belt | Aldrich 2006 (method inspired) |
 | `ulster` | Long double-breasted overcoat with a deep collar that buttons up | Simons 1916 |

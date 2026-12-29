@@ -21,11 +21,12 @@ const arc = ({ Path, Point }, o, r, a, b) => {
  * the waist), `hem` (at least), and `length`. The flare is whichever asks for more, the seat or the hem.
  * Store `knit.skirt`: { waist, seat, hem (as drawn, a quarter), length, turn (degrees) }
  */
-export const knitSkirtPart = ({ name, after, nr, label, size, hem: hemSa = 2.5 }) => ({
+export const knitSkirtPart = ({ name, after, nr, label, size, hem: hemSa = 2.5, enabled = () => true }) => ({
   name,
   after,
   draft: (sh) => {
-    const { points: p, paths, snippets, Snippet, Path, Point, store, sa, macro, part } = sh
+    const { points: p, paths, snippets, Snippet, Path, Point, store, sa, macro, options, part } = sh
+    if (!enabled(options)) return part.hide()
     const { waist, seat, depth, hem, length } = size(sh)
     // Every mm down adds `t` mm of width
     const t = Math.max((hem - waist) / length, (seat - waist) / depth, 0.02)
