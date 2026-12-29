@@ -26,6 +26,8 @@ options:
   hemCurve: { pct: 40 } # the front corner rounded
   buttonExtension: { pct: 3.5 } # 1 1/4 in stand
   buttons: { count: 6 }
+  # The barber's coat's open neck has no draft on this front: it only added a back facing. The shirts and the coverall built on this inherit it
+  neckStyle: { menu: false }
   # A band down the buttonhole front instead of a plain faced edge, as on the dress shirt: ours, off
   shirtBand: { bool: false, menu: style }
   shirtBandWidth: { pct: 4, min: 2.4, max: 6, of: chest, menu: style } # CF down its middle, so it sets the button stand
