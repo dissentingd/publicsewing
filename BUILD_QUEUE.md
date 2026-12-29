@@ -112,7 +112,6 @@ dress, and M46, the bustier and waist cincher, are done.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M49 | `swimsuit` (`lined`, `short-leg`, `skirted` variants) | Swimsuit with bust support, short legs or a skirt | Joseph-Armstrong 2010 | `swimsuit` | I | `swimsuit` has no bust shaping, so the lining comes first. Compare the skirted one with `sports-skirt` | claimed (swimsuit-variants, 2026-12-29) |
 | M50 | `shell-top` (`raised-neck` variant) | Neckline raised above the neck, cut on | Joseph-Armstrong 2010 | `shell-top`; `collarless-jacket` after it | I | Completes `neck-raised`, partial now. The edge must stand clear of the neck and still pass the head, or open | open |
 | M51 | `twist-dress` | Bias dress with a twisted front | Joseph-Armstrong 2010 | `slip` | I | Last: the twist can't be checked without cloth, and `slip` hasn't been sewn | open |
 | M19 | — | Kim and Kim, *Patternmaking for Menswear* | On hold until the maintainer's print copy arrives | — | — | — | held |
