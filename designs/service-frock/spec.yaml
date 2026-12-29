@@ -1,0 +1,271 @@
+# Service frock: a British officer's service jacket of 1914 (The Gentleman's Tailor, October 1914, in Vincent's Cutting
+# and Making British Military Uniforms): the suit jacket's body and sleeves, its fronts cut through at the waist with
+# two darts above and a sprung skirt below, box-pleated breast pockets, bellows skirt pockets, pointed cuff flaps and
+# shoulder straps. For any size. See BRIEF.md.
+extends: ../suit-jacket/spec.yaml
+
+about:
+  id: service-frock
+  name: Service frock
+  category: jackets
+  description: "A 1914 officer's jacket: a waist-seamed front with a sprung skirt, box-pleated and bellows pockets, pointed cuff flaps and shoulder straps"
+  difficulty: 5
+  tags: [jackets, workwear]
+  techniques: [patch-pocket, box-pleat, flap, dart, collar, lapel, facing, vent, two-piece-sleeve]
+  version: 0.1.0
+  source: "The Gentleman's Tailor, October 1914, pp. 244-245, in Vincent, Cutting and Making British Military Uniforms (militaryuniformsbritish-images)"
+  preview: cisMaleAdult38
+
+options:
+  # Room to move and to wear a jumper under it, ours
+  chestEase: { pct: 17 }
+  waistEase: { pct: 16 }
+  seatEase: { pct: 13 }
+  # The seat's room is in the skirt, so the front's waist seam can spring over it
+  lengthBelowWaist: { pct: 160, min: 130, max: 230 } # x waistToSeat, ours: as the plate's proportions
+  frontDrop: { pct: 5 }
+  hemCurve: { pct: 45 } # Diagram 5: the front corner barely rounded
+  # "The coats are rather high buttoning": four, the lapel turning above the chest line, ours
+  buttons: { count: 4, min: 3, max: 5 }
+  breakAt: { pct: 24, min: 0, max: 45, menu: style, title: Lapel break, description: "How far above the chest line the lapel turns, as a share of chest line to waist." } # ours
+  lapelWidth: { pct: 18 } # ours: a short lapel
+  collarWidth: { pct: 21 } # "plenty of length of fall should be given"
+  # The waist seam and its darts, Diagram 1
+  waistDart: { pct: 3.4, min: 1.5, max: 5, of: chest, menu: fit, title: Waist darts, description: "What the two darts above each front's waist seam take in together, as a share of the chest. It gives room under the breast pockets." } # Diagram 1's two cuts, A
+  dartHeight: { pct: 42, min: 25, max: 60, menu: fit, title: Dart height, description: "How far the waist darts reach up, as a share of waist to chest line. The breast pocket covers their points." }
+  skirtSpring: { deg: 6, min: 2, max: 12, menu: style, title: Skirt spring, description: "How far the front skirt is opened toward the side, so that it stands out over the hips." } # "considerable spring to skirt at side and bottom"
+  # Breast pockets: 6 1/2 x 7 1/4 in, a 2 1/4 in box pleat, a three-pointed flap; on a 38 in chest, ours
+  breastPockets: { bool: true, title: Breast pockets, description: "Patch pockets with a box pleat and a three-pointed flap." }
+  patchWidth: { pct: 17, min: 13, max: 20, of: chest, menu: style, title: Breast pocket width, description: "Width of the breast pockets, as a share of the chest. They are made narrower where the front is." }
+  patchDepth: { pct: 19, min: 14, max: 22, of: chest, menu: style, title: Breast pocket depth, description: "Depth of the breast pockets, as a share of the chest. They end above the waist seam." }
+  patchPleat: { pct: 34, min: 15, max: 40, menu: style, title: Box pleat width, description: "Finished width of the breast pocket's box pleat, as a share of the pocket." } # 2 1/4 of 6 1/2
+  # Skirt pockets: 9 1/4 in wide, 1 1/4 wider at the foot, 10 1/2 deep, 2 1/2 in more all round to fold under
+  hipPockets: { bool: true, menu: style, title: Skirt pockets, description: "Large bellows pockets on the skirt, with a square flap." }
+  hipWidth: { pct: 24, min: 17, max: 28, of: chest, menu: style, title: Skirt pocket width, description: "Width of the skirt pockets, as a share of the chest. They are made narrower where the skirt is." }
+  hipDepth: { pct: 27, min: 18, max: 32, of: chest, menu: style, title: Skirt pocket depth, description: "Depth of the skirt pockets, as a share of the chest. They end above the hem." }
+  bellows: { pct: 6.5, min: 2.5, max: 8, of: chest, menu: construction, title: Bellows, description: "Cloth folded under round the skirt pockets, so that they open out when full, as a share of the chest." }
+  # Cuff flaps and shoulder straps
+  cuffFlaps: { bool: true, menu: style, title: Cuff flaps, description: "A pointed, buttoned flap on each sleeve, in the seam at the front of the arm." }
+  shoulderStraps: { bool: true, menu: style }
+  lowerPockets: { bool: false, menu: false }
+  pocketFlaps: { bool: false, menu: false }
+  # "Only there is a considerable width of back under the opening, so as to prevent gaping"
+  ventWidth: { pct: 5.5 }
+  sleeveVent: { bool: false }
+
+pieces:
+  # The whole front, drafted as the suit jacket's and hidden: its two panels, its facing and its lining are cut from it
+  front:
+    prefix: jacket # named like the inherited pieces
+    from: bent.front
+    hide: { self: true, from: true, inherited: true }
+    measurements: [seat, waist, waistToSeat, neck]
+    options: [frontDrop, hemCurve, buttonExtension, buttons, breakAt, breastPockets, lowerPockets, pocketFlaps, facingWidth, lapelWidth, gorgeAt, lining, neckFacingWidth, insidePockets]
+    let:
+      ext: chest * buttonExtension
+      topButton: underarm.y - (cfWaist.y - underarm.y) * breakAt
+    ops:
+      - body3Front:
+          seamAt: 0.12
+          ext: ext
+          drop: waistToSeat * frontDrop
+          facing: chest * facingWidth
+          r: chest * 0.1 * hemCurve
+          buttons:
+            count: buttons
+            top: topButton
+            # The last above the waist seam, clear of it
+            bottom: cfWaist.y - max(waistToSeat * 0.1, 16)
+          lapel:
+            breakY: topButton
+            rollOut: neck * 0.05
+            gorgeAt: gorgeAt
+            width: neck * lapelWidth
+      - store: { key: coat.neckFacing, value: { width: neck * neckFacingWidth }, if: lining }
+  frontBody:
+    part: serviceFront
+    from: front
+    panel: body
+    nr: 1
+    label: frontBody
+    options: [waistDart, dartHeight, skirtSpring, patchWidth, patchDepth, patchPleat]
+    measurements: [chest]
+    let:
+      dart: chest * waistDart / 2
+      dartTop: (cfWaist.y - underarm.y) * dartHeight
+      dartAt: 0.56
+      dartApart: chest * 0.045
+      spring: skirtSpring
+      breast:
+        if: breastPockets
+        x: underarm.x * 0.2
+        side: chest * 0.022 # clear of the armhole and body seam
+        _ch: cfWaist.y - underarm.y
+        y: underarm.y - _ch * 0.12
+        w: chest * patchWidth
+        h: min(chest * patchDepth, cfWaist.y - y - chest * 0.03)
+        shape: "'rounded'"
+        topHem: chest * 0.025
+        pleat: w * patchPleat
+        gap: chest * 0.012
+        flapH: h * 0.36
+  frontSkirt:
+    part: serviceFront
+    from: front
+    after: frontBody
+    panel: skirt
+    nr: 20
+    label: frontSkirt
+    options: [waistDart, dartHeight, skirtSpring, hipPockets, hipWidth, hipDepth, bellows]
+    measurements: [chest, waistToSeat]
+    let:
+      dart: chest * waistDart / 2
+      dartTop: (cfWaist.y - underarm.y) * dartHeight
+      dartAt: 0.56
+      dartApart: chest * 0.045
+      spring: skirtSpring
+      hip:
+        if: hipPockets
+        x: underarm.x * 0.14
+        side: chest * 0.018
+        below: waistToSeat * 0.2 # the mouth, below the waist seam
+        above: waistToSeat * 0.14 # the foot, above the hem
+        w: chest * hipWidth
+        wider: chest * 0.032
+        h: chest * hipDepth
+        topHem: chest * 0.026
+        bellows: chest * bellows
+        gap: chest * 0.014
+        flapH: chest * 0.075
+
+  # The lining: the suit jacket's, whole and hidden, cut at the waist as the front is
+  frontLining:
+    prefix: topcoat
+    part: body3FrontLining
+    from: front
+    nr: 14
+    pocket: "if(insidePockets, underarm.x * 0.5, 0)"
+    if: lining
+    hide: { self: true, from: true, inherited: true }
+  bodyLining:
+    part: serviceLining
+    from: frontLining
+    panel: body
+    nr: 14
+    label: frontBodyLining
+    if: lining
+    options: [lining, waistDart, dartHeight, skirtSpring]
+    measurements: [chest]
+    let:
+      dart: chest * waistDart / 2
+      dartTop: (cfWaist.y - underarm.y) * dartHeight
+      dartAt: 0.56
+      dartApart: chest * 0.045
+      spring: skirtSpring
+  skirtLining:
+    part: serviceLining
+    from: frontLining
+    panel: skirt
+    nr: 21
+    label: frontSkirtLining
+    if: lining
+    options: [lining, waistDart, dartHeight, skirtSpring]
+    measurements: [chest]
+    let:
+      dart: chest * waistDart / 2
+      dartTop: (cfWaist.y - underarm.y) * dartHeight
+      dartAt: 0.56
+      dartApart: chest * 0.045
+      spring: skirtSpring
+
+  # The suit jacket's welts and flaps: patches here
+  breastWelt: { prefix: militaryblouse, part: welt, after: front, key: breast, nr: 8, if: "false" }
+  breastBag: { prefix: militaryblouse, part: weltBag, after: front, key: breast, nr: 9, if: "false" }
+  breastPatch: { part: pocket, after: frontBody, key: breast, nr: 22, label: breastPocket, cut: 2, if: breastPockets }
+  breastPatchFlap: { part: serviceFlap, after: frontBody, key: breast, nr: 23, label: breastFlap, pointed: true, if: breastPockets }
+  hipPatch: { part: bellowsPocket, after: frontSkirt, key: hip, nr: 24, label: skirtPocket, if: hipPockets }
+  # Diagram 8: 6 1/2 in up the seam at the front of the arm, 2 1/2 in round the sleeve at the hem and 3 at the top
+  cuffFlap:
+    part: polygon
+    after: [topsleeve, undersleeve]
+    nr: 26
+    label: cuffFlap
+    cut: 4
+    if: cuffFlaps
+    options: [cuffFlaps]
+    measurements: [wrist]
+    let: { l: wrist * 0.92, a: wrist * 0.35, b: wrist * 0.43, d: wrist * 0.07 }
+    points: [[0, 0], [l, 0], [l, b], [l * 0.74, a + (b - a) * 0.74 - d], [l * 0.5, (a + b) / 2], [l * 0.26, a + (b - a) * 0.26 - d], [0, a]]
+    allowance: [1, 1, 1, 1, 1, 1, 1]
+    buttons: [[l * 0.12, a - d * 1.6], [l * 0.5, (a + b) / 2 - d * 1.6], [l * 0.88, b - d * 1.8]]
+  # Diagram 9: made up separately and buttoned at the pointed end
+  shoulderStrap:
+    part: polygon
+    lengthwise: true
+    after: [front, back]
+    nr: 27
+    label: shoulderStrap
+    cut: 4
+    if: shoulderStraps
+    options: [shoulderStraps]
+    measurements: [neck]
+    let: { l: coat.front.shoulder * 0.86, w: neck * 0.125 }
+    points: [[0, 0], [l, 0], [l, w], [0, w], [-w * 0.45, w / 2]]
+    allowance: [1, 1, 1, 1, 1]
+    buttonholes: [[w * 0.12, w / 2]]
+  hipPatchFlap: { part: serviceFlap, after: frontSkirt, key: hip, nr: 25, label: skirtFlap, if: hipPockets }
+
+variants:
+  plain-cuffs:
+    name: Plain cuffs and shoulders
+    description: "Without the cuff flaps and shoulder straps, for a civilian field jacket."
+    options: { cuffFlaps: false, shoulderStraps: false }
+  long:
+    name: Long skirt
+    description: "The skirt to the top of the thigh and past it, sprung wider, for riding or colder days."
+    options: { lengthBelowWaist: 2.1, skirtSpring: 9, ventLength: 1.6 }
+
+patternMap:
+  merge: true
+  pieces:
+    { front: null, breastWelt: null, breastBag: null, lowerWelt: null, lowerBag: null, lowerFlap: null, frontLining: null, frontBody: 1, bodyLining: 14, frontSkirt: 20,
+      skirtLining: 21, breastPatch: 22, breastPatchFlap: 23, hipPatch: 24, hipPatchFlap: 25, cuffFlap: 26, shoulderStrap: 27 }
+  codes:
+    P: null
+    P8: null
+    A: { name: shoulder, stitch: SS, drape: shoulder, at: [{ part: frontBody, between: [s3CollarSplit, s3ArmholeSplit] }, { part: back, between: [s3CollarSplit, s3ArmholeSplit] }, { part: shoulderStrap, between: [c1, c2], optional: true }] }
+    B: { name: front body seam, stitch: SS, drape: front_seam, at: [{ part: frontBody, path: bodySeam, along: 0.5 }, { part: frontSkirt, path: bodySeam, along: 0.5 }, { part: sideBody, between: [frontTop, frontHem] }] }
+    D:
+      name: armhole and sleeve cap
+      stitch: SS
+      drape: armhole
+      at:
+        - { part: frontBody, path: armhole, along: 0.6 }
+        - { part: sideBody, point: armBottom }
+        - { part: back, between: [seamStart, s3ArmholeSplit] }
+        - { part: topsleeve, between: [frontPitchPoint, backPitchPoint] }
+        - { part: undersleeve, between: [usLeftEdge, usTip] }
+    E:
+      name: neckline and collar
+      stitch: SS
+      at:
+        - { part: frontBody, between: [gorge, s3CollarSplit] }
+        - { part: back, path: backCollar, along: 0.5 }
+        - { part: collar, path: neck, along: 0.5 }
+        - { part: backNeckFacing, path: backCollar, along: 0.5, optional: true }
+    F: { name: front edge and facing, stitch: SS, at: [{ part: frontBody, path: edge, along: 0.6 }, { part: frontSkirt, path: edge, along: 0.4 }, { part: facing, path: edge, along: 0.5 }] }
+    J:
+      name: body and sleeve hems
+      stitch: HS
+      at:
+        - { part: frontSkirt, path: hemBase, along: 0.5 }
+        - { part: back, between: [cbHem, seamHem] }
+        - { part: sideBody, between: [frontHem, backHem] }
+        - { part: topsleeve, between: [tsWristLeft, tsWristRight] }
+        - { part: undersleeve, between: [usWristLeft, usWristRight] }
+    BH: { name: buttonhole marks, stitch: BH, kind: closure, at: [{ part: frontBody, point: button0_0 }] }
+    W: { name: "waist seam, the darts closed", stitch: SS, at: [{ part: frontBody, path: waistSeam, along: 0.2 }, { part: frontSkirt, path: waistSeam, along: 0.35 }, { part: bodyLining, path: waistSeam, along: 0.5, optional: true }, { part: skirtLining, path: waistSeam, along: 0.5, optional: true }] }
+    V: { name: waist darts, stitch: SS, at: [{ part: frontBody, path: dart1, along: 0.25 }] }
+    Q: { name: breast pocket and flap, stitch: SS, kind: placement, at: [{ part: frontBody, path: breastPocket, along: 0.4, optional: true }] }
+    R: { name: skirt pocket and flap, stitch: SS, kind: placement, at: [{ part: frontSkirt, path: hipPocket, along: 0.3, optional: true }] }
+    K: { name: "cuff flap, in the sleeve's front seam", stitch: SS, at: [{ part: cuffFlap, between: [c0, c1], optional: true }] }

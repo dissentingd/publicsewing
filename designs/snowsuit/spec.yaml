@@ -1,0 +1,219 @@
+# Snowsuit: a baby's hooded one-piece for cold weather, cut wide to go over clothes, with a zip from the chin down
+# the middle and on through the crotch, so that it opens right out. Rib cuffs at the wrists and ankles; lined. A
+# rib collar in place of the hood, and an unlined fleece one, as variants. After Aldrich's baby snowsuits, drafted
+# from the measurements with no block. For babies and toddlers only. See BRIEF.md.
+about:
+  id: snowsuit
+  name: Snowsuit
+  category: babies
+  sizes: babies
+  description: "A roomy lined one-piece for cold days, with a hood, rib cuffs and a zip that runs on through the crotch"
+  difficulty: 4
+  tags: [babies, coats]
+  techniques: [zip, hood, lining, ribbing, gathering]
+  version: 0.1.0
+  source: Winifred Aldrich, Metric Pattern Cutting for Children's Wear and Babywear, 4th ed. (Wiley-Blackwell, 2009)
+  taken: front in one piece, zip through the crotch and attached hood # the design page: "its ... follow" the book
+  preview: cs151Baby12m
+
+block: flat
+
+options:
+  # Room, over clothes and a nappy
+  bodyRoom: { pct: 42, min: 28, max: 60, menu: fit, title: Body room, description: "Room all round over the baby's clothes, as a share of the biggest measurement: chest, waist or seat. Allow more for thick padding." } # ours
+  lengthRoom: { pct: 9, min: 5, max: 16, of: chest, menu: fit, title: Length room, description: "Length to spare from the shoulder to the floor, as a share of the chest." } # ours
+  nappyRoom: { pct: 34, min: 20, max: 50, menu: fit, title: Nappy room, description: "How far the crotch hangs below the body, as a share of the crotch depth." } # guided by the source
+  seatRoom: { pct: 18, min: 5, max: 28, menu: fit, title: Seat room, description: "Extra length down the middle of the back, for sitting and crawling, as a share of the crotch depth." } # guided by the source
+  armholeRoom: { pct: 45, min: 25, max: 65, menu: fit, title: Armhole depth, description: "How far the armhole drops below the armpit, as a share of armpit to waist." } # ours
+  dropShoulder: { pct: 12, min: 0, max: 25, menu: fit, title: Dropped shoulder, description: "How far the shoulder runs on past the baby's own, as a share of its half width." } # guided by the source
+  sleeveRoom: { pct: 90, min: 55, max: 120, of: biceps, menu: fit, title: Sleeve room, description: "Room round the upper arm, as a share of the arm." } # ours
+  neckRoom: { pct: 14, min: 6, max: 26, menu: fit, title: Neck room, description: "How much bigger the neck is cut than the baby's, for clothes under it." } # guided by the source
+  # Wrists and ankles
+  wristHem: { pct: 85, min: 50, max: 120, menu: style, title: Sleeve hem, description: "Room in the sleeve's end before it's gathered into its cuff, as a share of the wrist." } # ours
+  hemRoom: { pct: 25, min: 5, max: 50, menu: style, title: Leg hem, description: "Room in the leg's end before it's gathered into its cuff, as a share of the measurement round the heel." } # ours
+  wristCuffEase: { pct: 22, min: 10, max: 35, of: wrist, menu: fit, title: Wrist cuff ease, description: "How much bigger than the wrist the rib cuff is cut." } # ours
+  ankleCuffEase: { pct: 22, min: 10, max: 35, of: ankle, menu: fit, title: Ankle cuff ease, description: "How much bigger than the ankle the rib cuff is cut. It stretches over the heel." } # ours
+  wristCuffHeight: { pct: 34, min: 20, max: 50, of: wrist, menu: style, title: Wrist cuff height, description: "Finished height of the wrist cuffs, as a share of the wrist." } # ours
+  ankleCuffHeight: { pct: 28, min: 18, max: 42, of: ankle, menu: style, title: Ankle cuff height, description: "Finished height of the ankle cuffs, as a share of the ankle." } # ours
+  # Hood, or collar
+  hood: { bool: true, menu: style, title: Hood, description: "An attached hood, with no cords. Without it, a rib collar." }
+  hoodHeight: { pct: 60, min: 54, max: 72, of: head, menu: style } # ours, the face edge
+  hoodDepth: { pct: 46, min: 40, max: 54, of: head, menu: style } # ours, the crown, front to back
+  collarHeight: { pct: 15, min: 9, max: 22, of: neck, menu: style, title: Collar height, description: "Finished height of the rib collar, as a share of the neck. Without the hood only." } # ours
+  # The zip
+  zipWidth: { pct: 2.2, min: 1.2, max: 4, of: chest, menu: construction, title: Zip width, description: "How much of the zip shows between the fronts, as a share of the chest. Set it to your zip." } # ours: about 10 mm
+  zipBack: { pct: 14, min: 9, max: 20, of: chest, menu: construction, title: Zip up the back, description: "How far the zip runs on past the crotch, up the back seam, as a share of the chest." } # guided by the source
+  zipGuardWidth: { pct: 5, min: 4, max: 7, of: chest, menu: construction, title: Zip guard width, description: "Finished width of the strip behind the zip, as a share of the chest. It folds over the top of the zip at the chin." } # ours
+  lining: { bool: true, menu: construction, title: Lining, description: "Cut the body, sleeves and hood again in a soft lining. Without it, facings cover the zip inside." }
+
+pieces:
+  front:
+    part: snowsuitBody
+    side: front
+    nr: 1
+    label: front
+    options: [bodyRoom, lengthRoom, nappyRoom, seatRoom, armholeRoom, dropShoulder, neckRoom, hemRoom, ankleCuffHeight, zipWidth, zipBack, lining]
+    measurements: [chest, waist, seat, neck, crossSeam, crotchDepth, waistToFloor, heel, ankle, waistToArmpit, hpsToWaistBack, shoulderToShoulder]
+    let:
+      wide: max(max(seat, waist), chest) * (1 + bodyRoom) / 4
+      waist: hpsToWaistBack + chest * 0.03
+      sit: crotchDepth * seatRoom
+      # Low enough for the nappy, and for the whole way from the waist through the legs to the waist
+      _deep: max(crotchDepth * (1 + nappyRoom), (crossSeam * (1 + nappyRoom * 0.5) - wide * 0.4 - sit) / 2)
+      crotch: waist + _deep
+      # To the floor and past it, so that it never pulls on the shoulders or toes; the cuff makes up the end
+      hem: max(waist + waistToFloor + chest * lengthRoom - ankle * ankleCuffHeight, crotch + crotchDepth * 0.5)
+      under: hpsToWaistBack - waistToArmpit * (1 - armholeRoom)
+      neckW: neck * 0.19 * (1 + neckRoom)
+      neckFront: neck * 0.2 * (1 + neckRoom)
+      neckBack: neck * 0.045
+      tip: max(shoulderToShoulder / 2 * (1 + dropShoulder), neckW + chest * 0.08)
+      slope: "0.2"
+      forkFront: wide * 0.22
+      forkBack: wide * 0.36
+      hemWide: heel * (1 + hemRoom) / 2
+      gap: chest * zipWidth / 2
+      zipBack: chest * zipBack
+      lined: lining
+  back:
+    part: snowsuitBody
+    side: back
+    after: front
+    nr: 2
+    label: back
+    options: [bodyRoom, lengthRoom, nappyRoom, seatRoom, armholeRoom, dropShoulder, neckRoom, hemRoom, ankleCuffHeight, zipWidth, zipBack, lining]
+    measurements: [chest, waist, seat, neck, crossSeam, crotchDepth, waistToFloor, heel, ankle, waistToArmpit, hpsToWaistBack, shoulderToShoulder]
+    let:
+      wide: max(max(seat, waist), chest) * (1 + bodyRoom) / 4
+      waist: hpsToWaistBack + chest * 0.03
+      sit: crotchDepth * seatRoom
+      # Low enough for the nappy, and for the whole way from the waist through the legs to the waist
+      _deep: max(crotchDepth * (1 + nappyRoom), (crossSeam * (1 + nappyRoom * 0.5) - wide * 0.4 - sit) / 2)
+      crotch: waist + _deep
+      # To the floor and past it, so that it never pulls on the shoulders or toes; the cuff makes up the end
+      hem: max(waist + waistToFloor + chest * lengthRoom - ankle * ankleCuffHeight, crotch + crotchDepth * 0.5)
+      under: hpsToWaistBack - waistToArmpit * (1 - armholeRoom)
+      neckW: neck * 0.19 * (1 + neckRoom)
+      neckFront: neck * 0.2 * (1 + neckRoom)
+      neckBack: neck * 0.045
+      tip: max(shoulderToShoulder / 2 * (1 + dropShoulder), neckW + chest * 0.08)
+      slope: "0.2"
+      forkFront: wide * 0.22
+      forkBack: wide * 0.36
+      hemWide: heel * (1 + hemRoom) / 2
+      gap: chest * zipWidth / 2
+      zipBack: chest * zipBack
+      lined: lining
+  sleeve:
+    part: snowsuitSleeve
+    after: [front, back]
+    nr: 3
+    label: sleeve
+    options: [sleeveRoom, dropShoulder, wristHem, wristCuffHeight, lining]
+    measurements: [biceps, wrist, shoulderToWrist, shoulderToShoulder]
+    let:
+      upper: biceps * (1 + sleeveRoom) / 2
+      # What the dropped shoulder and the cuff take of the arm, and a little to spare for bending it
+      length: shoulderToWrist * 1.06 - shoulderToShoulder / 2 * dropShoulder - wrist * wristCuffHeight
+      lower: wrist * (1 + wristHem) / 2
+      lined: lining
+  hoodPiece:
+    part: hood
+    after: [back, front]
+    nr: 4
+    if: hood
+    options: [hood, hoodHeight, hoodDepth, lining]
+    target: coat.back.neck + coat.front.neck
+    spring: -target * 0.25
+    height: head * hoodHeight
+    lean: 6
+    depth: head * hoodDepth
+    corner: head * hoodDepth * 0.5
+    casing: 0
+    lining: lining
+  collar:
+    part: rib
+    after: [back, front]
+    nr: 5
+    label: collar
+    if: not hood
+    options: [hood, collarHeight]
+    measurements: [neck]
+    edge: 2 * (coat.back.neck + coat.front.neck)
+    stretch: 0.08
+    height: neck * collarHeight
+  wristCuff:
+    part: rib
+    after: sleeve
+    nr: 6
+    label: wristCuff
+    cut: 2
+    options: [wristCuffEase, wristCuffHeight]
+    measurements: [wrist]
+    edge: suit.snow.sleeve.hem
+    stretch: max(0, min(0.45, 1 - wrist * (1 + wristCuffEase) / suit.snow.sleeve.hem))
+    height: wrist * wristCuffHeight
+    round: true
+  ankleCuff:
+    part: rib
+    after: [front, back]
+    nr: 7
+    label: ankleCuff
+    cut: 2
+    options: [ankleCuffEase, ankleCuffHeight]
+    measurements: [ankle]
+    edge: suit.snow.front.hem + suit.snow.back.hem
+    stretch: max(0, min(0.45, 1 - ankle * (1 + ankleCuffEase) / (suit.snow.front.hem + suit.snow.back.hem)))
+    height: ankle * ankleCuffHeight
+    round: true
+  # Behind the zip, folded lengthwise, and over its top at the chin
+  zipGuard:
+    part: polygon
+    after: front
+    nr: 8
+    label: zipGuard
+    lengthwise: true
+    options: [zipGuardWidth]
+    measurements: [chest]
+    let: { l: suit.snow.front.straight + chest * zipGuardWidth, w: chest * zipGuardWidth * 2 }
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [1, 1, 1, 1]
+    lines: [[[0, w / 2], [l, w / 2]]]
+
+  # Without a lining: over the zip's tape inside, along each front's edge
+  zipFacing:
+    part: snowsuitZipFacing
+    after: front
+    nr: 9
+    label: zipFacing
+    if: not lining
+    options: [lining]
+    measurements: [chest]
+    let: { width: chest * 0.055 }
+
+variants:
+  collar:
+    name: Rib collar
+    description: "A soft rib collar in place of the hood, to wear with a hat."
+    options: { hood: false }
+  fleece:
+    name: Fleece, unlined
+    description: "One layer of thick fleece, cut a little closer, with no lining: quicker to sew, for milder days."
+    options: { lining: false, bodyRoom: 0.34, sleeveRoom: 0.75, neckRoom: 0.1 }
+
+patternMap:
+  pieces: { front: 1, back: 2, sleeve: 3, hoodPiece: 4, collar: 5, wristCuff: 6, ankleCuff: 7, zipGuard: 8, zipFacing: 9 }
+  stitches:
+    SS: { name: straight seam, key: "straight seam; finish the allowances if there's no lining" }
+    ZS: { name: zip, key: "zip foot, through every layer; stitch twice at both ends" }
+    RS: { name: rib seam, key: "stretch the rib to fit; narrow zigzag or overlock" }
+  codes:
+    K: { name: centre back seam, stitch: SS, at: [{ part: back, path: centreSeam, along: 0.35 }] }
+    A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
+    C: { name: armhole and sleeve cap, stitch: SS, at: [{ part: front, path: armhole, along: 0.5 }, { part: back, path: armhole, along: 0.5 }, { part: sleeve, path: cap, along: 0.5 }] }
+    B: { name: side and sleeve seam, stitch: SS, at: [{ part: front, path: sideSeam, along: 0.4 }, { part: back, path: sideSeam, along: 0.4 }, { part: sleeve, between: [underarm, hemSide] }] }
+    I: { name: inner leg, stitch: SS, at: [{ part: front, path: innerLeg, along: 0.5 }, { part: back, path: innerLeg, along: 0.5 }] }
+    O: { name: hood crown, stitch: SS, at: [{ part: hoodPiece, path: crown, along: 0.4, optional: true }] }
+    N: { name: neck, to hood or collar, stitch: SS, at: [{ part: front, path: neckEdge, along: 0.5 }, { part: back, path: neckEdge, along: 0.5 }, { part: hoodPiece, path: neck, along: 0.6, optional: true }, { part: collar, path: seam, along: 0.15, optional: true }] }
+    R: { name: rib cuffs, stitch: RS, at: [{ part: sleeve, between: [hemCentre, hemSide] }, { part: front, between: [hemIn, hemOut] }, { part: back, between: [hemIn, hemOut] }, { part: wristCuff, path: seam, along: 0.15 }, { part: ankleCuff, path: seam, along: 0.15 }] }
+    Z: { name: "zip: neck, through the crotch, up the back", stitch: ZS, at: [{ part: front, path: centreSeam, along: 0.3 }, { part: back, path: centreSeam, along: 0.95 }, { part: zipGuard, path: seam, along: 0.15 }, { part: zipFacing, path: edge, along: 0.3, optional: true }] }

@@ -3,6 +3,8 @@
 //   files, which the browser can't; lib/spec.mjs builds the designs from these in the browser)
 // - src/generated/measurements.json: each design's required and optional measurements
 // - src/generated/labels.json: ../designs/labels.yaml (option and part labels)
+// - src/generated/babyLimits.json: the options a safety review restricts at baby sizes
+//   (../designs/safety/infant-reviews.yaml)
 // - src/generated/sizes.json: the measurement sets the tests use (FreeSewing's adult sets, the
 //   stout figures, the 75 USDA children's sets), grouped for the size picker
 // - src/generated/catalog.json: source entries plus browsing sections for the React Designs index
@@ -214,7 +216,7 @@ function safetySection(id) {
   const r = infantReviews[id]
   if (!r) return ''
   const lines = [
-    ...Object.entries(r.restrict ?? {}).map(([o, x]) => `- **At baby sizes, set \`${o}\` to ${x.allow.map((v) => `\`${v}\``).join(' or ')}.** ${x.why}`),
+    ...Object.entries(r.restrict ?? {}).map(([o, x]) => `- **At baby sizes, \`${o}\` must be ${x.allow.map((v) => `\`${v}\``).join(' or ')}.** ${x.why}`),
     ...Object.values(r.instructions ?? {}).map((t) => `- ${t}`),
   ]
   return `## Safety at baby sizes
@@ -222,7 +224,7 @@ function safetySection(id) {
 :::warning[Read before sewing for a baby or toddler]
 ${lines.join('\n')}
 
-Reviewed ${r.date} against our [infant safety checklist](${CHECKLIST_URL}) (version ${infantChecklist.version}): a
+${r.restrict ? 'The pattern tool keeps to this at baby and toddler measurements, your own included.\n\n' : ''}Reviewed ${r.date} against our [infant safety checklist](${CHECKLIST_URL}) (version ${infantChecklist.version}): a
 desk review of the pattern, not a sewn or lab test. If you sell what you make, your market's rules
 for children's clothing apply.
 :::
@@ -232,6 +234,11 @@ for children's clothing apply.
 writeFileSync(out('src', 'generated', 'labels.json'), JSON.stringify(labelData))
 writeFileSync(out('src', 'generated', 'specs.json'), JSON.stringify(specs))
 writeFileSync(out('src', 'generated', 'sizes.json'), JSON.stringify(sizes))
+// What the pattern tool allows at baby sizes (designs/lib/baby-limits.mjs): { <design>: { <option>: { allow, why } } }
+writeFileSync(
+  out('src', 'generated', 'babyLimits.json'),
+  JSON.stringify(Object.fromEntries(Object.entries(infantReviews).filter(([, r]) => r.restrict).map(([id, r]) => [id, r.restrict]))),
+)
 
 // Drawings that already show a fix the published pattern is still waiting for: `<id>: sentence`.
 // Remove a line when its pattern has it

@@ -275,6 +275,13 @@ designs:
     cloth: "A firm cotton twill or drill, or a hard-wearing wool."
     trial: "**Make a muslin.** The body and the two-piece sleeves fit closely, so try them in cheap cloth first."
     scrap: "Make one whole welt pocket in spare cloth before you cut into the fronts."
+  service-frock:
+    family: jacket
+    cloth: "A firm wool serge or barathea, a heavy cotton drill, or a hard-wearing wool blend. It has to hold a pressed pleat."
+    closures: ["{buttons} for the front", "matching ones for the four pockets, the straps and the cuff flaps"]
+    trial: "**Make a muslin** of the body, with the darts and the waist seam sewn, and one sleeve. Check that the waist seam sits at your waist before you cut the cloth."
+    mark: "Copy the notches, the darts, the pockets' places, and every fold line on the pockets. Mark which edge of each front skirt goes to the front."
+    scrap: "Make one bellows pocket in spare cloth: the corners take practice."
   scout-coat:
     family: work-coat
     noun: jacket
@@ -545,6 +552,11 @@ designs:
     scrap: "Press a scrap before you press the jacket. Steam velvet from the back, face down on a towel."
   tailored-jacket: { family: womens-jacket }
   fitted-jacket: { family: womens-jacket }
+  corset-coat:
+    family: womens-jacket
+    trial: "**Make a muslin.** It fits closely at the waist. There are eight seams a side, so a small change at each makes a big one: letting out 2 mm on every edge adds over 6 cm round. Sit and raise your arms in it."
+    mark: "Copy the notches, centre front, waistline and button positions. The gores look alike, so mark each with its number and an arrow to its top. Use thread or chalk on wool, not a pen."
+    scrap: "Sew one long curved seam, clip it where it curves in, and press it over a tailor's ham. Check that the cloth presses flat: there are many seams."
   double-dart-jacket:
     family: womens-jacket
     scrap: "Sew one long curved seam, clip it where it curves in, and press it over a tailor's ham."
@@ -865,6 +877,17 @@ designs:
     tools: [narrow elastic, twill tape for the shoulders]
     mark: "Copy the notches, the snap positions, and quarter each opening and its elastic."
     scrap: "Set one snap through the layers it will have and pull it hard."
+  snowsuit:
+    family: shell-jacket
+    noun: snowsuit
+    cloth: "A windproof, soft-surfaced cloth such as a light nylon or closely woven cotton for the outside, or thick fleece for the unlined one. Line it with cotton jersey or thin fleece."
+    rib: stretch rib for the cuffs, and for the collar if there's no hood
+    closures: ["a children's zip, longer than you need"]
+    interface: [zipGuard]
+    wash: "**Wash and dry the cloth** the way you'll wash the snowsuit, before cutting. Check the label first: some coatings can't take heat."
+    trial: "**Make a muslin,** or tack it together. Try it on the baby over clothes and a nappy, and sit them down: it shouldn't pull at the shoulders or crotch."
+    mark: "Copy the notches and the zip's end on the back."
+    scrap: "Sew a short length of zip round a curve like the crotch's, and stitch across a cut end until the slider can't pass."
   baby-dungarees:
     family: overalls
     noun: dungarees
@@ -922,6 +945,14 @@ designs:
     closures: [a zip for the fly, a button for the waistband, two buttons for the knee bands]
     trial: "**Make a muslin.** Try it on a bicycle if you can, with both knees bent. Place the band buttons then: the pattern doesn't mark them."
     scrap: "Gather a strip into a folded band. If it's too bulky, choose a thinner cloth."
+  khaki-knickerbockers:
+    family: trousers
+    noun: pair of knickerbockers
+    cloth: "A firm wool serge or cotton drill, or any hard-wearing trouser cloth that isn't too thick to ease into the bands."
+    closures: [a zip for the fly, a button for the waistband, four buttons for the knee bands]
+    trial: "**Make a muslin** of one leg and its band. Measure just below your knee and round your calf first. Then crouch: the leg should blouse over the band, and the band shouldn't slip or pinch."
+    mark: "Copy the notches, the darts, the easing lines, and each band's vee and button line."
+    scrap: "Ease a strip into a faced band, and work a buttonhole through every layer the band will have."
   golf-pants:
     family: trousers
     cloth: "Tweed, or a firm woven wool or cotton twill."

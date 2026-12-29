@@ -1,0 +1,14 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: service-frock
+steps:
+  - { order: 1, action: sew waist darts, pieces: [1], seams: [V], stitches: [SS] }
+  - { order: 2, action: make and place breast pockets, pieces: [22, 23], placements: [Q], stitches: [SS], whenAny: [breastPockets] }
+  - { order: 3, action: make and place skirt pockets, pieces: [20, 24, 25], placements: [R], stitches: [SS], whenAny: [hipPockets] }
+  - { order: 4, action: join skirts to fronts, seams: [W], stitches: [SS] }
+  - { order: 5, action: join body seams and vent, pieces: [2, 3], seams: [C, B], stitches: [SS] }
+  - { order: 6, action: sew shoulders and make straps, pieces: [27], seams: [A], stitches: [SS] }
+  - { order: 7, action: attach collar and facings, pieces: [6, 7, 13], seams: [E, F], stitches: [SS] }
+  - { order: 8, action: make sleeves with cuff flaps and set them, pieces: [4, 5, 26], seams: [K, G, H, D], stitches: [SS] }
+  - { order: 9, action: line and hem, pieces: [14, 15, 16, 17, 21], seams: [W, J], stitches: [SS, HS] }
+  - { order: 10, action: buttonholes and buttons, placements: [BH], stitches: [BH] }

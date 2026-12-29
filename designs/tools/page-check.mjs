@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 import { dirname, extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { readSpec } from '../lib/load-spec.mjs'
+import { readSpec, loadSpec } from '../lib/load-spec.mjs'
 import { parse } from 'yaml'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -197,6 +197,37 @@ for (const design of designs) {
   }
   // A mapped design's annotated downloads replace the stock Export view; any other keeps it
   check(stockExport === !map, map ? 'stock Export view is hidden for the annotated pattern' : 'stock Export view is offered')
+
+  // What its safety review restricts at baby sizes: a setting it rules out, left over from an adult's pattern, is put
+  // right and explained as soon as a baby's size is picked, and an adult's keeps every choice
+  const { restrict } = parse(readFileSync(join(here, '..', 'safety', 'infant-reviews.yaml'), 'utf8'))[design] ?? {}
+  if (restrict) {
+    const entry = parse(readFileSync(join(here, '..', 'freesewing.yaml'), 'utf8')).designs[design]
+    const Design = entry ? (await import(entry.package))[entry.export] : loadSpec(specFile).Design
+    const barred = Object.fromEntries(Object.entries(restrict).map(([o, { allow }]) => [o, (Design?.patternConfig.options[o].list ?? [true, false]).find((v) => !allow.includes(v))]))
+    const key = `publicsewing-editor-${design}`
+    const stored = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').settings?.options ?? {}, key)
+    const start = async (label) => {
+      await page.evaluate(([k, options]) => {
+        const s = JSON.parse(localStorage.getItem(k) ?? '{}')
+        localStorage.setItem(k, JSON.stringify({ ...s, view: 'draft', settings: { ...s.settings, options: { ...s.settings?.options, ...options } } }))
+      }, [key, barred])
+      await page.reload({ waitUntil: 'networkidle' })
+      await select.locator('option').nth(1).waitFor({ state: 'attached', timeout: 60000 })
+      await select.selectOption({ label })
+      await drafted(`with a restricted setting it drafts at ${label}`)
+      await page.waitForTimeout(500)
+    }
+    await start(size)
+    const kept = await stored()
+    check(Object.entries(barred).every(([o, v]) => kept[o] === v), `at ${size} every choice is kept`)
+    check(!(await page.locator('.baby-limits').count()), `no baby-size note at ${size}`)
+    const baby = await select.locator('optgroup[label^="Babies"] option').first().innerText()
+    await start(baby)
+    const now = await stored()
+    check(Object.entries(restrict).every(([o, { allow }]) => now[o] === undefined ? allow.includes(Design.patternConfig.options[o].dflt ?? Design.patternConfig.options[o].bool) : allow.includes(now[o])), `at ${baby} a setting the review rules out is changed`)
+    check((await page.locator('.baby-limits').count()) === 1, `at ${baby} a note says why`)
+  }
 
   check(!errors.length, `no console or network errors${errors.length ? `:\n  ${[...new Set(errors)].slice(0, 5).join('\n  ').slice(0, 800)}` : ''}`)
   await context.close()
