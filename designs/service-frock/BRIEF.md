@@ -50,7 +50,7 @@ Our inches are taken against a 38 in chest, which the article doesn't state.
 - **A side body.** The source has a two-piece body, with a seam only at the side. Ours has the suit jacket's side panel, and the waist seam stops at it.
 - **No badges or braid.** It's a jacket shape, not a uniform to be passed off as one.
 - **No pleat in the skirt lining,** which the source suggests. Ours springs as the skirt does.
-- **Figure settings and sleeve angle** are the suit jacket's, whose brief explains them.
+- **Figure settings, sleeve angle, shoulder pads and lining ease** are the suit jacket's, whose brief explains them.
 
 ## Pieces
 1. Front body, cut 2.
@@ -72,5 +72,5 @@ Our inches are taken against a 38 in chest, which the article doesn't state.
 6. A: sew the shoulders. Make the shoulder straps (27), lay them on the shoulders with their square ends at the armholes, and baste them there.
 7. E and F: sew the collar (6) to the gorges and back neck, with the back neck facing (13) inside. Sew the facings (7) down the front edges, over the waist seam. Turn the lapels and the edges.
 8. K, G, H and D: make the cuff flaps (26). Lay one on each top sleeve (4), its straight edge in the front seam at the hem. Sew the top sleeves to the under sleeves (5), and set the sleeves in.
-9. W and J: sew the skirt linings (21) to the front body linings (14) at the waist, with the inside pocket (16, 17) made first. Join the rest of the lining (15 and the side bodies and sleeves), put it in, and hem the jacket and sleeves.
+9. W and J: sew the skirt linings (21) to the front body linings (14) at the waist, with the inside pocket (16, 17) made first. Join the rest of the lining (15, and the side bodies and sleeves cut by the green dashed line), put it in, and hem the jacket and sleeves.
 10. BH: work the buttonholes down the front. Sew on the buttons: the front, the four pockets, the straps by the collar and three on each cuff flap, through the sleeve.

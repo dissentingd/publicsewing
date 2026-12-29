@@ -20,6 +20,46 @@ const turned = (path, Path, deg, about) => {
 }
 
 /**
+ * Where a path crosses the height `y`, left to right. FreeSewing's `intersectsY` can miss a joint between two curves that
+ * is on the line itself, as the body seam's is at the waist, a rounding error off the end of each
+ */
+export function crossings(path, y) {
+  const joints = path.ops.filter((op) => op.to && Math.abs(op.to.y - y) < 0.01).map((op) => op.to)
+  return [...path.intersectsY(y), ...joints].sort((a, b) => a.x - b.x)
+}
+
+/**
+ * A path in two at `at`, a point on it. FreeSewing's `split` can lose the rest of a path cut at, or a rounding error
+ * from, a joint between two of its curves, as a waist often is: here a joint within 0.1 mm is where it's cut
+ */
+export function partAt(path, at, Path) {
+  const steps = []
+  let from
+  for (const op of path.ops) {
+    if (op.type === 'line' || op.type === 'curve') steps.push({ from, op })
+    from = op.to ?? from
+  }
+  const draw = (list) => {
+    const out = new Path().move(list[0].from)
+    for (const { op } of list) op.type === 'line' ? out.line(op.to) : out.curve(op.cp1, op.cp2, op.to)
+    return out
+  }
+  const joint = steps.findIndex((s, i) => i < steps.length - 1 && s.op.to.dist(at) < 0.1)
+  if (joint >= 0) return [draw(steps.slice(0, joint + 1)), draw(steps.slice(joint + 1))]
+  // The step it lies on: the one it adds least length to
+  const off = ({ from: a, op }) => {
+    if (op.type === 'line') return a.dist(at) + at.dist(op.to) - a.dist(op.to)
+    const near = draw([{ from: a, op }]).intersectsY(at.y).map((p) => p.dist(at))
+    return near.length ? Math.min(...near) : Infinity
+  }
+  const [least, k] = steps.map((s, i) => [off(s), i]).sort((p, q) => p[0] - q[0])[0]
+  if (!(least < 0.5)) throw new Error('service front: no such point on the path')
+  const { from: a, op } = steps[k]
+  const [first, second] = op.type === 'line' ? [new Path().move(a).line(at), new Path().move(at).line(op.to)] : draw([steps[k]]).split(at)
+  return [k ? draw(steps.slice(0, k)).join(first) : first, k < steps.length - 1 ? second.join(draw(steps.slice(k + 1))) : second]
+}
+
+/**
  * The skirt below the waist, from the edges of a whole front or its lining: `edge` runs down from the waist to the
  * hem, `seam` up from the hem to the waist. The part beyond `x` is turned `spring` degrees about the waist there.
  */
@@ -45,10 +85,10 @@ function skirtOf({ Path, Point }, { edge, seam, hem, x, spring }) {
 function split(sh) {
   const { points, paths } = sh
   const y = points.cfWaist.y
-  const L = paths.edge.intersectsY(y)[0]
-  const [edgeAbove, edgeBelow] = paths.edge.split(L)
-  const R = paths.saBase.intersectsY(y).sort((a, b) => b.x - a.x)[0]
-  const [seamBelow, rest] = paths.saBase.split(R)
+  const L = crossings(paths.edge, y)[0]
+  const [edgeAbove, edgeBelow] = partAt(paths.edge, L, sh.Path)
+  const R = crossings(paths.saBase, y).at(-1)
+  const [seamBelow, rest] = partAt(paths.saBase, R, sh.Path)
   return { y, L, R, edgeAbove, edgeBelow, seamBelow, rest }
 }
 
@@ -189,12 +229,12 @@ export const serviceLiningPart = ({ name, from, after, panel, nr, label, enabled
     const a = args(sh)
     cleanup(sh, [])
     // The whole lining runs from the facing's foot round the hem, up the seam and back down the facing's inner edge
-    const hits = whole.intersectsY(y).sort((p, q) => p.x - q.x)
+    const hits = crossings(whole, y)
     const [L, R] = [hits[0], hits.at(-1)]
-    const [round, after1] = whole.split(R)
-    const [over, down] = after1.split(L)
+    const [round, after1] = partAt(whole, R, Path)
+    const [over, down] = partAt(after1, L, Path)
     const foot = points.hem
-    const seam = round.split(foot)[1]
+    const seam = partAt(round, foot, Path)[1]
     const front = store.get('coat.frontEdge')
     const x = -front.ext + (R.x + front.ext) * a.dartAt
     if (panel === 'skirt') {

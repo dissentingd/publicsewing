@@ -60,6 +60,11 @@ Cut 2 of each unless it says otherwise.
 - **The rest:** 5. Front facing; 7. Top sleeve; 8. Under sleeve; 9. Back-neck facing, cut 1 on the fold.
 - **Lining:** 10. Front lining; 11. Back lining, on the fold; 25. Back gore lining; and 21, 4, 22, 20, 23, 3, 7 and 8 again (and 26).
 
+## Lining, sleeve and shoulder settings
+These are the fitted jacket's; [its brief](../fitted-jacket/BRIEF.md) explains them.
+- `liningEase`, 1% of the chest by default, cuts the lining higher under the arm and a little wider at the sides. The dashed line is carried along the armhole seam and the side seam, so the gores' linings still match each other and the sleeve's.
+- `shoulderPad`, 0 by default, makes room for a shoulder pad. `sleeveAngle`, 5° forward by default, moves only the sleeve's marks.
+
 ## Construction
 Mark every gore with its number and its top as you cut: they look alike.
 
@@ -71,7 +76,7 @@ Mark every gore with its number and its top as you cut: they look alike.
 6. A and D: sew the shoulder seams, matching the seams that meet there as nearly as they fall. Join the shawl collar at the centre back, and sew its neck edge to the back neck. Join the back-neck facing (9) to the front facings at the shoulders.
 7. E: sew the facings (5) to the front edges and the collar's outer edge. Trim, turn and press.
 8. F, G and C: sew each top sleeve (7) to its under sleeve (8), and set the sleeves in.
-9. H and BH: join the lining's pieces (10, 11 and 25, 28 with more gores, and the gores cut again in lining) as you did the coat's, and sew it to the facings. Hem the coat, sleeves and lining. Work the buttonholes and sew on the buttons.
+9. H and BH: join the lining's pieces (10, 11 and 25, 28 with more gores, and the gores cut again in lining, those under the arm by the green dashed line) as you did the coat's, and sew it to the facings. Hem the coat, sleeves and lining. Work the buttonholes and sew on the buttons.
 
 ## Checks
 `test/corset-coat.test.mjs`, at every size: every pair of seam edges, the waist as finished against `waistFit`, each gore's width from the bust to the hem, the seams of the lining, each gore's narrowest point above the waist, and the number of pieces: seventeen, eighteen or twenty-two.

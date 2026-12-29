@@ -13,8 +13,8 @@ const root = new URL('../', import.meta.url)
 const offers = (d) => existsSync(new URL(`${d}/spec.yaml`, root)) && Boolean(readSpec(new URL(`${d}/spec.yaml`, root)).options?.liningEase?.menu)
 const designs = readdirSync(root).filter(offers)
 // One of each: side seams, a side body (and one ending at the waist), an under-arm panel (and one ending at the waist),
-// a side panel, one-piece sleeves
-const full = ['tailored-jacket', 'suit-jacket', 'surtout', 'fitted-jacket', 'prince-albert-jacket', 'collarless-jacket', 'overcoat']
+// a side panel, one-piece sleeves, more gores, a front cut at the waist
+const full = ['tailored-jacket', 'suit-jacket', 'surtout', 'fitted-jacket', 'prince-albert-jacket', 'collarless-jacket', 'overcoat', 'corset-coat', 'service-frock']
 const spread = ['cisFemaleAdult28', 'cisFemaleAdult36', 'cisFemaleAdult46', 'cisMaleAdult38', 'cisMaleAdult46', 'stoutMale48', 'usdaGirlC5', 'usdaBoyC12']
 
 for (const id of only(designs)) {
@@ -42,7 +42,7 @@ for (const id of only(designs)) {
           let lines = 0
           for (const [k, p] of Object.entries(d.parts)) {
             const cuts = d.store.cutlist[k]?.materials ?? {}
-            const shared = cuts.lining && cuts.fabric && !/[fF]lap|middleFront|strap/i.test(k)
+            const shared = cuts.lining && cuts.fabric && !/[fF]lap|middleFront|outerMiddle|strap/i.test(k)
             assert.equal(Boolean(p.paths.liningCut), Boolean(shared), at(`${k}: ${shared ? 'a line for the lining' : 'no line'}`))
             if (!/Lining$/.test(k) && p.paths.seam) assert.equal(p.paths.seam.asPathstring(), plain.parts[k].paths.seam.asPathstring(), at(`${k} is the same`))
             if (!shared) continue

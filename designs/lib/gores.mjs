@@ -6,6 +6,7 @@
 // Store: `jacket.panels` gains goreBack, underArmBack and armFront (and goreBackLining), and with `third` outerMiddle and
 // outerBack (and outerBackLining); `jacket.seams.gores`.
 import { segments, stretch } from './jacket.mjs'
+import { eased, levelsOf } from './lining-ease.mjs'
 
 const unit = (a, b) => {
   const d = a.dist(b)
@@ -15,6 +16,7 @@ const unit = (a, b) => {
 /**
  * { hipDepth, length, front: { rise (0-1 up the armhole), suppression }, side: { suppression },
  *   back: { at (0-1 of the back panel's shoulder), waist (0-1 of its waist), suppression },
+ *   liningEase: as the layout's, whose lines for the lining are cut along the seams as the panels are,
  *   third: { front, back: the suppression of each of the two further seams } or nothing }, mm
  */
 export function draftJacketGores(sh, a) {
@@ -92,6 +94,19 @@ export function draftJacketGores(sh, a) {
     const [first, second] = cut(p.outline, m.hemSide, top, s)
     panels.armFront = { outline: second, fold: false, ...down(second, s.second.w, m.waist, below), marks: { goreTop: top, goreBust: via, goreWaist: s.second.w, goreHem: s.second.h, waist: m.waist, hemSide: m.hemSide, armhole: m.armhole } }
     panels.sideFront = { ...p, outline: first, marks: { ...m, waist: s.first.w, hemSide: s.first.h, goreBust: via, armhole: top } }
+    // Their lining, higher under the arm (lib/lining-ease.mjs): the layout's line for the side front, from the waist up its
+    // under-arm seam and round the armhole, parted at this seam
+    if (p.lining) {
+      const levels = levelsOf(raw.front.scye, raw.front.waist.y)
+      const up = (path) => eased(path, levels, a.liningEase, Path)
+      const upper = (e) => new Path().move(e.w).join(e.path.split(e.w)[0].reverse()) // the waist up to the armhole
+      const [f, g] = [up(upper(s.first)), up(upper(s.second))]
+      const [low, high] = p.lining.split(f.end())
+      if (!low || !high) throw new Error("gores: the seam misses the side front's lining")
+      panels.sideFront.lining = f.clone().join(high)
+      panels.armFront.lining = low.join(g.reverse())
+      gores.armLining = [f.length(), g.length()]
+    }
     // The sleeve's front mark, on whichever it falls
     const notch = p.notches?.armholeFront
     if (notch && notch[0].y > top.y) {
@@ -126,6 +141,18 @@ export function draftJacketGores(sh, a) {
     const { backTop, backWaist, backHem, armhole, ...front } = m
     panels.underArmBack = { outline: first, fold: false, ...down(first, backWaist, s.first.w, below), marks: { backTop, backWaist, backHem, goreTop: top, goreWaist: s.first.w, goreHem: s.first.h } }
     panels.underArm = { outline: second, fold: false, ...down(second, s.second.w, m.frontWaist, below), marks: { ...front, backTop: top, backWaist: s.second.w, backHem: s.second.h } }
+    // Their lining: the layout's line runs up the front edge, round the armhole and down the back one
+    if (p.lining) {
+      const levels = levelsOf(raw.back.scye, raw.back.waist.y)
+      const [f, g] = [s.first, s.second].map((e) => eased(e.path, levels, a.liningEase, Path))
+      // (raised, the two halves of the armhole overlap by a little there: each up to the seam from its own side)
+      const [front] = p.lining.split(g.start())
+      const back = p.lining.reverse().split(g.start())[0]?.reverse()
+      if (!front || !back) throw new Error("gores: the seam misses the under-arm panel's lining")
+      panels.underArm.lining = front.join(g.clone())
+      panels.underArmBack.lining = f.reverse().join(back)
+      gores.sideLining = [f.length(), g.length()]
+    }
     gores.side = pair(s)
   }
   // Back: from the shoulder to the waist, near the centre

@@ -97,6 +97,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           sleeveStore: [library.twoPartSleeve, library.topsleeve, library.undersleeve, corset-coat.topsleeve, corset-coat.undersleeve]
       - jacketGores:
           hipDepth: waistToSeat
@@ -104,6 +105,7 @@ pieces:
           front: { rise: goreFrontAt, suppression: take * goreFrontSuppression }
           side: { suppression: take * goreSideSuppression }
           back: { at: "goreBackAt * if(moreGores, 0.7, 1)", waist: "if(moreGores, max(0.25, goreBackWaist * 0.72), goreBackWaist)", suppression: take * goreBackSuppression }
+          liningEase: chest * liningEase
           third: { if: moreGores, front: thirdFront, back: thirdBack }
       - store: { key: library.topsleeve.title, value: { nr: 7, brand: "'PublicSewing'" } }
       - store: { key: library.undersleeve.title, value: { nr: 8, brand: "'PublicSewing'" } }
