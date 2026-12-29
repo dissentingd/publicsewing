@@ -759,3 +759,181 @@ export function draftBodiceSlit(sh, { length }) {
   snippets.neckSlitEnd = new Snippet('notch', points.neckSlitEnd)
   store.set('bodice.neckSlit', { length })
 }
+
+const mirrorX = (p) => p.flipX()
+
+/** A path's ops through `f`, in order, or from its end back to its start (`back`) */
+function redrawn(Path, path, f, back = false) {
+  const ops = path.ops.filter((op) => op.type !== 'close')
+  const out = new Path().move(f(back ? ops.at(-1).to : ops[0].to))
+  if (!back) {
+    for (const op of ops.slice(1)) op.type === 'curve' ? out.curve(f(op.cp1), f(op.cp2), f(op.to)) : out.line(f(op.to))
+    return out
+  }
+  for (let i = ops.length - 1; i > 0; i--) {
+    const to = f(ops[i - 1].to)
+    ops[i].type === 'curve' ? out.curve(f(ops[i].cp2), f(ops[i].cp1), to) : out.line(to)
+  }
+  return out
+}
+
+/** A closed outline from corner `a` round to corner `b`, the way it's drawn */
+function outlineRun(Path, outline, a, b) {
+  const ops = outline.ops.filter((op) => op.type !== 'close')
+  if (!ops.at(-1).to.sitsOn(ops[0].to)) ops.push({ type: 'line', to: ops[0].to })
+  const n = ops.length - 1 // the ops 1..n are its edges, n ending where it began
+  const i = ops.findIndex((op) => op.to.sitsOn(a))
+  if (i < 0) throw new Error('one shoulder: a corner is off the outline')
+  const out = new Path().move(ops[i].to)
+  for (let k = 1; k <= n; k++) {
+    const op = ops[((i + k - 1) % n) + 1]
+    op.type === 'curve' ? out.curve(op.cp1, op.cp2, op.to) : out.line(op.to)
+    if (op.to.sitsOn(b)) return out
+  }
+  throw new Error('one shoulder: a corner is off the outline')
+}
+
+/**
+ * One shoulder (after `bodiceNeck` and `dressWaist`; the back drafted first): a single edge over the front, and one over
+ * the back, from the shoulder kept down to the side seam under the other arm, in place of the neck. The front becomes one
+ * whole piece, seen from its right side, so the shoulder kept is the wearer's right. The back stays two halves, for the
+ * zip between them, but they differ: `side` 'kept' has the shoulder, 'bare' (the wearer's left) doesn't, and is drawn mirrored.
+ * `strap`: the shoulder's width there, x the back's shoulder. `drop` (mm): how far below the armhole, or the wearer's `armpit` where that's higher, the edge ends;
+ * `snug` (mm): how far the bare side comes in there. `curve` (x the edge's length): how much the edge is hollowed.
+ * Stores `bodice.oneShoulder.<which>` { edge, strap, side }.
+ */
+export function draftOneShoulder(sh, { which, side = 'kept', strap, drop, snug, curve, armpit = Infinity }) {
+  const { points: p, paths, snippets, store, Path, Point, Snippet, macro } = sh
+  const front = which === 'front'
+  const outline = paths.seam
+  const run = (a, b) => outlineRun(Path, outline, a, b)
+  const onOutline = (q) => q && outline.ops.some((op) => op.to?.sitsOn(q))
+  const centre = [p.joinCenter, front ? p.cfHem : p.waistCenter].find(onOutline)
+  const earlier = front ? store.get('bodice.oneShoulder.back') : null
+  // The edge, drawn with the bare side to the right (x more than 0) and the shoulder kept to the left
+  const width = front ? earlier.strap : strap * p.hps.dist(p.shoulder)
+  const inner = p.shoulder.shiftTowards(p.hps, width) // the shoulder's inner end, on the half as drafted
+  let top // the edge's lower end, on the bare side seam
+  let bareSide // the bare side, centre to `top`
+  let sideLength // its side seam above the waist (or a raised join), the bust dart sewn
+  if (front) {
+    // As long as the back's, the bust dart sewn
+    const lower = run(centre, p.bustDartTop)
+    const below = run([p.sideHem, p.joinSide].find(onOutline), p.bustDartBottom).length()
+    const left = earlier.side - below
+    if (!(left > 4)) throw new Error('one shoulder: the edge reaches the bust dart')
+    top = p.bustDartTop.shiftTowards(p.armhole.shift(180, snug), left)
+    bareSide = lower.line(top)
+    sideLength = earlier.side
+  } else {
+    const foot = [p.waistSide, p.joinSide].find(onOutline)
+    const at = run(foot, p.armhole)
+    // Below the wearer's own armpit (`armpit`, its height on the block): on sloping shoulders the block's armhole is lower
+    // than that, and an edge measured from it ends at the bust, where nothing holds it up (a 3D drape showed it)
+    const rise = Math.max(0, p.armhole.y - armpit)
+    const line = foot.dist(p.armhole)
+    top = rise > drop ? foot.shiftOutwards(p.armhole, rise - drop).shift(180, snug) : at.shiftAlong(at.length() - (drop - rise)).shift(180, snug)
+    bareSide = run(centre, foot).line(top)
+    sideLength = foot.dist(top)
+  }
+  const start = inner.flipX()
+  const u = { x: (p.shoulder.x - p.hps.x) / p.shoulder.dist(p.hps), y: (p.shoulder.y - p.hps.y) / p.shoulder.dist(p.hps) }
+  const k = start.dist(top) * curve
+  // It leaves the shoulder square, and nears the side seam almost level, so that front and back run on into each other
+  const edge = new Path().move(start).curve(new Point(start.x + u.y * k, start.y + u.x * k), top.shift(168, k), top)
+  const middle = edge.intersectsX(0)[0]
+  let length
+  // The points of the half as drafted belong to the shoulder kept; the bare side's get names of their own
+  if (front) {
+    const kept = run(centre, p.shoulder).line(inner)
+    paths.seam = bareSide.join(redrawn(Path, edge, (q) => q, true)).join(redrawn(Path, kept, mirrorX, true)).close().attr('class', 'fabric')
+    length = edge.length()
+    for (const [name, from] of Object.entries({ bareDartTop: 'bustDartTop', bareDartBottom: 'bustDartBottom', bareDartTip: 'bustDartTip', bareSide: 'sideHem', bareWaistDart: 'waistDartLeftMid', bareBust: 'bust' })) if (p[from]) p[name] = p[from].clone()
+    if (onOutline(p.joinSide)) p.bareSide = p.joinSide.clone()
+    // (`waistDart`: a dropped join's, drawn inside the piece)
+    for (const [name, bare] of [['armhole'], ['dart', 'bareDart'], ['waistDart', 'bareWaistDart']]) {
+      if (!paths[name]) continue
+      const [cls, hidden] = [paths[name].attributes.get('class'), paths[name].hidden]
+      if (bare) paths[bare] = paths[name].clone()
+      paths[name] = redrawn(Path, paths[name], mirrorX)
+      if (cls) paths[name].attr('class', cls)
+      if (hidden) paths[name].hide()
+    }
+    for (const name of Object.keys(p)) if (!name.startsWith('bare') && !name.startsWith('__')) p[name] = p[name].flipX()
+    for (const [name, s] of Object.entries(snippets)) {
+      if (/bust-notch/i.test(name) && s.anchor.x > 1) snippets.bareBust = new Snippet('notch', p.bareBust)
+      s.anchor = s.anchor.flipX()
+    }
+    delete snippets['cfBust-notch']
+    p.edgeTop = start
+    p.edgeCentre = middle
+    p.bareTop = top
+    delete p.neckCf
+    delete p.neckPoint
+  } else {
+    // Each half meets the other on the centre back seam, where the edge crosses it
+    const seam = run(p.neckCb, centre)
+    const cb = seam.intersectsY(middle.y)[0]
+    if (!cb) throw new Error('one shoulder: the edge misses the centre back')
+    const lower = seam.split(cb)[1]
+    const [onKept, onBare] = edge.split(middle)
+    const ends = (path, from, to) => {
+      path.ops[0].to = from
+      path.ops.at(-1).to = to
+      return path
+    }
+    if (side === 'kept') {
+      const part = ends(redrawn(Path, onKept, mirrorX), inner, cb)
+      paths.seam = lower.join(run(centre, p.shoulder)).line(inner).join(part).close().attr('class', 'fabric')
+      length = part.length()
+      p.edgeTop = inner
+      delete p.neckPoint
+      p.edgeCentre = cb
+    } else {
+      // The waist dart ends short of the edge
+      const across = p.dartTip ? edge.intersectsX(p.dartTip.x)[0] : null
+      const low = across ? across.y + Math.min(30, (p.dartBottomLeft.y - across.y) * 0.25) : 0
+      const inside = paths.waistDart?.ops.some((op) => op.to?.sitsOn(p.dartTip)) // a dropped join's dart, drawn inside the piece
+      if ((inside || onOutline(p.dartTip)) && p.dartTip.y < low) {
+        const old = p.dartTip
+        const foot = p.dartBottomLeft.y
+        const drawIn = (q) => new Point(q.x, foot - ((foot - q.y) * (foot - low)) / (foot - old.y))
+        const ops = inside ? paths.waistDart.ops : bareSide.ops
+        const i = ops.findIndex((op) => op.to.sitsOn(old))
+        for (const op of [ops[i], ops[i + 1]]) if (op.type === 'curve') Object.assign(op, { cp1: drawIn(op.cp1), cp2: drawIn(op.cp2) })
+        ops[i].to = new Point(old.x, low)
+        p.dartTip = ops[i].to.clone()
+      }
+      const part = ends(onBare, cb, top)
+      length = part.length()
+      const half = lower.join(bareSide).join(redrawn(Path, part, (q) => q, true))
+      paths.seam = redrawn(Path, half, mirrorX, true).close().attr('class', 'fabric')
+      p.edgeCentre = cb
+      p.bareTop = top
+      p.bareSide = [p.waistSide, p.joinSide].find(onOutline).clone()
+      for (const k_ of Object.keys(snippets)) if (/pitch/i.test(k_)) delete snippets[k_]
+      for (const name of ['armhole', 'armholeToPitch']) delete paths[name]
+      if (paths.waistDart) paths.waistDart = redrawn(Path, paths.waistDart, mirrorX).close().addClass('mark dashed')
+      for (const name of ['shoulder', 'neckPoint', 'armhole']) delete p[name]
+      for (const name of Object.keys(p)) if (!name.startsWith('__')) p[name] = p[name].flipX()
+      for (const s of Object.values(snippets)) s.anchor = s.anchor.flipX()
+    }
+    delete p.neckCb
+  }
+  macro('rmscalebox')
+  macro('rmcutonfold')
+  allowanceOffFold(sh, paths.seam)
+  store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: false })
+  const foot = centre.y
+  const x = front ? 0 : p.edgeCentre.x + Math.sign(paths.seam.bbox().topLeft.x + paths.seam.bbox().bottomRight.x) * 22
+  macro('rmgrainline')
+  macro('grainline', { from: new Point(x, foot - 15), to: new Point(x, p.edgeCentre.y + (foot - p.edgeCentre.y) * 0.15) })
+  const box = paths.seam.bbox()
+  // The title and the note clear of the darts: on the front above them, on a back beside its one dart
+  const tall = foot - middle.y
+  p.title = front ? new Point(box.topLeft.x * 0.5, middle.y + tall * 0.2) : new Point((box.topLeft.x + box.bottomRight.x) / 2 - (box.bottomRight.x - box.topLeft.x) * 0.12, middle.y + tall * 0.62)
+  const [from, to] = front ? [box.topLeft.x * 0.5, box.bottomRight.x * 0.5] : [p.edgeCentre.x, p.dartTip?.x ?? (box.topLeft.x + box.bottomRight.x) / 2]
+  const noteY = front ? middle.y + tall * 0.12 : foot - 30
+  paths.rightSideUp = new Path().move(new Point(Math.min(from, to), noteY)).line(new Point(Math.max(from, to), noteY)).addClass('hidden').addText('cut one, right side up', 'center text-sm')
+  store.set(`bodice.oneShoulder.${front ? 'front' : side === 'kept' ? 'back' : 'bare'}`, { edge: length, strap: width, side: sideLength })
+}
