@@ -31,6 +31,7 @@ none has been sewn yet.
 | `hunting-coat` | Belted field coat with an action-pleated back | Simons 1918 |
 | `norfolk-jacket` | Belted jacket with yokes front and back, pleats from the yokes to the waist, flapped patch pockets and a back vent | Simons 1922 |
 | `military-tunic` | Fitted tunic, two-piece sleeve, standing collar | Simons 1918 |
+| `service-frock` | 1914 officer's jacket with a waist-seamed front, sprung skirt and bellows pockets | Vincent 1914 (*The Gentleman's Tailor*, October 1914) |
 | `scout-coat` | Fitted three-piece jacket buttoned to the neck, a turned-down collar, four large flapped patch pockets | Simons 1922 |
 | `boys-work-coat` | The chore coat for children's sizes | Simons 1918 |
 | `barbers-coat` | White service coat | Simons 1918 |
@@ -62,6 +63,7 @@ none has been sewn yet.
 | `leggings` | Four-way stretch leggings with a one-piece leg and folded elastic waist | Cole 2016 (method inspired) |
 | `sleepsuit` | Infant sleepsuit with a gusset and snap openings, cuffed or with feet | Aldrich 2009 (method inspired) |
 | `baby-dungarees` | Loose woven bib and trousers in one, straps that let out and inner legs that snap open | Aldrich 2009 (method inspired) |
+| `snowsuit` | Baby's roomy hooded one-piece for cold weather, zipped from the chin through the crotch | Aldrich 2009 (method inspired) |
 | `dungaree-dress` | Bib-and-brace dress with a flared skirt and buttoned sides | Aldrich 2009 (method inspired) |
 | `dungarees` | Work dungarees with integral raised back, bib and fly | Aldrich 2006 (method inspired) |
 | `coverall` | Waist-seamed work coverall with yoked body and two-piece trousers | Aldrich 2006 (method inspired) |
@@ -82,6 +84,7 @@ none has been sewn yet.
 | `kimono-jacket` | Semi-fitted jacket with princess seams and sleeves cut in one with the side panels | Mitchell 1921 |
 | `fitted-jacket` | Women's tight-fitted jacket with an under-arm panel and a shawl collar | Mitchell 1921 |
 | `double-dart-jacket` | Tight-fitted jacket shaped by two front seams over the shoulder | Mitchell 1921 |
+| `corset-coat` | Close-fitting coat of seventeen narrow gores, shaped at every seam | Sheifer 1908 |
 | `riding-habit-coat` | Long six-panel riding coat with a narrow back and full skirt | Weiler 1915 |
 | `riding-frock-coat` | Fitted riding coat with a separate swept skirt and turned lapels | Merz 1911 |
 | `three-piece-long-coat` | Semi-fitted long coat with shaped continuous panels | Merz 1911 |
@@ -149,6 +152,7 @@ none has been sewn yet.
 | `knee-pants` | Short trousers to the knee, fly, pockets, waistband | Simons 1922 |
 | `boys-knickers` | Full trousers to below the knee, gathered into a buckled strap | Simons 1922 |
 | `cycling-breeches` | Full cycling breeches gathered into a buttoned band below the knee | d'Alessio 1906 |
+| `khaki-knickerbockers` | 1914 officer's knickerbockers, buttoned toward the shin in a deep shaped band | Vincent 1914 (*The Gentleman's Tailor*, October 1914) |
 | `breeches` | Riding breeches, full and flared at the thigh, fitted from the knee to a buttoned cuff | Simons 1916 |
 | `jodhpurs` | Riding trousers full and flared at the thigh, close from the knee down to the ankle, with turn-up cuffs; a ladies' variant with a side zip | Simons 1945 |
 | `salwar` | Full gathered trousers cut from straight panels, with tapering side panels (kalis), a belt with a drawstring and a narrow bottom; a Patiala variant | CBSE 2014 (inspired by) |

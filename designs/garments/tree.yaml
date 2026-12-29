@@ -88,7 +88,7 @@ nodes:
   smoking: { name: Smoking jacket, parent: suit-jackets, traits: [body-boxy, collar-shawl, closure-frogs, cuff-turnback, pocket-welt], designs: [smoking-jacket], variants: [smoking-jacket.sash] }
   blazer: { name: Blazer, parent: suit-jackets, traits: [body-three-piece, sleeve-two-piece, collar-notched, closure-buttons, pocket-patch, lining], variants: [sack-coat.blazer], note: "Also the school blazer, at a child's size" }
   womens-tailored: { name: Women's tailored jackets, parent: jackets }
-  tailored-t: { name: Semi-fitted tailored jacket, parent: womens-tailored, traits: [body-princess, collar-notched, sleeve-two-piece, pocket-flap-set-in, lining], designs: [tailored-jacket, double-dart-jacket] }
+  tailored-t: { name: Semi-fitted tailored jacket, parent: womens-tailored, traits: [body-princess, collar-notched, sleeve-two-piece, pocket-flap-set-in, lining], designs: [tailored-jacket, double-dart-jacket, corset-coat], variants: [corset-coat.eighteen-piece, corset-coat.twenty-two-piece, corset-coat.long] }
   collarless-t: { name: Collarless jacket, parent: womens-tailored, traits: [body-princess, neck-round, closure-buttons, sleeve-set-in, pocket-welt, lining], designs: [collarless-jacket], variants: [collarless-jacket.peplum] }
   fitted-t: { name: Tight-fitted jacket, parent: womens-tailored, traits: [body-princess, collar-shawl, sleeve-two-piece, lining], designs: [fitted-jacket] }
   prince-albert-t: { name: Prince Albert jacket, parent: womens-tailored, traits: [body-princess, waist-seam, collar-notched, sleeve-two-piece, lining], designs: [prince-albert-jacket] }
@@ -105,6 +105,7 @@ nodes:
   painters: { name: Painter's jacket, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch, cuff-barrel], designs: [painters-jacket] }
   field: { name: Field jacket, parent: work-jackets, traits: [body-box-darted, closure-buttons, pocket-patch-flap, belt], designs: [field-jacket, hunting-coat] }
   tunic-military: { name: Military tunic, parent: work-jackets, traits: [body-three-piece, collar-stand, sleeve-two-piece, pocket-welt], designs: [military-tunic] }
+  service-frock-t: { name: Service frock, parent: work-jackets, traits: [body-three-piece, collar-notched, sleeve-two-piece, waist-seam, pocket-patch-flap, vent-back, lining], designs: [service-frock], variants: [service-frock.plain-cuffs, service-frock.long], note: "The front only is cut at the waist" }
   scout: { name: Scout coat, parent: work-jackets, traits: [body-three-piece, collar-turndown, pocket-patch-flap], designs: [scout-coat] }
   denim-jacket-t: { name: Denim (trucker) jacket, parent: work-jackets, traits: [body-boxy, yoke-front, yoke-shirt-back, tucks, pocket-patch-flap, waistband-jacket, cuff-barrel, collar-turndown], note: "Queue 47, our design", freesewing: [devon] }
   casual-jackets: { name: Casual jackets, parent: jackets }
@@ -180,7 +181,7 @@ nodes:
   breeches-family: { name: Breeches and knee trousers, parent: lower }
   breeches-t: { name: Riding breeches, parent: breeches-family, traits: [leg-breeches, closure-side-opening, closure-fly, waistband], designs: [breeches] }
   jodhpurs-t: { name: Jodhpurs, parent: breeches-family, traits: [leg-breeches, turn-ups, closure-fly, waistband], designs: [jodhpurs], variants: [jodhpurs.ladies] }
-  knickers-t: { name: Knickerbockers, parent: breeches-family, traits: [leg-gathered, leg-breeches, waistband], designs: [boys-knickers, golf-pants, cycling-breeches], freesewing: [cornelius] }
+  knickers-t: { name: Knickerbockers, parent: breeches-family, traits: [leg-gathered, leg-breeches, waistband], designs: [boys-knickers, golf-pants, cycling-breeches, khaki-knickerbockers], variants: [khaki-knickerbockers.side-seam, khaki-knickerbockers.narrow-band], freesewing: [cornelius] }
   knee-pants-t: { name: Knee pants, parent: breeches-family, traits: [leg-tailored, leg-shorts, closure-fly], designs: [knee-pants, scout-pants] }
   shorts-family: { name: Shorts, parent: lower }
   shorts-t: { name: Tailored shorts, parent: shorts-family, traits: [leg-tailored, leg-shorts, closure-fly, waistband], designs: [shorts] }
@@ -249,7 +250,7 @@ nodes:
   romper: { name: Romper, parent: one-pieces, traits: [body-yoke, leg-gathered, leg-shorts, closure-buttons], freesewing: [otis], note: "Listed at baby sizes; safety reviewed (designs/safety)" }
   infant-sleepsuit: { name: Infant sleepsuit, parent: one-pieces, traits: [body-knit, leg-rib-cuff, crotch-gusset], knit: true, designs: [sleepsuit], variants: [sleepsuit.roomy, sleepsuit.footed], note: "Cuffed, or with feet; infant safety review in designs/safety" }
   baby-dungarees-t: { name: Baby dungarees, parent: one-pieces, traits: [bib, closure-snaps, pocket-patch], designs: [baby-dungarees], variants: [baby-dungarees.short, baby-dungarees.roomy], note: "Infant safety review in designs/safety" }
-  snowsuit: { name: Snowsuit, parent: one-pieces, research: true, note: "Lead: Aldrich 2009 snowsuits, after queue M10; at baby sizes, an infant safety review. Queue M29" }
+  snowsuit: { name: Snowsuit, parent: one-pieces, traits: [body-boxy, sleeve-set-in, closure-zip-front, hood, cuff-rib, leg-rib-cuff, lining], designs: [snowsuit], variants: [snowsuit.collar, snowsuit.fleece], note: "Infant safety review in designs/safety" }
   dungarees: { name: Dungarees, parent: one-pieces, traits: [leg-tailored, bib, pocket-patch, closure-side-opening], designs: [dungarees], variants: [dungarees.simple], note: "Queue M13; independent raised-back construction" }
   robes: { name: Robes and gowns, parent: whole }
   dressing-gown-t: { name: Dressing gown, parent: robes, traits: [body-boxy, collar-shawl, closure-wrap, belt, pocket-patch], designs: [dressing-gown] }

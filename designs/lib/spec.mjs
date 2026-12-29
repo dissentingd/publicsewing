@@ -39,6 +39,8 @@ import { applyRaglan, raglanSleevePart, raglanBackSleevePart } from './raglan.mj
 import { draftGatheredRaglan, draftScoopedNeck, gatheredSleevePart } from './gathered-raglan.mjs'
 import { backYokeCut, backPanelPart, frontYokeCut, frontPanelPart } from './panels.mjs'
 import { hoodPart } from './hood.mjs'
+import { serviceFrontPart, serviceLiningPart, bellowsPocketPart, serviceFlapPart } from './service-front.mjs'
+import { kneeBandPart } from './knee-band.mjs'
 import {
   draftBody3Back,
   draftBody3Front,
@@ -83,6 +85,7 @@ import { draftTunicBody, gatheredHeadSleevePart, squareYokePart } from './square
 import { draftWrapMidriff, midriffPart } from './wrap-top.mjs'
 import { draftKnitRaglan, draftKnitRaglanSleeve } from './knit-raglan.mjs'
 import { knitLegPart } from './knit-leg.mjs'
+import { snowsuitBodyPart, snowsuitSleevePart, snowsuitZipFacingPart } from './snowsuit.mjs'
 import { babyDungareeBodyPart, babyDungareeFacingPart } from './baby-dungarees.mjs'
 import { pleatedPanelPart } from './pleated-dress.mjs'
 import { knitDressPanelPart } from './knit-dress.mjs'
@@ -94,6 +97,7 @@ import { draftSkirtLayout, gorePart, goreFacingPart, culottePart, draftCircularL
 import { draftYokeLayout, yokePart, yokeGorePart } from './skirt-yoke.mjs'
 import { draftGatheredLeg, legBandPart, draftTrouserLeg, stripPart, legInOnePart } from './trousers.mjs'
 import { draftDungareeBack } from './dungarees.mjs'
+import { draftJacketGores } from './gores.mjs'
 import { draftJacketBase, draftJacketLayout, draftBoxLayout, draftBoxSkirtLayout, jacketPanelPart, flyPart } from './jacket.mjs'
 import { draftSidePanelLayout, peplumPart, setInSleevePart } from './side-panel.mjs'
 import { draftSuitBody, suitPiecePart, polygonPart } from './flat.mjs'
@@ -211,6 +215,7 @@ export const operations = {
   boxLayout: { run: draftBoxLayout, literal: ['sleeveStore'] },
   boxSkirtLayout: { run: draftBoxSkirtLayout },
   jacketLayout: { run: draftJacketLayout, literal: ['sleeveStore'] },
+  jacketGores: { run: draftJacketGores },
   // The apron riding skirt's waist from the wearer's own (lib/apron-skirt.mjs)
   apronWaist: { run: draftApronWaist },
   // A collarless jacket with one side panel between armhole seams (lib/side-panel.mjs)
@@ -296,6 +301,10 @@ const factories = {
   // Baby dungarees' front or back (`side`), bib or straps and all, and its facing (lib/baby-dungarees.mjs); sizes in `let`
   babyDungareeBody: (p, ctx) => babyDungareeBodyPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   babyDungareeFacing: (p, ctx) => babyDungareeFacingPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // A baby's snowsuit: its front or back (`side`), shoulder to ankle, and its sleeve (lib/snowsuit.mjs); sizes in `let`
+  snowsuitBody: (p, ctx) => snowsuitBodyPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  snowsuitZipFacing: (p, ctx) => snowsuitZipFacingPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  snowsuitSleeve: (p, ctx) => snowsuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A close one-piece in stretch knit (lib/bodysuit.mjs): its front or back (`which`), gusset and sleeve; sizes in `let`
   bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
@@ -592,6 +601,14 @@ const factories = {
   fly: (p, ctx) => flyPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, width: (sh) => evaluate(p.width ?? 1.5, lookupIn(sh, ctx.block, {})), enabled: enabledBy(p.if) }),
   sideBody: (p, ctx) =>
     sideBodyPart({ name: p.name, after: ctx.after(p), nr: p.nr, lining: p.lining === undefined ? false : enabledBy(p.lining) }),
+  // A three-piece front cut at the waist, its lining, and a service frock's pockets (lib/service-front.mjs); `from` is the
+  // hidden whole front, or its whole lining; sizes in `let`
+  serviceFront: (p, ctx) => serviceFrontPart({ name: p.name, from: ctx.parts[p.from], after: ctx.after(p), panel: p.panel, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  serviceLining: (p, ctx) => serviceLiningPart({ name: p.name, from: ctx.parts[p.from], after: ctx.after(p), panel: p.panel, nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  bellowsPocket: (p, ctx) => bellowsPocketPart({ name: p.name, after: ctx.after(p), key: p.key, nr: p.nr, label: p.label, cut: p.cut, enabled: enabledBy(p.if) }),
+  serviceFlap: (p, ctx) => serviceFlapPart({ name: p.name, after: ctx.after(p), key: p.key, nr: p.nr, label: p.label, cut: p.cut, pointed: p.pointed, enabled: enabledBy(p.if) }),
+  // Knickerbockers' shaped band below the knee (lib/knee-band.mjs); sizes in `let`
+  kneeBand: (p, ctx) => kneeBandPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A three-piece body's lining (lib/body3.mjs): as frontLining and backLining; the front's
   // `pocket` is an inside breast pocket's opening length (0: none)
   body3FrontLining: (p, ctx) =>
@@ -819,6 +836,8 @@ export function designFromSpec(spec) {
       // site's size picker gives a design only those it declares
       if (p.measurements) parts[key].measurements = [...new Set([...(parts[key].measurements ?? []), ...p.measurements])]
       if (p.options) parts[key].options = { ...parts[key].options, ...ctx.options(p) }
+      // Drawn for other pieces to be cut from, and not itself
+      if (p.hide) parts[key].hide = p.hide
       continue
     }
     const ops = (p.ops ?? []).map((entry) => {

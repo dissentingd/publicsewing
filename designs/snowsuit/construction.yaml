@@ -1,0 +1,12 @@
+# Sewing order for the independently written numbered steps in BRIEF.md.
+# Codes and piece numbers are defined in spec.yaml (patternMap).
+design: snowsuit
+steps:
+  - { order: 1, action: sew centre back above zip and shoulders, pieces: [1, 2], seams: [K, A], stitches: [SS] }
+  - { order: 2, action: set sleeves and sew sides, pieces: [3], seams: [C, B], stitches: [SS] }
+  - { order: 3, action: sew inner legs, seams: [I], stitches: [SS] }
+  - { order: 4, action: make and set hood or collar, pieces: [4, 5], seams: [O, N], stitches: [SS] }
+  - { order: 5, action: set zip and guard, pieces: [8], seams: [Z], stitches: [ZS] }
+  - { order: 6, action: line or face zip, pieces: [9], seams: [Z], stitches: [ZS] }
+  - { order: 7, action: gather hems into rib cuffs, pieces: [6, 7], seams: [R], stitches: [RS] }
+  - { order: 8, action: check inside }

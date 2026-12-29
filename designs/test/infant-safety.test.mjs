@@ -8,6 +8,9 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { parse } from 'yaml'
 import { loadSpec } from '../lib/load-spec.mjs'
+import { BABY_BELOW, isBaby, limitAtBabySizes, babyMenu, disallowed } from '../lib/baby-limits.mjs'
+import { babies } from '../sizes/babies.mjs'
+import { sets } from './coat-checks.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = (p) => parse(readFileSync(new URL(p, root), 'utf8'))
@@ -69,6 +72,12 @@ for (const [id, t] of Object.entries(targets)) {
     for (const [o, x] of Object.entries(r.restrict ?? {})) {
       assert.ok(now.includes(o), `restrict: no option ${o}`)
       assert.ok(x.why && x.allow?.length, `restrict.${o}: allow and why`)
+      // The pattern tool can hold to it (lib/baby-limits.mjs): a choice or a yes/no, on a design whose measurements
+      // tell a toddler from an older child
+      assert.ok(config[o].list || config[o].bool !== undefined, `restrict.${o}: only a list or a yes/no can be restricted`)
+      if (config[o].bool !== undefined) for (const v of x.allow) assert.equal(typeof v, 'boolean', `restrict.${o}: ${v}`)
+      const needs = Design.patternConfig.measurements
+      assert.ok(needs.includes('head') || needs.some((m) => m in BABY_BELOW), 'restrict: no measurement to tell a baby by')
       if (config[o]?.list) for (const v of x.allow) assert.ok(config[o].list.includes(v), `restrict.${o}: ${v} isn't a value`)
     }
 
@@ -76,6 +85,65 @@ for (const [id, t] of Object.entries(targets)) {
     const cord = new RegExp(checklist.cordOptions, 'i')
     for (const o of now.filter((o) => cord.test(o))) {
       assert.ok(r.restrict?.[o], `option ${o} may add a cord or tie: restrict it at baby sizes`)
+    }
+  })
+}
+
+// The restrictions, as the pattern tool enforces them (lib/baby-limits.mjs)
+test('a baby or toddler is told from an older child or an adult by their measurements', () => {
+  for (const [name, m] of Object.entries(babies)) {
+    assert.ok(isBaby(m), `${name} is a baby or toddler`)
+    // Whoever types them in: only the lengths a design may ask for, a little long, or as text
+    for (const k of Object.keys(BABY_BELOW)) assert.ok(isBaby({ [k]: m[k] }), `${name} by ${k} alone`)
+    assert.ok(isBaby({ ...m, inseam: m.inseam * 1.15 }), `${name} with one length measured long`)
+    assert.ok(isBaby({ head: m.head }), `${name} by the head alone`)
+  }
+  for (const [name, m] of Object.entries(sets)) assert.ok(!isBaby(m), `${name} isn't`)
+  for (const none of [undefined, null, {}]) assert.ok(!isBaby(none))
+})
+
+for (const [id, r] of Object.entries(reviews).filter(([, r]) => r.restrict)) {
+  test(`${id}: can't be drafted against its restrictions at baby sizes`, async () => {
+    const Design = await targets[id].load()
+    const Limited = limitAtBabySizes(Design, r.restrict)
+    const options = Design.patternConfig.options
+    const used = (pattern, i = 0) => pattern.settings[i].options
+    const older = Object.values(sets).filter((m) => Design.patternConfig.measurements.every((k) => m[k] !== undefined))
+    for (const [o, { allow }] of Object.entries(r.restrict)) {
+      const values = options[o].list ?? [true, false]
+      const barred = values.filter((v) => !allow.includes(v))
+      assert.ok(barred.length, `${o}: something is ruled out`)
+      for (const m of Object.values(babies)) {
+        for (const v of [undefined, ...values, 'nonsense']) {
+          const given = { measurements: m, options: v === undefined ? {} : { [o]: v } }
+          const pattern = new Limited(given).draft()
+          const now = used(pattern)[o]
+          assert.ok(allow.includes(now), `${o}: ${v} drafts as ${now}`)
+          if (allow.includes(v)) assert.equal(now, v, 'an allowed choice is kept')
+          if (v !== undefined) assert.equal(given.options[o], v, "the visitor's settings aren't changed underneath them")
+        }
+        // The same drawing as the published design with that choice
+        const safe = { measurements: m, options: { [o]: allow[0] } }
+        const seam = (p) => JSON.stringify(Object.values(p.parts[0]).map((q) => Object.values(q.paths).map((x) => x.asPathstring())))
+        assert.equal(seam(new Limited({ ...safe, options: { ...safe.options } }).draft()), seam(new Design(safe).draft()))
+      }
+      // Sampling every choice draws only the allowed ones
+      const sampled = new Limited({ measurements: Object.values(babies)[0], sample: { type: 'option', option: o } })
+      sampled.sample()
+      if (options[o].list) assert.deepEqual([...sampled.config.options[o].list].sort(), [...allow].sort())
+      // Older children and adults keep every choice, and a second set doesn't lend the first its limits
+      for (const v of values) assert.equal(used(new Limited({ measurements: older[0], options: { [o]: v } }).draft())[o], v)
+      const both = new Limited({ measurements: older[0], options: { [o]: barred[0] } }, { measurements: Object.values(babies)[0], options: { [o]: barred[0] } })
+      assert.equal(both.settings[0].options[o], barred[0])
+      assert.ok(allow.includes(both.settings[1].options[o]))
+
+      // The menu
+      const menu = babyMenu(Limited, r.restrict).patternConfig.options[o]
+      if (options[o].list && allow.length > 1) assert.deepEqual(menu.list, options[o].list.filter((v) => allow.includes(v)))
+      else assert.equal(menu.menu, false)
+      assert.deepEqual(Limited.patternConfig.options[o], options[o], 'the full menu is untouched')
+      assert.ok(o in disallowed(Design, r.restrict, { [o]: barred[0] }))
+      assert.deepEqual(disallowed(Design, r.restrict, { [o]: allow[0] }), {})
     }
   })
 }

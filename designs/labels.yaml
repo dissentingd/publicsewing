@@ -1849,6 +1849,26 @@ parts:
   backYoke: Back yoke
   hood: Hood
   frontYoke: Front yoke
+  zipGuard: Zip guard
+  zipFacing: Zip facing
+  wristCuff: Wrist cuff
+  ankleCuff: Ankle cuff
+  hoodPiece: Hood
+  shoulderStrap: Shoulder strap
+  cuffFlap: Cuff flap
+  frontSkirtLining: Front skirt lining
+  skirtFlap: Skirt flap
+  skirtPocket: Skirt pocket
+  frontBodyLining: Front body lining
+  buttonStand: Button stand
+  kneeBand: Knee band
+  outerBackLining: Outer back gore lining
+  outerBack: Outer back gore
+  outerMiddle: Outer middle front
+  armFront: Armhole gore
+  underArmBack: Back under-arm gore
+  goreBack: Back gore
+  goreBackLining: Back gore lining
   frontOverYoke: Front over-yoke
   backOverYoke: Back over-yoke
   frontStrap: Front strap

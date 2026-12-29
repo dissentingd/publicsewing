@@ -112,7 +112,6 @@ dress, and M46, the bustier and waist cincher, are done.
 
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
-| M29 | `snowsuit` | Hooded snowsuit | Aldrich 2009 children's wear | `sleepsuit`, `windbreaker`'s hood | G | Front zip running on through the crotch seam, rib cuffs, attached hood. Needs the infant safety review: hood, zip, overheating and car-seat use. After M30 | open |
 | M49 | `swimsuit` (`lined`, `short-leg`, `skirted` variants) | Swimsuit with bust support, short legs or a skirt | Joseph-Armstrong 2010 | `swimsuit` | I | `swimsuit` has no bust shaping, so the lining comes first. Compare the skirted one with `sports-skirt` | open |
 | M50 | `shell-top` (`raised-neck` variant) | Neckline raised above the neck, cut on | Joseph-Armstrong 2010 | `shell-top`; `collarless-jacket` after it | I | Completes `neck-raised`, partial now. The edge must stand clear of the neck and still pass the head, or open | open |
 | M51 | `twist-dress` | Bias dress with a twisted front | Joseph-Armstrong 2010 | `slip` | I | Last: the twist can't be checked without cloth, and `slip` hasn't been sewn | open |
@@ -151,16 +150,8 @@ knit tops, leotards and leggings (built). Its kimono sleeve gusset may help the 
 
 ### Source-backed follow-ups
 
-The four scans have been inspected. Sheifer's skirt coat and Vincent's pantry jacket are drafted:
-[BUILT_QUEUE.md](BUILT_QUEUE.md). The remaining distinct garments need construction beyond an
-option change; take them after the open catalog and modern-book rows above.
-
-| # | Design id | Garment | Source and pages | Start from | Lane | Needed construction | Status |
-|---|---|---|---|---|---|---|---|
-| X1 | `corset-coat-17` | Seventeen-piece corset coat | Sheifer 1908 `nssheiferssystem00shei`, text PDF p. 48, plate p. 49 | `princess-coat` | E | Curved full-length gores from shoulder/bust to hem; the 18-piece is a center-back-seam variant | open |
-| X2 | `corset-coat-22` | Twenty-two-piece corset coat | Sheifer 1908, text PDF p. 52, plate p. 53 | X1 | E | Additional shaped gores; compare against X1 before making a separate design | open |
-| X3 | `khaki-knickerbockers` | Officer's khaki knickerbockers | Vincent, *British Military Uniforms* `militaryuniformsbritish-images`, text PDF p. 9, plate p. 10 | `cycling-breeches` | A | Forward-shifted lapped side opening, calf vee and two-button 4 in lower bands | open |
-| X4 | `service-frock` | Universal service frock | Vincent, *British Military Uniforms*, text PDF p. 11, plate p. 12 | `military-tunic` or `prince-albert-jacket` | D | Waist seam, box-pleated breast patches, bellows skirt pockets, back vent, turned lapels, sleeve slash and shoulder straps | open |
+The four scans have been inspected, and every garment taken from them is drafted (X1–X4, the skirt
+coat and the pantry jacket): [BUILT_QUEUE.md](BUILT_QUEUE.md).
 
 Vincent's *Jacket Cutting* scan is image-only and skips printed pp. 57–60. Its seamless lounge
 (printed pp. 63–64/PDF pp. 58–59, Plate 29/PDF p. 60) is a seam-construction experiment rather
@@ -171,12 +162,9 @@ would be needed to cite one.
 
 ### Infant wear safety
 
-S1 (the review) and S2 (the automatic check) are done: [BUILT_QUEUE.md](BUILT_QUEUE.md). New infant
-wear (sleepsuit, snowsuit) can go ahead: add its review before it's offered at the baby sets.
-
-| # | Item | Scope | Status |
-|---|---|---|---|
-| S3 | Enforce restrictions in the editor | The site's pattern editor applies a review's `restrict` at baby sizes (Onyx: hide `zipperPosition: none`), instead of only stating it on the page | open |
+S1 (the review), S2 (the automatic check) and S3 (the pattern tool enforcing restrictions) are done:
+[BUILT_QUEUE.md](BUILT_QUEUE.md). New infant wear (sleepsuit, snowsuit) can go ahead: add its review
+before it's offered at the baby sets.
 
 ### Blocked
 | Item | Needs |
