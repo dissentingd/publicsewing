@@ -1,6 +1,6 @@
 # PublicSewing
 
-Made-to-measure sewing patterns for practical, timeless garments, available free of charge.
+Made-to-measure sewing patterns for garments, available free of charge.
 PublicSewing brings documented designs together so more people can make and adapt useful clothes.
 Draft to your own measurements or use a size set, including children's and babies' sizes. Not for commercial AI training.
 
