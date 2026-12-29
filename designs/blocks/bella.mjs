@@ -3,11 +3,11 @@
 // names (hps, shoulder, armhole, cfNeck, cbNeck, cfHem, waistDart*, bustDart*, ...) are used as
 // they are. test/bodice-checks.mjs measures its seams (BUILD_QUEUE B1, 2026-11-10).
 import { back as bellaBack, frontSideDart, sleeve } from '@freesewing/bella'
-import { atArmpit } from './armhole.mjs'
+import { onSlope } from './sloping.mjs'
 import { fittedBella } from './fit.mjs'
 
-// Bella's halves, the armhole kept up at the armpit on sloping shoulders (blocks/armhole.mjs)
-const capped = { back: atArmpit(bellaBack, 'back'), front: atArmpit(frontSideDart, 'front') }
+// Bella's halves, put right for sloping shoulders (blocks/sloping.mjs)
+const capped = { back: onSlope(bellaBack, 'back'), front: onSlope(frontSideDart, 'front') }
 
 /**
  * How much Bella's front (drafted after the back, from the figures it left in the store) would come up

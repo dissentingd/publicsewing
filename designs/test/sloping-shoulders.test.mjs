@@ -1,10 +1,10 @@
-// Sloping shoulders on the bodice blocks (blocks/armhole.mjs). Every standard set slopes 13 degrees, so no other test draws one.
-// FreeSewing hangs Bella's armhole from the shoulder's tip: without the cap it drops 5 cm on a women's 36 at 27 degrees.
+// Sloping shoulders on the bodice blocks (blocks/sloping.mjs). Every standard set slopes 13 degrees, so no other test draws one.
+// On a women's 36 at 27 degrees FreeSewing's Bella drops the armhole 5 cm and makes the back's shoulder seam 19 mm longer than the front's.
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { test } from 'node:test'
 import { designFromSpec } from '../lib/spec.mjs'
-import { bellaSeams, checkPrincess } from './bodice-checks.mjs'
+import { bellaSeams, checkBodice, checkPrincess } from './bodice-checks.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
 
 const SLOPES = [18, 22, 27, 32]
@@ -22,14 +22,17 @@ for (const [set, m] of Object.entries(sets)) {
     // No lower than the armpit, or than the armhole of a level shoulder where the block puts that lower; and never higher than that
     const most = Math.max(armpit, foot(level, bella.back))
     let last = foot(level, bella.back)
+    const plain = bellaSeams(level, bella)
+    const ease = plain.shoulderBack - plain.shoulderFront
     for (const slope of SLOPES) {
       const pattern = draft(Bella, m, slope)
-      // (checkBodice's, less its limit on the shoulder's ease: FreeSewing slopes the back more than the front, so that grows with the slope)
-      checkClean(pattern)
-      const s = bellaSeams(pattern, bella)
-      near(s.sideBack, s.sideFront, 0.5, `${slope} degrees: side seams`)
-      near(s.bustDart[0], s.bustDart[1], 0.5, `${slope} degrees: bust dart legs`)
-      assert.ok(s.cap >= s.armhole - 2 && s.cap <= s.armhole * 1.05 + 2, `${slope} degrees: sleeve cap ${s.cap.toFixed(1)} vs armhole ${s.armhole.toFixed(1)}`)
+      checkBodice(pattern, bella)
+      const seams = bellaSeams(pattern, bella)
+      near(seams.shoulderBack - seams.shoulderFront, ease, 0.1, `${slope} degrees: the shoulder's ease`)
+      // The two halves still slope as the wearer does, between them
+      const angles = [bella.back, bella.front].map((k) => pattern.parts[0][k].points).map((p) => (Math.atan2(p.shoulder.y - p.hps.y, p.shoulder.x - p.hps.x) * 180) / Math.PI)
+      near((angles[0] + angles[1]) / 2, slope, 0.1, `${slope} degrees: the slope`)
+      assert.ok(angles[0] >= angles[1], `${slope} degrees: the back no flatter than the front`)
       const y = foot(pattern, bella.back)
       assert.ok(y <= most + 0.1, `${slope} degrees: the armhole ends ${(y - armpit).toFixed(1)} mm below the armpit`)
       assert.ok(y >= last - 0.1, `${slope} degrees: it doesn't rise as the shoulder slopes`)
