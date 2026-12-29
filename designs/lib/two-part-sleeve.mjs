@@ -264,18 +264,61 @@ function marks({ points: p, store, options }, e, arm) {
   store.set(['sleeve', 'seams'], seams)
 }
 
+/**
+ * The library's sleeve over a shoulder pad (blocks/fit.mjs, `shoulderPad`). Given the bigger armhole it would widen the
+ * whole sleeve; instead it's drafted for the armhole without the pad, and its cap raised until it fits the padded one.
+ * Its width stays, and the elbow and wrist go down by the pad's depth.
+ */
+function padded(sh, pad) {
+  const { points: p, paths, Path, store } = sh
+  const key = (half) => ['library', 'twoPartSleeve', `${half}ArmholeLength`]
+  const [back, front] = [store.get(key('back')), store.get(key('front'))]
+  store.set(key('back'), back - pad)
+  store.set(key('front'), front - pad)
+  base.draft(sh)
+  store.set(key('back'), back)
+  store.set(key('front'), front)
+  if (!paths.ts) return
+  const was = store.get(['library', 'twoPartSleeve', 'sleevecapEase']) / (back + front - 2 * pad)
+  const target = (back + front) * (1 + was)
+  const [A, E] = [p.armCenter.y, p.elbowCenter.y]
+  const down = (d) => (y) => (y <= A ? (y * (A + d)) / A : y + d + (pad - d) * Math.min(1, (y - A) / (E - A)))
+  const cap = (d) => {
+    const f = down(d)
+    const q = (id) => new sh.Point(p[id].x, f(p[id].y))
+    const top = new Path()
+      .move(q('backPitchPoint'))
+      .curve(q('backPitchPoint'), q('topCpRight'), q('top'))
+      .curve(q('topCpLeft'), q('frontPitchPointCpTop'), q('frontPitchPoint'))
+      .curve(q('frontPitchPointCpBottom'), q('tsLeftEdgeCpRight'), q('tsLeftEdge'))
+    return top.length() + new Path().move(q('usTip')).curve(q('usTipCpBottom'), q('usLeftEdgeCpRight'), q('usLeftEdgeRight')).line(q('usLeftEdge')).length()
+  }
+  const f = down(solve((d) => cap(d) - target, 0, 3 * pad + 5))
+  store.set(['library', 'twoPartSleeve', 'sleevecapLength'], cap(f(A) - A))
+  store.set(['library', 'twoPartSleeve', 'sleevecapTarget'], target)
+  store.set(['library', 'twoPartSleeve', 'sleevecapEase'], (back + front) * was)
+  for (const id in p) p[id].y = f(p[id].y)
+}
+
 const twoPartSleeve = {
   ...base,
   measurements: [...base.measurements, 'biceps'],
-  draft: (sh) => {
+  draft: (drafted) => {
+    // Over a shoulder pad the arm is that much further away (blocks/fit.mjs, `shoulderPad`)
+    const pad = drafted.store.get(['fit', 'pad'], 0)
+    const long = (k) => ({ [k]: drafted.measurements[k] + pad })
+    const sh = pad ? { ...drafted, measurements: { ...drafted.measurements, ...long('shoulderToWrist'), ...long('shoulderToElbow') } } : drafted
     const { points: p, paths, Path, options, store, part } = sh
-    base.draft(sh)
+    const tailored = 'sleeveCut' in options && options.sleeveCut === 'tailored'
+    if (pad && !tailored) padded(sh, pad)
+    else base.draft(sh)
     if (!paths.ts) return part
     const arm = armholes(store)
-    const tailored = 'sleeveCut' in options && options.sleeveCut === 'tailored'
     if (tailored && !arm) throw new Error('two-part sleeve: the tailored cut needs the armhole (storeArmhole)')
     const e = tailored ? tailoredEdges(sh, arm) : simpleEdges(sh)
     marks(sh, e, arm)
+    // For a lining cut higher under the arm (lib/lining-ease.mjs): the edges, the underarm, the back seam's top and the elbow
+    store.set(['sleeve', 'edges'], { ...e, levels: { under: (tailored ? p.underarm : p.armCenter).y, pitch: p.backPitchPoint.y, foot: p.tsInnerMark.y } })
     paths.ts = e.tsOuter.clone().join(e.capBack).join(e.capFront).join(e.tsInner).line(p.tsWristRight).close().hide()
     paths.us = e.usOuter.clone().join(e.capUnder).join(e.usInner).line(p.usWristRight).close().hide()
     return part

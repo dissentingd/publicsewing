@@ -61,10 +61,10 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 4. K: press the back's extension and the skirt's under together as the pleat and close the rest of that seam to the waist; lap the vent extensions.
 5. A, D and E: sew the shoulders, then the collar (6) and facings (5), as the tailored jacket.
 6. F, G and C: sew the top (7) and under (8) sleeves together, then set them in.
-7. H and BH: line the body and skirt (10, 11, 22), hem, and work the buttonholes and buttons.
+7. H and BH: line the body and skirt (10, 11, 22; cut the side panels, under-arm panel and sleeves again by the green dashed line), hem, and work the buttonholes and buttons.
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The ¼ in at 28 and 29 is left out.** Back and side back share one point on the chest line and
   one on the armhole, so the two sides of the seam can be matched to the same length. Mitchell's
@@ -86,3 +86,10 @@ The collar's curve and front end are the tailored jacket's, and the optional tai
 
 `fitSway`, 0 by default, is a sway back, also the fitted jacket's. Only the back runs on below the waist here, so it alone turns; the
 skirt is unchanged, and hangs from the shorter waist seam at the back. Not draped or sewn.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

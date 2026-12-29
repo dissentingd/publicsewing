@@ -52,7 +52,7 @@ Simons' widths include his seams' make-up: ½ in a half off each, as on the sack
 | Pockets | None drawn | breast, lower and skirt pockets off |
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
@@ -81,5 +81,12 @@ Proposed making-up order; Simons gives no making-up sequence:
 3. If skirt pockets are selected, attach their bags and flaps before closing the skirt seams.
 4. Join the C back-body and B front-body seams, then sew the A shoulders. Attach the cut-away skirt panels to the body at the waist and join their centre-back seam.
 5. Sew the collar at E to the neckline. Attach the F front facings, turn the lapels and front edges, and face each sloping skirt edge with lining or a separate facing.
-6. Join each sleeve at its G front and H back seams and set it at D into the armhole. Make the body, skirt and sleeve linings and attach them along the facings and cuffs.
+6. Join each sleeve at its G front and H back seams and set it at D into the armhole. Make the body, skirt and sleeve linings (cut the side body and sleeves again by the green dashed line) and attach them along the facings and cuffs.
 7. Finish the J body, skirt and sleeve hems. Work the BH front buttonholes and sew on the buttons.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

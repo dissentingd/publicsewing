@@ -41,7 +41,7 @@ Proposed making-up order for this unsewn draft; the source does not draft pocket
 4. Sew the centre-back seam, leaving the vent open. Fold and finish its lap, then join the A shoulders and B side seams.
 5. Sew the G collar outer edge, turn it, attach it at D to the neckline, and sew the E front facings to the front edges and lapels. Join the back-neck facing to the front facings and finish the gorge. With a fly front, stitch its strip at FL as below.
 6. Sew each F sleeve underarm seam and set the sleeves at C into the armholes, easing the caps.
-7. Assemble the body and sleeve linings with a centre-back ease pleat. Finish the lining around the vent and attach it to the facings.
+7. Assemble the body and sleeve linings (cut the sleeves again by the green dashed line) with a centre-back ease pleat. Finish the lining around the vent and attach it to the facings.
 8. If a belt is selected, prepare it and attach it at BT before finishing the coat hem.
 9. Finish the H coat and sleeve hems, allowing an ease fold in the lining. Work the BH buttonholes in one row on the overlapping front and sew the corresponding buttons to the underlap.
 
@@ -56,3 +56,10 @@ Proposed making-up order for this unsewn draft; the source does not draft pocket
 - **No CB shaping:** Simons' CB comes in ¾ in at the waist and the hem; here it's straight, as
   on the peacoat, its vent below.
 - **Pockets and lining** are the peacoat's: Simons' regular draft has none.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

@@ -64,11 +64,11 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 3. Sew the shoulders **A** across the front **1**, side front **4**, back **2** and side back **3**, then the side seams **B**.
 4. Sew the collar **6** to the neckline **D** of the fronts **1** and back **2** up to the gorge. Join the front facings **5** and back-neck facing **9** at the shoulders, then sew them to the front edges and lapels **E** and the back neck, the collar's under side to the facings' gorge.
 5. Sleeves: join the top sleeve **7** and under sleeve **8** at **F** and **G**, then set them into the armhole at **C**, easing the cap.
-6. Lining: front linings **10** and back lining **11** together with the side panels cut from them (the back's CB pleat folded and tacked at the neck and waist; with `fitSway`, sew the back lining's CB seam first); make up the sleeve linings and set them in; sew the lining to the facings' **5** inner edges.
+6. Lining (cut the side panels and sleeves again by the green dashed line): front linings **10** and back lining **11** together with the side panels cut from them (the back's CB pleat folded and tacked at the neck and waist; with `fitSway`, sew the back lining's CB seam first); make up the sleeve linings and set them in; sew the lining to the facings' **5** inner edges.
 7. Turn up the hems **H** of the jacket (**1**, **2**, **3**, **4**) and sleeves **7**, **8** with **HS**; hem the lining to the jacket's hem allowance, leaving an ease fold. Work the buttonholes **BH** on the right front and sew the buttons on the left.
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **CB on the fold.** Mitchell's CB is a seam, shaped 1" at the waist. The waist shaping here
   comes from the princess and side seams; the CB is straight. A sway back (below) bends it, and makes it a seam.
@@ -131,3 +131,33 @@ length to the waist (`sway`, `lib/jacket.mjs`, as on the [fitted jacket](../fitt
 
 Not draped or sewn: pin the fold out on a muslin and measure it. The idea of taking the excess out at the waist is from the same book
 as the figure settings; how ours turns the panels, and its limits, are our own.
+
+## Lining ease (2026-12-28)
+
+A lining the same size as the jacket pulls when the wearer reaches, mostly under the arm, where it has to go up and over the armhole seam.
+`liningEase` (`lib/lining-ease.mjs`), 1% of the chest by default, about 1 cm, gives it room:
+
+- It's cut that much higher under the arm, on the side panels and both sleeve pieces alike, fading to nothing at the armhole's middle above
+  and at the waist, or the elbow, below. It's about 3 mm wider at each side seam, down to the hem.
+- The side panels and sleeves are cut from both cloth and lining, so they carry a green dashed line, "cut the lining here", with its seam
+  allowance. Elsewhere the two are cut alike. The front and back linings aren't affected.
+- The lining's seams still match each other, and its sleeve its armhole. The jacket itself doesn't change; 0 gives the first draft.
+
+Not sewn. The point that a lining needs more room than the shell, in height and width, is inspired by Winifred Aldrich, *Metric Pattern
+Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only. The amounts are common tailoring ones, and the drafting is ours.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad (`blocks/fit.mjs`). It's the pad's depth at the armhole, as a share of the width
+across the shoulders: 2.5% is about 1 cm.
+
+- The shoulder line turns up about the neck point by that much and keeps its length. The armhole above its middle follows; the
+  underarm, neck, bust and side seams stay. The armhole grows by about twice the pad.
+- The sleeve's cap is raised to fit it, and the sleeve is longer by the pad, so it still reaches the wrist. It isn't wider.
+- FreeSewing's own `shoulderSlopeReduction` is also meant for pads, but on this block it lifts the underarm too, which makes the armhole
+  smaller. Use one or the other.
+- The pads themselves aren't a pattern piece: buy them, or cut them to the armhole.
+
+Not draped or sewn. Pin the pads into a muslin to choose the depth. The idea of opening the armhole and the sleeve's cap by the pad's
+depth is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the idea only.
+How ours is drafted, and its limits, are our own.

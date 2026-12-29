@@ -48,7 +48,7 @@ Proposed making-up order for this unsewn draft:
 3. Sew the A shoulder and B side seams.
 4. Sew the G collar outer edge, turn it and attach it at D to the back neck; sew the E facings to the fronts and collar.
 5. Close the F sleeve underarm seams and set the sleeves at C. If gauntlet cuffs are selected, make each as a tube, attach it to the sleeve hem and turn it up, contrast side out.
-6. Make and attach the lining; finish the H jacket and sleeve hems with room for the lining to move.
+6. Make and attach the lining (cut the sleeves again by the green dashed line); finish the H jacket and sleeve hems with room for the lining to move.
 7. Sew frogs across the lap at the BH positions, or work buttonholes and buttons there. Apply the front cord by hand.
 8. If a girdle is selected, sew and turn it and attach its loops at the sides.
 
@@ -66,3 +66,10 @@ Proposed making-up order for this unsewn draft:
 - **The pocket's a welt,** the family's set-in pocket, standing in for a corded mouth. Replace the welt with cord for Vincent's.
 - **The gauntlet's depth and flare** are ours.
 - **A very wide sleeve end on children:** the cuff keeps Vincent's proportion to the wrist at every size. Reduce `cuffEase` for a closer sleeve.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). The front and back linings are drafted with it, and the sleeve carries a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

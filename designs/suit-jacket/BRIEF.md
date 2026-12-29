@@ -42,11 +42,13 @@ share of the back length to the waist and changes the pattern only above the mid
 The neck and shoulder seams keep their lengths, near enough, and the sleeve is fitted to the new armhole. Sew a muslin to judge them. The
 adjustments are inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 
-**Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26), for arms that hang forward (up) or back (down) of where the sleeve does. The
+**Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28), for arms that hang forward (up) or back (down) of where the sleeve does. The
 sleeve is cut the same but set in turned round the armhole, so its four cap marks move round it together, by that angle's share of
 the armhole: about 1.5 mm a degree. The sleeve's seams then no longer sit where they did against the body's. Pin the sleeve at the
 shoulder first and see how it hangs. Draped on a dress form with no arms (2026-12-26, men's 38, sewn mark to mark), the empty sleeve
-hangs straight down at 0, and at 10 forward or back it swings about half that angle, its hem about 5 cm: its own weight takes back the rest. From the same book: turning the sleeve until it hangs right, then marking it again. Every design
+hangs straight down at 0, and at 10 forward or back it swings about half that angle, its hem about 5 cm: its own weight takes back the rest.
+Most arms hang a little forward, so the default is 5 (2026-12-28, ours; it was 0). Draped again, two runs at each setting, the hem hung
+1.0 cm behind the armhole's centre at 0, and 0.6, 1.4 and 3.1 cm in front of it at 3, 5 and 7. For arms that hang straight, set it to 0. From the same book: turning the sleeve until it hangs right, then marking it again. Every design
 with a two-piece sleeve has it.
 
 ## Construction order
@@ -56,7 +58,7 @@ with a two-piece sleeve has it.
 4. Sew the A shoulder seams.
 5. Attach the collar at E to the gorges and back neck; sew the F facings and under collar, then turn the lapels and front edges.
 6. Sew the G front and H back sleeve seams and vents, then set the sleeves at D into the armholes, matching the top mark to the shoulder seam and the single, double and underarm marks; ease or shrink the fullness between the single and double marks.
-7. Make and attach the lining cut from the body pieces; finish the J body and sleeve hems.
+7. Make and attach the lining (cut the side body and sleeves again by the green dashed line); finish the J body and sleeve hems.
 8. Work the BH front buttonholes and attach buttons, including the sleeve buttons on the vents.
 
 ## Changes and what isn't modelled
@@ -88,3 +90,17 @@ The collar's curve and the tailored sleeve are inspired by Winifred Aldrich, *Me
 of turning the back of a collar so that it lies over its seam, and of an under sleeve that follows the armhole with the ease kept over the crown, and roughly how far the
 inner seam sits from the fold and how much it hollows at the elbow. The curves, the way each length is
 solved and the other proportions are our own.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm), cuts the lining higher under the arm, as on the [tailored
+jacket](../tailored-jacket/BRIEF.md), with about 3 mm more at each side body seam. The side body and sleeves carry a dashed line for it; the
+front and back linings are drafted with it. The jacket itself doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for
+Women's Wear*, 2015, in copyright); the drafting is ours.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad, as on the [tailored jacket](../tailored-jacket/BRIEF.md): the shoulder and the upper armhole
+rise, and the sleeve follows; the under sleeve and side body
+sew in as before. Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in copyright); the
+drafting is ours.

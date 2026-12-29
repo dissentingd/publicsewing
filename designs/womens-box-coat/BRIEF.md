@@ -61,7 +61,7 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 6. Turn up the hems **H** of the fronts **1**, backs **2** and sleeves **5**, **6** with **HS**. Work the buttonholes **BH** near the front edge (on the right front over the left) and sew the buttons behind CF on the other front.
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The neck dart is pivoted from Breanna's waist dart**, not drafted as Mitchell's 22: it
   opens 1¼" at the neck and points at Breanna's bust point. Breanna's front waist dart is the
@@ -107,3 +107,9 @@ The block already takes the wearer's front and back lengths, bust and shoulder s
 seams and lower armhole don't move, the shoulders keep their length, and the collar and sleeve follow. Not draped or sewn: judge
 them on a muslin. A sway back isn't covered. The method is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's
 Wear*, 6th ed. (Wiley, 2015), in copyright, the maintainer's own copy: the idea only.
+
+## Shoulder pads (2026-12-28)
+
+`shoulderPad`, 0 by default, makes room for a pad, as on the [tailored jacket](../tailored-jacket/BRIEF.md): the shoulder and the upper armhole
+rise, and the sleeve follows. Not draped or sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*, 2015, in copyright); the
+drafting is ours.

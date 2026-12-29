@@ -60,6 +60,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           sleeveStore: [library.twoPartSleeve, library.topsleeve, library.undersleeve, three-piece-long-coat.topsleeve, three-piece-long-coat.undersleeve]
       - store: { key: library.topsleeve.title, value: { nr: 7, brand: "'PublicSewing'" } }
       - store: { key: library.undersleeve.title, value: { nr: 8, brand: "'PublicSewing'" } }

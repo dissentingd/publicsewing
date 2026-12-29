@@ -14,6 +14,7 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  shoulderPad: { menu: false } # not offered under a cape
   chestEase: { pct: 16 }
   seatEase: { pct: 12 }
   lengthBelowWaist: { pct: 66 } # plate: three-quarter coat, about 26 in below waist on a 40 in waist-to-floor

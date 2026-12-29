@@ -73,6 +73,7 @@ pieces:
           backFacing: chest * backFacingDepth
           lining: lining
           liningPleat: chest * liningPleat
+          liningEase: chest * liningEase
           welts:
             breast:
               if: breastPocket

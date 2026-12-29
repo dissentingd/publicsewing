@@ -46,11 +46,11 @@ Proposed making-up order for this unsewn draft:
 2. Join the B front-body and C back-body seams, then sew and press the A shoulders.
 3. Sew the collar at E to the neckline and join the back-neck facing to the front facings. Sew the F facings to the front and lapel edges, turn and press the lapel crease down to the waist while preserving its roll.
 4. Join each top sleeve to its under sleeve at the G front and H back seams and set it at D into the armhole.
-5. Make the body and sleeve linings, including the inside pocket if selected, and attach them to the facings. Finish the J jacket and sleeve hems.
+5. Make the body and sleeve linings (cut the side body and sleeves again by the green dashed line), including the inside pocket if selected, and attach them to the facings. Finish the J jacket and sleeve hems.
 6. If the button option is used, work the BH front buttonhole and sew on its button; the draft also allows no button.
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
@@ -62,3 +62,10 @@ Proposed making-up order for this unsewn draft:
 - **The lapel is the family's notched lapel:** Simons' top edge is close to it, and "shape the neck, lapel and front" gives no more.
 - **The side body is narrower** than Simons' below the armhole, as on the rest of this family.
 - **An inside pocket** comes with the parent's lining. On something this short it's a tight fit, and the source doesn't ask for it.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

@@ -7,6 +7,7 @@ import { sleeve as librarySleeve } from '@freesewing/library'
 import { lapelLines } from './lapel.mjs'
 import { allowanceOffFold } from './fold.mjs'
 import { trimmedOffset } from './outline.mjs'
+import { armholeChange, eased, levelsOf, liningLine, liningRaise, sideways, sleeveRaise } from './lining-ease.mjs'
 
 export const BRAND = 'PublicSewing'
 
@@ -259,6 +260,7 @@ export function draftCoatBack(sh, { nr = 2, armholeCut, dart, hemSa } = {}) {
   coatBody(sh, 'cb')
   if (dart) dart = letOutForDart(sh, dart)
   const backArm = armholeCut ? cutArmhole(sh, armholeCut) : armhole(points, Path, paths.backArmhole)
+  if (liningRaise(sh) > 0) store.set('coat.armhole.back', backArm.clone())
 
   paths.hemBase = new Path().move(points.cbHem).line(points.hem).hide()
   paths.saBase = sidePath(points, Path)
@@ -321,6 +323,7 @@ export function draftCoatFront(sh, { ext, r, drop = 0, facing, nr = 1, neckY, st
   coatBody(sh, 'cf')
   if (dart) dart = letOutForDart(sh, dart)
   const frontArm = armholeCut ? cutArmhole(sh, armholeCut) : armhole(points, Path, paths.frontArmhole)
+  if (liningRaise(sh) > 0) store.set('coat.armhole.front', frontArm.clone())
 
   const fat = stoutFat(sh)
   const f = fold ? 0 : fat / 3 // half the fat, two thirds of it at the front
@@ -968,11 +971,28 @@ export function backNeckFacingPart({ name, from, nr, width, enabled = () => true
 }
 
 /**
+ * A coat's front or back lining cut with room (lib/lining-ease.mjs): `id`, the path from the hem up the side seam and
+ * round the armhole, higher under the arm and wider at the side
+ */
+function easeHalf(sh, which, id) {
+  const { points, paths, Path, store } = sh
+  const raise = liningRaise(sh)
+  const arm = store.get(`coat.armhole.${which}`, null)
+  if (!(raise > 0) || !arm) return
+  const levels = levelsOf(arm, points.hem.y)
+  const across = sideways(levels, raise)
+  const hidden = paths[id].hidden
+  paths[id] = eased(paths[id], levels, raise, Path, across)
+  if (hidden) paths[id].hide()
+  store.set(`lining.${which}`, { armhole: eased(arm, levels, raise, Path, across).length(), side: eased(sidePath(points, Path), levels, raise, Path, across).length() })
+}
+
+/**
  * The front lining (`from` the front): from the facing's inner edge (a facing that runs to the
  * shoulder: lapels, V necks, shawls) back to the side seam, armhole and shoulder. Cut 2 from
  * lining; it hems to the coat's hem allowance.
  */
-export function frontLiningPart({ name, from, after, nr, enabled = () => true }) {
+export function frontLiningPart({ name, from, after, nr, enabled = () => true, ease = true }) {
   return {
     name,
     from,
@@ -986,6 +1006,7 @@ export function frontLiningPart({ name, from, after, nr, enabled = () => true })
       const inner = shoulderFacingInner(sh, -ext + facing, f) // hem -> shoulder
       // A facing no wider than a rounded corner leaves the lining the whole hem
       const hem = points.facingHem.sitsRoughlyOn(paths.hemBase.start()) ? paths.hemBase.clone() : paths.hemBase.split(points.facingHem)[1]
+      if (ease) easeHalf(sh, 'front', 'bodyBase')
       const body = paths.bodyBase.split(points.facingShoulder)[0] // hem, side seam, armhole, shoulder
       paths.seam = hem.join(body).join(inner.reverse()).close().unhide().addClass('lining')
       if (sa) paths.sa = paths.seam.offset(sa).addClass('lining sa')
@@ -1006,7 +1027,7 @@ export function frontLiningPart({ name, from, after, nr, enabled = () => true })
  * back has a vent (the lining's CB seam stops at the vent's top; below it the lining's edges are
  * turned in and sewn to the vent).
  */
-export function backLiningPart({ name, from, after, nr, pleat, width, enabled = () => true }) {
+export function backLiningPart({ name, from, after, nr, pleat, width, enabled = () => true, ease = true }) {
   return {
     name,
     from,
@@ -1023,6 +1044,7 @@ export function backLiningPart({ name, from, after, nr, pleat, width, enabled = 
       const k = Math.abs(points.nfShoulder.x) * 0.5
       // The facing's lower edge, shoulder -> CB (as backNeckFacingPart draws it, reversed)
       const edge = new Path().move(points.nfShoulder).curve(points.nfShoulder.shift(-90, w * 0.3), points.nfCb.shift(0, k), points.nfCb)
+      if (ease) easeHalf(sh, 'back', 'saBase')
       const body = paths.saBase.split(points.nfShoulder)[0] // hem, side seam, armhole, shoulder
       points.liningCbTop = new Point(-p, points.nfCb.y)
       points.liningCbHem = new Point(-p, points.cbHem.y)
@@ -1448,6 +1470,17 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
       }
       // Cut again from lining (a lined coat's sleeves)
       if (lining && lining(o)) store.cutlist.addCut({ cut: 2, from: 'lining' })
+      const arm = ['back', 'front'].map((half) => store.get(`coat.armhole.${half}`, null))
+      const raise = lining && lining(o) && arm.every(Boolean) ? liningRaise(sh) : 0
+      if (raise > 0) {
+        // The whole of the sleeve above its hem: higher under the arm, as the armhole's lining is
+        const under = points.bicepsLeft.y
+        const levels = { under, pitch: (under + points.sleeveTip.y) / 2, foot: (under + points.wristLeft.y) / 2 }
+        const change = armholeChange({ arm, raise }, Path)
+        const up = sleeveRaise({ change, raise, caps: [paths.sleevecap], levels }, Path)
+        liningLine({ paths, sa }, eased(paths.saBase, levels, up, Path))
+        store.set('lining.sleeve', { cap: eased(paths.sleevecap, levels, up, Path).length(), was: paths.sleevecap.length(), change })
+      }
       if (cut > 0) {
         points.slitHem = points.wristLeft.shiftFractionTowards(points.wristRight, 0.25)
         points.slitTop = points.slitHem.shift(90, cut)

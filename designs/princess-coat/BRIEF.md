@@ -52,10 +52,10 @@ jet and bag for each pocket; half belt; lining for the front and back (the side 
 5. Sew the A shoulders; attach the collar at D round the neckline, then sew the E front and back-neck facings and top collar.
 6. Join the two-piece sleeves at their F front and G back seams, then set them at C into the armholes.
 7. If the half belt is selected, fold and sew it, turn it, then stitch it across the back waist with a button at each end.
-8. Make the body and sleeve linings with a centre-back ease pleat and attach them to the facings. Finish the H coat and sleeve hems with lining ease; work BH buttonholes in the outer front row and sew buttons opposite.
+8. Make the body and sleeve linings (cut the side panels and sleeves again by the green dashed line) with a centre-back ease pleat and attach them to the facings. Finish the H coat and sleeve hems with lining ease; work BH buttonholes in the outer front row and sew buttons opposite.
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front seam moves the other way.** Pivnick shifts the princess line slightly toward CF from the book's own foundation. Breanna's waist
   dart sits much closer to CF, and on men's sets reaches it, so ours moves toward the side, with the dart's width unchanged, until it's
@@ -78,3 +78,10 @@ tailored sleeve (`sleeveCut`) is optional: see [the tailored jacket's brief](../
 
 ## Fitting the figure (2026-12-27)
 `fitStance`, `fitBack` and `fitChest`, all 0 by default, are the tailored-jacket's: see [its brief](../tailored-jacket/BRIEF.md). Not draped or sewn.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

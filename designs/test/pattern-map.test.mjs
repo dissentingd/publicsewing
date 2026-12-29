@@ -21,7 +21,9 @@ for (const d of only(designs)) {
     for (const [v, options] of Object.entries(variants[d] ?? { default: {} })) {
       for (const set of ['cisMaleAdult38', 'cisFemaleAdult34', 'usdaBoyC5', 'usdaGirlC10', 'stoutMale48']) {
         const pattern = new Design({ measurements: measurementSet(set), options, complete: true, sa: 10 }).draft()
+        const before = pattern.setStores[0].logs.error.length
         const marks = resolve(pattern, map)
+        assert.deepEqual(pattern.setStores[0].logs.error.slice(before), [], `${v} at ${set}: finding the codes' places logs an error, which the site's page check fails on`)
         assert.ok(marks.length, `${v} at ${set}: no labels`)
         // The map's numbers are the ones the pieces print, and no two drafted pieces share one
         const printed = {}

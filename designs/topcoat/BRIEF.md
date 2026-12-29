@@ -34,14 +34,14 @@ welts, a turn-down collar and two-piece sleeves. Our defaults are guided by its 
 4. Sew the A shoulder seams.
 5. Attach the under collar at E to the neckline and the top collar to the facings; sew the F facings to the front edges, turn and press. With a fly front, stitch its strip at FL as below.
 6. Sew each sleeve's G front and H back seam, then set it at D into the armhole, easing the cap.
-7. Make the lining: add the inside pocket, join front, side and back linings with a CB ease pleat, make and set sleeve linings, then bag to the coat and finish around the vent.
+7. Make the lining (cut the side body and sleeves again by the green dashed line): add the inside pocket, join front, side and back linings with a CB ease pleat, make and set sleeve linings, then bag to the coat and finish around the vent.
 8. Finish the J body and sleeve hems; work BH buttonholes on the wearer's left front (men's; right for women's) and attach buttons opposite.
 
 **With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the buttonholes in step 8.
 
 ## Changes and what isn't modelled
 - **Fly front** (`flyFront`, off; the `fly-front` variant; 2026-12-27): the buttons hidden behind the front that laps over, their holes in a strip `flyLap` 170% of the lap wide, as on the raincoat. Ours; the idea of a separate strip behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
@@ -55,3 +55,10 @@ welts, a turn-down collar and two-piece sleeves. Our defaults are guided by its 
   body, 2026-11-01): ЕМКО lines the coat but gives no lining pattern. Turning `lining` off
   gives the old facing, which stops at the neckline.
 - **The vent's length is ours.** ЕМКО's vent has no stated size.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

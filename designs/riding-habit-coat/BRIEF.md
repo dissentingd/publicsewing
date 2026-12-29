@@ -46,7 +46,7 @@ Reference size `cisFemaleAdult36`.
 **Variant:** `fuller` (Fuller riding skirt): `seatEase` 20%, `ridingHemFlare` 15%. Ours.
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The parent's construction stands in for Weiler's point draft:** its seam shaping and shawl collar
   are ours. The plate's roll line suggests a lapel, but its shape isn't given.
@@ -63,7 +63,7 @@ top and under sleeves, front and back lining.
 
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. PF, SD, PB, SF, SB and CB: sew the body panels, front (1), middle front (21), side front (4), side back (3), back (2) and under-arm panel (20), matching the waist notches; the seams below the waist are trued to equal length.
-2. A, D and E: sew the shoulders, then the collar and facings (5), then the lining (10, 11).
+2. A, D and E: sew the shoulders, then the collar and facings (5), then the lining (10, 11; cut the side panels, under-arm panel and sleeves again by the green dashed line).
 3. F, G and C: make the two-piece sleeves from the top (7) and under (8) sleeves and set them.
 4. H and BH: try the length in the saddle, or seated astride, then hem; work the buttonholes on the right front and sew the buttons on the left.
 
@@ -75,3 +75,10 @@ The shawl collar's lean and the optional tailored sleeve (`sleeveCut`) are the f
 
 `fitSway`, 0 by default, is a sway back, also the fitted jacket's. The back here is on the fold, and any sway back gives it, and its
 lining, a centre back seam. Not draped or sewn.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

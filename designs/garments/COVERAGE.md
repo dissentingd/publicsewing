@@ -128,7 +128,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Chinos (cotton slacks) [slacks.cotton] {FreeSewing: charlie}
     - ● Work trousers [work-pants]
     - ● Overall pants [overall-pants]
-    - ● Jeans [jeans, jeans.tapered, jeans.bootcut]
+    - ● Jeans [jeans, jeans.tapered, jeans.bootcut, jeans.high-waist, jeans.low-rise]
     - ● Cargo trousers [field-trousers]
     - ● Sailor trousers [sailor-pants]
     - ● Women's trousers [womens-trousers, womens-trousers.pleated]

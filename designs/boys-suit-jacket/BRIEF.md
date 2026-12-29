@@ -40,7 +40,7 @@ Simons drafts size 6 for juveniles (ages 4 to 8 or 10), size 12 for boys and siz
 | Body | Two pieces and an underarm dart | The jacket's three-piece body (a side panel instead of the dart) |
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
@@ -66,5 +66,12 @@ Letters are the seam and placement codes on the pattern map; numbers are printed
 4. Sew the collar **6** to the neckline **E** of the fronts **1** and back **2**, with the back-neck facing **13** behind it, then the facings **7** to the front edges **F**. Turn and press.
 5. Assemble each sleeve: join the top sleeve **4** to the under sleeve **5** at **G** and **H**, and press open.
 6. Set each sleeve (**4**, **5**) into its armhole **D** across the front **1**, side body **3** and back **2**; press toward the sleeve.
-7. Make the lining from the front and back linings **14**, **15**, with the inside welt **16** and bag **17** if fitted, and attach it, leaving an opening to turn; close it after turning and pressing.
+7. Make the lining (cut the side body and sleeves again by the green dashed line) from the front and back linings **14**, **15**, with the inside welt **16** and bag **17** if fitted, and attach it, leaving an opening to turn; close it after turning and pressing.
 8. Turn and stitch the hems **J** of the body (**1**, **2**, **3**) and sleeves (**4**, **5**). Work the buttonholes **BH** on the fronts **1** and sew on the buttons.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.

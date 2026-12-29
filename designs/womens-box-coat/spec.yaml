@@ -17,7 +17,7 @@ about:
 block: breanna
 
 options:
-  sleeveAngle: { deg: 0, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks
+  sleeveAngle: { deg: 5, min: -10, max: 10, menu: fit } # the sleeve set in turned forward or back: moves its marks. Ours: at 0 an empty sleeve hangs straight down, and most arms a little forward
   # Fit: "a loose hanging effect" (Breanna's own ease options, opened up)
   chestEase: { pct: 18, min: 8, max: 30, of: chest, menu: fit }
   seatEase: { pct: 12, min: 4, max: 30, of: seat, menu: fit }
@@ -36,6 +36,8 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # Room for a shoulder pad (blocks/fit.mjs), its depth at the armhole; ours
+  shoulderPad: { pct: 0, min: 0, max: 5, of: shoulderToShoulder, menu: fit }
   # Style
   lengthBelowWaist: { pct: 70, min: 30, max: 95, menu: style } # x waistToFloor; 27 1/2" of ~40"
   flare: { pct: 4.4, min: 0, max: 15, of: seat, menu: style } # 1 3/4" each side of the side seam

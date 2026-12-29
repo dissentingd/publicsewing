@@ -31,7 +31,7 @@ French overcoat the queue asked for, if the book has one, under a plain name. Th
 | Chest and waist | Drafted on 20-21 for 36 | `chestEase` 18%, `waistEase` 14% (ours) |
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
@@ -52,8 +52,15 @@ Front, back (cut 2, CB seam and vent), side body (cut 2), facing, back-neck faci
 3. Close the back CB seam and finish the vent; join the C back-body and B front-body seams.
 4. Sew the A shoulders; attach the collar at E and the F facings, then turn the lapels.
 5. Join each sleeve at its G front and H back seams and set it at D into the armhole.
-6. Make the lining in the same order, attach it around the facings and cuffs, and leave it free at the vent.
+6. Make the lining (cut the side body and sleeves again by the green dashed line) in the same order, attach it around the facings and cuffs, and leave it free at the vent.
 7. Finish the J body and sleeve hems; work the BH front buttonholes and attach buttons.
 
 ## Checks
 `test/fitted-overcoat.test.mjs`: every size, the default, a plain unlined one with no flare or vent, and a short, flared one. Seams, shoulders, collar, sleeve cap, the vent below the waist, the welts clear of the seam, the buttons and the break.
+
+## Lining ease (2026-12-28)
+
+`liningEase`, 1% of the chest by default (about 1 cm on an adult), cuts the lining higher under the arm, on the body and the sleeve alike, and a
+little wider at the sides, so that it doesn't pull: see [the tailored jacket](../tailored-jacket/BRIEF.md). Pieces cut from both cloth and lining carry a green
+dashed line to cut the lining by. The outer cloth doesn't change. Not sewn. The idea is Aldrich's (*Metric Pattern Cutting for Women's Wear*,
+2015, in copyright); the drafting is ours.
