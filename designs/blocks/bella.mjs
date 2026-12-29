@@ -3,7 +3,11 @@
 // names (hps, shoulder, armhole, cfNeck, cbNeck, cfHem, waistDart*, bustDart*, ...) are used as
 // they are. test/bodice-checks.mjs measures its seams (BUILD_QUEUE B1, 2026-11-10).
 import { back as bellaBack, frontSideDart, sleeve } from '@freesewing/bella'
+import { onSlope } from './sloping.mjs'
 import { fittedBella } from './fit.mjs'
+
+// Bella's halves, put right for sloping shoulders (blocks/sloping.mjs)
+const capped = { back: onSlope(bellaBack, 'back'), front: onSlope(frontSideDart, 'front') }
 
 /**
  * How much Bella's front (drafted after the back, from the figures it left in the store) would come up
@@ -13,7 +17,7 @@ function shortfall(sh) {
   const noted = {}
   const points = {}
   const none = () => {}
-  frontSideDart.draft({
+  capped.front.draft({
     ...Object.fromEntries(['Point', 'Path', 'utils', 'options', 'measurements'].map((k) => [k, sh[k]])),
     points,
     paths: {},
@@ -37,9 +41,9 @@ function shortfall(sh) {
  * follows. A figure whose front dart stays open is drafted exactly as FreeSewing drafts it.
  */
 const back = {
-  ...bellaBack,
+  ...capped.back,
   draft: (sh) => {
-    const drafted = bellaBack.draft(sh)
+    const drafted = capped.back.draft(sh)
     const { points, paths, Path, store, sa } = sh
     // (1 mm is left short, so the front's dart stays shut rather than opening as a sliver)
     const missing = shortfall(sh) - 1
@@ -83,7 +87,7 @@ const back = {
 }
 
 export const bella = {
-  parts: { ...fittedBella({ back, front: frontSideDart }), sleeve },
+  parts: { ...fittedBella({ back, front: capped.front }), sleeve },
   landmarks: {
     underarm: 'armhole', // side seam meets the armhole
     neckPoint: 'hps', // shoulder seam meets the neckline
