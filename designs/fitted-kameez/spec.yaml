@@ -32,6 +32,10 @@ options:
   neckSlit: { pct: 30, min: 0, max: 60, of: hpsToWaistFront, menu: style }
   zipLength: { pct: 100, min: 0, max: 150, of: waistToSeat, menu: style, description: 'How far the zip in the left side seam runs below the waist, as a share of waist to seat. It starts just below the armhole.' }
   sleeves: { dflt: short, list: [long, short, none], menu: style }
+  # The long sleeve straight, or bent at the elbow, as the fitted dress's (lib/bodice.mjs, elbowSleeve); the numbers are ours
+  sleeveShape: { dflt: straight, list: [straight, elbow], menu: style }
+  elbowBend: { deg: 6, min: 2, max: 10, menu: fit }
+  elbowDart: { pct: 34, min: 25, max: 42, menu: fit } # x the sleeve's width at the elbow
   shortSleeve: { pct: 46, min: 15, max: 70, menu: style }
   # For figures the measurements don't describe (blocks/fit.mjs), as the fitted dress; 0 leaves the block as drafted
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
@@ -66,10 +70,12 @@ pieces:
     from: bella.sleeve
     hide: tree
     if: sleeves != 'none'
-    options: [sleeves, shortSleeve]
+    options: [sleeves, shortSleeve, sleeveShape, elbowBend, elbowDart]
     measurements: [shoulderToWrist]
+    optionalMeasurements: [shoulderToElbow]
     ops:
-      - bodiceSleeve: { length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+      - bodiceSleeve: { if: sleeves == 'short' or sleeveShape != 'elbow', length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+      - elbowSleeve: { if: sleeves == 'long' and sleeveShape == 'elbow', bend: elbowBend, dart: elbowDart, elbowAt: 0.57 }
       - brand: { nr: 3, title: sleeve }
 
 variants:
@@ -90,7 +96,7 @@ patternMap:
     BD: { name: facing or binding, key: face or bind the edge }
     ZS: { name: zip, key: set the zip with a zip foot }
   codes:
-    D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
+    D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }, { part: sleeve, point: elbowDartLegMid, optional: true }] }
     L: { name: neck slit, stitch: BD, kind: placement, at: [{ part: front, path: neckSlit, along: 0.5, optional: true }] }
     CB: { name: centre back seam (with a sway back), stitch: SS, at: [{ part: back, between: [neckCb, swayWaist], optional: true }] } # swayWaist is only there when the back is a pair
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }

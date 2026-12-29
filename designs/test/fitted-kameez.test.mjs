@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { FittedKameez } from '../fitted-kameez/src/index.mjs'
 import { test } from 'node:test'
-import { along, onSeam, checkWaist } from './bodice-checks.mjs'
+import { along, onSeam, checkWaist, checkBentSleeve } from './bodice-checks.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
 
 const names = { back: 'fitted-kameez.back', front: 'fitted-kameez.front', sleeve: 'fitted-kameez.sleeve' }
@@ -10,12 +10,15 @@ const variants = {
     default: {},
     kurti: { skirtLength: 0.32, sideSlit: 0.3 },
     longSleeves: { sleeves: 'long' },
+    bent: { sleeves: 'long', sleeveShape: 'elbow' },
+    shortNotBent: { sleeveShape: 'elbow' },
     apart: { neckShape: 'v', neckWiden: 0.15, neckDepth: 0.5, neckSlit: 0, backNeckDepth: 0.3, skirtLength: 0.85, hemFlare: 0.15, seatEase: 0.3, sideSlit: 0.75, lowerDart: 0.9, zipLength: 0, shortSleeve: 0.7 },
 }
 
 // Bella's seams, as the shell top checks them (its waist darts are inside the piece now)
 function check(pattern) {
     const store = checkClean(pattern)
+    checkBentSleeve(pattern, names.sleeve)
     checkWaist(pattern, 'fitted-kameez.back', 'fitted-kameez.front')
     const parts = pattern.parts[0]
     const bk = parts[names.back]

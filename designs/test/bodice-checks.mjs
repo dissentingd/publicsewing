@@ -211,3 +211,20 @@ export function testDress(label, Design, prefix, variants = { default: {} }, ext
     }
   }
 }
+
+// The bent sleeve: its dart closes, the two underarm edges sew together, and the straight sleeve's cap and wrist are kept
+export function checkBentSleeve(pattern, name) {
+  const o = pattern.settings[0].options
+  if (o.sleeveShape !== 'elbow' || !(o.sleeves === true || o.sleeves === 'long')) return
+  const { points: p, paths } = pattern.parts[0][name]
+  const s = pattern.setStores[0].get('bodice.sleeve')
+  near(s.underarm[0], s.underarm[1], 0.5, 'underarm edges, the dart sewn')
+  near(s.dart.legs[0], s.dart.legs[1], 0.1, 'elbow dart legs')
+  assert.ok(s.dart.width > 5 && s.dart.width < s.dart.length, `a dart that can be sewn: ${s.dart.width.toFixed(0)} wide, ${s.dart.length.toFixed(0)} long`)
+  assert.ok(p.elbowDartTip.x < p.sleeveTip.x, 'the dart stays in the back half')
+  assert.ok(p.elbowDartTop.y > p.bicepsLeft.y + 20 && p.elbowDartBottom.y < p.wristLeft.y - 20, 'the elbow is between the underarm and the wrist')
+  assert.ok((p.wristLeft.x + p.wristRight.x) / 2 > p.sleeveTip.x + 2, 'the wrist comes forward')
+  near(p.elbowNotch.dist(p.wristRight), p.elbowDartBottom.dist(p.wristLeft), 0.5, 'the front notch meets the dart')
+  near(s.hem, pattern.settings[0].measurements.wrist * (1 + o.cuffEase), 0.5, 'the wrist keeps its width')
+  near(s.cap, paths.sleevecap.length(), 0.1, 'the cap is the block’s')
+}

@@ -17,6 +17,10 @@ about:
   preview: cisFemaleAdult36
 
 options:
+  # The wrap dress's bent sleeve isn't offered here yet
+  sleeveShape: { menu: false }
+  elbowBend: { menu: false }
+  elbowDart: { menu: false }
   midriffHeight: { pct: 52, min: 35, max: 70, menu: style, title: Midriff height, description: "How high the midriff climbs at the front edge, as a share of the way from the waist to just under the bust." } # ours
   midriffSide: { pct: 60, min: 40, max: 100, menu: style, title: Midriff at the side, description: "Height of the midriff at the side seam, as a share of its height at the front edge." } # guided by the source
   neckSnug: { pct: 3, min: 0, max: 6, menu: fit, title: Snug front edge, description: "How much shorter the front edge is made, so that it lies against the body. The cloth taken out goes into the gathers." } # ours

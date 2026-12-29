@@ -19,6 +19,10 @@ options:
   backNeckDepth: { pct: 5, min: 0, max: 25, of: hpsToWaistBack, menu: style }
   wrapOverlap: { pct: 25, min: 15, max: 40, of: waist, menu: style }
   sleeves: { bool: true, menu: style }
+  # The sleeve straight, or bent at the elbow, as the fitted dress's (lib/bodice.mjs, elbowSleeve); the numbers are ours
+  sleeveShape: { dflt: straight, list: [straight, elbow], menu: style }
+  elbowBend: { deg: 6, min: 2, max: 10, menu: fit }
+  elbowDart: { pct: 34, min: 25, max: 42, menu: fit } # x the sleeve's width at the elbow
   skirtLength: { pct: 50, min: 30, max: 80, of: waistToFloor, menu: style }
   seatEase: { pct: 6, min: 0, max: 15, menu: fit }
   hemFlare: { pct: 8, min: 0, max: 20, of: seat, menu: style }
@@ -54,8 +58,11 @@ pieces:
     from: bella.sleeve
     hide: tree
     if: sleeves
-    options: [sleeves]
+    options: [sleeves, sleeveShape, elbowBend, elbowDart]
+    measurements: [shoulderToWrist]
+    optionalMeasurements: [shoulderToElbow]
     ops:
+      - elbowSleeve: { if: sleeveShape == 'elbow', bend: elbowBend, dart: elbowDart, elbowAt: 0.57 }
       - brand: { nr: 6, title: sleeve }
   skirtFront:
     part: dressSkirt
@@ -116,7 +123,7 @@ patternMap:
     BD: { name: facing or binding, key: face or bind the edge }
   # skirt corners named by lib/bodice.mjs dressSkirtPart: waistCentre, waistSide, hemSide, hemCentre, dartTip, dartLegMid, centre edge r1 to c0
   codes:
-    D: { name: darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }] }
+    D: { name: darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, point: waistDartLeftMid, optional: true }, { part: back, point: bustDartLeft, optional: true }, { part: skirtFront, point: dartLegMid, optional: true }, { part: skirtBack, point: dartLegMid, optional: true }, { part: sleeve, point: elbowDartLegMid, optional: true }] }
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
     N: { name: front diagonal and back neck, stitch: BD, at: [{ part: front, between: [neckPoint, wrapTip] }, { part: back, between: [neckPoint, neckCb] }] }
     W: { name: skirt to bodice, stitch: SS, at: [{ part: front, between: [wrapTip, sideHem] }, { part: back, between: [cbWaist, waistSide] }, { part: skirtFront, between: [waistCentre, waistSide] }, { part: skirtBack, between: [waistCentre, waistSide] }] }

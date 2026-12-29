@@ -26,6 +26,10 @@ options:
   buttons: { count: 5, min: 3, max: 10, menu: style } # down the back; ours
   hipFlare: { pct: 0, min: 0, max: 10, of: seat, menu: fit } # x seat at side hem
   sleeves: { dflt: short, list: [short, long, none], menu: style }
+  # The long sleeve straight, or bent at the elbow, as the fitted dress's (lib/bodice.mjs, elbowSleeve); the numbers are ours
+  sleeveShape: { dflt: straight, list: [straight, elbow], menu: style }
+  elbowBend: { deg: 6, min: 2, max: 10, menu: fit }
+  elbowDart: { pct: 34, min: 25, max: 42, menu: fit } # x the sleeve's width at the elbow
   shortSleeve: { pct: 32, min: 15, max: 60, menu: style } # x shoulder-to-wrist
   # For figures the measurements don't describe (blocks/fit.mjs), as the fitted dress; 0 leaves the block as drafted
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
@@ -58,10 +62,12 @@ pieces:
     from: bella.sleeve
     hide: tree
     if: sleeves != 'none'
-    options: [sleeves, shortSleeve]
+    options: [sleeves, shortSleeve, sleeveShape, elbowBend, elbowDart]
     measurements: [shoulderToWrist]
+    optionalMeasurements: [shoulderToElbow]
     ops:
-      - bodiceSleeve: { length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+      - bodiceSleeve: { if: sleeves == 'short' or sleeveShape != 'elbow', length: "if(sleeves == 'short', shoulderToWrist * shortSleeve, 0)" }
+      - elbowSleeve: { if: sleeves == 'long' and sleeveShape == 'elbow', bend: elbowBend, dart: elbowDart, elbowAt: 0.57 }
       - brand: { nr: 3, title: sleeve }
 
 variants:
@@ -86,7 +92,7 @@ patternMap:
     BD: { name: facing or binding, key: face or bind the edge }
     BH: { name: buttonhole, key: machine buttonhole }
   codes:
-    D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }] }
+    D: { name: bust and waist darts, stitch: SS, kind: dart, at: [{ part: front, path: dart, along: 0.85 }, { part: front, path: waistDart, along: 0.8, optional: true }, { part: back, path: waistDart, along: 0.8, optional: true }, { part: sleeve, point: elbowDartLegMid, optional: true }] }
     O: { name: centre back opening and facing, stitch: BD, at: [{ part: back, between: [neckCb, cbWaist] }] }
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neckPoint, shoulder] }, { part: back, between: [neckPoint, shoulder] }] }
     N: { name: neckline, stitch: BD, at: [{ part: front, between: [neckPoint, neckCf] }, { part: back, between: [neckPoint, neckCb] }] }
