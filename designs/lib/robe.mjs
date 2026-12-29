@@ -6,6 +6,8 @@
 // x runs from the centre to the side, y down from the neck point. Store: `coat.robe` (what the pieces
 // agree on, and each one's lengths as drawn), `coat.collar`.
 import { title } from './coat.mjs'
+import { drawGussetSlit, gussetSizes, gussetSlits } from './gusset.mjs'
+import { trimmedOffset } from './outline.mjs'
 
 const unit = (deg) => ({ x: Math.cos((deg * Math.PI) / 180), y: Math.sin((deg * Math.PI) / 180) })
 
@@ -15,7 +17,8 @@ const unit = (deg) => ({ x: Math.cos((deg * Math.PI) / 180), y: Math.sin((deg * 
  * shoulder), `angle` (the sleeve's, degrees below level), `sleeve` (past the shoulder point), `cuff` (half
  * the sleeve's width at its end), `arm` (half its width at the body, at least), `half` (a quarter of the
  * body round), `armpit` (the underarm's level, at least), `round` (the underarm's curve), `waistY`,
- * `length` (waist to hem), `flare` (out at the hem).
+ * `length` (waist to hem), `flare` (out at the hem), `gusset` ({ size, open }: a slit for an underarm gusset, lib/gusset.mjs,
+ * at a corner in place of the curve).
  */
 function lines({ Path, Point }, a) {
   const go = (p, d, k) => new Point(p.x + d.x * k, p.y + d.y * k)
@@ -32,20 +35,23 @@ function lines({ Path, Point }, a) {
   // Under the arm: as low as the armpit asks, and lower where the sleeve would be tight on the arm
   const needed = T.y + (a.arm + (a.half - T.x) * d.y) / d.x
   const C = new Point(a.half, Math.max(a.armpit, needed))
-  const r = Math.min(a.round, C.dist(Hu) * 0.45, (a.waistY - C.y) * 0.8)
-  if (!(r > 5)) throw new Error(`robe: the underarm (${C.y.toFixed(0)}) reaches the waist (${a.waistY.toFixed(0)})`)
+  const curve = Math.min(a.round, C.dist(Hu) * 0.45, (a.waistY - C.y) * 0.8)
+  if (!(curve > 5)) throw new Error(`robe: the underarm (${C.y.toFixed(0)}) reaches the waist (${a.waistY.toFixed(0)})`)
+  const r = a.gusset ? 0 : curve
   const [U, V] = [new Point(a.half, C.y + r), C.shiftTowards(Hu, r)]
   if (!(Hu.x > a.half + 15)) throw new Error('robe: the sleeve is too short to clear the body')
   const below = a.waistY + a.length - U.y
   const f = Math.min(a.flare, below * 0.4)
   const Hs = new Point(a.half + f, U.y + Math.sqrt(below ** 2 - f ** 2))
   // From the hem up the side, round the underarm and out to the sleeve's end
-  const under = new Path().move(Hs).line(U).curve(U.shiftFractionTowards(C, 0.6), V.shiftFractionTowards(C, 0.6), V).line(Hu)
+  const under = a.gusset ? new Path().move(Hs).line(C).line(Hu) : new Path().move(Hs).line(U).curve(U.shiftFractionTowards(C, 0.6), V.shiftFractionTowards(C, 0.6), V).line(Hu)
+  const cut = a.gusset ? gussetSlits([{ U: C, up: new Path().move(Hs).line(C), wrist: Hu, clear: [over] }], a.gusset.size, a.gusset.size * 0.2) : null
+  const gusset = cut && { slit: cut.slits[0], ...gussetSizes(cut.size, a.gusset.open) }
   const back = new Path().move(N).curve(new Point(a.neckW * 0.93, a.backNeck * 0.55), new Point(a.neckW * 0.55, a.backNeck), new Point(0, a.backNeck))
-  return { N, T, C, U, V, Over, Hu, Hs, over, under, back, d }
+  return { N, T, C, U, V, Over, Hu, Hs, over, under, back, d, gusset }
 }
 
-/** Offsets each stretch of an outline by its own allowance and joins them */
+/** Offsets each stretch of an outline by its own allowance and joins them (a stretch with an inside corner comes offset already, the corner trimmed) */
 function allowances(parts) {
   let out = null
   for (const [path, by] of parts) {
@@ -77,9 +83,14 @@ export function robeBackPart({ name, after, nr, label, args }) {
       const hem = hemLine(Path, Point, cbHem, g.Hs, g.U)
       const cuff = new Path().move(g.Hu).line(g.Over)
       paths.seam = g.back.clone().join(cb).join(hem).join(g.under).join(cuff).join(g.over.reverse()).close().addClass('fabric')
-      if (sa) paths.sa = allowances([[g.back, sa], [cb, sa], [hem, sa * hemSa], [g.under, sa], [cuff, sa * hemSa], [g.over.reverse(), sa]])
+      if (sa) paths.sa = allowances([[g.back, sa], [cb, sa], [hem, sa * hemSa], [trimmedOffset(g.under, sa), 0], [cuff, sa * hemSa], [g.over.reverse(), sa]])
       Object.assign(points, { neckPoint: g.N, cbNeck: g.back.end(), cbHem, sideHem: g.Hs, underarm: g.U, underSleeve: g.V, cuffUnder: g.Hu, cuffOver: g.Over, shoulderTip: g.T, sideWaist: sideAt(g, a.waistY), cbWaist: new Point(0, a.waistY) })
       snippets.waist = new Snippet('bnotch', points.sideWaist)
+      if (g.gusset) {
+        drawGussetSlit(sh, g.gusset.slit)
+        const { size, open, across } = g.gusset
+        store.set('coat.gusset', { size, open, across })
+      }
       macro('grainline', { from: new Point(a.half * 0.45, cbHem.y - 60), to: new Point(a.half * 0.45, a.backNeck + 60) })
       store.cutlist.setCut({ cut: 2, from: 'fabric' })
       store.set('coat.robe', { backNeck: g.back.length(), over: g.over.length(), under: g.under.length(), half: a.half, cuff: a.cuff, arm: armWidth(g), waistY: a.waistY })
@@ -142,7 +153,7 @@ export function robeFrontPart({ name, after, nr, label, facing = false, args }) 
         const inner = new Path().move(cut.end()).line(mid).curve(new Point(fx, a.breakY * 0.55), new Point(S.x - (S.x - fx) * 0.12, a.breakY * 0.35), S)
         const shoulder = new Path().move(S).line(g.N)
         paths.seam = e.rise.clone().join(e.edge).join(cut).join(inner).join(shoulder).close().addClass('fabric')
-        if (sa) paths.sa = allowances([[e.rise, sa], [e.edge, sa], [cut, sa * hemSa], [inner, sa], [shoulder, sa]])
+        if (sa) paths.sa = allowances([[e.edge, sa], [cut, sa * hemSa], [inner, sa], [trimmedOffset(shoulder.clone().join(e.rise), sa), 0]])
         Object.assign(points, { facingHem: cut.end(), facingShoulder: S })
         macro('grainline', { from: new Point((fx - a.lap) / 2, e.foot.y - 60), to: new Point((fx - a.lap) / 2, a.breakY + 40) })
         store.set('coat.facing', { edge: e.edge.length() })
@@ -150,9 +161,10 @@ export function robeFrontPart({ name, after, nr, label, facing = false, args }) 
       } else {
         const cuff = new Path().move(g.Hu).line(g.Over)
         paths.seam = e.rise.clone().join(e.edge).join(hem).join(g.under).join(cuff).join(g.over.reverse()).close().addClass('fabric')
-        if (sa) paths.sa = allowances([[e.rise, sa], [e.edge, sa], [hem, sa * hemSa], [g.under, sa], [cuff, sa * hemSa], [g.over.reverse(), sa]])
+        if (sa) paths.sa = allowances([[e.edge, sa], [hem, sa * hemSa], [trimmedOffset(g.under, sa), 0], [cuff, sa * hemSa], [trimmedOffset(g.over.reverse().join(e.rise), sa), 0]])
         Object.assign(points, { sideHem: g.Hs, underarm: g.U, underSleeve: g.V, cuffUnder: g.Hu, cuffOver: g.Over, shoulderTip: g.T, sideWaist: sideAt(g, a.waistY), cfWaist: new Point(0, a.waistY) })
         snippets.waist = new Snippet('notch', points.sideWaist)
+        if (g.gusset) drawGussetSlit(sh, g.gusset.slit)
         paths.cf = new Path().move(new Point(0, a.breakY)).line(new Point(0, a.waistY + a.length)).addClass('help dashed')
         const p = a.pocket
         if (p) paths.pocket = new Path().move(new Point(p.x, p.y)).line(new Point(p.x, p.y + p.h)).line(new Point(p.x + p.w, p.y + p.h)).line(new Point(p.x + p.w, p.y)).addClass('mark dashed')

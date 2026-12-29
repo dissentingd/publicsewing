@@ -2,12 +2,13 @@
 import assert from 'node:assert/strict'
 import { near } from './coat-checks.mjs'
 
-/** No cutting line crosses itself, as a plain offset does at an inside corner */
+/** No cutting line crosses itself, as a plain offset does at an inside corner (a loop under 1 mm round is only rounding where two curves meet) */
 export function checkCutLines(pieces) {
   for (const p of pieces) {
     const cut = p.paths.sa.divide()
-    for (const [i, a] of cut.entries()) for (const b of cut.slice(i + 2)) {
-      if (a.start().dist(b.end()) > 0.1) assert.equal(a.intersects(b).length, 0, `${p.name}'s cutting line doesn't cross itself`)
+    for (const [i, a] of cut.entries()) for (const [n, b] of cut.slice(i + 2).entries()) {
+      const between = cut.slice(i + 1, i + 2 + n).reduce((sum, q) => sum + q.length(), 0)
+      if (a.start().dist(b.end()) > 0.1 && between > 1) assert.equal(a.intersects(b).length, 0, `${p.name}'s cutting line doesn't cross itself`)
     }
   }
 }

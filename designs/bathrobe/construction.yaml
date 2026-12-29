@@ -6,6 +6,7 @@ steps:
   - { order: 2, action: centre back and collar joins, pieces: [1, 3], seams: [CB, J], stitches: [SS] }
   - { order: 3, action: shoulders and collar to the back neck, seams: [A, N], stitches: [SS] }
   - { order: 4, action: sides with their loops, pieces: [6], seams: [B], placements: [L], stitches: [SS, TS] }
-  - { order: 5, action: facing, seams: [E], stitches: [SS, TS] }
-  - { order: 6, action: hems, seams: [H], stitches: [HS] }
-  - { order: 7, action: belt, pieces: [5] }
+  - { order: 5, action: set in underarm gussets, pieces: [7], seams: [G], stitches: [SS], whenAny: [gusset] }
+  - { order: 6, action: facing, seams: [E], stitches: [SS, TS] }
+  - { order: 7, action: hems, seams: [H], stitches: [HS] }
+  - { order: 8, action: belt, pieces: [5] }
