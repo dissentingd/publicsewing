@@ -220,6 +220,10 @@ variants:
     name: One-shoulder dress
     description: "One edge runs from the right shoulder, front and back, down to under the left arm, which is left bare. The front is a single whole piece."
     options: { shoulders: one, skirtStyle: gathered }
+  v-neck:
+    name: V neck
+    description: "Straight lines from the neck points down to a point at the centre front, on the same bodice and A-line skirt."
+    options: { neckShape: v, neckDepth: 0.4 }
 
 patternMap:
   pieces: { front: 1, back: 2, skirtFront: 3, skirtBack: 4, sleeve: 5, waistCasing: 6, elastic: 7, backBare: 8, edgeStay: 9 }

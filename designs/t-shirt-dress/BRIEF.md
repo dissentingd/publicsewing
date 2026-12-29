@@ -26,6 +26,8 @@ Aldrich extends a child's tee block to dress length and opens its hem for a flar
 
 `straight` removes hem flare. `sleeveless` removes the sleeve and adds a knit binding to each armhole. The default fit suits a moderate-stretch fabric; `minimal-stretch`, `very-stretch` and `super-stretch` change chest and seat ease. The numerical ease presets are ours, not instructions from Cole. Measure a sample's stretch and recovery and fit a muslin before choosing a closer preset.
 
+`maxi` (2026-12-29) runs the dress to the floor with the same flare. Ours.
+
 ## Changes and limitations
 
 The Bibi block supplies its own neck, armhole and side-seam geometry, so this is an adaptation of the tee-dress method rather than a reproduction of Aldrich's plate. A single hem flare option makes the silhouette symmetrical. Stretch and recovery vary by fabric and direction; the presets do not calculate ease from a swatch. No grading or sewing fit has been verified in cloth.

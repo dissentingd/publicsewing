@@ -40,6 +40,7 @@ Values not marked as ours were set with the source as a guide.
 |---|---|
 | `short-sleeves` | `sleeves: short` |
 | `leotard`: closed, long-sleeved, scooped neck and back, closer fit, higher leg | `snapCrotch` off, `neckWidth` 28%, `frontNeckDepth` 80%, `backNeckDepth` 100%, `chestEase` −11%, `seatEase` −12%, `legCut` 36% |
+| `sleeveless`: elastic round the armholes | `sleeves: none` |
 
 ## Changes and what isn't modelled
 

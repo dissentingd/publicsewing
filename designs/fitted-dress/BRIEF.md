@@ -159,6 +159,7 @@ back and every number are our own.
   waist, with a gathered skirt below.
 - **Blouson dress** (`blouson`, 2026-12-28): the loose bodice over an elasticated waist and a gathered skirt.
 - **One-shoulder dress** (`one-shoulder`, 2026-12-28): one edge from the right shoulder to under the left arm, on a gathered skirt.
+- **V neck** (`v-neck`, 2026-12-29): a V 40% of the way from the neck point to the front waist, on the same skirt.
 
 ## Changes and what isn't modelled
 

@@ -51,6 +51,7 @@ Proposed making-up order for this unsewn, unlined draft:
 its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the buttonholes in step 8.
 
 ## Changes and what isn't modelled
+- **Belted** (the `belted` variant; 2026-12-29): the mackinaw's belt, sewn on over the waist, where it holds the fullness in. Ours; Simons draws none.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a

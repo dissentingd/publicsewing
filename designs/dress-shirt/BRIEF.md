@@ -57,6 +57,8 @@ shirt still opens all the way down; a pullover with a half placket would be anot
 
 **Threadloop (2026-12-24):** "grandad collar shirt" finds no free pattern.
 
+`front-band`: Front band (`shirtBand`; 2026-12-29). The separate band the shirt already offered as a setting, named as a variant.
+
 ## Changes and what isn't modelled
 - **Front band** (`shirtBand`, off; 2026-12-26): a separate strip down the buttonhole front in place of its facing, `shirtBandWidth` 3.6% of the
   chest wide (about 36 mm on a man's 38). CF runs down its middle, so the button stand becomes half its width. The width and the way it's sewn are ours; the idea of an

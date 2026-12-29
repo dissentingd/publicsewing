@@ -79,6 +79,13 @@ pieces:
             peak: lapelStyle == 'peak'
       - store: { key: coat.neckFacing, value: { width: neck * neckFacingWidth }, if: lining }
 
+# This garment with other options, shown on its page
+variants:
+  double:
+    name: Double-breasted
+    description: "Two rows of two buttons on a wide lap, the front hanging straight to square corners instead of being cut away. The peaked lapels still roll to the waist."
+    options: { doubleBreasted: true, buttons: 2, buttonBottom: 0.47, hemCurve: 0, cutawayWidth: 0 }
+
 # The sack coat's pattern map, without its patch pockets (SPEC.md, "Pattern map").
 patternMap:
   merge: true

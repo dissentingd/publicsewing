@@ -53,6 +53,7 @@ Proposed making-up order for this unsewn draft:
 8. If a girdle is selected, sew and turn it and attach its loops at the sides.
 
 ## Changes and what isn't modelled
+- **With a sash** (the `sash` variant; 2026-12-29): the dressing gown's girdle and loops. Ours.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a

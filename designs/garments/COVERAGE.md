@@ -31,9 +31,9 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 
 - **Upper body**
   - **Shirts**
-    - ● Dress shirt [dress-shirt] {FreeSewing: simon, simone}
+    - ● Dress shirt [dress-shirt, dress-shirt.front-band] {FreeSewing: simon, simone}
     - ● Work shirt [work-shirt]
-    - ● Camp (service) shirt [service-shirt]
+    - ● Camp (service) shirt [service-shirt, service-shirt.plain]
     - ◐ Button-down collar shirt _(A dress shirt variant: buttons at the collar points)_
     - ◔ Western shirt — closure-snaps
     - ● Formal (tuxedo) shirt [formal-shirt, formal-shirt.plain, formal-shirt.wide-tucks, formal-shirt.wing-collar]
@@ -50,10 +50,10 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Peasant blouse [peasant-blouse, peasant-blouse.short-sleeves, peasant-blouse.drawstring]
     - ○ Tie-neck blouse — collar-tie
     - ● Wrap blouse [wrap-top, wrap-top.cropped, wrap-top.sleeveless] {FreeSewing: tina}
-    - ● Shell top [shell-top, shell-top.square]
+    - ● Shell top [shell-top, shell-top.square, shell-top.v-neck]
     - ● Smock [childrens-smock]
-    - ● Choli (saree blouse) [choli, choli.square, choli.sleeveless] _(Bella blouse interpretation inspired by CBSE)_
-    - ● Kameez and kurta [kameez, fitted-kameez, kalidar-kurta, kameez.straight, kameez.long-sleeves, fitted-kameez.kurti, fitted-kameez.long-sleeves, kalidar-kurta.short, kalidar-kurta.long-sleeves]
+    - ● Choli (saree blouse) [choli, choli.square, choli.sleeveless, choli.long-sleeves] _(Bella blouse interpretation inspired by CBSE)_
+    - ● Kameez and kurta [kameez, fitted-kameez, kalidar-kurta, kameez.straight, kameez.long-sleeves, fitted-kameez.kurti, fitted-kameez.long-sleeves, kalidar-kurta.short, kalidar-kurta.long-sleeves, kameez.sleeveless]
     - ◇ Jeogori
     - ◇ Community-specific huipil _(Identify community and region; document weaving and assembly separately)_
     - ◇ Community-specific unku
@@ -77,18 +77,18 @@ Each gap or partial element, with the unbuilt garment types that need it and the
   - **Waistcoats and vests**
     - ● Single-breasted waistcoat [waistcoat] {FreeSewing: wahid}
     - ● Double-breasted waistcoat [db-waistcoat]
-    - ● Bartender's jacket [bar-vest]
+    - ● Bartender's jacket [bar-vest, bar-vest.sleeved]
     - ◐ Shawl-collar (evening) waistcoat
     - ◐ Utility vest
   - **Jackets**
     - Suit and sports jackets
       - ● Single-breasted suit jacket [suit-jacket, boys-suit-jacket, sack-coat] {FreeSewing: jaeger}
       - ● Double-breasted suit jacket [sack-coat.double]
-      - ● Dinner jacket (tuxedo) [dinner-jacket]
+      - ● Dinner jacket (tuxedo) [dinner-jacket, dinner-jacket.double]
       - ● Norfolk jacket [norfolk-jacket]
       - ● Eton jacket [eton-jacket]
       - ● Pantry jacket [pantry-jacket]
-      - ● Smoking jacket [smoking-jacket]
+      - ● Smoking jacket [smoking-jacket, smoking-jacket.sash]
       - ● Blazer [sack-coat.blazer] _(Also the school blazer, at a child's size)_
     - Women's tailored jackets
       - ● Semi-fitted tailored jacket [tailored-jacket, double-dart-jacket, corset-coat, corset-coat.eighteen-piece, corset-coat.twenty-two-piece, corset-coat.long]
@@ -99,7 +99,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
       - ● Riding habit coat [riding-habit-coat]
       - ● Riding frock coat [riding-frock-coat]
     - Frock and dress coats
-      - ● Men's frock coat [frock-coat, surtout]
+      - ● Men's frock coat [frock-coat, surtout, frock-coat.peak]
       - ● Surtout [surtout]
       - ● Tailcoat (full dress) [tailcoat]
     - Work and utility jackets
@@ -131,7 +131,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Jeans [jeans, jeans.tapered, jeans.bootcut, jeans.high-waist, jeans.low-rise]
     - ● Cargo trousers [field-trousers]
     - ● Sailor trousers [sailor-pants]
-    - ● Women's trousers [womens-trousers, womens-trousers.pleated]
+    - ● Women's trousers [womens-trousers, womens-trousers.pleated, womens-trousers.turn-ups]
     - ◐ Wide-leg (palazzo) trousers _(The wide-leg variant of womens-trousers)_
     - ◆ Drawstring trousers {FreeSewing: paco}
     - ● Salwar [salwar, salwar.patiala]
@@ -181,15 +181,15 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◇ Pareu _(Record island, fabric dimensions and wrapping method)_
 - **Whole body (one piece)**
   - **Dresses**
-    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.darted, shift-dress.frill, shift-dress.cap-sleeves, shift-dress.bell-sleeves]
+    - ● Shift dress [shift-dress, shift-dress.scoop, shift-dress.square, shift-dress.boat, shift-dress.v-neck, shift-dress.sleeveless, shift-dress.half-collar, shift-dress.turn-back-cuffs, shift-dress.darted, shift-dress.frill, shift-dress.cap-sleeves, shift-dress.bell-sleeves, shift-dress.long-sleeves]
     - ● Tent dress [shift-dress.tent]
-    - ● Shirtwaist dress [shirtwaist-dress]
+    - ● Shirtwaist dress [shirtwaist-dress, shirtwaist-dress.sleeveless]
     - ● Kimono-sleeve dress [kimono-dress]
     - ● Child's frock [frock]
-    - ● Child's dress [childs-dress, childs-dress.yoked, childs-dress.flat-collar]
+    - ● Child's dress [childs-dress, childs-dress.yoked, childs-dress.flat-collar, childs-dress.long-sleeves]
     - ● Sheath dress [fitted-dress.sheath] _(Ours has a waist seam; a true sheath carries its darts through with none)_
     - ◆ Fit-and-flare dress {FreeSewing: sasha}
-    - ● Fitted dress with a waist seam [fitted-dress, fitted-dress.darted-sleeve-head]
+    - ● Fitted dress with a waist seam [fitted-dress, fitted-dress.darted-sleeve-head, fitted-dress.v-neck]
     - ● Wrap dress [wrap-dress, wrap-dress.sleeveless]
     - ● Empire-waist dress [fitted-dress.empire] _(Direct underbust skirt join; no separate midriff)_
     - ● Drop-waist dress [fitted-dress.dropped] _(Gathered skirt below an extended darted bodice)_
@@ -197,12 +197,12 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ● Shirt dress [shirt-dress, shirt-dress.long, shirt-dress.band-collar]
     - ● Princess-line dress [princess-dress, princess-dress.armhole]
     - ● Smock dress [smocked-dress, smocked-dress.short-sleeves, smocked-dress.gathered]
-    - ● Pleated low-waisted dress [pleated-dress, pleated-dress.sleeveless, pleated-dress.gymslip] _(Queue M33)_
+    - ● Pleated low-waisted dress [pleated-dress, pleated-dress.sleeveless, pleated-dress.gymslip, pleated-dress.long-sleeves] _(Queue M33)_
     - ◇ Maternity dress _(Specify stage and fit requirements)_
     - ◇ Qipao / cheongsam
-    - ● T-shirt dress [t-shirt-dress, t-shirt-dress.straight, t-shirt-dress.sleeveless] _(Queue M7)_
+    - ● T-shirt dress [t-shirt-dress, t-shirt-dress.straight, t-shirt-dress.sleeveless, t-shirt-dress.maxi] _(Queue M7)_
     - ● Panelled knit dress [knit-dress, knit-dress.midi, knit-dress.long-sleeves, knit-dress.short-sleeves] _(Queue M32)_
-    - ● Halter dress [halter-dress, halter-dress.plain] _(Woven adaptation of a knit source; unsewn)_
+    - ● Halter dress [halter-dress, halter-dress.plain, halter-dress.gathered] _(Woven adaptation of a knit source; unsewn)_
     - ● Strapless dress [strapless-dress, strapless-dress.plain] _(Lined continuous panels with boning guides; unsewn)_
     - ● Blouson dress [fitted-dress.blouson]
     - ● One-shoulder dress [fitted-dress.one-shoulder]
@@ -234,14 +234,14 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 - **Outerwear**
   - **Coats**
     - Peacoats and reefers
-      - ● Peacoat [peacoat, reefer]
+      - ● Peacoat [peacoat, reefer, peacoat.raglan]
       - ● Women's peacoat [womens-peacoat]
       - ● Mackinaw [mackinaw]
     - Overcoats
-      - ● Overcoat [overcoat, box-overcoat, topcoat] {FreeSewing: carlita}
+      - ● Overcoat [overcoat, box-overcoat, topcoat, overcoat.shawl, box-overcoat.raglan] {FreeSewing: carlita}
       - ● Swing coat [swing-coat, swing-coat.jacket, swing-coat.bracelet-sleeves]
       - ● Fitted (Chesterfield) overcoat [fitted-overcoat]
-      - ● Ulster [ulster]
+      - ● Ulster [ulster, ulster.belted]
       - ● Balmacaan [balmacaan, mantle]
       - ● Duster and shop coat [shop-coat]
       - ● Winter coat [winter-coat]
@@ -251,12 +251,12 @@ Each gap or partial element, with the unbuilt garment types that need it and the
       - ◇ Chapan / chopon
     - Women's coats
       - ● Box coat [womens-box-coat, girls-coat]
-      - ● Skirt coat [skirt-coat]
-      - ● Princess coat [princess-coat]
+      - ● Skirt coat [skirt-coat, skirt-coat.double]
+      - ● Princess coat [princess-coat, princess-coat.single]
       - ● Semi-fitted long coat [three-piece-long-coat]
       - ◐ Wrap coat
     - Rainwear
-      - ● Raincoat [raincoat]
+      - ● Raincoat [raincoat, raincoat.belted]
   - **Capes and cape coats**
     - ● Circular cape [cape]
     - ● Dolman cape [dolman-cape]
@@ -296,7 +296,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◆ Sports top {FreeSewing: sabrina}
     - ◆ Raglan swim shirt (rash guard) {FreeSewing: shelly}
     - ● Swimsuit (one-piece) [swimsuit, swimsuit.full, swimsuit.low-back] _(No bust shaping)_
-    - ● Leotard and bodysuit [bodysuit, bodysuit.short-sleeves, bodysuit.leotard]
+    - ● Leotard and bodysuit [bodysuit, bodysuit.short-sleeves, bodysuit.leotard, bodysuit.sleeveless]
 - **Neckwear and accessories**
   - **Neckwear**
     - ◆ Necktie {FreeSewing: trayvon} _(Queue 50)_

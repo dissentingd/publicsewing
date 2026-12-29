@@ -52,6 +52,7 @@ Simons' widths include his seams' make-up: ½ in a half off each, as on the sack
 | Pockets | None drawn | breast, lower and skirt pockets off |
 
 ## Changes and what isn't modelled
+- **Peaked lapels** (the `peak` variant; 2026-12-29): the tailcoat's peaked lapel in place of the notched one. Ours.
 - **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the

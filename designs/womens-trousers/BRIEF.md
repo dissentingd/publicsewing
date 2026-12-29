@@ -61,6 +61,7 @@ measurements wasn't checked.
 | Wide leg | Not in Simons or Pivnick: its fullness is inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), the maintainer's own copy, in copyright, methods and proportions only | the `wide-leg` variant: `kneeEase` 146% (max raised to 160%), `hemWidth` 133% (max raised to 145%), `lengthBonus` 0 |
 
 ## Changes and what isn't modelled
+- **Turn-ups** (the `turn-ups` variant; 2026-12-29): the men's slacks' cuffed hem. Ours.
 - **The band's top is at the waist** (2026-12-27): the leg leaves the band's height, as on the suit trousers. Before, the band stood about 17 to 35 mm above the waist.
 - **Large thighs** (`fitThigh`, off; 2026-12-27): room at the top of the leg for a thigh large beside the seat, only as much as is missing, with a note in the pattern tool when the leg looks tight. As on the suit
   trousers, whose brief explains it.
@@ -94,4 +95,4 @@ Proposed making-up order for this unsewn draft; Simons gives none:
 4. Sew the O outseams, leaving the left one open above the SZ side-zip notch. Insert the side zip. For the fly variant, close both outseams and make the Z front fly instead.
 5. Sew the I inseams, then the X crotch seam in one pass from CF to CB.
 6. Attach the W waistband from the back edge of the side opening round to its front edge, leaving the underlap to close with a button or hook. Finish the fly-variant band over its front opening.
-7. Finish the H leg hems.
+7. Finish the H leg hems. For turn-ups, turn up and stitch the hem inside, fold the leg up on the marked line, and tack the cuff at the seams.

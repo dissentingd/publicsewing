@@ -28,3 +28,7 @@ variants:
     name: Fly front
     description: "No buttons on show: they close through a strip hidden behind the front, held by a line of stitching. The top one sits a little lower, below the fold of the lapel; the rest of the coat is the same."
     options: { flyFront: true }
+  raglan:
+    name: Raglan sleeves
+    description: "Sleeves running up to the neck, under a deep collar that stands high, in place of the lapels. The top button moves up under the neck so that the coat closes to the throat. Unlined: raglan sleeves have no lining pattern."
+    options: { sleeveStyle: raglan, collarStyle: military, buttonTop: -4 }

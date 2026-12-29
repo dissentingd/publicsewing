@@ -170,3 +170,7 @@ variants:
     name: Tent dress
     description: "Sleeveless, close at the shoulders and widening all the way down to a full, swinging hem, with no waist."
     options: { tentFlare: 10, chestEase: 0.06, hemFlare: 0.06, sleeves: none }
+  long-sleeves:
+    name: Long sleeves
+    description: "Straight sleeves to the wrist, finished with a band."
+    options: { sleeves: long }

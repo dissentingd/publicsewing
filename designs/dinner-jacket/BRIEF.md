@@ -46,6 +46,8 @@ finds 30, none a jacket. No free equivalent was found.
 | Breast pocket, vent, sleeve vent | None drawn | `breastPockets`, `vent`, `sleeveVent` off |
 
 ## Changes and what isn't modelled
+- **Double-breasted** (the `double` variant; 2026-12-29): the lap, two rows of buttons and square corners of the sack coat's double-breasted variant, without the cutaway. Its lapel turns on
+  the waist line, as this jacket's does. Ours: Simons' dinner jacket is single-breasted.
 - **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the

@@ -55,13 +55,13 @@ pieces:
     ops:
       - coatBack: {}
       # Raglan sleeves (Diagram XXIII) go with the convertible and military collars
-      - raglan: { which: back, if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster'" }
+      - raglan: { which: back, if: "sleeveStyle == 'raglan'" } # with a shawl or ulster collar it only says that the sleeves stay set in
       # Belt placement (the belt is sewn on over the waist)
       # A back vent: the back gets a CB seam
       - backVent: { if: vent, length: waistToSeat * ventLength, width: chest * ventWidth }
       - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: belt }
-      - markLine: { id: beltTop, from: [0, beltY], to: [sideHem.x, beltY], class: mark dashed, if: belt }
-      - markLine: { id: beltBottom, from: [0, beltY + beltW], to: [sideHem.x, beltY + beltW], class: mark dashed, if: belt }
+      - markLine: { id: beltTop, from: [0, beltY], to: [coat.back.waist, beltY], class: mark dashed, if: belt }
+      - markLine: { id: beltBottom, from: [0, beltY + beltW], to: [coat.back.waist, beltY + beltW], class: mark dashed, if: belt }
       - hidePiece: { if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster' and backSleeveInOne and raglanPieces == 'two'" }
 
   backSleeveInOne:
@@ -142,8 +142,8 @@ patternMap:
       name: sleeve underarm (one-piece back - sew to A)
       stitch: SS
       at:
-        - { part: frontSleeve, between: [bicepsLeft, wristLeft], optional: true }
-        - { part: backSleeve, between: [bicepsRight, wristRight], optional: true }
+        - { part: frontSleeve, between: [bicepsRight, wristRight], optional: true }
+        - { part: backSleeve, between: [bicepsLeft, wristLeft], optional: true }
         - { part: backSleeveInOne, path: underarm, along: 0.5, optional: true }
     H:
       name: coat and raglan sleeve hems

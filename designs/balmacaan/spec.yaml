@@ -101,8 +101,8 @@ patternMap:
       name: raglan underarm seam
       stitch: SS
       at:
-        - { part: frontSleeve, between: [bicepsLeft, wristLeft], optional: true }
-        - { part: backSleeve, between: [bicepsRight, wristRight], optional: true }
+        - { part: frontSleeve, between: [bicepsRight, wristRight], optional: true }
+        - { part: backSleeve, between: [bicepsLeft, wristLeft], optional: true }
         - { part: oneSleeve, between: [bicepsLeft, wristLeft], optional: true }
         - { part: sleeve, between: [bicepsLeft, wristLeft], optional: true }
     H:
