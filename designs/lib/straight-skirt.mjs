@@ -44,6 +44,13 @@ export function straightQuarter({ waist, seat, hipDepth, length, sideShare, dart
   return { W, H, X, y, top, hipDepth, length, darts: list, side: { W: { x: X, y: -top }, S: { x: H, y: hipDepth }, H: { x: H + f, y: hipDepth + Math.sqrt(below ** 2 - f ** 2) } } }
 }
 
+/** A quarter's side seam, from the waist over the hip to the hem */
+export function straightSide({ Path, Point }, { side: { W, S, H } }) {
+  const k = (S.y - W.y) / 3
+  const pt = ({ x, y }) => new Point(x, y)
+  return new Path().move(pt(W)).curve(new Point(W.x + (S.x - W.x) * 0.55, W.y + k), new Point(S.x, S.y - k * 1.1), pt(S)).line(pt(H))
+}
+
 /**
  * A piece of it: `which` front or back, `panel` whole, centre or side (split at the first dart).
  * `args(sh)`: straightQuarter's, with `zip` and `vent` { length, width } on a back's centre, `godet` (the
@@ -58,11 +65,7 @@ export function straightSkirtPart({ name, after, which, panel = 'whole', nr, lab
       const { points, paths, Path, Point, Snippet, snippets, store, sa, macro, options, part } = sh
       if (!enabled(options)) return part.hide()
       const { zip = 0, vent = null, godet = 0, hemSa = 3, match = 0, ...rest } = args(sh)
-      const sideOf = ({ side: { W, S, H } }) => {
-        const k = (S.y - W.y) / 3
-        const pt = ({ x, y }) => new Point(x, y)
-        return new Path().move(pt(W)).curve(new Point(W.x + (S.x - W.x) * 0.55, W.y + k), new Point(S.x, S.y - k * 1.1), pt(S)).line(pt(H))
-      }
+      const sideOf = (quarter) => straightSide(sh, quarter)
       let q = straightQuarter(rest)
       if (match > 0) {
         let [lo, hi] = [-30, 60]
