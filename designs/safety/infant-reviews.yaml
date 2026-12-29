@@ -8,8 +8,8 @@
 #   result: pass, or conditions (usable, with the restrictions and instructions below)
 #   options: every option the design had when reviewed. A new or removed option fails the test
 #     until someone looks at it and updates this list
-#   restrict: at baby sizes, an option's allowed values, and why. Shown on the design's page;
-#     not yet enforced in the editor (BUILD_QUEUE S3)
+#   restrict: at baby sizes, an option's allowed values, and why. Shown on the design's page, and
+#     enforced by the pattern tool (lib/baby-limits.mjs): a list or a yes/no option only
 #   findings: per checklist rule, what the review found
 #   instructions: what the design's page tells the sewer (shown there), by rule
 # A desk review of the pattern's code and its drafts at the six baby sets, not a sewn test.

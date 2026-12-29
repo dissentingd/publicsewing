@@ -164,12 +164,9 @@ would be needed to cite one.
 
 ### Infant wear safety
 
-S1 (the review) and S2 (the automatic check) are done: [BUILT_QUEUE.md](BUILT_QUEUE.md). New infant
-wear (sleepsuit, snowsuit) can go ahead: add its review before it's offered at the baby sets.
-
-| # | Item | Scope | Status |
-|---|---|---|---|
-| S3 | Enforce restrictions in the editor | The site's pattern editor applies a review's `restrict` at baby sizes (Onyx: hide `zipperPosition: none`), instead of only stating it on the page | open |
+S1 (the review), S2 (the automatic check) and S3 (the pattern tool enforcing restrictions) are done:
+[BUILT_QUEUE.md](BUILT_QUEUE.md). New infant wear (sleepsuit, snowsuit) can go ahead: add its review
+before it's offered at the baby sets.
 
 ### Blocked
 | Item | Needs |
