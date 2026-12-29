@@ -43,6 +43,7 @@ by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear* (2015), in copyri
 
 - **Square neck:** a wider square opening.
 - **Sleeveless:** the same body with bound armholes.
+- **Long sleeves:** close sleeves to the wrist.
 
 ## Pieces
 

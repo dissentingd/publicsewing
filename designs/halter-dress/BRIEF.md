@@ -29,6 +29,8 @@ The attachment width and tie length approximate the source's sample proportions.
 
 `plain` uses a straight skirt with no added hem flare. The halter bodice and ties stay the same.
 
+`gathered` (2026-12-29) uses a full skirt gathered into the raised join. Ours.
+
 ## Changes and limitations
 
 The source starts with a knit dress sloper and shapes an empire bodice through a dart transfer. This draft uses woven Bella geometry, keeps its darts, and joins a separate measured skirt. The back waist dart tip is moved below the lowered upper edge. The two ties replace the source's long single strap; they need a secure knot and a wearing trial. No elastic edge is drafted. Fit, support, tie length, and neck comfort have not been verified in cloth. Choose fabric and a closure method appropriate to the wearer, and make a fitting sample before cutting final fabric.
@@ -42,5 +44,5 @@ Front bodice on the fold, two back bodices, front skirt on the fold, two back sk
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. D and B: sew the front (1) and back (2) bodice darts, join the side seams, then test the upper-edge fit and the raised skirt join.
 2. T and E: sew and turn the two neck ties (5) and attach them securely to the narrow front shoulder points; finish the V neck, curved arm openings and low back edge with a facing or binding.
-3. W: sew the side seams and any darts of the skirt front (3) and back (4), then join the skirt to the bodice, matching centres and side seams.
+3. W: sew the side seams and any darts of the skirt front (3) and back (4), then join the skirt to the bodice, matching centres and side seams. Gather a gathered skirt to the bodice's width first.
 4. Z and H: put in the centre-back zip, close the rest of the back seam and hem the dress. Try it on and adjust the ties and edges before the final finishing.

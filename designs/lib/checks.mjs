@@ -65,6 +65,18 @@ export function flagMeasurements({ store, measurements }) {
   })
 }
 
+/** Collars a raglan sleeve can't go with: they need the shoulder seam it does away with */
+export const noRaglan = ({ collarStyle }) => collarStyle === 'shawl' || collarStyle === 'ulster'
+
+/** Says why the sleeves stay set in when raglan is chosen with one of those collars */
+export function flagRaglan({ store }) {
+  store.flag.warn({
+    id: 'raglanNeedsCollar',
+    title: 'The sleeves are still set in',
+    desc: 'Raglan sleeves only work with a convertible or military collar, so this draft keeps ordinary set-in sleeves. To get raglan sleeves, change the collar setting to Convertible or Military.',
+  })
+}
+
 /** Below this much room round the thigh, x the thigh, a trouser leg is likely to bind */
 export const THIGH_SNUG = 0.05
 

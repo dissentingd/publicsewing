@@ -19,3 +19,10 @@ options:
   chestEase: { pct: 29 } # the overcoat's 24% (two sizes up), and two more sizes
   # 50" from the nape (B-G), 32 1/2" below the waist (B-E 17 1/2")
   lengthBelowWaist: { pct: 306, max: 320 } # x waistToSeat: 32 1/2" at FreeSewing's 38 (10 5/8")
+
+# This garment with other options, shown on its page
+variants:
+  belted:
+    name: Belted
+    description: "A wide belt sewn on over the waist, front and back, drawing in the loose coat."
+    options: { belt: true }

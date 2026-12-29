@@ -27,6 +27,7 @@ by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear* (2015), in copyri
 ## Variants
 
 - **Square neck:** a wider square opening on the same body.
+- **V neck:** straight lines to a point 40% of the way from the neck point to the front waist.
 
 ## Changes and what isn't modelled
 

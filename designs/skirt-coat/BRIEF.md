@@ -27,6 +27,7 @@ The original box coat is divided into upper front/back and lower front/back piec
 
 ## Changes and what is not modelled
 
+- **Double-breasted** (the `double` variant; 2026-12-29): two rows on the girl's coat's wider lap, stopping above the curved join. Ours.
 - **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 

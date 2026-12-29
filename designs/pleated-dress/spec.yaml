@@ -170,6 +170,10 @@ variants:
     name: Gymslip
     description: "Sleeveless, with three narrower pleats each side and a deeper, narrower yoke, to wear over a shirt."
     options: { sleeves: none, pleats: 3, pleatFirst: 0.24, pleatLast: 0.74, skirtPleat: 0.034, neckWiden: 0.13, neckDrop: 0.48, yokeDepth: 0.7, chestEase: 0.2, hipEase: 0.14 }
+  long-sleeves:
+    name: Long sleeves
+    description: "Sleeves to the wrist in place of the short ones."
+    options: { sleeves: long }
 
 patternMap:
   merge: true

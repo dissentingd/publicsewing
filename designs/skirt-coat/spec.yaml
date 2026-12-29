@@ -87,6 +87,13 @@ pieces:
   frontSkirt: { part: jacketPanel, after: [backBase, frontBase], panel: frontSkirt, nr: 13, label: frontSkirt, cut: 2 }
   backSkirt: { part: jacketPanel, after: [backBase, frontBase], panel: backSkirt, nr: 14, label: backSkirt, cut: 2 }
 
+# This garment with other options, shown on its page
+variants:
+  double:
+    name: Double-breasted
+    description: "Two rows of three buttons on a wider lap, above the curved seam."
+    options: { doubleBreasted: true }
+
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. Anchors
 # follow the seams of drape/box-skirt.yaml, whose ids are each code's `drape`. Sheifer names no
 # stitches: plain seams pressed as each step says, a turned hem, machine buttonholes.

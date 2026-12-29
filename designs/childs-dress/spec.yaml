@@ -104,6 +104,10 @@ variants:
     name: Peter Pan collar
     description: "A true flat collar with rounded ends in place of the square turn-down: it's traced from the neckline, so it lies flat on the shoulders. In two halves, meeting at the centre front and at the buttoned back."
     options: { neckFinish: flat }
+  long-sleeves:
+    name: Long sleeves
+    description: "Sleeves to the wrist, still puffed at the shoulder and gathered into a narrow band."
+    options: { sleeves: long }
 
 # The yoke garments' pattern map, with the flat collar numbered (SPEC.md, "Pattern map").
 patternMap:

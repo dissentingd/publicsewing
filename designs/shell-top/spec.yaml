@@ -51,6 +51,10 @@ variants:
     name: Square neck shell
     description: A square neckline on the same continuous darted body.
     options: { neckShape: square, neckWiden: 0.1, neckDepth: 0.32 }
+  v-neck:
+    name: V neck
+    description: "Straight lines from the neck points down to a point at the centre front."
+    options: { neckShape: v, neckDepth: 0.4 }
 
 patternMap:
   pieces: { front: 1, back: 2 }

@@ -60,3 +60,7 @@ variants:
     name: Long sleeves
     description: "Plain narrow sleeves to the wrist, hemmed."
     options: { sleeves: long }
+  sleeveless:
+    name: Sleeveless
+    description: "No sleeves: the armholes are finished with a narrow bias binding, like the neck."
+    options: { sleeves: none }

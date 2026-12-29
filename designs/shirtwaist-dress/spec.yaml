@@ -59,3 +59,7 @@ variants:
     name: Short sleeves
     description: "Short sleeves ending in a deep band, in place of the long ones with their cuffs, for warm weather."
     options: { sleeves: short }
+  sleeveless:
+    name: Sleeveless
+    description: "No sleeves or cuffs: the armholes are finished with a narrow bias binding."
+    options: { sleeves: none }

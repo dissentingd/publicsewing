@@ -147,3 +147,7 @@ variants:
     name: Notched lapels
     description: "Lapels cut open with a notch at the collar, always worn open at the top, in place of the collar that buttons to the neck."
     options: { lapelStyle: notch, buttons: 4 }
+  single:
+    name: Single-breasted
+    description: "One row of six buttons down a narrower lap, under the same collar."
+    options: { doubleBreasted: false, buttonExtension: 0.04 }

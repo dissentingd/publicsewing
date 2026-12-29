@@ -217,6 +217,7 @@ patternMap:
         - { part: front, point: buttonhole0_0 }             # at a point (a dart tip)
         - { part: front, snippet: buttonhole0 }             # at a snippet (a buttonhole)
         # optional: true: skip it when the options don't draft that path (a pocket turned off)
+        # unless: raglan: skip it when the piece has that path, which takes its seam away (a raglan line, the armhole)
 ```
 
 `construction.yaml` beside the spec holds the sewing steps that use these codes;

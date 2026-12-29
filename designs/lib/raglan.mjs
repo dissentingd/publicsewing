@@ -4,6 +4,7 @@
 // body and goes onto the sleeve, matched at the notch, with the sleeve split down its centre
 // into a front and a back piece (an over-arm seam from the neck down the shoulder and arm).
 import { hidePresets } from '@freesewing/core'
+import { flagRaglan, noRaglan } from './checks.mjs'
 import { sleeve as librarySleeve } from '@freesewing/library'
 import { title, sidePath } from './coat.mjs'
 
@@ -21,6 +22,8 @@ const lowerArmhole = (points, Path) =>
  */
 export function applyRaglan(sh, which, { neckShare = 0.3, hemSa = 3 } = {}) {
   const { points, paths, Path, store, sa, options } = sh
+  // The spec drafts set-in sleeves with these collars; the back's raglan step only says so
+  if ('collarStyle' in options && noRaglan(options)) return flagRaglan(sh)
   // The mantle's front, where the design declares that option: the whole sleeve is on the back piece
   if (which === 'front' && 'backSleeveInOne' in options && options.backSleeveInOne && options.raglanPieces === 'two') return sleevelessFront(sh, hemSa)
   const half = paths[`${which}Armhole`] // armhole notch -> shoulder

@@ -31,6 +31,7 @@ comparable proportions.
 | Straight kameez | The `straight` variant: `hemFlare` 4% |
 
 ## Changes and what isn't modelled
+- **Sleeveless** (the `sleeveless` variant; 2026-12-29): the armholes bound like the neck. Ours.
 - **A darted, fitted version** is its own design, `fitted-kameez`.
 - **The hem** is straight.
 - **The front opening** is our own.
@@ -44,6 +45,6 @@ Front and back (each on the fold), sleeves, neck placket.
 
 ## Construction
 1. Join the A shoulders. Bind the D neckline and make the Z front opening.
-2. Set in the sleeves at C while the sides are open.
+2. Set in the sleeves at C while the sides are open, or, without sleeves, bind the armholes there once the sides are closed.
 3. Close the F sleeve underarm and B body side seams in one, from the sleeve hem down to the top of each slit.
 4. Finish the slits and H lower edge, then the W sleeve hems.

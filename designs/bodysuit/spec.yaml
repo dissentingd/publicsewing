@@ -159,6 +159,10 @@ variants:
     name: Leotard
     description: "A closed one-piece for dance or gymnastics, with long sleeves, a wide scooped neck and back to step in through, a closer fit and a higher leg."
     options: { snapCrotch: false, neckWidth: 0.28, frontNeckDepth: 0.8, backNeckDepth: 1, chestEase: -0.11, seatEase: -0.12, legCut: 0.36 }
+  sleeveless:
+    name: Sleeveless
+    description: "No sleeves: the armholes are finished with elastic, like the neck and legs."
+    options: { sleeves: none }
 
 # The swimsuit's pattern map, with the sleeve and the snaps (SPEC.md, "Pattern map").
 patternMap:

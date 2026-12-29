@@ -90,6 +90,10 @@ variants:
     name: Fly front
     description: "No buttons on show: they close through a strip hidden behind the front, held by a line of stitching. The rest of the coat is the same."
     options: { flyFront: true }
+  belted:
+    name: Belted
+    description: "A wide belt sewn on over the waist, front and back, holding in the very full coat."
+    options: { belt: true }
 
 # The parent's pattern map, with this design's own pieces numbered (SPEC.md, "Pattern map").
 patternMap:

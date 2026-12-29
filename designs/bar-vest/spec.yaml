@@ -135,6 +135,13 @@ pieces:
     cut: 2
     if: pockets
 
+# This garment with other options, shown on its page
+variants:
+  sleeved:
+    name: With sleeves
+    description: "The same short white jacket with plain work-coat sleeves to the wrist."
+    options: { sleeves: true }
+
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. The sleeve
 # and collar anchors are optional: both are options.
 patternMap:
