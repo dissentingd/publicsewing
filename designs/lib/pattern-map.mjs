@@ -114,6 +114,8 @@ export function resolve(pattern, map) {
         if (a.optional) continue
         throw new Error(`pattern map: missing ${a.part}`)
       }
+      // `unless`: a path that, once drafted, takes this seam off the piece (a raglan line, the armhole)
+      if (a.unless && part.paths[a.unless]) continue
       let point
       if (a.path) {
         const path = part.paths[a.path]

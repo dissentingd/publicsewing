@@ -52,9 +52,10 @@ jet and bag for each pocket; half belt; lining for the front and back (the side 
 5. Sew the A shoulders; attach the collar at D round the neckline, then sew the E front and back-neck facings and top collar.
 6. Join the two-piece sleeves at their F front and G back seams, then set them at C into the armholes.
 7. If the half belt is selected, fold and sew it, turn it, then stitch it across the back waist with a button at each end.
-8. Make the body and sleeve linings (cut the side panels and sleeves again by the green dashed line) with a centre-back ease pleat and attach them to the facings. Finish the H coat and sleeve hems with lining ease; work BH buttonholes in the outer front row and sew buttons opposite.
+8. Make the body and sleeve linings (cut the side panels and sleeves again by the green dashed line) with a centre-back ease pleat and attach them to the facings. Finish the H coat and sleeve hems with lining ease; work BH buttonholes in the outer front row (down the one row on the single-breasted variant) and sew buttons opposite.
 
 ## Changes and what isn't modelled
+- **Single-breasted** (the `single` variant; 2026-12-29): one row of buttons on a lap 4% of the chest wide, as on the women's peacoat. Ours.
 - **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The front seam moves the other way.** Pivnick shifts the princess line slightly toward CF from the book's own foundation. Breanna's waist

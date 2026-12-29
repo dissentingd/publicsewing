@@ -49,7 +49,12 @@ hip. Two of his drafts give its details:
 9. Finish the H coat and sleeve hems, leaving ease in the lining hem.
 10. Work the BH buttonholes in two rows on the overlapping front (the wearer's left for men's, right for women's) and sew buttons opposite.
 
+**With raglan sleeves**, there are no shoulder seams: leave the B sides open in step 4. Join each sleeve's front and back halves over the arm at A, sew them to the raglan lines of the front and back at C, then close the F underarm and B side in one,
+from cuff to hem. That takes the place of setting the sleeves. The collar goes on after the sleeves. There is no lining: bind or fell the seams.
+
 ## Changes and what isn't modelled
+- **Raglan sleeves** (the `raglan` variant; 2026-12-29): the mackinaw's raglan sleeve and military collar on this coat, ours, not Simons'. Raglan needs a convertible or military
+  collar; with the notched or shawl one the sleeves stay set in, and the pattern tool says so. Unlined, as on the overcoat.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a

@@ -47,7 +47,13 @@ Proposed making-up order for this unsewn draft; the source does not draft pocket
 
 **With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the buttonholes in step 9.
 
+**With raglan sleeves**, there are no shoulder seams: leave the B sides open in step 4. Join each sleeve's front and back halves over the arm at A, sew them to the raglan lines of the front and back at C, then close the F underarm and B side in one,
+from cuff to hem. That takes the place of setting the sleeves. The collar goes on after the sleeves. There is no lining: bind or fell the seams.
+
+**With a shawl collar**, there is no collar piece: join the ends of the roll at the centre back, sew its neck edge to the back neck at D, then sew the facings round the fronts and roll.
+
 ## Changes and what isn't modelled
+- **Shawl collar** (the `shawl` variant; 2026-12-29): the mackinaw's roll collar, cut in one with the front, on a single-breasted lap. Ours.
 - **Fly front** (`flyFront`, off; the `fly-front` variant; 2026-12-27): the buttons hidden behind the front that laps over, their holes in a strip `flyLap` 170% of the lap wide, as on the raincoat. Ours; the idea of a separate strip behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only. Under the lapel, the top button goes down to 60% of the lap below the fold, so that the strip starts below it.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.

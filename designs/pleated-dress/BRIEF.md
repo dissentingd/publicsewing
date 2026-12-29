@@ -43,6 +43,7 @@ Values not marked as ours were set with the source as a guide.
 
 ## Changes and what isn't modelled
 
+- **Long sleeves** (the `long-sleeves` variant; 2026-12-29): the template's long sleeve. Ours.
 - **No bust dart.** The source hides one in the outer front pleat. Brian has none, so the front is cut like the back; for a full bust, add `chestEase` and length at the front.
 - **Only the back yoke opens.** The neck and the opening together pass the head at every size we test, a small child's with little to spare. Measure a child's head before cutting.
 - **Seam allowance is drawn on the pleated edges flat.** Baste the pleats before trimming anything.

@@ -73,6 +73,10 @@ variants:
     name: Sleeveless
     description: A short darted blouse with bound armholes.
     options: { sleeves: none }
+  long-sleeves:
+    name: Long sleeves
+    description: "Close sleeves to the wrist on the same short darted blouse."
+    options: { sleeves: long }
 
 patternMap:
   pieces: { front: 1, back: 2, sleeve: 3 }

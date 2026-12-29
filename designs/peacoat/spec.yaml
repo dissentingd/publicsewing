@@ -48,3 +48,7 @@ variants:
     name: Military collar
     description: "A deep square-ended collar that stands high, in place of the lapels, with four rows of buttons, the top pair just under the neck, so the coat closes to the throat."
     options: { collarStyle: military, buttons: 4, buttonTop: -4 }
+  raglan:
+    name: Raglan sleeves
+    description: "Sleeves running up to the neck, under a collar that stands high, in place of the lapels. Four rows of buttons, the top pair just under the neck. Unlined: raglan sleeves have no lining pattern."
+    options: { sleeveStyle: raglan, collarStyle: military, buttons: 4, buttonTop: -4 }

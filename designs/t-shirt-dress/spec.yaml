@@ -82,6 +82,10 @@ variants:
     name: Super-stretch knit
     description: A closer fit for a knit with about double crosswise stretch and good recovery.
     options: { chestEase: -0.03, seatEase: 0 }
+  maxi:
+    name: Maxi dress
+    description: "The same dress to the floor."
+    options: { length: floor }
 
 patternMap:
   pieces: { front: 1, back: 2, sleeve: 3, neckBinding: 4, armholeBinding: 5 }

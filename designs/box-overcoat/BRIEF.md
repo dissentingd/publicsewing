@@ -25,6 +25,7 @@ front, notched lapel and collar, vent, pockets and lining, cut looser and flared
 | Everything else | — | As the overcoat |
 
 ## Changes and what isn't modelled
+- **Raglan sleeves** (the `raglan` variant; 2026-12-29): the overcoat's raglan sleeves and military collar on this looser body, ours. Unlined.
 - **Fly front** (`flyFront`, off; the `fly-front` variant; 2026-12-27): the buttons hidden behind the front that laps over, their holes in a strip `flyLap` 170% of the lap wide, as on the raincoat. Ours; the idea of a separate strip behind the facing, stitched down past centre front, is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only. The overcoat's, with its lowered top button.
 - **The front's own length** (`fitMeasured`, 2026-12-25): when the wearer's front length, neck point to waist, has been measured, the
   front follows it above the middle of the armhole, ours. Without it the front is as long as the back, as the block drafts it.
@@ -48,6 +49,9 @@ front, notched lapel and collar, vent, pockets and lining, cut looser and flared
 8. Finish the vent and H coat and sleeve hems with room for the lining to move. Work the BH front buttonholes and sew on the buttons. This follows the overcoat and peacoat construction in this collection.
 
 **With a fly front**, before step 5: sew the two fly strips together round the front and ends, turn them, and work the buttonholes in them. After the facings are on, lay the strip inside the front that laps over (the wearer's left for men, right for women), its front edge a little back from the coat's between the edge notches, and stitch it at FL through the front and facing. Leave out the front buttonholes in step 8.
+
+**With raglan sleeves**, there are no shoulder seams: leave the B sides open in step 4. Join each sleeve's front and back halves over the arm at A, sew them to the raglan lines of the front and back at C, then close the F underarm and B side in one,
+from cuff to hem. That takes the place of setting the sleeves. The collar goes on after the sleeves. There is no lining: bind or fell the seams.
 
 ## Lining ease (2026-12-28)
 

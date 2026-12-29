@@ -119,6 +119,13 @@ pieces:
     points: [[0, 0], [l, 0], [l, w], [0, w], [-w * 0.5, w / 2]]
     buttonholes: [[w * 0.05, w / 2]]
 
+# This garment with other options, shown on its page
+variants:
+  plain:
+    name: Plain camp shirt
+    description: "The same easy, open-collared shirt without the shoulder straps or pocket flaps."
+    options: { shoulderStraps: false, pocketFlaps: false }
+
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order. The dress
 # shirt inherits it.
 patternMap:

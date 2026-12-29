@@ -825,7 +825,7 @@ options:
     description: How much wider a bell sleeve is at the hem than at the top of the arm.
   sleeveStyle:
     title: Sleeve style
-    description: Set-in sleeves, or raglan sleeves running up to the neck.
+    description: "Set-in sleeves, or raglan sleeves running up to the neck. Raglan needs a convertible or military collar: with a shawl or ulster (notched) one the sleeves stay set in."
     choices: { setIn: Set-in, raglan: Raglan }
   sleeveLengthBonus:
     title: Sleeve length

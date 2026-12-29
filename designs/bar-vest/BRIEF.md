@@ -38,7 +38,7 @@ A bartender's white jacket: short, waisted, with pointed fronts.
 - **Figure settings** (`fitStance`, `fitBack`, `fitChest`; 2026-12-25, all 0 by default): for a stooped or very upright stance, and a
   back or chest long or short above the middle of the armhole. As on the suit jacket, whose brief explains and credits them.
 - **Sleeveless by default**, as the name says. The armholes are bound (bias) when there are
-  no sleeves; the option adds the work-coat sleeve.
+  no sleeves; the `sleeved` variant (named 2026-12-29) adds the work-coat sleeve, as the source allows.
 - **Back on the fold**: the source shapes a CB seam ¾" in at the waist. All the waist
   shaping is at the side seams here.
 

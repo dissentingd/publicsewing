@@ -43,6 +43,7 @@ through them over the head", and are "a good deal worn in the States".
 | Shoulder straps | Not in the sources | `shoulderStraps`: 85% of the shoulder seam long, 10% of the neck wide, pointed and buttoned at the neck end |
 
 ## Changes and what isn't modelled
+- **Plain camp shirt** (the `plain` variant; 2026-12-29): without the shoulder straps and pocket flaps. Ours.
 - **Front band** (`shirtBand`, off; 2026-12-27): the dress shirt's, a separate strip down the buttonhole front in place of its facing, `shirtBandWidth` 4% of the chest wide. CF runs down its middle, so the button stand becomes half its width. The width and the way it's sewn are ours; the idea of an applied strap set out from a fixed centre front is from Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method only.
 - **Shoulder straps and the second pocket are ours**: the service-shirt look, not in Vincent.
 - **The front isn't 2 in shorter than the back**; front and back hems are level.

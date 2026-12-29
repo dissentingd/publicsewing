@@ -102,6 +102,10 @@ variants:
     name: Straight halter dress
     description: A straight skirt below the halter bodice.
     options: { skirtStyle: straight }
+  gathered:
+    name: Gathered skirt
+    description: "A full skirt gathered into the waist, in place of the A-line one."
+    options: { skirtStyle: gathered }
 
 
 patternMap:

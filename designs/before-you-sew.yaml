@@ -594,7 +594,7 @@ designs:
   service-shirt:
     family: shirt
     cloth: "A firm cotton shirting, light twill or chambray."
-    closures: ["{buttons} for the front", small ones for the pocket flaps and shoulder straps]
+    closures: ["{buttons} for the front", small ones for the pocket flaps and shoulder straps if it has them]
     interface: [facing, breastFlap]
   work-shirt:
     family: shirt
@@ -1184,7 +1184,7 @@ designs:
   shirtwaist-dress:
     family: gathered-dress
     cloth: "A washable cotton such as poplin, chambray or gingham."
-    closures: ["{buttons} for the front", two for the cuffs]
+    closures: ["{buttons} for the front", two for the cuffs of long sleeves]
     interface: [cuff]
   shirt-dress:
     family: gathered-dress

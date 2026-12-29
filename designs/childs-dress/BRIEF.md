@@ -56,6 +56,7 @@ fold at the back.
 **Threadloop (2026-12-24):** "peter pan collar" finds 24 free patterns, some of them the collar alone.
 
 ## Changes and what isn't modelled
+- **Long sleeves** (the `long-sleeves` variant; 2026-12-29): the same puffed head on a sleeve to the wrist, gathered into its binding. Ours.
 - **The shoulder gathers** of Pattern 105's front aren't added: the pleats take the fullness.
 - **The pleats** run from the neck to the hem as marked lines; Pivnick's Chapter Six method (how far
   they're stitched down) isn't given on these pages, so stitch them down as far as liked.

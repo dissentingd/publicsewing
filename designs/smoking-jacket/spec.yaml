@@ -96,6 +96,13 @@ pieces:
     points: [[0, 0], [f, d], [a + f, d], [a + 2 * f, 0]]
     allowance: [1, 1, 1, 1]
 
+# This garment with other options, shown on its page
+variants:
+  sash:
+    name: With a sash
+    description: "A long tie belt in the jacket's cloth, through a loop at each side seam."
+    options: { girdle: true }
+
 # The parent's pattern map, with this design's own pieces numbered (SPEC.md, "Pattern map").
 patternMap:
   merge: true

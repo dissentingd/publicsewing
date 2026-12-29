@@ -48,13 +48,13 @@ pieces:
     ops:
       - coatBack: {}
       # Raglan sleeves (Diagram XXIII) go with the convertible and military collars
-      - raglan: { which: back, if: "sleeveStyle == 'raglan' and collarStyle != 'shawl' and collarStyle != 'ulster'" }
+      - raglan: { which: back, if: "sleeveStyle == 'raglan'" } # with a shawl or ulster collar it only says that the sleeves stay set in
       # Belt placement (the belt is sewn on over the waist)
       # A back vent: the back gets a CB seam
       - backVent: { if: vent, length: waistToSeat * ventLength, width: chest * ventWidth }
       - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: belt }
-      - markLine: { id: beltTop, from: [0, beltY], to: [sideHem.x, beltY], class: mark dashed, if: belt }
-      - markLine: { id: beltBottom, from: [0, beltY + beltW], to: [sideHem.x, beltY + beltW], class: mark dashed, if: belt }
+      - markLine: { id: beltTop, from: [0, beltY], to: [coat.back.waist, beltY], class: mark dashed, if: belt }
+      - markLine: { id: beltBottom, from: [0, beltY + beltW], to: [coat.back.waist, beltY + beltW], class: mark dashed, if: belt }
 
   fly: { part: coatFly, after: front, nr: 21, if: flyFront, options: [flyFront] }
 
@@ -107,8 +107,8 @@ pieces:
           rows: [0]
       - flyFront: { width: "min(max(coat.frontEdge.ext * flyLap, coat.frontEdge.ext + 12), coat.frontEdge.facing - 5)", if: flyFront }
       - store: { key: coat.belt, value: { w: beltW, y: beltY }, if: belt }
-      - markLine: { id: beltTop, from: [-ext, beltY], to: [sideHem.x, beltY], class: mark dashed, if: belt }
-      - markLine: { id: beltBottom, from: [-ext, beltY + beltW], to: [sideHem.x, beltY + beltW], class: mark dashed, if: belt }
+      - markLine: { id: beltTop, from: [-ext, beltY], to: [coat.front.waist, beltY], class: mark dashed, if: belt }
+      - markLine: { id: beltBottom, from: [-ext, beltY + beltW], to: [coat.front.waist, beltY + beltW], class: mark dashed, if: belt }
       # Pockets, as shares of q. Lower pockets sit below the belt (Diagram XVII: flapped
       # patch pockets, rounded bottom, ~7 1/2" x 8 1/2" at breast 38); breast pockets at the
       # chest line (Diagram XXI). Flaps cover the mouths; a lower pocket moves down by its
@@ -166,6 +166,10 @@ variants:
     name: Fly front
     description: "No buttons on show: they close through a strip hidden behind the front, held by a line of stitching. The top one sits a little lower, below the fold of the lapel; the rest of the coat is the same."
     options: { flyFront: true }
+  shawl:
+    name: Shawl collar
+    description: "A smooth roll cut in one with the front, from the back of the neck to the top button, in place of the notched lapels and collar."
+    options: { collarStyle: shawl }
 
 # The peacoat's pattern map, with the fly numbered (SPEC.md, "Pattern map").
 patternMap:

@@ -165,6 +165,10 @@ variants:
     name: Wide leg
     description: "Very full legs that widen from the hip to a sweeping hem, reaching to the floor."
     options: { kneeEase: 1.46, hemWidth: 1.33, lengthBonus: 0 }
+  turn-ups:
+    name: Turn-ups
+    description: "The legs run on below the hem and fold up into a cuff."
+    options: { turnUps: true }
 
 # The parent's pattern map, adapted to this design (SPEC.md, "Pattern map").
 patternMap:
