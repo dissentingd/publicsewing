@@ -152,6 +152,51 @@ function breechesOutseam({ Path, Point }, leg, out, { thighFlare = 0, thighAt = 
   return new Path().move(seatOut).curve(seatOut.shift(-90, (y - seatOut.y) / 3), thigh.shift(90, (y - seatOut.y) / 2), thigh)
 }
 
+/** The body's girth this far below the waist, on straight lines between the waist, the hips (if measured) and the seat */
+export function girthBelow({ waist, hips, seat, waistToHips, waistToSeat }, y) {
+  const at = [[0, waist], ...(hips ? [[waistToHips, hips]] : []), [waistToSeat, seat]]
+  const i = Math.max(1, at.findIndex(([d]) => d >= y))
+  const [[d0, g0], [d1, g1]] = [at[i - 1], at[i]]
+  return y >= waistToSeat ? seat : g0 + ((g1 - g0) * (y - d0)) / (d1 - d0)
+}
+
+/** Room for the body along a band cut out of the leg's top (`bandBelow`) */
+function bandOnBody({ points, Path, store, measurements }, { back, a, d, cs, below, deep, dartTo }) {
+  const [own, both] = [back ? 'back' : 'front', store.get(['titan', 'top', 'front']) + store.get(['titan', 'top', 'back'])]
+  // This piece's share of the round: the top edge's own at the top, turning into the seat's lower down
+  const { seat, seatBack, waistToSeat } = measurements
+  const [atTop, atSeat] = [store.get(['titan', 'top', own]) / both, (back ? seatBack : seat - seatBack) / seat]
+  const share = (y) => atTop + ((atSeat - atTop) * Math.min(y - below, waistToSeat - below)) / (waistToSeat - below)
+  const [top, foot] = [below, below + deep].map((y) => (girthBelow(measurements, y) * share(y)) / 2)
+  const dart = back && dartTo > deep ? d * (1 - deep / dartTo) : 0
+  const cp = back ? 'seatOutCp2' : 'seatOutCp1'
+  const width = () => {
+    const side = new Path().move(points.wOut).curve(points.wOutCp ?? points.wOut, points[cp], points.seatOut)
+    return points.wIn.shiftTowards(cs, deep).dist(side.shiftAlong(Math.min(deep, side.length() * 0.95))) - dart
+  }
+  points.wOut = points.wOut.shift(a, Math.max(0, top - (points.wIn.dist(points.wOut) - d)))
+  // The least of a change, between none and all of it, that gives the width
+  const until = (set) => {
+    let [lo, hi] = [0, 1]
+    set(hi)
+    for (let i = 0; i < 20 && width() >= foot; i++) {
+      const m = (lo + hi) / 2
+      set(m)
+      if (width() < foot) lo = m
+      else hi = m
+      set(hi)
+    }
+  }
+  // First the curve in to the seat line made fuller, its handle nearly as high as the top; then the seam curved out below the top
+  const low = points[cp].clone()
+  const high = points.seatOut.shift(90, (points.seatOut.y - points.wOut.y) * 0.85)
+  if (width() < foot && high.y < low.y && (points.seatOut.x - points.wOut.x) * (back ? 1 : -1) > 1) until((k) => (points[cp] = low.shiftFractionTowards(high, k)))
+  if (width() < foot) {
+    const under = points.wOut.shiftFractionTowards(points.seatOut, 0.3)
+    until((k) => (points.wOutCp = under.shift(a, k * points.wOut.dist(points.seatOut) * 0.3)))
+  }
+}
+
 /**
  * A tailored leg on Titan's back or front ('back' | 'front'), fitted at the knee (`fitKnee`).
  * - `dart`: a waist dart this wide at `dartAt` (a fraction of the waist from CB/CF), `dartLength`
@@ -169,6 +214,10 @@ function breechesOutseam({ Path, Point }, leg, out, { thighFlare = 0, thighAt = 
  *   most 10% of the thigh. Give both pieces the same. A leg still tight raises a note (`lib/checks.mjs`). Store:
  *   `trousers.thigh` { room, added }.
  *   Not with a straight outseam.
+ * - `bandBelow`: for a band cut out of the leg's own top, how far below the waist that top is. Neither edge of the band, `bandDeep`
+ *   deep, is then cut smaller than the body where it lies: the outseam's top corner moves out, and its curve below down to
+ *   the seat line is made fuller, by what's missing. The body between the waist, the hips (if measured) and the seat is taken as straight.
+ *   `dartTo`: how far down the dart is closed.
  * - `matchOutseam`: the other piece's outseam length; the waist corner moves up or down to match.
  * - `hemWidth`: the hem's width as a fraction of the knee's; `hemSag`: the hem curves this far
  *   down (back) or up (front) at the crease; `hemSa`: the hem allowance, in seam allowances.
@@ -232,6 +281,7 @@ export function draftTrouserLeg(sh, args) {
   const dCentre = dartFrom === 'centre' ? Math.min(d, room) : 0
   points.wIn = wIn0.shift(a + 180, dCentre)
   points.wOut = wOut0.shift(a, d - dCentre)
+  if (args.bandBelow !== undefined) bandOnBody(sh, { back, a, d, cs, below: args.bandBelow, deep: args.bandDeep, dartTo: args.dartTo })
   const wIn = points.wIn
   points.dartIn = wIn.shift(a, (W + d) * dartAt - d / 2)
   points.dartOut = points.dartIn.shift(a, d)
@@ -362,6 +412,7 @@ export function draftTrouserLeg(sh, args) {
     points.wOut = new Point(points.hemOut.x + out * k * dy, points.wOut.y)
     su = points.hemOut.angle(points.wOut)
   }
+  const top = () => points.wOutCp ?? points.wOut // (`bandBelow` may curve it out below the top)
   const drawOutseam = () =>
     straight
       ? new Path().move(points.wOut).line(points.hemOut)
@@ -375,13 +426,13 @@ export function draftTrouserLeg(sh, args) {
       : swell
       ? new Path()
           .move(points.wOut)
-          ._curve(back ? points.seatOutCp2 : points.seatOutCp1, points.seatOut)
+          .curve(top(), back ? points.seatOutCp2 : points.seatOutCp1, points.seatOut)
           .curve(points.seatOutCpT, points.thighOutCp1, points.thighOut)
           .curve(points.thighOutCp2, points.kneeOutCpT, points.kneeOut)
           .line(points.hemOut)
       : back
-      ? new Path().move(points.hemOut).line(points.kneeOut).curve(points.kneeOutCp2, points.seatOutCp1, points.seatOut).curve_(points.seatOutCp2, points.wOut).reverse()
-      : new Path().move(points.wOut)._curve(points.seatOutCp1, points.seatOut).curve(points.seatOutCp2, points.kneeOutCp1, points.kneeOut).line(points.hemOut)
+      ? new Path().move(points.hemOut).line(points.kneeOut).curve(points.kneeOutCp2, points.seatOutCp1, points.seatOut).curve(points.seatOutCp2, top(), points.wOut).reverse()
+      : new Path().move(points.wOut).curve(top(), points.seatOutCp1, points.seatOut).curve(points.seatOutCp2, points.kneeOutCp1, points.kneeOut).line(points.hemOut)
   // Leg stance: the leg slanted from the fork down. A leg that leans is as long as it was, so each seam
   // keeps its length: the hem's corners move up or down a little for it, and nothing above the fork changes
   const { legStance = 0 } = args

@@ -36,7 +36,7 @@ double-breasted front (`jacketLayout`'s `rows`), with two rows of buttons.
 | Facing | Not given | `facingWidth` 17% of the chest (wider than the lap) |
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The storm collar** (2026-11-01) is the default, `lapelStyle` storm (Dave, 2026-11-02); the
   notched or peaked lapel with a deep collar, and a single-breasted front, are the page's
