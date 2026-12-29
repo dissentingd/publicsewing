@@ -33,7 +33,7 @@ shawl collar, facings, lining and two-piece sleeve. Added for this jacket: a sec
 | Length, lap | As drawn, 1¼ in lap | The fitted jacket's: `lengthBelowWaist` 42%, `buttonExtension` 3.2% |
 
 ## Changes and what isn't modelled
-- **Sleeve angle** (`sleeveAngle`, 0 by default; 2026-12-26): the sleeve set in turned for arms that hang forward or back; only its cap
+- **Sleeve angle** (`sleeveAngle`, 5 forward by default; 2026-12-28): the sleeve set in turned for arms that hang forward or back; only its cap
   marks move. As on the suit jacket, whose brief explains and credits it.
 - **The second seam moves in on a narrow chest.** Where the armhole would cut across it, it starts nearer the
   princess seam and runs straight down below the waist.

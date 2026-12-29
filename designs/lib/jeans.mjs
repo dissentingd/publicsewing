@@ -52,7 +52,7 @@ function allowance(segs, sa) {
  *   waist; the dart, its point moved onto the yoke seam, closed in the yoke (`jeans.pieces.yoke`).
  *   A patch pocket `pocketW` wide at the top, `pocketBottom` across its lower corners, `pocketD`
  *   deep to its point, `pocketPoint` below the corners, `pocketBelow` under the yoke seam, centred
- *   on the dart, marked with rivets at its top corners.
+ *   on the dart but at least `pocketClear` from the seat seam, marked with rivets at its top corners.
  * - Front (each depth measured down the outseam from the leg's top, the band line):
  *   the pocket mouth scooped from `entryW` along the top in from the side to `entryD` down the outseam; the bag `bagW` wide and `bagD` deep (`jeans.pieces.bag`, and `bagEntry` cut to the
  *   mouth), the facing `facingD` deep (`jeans.pieces.facing`) with a coin pocket `coinW` by `coinH`
@@ -123,18 +123,23 @@ export function draftJeanLeg(sh, args) {
     info.yokeBottom = YI.dist(T) + T.dist(YO)
     info.legTop = YI.dist(YO)
     // The patch pocket, its top square to the yoke seam's direction, centred on the dart
-    const { pocketW = 0, pocketBottom = 0, pocketD = 0, pocketPoint = 0, pocketBelow = 0 } = args
+    const { pocketW = 0, pocketBottom = 0, pocketD = 0, pocketPoint = 0, pocketBelow = 0, pocketClear = 0 } = args
     if (pocketW > 0 && pocketD > 0) {
       const u = YI.angle(YO)
       const n = downOf(Point, u)
-      const top = T.shift(n, pocketBelow)
-      const pts = [
+      const corners = (top) => [
         top.shift(u + 180, pocketW / 2),
         top.shift(u, pocketW / 2),
         top.shift(u, pocketBottom / 2).shift(n, pocketD - pocketPoint),
         top.shift(n, pocketD),
         top.shift(u + 180, pocketBottom / 2).shift(n, pocketD - pocketPoint),
       ]
+      let top = T.shift(n, pocketBelow)
+      // Its nearest corner's distance from the seat seam, towards the side
+      const clear = (pts) => Math.min(...pts.map((p) => (p.x - (seat.intersectsY(p.y)[0]?.x ?? -Infinity)) * Math.sign(YO.x - YI.x)))
+      const short = pocketClear - clear(corners(top))
+      if (short > 0) top = top.shift(u, short)
+      const pts = corners(top)
       let pk = new Path().move(pts[0])
       for (const p of pts.slice(1)) pk = pk.line(p)
       paths.backPocket = pk.close().addClass('mark dashed')
