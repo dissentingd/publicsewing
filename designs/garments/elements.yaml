@@ -119,7 +119,7 @@ elements:
   neck-halter:
     { name: Halter neck, group: neckline, status: covered, lib: [halterBodice], seen: [halter-dress], queue: "M17" }
   neck-off-shoulder:
-    { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: gap, queue: "M45" }
+    { name: Off-the-shoulder or one-shoulder neck, group: neckline, status: partial, lib: [oneShoulder], seen: [fitted-dress], note: "One shoulder only: a neck off both shoulders isn't modelled" }
   neck-surplice:
     { name: Surplice (crossed wrap) neck, group: neckline, status: covered, lib: [wrapFront], seen: [wrap-dress, wrap-top], freesewing: [tina] }
   neck-cowl:
@@ -224,6 +224,10 @@ elements:
     { name: Gathers, group: shaping, status: covered, lib: [yokePiece, gatheredLeg, wrapMidriff, tunicBody], seen: [nightgown, bloomers, wrap-top, tunic-top] }
   pleats-skirt:
     { name: Knife or box pleats in a skirt, group: shaping, status: covered, lib: [gore.pleat, kiltPleats, pleatedPanel], seen: [pleated-skirt, kilt, pleated-dress] }
+  pleats-waist:
+    { name: "Pleats at a skirt's waist, fanning to the side", group: shaping, status: covered, lib: [peggedFront, drapedFront], seen: [pegged-skirt, draped-wrap-skirt] }
+  drape-cascade:
+    { name: "Draped front with a free, swept edge", group: shaping, status: covered, lib: [drapedFront], seen: [draped-wrap-skirt] }
   pleats-trouser:
     { name: Trouser front pleats, group: shaping, status: covered, lib: [trouserLeg.pleats], seen: [peg-pants, slacks] }
   pleat-action:

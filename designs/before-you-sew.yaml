@@ -1059,6 +1059,21 @@ designs:
     family: skirt
     mark: "Copy the notches at the seat line and the zip. Label each panel on the wrong side with chalk or tape, top and number: they look alike once the paper is off."
   two-piece-skirt: { family: skirt }
+  draped-wrap-skirt:
+    family: skirt
+    cloth: "A soft woven that falls and looks good on both sides, such as crepe, satin-backed crepe, light wool or viscose. A stiff cloth won't drape."
+    closures: [a zip for the back, a button for the waistband]
+    trial: "**Make a muslin** in a cloth as soft as the real one. Look at how the pleats and the free edge fall, then walk and sit in it."
+    cut: "Cut the draped front once, from a single layer, right side of the cloth up. It has no matching half."
+    mark: "Copy the notches, both lines of every drapery pleat, where the drape stops at the waist, the darts, the end of the zip and the vent's lines."
+    scrap: "Try the narrow hem on a curved scrap: it's what shows along the free edge."
+  pegged-skirt:
+    family: skirt
+    cloth: "A woven with some body that still falls, such as light wool, crepe or cotton sateen. A stiff cloth makes the pleats stand out at the hips."
+    closures: [a zip for the back, a button for the waistband]
+    trial: "**Make a muslin.** The hem is narrow, so walk, climb a stair and sit down in it. Fold the pleats and look at the fullness over your hips before you cut your cloth."
+    mark: "Copy the notches, both lines of every front pleat, the back darts, the end of the zip and the vent's lines."
+    scrap: "Fold a slanting pleat in a scrap and press it, and sew a zip into a seam."
   straight-skirt:
     family: skirt
     cloth: "A firm woven that doesn't stretch, such as wool suiting, cotton sateen or light denim. A soft or loose weave bags at the seat."
@@ -1224,7 +1239,8 @@ designs:
   fitted-dress:
     family: fitted-dress
     closures: ["a zip for the back, and elastic about 1.5 cm wide for a blouson's waist"]
-    trial: "**Make a muslin.** This {noun} fits closely, so check the bust, the waist, and that you can sit down. For a blouson, choose a soft cloth that falls, and try the elastic round you before you cut it."
+    trial: "**Make a muslin.** This {noun} fits closely, so check the bust, the waist, and that you can sit down. For a blouson, choose a soft cloth that falls, and try the elastic round you before you cut it. For one shoulder, sew the stay into the slanting edge of your trial too: without it the edge stretches and slides down."
+    cut: "A one-shoulder dress's front and two backs are each cut once, from a single layer, right side of the cloth up. They aren't pairs."
   princess-dress:
     family: fitted-dress
     trial: "**Make a muslin.** Long seams shape this dress, and each one can be let out or taken in. Fit them in cheap cloth, then copy the changes onto the paper."

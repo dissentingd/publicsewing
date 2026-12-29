@@ -198,6 +198,8 @@ nodes:
   tunic-overskirt: { name: Tunic (overskirt), parent: skirts, traits: [skirt-radial-tunic, darts], designs: [tunic-skirt] }
   divided: { name: Divided skirt and culottes, parent: skirts, traits: [skirt-divided, waistband, closure-zip-back], designs: [culottes, riding-skirt, apron-riding-skirt] }
   pencil: { name: Pencil skirt, parent: skirts, traits: [skirt-pencil, darts, waistband, closure-zip-back, vent-back], designs: [straight-skirt], variants: [straight-skirt.godet], freesewing: [penelope] }
+  pegged: { name: Pegged skirt, parent: skirts, traits: [skirt-pencil, pleats-waist, waistband, closure-zip-back, vent-back], designs: [pegged-skirt] }
+  draped-skirt: { name: Draped wrap skirt, parent: skirts, traits: [skirt-pencil, pleats-waist, drape-cascade, darts, waistband, closure-zip-back, vent-back], designs: [draped-wrap-skirt] }
   yoke-skirt: { name: Yoke skirt, parent: skirts, traits: [skirt-gored, yoke-skirt-hip, waistband], designs: [yoke-skirt] }
   tiered: { name: Tiered skirt, parent: skirts, traits: [skirt-tiered, gathers, waistband], designs: [tiered-skirt] }
   knit-skirt: { name: Knit skirt, parent: skirts, traits: [skirt-circular, waist-elastic], knit: true, designs: [sports-skirt], variants: [sports-skirt.skater, sports-skirt.skirt-only] }
@@ -236,6 +238,7 @@ nodes:
   halter-dress: { name: Halter dress, parent: dresses, traits: [body-darted-bodice, neck-halter, waist-seam, closure-zip-back], designs: [halter-dress], variants: [halter-dress.plain], note: "Woven adaptation of a knit source; unsewn" }
   strapless-dress: { name: Strapless dress, parent: dresses, traits: [body-princess, corsetry, closure-zip-back], designs: [strapless-dress], variants: [strapless-dress.plain], note: "Lined continuous panels with boning guides; unsewn" }
   blouson-dress: { name: Blouson dress, parent: dresses, traits: [body-darted-bodice, waist-seam, waist-elastic, gathers], variants: [fitted-dress.blouson] }
+  one-shoulder-dress: { name: One-shoulder dress, parent: dresses, traits: [body-darted-bodice, waist-seam, neck-off-shoulder, sleeveless, gathers], variants: [fitted-dress.one-shoulder] }
   pinafores: { name: Pinafores and jumpers, parent: whole }
   pinafore-t: { name: Pinafore, parent: pinafores, traits: [body-yoke, sleeveless, skirt-gathered, closure-buttons], designs: [pinafore] }
   jumper-dress: { name: Jumper (pinafore dress), parent: pinafores, traits: [body-darted-bodice, sleeveless, neck-square, skirt-gored], variants: [fitted-dress.jumper], note: "Ours has an A-line skirt, not gores" }

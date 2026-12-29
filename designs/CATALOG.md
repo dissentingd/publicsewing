@@ -114,7 +114,7 @@ none has been sewn yet.
 | `turtleneck` | Close-fitting knit top with a tall folded rib collar and long sleeves | Built on FreeSewing's Bibi |
 | `henley` | Knit top with a buttoned placket at a round neck; polo and rugby-shirt variants with a knit collar | Built on FreeSewing's Bibi |
 | `cardigan` | Buttoned knit cardigan with a V neck, a front band, and rib cuffs and hem | Built on FreeSewing's Bibi |
-| `fitted-dress` | Darted bodice joined to a gathered, straight or A-line skirt, back zip; sundress, sheath, jumper, empire-waist, drop-waist and blouson variants | Built on FreeSewing's Bella; raised join and blouson informed by Joseph-Armstrong 2010 |
+| `fitted-dress` | Darted bodice joined to a gathered, straight or A-line skirt, back zip; sundress, sheath, jumper, empire-waist, drop-waist, blouson and one-shoulder variants | Built on FreeSewing's Bella; raised join, blouson and one shoulder informed by Joseph-Armstrong 2010 |
 | `shell-top` | Sleeveless darted woven top, continuous from shoulder to hip, with round or square neck | Built on FreeSewing's Bella |
 | `choli` | Short darted Bella blouse with short sleeves and a centre-back button opening; square-neck and sleeveless variants | CBSE 2014 (inspired by) |
 | `brimmed-hat` | Oval fabric hat with an adjustable brim and crown; soft bucket-hat and wide-front variants | Ben-Yûsuf 1909 |
@@ -133,6 +133,8 @@ none has been sewn yet.
 | `sailor-pants` | Bell-bottomed trousers with no side seam, each leg cut in one piece, with a buttoned drop front | Simons 1922 |
 | `two-piece-skirt` | Plain skirt fitted at hips and waist, shaped in its side seams | Mitchell 1921 |
 | `straight-skirt` | Darted straight skirt with a back zip and vent; panelled variant with godets | Aldrich 2015 (method inspired) |
+| `pegged-skirt` | Skirt with pleats fanning from the front waist, full hips and a narrow hem, with a back zip and vent | Joseph-Armstrong 2010 (method inspired) |
+| `draped-wrap-skirt` | Fitted skirt with a pleated drape laid over the front, its free edge sweeping across | Joseph-Armstrong 2010 (method inspired) |
 | `middy-blouse` | Loose pullover with a deep V neck, square sailor collar and shield | Simons 1922 |
 | `button-middy` | Loose blouse buttoned to the neck under a deep pointed collar, its fullness taken into a snug belt | Simons 1922 |
 | `shift-dress` | Simple unfitted dress, front and back each in one piece, a little flared; tent variant | Pivnick 1949; tent informed by Joseph-Armstrong 2010 |

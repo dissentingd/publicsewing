@@ -1730,6 +1730,22 @@ options:
     title: Waist
     description: "Fitted, with waist darts; or loose, hanging over a drawn-in waist like a blouson. A blouson always sits at the natural waist."
     choices: { fitted: Fitted, blouson: "Loose, blousing" }
+  shoulders:
+    title: Shoulders
+    description: "Both, with a neckline; or one, with a single edge from the right shoulder down to under the left arm. A one-shoulder dress has no sleeves, and the neck settings do nothing."
+    choices: { both: Both, one: One shoulder }
+  oneShoulderWidth:
+    title: Width at the shoulder
+    description: "How wide the dress is on its one shoulder, as a share of the shoulder's length. One shoulder only."
+  edgeDrop:
+    title: Edge below the armpit
+    description: "How far below the armpit the edge ends under the bare arm, as a share of the chest. One shoulder only."
+  edgeSnug:
+    title: Close under the bare arm
+    description: "How far the side seam comes in at its top under the bare arm, as a share of the chest. More holds the edge closer. One shoulder only."
+  edgeCurve:
+    title: Edge curve
+    description: "How hollow the edge is between the shoulder and the bare side. Less runs straighter. One shoulder only."
   blousonDrop:
     title: Overhang
     description: "How far the loose bodice hangs over the waist, as a share of the back neck to the waist. The bodice is cut longer by twice this. Loose waist only."
@@ -1872,6 +1888,11 @@ parts:
   frontPeplum: Front peplum
   backPeplum: Back peplum
   waistCasing: Waist casing
+  backRightShoulder: Right back
+  drapedFront: Draped front
+  underFront: Front, beneath the drape
+  backBare: Left back, bare side
+  edgeStay: Stay for the slanting edge
   sideFront: Side front
   placket: Placket
   neckBand: Neck band
