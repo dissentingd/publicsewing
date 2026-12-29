@@ -134,7 +134,7 @@ wearer's right shoulder, over the front and over the back, down to the side seam
 - **The stay (9) isn't optional.** The edge crosses the cloth on the slant, so it stretches. The strip is on the straight grain and exactly as
   long as the edge, from the zip round to the zip.
 - **Draped in 3D (2026-12-28),** in cotton on a women's 36 with sloping shoulders (27 degrees). At first the dress slid down: on sloping
-  shoulders the block's armhole is about 5 cm lower, and the edge, measured from it, ended level with the bust. It's now measured from the armpit too. After
+  shoulders the block's armhole is about 5 cm lower, and the edge, measured from it, ended level with the bust. It's now measured from the armpit too, and since 2026-12-29 the block itself keeps the armhole up there. After
   that the shoulder held, but as its own weight came on, the edge stretched and slid under the bust on the bare side. With the edge
   held to its length by a strip it stayed up, covered the bust and lay flat, arms out and down. A strip 5% shorter was no better.
 - **Not sewn.** Fit it on a muslin with the stay in. If the edge stands away, pinch it out and move that into the bust dart; ours has no step for it.

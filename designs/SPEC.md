@@ -164,6 +164,10 @@ coat or jacket on Brian or Bent by defining it (in a piece's `options`), a princ
 `shoulderPad` (`of: shoulderToShoulder`), on a design cut from Brian, Bent or, through `jacketBase`, Breanna, makes room for a shoulder pad in the
 armhole and the sleeve (`blocks/fit.mjs`, `test/shoulder-pad.test.mjs`).
 
+**Sloping shoulders (Bella, Noble).** FreeSewing hangs Bella's armhole from the shoulder's tip, so a steeper shoulder takes it down
+too. `blocks/armhole.mjs` stops it at the wearer's armpit (`waistToArmpit`, optional). At 13 degrees, the slope of every standard
+size, and below, the block is FreeSewing's own (`test/sloping-shoulders.test.mjs`).
+
 `fitSway`, a sway back, is `princessDress`'s `sway` (mm) on its back panels, `jacketLayout`'s on princess jackets, and `bodiceHip`'s on a tunic's back (`fold` false): a wedge out at the waist, deepest at the centre back seam.
 
 A design on Brian or Bent can offer `fitStance`, `fitBack` and `fitChest` (each `of: hpsToWaistBack`), and `fitMeasured`, which gives the
