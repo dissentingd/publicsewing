@@ -110,10 +110,20 @@ from, and Threadloop hasn't been searched. Its cap and bell sleeves (`shift-dres
 M41, the peasant blouse, M42, the kaftan, M43, the skirt hems, M44, the blouson
 dress, and M46, the bustier and waist cincher, are done.
 
+M52–M58 were added 2026-12-29: shared pieces of work that several missing garments wait on (movable bust darts, dropped shoulders,
+support inside strapless clothes). Every setting's default leaves today's pattern as it is. M55 and M56, the chore coat's and
+the shirts', are done; next M52–M54, M57 and M58. Threadloop has free patterns for all three looks (searched by name 2026-12-29: 44 for "dropped shoulder", 320 for "gathered
+bust", 18 for "strapless"); their sizing wasn't checked.
+
 | # | Design id | Garment | Source | Start from | Lane | Unblocks / notes | Status |
 |---|---|---|---|---|---|---|---|
 | M50 | `shell-top` (`raised-neck` variant) | Neckline raised above the neck, cut on | Joseph-Armstrong 2010 | `shell-top`; `collarless-jacket` after it | I | Completes `neck-raised`, partial now. The edge must stand clear of the neck and still pass the head, or open | open |
 | M51 | `twist-dress` | Bias dress with a twisted front | Joseph-Armstrong 2010 | `slip` | I | Last: the twist can't be checked without cloth, and `slip` hasn't been sewn | open |
+| M52 | `shell-top` (dart variants) | Bust dart at the shoulder, neck, armhole or low on the side | Joseph-Armstrong 2010; Aldrich 2015 women's wear | `shell-top` | I | New `moveDart` in `lib/bodice.mjs`. Only the side dart moves: with the waist dart it would open wider than the shoulder on most women's sizes. Pin in `cowl-top`. | open |
+| M53 | `shell-top` (gathered, tucked, pleated and yoked variants) | Bust dart released into gathers, tucks or pleats, with or without a front yoke | Joseph-Armstrong 2010; Aldrich 2015 women's wear | M52 | I | Gathers at most about twice the seam they join; the rest stays a dart | open |
+| M54 | `fitted-dress` (dart variants) | The same choices on the fitted dress, and the dart moved to the waist seam | Joseph-Armstrong 2010; Aldrich 2015 women's wear | M52, M53 | I | Check with one shoulder, blouson, raised and dropped joins, and the darted sleeve head | open |
+| M57 | `shift-dress` (`dropped-shoulder` variant) | Dropped shoulder, plain or puffed | Aldrich 2015 women's wear | M55 | C | The same settings on the yoke garments' armhole; `yokeSleeve` must take `lib/easy-sleeve.mjs`. Pin in `childs-dress` and `kameez` | open |
+| M58 | `strapless-dress` (`inner-bodice` variant) | Boned inner bodice, waist stay and padded cups; top edge shaped over the bust | Joseph-Armstrong 2010 | `strapless-dress`, with `lib/corset.mjs` | I | The dress's panels have wearing ease, so the support is a closer layer drafted from the girths, joined at the top edge. Whether it stays up needs a sewn muslin. To decide first: adults' sizes only, as the bustier? | open |
 | M19 | — | Kim and Kim, *Patternmaking for Menswear* | On hold until the maintainer's print copy arrives | — | — | — | held |
 
 ### FreeSewing designs

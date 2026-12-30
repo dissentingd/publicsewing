@@ -14,11 +14,15 @@
 //   the armhole. The shoulder line turns up about the neck point; the armhole above its middle follows, and the
 //   underarm stays. The sleeve's cap follows the armhole, and the sleeve is made that much longer (`fit.pad`, mm).
 //   (FreeSewing's `shoulderSlopeReduction` lifts Breanna's underarm too, which closes the armhole.)
+// - `looseArmhole` (x waistToArmpit; Brian, one-piece sleeves): the underarm lowered, and the side moved out in step
+//   (`SIDE`), as a loose garment needs. The armhole above its middle stays.
+// - `droppedShoulder` (x shoulderToShoulder; Brian, one-piece sleeves): the shoulder seam run on past its tip, down over the
+//   arm; the armhole follows, by less and less to nothing at the underarm. lib/easy-sleeve.mjs fits the sleeve to both.
 //
 // The centre stays straight and the shoulder and neckline keep their lengths. The armhole changes where it
 // must, and its new length is stored for the sleeve.
 
-export const FIT_OPTIONS = ['fitMeasured', 'fitStance', 'fitBack', 'fitChest', 'shoulderPad']
+export const FIT_OPTIONS = ['fitMeasured', 'fitStance', 'fitBack', 'fitChest', 'shoulderPad', 'looseArmhole', 'droppedShoulder']
 
 const value = (options, name) => (name in options ? options[name] : 0)
 
@@ -125,6 +129,77 @@ function padBlock(sh, side) {
   measureArmhole(sh, side)
 }
 
+/** How far the side moves out for each mm the armhole is lowered. Aldrich's proportion is about this for men, more for women */
+const SIDE = 0.6
+
+/** The armhole's lower half, underarm to middle */
+const lowerArmhole = ({ points, Path }) =>
+  new Path()
+    .move(points.armhole)
+    .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
+    .curve(points.armholeHollowCp2, points.armholePitchCp1, points.armholePitch)
+
+/** Brian's half with a lowered armhole, a shoulder carried past its tip, or both. Store `fit.easy` for the sleeve */
+function easyArmhole(sh, side) {
+  const { points: p, paths, options, measurements, store } = sh
+  const drop = value(options, 'looseArmhole') * measurements.waistToArmpit
+  const out = value(options, 'droppedShoulder') * measurements.shoulderToShoulder
+  if (drop < 0.01 && out < 0.01) return
+  if (side === 'back' && !store.get(KEPT, null)) store.set(KEPT, Object.fromEntries(Object.entries(p).map(([id, q]) => [id, q.clone()])))
+  const half = paths[`${side}Armhole`]
+  const was = lowerArmhole(sh).length() + half.length()
+
+  if (drop > 0.01) {
+    const [A, B, H] = [p.armhole, p.armholePitch, p.armholeHollow].map((q) => q.clone())
+    const by = { x: drop * SIDE, y: drop }
+    const grown = { x: (A.x + by.x - B.x) / (A.x - B.x), y: (A.y + by.y - B.y) / (A.y - B.y) }
+    // The lower half stretched about the middle, where it stays upright
+    for (const id of ['armhole', 'armholeCp2', 'armholeHollowCp1', 'armholeHollow', 'armholeHollowCp2', 'armholePitchCp1']) {
+      const q = p[id].clone()
+      q.x = B.x + (q.x - B.x) * grown.x
+      q.y = B.y + (q.y - B.y) * grown.y
+      p[id] = q
+    }
+    for (const id of ['waist', 'hips', 'hem']) if (p[id]) p[id] = p[id].shift(0, by.x)
+  }
+
+  if (out > 0.01) {
+    const along = p.hps.angle(p.shoulder)
+    const e = p.hps.shift(along, out)
+    const by = { x: e.x - p.hps.x, y: e.y - p.hps.y }
+    // All of it at the shoulder, whichever side of the shoulder line the seam is; a quarter or so at the armhole's middle
+    // and next to none under the arm, or the lower armhole would hook
+    const top = Math.max(p.shoulder.y, p.s3ArmholeSplit.y) + (p.armholePitch.y - p.shoulder.y) * 0.1
+    const foot = p.armhole.y
+    const part = (y) => share((foot - y) / (foot - top)) ** 2
+    const move = (q) => {
+      const k = part(q.y)
+      const r = q.clone()
+      r.x += by.x * k
+      r.y += by.y * k
+      return r
+    }
+    // The curves above and below the middle still meet in one line there: their handles lean as the armhole does
+    const B = p.armholePitch.clone()
+    const lean = (by.x * (part(B.y + 1) - part(B.y - 1))) / 2
+    const handle = (q) => {
+      const r = move(B)
+      r.x += q.x - B.x + lean * (q.y - B.y)
+      r.y += q.y - B.y
+      return r
+    }
+    const first = half.ops.find((op) => op.type === 'curve')
+    for (const op of half.ops) for (const k of ['to', 'cp1', 'cp2']) if (op[k]) op[k] = op === first && k === 'cp1' ? handle(op[k]) : move(op[k])
+    for (const id of ['armholePitchCp1', 'armholePitchCp2']) p[id] = handle(p[id])
+    for (const id of ['armholeHollowCp1', 'armholeHollow', 'armholeHollowCp2', 'armholePitch', 'shoulderCp1', 'shoulder', 's3ArmholeSplit']) if (p[id]) p[id] = move(p[id])
+  }
+
+  measureArmhole(sh, side)
+  const lower = lowerArmhole(sh).length()
+  store.set(`library.sleeve.${side}ArmholeToArmholePitch`, lower)
+  store.set(['fit', 'easy'], { ...store.get(['fit', 'easy'], {}), drop, shoulder: out, [side]: { was, lower } })
+}
+
 /** A block's back and front with the adjustments made after they're drafted */
 export const fitted = ({ back, front }) => {
   const wrap = (part, side) => ({
@@ -135,6 +210,7 @@ export const fitted = ({ back, front }) => {
       const out = part.draft(sh)
       adjust(sh, side)
       padBlock(sh, side)
+      easyArmhole(sh, side)
       return out
     },
   })

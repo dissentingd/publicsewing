@@ -66,6 +66,8 @@ elements:
     { name: Two-piece tailored sleeve, group: sleeve, status: covered, lib: [library], seen: [suit-jacket, tailored-jacket] }
   sleeve-raglan:
     { name: Raglan sleeve, group: sleeve, status: covered, lib: [raglan, raglanSleeve, knitRaglan, knitRaglanSleeve, swingPiece], seen: [balmacaan, raincoat, fleece-jacket, swing-coat] }
+  sleeve-dropped:
+    { name: Dropped shoulder with a flat-capped sleeve, group: sleeve, status: covered, lib: [sleeve], seen: [chore-coat, shirt-jacket, dress-shirt], note: "The `looseArmhole` and `droppedShoulder` settings" }
   sleeve-kimono:
     { name: Kimono sleeve, cut in one with the body, group: sleeve, status: covered, lib: [yokeSide, jacketLayout.kimono, robeBack, robeFront], seen: [kimono-dress, kimono-jacket, bathrobe, kaftan] }
   sleeve-dolman:

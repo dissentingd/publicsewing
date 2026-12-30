@@ -25,6 +25,9 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # A looser shoulder (blocks/fit.mjs), after Aldrich 2006. Not in the source; 0 leaves the armhole as drafted
+  looseArmhole: { pct: 0, min: 0, max: 20, of: waistToArmpit, menu: fit } # 3.5 cm lower and the side seam 2 cm out is about 15%
+  droppedShoulder: { pct: 0, min: 0, max: 12, of: shoulderToShoulder, menu: style }
   # Style
   lengthBelowWaist: { pct: 180, min: 80, max: 300, menu: style } # x waistToSeat
   frontDrop: { pct: 0, min: 0, max: 40, menu: style } # x waistToSeat
@@ -53,8 +56,8 @@ pieces:
   front:
     from: brian.front
     hide: tree
-    measurements: [seat, waist, waistToSeat]
-    options: [buttonExtension, buttons, hemCurve, frontDrop, facingWidth, breastPocket, lowerPockets, pocketShape]
+    measurements: [seat, waist, waistToSeat, waistToArmpit]
+    options: [looseArmhole, buttonExtension, buttons, hemCurve, frontDrop, facingWidth, breastPocket, lowerPockets, pocketShape]
     let:
       ext: chest * buttonExtension
       q: underarm.x # the front's width at the chest, CF to side seam
@@ -81,7 +84,7 @@ pieces:
           value:
             breast:
               x: q * 0.12
-              y: underarm.y
+              y: underarm.y - waistToArmpit * looseArmhole # the breast line, wherever the armhole is
               h: q * 0.47 * 1.2
               w: min(q * 0.47, armholeHollow.x - q * 0.04 - x)
               shape: pocketShape
@@ -140,6 +143,12 @@ pieces:
     label: lowerPocket
     cut: 2
     if: lowerPockets
+
+variants:
+  dropped-shoulder:
+    name: Dropped shoulder
+    description: "An easier, squarer coat: the shoulder seam runs on over the top of the arm, the armhole is lower, and the sleeve is wider with a flatter top."
+    options: { looseArmhole: 0.15, droppedShoulder: 0.08 }
 
 # The pattern map: printed piece numbers, seam and placement codes, and the stitch key drawn on
 # the page preview, the SVG and PDF downloads and the drape input (SPEC.md, "Pattern map").

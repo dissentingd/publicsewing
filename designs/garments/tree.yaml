@@ -26,7 +26,7 @@ nodes:
 
   # ======================= Upper body =======================
   shirts: { name: Shirts, parent: upper }
-  dress-shirt-t: { name: Dress shirt, parent: shirts, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, hem-curved-tail], designs: [dress-shirt], variants: [dress-shirt.front-band], freesewing: [simon, simone] }
+  dress-shirt-t: { name: Dress shirt, parent: shirts, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, hem-curved-tail], designs: [dress-shirt], variants: [dress-shirt.front-band, dress-shirt.dropped-shoulder], freesewing: [simon, simone] }
   work-shirt-t: { name: Work shirt, pullover, parent: shirts, traits: [body-yoke, yoke-shirt-back, closure-placket, collar-turndown, cuff-band, pocket-patch], designs: [work-shirt] }
   camp-shirt: { name: Camp (service) shirt, parent: shirts, traits: [body-boxy, closure-buttons, collar-convertible, pocket-patch-flap, sleeve-set-in], designs: [service-shirt], variants: [service-shirt.plain] }
   oxford-button-down: { name: Button-down collar shirt, parent: shirts, traits: [body-yoke, yoke-shirt-back, closure-buttons, collar-shirt, cuff-barrel, hem-curved-tail], note: "A dress shirt variant: buttons at the collar points" }
@@ -100,7 +100,7 @@ nodes:
   surtout-t: { name: Surtout, parent: frock-coats, traits: [body-three-piece, closure-double-breasted, collar-notched, lining], designs: [surtout] }
   tailcoat-t: { name: Tailcoat (full dress), parent: frock-coats, traits: [body-three-piece, waist-seam, tails, collar-peak, sleeve-two-piece, lining], designs: [tailcoat] }
   work-jackets: { name: Work and utility jackets, parent: jackets }
-  chore: { name: Chore coat, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-turndown, pocket-patch, sleeve-set-in], designs: [chore-coat, boys-work-coat] }
+  chore: { name: Chore coat, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-turndown, pocket-patch, sleeve-set-in], designs: [chore-coat, boys-work-coat], variants: [chore-coat.dropped-shoulder] }
   barbers: { name: Service coat (barber's, chef's), parent: work-jackets, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch], designs: [barbers-coat] }
   painters: { name: Painter's jacket, parent: work-jackets, traits: [body-boxy, closure-buttons, collar-stand, pocket-patch, cuff-barrel], designs: [painters-jacket] }
   field: { name: Field jacket, parent: work-jackets, traits: [body-box-darted, closure-buttons, pocket-patch-flap, belt], designs: [field-jacket, hunting-coat] }
@@ -115,7 +115,7 @@ nodes:
   bomber: { name: Bomber (flight) jacket, parent: casual-jackets, traits: [body-boxy, closure-zip-front, sleeve-set-in, cuff-rib, waistband-jacket, pocket-welt, lining], note: "Rib parts are knit. Usually zipped; Jett closes with buttons or snaps (a letterman front)", freesewing: [jett] }
   harrington: { name: Harrington jacket, parent: casual-jackets, traits: [body-boxy, sleeve-raglan, closure-zip-front, collar-stand, cuff-rib, waistband-jacket], designs: [harrington-jacket], variants: [harrington-jacket.relaxed] }
   safari: { name: Safari jacket, parent: casual-jackets, traits: [body-boxy, collar-convertible, pocket-cargo, belt, closure-buttons, vent-back], designs: [safari-jacket], variants: [safari-jacket.short-sleeves, safari-jacket.back-belt] }
-  shacket: { name: Shirt jacket (shacket or overshirt), parent: casual-jackets, traits: [body-boxy, yoke-shirt-back, collar-shirt, closure-buttons, pocket-patch-flap, cuff-barrel], designs: [shirt-jacket], variants: [shirt-jacket.hip-pockets] }
+  shacket: { name: Shirt jacket (shacket or overshirt), parent: casual-jackets, traits: [body-boxy, yoke-shirt-back, collar-shirt, closure-buttons, pocket-patch-flap, cuff-barrel], designs: [shirt-jacket], variants: [shirt-jacket.hip-pockets, shirt-jacket.dropped-shoulder] }
   haori: { name: Haori, parent: casual-jackets, research: true }
 
   # ======================= Outerwear =======================

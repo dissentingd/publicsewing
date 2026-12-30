@@ -20,6 +20,8 @@ about:
 options:
   # The shirt's front band, off: on down the skirt in a second piece, joined at the waist seam
   shirtBand: { bool: false }
+  looseArmhole: { menu: false } # on the dress shirt first
+  droppedShoulder: { menu: false }
   # Bodice: easy through the chest, the sides coming in a little; it runs on below the waist to blouse
   # over the belt
   chestEase: { pct: 14, max: 30 } # ours: a little looser than the shirt, over a bust with no dart

@@ -169,6 +169,10 @@ coat or jacket on Brian or Bent by defining it (in a piece's `options`), a princ
 `shoulderPad` (`of: shoulderToShoulder`), on a design cut from Brian, Bent or, through `jacketBase`, Breanna, makes room for a shoulder pad in the
 armhole and the sleeve (`blocks/fit.mjs`, `test/shoulder-pad.test.mjs`).
 
+`looseArmhole` (`of: waistToArmpit`) and `droppedShoulder` (`of: shoulderToShoulder`), on a design cut from Brian with the one-piece `sleeve`
+piece type, lower the armhole and carry the shoulder past its tip (`blocks/fit.mjs`); the sleeve follows (`lib/easy-sleeve.mjs`,
+`test/easy-armhole.test.mjs`). List them in the `options` of a piece whose sizes use them, and pin them (`menu: false`) in designs that extend yours.
+
 **Sloping shoulders (Bella, Noble).** FreeSewing hangs Bella's armhole from the shoulder's tip, so a steeper shoulder takes it down
 too, and makes the back's shoulder seam ever longer than the front's. `blocks/sloping.mjs` stops the armhole at the wearer's armpit
 (`waistToArmpit`, optional) and keeps the seams as even as on a level shoulder. At 13 degrees, the slope of every standard

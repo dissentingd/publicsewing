@@ -9,10 +9,21 @@
 import { trimmedOffset } from './outline.mjs'
 import { cleanup, armhole, sideAt, sidePath, title } from './coat.mjs'
 
+/**
+ * How far the armhole has been lowered (blocks/fit.mjs, `looseArmhole`), or null when it's as drafted. A yoke is placed by
+ * the chest line, and stays where it was
+ */
+const lowered = (store) => store.get(['fit', 'easy'], null)?.drop ?? null
+
 /** Mark the yoke line `depth` (share of CB neck to chest line) down; split the armhole there */
 export function backYokeCut(sh, { depth, snap = false }) {
   const { points, paths, Path, Point, store } = sh
-  points.cbYoke = new Point(0, points.cbNeck.y + (points.armhole.y - points.cbNeck.y) * depth)
+  const drop = lowered(store)
+  let y = points.cbNeck.y + (points.armhole.y - (drop ?? 0) - points.cbNeck.y) * depth
+  // A dropped shoulder ends lower: a shallow yoke still has to meet the armhole
+  const tip = points.s3ArmholeSplit.y
+  if (drop !== null) y = Math.max(y, tip + (points.armhole.y - tip) * 0.1)
+  points.cbYoke = new Point(0, y)
   paths.armhole = armhole(points, Path, paths.backArmhole).hide()
   points.armYoke = paths.armhole.intersectsY(points.cbYoke.y)[0]
   // `snap`: next to one of the armhole's joints, on it, as frontYokeCut (splitting a hair from a joint leaves a sliver)
@@ -165,7 +176,7 @@ const viaCf = (path, { cfYoke, edgeYoke }) => (cfYoke.dist(edgeYoke) > 0.5 ? pat
 
 export function frontYokeCut(sh, { depth, armDepth = depth }) {
   const { points, paths, Path, Point, store } = sh
-  const span = points.armhole.y - points.cfNeck.y
+  const span = points.armhole.y - (lowered(store) ?? 0) - points.cfNeck.y
   paths.armhole = armhole(points, Path, paths.frontArmhole).hide()
   points.edgeYoke = paths.edge.intersectsY(points.cfNeck.y + span * depth)[0]
   // Kept inside the armhole: below the shoulder tip, above the underarm

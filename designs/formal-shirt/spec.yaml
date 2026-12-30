@@ -18,6 +18,8 @@ about:
 options:
   shirtBand: { bool: false, menu: false } # tried on the dress shirt first
   shirtBandWidth: { menu: false }
+  looseArmhole: { menu: false } # on the dress shirt first
+  droppedShoulder: { menu: false }
   breastPocket: { bool: false, menu: false }
   cuffFit: { pct: 20, min: 15, max: 35, of: wrist, menu: fit }
   cuffDepth: { pct: 28, min: 20, max: 40, of: wrist, menu: style }

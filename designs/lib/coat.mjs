@@ -3,7 +3,7 @@
 // need to agree on goes through the store under `coat.*`.
 import { stripGrain } from './grain.mjs'
 import { hidePresets } from '@freesewing/core'
-import { sleeve as librarySleeve } from '@freesewing/library'
+import { easySleeve as librarySleeve } from './easy-sleeve.mjs'
 import { lapelLines } from './lapel.mjs'
 import { allowanceOffFold } from './fold.mjs'
 import { trimmedOffset } from './outline.mjs'
@@ -1442,7 +1442,7 @@ export function sleevePart({ name, after, options, enabled = () => true, lining 
       // A shortened sleeve's hem sits on the taper from the biceps to the full-length wrist, not at
       // the wrist's width (a short sleeve would not go over the arm). A cuffed one keeps the
       // wrist's: its cuff sets the size.
-      const fullY = points.sleeveTop.y + sh.measurements.shoulderToWrist
+      const fullY = points.sleeveTop.y + sh.measurements.shoulderToWrist - (store.get(['fit', 'easy'], null)?.shoulder ?? 0)
       if (cut <= 0 && cuffed <= 0 && points.wristRight.y < fullY && fullY > points.bicepsRight.y) {
         const t = (points.wristRight.y - points.bicepsRight.y) / (fullY - points.bicepsRight.y)
         const half = points.bicepsRight.x + (points.wristRight.x - points.bicepsRight.x) * Math.max(0, t)

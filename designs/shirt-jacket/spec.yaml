@@ -29,6 +29,9 @@ options:
   fitStance: { pct: 0, min: -4, max: 4, of: hpsToWaistBack, menu: fit }
   fitBack: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
   fitChest: { pct: 0, min: -5, max: 5, of: hpsToWaistBack, menu: fit }
+  # A looser shoulder (blocks/fit.mjs), after Aldrich 2006, as on the chore coat; 0 leaves the armhole as drafted
+  looseArmhole: { pct: 0, min: 0, max: 20, of: waistToArmpit, menu: fit }
+  droppedShoulder: { pct: 0, min: 0, max: 12, of: shoulderToShoulder, menu: style }
   # Style
   lengthBelowWaist: { pct: 118, min: 60, max: 220, menu: style } # x waistToSeat, ours: just past the seat
   sleeveLengthBonus: { pct: 4, min: -10, max: 15, menu: style } # ours: with its cuff, so the sleeve blouses a little
@@ -164,6 +167,10 @@ variants:
     name: Hip pockets
     description: "Plain above, with a large patch pocket at each hip in place of the chest pockets."
     options: { chestPockets: false, hipPockets: true }
+  dropped-shoulder:
+    name: Dropped shoulder
+    description: "Looser and squarer: the shoulder seam runs on over the top of the arm, the armhole is lower, and the sleeve is wider with a flatter top."
+    options: { looseArmhole: 0.15, droppedShoulder: 0.08 }
 
 patternMap:
   pieces: { front: 1, frontYoke: 2, sleeve: 3, backYoke: 4, back: 5, facing: 6, collar: 7, collarFall: 8, cuff: 9, sleevePlacket: 10, breastPocket: 11, breastFlap: 12, hipPocket: 13 }

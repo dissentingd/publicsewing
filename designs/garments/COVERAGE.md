@@ -31,7 +31,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 
 - **Upper body**
   - **Shirts**
-    - ● Dress shirt [dress-shirt, dress-shirt.front-band] {FreeSewing: simon, simone}
+    - ● Dress shirt [dress-shirt, dress-shirt.front-band, dress-shirt.dropped-shoulder] {FreeSewing: simon, simone}
     - ● Work shirt [work-shirt]
     - ● Camp (service) shirt [service-shirt, service-shirt.plain]
     - ◐ Button-down collar shirt _(A dress shirt variant: buttons at the collar points)_
@@ -103,7 +103,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
       - ● Surtout [surtout]
       - ● Tailcoat (full dress) [tailcoat]
     - Work and utility jackets
-      - ● Chore coat [chore-coat, boys-work-coat]
+      - ● Chore coat [chore-coat, boys-work-coat, chore-coat.dropped-shoulder]
       - ● Service coat (barber's [barbers-coat]
       - ● Painter's jacket [painters-jacket]
       - ● Field jacket [field-jacket, hunting-coat]
@@ -118,7 +118,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
       - ◆ Bomber (flight) jacket {FreeSewing: jett} _(Rib parts are knit. Usually zipped; Jett closes with buttons or snaps (a letterman front))_
       - ● Harrington jacket [harrington-jacket, harrington-jacket.relaxed]
       - ● Safari jacket [safari-jacket, safari-jacket.short-sleeves, safari-jacket.back-belt]
-      - ● Shirt jacket (shacket or overshirt) [shirt-jacket, shirt-jacket.hip-pockets]
+      - ● Shirt jacket (shacket or overshirt) [shirt-jacket, shirt-jacket.hip-pockets, shirt-jacket.dropped-shoulder]
       - ◇ Haori
 - **Lower body**
   - **Trousers**
@@ -357,6 +357,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 | Set-in sleeve (`sleeve-set-in`) | covered | `sleeve`, `yokeSleeve` | barbers-coat, work-shirt |  |
 | Two-piece tailored sleeve (`sleeve-two-piece`) | covered | `library` | suit-jacket, tailored-jacket |  |
 | Raglan sleeve (`sleeve-raglan`) | covered | `raglan`, `raglanSleeve`, `knitRaglan`, `knitRaglanSleeve`, `swingPiece` | balmacaan, raincoat, fleece-jacket, swing-coat |  |
+| Dropped shoulder with a flat-capped sleeve (`sleeve-dropped`) | covered: The `looseArmhole` and `droppedShoulder` settings | `sleeve` | chore-coat, shirt-jacket, dress-shirt |  |
 | Kimono sleeve (`sleeve-kimono`) | covered | `yokeSide`, `jacketLayout.kimono`, `robeBack`, `robeFront` | kimono-dress, kimono-jacket, bathrobe, kaftan |  |
 | Dolman (cape) sleeve (`sleeve-dolman`) | covered | `dolmanLayout` | dolman-cape |  |
 | Short sleeve (`sleeve-short`) | covered | `yokeSleeve` | shift-dress, middy-blouse |  |
