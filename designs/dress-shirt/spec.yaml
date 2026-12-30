@@ -20,6 +20,9 @@ options:
   # The yoked back's side seam a quarter breast plus 1 1/2 to 2 1/2 in, the front's a quarter
   # breast less 1 in plus 1 1/2 to 2 1/2: about 4 in over the chest, as the service shirt
   chestEase: { pct: 11 }
+  # A looser shoulder (blocks/fit.mjs), after Aldrich 2006, as on the chore coat; 0 leaves the armhole as drafted
+  looseArmhole: { pct: 0, min: 0, max: 20, of: waistToArmpit, menu: fit }
+  droppedShoulder: { pct: 0, min: 0, max: 12, of: shoulderToShoulder, menu: style }
   # Full length to the thigh, the front 2 in shorter than the back (8 1/2 to 33 1/2 against 9 to
   # 36), the sides rounded up into tails
   lengthBelowWaist: { pct: 130 } # x waistToSeat
@@ -112,8 +115,8 @@ pieces:
     prefix: barberscoat
     from: brian.front
     hide: tree
-    measurements: [seat, waist, waistToSeat]
-    options: [frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps, shirtBand, shirtBandWidth]
+    measurements: [seat, waist, waistToSeat, waistToArmpit]
+    options: [looseArmhole, frontDrop, buttonExtension, buttons, hemCurve, facingWidth, breastPocket, pocketShape, pocketFlaps, shoulderStraps, shirtBand, shirtBandWidth]
     let:
       ext: chest * if(shirtBand, shirtBandWidth / 2, buttonExtension)
       q: underarm.x # the front's width at the chest, CF to side seam
@@ -139,7 +142,7 @@ pieces:
               w: min(q * 0.45, armholeHollow.x - q * 0.05 - x)
               h: q * 0.52
               flap: { if: pocketFlaps, h: w * 0.34, gap: w * 0.06 }
-              y: underarm.y - q * 0.12 + if(pocketFlaps, flap.gap, 0)
+              y: underarm.y - waistToArmpit * looseArmhole - q * 0.12 + if(pocketFlaps, flap.gap, 0)
               shape: pocketShape
               topHem: w * 0.15
       - markPocket: { id: breastPocket, pocket: coat.pockets.breast, if: breastPocket }
@@ -159,6 +162,10 @@ variants:
     name: Front band
     description: "A separate band sewn down the buttonhole edge and stitched along both sides, as on many bought shirts, in place of the plain faced edge."
     options: { shirtBand: true }
+  dropped-shoulder:
+    name: Dropped shoulder
+    description: "A loose, casual cut of the same shirt: the shoulder seam runs on over the top of the arm, the armhole is lower, and the sleeve is wider with a flatter top."
+    options: { looseArmhole: 0.15, droppedShoulder: 0.08 }
 
 # The service shirt's pattern map, with this design's pieces numbered (SPEC.md, "Pattern map").
 patternMap:

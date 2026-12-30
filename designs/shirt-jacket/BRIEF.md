@@ -38,6 +38,14 @@ Values not marked as ours were set with the source as a guide.
 | Variant | Options |
 |---|---|
 | `hip-pockets`: a large pocket at each hip, none on the chest | `chestPockets` off, `hipPockets` on |
+| `dropped-shoulder`: a looser, squarer cut | `looseArmhole` 15%, `droppedShoulder` 8% |
+
+## A looser shoulder
+`looseArmhole` and `droppedShoulder`, both 0 by default (2026-12-29), are the [chore coat](../chore-coat/BRIEF.md)'s: a lower armhole with the
+sides moved out in step, and the shoulder seam carried on over the arm, with a wider, flatter-capped sleeve that still ends where it did. They're
+inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method and proportions only. The yokes keep their
+depth and end on the new armhole, so the chest pockets' flaps hang where they did. The arm lift is added to the new sleeve.
+The `dropped-shoulder` variant uses 15% and 8%. Not draped or sewn: judge the amount on a muslin.
 
 ## Changes and what isn't modelled
 

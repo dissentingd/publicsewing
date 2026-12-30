@@ -59,6 +59,13 @@ shirt still opens all the way down; a pullover with a half placket would be anot
 
 `front-band`: Front band (`shirtBand`; 2026-12-29). The separate band the shirt already offered as a setting, named as a variant.
 
+## A looser shoulder
+`looseArmhole` and `droppedShoulder`, both 0 by default (2026-12-29), are the [chore coat](../chore-coat/BRIEF.md)'s: a lower armhole with the
+sides moved out in step, and the shoulder seam carried on over the arm, with a wider, flatter-capped sleeve that still ends where it did. They're
+inspired by Winifred Aldrich, *Metric Pattern Cutting for Menswear* (2006), in copyright: the method and proportions only. The yoke keeps its
+depth, unless a shallow one would end above the longer shoulder's tip: then it comes down to meet the armhole. The pocket stays where it was.
+The `dropped-shoulder` variant uses 15% and 8%. Not draped or sewn: judge the amount on a muslin.
+
 ## Changes and what isn't modelled
 - **Front band** (`shirtBand`, off; 2026-12-26): a separate strip down the buttonhole front in place of its facing, `shirtBandWidth` 3.6% of the
   chest wide (about 36 mm on a man's 38). CF runs down its middle, so the button stand becomes half its width. The width and the way it's sewn are ours; the idea of an

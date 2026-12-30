@@ -16,7 +16,7 @@ const sizes = ['cisMaleAdult40', 'cisFemaleAdult36', 'stoutMale48', 'usdaBoyC6']
 /** A spec's pieces that go round the wrist, by their piece type or name */
 const cuffed = (spec) => Object.entries(spec.pieces).some(([k, p]) => ['cuff', 'sleeveBand'].includes(p?.part) || /cuff$/i.test(k))
 
-/** The sleeve and its cuff, as drawn: their length down the middle; null where there's no long cuffed sleeve */
+/** The sleeve and its cuff, as drawn: their length down the middle, with what a dropped shoulder covers of the arm; null where there's no long cuffed sleeve */
 function arm(pattern, spec) {
   const parts = Object.values(pattern.parts[0]).filter((p) => !p.hidden && p.paths.seam)
   const sleeve = parts.find((p) => /\.sleeve$/.test(p.name) && p.points.sleeveTip && p.points.wristLeft)
@@ -26,7 +26,8 @@ function arm(pattern, spec) {
   // Cut double and folded lengthwise; a turned-back (French) cuff is folded again
   const deep = box.bottomRight.y - box.topLeft.y
   const folds = spec.pieces.cuff?.label === 'doubleCuff' ? 4 : 2
-  return sleeve.points.wristLeft.y - sleeve.points.sleeveTip.y + deep / folds
+  const dropped = pattern.setStores[0].get(['fit', 'easy'], null)?.shoulder ?? 0 // the shoulder seam runs on over the arm (blocks/fit.mjs)
+  return dropped + sleeve.points.wristLeft.y - sleeve.points.sleeveTip.y + deep / folds
 }
 
 let measured = 0
