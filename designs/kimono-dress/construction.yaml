@@ -3,6 +3,7 @@
 design: kimono-dress
 steps:
   - { order: 1, action: join bodice overarm and underarm seams, seams: [A, B], stitches: [SS] }
-  - { order: 2, action: attach collar and finish front opening, seams: [D], placements: [Z], stitches: [SS, TS] }
-  - { order: 3, action: gather and join skirt to bodice, seams: [Y], stitches: [TS] }
-  - { order: 4, action: finish cut-on sleeve and skirt hems and front fastening, seams: [H], stitches: [TS] }
+  - { order: 2, action: set in underarm gussets, pieces: [9], seams: [G], stitches: [SS], whenAny: [gusset] }
+  - { order: 3, action: attach collar and finish front opening, seams: [D], placements: [Z], stitches: [SS, TS] }
+  - { order: 4, action: gather and join skirt to bodice, seams: [Y], stitches: [TS] }
+  - { order: 5, action: finish cut-on sleeve and skirt hems and front fastening, seams: [H], stitches: [TS] }

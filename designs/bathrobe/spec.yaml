@@ -18,7 +18,11 @@ block: flat
 
 options:
   chestEase: { pct: 24, min: 12, max: 45, of: chest, menu: fit, title: Body ease, description: "Room round the body, as a share of the chest. The waist and seat get at least half as much." } # ours
-  bicepsEase: { pct: 45, min: 25, max: 90, of: biceps, menu: fit, title: Sleeve ease, description: "Room round the upper arm. The sleeve has no gusset, so the arm needs it to lift." } # ours
+  bicepsEase: { pct: 45, min: 25, max: 90, of: biceps, menu: fit, title: Sleeve ease, description: "Room round the upper arm. Without the underarm gusset, the arm needs it to lift." } # ours
+  # An underarm gusset in place of the curve (lib/gusset.mjs); sizes ours
+  gusset: { bool: false, menu: style, title: Underarm gusset, description: "A diamond set into a slit under each arm, so the arm lifts more easily." }
+  gussetSize: { pct: 9, min: 5, max: 11, of: chest, menu: fit, title: Gusset size, description: "Each side of the underarm gusset, as a share of the chest. Used with the gusset only." }
+  gussetOpening: { pct: 120, min: 90, max: 150, menu: fit, title: Gusset opening, description: "The gusset from the side seam to the sleeve's seam, as a share of its side. More lets the arm lift further. Used with the gusset only." }
   underarmDrop: { pct: 6, min: 2, max: 14, of: chest, menu: fit, title: Underarm depth, description: "How far the underarm sits below the armpit, as a share of the chest." } # ours
   sleeveAngle: { deg: 24, min: 12, max: 38, menu: fit, title: Sleeve slope, description: "How far the sleeve slopes down from level, in degrees. Less makes the arm easier to raise and leaves more folds under it." } # guided by the source
   sleeveLength: { pct: 94, min: 40, max: 110, menu: style, title: Sleeve length, description: "Length from the shoulder point, as a share of shoulder to wrist." } # ours
@@ -40,7 +44,7 @@ pieces:
     part: robeBack
     nr: 1
     label: back
-    options: &opts [chestEase, bicepsEase, underarmDrop, sleeveAngle, sleeveLength, sleeveWidth, robeLength, hemFlare, overlap, collarWidth, lapelWidth, collarStart, collarLean, pockets, facingWidth]
+    options: &opts [chestEase, bicepsEase, underarmDrop, sleeveAngle, sleeveLength, sleeveWidth, robeLength, hemFlare, overlap, collarWidth, lapelWidth, collarStart, collarLean, pockets, facingWidth, gusset, gussetSize, gussetOpening]
     measurements: &body [chest, waist, seat, neck, biceps, shoulderToShoulder, shoulderSlope, shoulderToWrist, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToSeat, waistToFloor]
     let: &robe
       neckW: neck * 0.2
@@ -58,6 +62,7 @@ pieces:
       waistY: hpsToWaistBack
       length: waistToFloor * robeLength
       flare: seat * hemFlare
+      gusset: { if: gusset, size: chest * gussetSize, open: gussetOpening }
       # The front only
       lap: chest * overlap
       breakY: hpsToWaistBack * (1 - collarStart)
@@ -106,6 +111,18 @@ pieces:
     points: [[0, 0], [0, 2 * w], [l, 2 * w], [l, 0]]
     lines: [[[0, w], [l, w]]]
     grain: [[l * 0.35, w * 1.5], [l * 0.75, w * 1.5]]
+  # On the bias. The corners at the back's slit, the sleeve's seam, the front's slit and the side seam
+  gusset:
+    part: polygon
+    after: front
+    nr: 7
+    label: armGusset
+    cut: 2
+    if: gusset
+    options: [gusset]
+    let: { w: coat.gusset.open / 2, h: coat.gusset.across / 2 }
+    points: [[0, 0 - h], [w, 0], [0, h], [0 - w, 0]]
+    grain: [[0 - h * 0.3, h * 0.3], [h * 0.3, 0 - h * 0.3]]
 
 # The same pattern with other options, shown on its page after the pattern tool
 variants:
@@ -116,7 +133,7 @@ variants:
 
 # The pattern map (SPEC.md, "Pattern map"); construction.yaml gives the sewing order.
 patternMap:
-  pieces: { back: 1, front: 2, facing: 3, pocketPiece: 4, belt: 5, beltLoop: 6 }
+  pieces: { back: 1, front: 2, facing: 3, pocketPiece: 4, belt: 5, beltLoop: 6, gusset: 7 }
   stitches:
     SS: { name: straight seam, key: "straight seam; finish the raw edges, or fell them" }
     TS: { name: topstitch, key: turn the edges in and topstitch }
@@ -134,6 +151,13 @@ patternMap:
       name: side and underarm, in one
       stitch: SS
       at: [{ part: back, between: [sideHem, underarm] }, { part: front, between: [sideHem, underarm] }]
+    G:
+      name: underarm gusset, set into the slits
+      stitch: SS
+      at:
+        - { part: front, path: gussetSeam, along: 0.25, optional: true }
+        - { part: back, path: gussetSeam, along: 0.25, optional: true }
+        - { part: gusset, between: [c0, c1], optional: true }
     J:
       name: collar's centre-back join
       stitch: SS

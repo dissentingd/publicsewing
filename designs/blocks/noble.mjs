@@ -5,11 +5,12 @@
 // and `outsideSeam`. test/bodice-checks.mjs (checkPrincess) checks it (BUILD_QUEUE B4, 2026-11-10).
 import { back, frontSideDart } from '@freesewing/bella'
 import { backInside, backOutside, frontInside, frontOutside } from '@freesewing/noble'
+import { onSlope } from './sloping.mjs'
 import { fittedBella } from './fit.mjs'
 
 // Noble cuts its panels from Bella's back and front: given Bella with the figure settings already made
 // (blocks/fit.mjs), its princess seams follow. Without them it's drafted exactly as FreeSewing drafts it
-const bella = fittedBella({ back, front: frontSideDart })
+const bella = fittedBella({ back: onSlope(back, 'back'), front: onSlope(frontSideDart, 'front') })
 
 /**
  * Noble starts a seam, or halves the armhole, at a share of the armhole's length. FreeSewing finds no point there

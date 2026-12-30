@@ -295,7 +295,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
     - ◆ Bikini top {FreeSewing: bee}
     - ◆ Sports top {FreeSewing: sabrina}
     - ◆ Raglan swim shirt (rash guard) {FreeSewing: shelly}
-    - ● Swimsuit (one-piece) [swimsuit, swimsuit.full, swimsuit.low-back] _(No bust shaping)_
+    - ● Swimsuit (one-piece) [swimsuit, swimsuit.full, swimsuit.low-back, swimsuit.supported, swimsuit.short-leg, swimsuit.skirted]
     - ● Leotard and bodysuit [bodysuit, bodysuit.short-sleeves, bodysuit.leotard, bodysuit.sleeveless]
 - **Neckwear and accessories**
   - **Neckwear**
@@ -322,7 +322,7 @@ Each gap or partial element, with the unbuilt garment types that need it and the
 |---|---|---|---|---|
 | Knit leg with negative ease (leggings) (`leg-knit`) | covered | `knitLeg` | leggings | lily, lumina, lumira |
 | Knit underwear (briefs (`underwear-knit`) | gap |  |  | bruce, uma, umbra |
-| Swim and sports knit (lining, elastic edges, gusset) (`swimwear-knit`) | covered: No cups or bust shaping | `bodysuitPanel`, `bodysuitGusset` | swimsuit, bodysuit | bee, sabrina |
+| Swim and sports knit (lining, elastic edges, gusset) (`swimwear-knit`) | covered: Bust room and a shelf lining; no cups | `bodysuitPanel`, `bodysuitGusset`, `bodysuitShelf` | swimsuit, bodysuit | bee, sabrina |
 
 ### Special construction
 

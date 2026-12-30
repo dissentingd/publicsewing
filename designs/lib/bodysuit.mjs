@@ -41,7 +41,13 @@ export const knitNeck = ({ Path, Point }, neck, drop) =>
  * - `crotch` (the centre from the waist to the gusset's seam), `edge` (that seam's half width),
  *   `square` (how far a front's leg runs straight up from it; 0 on a back), `bow` (the leg curve's hollow,
  *   x its chord, negative to cover more);
- * - `lap`: cloth past the gusset's seam for snaps; `lined`: cut again in lining.
+ * - `lap`: cloth past the gusset's seam for snaps; `lined`: cut again in lining;
+ * - `short`: short legs in place of the gusset, the piece cut twice with a centre seam: { front, back (how far each reaches past
+ *   the centre between the legs), crotch (waist to waist between them), seatY, inseam }. The two inseams match;
+ * - `bust` { room, underY, gather }: the front `room` longer than the back over the bust, its side seam gathered between two notches.
+ *   `underY` is the level under the bust, `gather` where the notches start, x the back's side from the underarm to it.
+ *   The front's part above that level is kept as `suit.shelf`, for `bodysuitShelf`. Give it to both, the back's with no `room`;
+ * - `skirtY`: marks the line a skirt is sewn to. Stored as `skirtLine`, a quarter of the round.
  */
 export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
   return {
@@ -64,7 +70,7 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
       const lap = a.lap ?? 0
       points.lapCentre = P(0, seamY + lap)
       points.lapSide = P(a.edge, seamY + lap)
-      if (!(points.legFoot.y > points.legSide.y + 20)) throw new Error('bodysuit: the leg opening leaves no room above the crotch')
+      if (!a.short && !(points.legFoot.y > points.legSide.y + 20)) throw new Error('bodysuit: the leg opening leaves no room above the crotch')
 
       // Leg, from the crotch up to the side; side seam up to the underarm; armhole; shoulder; neck
       const [foot, top] = [points.legFoot, points.legSide]
@@ -78,11 +84,13 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
               .line(foot)
               .curve(P(foot.x, foot.y - rise * Math.min(0.9, a.bow * 5)), P(top.x - (top.x - foot.x) * 0.45, top.y + rise * 0.2), top)
           : bowed(Path, Point, foot, top, a.bow)
-      const down = (a.legY - a.waistY) / 3
+      // (short legs: the side runs on from the seat's level to the hem)
+      const sideFoot = a.short ? P(a.hipW, a.short.seatY) : points.legSide
+      const down = (sideFoot.y - a.waistY) / 3
       const up = (a.waistY - a.armY) / 3
       const side = new Path()
-        .move(points.legSide)
-        .curve(P(a.hipW - (a.hipW - a.waistW) * 0.35, a.legY - down), P(a.waistW, a.waistY + down), points.waistSide)
+        .move(sideFoot)
+        .curve(P(a.hipW - (a.hipW - a.waistW) * 0.35, sideFoot.y - down), P(a.waistW, a.waistY + down), points.waistSide)
         .curve(P(a.waistW, a.waistY - up), P(a.chestW - (a.chestW - a.waistW) * 0.15, a.armY + up), points.underarm)
       // The armhole: in from the shoulder's end, then down and out to the underarm
       const { path: armhole, at: armIn } = knitArmhole(sh, points.underarm, points.shoulder, a.armIn)
@@ -100,6 +108,17 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
 
       const edge = new Path().move(points.lapCentre).line(points.lapSide)
       if (lap > 0) edge.line(points.crotchSide)
+      if (a.bust) bustMarks(sh, a, side, armhole, neck, which)
+      if (a.skirtY) {
+        const at = side.intersectsY(a.skirtY)[0]
+        if (!at) throw new Error('bodysuit: the skirt line misses the side seam')
+        points.skirtSide = at
+        points.skirtCentre = P(0, a.skirtY)
+        paths.skirtLine = new Path().move(points.skirtCentre).line(at).addClass('mark dashed')
+        snippets.skirt = new Snippet('notch', at)
+      }
+      const stored = { side: side.length(), armhole: armhole.length(), neck: neck.length(), shoulder: points.shoulder.dist(points.neck), setIn: Math.max(0, a.fullTip - a.tipW), chest: a.chestW, waist: a.waistW, hip: a.hipW, ...(a.skirtY ? { skirtLine: points.skirtSide.x } : {}) }
+      if (a.short) return shortLeg(sh, a, { which, nr, label, side, armhole, neck, stored })
       const outline = edge.join(leg).join(side).join(armhole).line(points.neck).join(neck)
       paths.seam = outline.clone().close().addClass('fabric')
       if (sa) {
@@ -129,8 +148,110 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
         chest: a.chestW,
         waist: a.waistW,
         hip: a.hipW,
+        ...(a.skirtY ? { skirtLine: points.skirtSide.x } : {}),
       })
       title(macro, { at: P(a.waistW * 0.22, a.waistY - (a.waistY - a.armY) * 0.45), nr, title: label, scale: 0.5 })
+      return part
+    },
+  }
+}
+
+/** The gathering notches of a front longer than its back over the bust, on both, and the front's top for a shelf lining */
+function bustMarks({ points, snippets, Snippet, Path, store }, { bust }, side, armhole, neck, which) {
+  const under = side.intersectsY(bust.underY)[0]
+  if (!under) throw new Error('bodysuit: the level under the bust misses the side seam')
+  // Measured from the underarm down, and from under the bust up, the same on both pieces
+  const above = side.split(under)[1]
+  const short = above.length() - (bust.room ?? 0)
+  points.underBust = under
+  points.gatherTop = above.reverse().shiftAlong(short * bust.gather)
+  snippets.underBust = new Snippet('notch', under)
+  snippets.gatherTop = new Snippet('notch', points.gatherTop)
+  if (which !== 'front') return
+  const down = new Path().move(points.neckCentre).line(points.neckCentre.clone())
+  down.ops.pop()
+  store.set('suit.shelf', {
+    outline: new Path().move(new points.neck.constructor(0, bust.underY)).line(under).join(above).join(armhole).line(points.neck).join(neck),
+    width: under.x,
+    side: above.length(),
+    gathers: above.length() - short * bust.gather,
+  })
+}
+
+/** A panel with a short leg: down the centre, round between the legs, the inseam, the hem, and up the side */
+function shortLeg({ points, paths, Path, Point, store, sa, macro, part }, a, { which, nr, label, side, armhole, neck, stored }) {
+  const P = (x, y) => new Point(x, y)
+  const s = a.short
+  // From the waist down the centre and out `ext` between the legs, `d` below the waist
+  const seam = (ext, d, y = 0) => {
+    const h = Math.min(d * 0.45, ext * 1.6 + d * 0.12)
+    return new Path().move(P(0, y)).line(P(0, y + d - h)).curve(P(0, y + d - h * 0.32), P(-ext * 0.4, y + d), P(-ext, y + d))
+  }
+  // As deep as makes front and back together the wearer's length, both forks on one level
+  let [lo, hi] = [s.crotch * 0.1, s.crotch]
+  for (let i = 0; i < 40; i++) {
+    const d = (lo + hi) / 2
+    if (seam(s.front, d).length() + seam(s.back, d).length() < s.crotch) lo = d
+    else hi = d
+  }
+  const d = (lo + hi) / 2
+  const ext = s[which]
+  const forkY = a.waistY + d
+  const hemY = Math.max(forkY, s.seatY) + s.inseam
+  const taper = s.inseam * 0.12
+  const centre = seam(ext, d, a.waistY)
+  for (const k of ['crotchCentre', 'crotchSide', 'legFoot', 'legSide', 'lapCentre', 'lapSide']) delete points[k]
+  points.waistCentre = P(0, a.waistY)
+  points.fork = P(-ext, forkY)
+  points.hemInner = P(-ext + taper, hemY)
+  points.hemSide = P(a.hipW - taper, hemY)
+  points.seatSide = P(a.hipW, s.seatY)
+  const hem = new Path().move(points.hemInner).line(points.hemSide)
+  const legSide = new Path().move(points.hemSide).line(points.seatSide)
+  paths.seam = new Path().move(points.neckCentre).line(points.waistCentre).join(centre).line(points.hemInner).join(hem).join(legSide).join(side).join(armhole).line(points.neck).join(neck).close().addClass('fabric')
+  if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+  macro('grainline', { from: P(a.hipW * 0.45, hemY - 20), to: P(a.hipW * 0.45, a.waistY + 20) })
+  store.cutlist.setCut([{ cut: 2, from: 'fabric' }, ...(a.lined ? [{ cut: 2, from: 'lining' }] : [])])
+  store.set(`suit.${which}`, {
+    ...stored,
+    side: stored.side + legSide.length(),
+    centre: points.neckCentre.dist(points.waistCentre) + centre.length(),
+    crotch: centre.length(),
+    inseam: points.fork.dist(points.hemInner),
+    thigh: a.hipW + ext,
+    hem: hem.length(),
+  })
+  title(macro, { at: P(a.waistW * 0.22, a.waistY - (a.waistY - a.armY) * 0.45), nr, title: label, scale: 0.5 })
+  return part
+}
+
+/**
+ * A shelf lining behind a front with bust room (`bodysuitPanel`'s `bust`): the front's own top, down to the level under
+ * the bust, on the fold, gathered into the side seam with it. Its lower edge takes an elastic round under the bust.
+ */
+export function bodysuitShelfPart({ name, after, nr, label, enabled = () => true }) {
+  return {
+    name,
+    after,
+    draft: ({ points, paths, Path, Point, snippets, Snippet, store, sa, macro, options, part }) => {
+      if (!enabled(options)) return part.hide()
+      const s = store.get('suit.shelf')
+      const copy = new Path()
+      for (const op of s.outline.ops) op.type === 'move' ? copy.move(op.to.clone()) : op.type === 'line' ? copy.line(op.to.clone()) : copy.curve(op.cp1.clone(), op.cp2.clone(), op.to.clone())
+      points.underCentre = copy.start()
+      points.neckCentre = copy.end()
+      points.underSide = copy.ops[1].to
+      points.underarm = copy.ops[2].to // (the side is one curve: see bodysuitPanel)
+      paths.seam = copy.clone().close().addClass('fabric')
+      if (sa) {
+        const o = copy.offset(sa)
+        paths.sa = new Path().move(points.underCentre).line(o.start()).join(o).line(points.neckCentre).addClass('fabric sa')
+      }
+      snippets.underBust = new Snippet('notch', points.underSide)
+      macro('cutonfold', { from: points.neckCentre, to: points.underCentre, grainline: true })
+      store.cutlist.setCut({ cut: 1, from: 'lining', onFold: true })
+      const tall = points.underCentre.y - points.neckCentre.y
+      title(macro, { at: new Point(s.width * 0.25, points.neckCentre.y + tall * 0.45), nr, title: label, scale: 0.4 })
       return part
     },
   }
@@ -140,12 +261,13 @@ export function bodysuitPanelPart({ name, after, which, nr, label, args }) {
  * The gusset, on the fold at the centre: `length` from the front's seam (half as wide as `front`) to the
  * back's (`back`), its sides hollowed. `lap`: cloth past the front seam, for snaps. Cut again in lining.
  */
-export function bodysuitGussetPart({ name, after, nr, label, args }) {
+export function bodysuitGussetPart({ name, after, nr, label, enabled = () => true, args }) {
   return {
     name,
     after,
     draft: (sh) => {
-      const { points, paths, Path, Point, snippets, Snippet, store, sa, macro, part } = sh
+      const { points, paths, Path, Point, snippets, Snippet, store, sa, macro, options, part } = sh
+      if (!enabled(options)) return part.hide()
       const { length, front, back, lap = 0 } = args(sh)
       const P = (x, y) => new Point(x, y)
       points.frontCentre = P(0, 0)

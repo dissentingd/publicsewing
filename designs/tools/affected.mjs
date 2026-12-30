@@ -27,7 +27,7 @@ export const QUICK = ['babies', 'brief', 'categories', 'construction-records', '
 // Go over designs through only(): run for the affected ones
 export const SUBSET = ['band-room', 'before-you-sew', 'button-marks', 'collar-opening', 'cuff-length', 'cut-labels', 'declared-measurements', 'easy-armhole', 'export', 'fastenings', 'fit-bodice', 'fit-jacket', 'fit-options', 'fit-princess', 'fit-seams', 'fold', 'grade', 'knit-neck', 'leg-stance', 'lining', 'lining-ease', 'pattern-map', 'piece-grain', 'pocket-clearance', 'put-on', 'put-on-yoke', 'self-crossing', 'shoulder-pad', 'sleeve-angle', 'sleeve-pieces', 'sway-back', 'thigh-room', 'tiled-pdf', 'variants']
 // Run when their subject changes: a block, a listing, one design's map
-export const SPECIAL = { 'bella-block': ['blocks/bella.mjs'], 'bibi-block': ['blocks/bibi.mjs'], 'noble-block': ['blocks/noble.mjs'], rib: ['lib/rib.mjs'], 'freesewing-designs': ['freesewing.yaml'], 'infant-safety': ['freesewing.yaml', 'safety/', 'lib/baby-limits.mjs', 'sizes/babies.mjs'], 'chore-coat-pattern-map': [] }
+export const SPECIAL = { 'bella-block': ['blocks/bella.mjs'], 'bibi-block': ['blocks/bibi.mjs'], 'noble-block': ['blocks/noble.mjs'], 'sloping-shoulders': ['blocks/sloping.mjs', 'blocks/bella.mjs', 'blocks/noble.mjs'], rib: ['lib/rib.mjs'], 'freesewing-designs': ['freesewing.yaml'], 'infant-safety': ['freesewing.yaml', 'safety/', 'lib/baby-limits.mjs', 'sizes/babies.mjs'], 'chore-coat-pattern-map': [] }
 // Long, over things that aren't our designs: every machine takes a part, through share()
 export const SHARED = ['freesewing-designs']
 export const testFiles = () => readdirSync(join(root, 'test')).filter((f) => f.endsWith('.test.mjs')).map((f) => f.slice(0, -9))

@@ -111,7 +111,7 @@ import { draftJeanLeg, jeanPiecePart, jeanBandPart } from './jeans.mjs'
 import { draftCapeBase, draftJacketCapeBase, draftCapeLayout, draftDolmanLayout, capePart } from './cape.mjs'
 import { draftKiltLayout, kiltApronPart, kiltPleatsPart } from './kilt.mjs'
 import { hatPart } from './hat.mjs'
-import { bodysuitPanelPart, bodysuitGussetPart, bodysuitSleevePart } from './bodysuit.mjs'
+import { bodysuitPanelPart, bodysuitGussetPart, bodysuitSleevePart, bodysuitShelfPart } from './bodysuit.mjs'
 import { markStormFlap, stormFlapPart } from './storm-flap.mjs'
 import { markOverYoke, overYokePart } from './over-yoke.mjs'
 import { dungareeSkirtPart, dungareeBibPart } from './dungaree-dress.mjs'
@@ -297,7 +297,7 @@ const factories = {
   // A close knit dress's back, front or side panel (`which`), shaped by its seams (lib/knit-dress.mjs); sizes in `let`
   knitDressPanel: (p, ctx) => knitDressPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A flared knit skirt's quarter, cut twice on the fold (lib/knit-skirt.mjs): `waist`, `seat`, `depth`, `hem`, `length`
-  knitSkirt: (p, ctx) => knitSkirtPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  knitSkirt: (p, ctx) => knitSkirtPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), size: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // Baby dungarees' front or back (`side`), bib or straps and all, and its facing (lib/baby-dungarees.mjs); sizes in `let`
   babyDungareeBody: (p, ctx) => babyDungareeBodyPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   babyDungareeFacing: (p, ctx) => babyDungareeFacingPart({ name: p.name, after: ctx.after(p), side: p.side, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
@@ -307,7 +307,9 @@ const factories = {
   snowsuitSleeve: (p, ctx) => snowsuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A close one-piece in stretch knit (lib/bodysuit.mjs): its front or back (`which`), gusset and sleeve; sizes in `let`
   bodysuitPanel: (p, ctx) => bodysuitPanelPart({ name: p.name, after: ctx.after(p), which: p.which, nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
-  bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  bodysuitGusset: (p, ctx) => bodysuitGussetPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
+  // The shelf lining behind a front with bust room
+  bodysuitShelf: (p, ctx) => bodysuitShelfPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if) }),
   bodysuitSleeve: (p, ctx) => bodysuitSleevePart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, enabled: enabledBy(p.if), args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
   // A wrapped robe's back and front, sleeves and collar in one with them, and its facing (lib/robe.mjs); sizes in `let`
   robeBack: (p, ctx) => robeBackPart({ name: p.name, after: ctx.after(p), nr: p.nr, label: p.label, args: (sh) => evalMap(p.let, lookupIn(sh, ctx.block, {}), {}) }),
@@ -759,7 +761,7 @@ function lookupIn(sh, block, local) {
       // `in` first: reading a missing name logs a FreeSewing warning
       if (head in measurements && measurements[head] !== undefined) return measurements[head]
       if (head in options && options[head] !== undefined) return options[head]
-    } else if (head === 'coat' || head === 'blouse' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'corset' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans' || head === 'peasant') return store.get(name)
+    } else if (head === 'coat' || head === 'blouse' || head === 'trousers' || head === 'knickers' || head === 'skirt' || head === 'kilt' || head === 'suit' || head === 'polygon' || head === 'corset' || head === 'yoke' || head === 'rib' || head === 'knit' || head === 'bodice' || head === 'jeans' || head === 'peasant' || head === 'jacket') return store.get(name)
     // A value the block stores under its own name (Bibi's `neckSizeBack`): `block.<key>`
     else if (head === 'block') return store.get(rest.join('.'))
     else {

@@ -15,6 +15,7 @@
 | Back neck | widened 5% of neck, lowered 5% of back neck-to-waist | `neckWiden`, `backNeckDepth` | Follows the shoulder of the front |
 | Crossing fronts | each reaches 25% of waist past centre front | `wrapOverlap` | Coverage when tied |
 | Sleeves | Bella's fitted sleeve | `sleeves` | Can be omitted for a bound armhole |
+| Sleeve shape | straight | `sleeveShape` (`straight`, `elbow`), `elbowBend`, `elbowDart` | Bent, with a small dart at the elbow (below) |
 | Skirt | A-line, 50% of waist-to-floor, 6% seat ease, 8% seat flare at the side | `skirtLength`, `seatEase`, `hemFlare` | Knee area length and walking room |
 | Ties | 120% of waist long, 20% of waist-to-seat wide, folded in half | `tieLength`, `tieWidth` | Enough length to wrap and tie |
 
@@ -51,4 +52,8 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 2. A and N: sew the shoulder seams and finish the front diagonals and the back neckline.
 3. W: join each skirt front (3) to its bodice front, and the skirt back (4) to the back.
 4. B and T: sew one side seam with a reinforced opening at the waist for the inner tie, then the other; fold the ties (5) along their marked middle, sew and turn them, and attach them to the two front waist tips.
-5. C, F, E and H: set the sleeves (6) if selected, otherwise bind the armholes; finish the overlapping skirt fronts and hem.
+5. C, F, E and H: set the sleeves (6) if selected, otherwise bind the armholes (on a bent sleeve first sew the elbow dart (D) and press it toward the hem, and match the front edge's notch to it when closing the sleeve); finish the overlapping skirt fronts and hem.
+
+## Bent sleeve (2026-12-29)
+
+The sleeve can bend at the elbow, off by default: `sleeveShape: elbow`, with `elbowBend` 6 degrees and `elbowDart` 34% of the sleeve's width there. It's the fitted dress's: see [its brief](../fitted-dress/BRIEF.md) for how it turns, and its source. Not draped or sewn.

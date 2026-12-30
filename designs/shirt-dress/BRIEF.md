@@ -69,3 +69,7 @@ Proposed making-up order for this unsewn draft. Letters are the seam codes on th
 ## Checks
 
 `test/shirt-dress.test.mjs`: the coat checks at every size, plus the skirt's tops against the bodice, its side seams, the button stands in line, the skirt round the seat, and the back's fullness kept out of the side seam and armhole.
+
+## Collar curves (2026-12-29)
+
+The stand and collar now curve as [the dress shirt's](../dress-shirt/BRIEF.md) do: `standCurve` 6 degrees brings the stand in toward the neck, and `fallCurve` 18 degrees lets the collar fall over it. They were held at the shirt's first, nearly straight draft. Checked by their lengths only: not draped or sewn.

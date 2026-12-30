@@ -34,6 +34,16 @@ options:
   frontLegCurve: { pct: 11, min: 3, max: 18, menu: style, title: Front leg curve, description: "How far the front leg opening curves in, as a share of its length." } # guided by the source
   backCoverage: { pct: 4, min: -8, max: 12, menu: style, title: Back coverage, description: "How far the back leg opening curves out over the seat, as a share of its length. Below zero it curves in." } # guided by the source
   crotchWidth: { pct: 3.6, min: 2.6, max: 5, of: seat, menu: fit, title: Crotch width, description: "Half the gusset's width at its front seam, as a share of the seat. The back seam is wider." } # guided by the source
+  # Bust support, after Joseph-Armstrong's lined maillot: more length over the bust, gathered into the sides, and a shelf lining. The numbers are ours
+  bustSupport: { bool: false, menu: fit, title: Bust support, description: "Shapes the front over the bust, gathered into the side seams, with a shelf lining held by elastic under it. For a fuller bust." }
+  bustRoom: { pct: 25, min: 0, max: 50, menu: fit, title: Bust room, description: "How much longer the front is over the bust, as a share of the difference between bust and under bust. With bust support only." }
+  # Short legs, after her short-legged suit, and a skirt over it, after her skirted one; the numbers are ours
+  swimLegs: { dflt: cut, list: [cut, short], menu: style }
+  shortInseam: { pct: 14, min: 6, max: 60, menu: style, title: Short leg length, description: "How far the short legs reach down the thigh, as a share of the way from its top to the knee." }
+  swimSkirt: { bool: false, menu: style, title: Skirt, description: "A short flared skirt sewn on below the waist, over the suit." }
+  skirtDrop: { pct: 40, min: 0, max: 80, menu: style, title: Skirt from, description: "Where the skirt is sewn on, as a share of the way from the waist down to the top of a cut-away leg." }
+  swimSkirtLength: { pct: 62, min: 52, max: 100, of: waistToKnee, menu: style, title: Skirt length, description: "From the waist to the skirt's hem, as a share of waist to knee." }
+  swimSkirtFlare: { pct: 28, min: 5, max: 90, menu: style, title: Skirt flare, description: "How much wider than your hips the skirt's hem is." }
   # Finish
   frontLining: { bool: true, menu: construction, title: Front lining, description: "Cut the front again in swimwear lining. The gusset always is." }
   elasticStretch: { pct: 10, min: 0, max: 20, menu: construction, title: Elastic stretch, description: "How much shorter each elastic is cut than the edge it's sewn to." } # ours
@@ -44,8 +54,8 @@ pieces:
     which: back
     nr: 2
     label: back
-    options: [chestEase, waistEase, seatEase, bodyLength, crotchEase, armholeDrop, neckWidth, strapWidth, backNeckDepth, legCut, backCoverage, crotchWidth]
-    measurements: [chest, waist, seat, neck, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToUpperLeg, waistToSeat, crossSeam]
+    options: [chestEase, waistEase, seatEase, bodyLength, crotchEase, armholeDrop, neckWidth, strapWidth, backNeckDepth, legCut, backCoverage, crotchWidth, bustSupport, swimLegs, shortInseam, swimSkirt, skirtDrop]
+    measurements: [chest, waist, seat, neck, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToUpperLeg, waistToSeat, crossSeam, waistToKnee, underbust, waistToUnderbust]
     let:
       waistY: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
       armY: waistY - waistToArmpit * (1 - armholeDrop)
@@ -60,13 +70,17 @@ pieces:
       _cut: min(waistToUpperLeg * legCut, crossSeam * (1 + crotchEase) * 0.266)
       legY: waistY + _cut
       _down: min(1, _cut / waistToSeat)
-      hipW: (waist + (seat - waist) * _down) * (1 + seatEase) / 4
+      hipW: "if(swimLegs == 'short', seat, waist + (seat - waist) * _down) * (1 + seatEase) / 4"
       armIn: 0.12
       neckY: armY * backNeckDepth
       napeY: neck * 0.05
       crotch: crossSeam * (1 + crotchEase) * 0.45
       edge: seat * crotchWidth * 1.75
       square: waistToUpperLeg * 0
+      bust: { if: bustSupport, underY: waistY - waistToUnderbust, gather: 0.2 }
+      # Short legs: the front and back reach past the centre and join between the legs, with no gusset
+      short: { if: swimLegs == 'short', front: seat * 0.035, back: seat * 0.075, crotch: crossSeam * (1 + crotchEase), seatY: waistY + waistToSeat, inseam: "max(20, (waistToKnee - waistToUpperLeg) * shortInseam)" }
+      skirtY: "if(swimSkirt, waistY + _cut * skirtDrop, 0)"
       bow: -backCoverage
       lined: "false"
   front:
@@ -75,11 +89,13 @@ pieces:
     after: back
     nr: 1
     label: front
-    options: [chestEase, waistEase, seatEase, bodyLength, crotchEase, armholeDrop, neckWidth, strapWidth, frontNeckDepth, legCut, frontLegCurve, crotchWidth, frontLining]
-    measurements: [chest, waist, seat, neck, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToUpperLeg, waistToSeat, crossSeam]
+    options: [chestEase, waistEase, seatEase, bodyLength, crotchEase, armholeDrop, neckWidth, strapWidth, frontNeckDepth, legCut, frontLegCurve, crotchWidth, frontLining, bustSupport, bustRoom, swimLegs, shortInseam, swimSkirt, skirtDrop]
+    measurements: [chest, waist, seat, neck, shoulderToShoulder, hpsToWaistBack, hpsToWaistFront, waistToArmpit, waistToUpperLeg, waistToSeat, crossSeam, waistToKnee, underbust, waistToUnderbust]
     let:
-      waistY: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
-      armY: waistY - waistToArmpit * (1 - armholeDrop)
+      _room: "if(bustSupport, max(0, chest - underbust) * bustRoom, 0)" # the front's extra length, over the bust
+      _long: (hpsToWaistBack + hpsToWaistFront) / 2 * (1 + bodyLength)
+      waistY: _long + _room
+      armY: _long - waistToArmpit * (1 - armholeDrop)
       neckW: neck * neckWidth
       fullTip: shoulderToShoulder / 2
       slope: (fullTip - neckW) * 0.23 # a 13 degree shoulder
@@ -91,13 +107,17 @@ pieces:
       _cut: min(waistToUpperLeg * legCut, crossSeam * (1 + crotchEase) * 0.266)
       legY: waistY + _cut
       _down: min(1, _cut / waistToSeat)
-      hipW: (waist + (seat - waist) * _down) * (1 + seatEase) / 4
+      hipW: "if(swimLegs == 'short', seat, waist + (seat - waist) * _down) * (1 + seatEase) / 4"
       armIn: 0.12
       neckY: armY * frontNeckDepth
       napeY: neck * 0.05
       crotch: crossSeam * (1 + crotchEase) * 0.36
       edge: seat * crotchWidth
       square: waistToUpperLeg * 0.07
+      bust: { if: bustSupport, room: _room, underY: waistY - waistToUnderbust, gather: 0.2 }
+      # Short legs: the front and back reach past the centre and join between the legs, with no gusset
+      short: { if: swimLegs == 'short', front: seat * 0.035, back: seat * 0.075, crotch: crossSeam * (1 + crotchEase), seatY: waistY + waistToSeat, inseam: "max(20, (waistToKnee - waistToUpperLeg) * shortInseam)" }
+      skirtY: "if(swimSkirt, waistY + _cut * skirtDrop, 0)"
       bow: frontLegCurve
       lined: frontLining
   gusset:
@@ -105,7 +125,8 @@ pieces:
     after: [back, front]
     nr: 3
     label: gusset
-    options: [crotchEase, crotchWidth]
+    if: swimLegs == 'cut'
+    options: [crotchEase, crotchWidth, swimLegs]
     measurements: [crossSeam, seat]
     let:
       length: crossSeam * (1 + crotchEase) * 0.19
@@ -145,12 +166,62 @@ pieces:
     label: legElastic
     material: elastic
     cut: 2
-    options: [elasticStretch]
+    if: swimLegs == 'cut'
+    options: [elasticStretch, swimLegs]
     let:
       l: (suit.front.leg + suit.gusset.side + suit.back.leg) * (1 - elasticStretch)
       w: chest * 0.0105
     points: [[0, 0], [l, 0], [l, w], [0, w]]
     allowance: [0, 1, 0, 1]
+
+  shelf:
+    part: bodysuitShelf
+    after: front
+    nr: 7
+    label: shelfLining
+    if: bustSupport
+    options: [bustSupport]
+  shelfElastic:
+    part: polygon
+    after: shelf
+    nr: 8
+    label: underBustElastic
+    material: elastic
+    if: bustSupport
+    options: [bustSupport, elasticStretch]
+    measurements: [chest, underbust]
+    # Shorter than its edge, but never so short that it stretches by more than half to go round the front of the body
+    let: { l: "min(2 * suit.shelf.width, max(2 * suit.shelf.width * (1 - elasticStretch), underbust / 3))", w: chest * 0.018 }
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [0, 1, 0, 1]
+  shortLegElastic:
+    part: polygon
+    after: gusset
+    nr: 9
+    label: legElastic
+    material: elastic
+    cut: 2
+    if: swimLegs == 'short'
+    options: [elasticStretch, swimLegs]
+    measurements: [chest]
+    let: { l: (suit.front.hem + suit.back.hem) * (1 - elasticStretch / 2), w: chest * 0.0105 } # a gentler hold than a cut-away leg's
+    points: [[0, 0], [l, 0], [l, w], [0, w]]
+    allowance: [0, 1, 0, 1]
+  skirt:
+    part: knitSkirt
+    after: [back, front]
+    nr: 10
+    label: skirtPanel
+    if: swimSkirt
+    options: [swimSkirt, skirtDrop, swimSkirtLength, swimSkirtFlare, legCut, crotchEase]
+    measurements: [seat, waistToSeat, waistToKnee, waistToUpperLeg, crossSeam]
+    let:
+      _down: min(waistToUpperLeg * legCut, crossSeam * (1 + crotchEase) * 0.266) * skirtDrop # the line it's sewn to
+      hem: seat * (1 + swimSkirtFlare) / 4
+      seat: seat / 4 # it isn't stretched: it hangs from the line
+      waist: suit.front.skirtLine
+      depth: waistToSeat - _down
+      length: max(waistToKnee * swimSkirtLength, waistToUpperLeg * 1.08) - _down # always past the top of the legs
 
 # The same pattern with other options, shown on its page after the pattern tool
 variants:
@@ -163,16 +234,35 @@ variants:
     description: "A back scooped below the underarms, narrower straps and a higher-cut leg."
     options: { backNeckDepth: 1.25, strapWidth: 0.07, legCut: 0.3 }
 
+  supported:
+    name: With bust support
+    description: "A front shaped over the bust, gathered into the side seams, and a shelf lining inside with elastic under the bust."
+    options: { bustSupport: true, frontNeckDepth: 0.65, strapWidth: 0.13 }
+  short-leg:
+    name: Short legs
+    description: "Close legs to the top of the thigh in place of the cut-away ones, with seams down the centre front and back."
+    options: { swimLegs: short, frontNeckDepth: 0.65, backNeckDepth: 0.8 }
+  skirted:
+    name: Skirted
+    description: "The same suit with a short flared skirt sewn on below the waist, covering the hips."
+    options: { swimSkirt: true, strapWidth: 0.13 }
+
 patternMap:
-  pieces: { front: 1, back: 2, gusset: 3, neckElastic: 4, armElastic: 5, legElastic: 6 }
+  pieces: { front: 1, back: 2, gusset: 3, neckElastic: 4, armElastic: 5, legElastic: 6, shelf: 7, shelfElastic: 8, shortLegElastic: 9, skirt: 10 }
   stitches:
     SS: { name: stretch seam, key: "narrow zigzag or overlock; let it give with the knit" }
     EL: { name: elastic edge, key: "zigzag the elastic to the wrong side, stretching it to fit; turn it in and zigzag again" }
   codes:
     A: { name: shoulder, stitch: SS, at: [{ part: front, between: [neck, shoulder] }, { part: back, between: [neck, shoulder] }] }
     B: { name: side seam, stitch: SS, at: [{ part: front, between: [underarm, waistSide] }, { part: back, between: [underarm, waistSide] }] }
-    G: { name: front to gusset, stitch: SS, at: [{ part: front, between: [crotchCentre, crotchSide] }, { part: gusset, between: [frontCentre, frontSide] }] }
-    K: { name: back to gusset, stitch: SS, at: [{ part: back, between: [crotchCentre, crotchSide] }, { part: gusset, between: [backCentre, backSide] }] }
+    G: { name: front to gusset, stitch: SS, at: [{ part: front, between: [crotchCentre, crotchSide], optional: true }, { part: gusset, between: [frontCentre, frontSide], optional: true }] }
+    K: { name: back to gusset, stitch: SS, at: [{ part: back, between: [crotchCentre, crotchSide], optional: true }, { part: gusset, between: [backCentre, backSide], optional: true }] }
     N: { name: neck edge and elastic, stitch: EL, at: [{ part: front, between: [neck, neckCentre] }, { part: back, between: [neck, neckCentre] }] }
     C: { name: armhole edge and elastic, stitch: EL, at: [{ part: front, between: [shoulder, underarm] }, { part: back, between: [shoulder, underarm] }] }
-    L: { name: leg edge and elastic, stitch: EL, at: [{ part: front, between: [legFoot, legSide] }, { part: back, between: [crotchSide, legSide] }, { part: gusset, between: [backSide, frontSide] }] }
+    L: { name: leg edge and elastic, stitch: EL, at: [{ part: front, between: [legFoot, legSide], optional: true }, { part: back, between: [crotchSide, legSide], optional: true }, { part: gusset, between: [backSide, frontSide], optional: true }, { part: front, between: [hemInner, hemSide], optional: true }, { part: back, between: [hemInner, hemSide], optional: true }] }
+    F: { name: gathers over the bust, into the side seam, stitch: SS, at: [{ part: front, between: [gatherTop, underBust], optional: true }] }
+    U: { name: elastic under the bust, stitch: EL, at: [{ part: shelf, between: [underCentre, underSide], optional: true }] }
+    R: { name: "centre front and back seams, with short legs", stitch: SS, at: [{ part: front, between: [neckCentre, waistCentre], optional: true }, { part: back, between: [neckCentre, waistCentre], optional: true }] }
+    I: { name: inseam, stitch: SS, at: [{ part: front, between: [fork, hemInner], optional: true }, { part: back, between: [fork, hemInner], optional: true }] }
+    J: { name: skirt, stitch: SS, at: [{ part: front, between: [skirtCentre, skirtSide], optional: true }, { part: back, between: [skirtCentre, skirtSide], optional: true }, { part: skirt, between: [waistFold, waistSide], optional: true }] }
+    H: { name: skirt sides, stitch: SS, at: [{ part: skirt, between: [waistSide, hemSide], optional: true }] }

@@ -345,7 +345,7 @@ elements:
   underwear-knit:
     { name: Knit underwear (briefs, pouch, elastic edges), group: knit, status: gap, freesewing: [bruce, uma, umbra] }
   swimwear-knit:
-    { name: "Swim and sports knit (lining, elastic edges, gusset)", group: knit, status: covered, lib: [bodysuitPanel, bodysuitGusset], seen: [swimsuit, bodysuit], freesewing: [bee, sabrina], note: "No cups or bust shaping" }
+    { name: "Swim and sports knit (lining, elastic edges, gusset)", group: knit, status: covered, lib: [bodysuitPanel, bodysuitGusset, bodysuitShelf], seen: [swimsuit, bodysuit], freesewing: [bee, sabrina], note: "Bust room and a shelf lining; no cups" }
 
   # --- Special construction ---
   corsetry:
