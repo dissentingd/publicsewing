@@ -2,12 +2,16 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Bathrobe } from '../bathrobe/src/index.mjs'
 import { sets, checkClean, near } from './coat-checks.mjs'
+import { checkCutLines, checkGusset } from './gusset-checks.mjs'
 
 const variants = {
   default: {},
   short: { robeLength: 0.32, sleeveLength: 0.6 },
   close: { chestEase: 0.12, bicepsEase: 0.25, underarmDrop: 0.02, sleeveAngle: 38, overlap: 0.05, collarWidth: 0.16, lapelWidth: 0.06, collarStart: 0.05, collarLean: 0, hemFlare: 0, pockets: false },
   loose: { chestEase: 0.45, bicepsEase: 0.9, underarmDrop: 0.14, sleeveAngle: 12, overlap: 0.14, collarWidth: 0.36, lapelWidth: 0.24, collarStart: 0.55, collarLean: 30, hemFlare: 0.08, robeLength: 0.92, sleeveWidth: 1.15, facingWidth: 0.2 },
+  gusset: { gusset: true },
+  closeGusset: { gusset: true, gussetSize: 0.11, gussetOpening: 1.5, chestEase: 0.12, bicepsEase: 0.25, underarmDrop: 0.02, sleeveAngle: 38, pockets: false },
+  looseGusset: { gusset: true, gussetSize: 0.05, gussetOpening: 0.9, chestEase: 0.45, bicepsEase: 0.9, underarmDrop: 0.14, sleeveAngle: 12, sleeveWidth: 1.15, hemFlare: 0.08 },
 }
 
 for (const [v, options] of Object.entries(variants)) {
@@ -62,6 +66,14 @@ for (const [v, options] of Object.entries(variants)) {
       assert.ok(P('back').underarm.y > m.hpsToWaistBack - m.waistToArmpit && P('back').underarm.y < waistY, 'underarm level')
       // It reaches from the shoulder point as far down the arm as asked
       near(P('back').shoulderTip.dist(P('back').cuffOver), m.shoulderToWrist * o.sleeveLength, 1, 'sleeve length')
+
+      // No loops where the collar meets the shoulder, or under the arm
+      // (with everything at its loosest on a small child, the notch there is narrower than its two allowances)
+      checkCutLines(v === 'loose' ? [part('back')] : [part('back'), part('front'), part('facing')])
+      // The gusset and its slits, clear of the facing too
+      if (checkGusset(pattern, 'coat.gusset', [part('back'), part('front')])) {
+        assert.ok(P('front').gussetTip.x > P('facing').facingHem.x + 10, 'the slit is clear of the facing')
+      }
 
       // The collar's outer edge is longer than the neck it falls over, so it lies down
       assert.ok(along('front', 'collarOuter', 'lapelPoint') > 0.9 * P('front').collarNeck.dist(P('front').neckPoint), 'collar edge')

@@ -7,7 +7,18 @@ extends: ../templates/yoke.yaml
 # The sleeves are cut in one with the bodice, not separate sleeve pieces.
 patternMap:
   merge: true
-  codes: { C: null, F: null, W: null }
+  pieces: { gusset: 9 }
+  codes:
+    C: null
+    F: null
+    W: null
+    G:
+      name: underarm gusset, set into the slits
+      stitch: SS
+      at:
+        - { part: frontYoke, path: gussetSeam, along: 0.25, optional: true }
+        - { part: backYoke, path: gussetSeam, along: 0.25, optional: true }
+        - { part: gusset, between: [c0, c1], optional: true }
 
 about:
   id: kimono-dress
@@ -30,6 +41,11 @@ options:
   kimonoAngle: { deg: 25, min: 15, max: 45, menu: style } # the overarm below level
   kimonoDepth: { pct: 9, min: 3, max: 16, of: chest, menu: fit } # the underarm's start below the armhole
   bicepsEase: { pct: 45, min: 25, max: 90, menu: fit } # roomy: no gusset, so the arm has to lift in it
+  # Pivnick's fitted kimono with a gusset (pp. 183-191), its lines "as long or as short as desired"; sizes ours
+  gusset: { bool: false, menu: style, title: Close sleeve with a gusset, description: "The sleeve cut close, with a diamond set into a slit under each arm so the arm can still lift." }
+  gussetSize: { pct: 9, min: 5, max: 11, of: chest, menu: fit, title: Gusset size, description: "Each side of the underarm gusset, as a share of the chest. Used with the gusset only." }
+  gussetOpening: { pct: 120, min: 90, max: 150, menu: fit, title: Gusset opening, description: "The gusset from the side seam to the sleeve's seam, as a share of its side. More lets the arm lift further. Used with the gusset only." }
+  kimonoHem: { pct: 105, min: 90, max: 140, of: biceps, menu: fit, title: Close sleeve's end, description: "Round the sleeve's end, as a share of the upper arm. Used with the gusset only." }
   waistShaping: { pct: 2, min: 0, max: 5, of: chest, menu: fit, description: "How far the bodice's side seams come in at the waist, as a share of the chest." }
   # Ours, as the shirtwaist dress's: the waist is shaped from the chest alone, too small for a waist as big
   waistRoom: { pct: 5, min: 2, max: 20, of: waist, menu: fit, title: Least waist ease, description: "The least room at the waist, as a share of the wearer's own. Most figures have more; it lets the side seams out on a full waist." }
@@ -50,3 +66,23 @@ pieces:
   frontYoke: { name: frontBodice, part: yokePiece, after: [backBase, frontBase], side: front, piece: yoke, nr: 3, label: frontBodice, cut: 1 }
   backYoke: { name: backBodice, part: yokePiece, after: [backBase, frontBase], side: back, piece: yoke, nr: 4, label: backBodice, cut: 1 }
   neckBand: { name: collar, part: neckBand, after: [backBase, frontBase], nr: 8 }
+  # On the bias (p. 189). The corners at the back's slit, the sleeve's seam, the front's slit and the side seam
+  gusset:
+    part: polygon
+    after: [backBase, frontBase]
+    if: gusset
+    nr: 9
+    label: armGusset
+    cut: 2
+    let:
+      w: yoke.gusset.open / 2
+      h: yoke.gusset.across / 2
+    points: [[0, 0 - h], [w, 0], [0, h], [0 - w, 0]]
+    grain: [[0 - h * 0.3, h * 0.3], [h * 0.3, 0 - h * 0.3]]
+
+# The same pattern with other options, shown on its page after the pattern tool
+variants:
+  closer:
+    name: Close sleeves
+    description: "Closer, longer sleeves, to between the elbow and the wrist, with a diamond gusset set in under each arm so it can still lift."
+    options: { gusset: true, kimonoLength: 0.72, kimonoAngle: 42, kimonoDepth: 0.04 }

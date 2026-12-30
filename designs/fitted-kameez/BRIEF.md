@@ -87,6 +87,10 @@ limits are our own.
 The following order is a proposed method for this unsewn draft. Letters are the seam and placement codes on the pattern pieces; numbers are the pieces.
 1. CB and D: with `fitSway`, first sew the centre back seam; the back is on the fold otherwise. Sew the waist darts on the front (1) and back (2) through their lower points, and the front bust darts.
 2. L, A and N: cut and face or bind the neck slit, sew the shoulders, and bind the neck.
-3. C: set the sleeves (3) in flat.
+3. C: set the sleeves (3) in flat (on a bent sleeve first sew the elbow dart (D) and press it toward the hem, and match the front edge's notch to it when closing the sleeve).
 4. B and Z: sew the right side seam from the sleeve's hem to the slit's notch; sew the left from the zip's notch to the slit's, and from the sleeve's hem to just below the armhole. Set the zip.
 5. SL and H: finish the slits, then hem the kameez and the sleeves.
+
+## Bent sleeve (2026-12-29)
+
+A long sleeve can bend at the elbow, off by default: `sleeveShape: elbow`, with `elbowBend` 6 degrees and `elbowDart` 34% of the sleeve's width there. It's the fitted dress's: see [its brief](../fitted-dress/BRIEF.md) for how it turns, and its source. Not draped or sewn.

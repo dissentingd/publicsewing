@@ -77,3 +77,7 @@ Proposed making-up order for this unsewn draft; Pivnick gives none:
 3. Gather the sleeve caps into the C armholes, then close the F sleeve underarm and B body side seams.
 4. Gather each sleeve's W lower edge into its binding.
 5. Finish the H dress hem and make the sash. Work the back buttonholes and attach buttons opposite.
+
+## Collar curve (2026-12-29)
+
+The square turn-down collar's outer edge was no longer than its neck edge, so it stood up instead of falling over its seam. It now turns `fallCurve` 20 degrees from CB to the front, as [the shift dress's](../shift-dress/BRIEF.md) does. The `flat-collar` variant is as it was. Checked by its lengths only: not draped or sewn. Inspired by Winifred Aldrich, *Metric Pattern Cutting for Women's Wear*, 6th ed. (Wiley, 2015), in copyright: the method only.

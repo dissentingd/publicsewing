@@ -8,5 +8,6 @@ steps:
   - { order: 4, action: make ticket welt pocket, placements: [P17], stitches: [SS], whenAny: [ticketPocket] }
   - { order: 5, action: join shoulder and overarm seams, seams: [A], stitches: [SS] }
   - { order: 6, action: join side and underarm seams, seams: [B], stitches: [SS] }
-  - { order: 7, action: attach collar and facings, seams: [D, E], stitches: [SS] }
-  - { order: 8, action: finish hems and front fastening, seams: [H], placements: [BH], stitches: [HS, BH] }
+  - { order: 7, action: set in underarm gussets, pieces: [7], seams: [G], stitches: [SS], whenAny: [gusset] }
+  - { order: 8, action: attach collar and facings, seams: [D, E], stitches: [SS] }
+  - { order: 9, action: finish hems and front fastening, seams: [H], placements: [BH], stitches: [HS, BH] }

@@ -57,5 +57,9 @@ The following order is a proposed method for this unsewn draft. Letters are the 
 1. D: sew the front (1) bust darts and the front and back (2) waist darts.
 2. O: fit the two back edges, cut a facing to follow each centre back edge, and pin a loop at each marked button position on one of them; sew and turn the facings.
 3. A and N: sew the shoulder seams and finish the neckline with a facing or binding.
-4. C and B: sew in the sleeves (3), then close the side and sleeve seams; for the sleeveless variant, finish the armholes instead.
+4. C and B: sew in the sleeves (3) (on a bent sleeve first sew the elbow dart (D) and press it toward the hem, and match the front edge's notch to it when closing the sleeve), then close the side and sleeve seams; for the sleeveless variant, finish the armholes instead.
 5. H: sew the buttons to the other back at the marks, then hem the blouse and sleeves.
+
+## Bent sleeve (2026-12-29)
+
+A long sleeve can bend at the elbow, off by default: `sleeveShape: elbow`, with `elbowBend` 6 degrees and `elbowDart` 34% of the sleeve's width there. It's the fitted dress's: see [its brief](../fitted-dress/BRIEF.md) for how it turns, and its source. Not draped or sewn.
