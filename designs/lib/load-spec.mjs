@@ -5,18 +5,35 @@ import { pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
 import { designFromSpec } from './spec.mjs'
 
+/** A spec less the options, pieces and pattern-map codes named; each must be there */
+function without(spec, { options = [], pieces = [], codes = [] } = {}) {
+  const less = (all, names, what) => {
+    for (const k of names) if (!(k in (all ?? {}))) throw new Error(`without: the parent has no ${what} ${k}`)
+    return Object.fromEntries(Object.entries(all ?? {}).filter(([k]) => !names.includes(k)))
+  }
+  if (!options.length && !pieces.length && !codes.length) return spec
+  const map = spec.patternMap
+  return {
+    ...spec,
+    options: less(spec.options, options, 'option'),
+    pieces: less(spec.pieces, pieces, 'piece'),
+    ...(map ? { patternMap: { ...map, pieces: less(map.pieces, pieces.filter((k) => k in map.pieces), 'piece'), codes: less(map.codes, codes, 'code') } } : {}),
+  }
+}
+
 /**
  * Read a spec file (path or file URL). `extends: <file>` starts from another spec: its pieces
  * (keeping their names, unless the parent is a template with no `about`), block and options,
  * with this spec's about, option changes (merged into the parent's, e.g.
  * `buttons: { count: 5 }`), and pieces added or replaced by key. Its `variants` are its own: a
- * parent's describe changes from the parent's defaults.
+ * parent's describe changes from the parent's defaults. `without: { options, pieces, codes }` lists what the parent
+ * has that this design doesn't take (pieces also leave the pattern map).
  */
 export function readSpec(file) {
   const url = file instanceof URL ? file : pathToFileURL(file)
   const spec = parse(readFileSync(url, 'utf8'))
   if (!spec.extends) return spec
-  const parent = readSpec(new URL(spec.extends, url))
+  const parent = without(readSpec(new URL(spec.extends, url)), spec.without)
   const options = { ...parent.options }
   for (const [k, o] of Object.entries(spec.options ?? {})) options[k] = { ...options[k], ...o }
   const pieces = {}

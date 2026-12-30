@@ -1726,6 +1726,10 @@ options:
   backPointBottom:
     title: "Back point, below"
     description: "How far the centre back runs below the waist, as a share of the waist to the hips."
+  swimLegs:
+    title: Legs
+    description: "Cut away at the leg, or short legs like close shorts, with seams down the centre front and back."
+    choices: { cut: Cut away, short: Short legs }
   waistStyle:
     title: Waist
     description: "Fitted, with waist darts; or loose, hanging over a drawn-in waist like a blouson. A blouson always sits at the natural waist."
@@ -1893,6 +1897,8 @@ parts:
   underFront: Front, beneath the drape
   backBare: Left back, bare side
   edgeStay: Stay for the slanting edge
+  shelfLining: Shelf lining
+  underBustElastic: Elastic, under the bust
   sideFront: Side front
   placket: Placket
   neckBand: Neck band

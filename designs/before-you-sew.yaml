@@ -867,7 +867,7 @@ designs:
     lining: swimwear lining
     tools: [swimwear elastic]
     gather: "Ordinary elastic rots in chlorine, so check the label says it's for swimming."
-    mark: "Copy the notches, and quarter each opening and its elastic."
+    mark: "Copy the notches, and quarter each opening and its elastic. With bust support, copy both gathering notches; with a skirt, the line it's sewn to."
   bodysuit:
     family: stretch
     noun: bodysuit
